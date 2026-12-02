@@ -23,8 +23,10 @@
   var internal = false;
   var nativeReplace = history.replaceState;
   var real = location.pathname + location.search + location.hash;
+  var realPath = location.pathname;
+  // "/misc/krillion/index.html" (how the play page frames it) is "/misc/krillion/".
   var trim = function (p) {
-    return p.replace(/\/+$/, "") || "/";
+    return p.replace(/\/index\.html?$/, "/").replace(/\/+$/, "") || "/";
   };
   var page = trim(location.pathname);
 
@@ -134,7 +136,8 @@
       if (u.origin !== location.origin) return original.call(this, state, title);
       var to = target(u.pathname + u.search);
       if (to === null) return proxy(u.pathname + u.search);
-      if (samePage(to)) return original.call(this, state, title, location.origin + to + u.hash);
+      // This page: keep its own address, with Next's query and hash.
+      if (samePage(to)) return original.call(this, state, title, location.origin + realPath + u.search + u.hash);
       go(to);
     };
   });
