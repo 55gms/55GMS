@@ -119,6 +119,7 @@ export function createKrillionRouter() {
       tier: found.tier,
       score: found.score,
       answer: found.answer,
+      ...(found.displayAnswer ? { displayAnswer: found.displayAnswer } : {}),
       ...(found.quip ? { quip: found.quip } : {}),
     });
   });

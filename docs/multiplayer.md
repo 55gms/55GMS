@@ -123,11 +123,14 @@ repo with `/api/` changed to `/api/krillion/`, Party's server
 Mediavine left out.
 
 Nothing reaches krillion.io from a player. `services/krillion.js` keeps
-every daily prompt with its answer table: krillion.io's public answer
-popularity for the day (how many players gave each answer), fetched by the
-server at the reset and every 15 minutes until the next one, with each
-answer's tier set by its share of players. The day joins the pool once it is
-over, and `services/krillionPool.js` `services/krillionPool.js`
+every daily prompt with its answer table: the tables krillion.io's results
+screen shows (tiers, aliases, quips), from the Next.js server action
+`renderDailyAnswerRound` (its id is looked up in the site's chunks, as it
+changes with each deployment), fetched by the server at the reset and every
+two hours, and the answer popularity (how many players gave each answer)
+every 15 minutes. If the tables cannot be fetched, the popularity's answers
+stand in, with tiers set by each answer's share of players. The day joins the
+pool once it is over, and `services/krillionPool.js` `services/krillionPool.js`
 adds the games krillion.io gives away (the first Unlimited game and the
 first game of each pack; the rest are paid there and are not fetched). That
 pool is what Unlimited deals from (`services/krillionUnlimited.js`: game n is
