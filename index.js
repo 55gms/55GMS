@@ -631,6 +631,12 @@ try {
     res.sendFile(path.join(staticRoot, "chat.html"));
   });
 
+  // Puffer Party rooms: one page for every room code, which reads the code
+  // from the address (static/misc/krillion/shim.js).
+  app.get(/^\/misc\/krillion\/party\/[A-Za-z]{4}\/?$/, (req, res) => {
+    res.sendFile(path.join(staticRoot, "misc/krillion/party/room.html"));
+  });
+
   app.use((req, res) => {
     const notFoundPage = path.join(staticRoot, "404.html");
     res.status(404).sendFile(notFoundPage);
