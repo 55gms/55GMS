@@ -12,6 +12,7 @@ import "dotenv/config";
 import { Op } from "sequelize";
 import {
   createCompression,
+  NO_STORE_HEADERS,
   setNoStoreHeaders,
   staticOptions,
 } from "./utils/httpPerformance.js";
@@ -637,9 +638,16 @@ try {
     res.sendFile(path.join(staticRoot, "misc/krillion/party/room.html"));
   });
 
+  // A 404 is never cached: a file asked for while a deploy rolls out must
+  // not stay missing at the CDN once it is there.
   app.use((req, res) => {
     const notFoundPage = path.join(staticRoot, "404.html");
-    res.status(404).sendFile(notFoundPage);
+    res
+      .status(404)
+      .sendFile(notFoundPage, {
+        cacheControl: false,
+        headers: NO_STORE_HEADERS,
+      });
   });
 
   server.removeAllListeners("upgrade");

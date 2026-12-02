@@ -164,7 +164,10 @@ export async function applyGame(body) {
            wins = krillion_party_ratings.wins + :won,
            peak = GREATEST(krillion_party_ratings.peak, :rating),
            updated_at = now()`,
-        { replacements: { uuid: p.uuid, rating, won, start: START }, transaction },
+        {
+          replacements: { uuid: p.uuid, rating, won, start: START },
+          transaction,
+        },
       );
       await sequelize.query(
         `INSERT INTO krillion_party_games (game_id, uuid, place, delta, rating)

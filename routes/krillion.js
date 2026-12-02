@@ -163,7 +163,9 @@ export function createKrillionRouter() {
   router.get("/answer-popularity", async (req, res) => {
     const text = await getPopularity(String(req.query.date ?? ""));
     if (!text) {
-      return res.status(403).json({ error: "Popularity is not available for this day" });
+      return res
+        .status(403)
+        .json({ error: "Popularity is not available for this day" });
     }
     res.set("Cache-Control", "public, max-age=60");
     res.type("json").send(text);
@@ -281,7 +283,10 @@ export function createKrillionRouter() {
       if (req.query.version === pool.version) {
         return res.json({ version: pool.version });
       }
-      res.set({ "Content-Encoding": "gzip", "Content-Type": "application/json" });
+      res.set({
+        "Content-Encoding": "gzip",
+        "Content-Type": "application/json",
+      });
       res.send(pool.json);
     } catch (error) {
       console.error("[krillion] pool failed:", error);

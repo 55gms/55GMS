@@ -139,7 +139,8 @@ export async function getGame(n) {
   const pool = await getPool();
   if (pool.prompts.length < ROUNDS) throw new Error("The pool is not ready");
   let dealt = await load();
-  if (n > dealt.length + AHEAD) return { tooFar: true, lastGame: dealt.length + AHEAD };
+  if (n > dealt.length + AHEAD)
+    return { tooFar: true, lastGame: dealt.length + AHEAD };
   if (n > dealt.length) dealt = await dealUpTo(n, pool);
   const keys = dealt[n - 1];
   const rounds = keys.map((key, i) => ({

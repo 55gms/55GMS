@@ -107,7 +107,8 @@ function checkReveal(reveal, today) {
 // Tiers from the share of players, for a prompt without its table.
 function answersFromCounts(counts) {
   const given = Object.entries(counts).filter(
-    ([answer, count]) => answer.trim() && Number.isSafeInteger(count) && count > 0,
+    ([answer, count]) =>
+      answer.trim() && Number.isSafeInteger(count) && count > 0,
   );
   const total = given.reduce((sum, [, count]) => sum + count, 0);
   return given
@@ -158,7 +159,9 @@ function indexDay(today, todayText, revealGz, reveal) {
         score: Number(item.score),
         quip: typeof item.quip === "string" ? item.quip : undefined,
         displayAnswer:
-          typeof item.displayAnswer === "string" ? item.displayAnswer : undefined,
+          typeof item.displayAnswer === "string"
+            ? item.displayAnswer
+            : undefined,
       };
       const at = answers.push(entry) - 1;
       for (const name of [item.answer, ...(item.aliases || [])]) {
@@ -326,7 +329,9 @@ function cleanRound(answers) {
     const entry = { answer, tier, score };
     const aliases = fromFlight(raw.aliases);
     if (Array.isArray(aliases)) {
-      entry.aliases = aliases.map(fromFlight).filter((a) => typeof a === "string");
+      entry.aliases = aliases
+        .map(fromFlight)
+        .filter((a) => typeof a === "string");
     }
     for (const key of ["displayAnswer", "quip"]) {
       const value = fromFlight(raw[key]);
@@ -418,7 +423,10 @@ async function fetchFromUpstream(previous = null) {
     });
   let rounds = null;
   let roundsAt = 0;
-  if (!previous?.roundsAt || Date.now() - previous.roundsAt >= ROUNDS_REFRESH_MS) {
+  if (
+    !previous?.roundsAt ||
+    Date.now() - previous.roundsAt >= ROUNDS_REFRESH_MS
+  ) {
     rounds = await fetchRounds(today).catch((error) => {
       console.error("[krillion] answer tables:", error.message);
       return null;

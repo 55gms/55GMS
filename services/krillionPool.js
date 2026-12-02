@@ -110,7 +110,8 @@ async function fetchFreeGames() {
         const ok =
           rounds.length > 0 &&
           rounds.every(
-            (r) => typeof r?.text === "string" && cleanAnswers(r.answers).length,
+            (r) =>
+              typeof r?.text === "string" && cleanAnswers(r.answers).length,
           );
         if (!ok) throw new Error("unexpected shape");
         const temp = `${freeFile(name)}.${process.pid}.tmp`;
@@ -271,10 +272,7 @@ export function findInPrompt(prompt, text) {
         const key = normalize(name);
         if (!key) continue;
         const known = prompt.keys.get(key);
-        if (
-          known === undefined ||
-          prompt.answers[known].score < item.score
-        ) {
+        if (known === undefined || prompt.answers[known].score < item.score) {
           prompt.keys.set(key, at);
         }
       }
