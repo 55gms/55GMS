@@ -633,7 +633,7 @@ try {
   });
 
   // Puffer Party rooms: one page for every room code, which reads the code
-  // from the address (static/assets/js/krillion-shim.js).
+  // from the address (static/assets/js/krillion-page.js).
   app.get(/^\/misc\/krillion\/party\/[A-Za-z]{4}\/?$/, (req, res) => {
     res.sendFile(path.join(staticRoot, "misc/krillion/party/room.html"));
   });
