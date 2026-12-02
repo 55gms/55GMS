@@ -644,7 +644,10 @@ try {
     const notFoundPage = path.join(staticRoot, "404.html");
     res
       .status(404)
-      .sendFile(notFoundPage, { cacheControl: false, headers: NO_STORE_HEADERS });
+      .sendFile(notFoundPage, {
+        cacheControl: false,
+        headers: NO_STORE_HEADERS,
+      });
   });
 
   server.removeAllListeners("upgrade");
