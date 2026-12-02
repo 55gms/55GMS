@@ -135,8 +135,11 @@ export async function applyGame(body) {
         ),
       };
     }
+    // The players' rows are locked (in one order, so two games cannot wait
+    // on each other) before their ratings are read: two games with a player
+    // in common apply one after the other.
     const known = await query(
-      `SELECT uuid FROM users WHERE uuid IN (:uuids)`,
+      `SELECT uuid FROM users WHERE uuid IN (:uuids) ORDER BY uuid FOR UPDATE`,
       { uuids: body.players.map((p) => p.uuid) },
       transaction,
     );
