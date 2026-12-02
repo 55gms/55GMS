@@ -44,6 +44,12 @@ export function createKrillionRouter() {
     max: 90,
     message: "Too many answers. Wait a moment.",
   });
+  // Unlimited's answers count apart from the daily game's.
+  const unlimitedSubmitLimit = rateLimit({
+    windowMs: 60_000,
+    max: 90,
+    message: "Too many answers. Wait a moment.",
+  });
 
   // A day that cannot be loaded at all (first boot with krillion.io down).
   const withDay = async (req, res, next) => {
@@ -175,7 +181,8 @@ export function createKrillionRouter() {
       }
       req.unlimited = game;
       next();
-    } catch {
+    } catch (error) {
+      console.error("[krillion] unlimited:", error.message);
       res.status(503).json({ error: "Unlimited is not available yet" });
     }
   };
@@ -205,7 +212,7 @@ export function createKrillionRouter() {
 
   router.post(
     "/unlimited/:game/submit",
-    submitLimit,
+    unlimitedSubmitLimit,
     unlimitedGame,
     (req, res) => {
       const { round, answer, version } = req.body ?? {};

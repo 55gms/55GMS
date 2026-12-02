@@ -16,27 +16,89 @@ const GAMES_FILE = path.join(KRILLION_CACHE_DIR, "unlimited-games.json");
 // goes one game on.
 const AHEAD = 1;
 
-let games = null; // [[key, ...], ...]
+const DEAL_LOCK = path.join(KRILLION_CACHE_DIR, "unlimited-deal.lock");
+const LOCK_STALE_MS = 30_000;
+const LOCK_WAIT_MS = 10_000;
+
+let games = null; // [[key, ...], ...], as last read or written
 let loadedAt = 0;
+
+// The dealt games on disk. A file that cannot be read is an error, never an
+// empty list that the next deal would write over it.
+async function readGames() {
+  let text;
+  try {
+    text = await fs.readFile(GAMES_FILE, "utf8");
+  } catch (error) {
+    if (error.code === "ENOENT") return [];
+    throw error;
+  }
+  const data = JSON.parse(text);
+  if (!Array.isArray(data?.games)) throw new Error("Bad Unlimited games file");
+  return data.games;
+}
 
 async function load() {
   // Another worker may have dealt more; reread now and then.
   if (games && Date.now() - loadedAt < 5000) return games;
-  try {
-    const data = JSON.parse(await fs.readFile(GAMES_FILE, "utf8"));
-    if (Array.isArray(data.games)) games = data.games;
-  } catch {
-    games ||= [];
-  }
+  games = await readGames();
   loadedAt = Date.now();
   return games;
 }
 
-async function save() {
+async function write(list) {
   await fs.mkdir(KRILLION_CACHE_DIR, { recursive: true });
   const temp = `${GAMES_FILE}.${process.pid}.tmp`;
-  await fs.writeFile(temp, JSON.stringify({ games }));
+  await fs.writeFile(temp, JSON.stringify({ games: list }));
   await fs.rename(temp, GAMES_FILE);
+}
+
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+// One worker deals at a time, across pm2 workers.
+async function withDealLock(run) {
+  await fs.mkdir(KRILLION_CACHE_DIR, { recursive: true });
+  const until = Date.now() + LOCK_WAIT_MS;
+  for (;;) {
+    try {
+      await (await fs.open(DEAL_LOCK, "wx")).close();
+      break;
+    } catch (error) {
+      if (error.code !== "EEXIST") throw error;
+      const { mtimeMs } = await fs
+        .stat(DEAL_LOCK)
+        .catch(() => ({ mtimeMs: 0 }));
+      if (Date.now() - mtimeMs > LOCK_STALE_MS) {
+        await fs.rm(DEAL_LOCK, { force: true });
+        continue;
+      }
+      if (Date.now() > until) throw new Error("Timed out waiting to deal");
+      await sleep(50);
+    }
+  }
+  try {
+    return await run();
+  } finally {
+    await fs.rm(DEAL_LOCK, { force: true });
+  }
+}
+
+// Deals games up to n from the list on disk, and keeps them only once they
+// are written: a failed write deals them again on the next request.
+async function dealUpTo(n, pool) {
+  await withDealLock(async () => {
+    const fresh = await readGames();
+    if (fresh.length < n) {
+      const next = fresh.slice();
+      while (next.length < n) next.push(deal(next.length + 1, pool, next));
+      await write(next);
+      games = next;
+    } else {
+      games = fresh;
+    }
+    loadedAt = Date.now();
+  });
+  return games;
 }
 
 // A small seeded generator, so a game's tie-breaks are the same everywhere.
@@ -76,16 +138,18 @@ export async function getGame(n) {
   if (!Number.isSafeInteger(n) || n < 1) return null;
   const pool = await getPool();
   if (pool.prompts.length < ROUNDS) throw new Error("The pool is not ready");
-  const dealt = await load();
+  let dealt = await load();
   if (n > dealt.length + AHEAD) return { tooFar: true, lastGame: dealt.length + AHEAD };
-  if (n > dealt.length) {
-    while (dealt.length < n) dealt.push(deal(dealt.length + 1, pool, dealt));
-    await save();
-  }
+  if (n > dealt.length) dealt = await dealUpTo(n, pool);
   const keys = dealt[n - 1];
-  const rounds = keys
-    .map((key, i) => ({ round: `r${i + 1}`, prompt: pool.byKey.get(key) }))
-    .filter((r) => r.prompt);
+  const rounds = keys.map((key, i) => ({
+    round: `r${i + 1}`,
+    prompt: pool.byKey.get(key),
+  }));
+  // A game is played whole or not at all.
+  if (rounds.some((r) => !r.prompt)) {
+    throw new Error(`Unlimited game ${n} has a prompt the pool lost`);
+  }
   return {
     game: n,
     version: versionOf(keys),
