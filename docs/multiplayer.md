@@ -106,6 +106,46 @@ signalling only: the match itself runs between the players' browsers over
 WebRTC (or the game's TURN server), so a network that blocks WebRTC still
 breaks it after a room is found.
 
+## Krillion: Puffer Party and Unlimited (`static/misc/krillion/`)
+
+The Krillion pages are snapshots of krillion.io's Next.js app: the daily
+game (`index.html`), Unlimited (`unlimited/index.html`), the Party lobby
+(`party/index.html`) and one Party room page for every code
+(`party/room.html`, served for `/misc/krillion/party/<code>` by `index.js`;
+the snapshot was taken at room `ZZZZ`, and the script heading each page puts
+the address's code in Next's payload). The same script maps Next's paths to
+these pages, sends the rest of krillion.io (accounts, friends, archive,
+packs) to the proxy, and points API calls at this site; it is
+`static/assets/js/krillion-shim.js`, loaded before the `<base>` with the
+path the page was rendered at in `data-rendered`. The pages' chunks live in the assets
+repo with `/api/` changed to `/api/krillion/`, Party's server
+(`party.krillion.io`) changed to `/api/mp/krillion` on the page's host, and
+Mediavine left out.
+
+Nothing reaches krillion.io from a player. `services/krillion.js` keeps
+every daily prompt with its answer table: krillion.io's public answer
+popularity for the day (how many players gave each answer), fetched by the
+server at the reset and every 15 minutes until the next one, with each
+answer's tier set by its share of players. The day joins the pool once it is
+over, and `services/krillionPool.js` `services/krillionPool.js`
+adds the games krillion.io gives away (the first Unlimited game and the
+first game of each pack; the rest are paid there and are not fetched). That
+pool is what Unlimited deals from (`services/krillionUnlimited.js`: game n is
+seven prompts, fixed once dealt in `.krillion-cache/unlimited-games.json`,
+least-dealt prompts first) and what the multiplayer server reads for Party's
+categories (`/api/krillion/internal/pool`). The pool starts at about 40
+prompts and grows by seven a day.
+
+Puffer Party runs on the multiplayer server (`docs/krillion-party.md`
+there). The page's token comes from `/api/krillion/party/token`: a scoped
+token for a signed-in account (the page adds the `X-GMS-Session` header),
+`"guest"` otherwise. With the 1v1.lol feature's needs met (database,
+`ADMIN_TOKEN_SECRET`, `MP_SHARED_SECRET`), accounts play under their handle
+and can play rated quick play; `services/krillionParty.js` keeps the ratings
+(`krillion_party_ratings`, and `krillion_party_games` for each rated game's
+places and changes, applied once per game id). The server creates those
+tables as it starts; `node scripts/add-krillion-party.js` does it by hand.
+
 ## Smash Karts (`static/misc/smashkarts/`)
 
 Smash Karts' own Photon servers still run, and its build still plays on them. 55GMS hosts the build itself (the page, and `Build/`, `StreamingAssets/`, `scripts/` in the assets repo) and puts the multiplayer server in front of its Photon traffic, so that private games and parties are on 55GMS and PLAY still reaches everyone who plays on the official cloud. An inline script before the `<base>` wraps `WebSocket`: any `*.exitgames.com`, `*.exitgamescloud.com` or `*.photonengine.io` address becomes `/api/mp/smashkarts/ns` on the page's host, and the server's own `/api/mp/…` addresses are kept on that host. Locally, point it at a multiplayer server on another port with `localStorage["gms-mp-base"] = "ws://localhost:8093/api/mp"`.
