@@ -3,7 +3,7 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import { promisify } from "node:util";
 import zlib from "node:zlib";
-import { KRILLION_CACHE_DIR, normalize } from "./krillion.js";
+import { KRILLION_CACHE_DIR, lookupKey, normalize } from "./krillion.js";
 
 const gzip = promisify(zlib.gzip);
 const gunzip = promisify(zlib.gunzip);
@@ -145,12 +145,19 @@ async function readGz(file) {
 }
 
 // The sources on disk, oldest first, with what identifies their contents.
+// A day joins once it is over: until then it is the daily game, and its
+// answers are still being added to.
 async function listSources() {
   const sources = [];
   const days = await fs.readdir(KRILLION_CACHE_DIR).catch(() => []);
   for (const name of days.sort()) {
     const date = name.match(DAY_FILE)?.[1];
     if (!date) continue;
+    const over = await fs
+      .readFile(path.join(KRILLION_CACHE_DIR, name), "utf8")
+      .then((text) => Date.parse(JSON.parse(text).resetsAt) <= Date.now())
+      .catch(() => false);
+    if (!over) continue;
     const reveal = path.join(KRILLION_CACHE_DIR, `${date}.reveal.json.gz`);
     const stat = await fs.stat(reveal).catch(() => null);
     if (stat) sources.push({ id: `day:${date}`, kind: "day", date, stat });
@@ -197,13 +204,10 @@ async function build() {
   const seen = new Set();
   const prompts = [];
   for (const source of sources) {
-    let list;
-    try {
-      list = await readSource(source);
-    } catch (error) {
-      console.error(`[krillion] pool source ${source.id}:`, error.message);
-      continue;
-    }
+    // A source that cannot be read now keeps the pool as it was: a pool
+    // without it would drop prompts Unlimited games were dealt. The next
+    // scan tries again.
+    const list = await readSource(source);
     for (const raw of list) {
       if (typeof raw?.text !== "string") continue;
       const id = normalize(raw.text);
@@ -278,10 +282,7 @@ export function findInPrompt(prompt, text) {
   }
   const key = normalize(text);
   if (!key) return null;
-  let at = prompt.keys.get(key);
-  if (at === undefined && key.startsWith("the ")) {
-    at = prompt.keys.get(key.slice(4));
-  }
+  const at = lookupKey(prompt.keys, key);
   return at === undefined ? null : prompt.answers[at];
 }
 

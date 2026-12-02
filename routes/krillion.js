@@ -5,6 +5,7 @@ import {
   findAnswer,
   getDay,
   getDayFor,
+  getPopularity,
   getReveal,
   isDate,
 } from "../services/krillion.js";
@@ -66,8 +67,10 @@ export function createKrillionRouter() {
     try {
       const gz = await getReveal(date);
       if (!gz) return res.status(404).json({ error: "That day is not cached" });
+      // Today's answers grow while the day lasts.
+      const maxAge = date === req.krillionDay.date ? 60 : 600;
       res.set({
-        "Cache-Control": "public, max-age=600",
+        "Cache-Control": `public, max-age=${maxAge}`,
         Vary: "Accept-Encoding",
       });
       res.type("json");
@@ -148,10 +151,15 @@ export function createKrillionRouter() {
     }
   });
 
-  // Live answer popularity needs krillion.io's player counts. A 403 tells
-  // the page to stop asking (a 404 would be retried every 45 seconds).
-  router.get("/answer-popularity", (req, res) => {
-    res.status(403).json({ error: "Not part of the cached daily game" });
+  // How many players gave each answer, as of the day's last fetch. A 403
+  // tells the page to stop asking (a 404 would be retried every 45 seconds).
+  router.get("/answer-popularity", async (req, res) => {
+    const text = await getPopularity(String(req.query.date ?? ""));
+    if (!text) {
+      return res.status(403).json({ error: "Popularity is not available for this day" });
+    }
+    res.set("Cache-Control", "public, max-age=60");
+    res.type("json").send(text);
   });
 
   // --- Unlimited --------------------------------------------------------
