@@ -130,7 +130,7 @@ changes with each deployment), fetched by the server at the reset and every
 two hours, and the answer popularity (how many players gave each answer)
 every 15 minutes. If the tables cannot be fetched, the popularity's answers
 stand in, with tiers set by each answer's share of players. The day joins the
-pool once it is over, and `services/krillionPool.js` `services/krillionPool.js`
+pool once it is over, and `services/krillionPool.js`
 adds the games krillion.io gives away (the first Unlimited game and the
 first game of each pack; the rest are paid there and are not fetched). That
 pool is what Unlimited deals from (`services/krillionUnlimited.js`: game n is
