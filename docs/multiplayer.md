@@ -116,7 +116,7 @@ the snapshot was taken at room `ZZZZ`, and the script heading each page puts
 the address's code in Next's payload). The same script maps Next's paths to
 these pages, sends the rest of krillion.io (accounts, friends, archive,
 packs) to the proxy, and points API calls at this site; it is
-`static/assets/js/krillion-shim.js`, loaded before the `<base>` with the
+`static/assets/js/krillion-page.js`, loaded before the `<base>` with the
 path the page was rendered at in `data-rendered`. The pages' chunks live in the assets
 repo with `/api/` changed to `/api/krillion/`, Party's server
 (`party.krillion.io`) changed to `/api/mp/krillion` on the page's host, and

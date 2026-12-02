@@ -633,7 +633,7 @@ try {
   });
 
   // Puffer Party rooms: one page for every room code, which reads the code
-  // from the address (static/assets/js/krillion-shim.js).
+  // from the address (static/assets/js/krillion-page.js).
   app.get(/^\/misc\/krillion\/party\/[A-Za-z]{4}\/?$/, (req, res) => {
     res.sendFile(path.join(staticRoot, "misc/krillion/party/room.html"));
   });
@@ -642,12 +642,10 @@ try {
   // not stay missing at the CDN once it is there.
   app.use((req, res) => {
     const notFoundPage = path.join(staticRoot, "404.html");
-    res
-      .status(404)
-      .sendFile(notFoundPage, {
-        cacheControl: false,
-        headers: NO_STORE_HEADERS,
-      });
+    res.status(404).sendFile(notFoundPage, {
+      cacheControl: false,
+      headers: NO_STORE_HEADERS,
+    });
   });
 
   server.removeAllListeners("upgrade");
