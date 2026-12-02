@@ -642,12 +642,10 @@ try {
   // not stay missing at the CDN once it is there.
   app.use((req, res) => {
     const notFoundPage = path.join(staticRoot, "404.html");
-    res
-      .status(404)
-      .sendFile(notFoundPage, {
-        cacheControl: false,
-        headers: NO_STORE_HEADERS,
-      });
+    res.status(404).sendFile(notFoundPage, {
+      cacheControl: false,
+      headers: NO_STORE_HEADERS,
+    });
   });
 
   server.removeAllListeners("upgrade");
