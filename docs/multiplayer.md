@@ -115,14 +115,19 @@ game (`index.html`), Unlimited (`unlimited/index.html`), the Party lobby
 the snapshot was taken at room `ZZZZ`, and the script heading each page puts
 the address's code in Next's payload). The same script maps Next's paths to
 these pages, sends the rest of krillion.io (accounts, friends, archive,
-packs) to the proxy, and points API calls at this site; it is copied into
-each page, so change them together. The pages' chunks live in the assets
+packs) to the proxy, and points API calls at this site; it is
+`static/assets/js/krillion-shim.js`, loaded before the `<base>` with the
+path the page was rendered at in `data-rendered`. The pages' chunks live in the assets
 repo with `/api/` changed to `/api/krillion/`, Party's server
 (`party.krillion.io`) changed to `/api/mp/krillion` on the page's host, and
 Mediavine left out.
 
 Nothing reaches krillion.io from a player. `services/krillion.js` keeps
-every daily prompt with its answer table, and `services/krillionPool.js`
+every daily prompt with its answer table: krillion.io's public answer
+popularity for the day (how many players gave each answer), fetched by the
+server at the reset and every 15 minutes until the next one, with each
+answer's tier set by its share of players. The day joins the pool once it is
+over, and `services/krillionPool.js` `services/krillionPool.js`
 adds the games krillion.io gives away (the first Unlimited game and the
 first game of each pack; the rest are paid there and are not fetched). That
 pool is what Unlimited deals from (`services/krillionUnlimited.js`: game n is
