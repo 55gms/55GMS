@@ -114,10 +114,12 @@ export function createKrillionRouter() {
     });
   });
 
-  router.get("/announcements/current", withDay, (req, res) => {
+  // Never an announcement. Every Krillion page asks, so the answer must not
+  // wait on (or fail with) the daily fetch; it holds for an hour.
+  router.get("/announcements/current", (req, res) => {
     res.json({
       announcement: null,
-      expiresAt: new Date(req.krillionDay.resetsAtMs).toISOString(),
+      expiresAt: new Date(Date.now() + 60 * 60 * 1000).toISOString(),
     });
   });
 
