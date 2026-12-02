@@ -36,7 +36,8 @@
     var fix = function (args) {
       for (var i = 0; i < args.length; i++) {
         var entry = args[i];
-        if (entry && typeof entry[1] === "string") entry[1] = entry[1].split("ZZZZ").join(code);
+        if (entry && typeof entry[1] === "string")
+          entry[1] = entry[1].split("ZZZZ").join(code);
       }
     };
     // Next swaps in its own push once it has loaded; keep fixing what goes
@@ -59,7 +60,8 @@
 
   // Unlimited is free here; the page shows its paywall without this.
   try {
-    if (!localStorage.getItem("krillion-unlock")) localStorage.setItem("krillion-unlock", "55gms");
+    if (!localStorage.getItem("krillion-unlock"))
+      localStorage.setItem("krillion-unlock", "55gms");
   } catch (e) {}
 
   // This site's address for a Next path, or null for krillion.io's own pages.
@@ -69,7 +71,8 @@
     var m;
     if (p === "/") return BASE + "/" + u.search;
     if (p === "/party") return BASE + "/party/" + u.search;
-    if ((m = p.match(/^\/party\/([A-Za-z]{4})$/))) return BASE + "/party/" + m[1].toUpperCase() + u.search;
+    if ((m = p.match(/^\/party\/([A-Za-z]{4})$/)))
+      return BASE + "/party/" + m[1].toUpperCase() + u.search;
     if (/^\/unlimited(\/|$)/.test(p)) return BASE + "/unlimited/" + u.search;
     if (p === BASE || p.indexOf(BASE + "/") === 0) return u.pathname + u.search;
     return null;
@@ -101,7 +104,12 @@
 
   if (trim(location.pathname) !== trim(rendered)) {
     internal = true;
-    nativeReplace.call(history, history.state, "", location.origin + rendered + location.search);
+    nativeReplace.call(
+      history,
+      history.state,
+      "",
+      location.origin + rendered + location.search,
+    );
     internal = false;
   }
   // Put the real address back once the app is up. Next's own replaceState
@@ -109,7 +117,10 @@
   // server's HTML already has the app's markup, so the DOM cannot tell.
   window.addEventListener("load", function () {
     setTimeout(function () {
-      if (trim(location.pathname) === trim(rendered) && trim(rendered) !== page) {
+      if (
+        trim(location.pathname) === trim(rendered) &&
+        trim(rendered) !== page
+      ) {
         internal = true;
         nativeReplace.call(history, history.state, "", location.origin + real);
         internal = false;
@@ -121,7 +132,8 @@
   var baseTag = null;
   new MutationObserver(function () {
     baseTag = baseTag || document.querySelector("base");
-    if (baseTag && !document.querySelector("base") && document.head) document.head.prepend(baseTag);
+    if (baseTag && !document.querySelector("base") && document.head)
+      document.head.prepend(baseTag);
   }).observe(document.documentElement, { childList: true, subtree: true });
 
   ["pushState", "replaceState"].forEach(function (m) {
@@ -130,11 +142,18 @@
       if (internal || url == null) return original.apply(this, arguments);
       // (The <base> is another origin, so resolve against this one.)
       var u = new URL(String(url), location.origin + "/");
-      if (u.origin !== location.origin) return original.call(this, state, title);
+      if (u.origin !== location.origin)
+        return original.call(this, state, title);
       var to = target(u.pathname + u.search);
       if (to === null) return proxy(u.pathname + u.search);
       // This page: keep its own address, with Next's query and hash.
-      if (samePage(to)) return original.call(this, state, title, location.origin + realPath + u.search + u.hash);
+      if (samePage(to))
+        return original.call(
+          this,
+          state,
+          title,
+          location.origin + realPath + u.search + u.hash,
+        );
       go(to);
     };
   });
@@ -153,16 +172,18 @@
     }
     return a.getAttribute("data-krillion-href");
   }
-  ["mouseover", "focusin", "mousedown", "touchstart", "contextmenu"].forEach(function (type) {
-    document.addEventListener(
-      type,
-      function (e) {
-        var a = e.target && e.target.closest && e.target.closest("a[href]");
-        if (a) localize(a);
-      },
-      { capture: true, passive: true },
-    );
-  });
+  ["mouseover", "focusin", "mousedown", "touchstart", "contextmenu"].forEach(
+    function (type) {
+      document.addEventListener(
+        type,
+        function (e) {
+          var a = e.target && e.target.closest && e.target.closest("a[href]");
+          if (a) localize(a);
+        },
+        { capture: true, passive: true },
+      );
+    },
+  );
 
   document.addEventListener(
     "click",
@@ -170,7 +191,14 @@
       var a = e.target && e.target.closest && e.target.closest("a[href]");
       if (!a) return;
       var href = localize(a);
-      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey) return;
+      if (
+        e.defaultPrevented ||
+        e.button !== 0 ||
+        e.metaKey ||
+        e.ctrlKey ||
+        e.shiftKey
+      )
+        return;
       if (!href) return;
       e.preventDefault();
       e.stopImmediatePropagation();
@@ -180,7 +208,14 @@
   );
   if (window.navigation) {
     navigation.addEventListener("navigate", function (e) {
-      if (leaving || internal || !e.cancelable || e.navigationType === "reload" || e.navigationType === "traverse") return;
+      if (
+        leaving ||
+        internal ||
+        !e.cancelable ||
+        e.navigationType === "reload" ||
+        e.navigationType === "traverse"
+      )
+        return;
       var u = new URL(e.destination.url);
       if (u.origin !== location.origin) return;
       var to = target(u.pathname + u.search);
@@ -194,15 +229,27 @@
   window.fetch = function (input, init) {
     // fetch() resolves a relative URL against the <base> too, so /api/...
     // would go to the CDN. Point it at this site.
-    if (typeof input === "string" && input.charAt(0) === "/" && input.charAt(1) !== "/") {
+    if (
+      typeof input === "string" &&
+      input.charAt(0) === "/" &&
+      input.charAt(1) !== "/"
+    ) {
       input = location.origin + input;
     }
-    var url = typeof input === "string" ? input : input instanceof URL ? input.href : input && input.url;
+    var url =
+      typeof input === "string"
+        ? input
+        : input instanceof URL
+          ? input.href
+          : input && input.url;
     if (url && url.indexOf("_rsc=") !== -1) {
       // Next fetches a page's payload before going to it. Prefetches get
       // nothing; a real navigation becomes a page load here.
-      var headers = new Headers((init && init.headers) || (input && input.headers) || undefined);
-      if (headers.get("next-router-prefetch")) return Promise.resolve(new Response("", { status: 404 }));
+      var headers = new Headers(
+        (init && init.headers) || (input && input.headers) || undefined,
+      );
+      if (headers.get("next-router-prefetch"))
+        return Promise.resolve(new Response("", { status: 404 }));
       var u = new URL(url);
       u.searchParams.delete("_rsc");
       open(u.pathname + u.search);
@@ -214,7 +261,10 @@
         if (session) {
           var h = new Headers((init && init.headers) || undefined);
           h.set("X-GMS-Session", session);
-          init = Object.assign({}, init, { headers: h, credentials: "same-origin" });
+          init = Object.assign({}, init, {
+            headers: h,
+            credentials: "same-origin",
+          });
         }
       } catch (e) {}
     }

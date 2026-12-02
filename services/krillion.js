@@ -92,7 +92,10 @@ function checkReveal(reveal, today) {
 
 // The day's answers, in the shape of the reveal the page shows at the end.
 function buildReveal(today, popularity, fetchedAt) {
-  if (popularity?.date !== today.date || typeof popularity.prompts !== "object") {
+  if (
+    popularity?.date !== today.date ||
+    typeof popularity.prompts !== "object"
+  ) {
     throw new Error("Krillion's answer popularity has an unexpected shape");
   }
   const prompts = today.prompts.map((prompt) => {
