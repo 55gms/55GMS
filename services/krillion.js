@@ -27,7 +27,7 @@ const FETCH_TIMEOUT_MS = 180_000; // the answer table takes about a minute
 const RETRY_MS = 30_000;
 const LOCK_STALE_MS = 2 * 60_000;
 const LOCK_WAIT_MS = 30_000;
-const KEEP_FILES = 3;
+const KEEP_FILES = 3; // days of score logs
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 
 const CACHE_DIR = KRILLION_CACHE_DIR;
@@ -159,6 +159,9 @@ async function writeAtomic(file, data) {
   await fs.rename(temp, file);
 }
 
+// Every day's prompts and answers are kept for good: they are the pool that
+// Unlimited and Puffer Party deal from (services/krillionPool.js). Only the
+// old days' score logs go.
 async function prune() {
   try {
     const names = await fs.readdir(CACHE_DIR);
@@ -171,11 +174,7 @@ async function prune() {
       .sort()
       .reverse();
     for (const date of dates.slice(KEEP_FILES)) {
-      await Promise.all([
-        fs.rm(todayFile(date), { force: true }),
-        fs.rm(revealFile(date), { force: true }),
-        fs.rm(path.join(CACHE_DIR, `${date}.scores.log`), { force: true }),
-      ]);
+      await fs.rm(path.join(CACHE_DIR, `${date}.scores.log`), { force: true });
     }
   } catch {
     // Old files are only clutter.

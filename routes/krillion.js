@@ -9,12 +9,31 @@ import {
   isDate,
 } from "../services/krillion.js";
 import { recordScore } from "../services/krillionScores.js";
+import { findInPrompt, poolForParty } from "../services/krillionPool.js";
+import { getGame } from "../services/krillionUnlimited.js";
+import { readSession, createScopedToken } from "../utils/sessionToken.js";
+import { requireMultiplayerServer } from "../utils/mpInternal.js";
 
-// The API the Krillion page under /misc/krillion/ talks to, answered from the
-// day's cached copy (services/krillion.js). Everything else the real site
-// offers (accounts, friends, archive, packs, Puffer Party) needs its live
-// servers, and the page sends those links to the proxy instead.
+// The API the Krillion pages under /misc/krillion/ talk to:
+// - the daily game, answered from the day's cached copy (services/krillion.js)
+// - Unlimited (/unlimited/<n>), dealt here from the prompt pool
+//   (services/krillionPool.js, services/krillionUnlimited.js)
+// - Puffer Party's token (/party/token); the game itself runs on the
+//   multiplayer server, which reads the pool and the accounts through
+//   /internal/* (MP_SHARED_SECRET)
+// Everything else the real site offers (Krillion accounts, friends, the
+// archive, packs) needs its live servers, and the page sends those links to
+// the proxy instead.
 const MAX_ANSWER_LENGTH = 120;
+const PARTY_TOKEN_TTL_MS = 12 * 60 * 60 * 1000;
+
+// Puffer Party's accounts and ratings (services/krillionParty.js), set by
+// index.js when the database and the multiplayer secret are configured.
+// Without them every player is a guest.
+let party = null;
+export function enableKrillionParty(service) {
+  party = service;
+}
 
 export function createKrillionRouter() {
   const router = express.Router();
@@ -132,6 +151,157 @@ export function createKrillionRouter() {
   router.get("/answer-popularity", (req, res) => {
     res.status(403).json({ error: "Not part of the cached daily game" });
   });
+
+  // --- Unlimited --------------------------------------------------------
+
+  const unlimitedGame = async (req, res, next) => {
+    try {
+      const game = await getGame(Number(req.params.game));
+      if (!game || game.tooFar) {
+        return res.status(404).json({
+          error: "No such dive",
+          ...(game ? { lastGame: game.lastGame } : {}),
+        });
+      }
+      req.unlimited = game;
+      next();
+    } catch {
+      res.status(503).json({ error: "Unlimited is not available yet" });
+    }
+  };
+
+  router.get("/unlimited/:game", unlimitedGame, (req, res) => {
+    const { game, version, lastGame, rounds } = req.unlimited;
+    res.json({
+      game,
+      version,
+      lastGame,
+      prompts: rounds.map((r) => ({ id: r.round, text: r.prompt.text })),
+    });
+  });
+
+  router.get("/unlimited/:game/reveal", unlimitedGame, (req, res) => {
+    res.set("Cache-Control", "public, max-age=600");
+    res.json({
+      rounds: req.unlimited.rounds.map((r) => ({
+        round: r.round,
+        text: r.prompt.text,
+        answers: r.prompt.answers.map(({ answer, tier, score, quip }) =>
+          quip ? { answer, tier, score, quip } : { answer, tier, score },
+        ),
+      })),
+    });
+  });
+
+  router.post(
+    "/unlimited/:game/submit",
+    submitLimit,
+    unlimitedGame,
+    (req, res) => {
+      const { round, answer, version } = req.body ?? {};
+      if (version !== req.unlimited.version) {
+        return res.status(409).json({ error: "This dive changed" });
+      }
+      const entry = req.unlimited.rounds.find((r) => r.round === round);
+      if (!entry) return res.status(400).json({ error: "Unknown round" });
+      if (typeof answer !== "string" || answer.length > MAX_ANSWER_LENGTH) {
+        return res.json({ accepted: false });
+      }
+      const found = findInPrompt(entry.prompt, answer);
+      if (!found) return res.json({ accepted: false });
+      res.json({
+        accepted: true,
+        tier: found.tier,
+        score: found.score,
+        answer: found.answer,
+        ...(found.quip ? { quip: found.quip } : {}),
+      });
+    },
+  );
+
+  // There is no leaderboard for Unlimited here.
+  router.post("/unlimited/:game/complete", (req, res) => {
+    res.json({ ok: true });
+  });
+
+  // --- Puffer Party ------------------------------------------------------
+
+  // The token the Party page sends the multiplayer server: a signed-in
+  // 55GMS account's, else "guest". The page adds the session header itself
+  // (static/misc/krillion/party/index.html) where the cookie is stripped.
+  router.all("/party/token", async (req, res) => {
+    const exp = Math.floor((Date.now() + PARTY_TOKEN_TTL_MS) / 1000);
+    const session = readSession(req);
+    if (session?.uuid && party) {
+      try {
+        const account = await party.accountOf(String(session.uuid));
+        const token =
+          account &&
+          createScopedToken(
+            account.uuid,
+            party.PARTY_TOKEN_SCOPE,
+            PARTY_TOKEN_TTL_MS,
+          );
+        if (token) return res.json({ token, exp, handle: account.handle });
+      } catch (error) {
+        console.error("[krillion] party token failed:", error);
+      }
+    }
+    res.json({ token: "guest", exp });
+  });
+
+  // --- the multiplayer server --------------------------------------------
+
+  const internal = express.Router();
+  internal.use(requireMultiplayerServer);
+  internal.get("/pool", async (req, res) => {
+    try {
+      const pool = await poolForParty();
+      if (!pool.prompts.length) {
+        return res.status(503).json({ error: "The pool is empty" });
+      }
+      if (req.query.version === pool.version) {
+        return res.json({ version: pool.version });
+      }
+      res.set({ "Content-Encoding": "gzip", "Content-Type": "application/json" });
+      res.send(pool.json);
+    } catch (error) {
+      console.error("[krillion] pool failed:", error);
+      res.status(500).json({ error: "Server error" });
+    }
+  });
+  const accountCall = (run) => async (req, res) => {
+    if (!party) return res.status(503).json({ error: "Accounts are off" });
+    try {
+      res.json(await run(req.body || {}));
+    } catch (error) {
+      if (error instanceof party.PartyError) {
+        return res.status(error.status).json({ error: error.message });
+      }
+      console.error(`[krillion] ${req.path} failed:`, error);
+      res.status(500).json({ error: "Server error" });
+    }
+  };
+  internal.post("/verify", async (req, res) => {
+    if (!party) return res.status(503).json({ error: "Accounts are off" });
+    try {
+      const account = await party.verify(req.body?.token);
+      if (!account) return res.status(404).json({ error: "unknown_token" });
+      res.json(account);
+    } catch (error) {
+      console.error("[krillion] verify failed:", error);
+      res.status(503).json({ error: "unavailable" });
+    }
+  });
+  internal.post(
+    "/rating",
+    accountCall((body) => party.ratingOf(String(body.uuid || ""))),
+  );
+  internal.post(
+    "/game",
+    accountCall((body) => party.applyGame(body)),
+  );
+  router.use("/internal", internal);
 
   router.use("/account", (req, res) => {
     res.status(401).json({ error: "Accounts are on krillion.io" });

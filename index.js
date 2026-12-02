@@ -35,8 +35,12 @@ if (!wispExternal) {
 
 import searchRoutes from "./routes/search.js";
 import proxyRoutes from "./routes/music.js";
-import { createKrillionRouter } from "./routes/krillion.js";
+import {
+  createKrillionRouter,
+  enableKrillionParty,
+} from "./routes/krillion.js";
 import { warmKrillion } from "./services/krillion.js";
+import { warmKrillionPool } from "./services/krillionPool.js";
 import {
   disabledPageRedirect,
   inCodespaces,
@@ -191,6 +195,7 @@ try {
   // account or database, so it sits ahead of the feature switches below.
   app.use("/api/krillion", createKrillionRouter());
   warmKrillion();
+  warmKrillionPool();
 
   if (features.accounts) {
     const [auth, users, admin] = await Promise.all([
@@ -241,6 +246,18 @@ try {
         console.error("[digdig] creating its tables failed:", error),
       );
       app.use("/api", createDigdigRouter());
+    }
+    // Puffer Party's ratings on 55GMS accounts: the same needs as 1v1.lol.
+    if (features.onev1) {
+      const [party, { ensureKrillionPartySchema }] = await Promise.all([
+        import("./services/krillionParty.js"),
+        import("./services/krillionPartySchema.js"),
+      ]);
+      await ensureKrillionPartySchema(features.models.sequelize)
+        .then(() => enableKrillionParty(party))
+        .catch((error) =>
+          console.error("[krillion] creating the party tables failed:", error),
+        );
     }
   }
   if (features.chat) {

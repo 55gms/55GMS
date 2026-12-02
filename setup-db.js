@@ -1,6 +1,7 @@
 import { initDatabase, sequelize } from "./models/index.js";
 import { ensureOneV1Schema } from "./services/onev1Schema.js";
 import { ensureDigdigSchema } from "./services/digdigSchema.js";
+import { ensureKrillionPartySchema } from "./services/krillionPartySchema.js";
 
 async function setupDatabase() {
   try {
@@ -12,6 +13,7 @@ async function setupDatabase() {
     // Tables without a model, created in raw SQL.
     await ensureOneV1Schema(sequelize);
     await ensureDigdigSchema(sequelize);
+    await ensureKrillionPartySchema(sequelize);
     console.log("✅ Database setup completed successfully!");
     process.exit(0);
   } catch (error) {
