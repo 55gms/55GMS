@@ -1,4 +1,5 @@
 import { sequelize } from "../models/index.js";
+import { RETENTION_JOBS, startRetentionSchedule } from "./retentionSchedule.js";
 
 export const MESSAGE_RETENTION_MS = 365 * 24 * 60 * 60 * 1000;
 export const MAX_MESSAGES_PER_CHAT = 200;
@@ -7,8 +8,8 @@ const SWEEP_INTERVAL_MS = 24 * 60 * 60 * 1000;
 const FIRST_SWEEP_DELAY_MS = 60 * 1000;
 const DEFAULT_BATCH_SIZE = 5000;
 
-async function runDelete(sql, replacements) {
-  const [, result] = await sequelize.query(sql, { replacements });
+async function runDelete(sql, replacements, transaction) {
+  const [, result] = await sequelize.query(sql, { replacements, transaction });
   return result?.rowCount || 0;
 }
 
@@ -16,12 +17,13 @@ export function retentionCutoff(now = new Date()) {
   return new Date(now.getTime() - MESSAGE_RETENTION_MS);
 }
 
-function deleteExpiredBatch(cutoff, batchSize) {
+function deleteExpiredBatch(cutoff, batchSize, transaction) {
   return runDelete(
     `DELETE FROM messages WHERE id IN (
        SELECT id FROM messages WHERE "createdAt" < :cutoff LIMIT :batchSize
      )`,
     { cutoff, batchSize },
+    transaction,
   );
 }
 
@@ -60,17 +62,21 @@ export function trimChatMessages(
 }
 
 export function startMessageRetention() {
-  const sweep = async () => {
-    try {
-      const deleted = await deleteExpiredMessages();
+  startRetentionSchedule(
+    RETENTION_JOBS.messages,
+    SWEEP_INTERVAL_MS,
+    FIRST_SWEEP_DELAY_MS,
+    (runBatch) =>
+      deleteExpiredMessages({
+        deleteBatch: (cutoff, batchSize) =>
+          runBatch((transaction) =>
+            deleteExpiredBatch(cutoff, batchSize, transaction),
+          ),
+      }),
+    (deleted) => {
       if (deleted > 0) {
         console.log(`🧹 Deleted ${deleted} chat messages older than 1 year.`);
       }
-    } catch (error) {
-      console.error("Error deleting expired chat messages:", error);
-    }
-  };
-
-  setTimeout(sweep, FIRST_SWEEP_DELAY_MS).unref();
-  setInterval(sweep, SWEEP_INTERVAL_MS).unref();
+    },
+  );
 }
