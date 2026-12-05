@@ -986,7 +986,6 @@ const BATCH = 5000;
 // Removes history past each account's limits: by age, then by count, so an
 // account that lost premium keeps the free amount. Current saves stay.
 async function deleteHistoryBatches(runBatch) {
-  const released = [];
   let total = 0;
   for (const sql of [
     `DELETE FROM game_save_versions WHERE id IN (
@@ -1022,11 +1021,13 @@ async function deleteHistoryBatches(runBatch) {
         ),
       );
       total += rows.length;
-      released.push(...rows.map((row) => row.blob_key).filter(Boolean));
+      // These rows have committed. Release their blobs before another batch
+      // or schedule finalization can fail and leave the keys behind.
+      await releaseBlobs(rows.map((row) => row.blob_key).filter(Boolean));
       if (rows.length < BATCH) break;
     }
   }
-  return { total, released };
+  return total;
 }
 
 export function startSaveRetention() {
@@ -1035,8 +1036,7 @@ export function startSaveRetention() {
     SWEEP_INTERVAL_MS,
     90 * 1000,
     deleteHistoryBatches,
-    async ({ total, released }) => {
-      await releaseBlobs(released);
+    (total) => {
       if (total) console.log(`[saves] removed ${total} old save versions`);
     },
   );
