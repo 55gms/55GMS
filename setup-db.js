@@ -2,6 +2,7 @@ import { initDatabase, sequelize } from "./models/index.js";
 import { ensureOneV1Schema } from "./services/onev1Schema.js";
 import { ensureDigdigSchema } from "./services/digdigSchema.js";
 import { ensureKrillionPartySchema } from "./services/krillionPartySchema.js";
+import { ensureRetentionSchedule } from "./services/retentionSchedule.js";
 
 async function setupDatabase() {
   try {
@@ -14,6 +15,7 @@ async function setupDatabase() {
     await ensureOneV1Schema(sequelize);
     await ensureDigdigSchema(sequelize);
     await ensureKrillionPartySchema(sequelize);
+    await ensureRetentionSchedule();
     console.log("✅ Database setup completed successfully!");
     process.exit(0);
   } catch (error) {

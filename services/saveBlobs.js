@@ -1,4 +1,5 @@
-import { gunzipSync, gzipSync } from "node:zlib";
+import { promisify } from "node:util";
+import { gunzipSync, gzip } from "node:zlib";
 
 // Where the bytes of a game save live. A save is gzipped and kept in its
 // Postgres row; one still larger than SAVE_INLINE_MAX_BYTES after
@@ -7,6 +8,26 @@ import { gunzipSync, gzipSync } from "node:zlib";
 // through the storage API with the zone's key, never through a pull zone.
 
 const INLINE_MAX = Number(process.env.SAVE_INLINE_MAX_BYTES) || 512 * 1024;
+const MAX_CONCURRENT_COMPRESSIONS = 2;
+const gzipAsync = promisify(gzip);
+const compressionWaiters = [];
+let activeCompressions = 0;
+
+async function compressSave(text) {
+  // Leave capacity in the shared libuv pool for files and HTTP compression.
+  if (activeCompressions < MAX_CONCURRENT_COMPRESSIONS) {
+    activeCompressions++;
+  } else {
+    await new Promise((resolve) => compressionWaiters.push(resolve));
+  }
+  try {
+    return await gzipAsync(text, { level: 6 });
+  } finally {
+    const next = compressionWaiters.shift();
+    if (next) next();
+    else activeCompressions--;
+  }
+}
 
 function bunny() {
   const zone = process.env.BUNNY_SAVES_ZONE;
@@ -48,7 +69,7 @@ async function request(method, key, body) {
 // { data, blobKey } for a save's text: the gzipped bytes for the row, or the
 // object storage key they were written to.
 export async function storeSaveText(uuid, hash, text) {
-  const compressed = gzipSync(Buffer.from(text, "utf8"), { level: 6 });
+  const compressed = await compressSave(text);
   if (compressed.length <= INLINE_MAX || !bunny()) {
     return { data: compressed, blobKey: null };
   }

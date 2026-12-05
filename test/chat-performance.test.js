@@ -87,7 +87,6 @@ test("user chat formatting keeps response shape from batched maps", () => {
         id: "chat-1",
         name: null,
         type: "direct",
-        messages: [lastMessage],
         members: [{ userUuid: "current-user" }, { userUuid: "other-user" }],
         lastActivity: new Date("2026-01-02T00:00:00.000Z"),
       },
@@ -98,7 +97,6 @@ test("user chat formatting keeps response shape from batched maps", () => {
         id: "chat-2",
         name: "Group",
         type: "group",
-        messages: [],
         members: [
           { userUuid: "current-user" },
           { userUuid: "member-a" },
@@ -128,8 +126,8 @@ test("user chat formatting keeps response shape from batched maps", () => {
       ["member-b", { isOnline: true }],
     ]),
     new Map([
-      ["chat-1", 2],
-      ["chat-2", 5],
+      ["chat-1", { lastMessage, unreadCount: 2 }],
+      ["chat-2", { lastMessage: null, unreadCount: 0 }],
     ]),
   );
 
@@ -139,10 +137,17 @@ test("user chat formatting keeps response shape from batched maps", () => {
       name: "Other",
       type: "direct",
       avatar: null,
+      premium: false,
       lastMessage,
       unreadCount: 2,
       members: [
-        { uuid: "other-user", username: "Other", avatar: null, isOnline: true },
+        {
+          uuid: "other-user",
+          username: "Other",
+          avatar: null,
+          premium: false,
+          isOnline: true,
+        },
       ],
       lastActivity: userChats[0].chat.lastActivity,
     },
@@ -151,19 +156,22 @@ test("user chat formatting keeps response shape from batched maps", () => {
       name: "Group",
       type: "group",
       avatar: null,
+      premium: false,
       lastMessage: null,
-      unreadCount: 5,
+      unreadCount: 0,
       members: [
         {
           uuid: "member-a",
           username: "Member A",
           avatar: null,
+          premium: false,
           isOnline: false,
         },
         {
           uuid: "member-b",
           username: "Member B",
           avatar: null,
+          premium: false,
           isOnline: true,
         },
       ],
