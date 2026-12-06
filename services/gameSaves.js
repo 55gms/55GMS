@@ -1,5 +1,6 @@
 import { createHash } from "node:crypto";
 import { sequelize } from "../models/index.js";
+import { RETENTION_JOBS, startRetentionSchedule } from "./retentionSchedule.js";
 import {
   DEFAULT_SLOT,
   GAME_ID_PATTERN,
@@ -179,9 +180,10 @@ async function query(sql, replacements, transaction) {
   return rows;
 }
 
-const SAVE_COLUMNS = `id, user_uuid, game_id, slot, revision, content_hash, format,
-  size, progress, device_id, origin, restore_barrier, client_modified_at,
-  last_synced_at, created_at, updated_at, data, blob_key`;
+const SAVE_META_COLUMNS = `game_id, slot, revision, content_hash, format, size,
+  progress, device_id, origin, client_modified_at, updated_at, last_synced_at`;
+const SAVE_COLUMNS = `id, user_uuid, ${SAVE_META_COLUMNS}, restore_barrier,
+  created_at, data, blob_key`;
 
 function lockCurrent(uuid, gameId, slot, transaction) {
   return query(
@@ -569,8 +571,7 @@ export async function backupCopy({
 
 export async function getManifest(uuid) {
   const rows = await query(
-    `SELECT game_id, slot, revision, content_hash, format, size, progress,
-            device_id, origin, client_modified_at, updated_at, last_synced_at
+    `SELECT ${SAVE_META_COLUMNS}
        FROM game_saves WHERE user_uuid = :uuid ORDER BY updated_at DESC`,
     { uuid },
   );
@@ -610,7 +611,7 @@ export async function getSave(uuid, gameId, slot = DEFAULT_SLOT) {
 
 export async function getSaveMeta(uuid, gameId, slot = DEFAULT_SLOT) {
   const rows = await query(
-    `SELECT ${SAVE_COLUMNS} FROM game_saves
+    `SELECT ${SAVE_META_COLUMNS} FROM game_saves
       WHERE user_uuid = :uuid AND game_id = :gameId AND slot = :slot`,
     { uuid, gameId, slot },
   );
@@ -807,10 +808,24 @@ const pairKey = (gameId, slot) => `${gameId}\u0000${slot}`;
 async function currentRows(uuid, pairs, full) {
   const found = new Map();
   if (!pairs.length) return found;
-  const rows = await query(
-    `SELECT ${full ? SAVE_COLUMNS : "game_id, slot, revision, content_hash, format, size, progress, device_id, origin, client_modified_at, updated_at, last_synced_at"}
-       FROM game_saves WHERE user_uuid = :uuid AND game_id IN (:gameIds)`,
-    { uuid, gameIds: [...new Set(pairs.map((pair) => pair.gameId))] },
+  const uniquePairs = [
+    ...new Map(
+      pairs.map((pair) => [pairKey(pair.gameId, pair.slot), pair]),
+    ).values(),
+  ];
+  const [rows] = await sequelize.query(
+    `SELECT ${full ? SAVE_COLUMNS : SAVE_META_COLUMNS}
+       FROM game_saves
+       JOIN unnest($gameIds::varchar[], $slots::varchar[]) AS requested(wanted_game, wanted_slot)
+         ON game_id = requested.wanted_game AND slot = requested.wanted_slot
+      WHERE user_uuid = $uuid`,
+    {
+      bind: {
+        uuid,
+        gameIds: uniquePairs.map(({ gameId }) => gameId),
+        slots: uniquePairs.map(({ slot }) => slot),
+      },
+    },
   );
   for (const row of rows) found.set(pairKey(row.game_id, row.slot), row);
   return found;
@@ -970,8 +985,7 @@ const BATCH = 5000;
 
 // Removes history past each account's limits: by age, then by count, so an
 // account that lost premium keeps the free amount. Current saves stay.
-export async function sweepHistory() {
-  const released = [];
+async function deleteHistoryBatches(runBatch) {
   let total = 0;
   for (const sql of [
     `DELETE FROM game_save_versions WHERE id IN (
@@ -993,32 +1007,37 @@ export async function sweepHistory() {
      RETURNING blob_key`,
   ]) {
     for (;;) {
-      const rows = await query(sql, {
-        premiumDays: LIMITS.premium.historyDays,
-        freeDays: LIMITS.free.historyDays,
-        premiumVersions: LIMITS.premium.versions,
-        freeVersions: LIMITS.free.versions,
-        batch: BATCH,
-      });
+      const rows = await runBatch((transaction) =>
+        query(
+          sql,
+          {
+            premiumDays: LIMITS.premium.historyDays,
+            freeDays: LIMITS.free.historyDays,
+            premiumVersions: LIMITS.premium.versions,
+            freeVersions: LIMITS.free.versions,
+            batch: BATCH,
+          },
+          transaction,
+        ),
+      );
       total += rows.length;
-      released.push(...rows.map((row) => row.blob_key).filter(Boolean));
+      // These rows have committed. Release their blobs before another batch
+      // or schedule finalization can fail and leave the keys behind.
+      await releaseBlobs(rows.map((row) => row.blob_key).filter(Boolean));
       if (rows.length < BATCH) break;
     }
   }
-  await releaseBlobs(released);
   return total;
 }
 
 export function startSaveRetention() {
-  const run = () =>
-    sweepHistory()
-      .then(
-        (count) =>
-          count && console.log(`[saves] removed ${count} old save versions`),
-      )
-      .catch((error) =>
-        console.error("[saves] history sweep failed:", error.message),
-      );
-  setTimeout(run, 90 * 1000).unref?.();
-  setInterval(run, SWEEP_INTERVAL_MS).unref?.();
+  startRetentionSchedule(
+    RETENTION_JOBS.saveHistory,
+    SWEEP_INTERVAL_MS,
+    90 * 1000,
+    deleteHistoryBatches,
+    (total) => {
+      if (total) console.log(`[saves] removed ${total} old save versions`);
+    },
+  );
 }

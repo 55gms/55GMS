@@ -1,5 +1,5 @@
 import express from "express";
-import { Op } from "sequelize";
+import { Op, QueryTypes } from "sequelize";
 import DOMPurify from "isomorphic-dompurify";
 import userCache from "../utils/userCache.js";
 import blockingCache from "../utils/blockingCache.js";
@@ -131,13 +131,6 @@ router.get("/user-chats", authenticateUser, async (req, res) => {
           as: "chat",
           include: [
             {
-              model: Message,
-              as: "messages",
-              limit: 1,
-              order: [["createdAt", "DESC"]],
-              required: false,
-            },
-            {
               model: ChatMember,
               as: "members",
               attributes: ["userUuid"],
@@ -152,10 +145,10 @@ router.get("/user-chats", authenticateUser, async (req, res) => {
       userChats,
       req.userUuid,
     );
-    const [userMap, statusMap, unreadCountMap] = await Promise.all([
+    const [userMap, statusMap, messageMap] = await Promise.all([
       getUsersByUuidMap(visibleMemberUuids),
       getStatusesByUuidMap(visibleMemberUuids),
-      getUnreadCountsByChatMap(userChats, req.userUuid),
+      getChatMessageMap(userChats, req.userUuid),
     ]);
 
     const chatsWithUsernames = formatUserChats(
@@ -163,7 +156,7 @@ router.get("/user-chats", authenticateUser, async (req, res) => {
       req.userUuid,
       userMap,
       statusMap,
-      unreadCountMap,
+      messageMap,
     );
 
     res.json(chatsWithUsernames);
@@ -1026,29 +1019,48 @@ async function getStatusesByUuidMap(uuids) {
   return new Map(statuses.map((status) => [status.userUuid, status]));
 }
 
-async function getUnreadCountsByChatMap(userChats, userUuid) {
+export async function getChatMessageMap(userChats, userUuid) {
   if (userChats.length === 0) {
     return new Map();
   }
 
-  const unreadClauses = userChats.map((chatMember) => ({
-    chatId: chatMember.chat.id,
-    senderUuid: { [Op.ne]: userUuid },
-    createdAt: { [Op.gt]: chatMember.lastReadAt || new Date(0) },
-  }));
-
-  const unreadRows = await Message.findAll({
-    attributes: [
-      "chatId",
-      [sequelize.fn("COUNT", sequelize.col("id")), "unreadCount"],
-    ],
-    where: { [Op.or]: unreadClauses },
-    group: ["chatId"],
-    raw: true,
-  });
-
+  // Both lookups use the existing (chatId, createdAt) index. Passing chat
+  // IDs and read times as rows keeps the SQL the same size for any chat list.
+  const rows = await sequelize.query(
+    `SELECT requested.chat_id AS "requestedChatId", latest.*, unread.count AS "unreadCount"
+       FROM unnest($chatIds::uuid[], $lastReads::timestamptz[]) AS requested(chat_id, last_read)
+       LEFT JOIN LATERAL (
+         SELECT m.id, m."chatId", m."senderUuid", m."senderUsername", m.content,
+                m."isEdited", m."editedAt", m."isSystem", m."createdAt", m."updatedAt"
+           FROM messages m
+          WHERE m."chatId" = requested.chat_id
+          ORDER BY m."createdAt" DESC LIMIT 1
+       ) AS latest ON true
+       CROSS JOIN LATERAL (
+         SELECT count(*) FROM messages m
+          WHERE m."chatId" = requested.chat_id
+            AND m."createdAt" > requested.last_read
+            AND m."senderUuid" <> $userUuid
+       ) AS unread`,
+    {
+      bind: {
+        chatIds: userChats.map(({ chat }) => chat.id),
+        lastReads: userChats.map(({ lastReadAt }) =>
+          (lastReadAt || new Date(0)).toISOString(),
+        ),
+        userUuid,
+      },
+      type: QueryTypes.SELECT,
+    },
+  );
   return new Map(
-    unreadRows.map((row) => [row.chatId, Number(row.unreadCount) || 0]),
+    rows.map(({ requestedChatId, unreadCount, ...message }) => [
+      requestedChatId,
+      {
+        lastMessage: message.id ? message : null,
+        unreadCount: Number(unreadCount),
+      },
+    ]),
   );
 }
 
@@ -1057,7 +1069,7 @@ export function formatUserChats(
   userUuid,
   userMap = new Map(),
   statusMap = new Map(),
-  unreadCountMap = new Map(),
+  messageMap = new Map(),
 ) {
   return userChats.map((chatMember) => {
     const chat = chatMember.chat;
@@ -1084,14 +1096,15 @@ export function formatUserChats(
       chatName = members[0]?.username || "Unknown User";
     }
 
+    const messages = messageMap.get(chat.id);
     return {
       id: chat.id,
       name: chatName,
       type: chat.type,
       avatar: chat.type === "direct" ? members[0]?.avatar || null : null,
       premium: chat.type === "direct" && Boolean(members[0]?.premium),
-      lastMessage: chat.messages?.[0] || null,
-      unreadCount: unreadCountMap.get(chat.id) || 0,
+      lastMessage: messages?.lastMessage ?? null,
+      unreadCount: messages?.unreadCount ?? 0,
       members,
       lastActivity: chat.lastActivity,
     };

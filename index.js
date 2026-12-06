@@ -125,7 +125,11 @@ try {
     });
 
     await Promise.all([redisPubClient.connect(), redisSubClient.connect()]);
-    io.adapter(createAdapter(redisPubClient, redisSubClient));
+    io.adapter(
+      createAdapter(redisPubClient, redisSubClient, {
+        publishOnSpecificResponseChannel: true,
+      }),
+    );
     console.log("✅ Socket.IO Redis adapter connected.");
   }
 
@@ -442,33 +446,35 @@ try {
           raw: true,
         });
 
-        await Promise.all(
-          chatMembers
-            .filter((member) => member.userUuid !== senderUuid)
-            .map(async (member) => {
-              const userSockets = await io
-                .in(`user_${member.userUuid}`)
-                .fetchSockets();
+        const recipientRooms = chatMembers
+          .filter((member) => member.userUuid !== senderUuid)
+          .map((member) => `user_${member.userUuid}`);
+        if (!recipientRooms.length) return;
 
-              const isCurrentlyViewing = userSockets.some(
-                (userSocket) =>
-                  String(userSocket.data.activeChat) === String(chatId),
-              );
-
-              if (!isCurrentlyViewing) {
-                socket
-                  .to(`user_${member.userUuid}`)
-                  .emit("new_message_notification", {
-                    chatId,
-                    content,
-                    senderUuid,
-                    senderUsername: finalSenderUsername,
-                    timestamp: new Date(),
-                    isSystem: isSystem || false,
-                  });
-              }
-            }),
+        // A user viewing this chat in any tab suppresses notifications in
+        // all of their tabs. Fetch the room union across workers in one call.
+        const recipientSockets = await io.in(recipientRooms).fetchSockets();
+        const viewingRooms = new Set(
+          recipientSockets
+            .filter(
+              (recipient) =>
+                String(recipient.data.activeChat) === String(chatId),
+            )
+            .map((recipient) => `user_${recipient.data.userUuid}`),
         );
+        const notifyRooms = recipientRooms.filter(
+          (room) => !viewingRooms.has(room),
+        );
+        if (notifyRooms.length) {
+          socket.to(notifyRooms).emit("new_message_notification", {
+            chatId,
+            content,
+            senderUuid,
+            senderUsername: finalSenderUsername,
+            timestamp: new Date(),
+            isSystem: isSystem || false,
+          });
+        }
       } catch (error) {
         console.error("Error handling message:", error);
         socket.emit("error", "Failed to send message");
