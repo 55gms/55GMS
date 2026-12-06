@@ -49,6 +49,6 @@
     "html-minifier-terser": "^7.2.0",
     "javascript-obfuscator": "^4.2.2",
     "playwright-core": "^1.63.0",
-    "terser": "^5.51.2"
+    "terser": "^5.51.4"
   }
 }
