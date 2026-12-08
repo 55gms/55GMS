@@ -93,6 +93,8 @@
       }
     }, false);
 
+    var syncSaves = null;
+    var savesReady = false;
     var Module = {
       arguments: ["./game.love"],
       INITIAL_MEMORY: 256000000,
@@ -114,6 +116,7 @@
         if (text) {
           drawLoadingText(text);
         } else if (Module.remainingDependencies === 0) {
+          savesReady = true;
           document.getElementById('loadingCanvas').style.display = 'none';
           document.getElementById('canvas').style.visibility = 'visible';
           GameLoader.finish();
@@ -138,14 +141,27 @@
     };
 
     var applicationLoad = function (e) {
-      Love(Module);
+      var addListener = window.addEventListener;
+      window.addEventListener = function (type, listener, options) {
+        if (type === "beforeunload" && typeof listener === "function" && !options) {
+          syncSaves = listener;
+        }
+        return addListener.apply(this, arguments);
+      };
+      try {
+        Love(Module);
+      } finally {
+        window.addEventListener = addListener;
+      }
     }
 
     // The engine only writes saves to IndexedDB from its beforeunload
-    // handler, which browsers cut short, most of all inside a frame. Run that
-    // handler while the page is still alive so progress is already stored.
+    // handler, which browsers cut short, most of all inside a frame. Call
+    // that handler directly instead of dispatching a synthetic beforeunload
+    // event, which would also trigger SDL's beforeunload quit callback and
+    // freeze the game.
     function persistSaves() {
-      window.dispatchEvent(new Event("beforeunload"));
+      if (savesReady && syncSaves) syncSaves();
     }
     setInterval(persistSaves, 15000);
     window.addEventListener("pagehide", persistSaves);
