@@ -1,0 +1,3806 @@
+{
+  "patches": [
+    {
+      "text": "Name an NBA team",
+      "aliases": {
+        "Atlanta Hawks": ["Hawks", "ATL"],
+        "Boston Celtics": ["Celtics", "Celts"],
+        "Brooklyn Nets": ["Nets"],
+        "Charlotte Hornets": ["Hornets"],
+        "Charlotte Bobcats": ["Bobcats"],
+        "Chicago Bulls": ["Bulls"],
+        "Cleveland Cavaliers": ["Cavaliers", "Cavs"],
+        "Dallas Mavericks": ["Mavericks", "Mavs"],
+        "Denver Nuggets": ["Nuggets", "Nugs"],
+        "Detroit Pistons": ["Pistons"],
+        "Golden State Warriors": ["Warriors", "Dubs", "GSW"],
+        "Houston Rockets": ["Rockets"],
+        "Indiana Pacers": ["Pacers"],
+        "Los Angeles Clippers": [
+          "Clippers",
+          "LA Clippers",
+          "L.A. Clippers",
+          "Clips"
+        ],
+        "Los Angeles Lakers": ["Lakers", "LA Lakers", "L.A. Lakers"],
+        "Memphis Grizzlies": ["Grizzlies", "Grizz"],
+        "Miami Heat": ["Heat"],
+        "Milwaukee Bucks": ["Bucks"],
+        "Minnesota Timberwolves": [
+          "Timberwolves",
+          "Wolves",
+          "T-Wolves",
+          "TWolves"
+        ],
+        "New Jersey Nets": ["NJ Nets"],
+        "New Orleans Pelicans": ["Pelicans", "Pels"],
+        "New York Knicks": ["Knicks", "NY Knicks", "Knickerbockers"],
+        "Oklahoma City Thunder": ["Thunder", "OKC", "OKC Thunder"],
+        "Orlando Magic": ["Magic"],
+        "Philadelphia 76ers": ["76ers", "Sixers", "Philly 76ers"],
+        "Phoenix Suns": ["Suns"],
+        "Portland Trail Blazers": ["Trail Blazers", "Blazers"],
+        "Sacramento Kings": ["Kings"],
+        "San Antonio Spurs": ["Spurs"],
+        "Seattle SuperSonics": ["SuperSonics", "Sonics"],
+        "Toronto Raptors": ["Raptors", "Raps"],
+        "Utah Jazz": ["Jazz"],
+        "Vancouver Grizzlies": ["Vancouver"],
+        "Washington Bullets": ["Bullets"],
+        "Washington Wizards": ["Wizards", "Wiz"]
+      }
+    },
+    {
+      "text": "Name a Los Angeles Lakers player (2020-2026)",
+      "aliases": {
+        "LeBron James": ["LeBron", "King James", "Bron"],
+        "Luka Dončić": ["Luka", "Luka Doncic", "Doncic"],
+        "Anthony Davis": ["AD", "A.D."],
+        "Austin Reaves": ["Reaves", "AR15", "AR-15"],
+        "Russell Westbrook": ["Westbrook", "Russ", "Brodie"],
+        "Dwight Howard": ["Dwight", "Superman"],
+        "Bronny James": ["Bronny"],
+        "Carmelo Anthony": ["Carmelo", "Melo"],
+        "D'Angelo Russell": ["DLo", "D-Lo", "D'Lo", "Dangelo Russell"],
+        "Alex Caruso": ["Caruso", "Bald Mamba"],
+        "Kentavious Caldwell-Pope": ["KCP", "Caldwell-Pope"],
+        "Kyle Kuzma": ["Kuzma", "Kuz"],
+        "Rajon Rondo": ["Rondo"],
+        "Rui Hachimura": ["Rui", "Hachimura"],
+        "Jarred Vanderbilt": ["Vando", "Vanderbilt"],
+        "Dennis Schröder": ["Dennis Schroder", "Schroder"],
+        "Patrick Beverley": ["Pat Bev", "Beverley"],
+        "Malik Monk": ["Monk"],
+        "Danny Green": ["Green"],
+        "Marcus Smart": ["Smart"],
+        "Deandre Ayton": ["Ayton"],
+        "Dalton Knecht": ["Knecht"],
+        "Gabe Vincent": ["Vincent"],
+        "Jaxson Hayes": ["Hayes"],
+        "Max Christie": ["Christie"],
+        "Talen Horton-Tucker": ["THT", "Horton-Tucker"],
+        "J.R. Smith": ["JR Smith"],
+        "JaVale McGee": ["JaVale", "McGee"],
+        "Marc Gasol": ["Gasol"],
+        "Andre Drummond": ["Drummond"],
+        "Montrezl Harrell": ["Harrell", "Trez"],
+        "Isaiah Thomas": ["IT"],
+        "Dorian Finney-Smith": ["DFS", "Finney-Smith"],
+        "Lonnie Walker IV": ["Lonnie Walker"],
+        "Mo Bamba": ["Bamba"],
+        "Spencer Dinwiddie": ["Dinwiddie"],
+        "Christian Wood": ["Wood"],
+        "Cam Reddish": ["Reddish"],
+        "Taurean Prince": ["Prince"],
+        "Avery Bradley": ["Bradley"],
+        "Trevor Ariza": ["Ariza"],
+        "DeAndre Jordan": ["DJ"],
+        "Tristan Thompson": ["Thompson"],
+        "Markieff Morris": ["Morris"],
+        "Malik Beasley": ["Beasley"],
+        "Mac McClung": ["McClung"],
+        "Darren Collison": ["Collison"]
+      }
+    },
+    {
+      "text": "Name a pitch a baseball pitcher can throw",
+      "aliases": {
+        "Fastball": ["Heater", "Gas"],
+        "Four-seam fastball": [
+          "4-seam fastball",
+          "Four-seamer",
+          "4-seamer",
+          "Four seam"
+        ],
+        "Two-seam fastball": [
+          "2-seam fastball",
+          "Two-seamer",
+          "2-seamer",
+          "Two seam"
+        ],
+        "Curveball": ["Curve", "12-6 curveball", "12-6 curve", "Hook"],
+        "Changeup": ["Change", "Change-up"],
+        "Circle change": ["Circle changeup"],
+        "Cutter": ["Cut fastball"],
+        "Splitter": ["Split-finger fastball", "Split-finger", "Split"],
+        "Sinker": ["Sinking fastball"],
+        "Knuckleball": ["Knuckler", "Flutterball"],
+        "Knuckle curve": ["Knuckle-curve"],
+        "Screwball": ["Scroogie"],
+        "Sweeper": ["Sweeping slider"],
+        "Eephus": ["Eephus pitch"],
+        "Spitball": ["Spitter"],
+        "Forkball": ["Fork"],
+        "Palmball": ["Palm ball"],
+        "Vulcan changeup": ["Vulcan change", "Vulcan"]
+      },
+      "add": [
+        {
+          "answer": "Rising fastball",
+          "tier": "rare",
+          "aliases": ["Riser"]
+        },
+        {
+          "answer": "Submarine pitch",
+          "tier": "deepcut",
+          "aliases": ["Submarine"]
+        }
+      ]
+    },
+    {
+      "text": "Name a sports trophy",
+      "aliases": {
+        "Lombardi Trophy": [
+          "Vince Lombardi Trophy",
+          "Super Bowl Trophy",
+          "Lombardi"
+        ],
+        "Stanley Cup": ["Lord Stanley's Cup"],
+        "World Cup Trophy": ["FIFA World Cup Trophy", "World Cup"],
+        "Heisman Trophy": ["Heisman"],
+        "Larry O'Brien Trophy": [
+          "Larry O'Brien Championship Trophy",
+          "NBA Championship Trophy",
+          "Larry O'Brien",
+          "NBA Trophy"
+        ],
+        "Commissioner's Trophy": ["World Series Trophy"],
+        "Champions League Trophy": ["UEFA Champions League Trophy", "Big Ears"],
+        "Claret Jug": ["Open Championship Trophy", "The Open Trophy"],
+        "Wanamaker Trophy": ["PGA Championship Trophy"],
+        "Webb Ellis Cup": ["Rugby World Cup Trophy"],
+        "Cy Young Award": ["Cy Young"],
+        "Olympic Gold Medal": ["Gold Medal"],
+        "Ballon d'Or": ["Ballon dor", "Golden Ball"],
+        "College Football Playoff National Championship Trophy": ["CFP Trophy"],
+        "Green Jacket": ["Masters Green Jacket"],
+        "Conn Smythe Trophy": ["Conn Smythe"],
+        "Hart Trophy": ["Hart Memorial Trophy"],
+        "Premier League Trophy": ["EPL Trophy"],
+        "America's Cup": ["Auld Mug"]
+      },
+      "add": [
+        {
+          "answer": "Bill Russell NBA Finals MVP Award",
+          "tier": "rare",
+          "aliases": ["Finals MVP Trophy", "Bill Russell Trophy"]
+        },
+        {
+          "answer": "Borg-Warner Trophy",
+          "tier": "rare",
+          "aliases": ["Indy 500 Trophy"],
+          "quip": "Every Indianapolis 500 winner's face is sculpted onto it in silver."
+        },
+        {
+          "answer": "Calder Cup",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Calder Memorial Trophy",
+          "tier": "deepcut",
+          "aliases": ["Calder Trophy"]
+        },
+        {
+          "answer": "Vezina Trophy",
+          "tier": "rare",
+          "aliases": ["Vezina"]
+        },
+        {
+          "answer": "Norris Trophy",
+          "tier": "rare",
+          "aliases": ["James Norris Memorial Trophy"]
+        },
+        {
+          "answer": "Art Ross Trophy",
+          "tier": "rare"
+        },
+        {
+          "answer": "Presidents' Trophy",
+          "tier": "rare"
+        },
+        {
+          "answer": "Naismith Trophy",
+          "tier": "rare",
+          "aliases": ["Naismith Award"]
+        },
+        {
+          "answer": "Hobey Baker Award",
+          "tier": "deepcut",
+          "aliases": ["Hobey Baker"]
+        },
+        {
+          "answer": "Harley J. Earl Trophy",
+          "tier": "deepcut",
+          "aliases": ["Daytona 500 Trophy"]
+        }
+      ]
+    },
+    {
+      "text": "Name a tennis player who has held the ATP or WTA No. 1 singles ranking (through 2025)",
+      "aliases": {
+        "Novak Djokovic": ["Djokovic", "Nole"],
+        "Rafael Nadal": ["Nadal", "Rafa"],
+        "Roger Federer": ["Federer", "Fed"],
+        "Serena Williams": ["Serena"],
+        "Venus Williams": ["Venus"],
+        "Andre Agassi": ["Agassi"],
+        "Andy Murray": ["Murray"],
+        "Andy Roddick": ["Roddick"],
+        "Aryna Sabalenka": ["Sabalenka"],
+        "Ash Barty": ["Ashleigh Barty", "Barty"],
+        "Björn Borg": ["Bjorn Borg", "Borg"],
+        "Boris Becker": ["Becker"],
+        "Carlos Alcaraz": ["Alcaraz"],
+        "Chris Evert": ["Evert"],
+        "Daniil Medvedev": ["Medvedev"],
+        "Iga Świątek": ["Iga Swiatek", "Swiatek"],
+        "Ivan Lendl": ["Lendl"],
+        "Jannik Sinner": ["Sinner"],
+        "Jimmy Connors": ["Connors"],
+        "John McEnroe": ["McEnroe"],
+        "Justine Henin": ["Henin"],
+        "Kim Clijsters": ["Clijsters"],
+        "Lleyton Hewitt": ["Hewitt"],
+        "Maria Sharapova": ["Sharapova"],
+        "Martina Hingis": ["Hingis"],
+        "Martina Navratilova": ["Navratilova"],
+        "Monica Seles": ["Seles"],
+        "Naomi Osaka": ["Osaka"],
+        "Pete Sampras": ["Sampras"],
+        "Stefan Edberg": ["Edberg"],
+        "Steffi Graf": ["Graf"],
+        "Amélie Mauresmo": ["Amelie Mauresmo", "Mauresmo"],
+        "Ana Ivanovic": ["Ivanovic"],
+        "Angelique Kerber": ["Kerber"],
+        "Arantxa Sánchez Vicario": [
+          "Arantxa Sanchez Vicario",
+          "Sanchez Vicario"
+        ],
+        "Carlos Moyá": ["Carlos Moya", "Moya"],
+        "Caroline Wozniacki": ["Wozniacki"],
+        "Dinara Safina": ["Safina"],
+        "Evonne Goolagong": ["Evonne Goolagong Cawley", "Goolagong"],
+        "Garbiñe Muguruza": ["Garbine Muguruza", "Muguruza"],
+        "Gustavo Kuerten": ["Kuerten", "Guga"],
+        "Ilie Năstase": ["Ilie Nastase", "Nastase"],
+        "Jennifer Capriati": ["Capriati"],
+        "Jim Courier": ["Courier"],
+        "Juan Carlos Ferrero": ["Ferrero"],
+        "Karolína Plíšková": ["Karolina Pliskova", "Pliskova"],
+        "Lindsay Davenport": ["Davenport"],
+        "Marat Safin": ["Safin"],
+        "Mats Wilander": ["Wilander"],
+        "Patrick Rafter": ["Pat Rafter", "Rafter"],
+        "Simona Halep": ["Halep"],
+        "Tracy Austin": ["Austin"],
+        "Victoria Azarenka": ["Azarenka"],
+        "Jelena Janković": ["Jelena Jankovic", "Jankovic"],
+        "John Newcombe": ["Newcombe"],
+        "Thomas Muster": ["Muster"],
+        "Yevgeny Kafelnikov": ["Kafelnikov"],
+        "Marcelo Ríos": ["Marcelo Rios", "Rios"]
+      }
+    },
+    {
+      "text": "Name a sport contested at the Winter Olympics",
+      "aliases": {
+        "Bobsled": ["Bobsleigh", "Bobsledding"],
+        "Ice hockey": ["Hockey"],
+        "Figure skating": ["Ice skating"],
+        "Cross-country skiing": ["Cross country", "XC skiing"],
+        "Short track speed skating": ["Short track"],
+        "Alpine skiing": ["Downhill skiing"],
+        "Ski mountaineering": ["Skimo"],
+        "Super-G": ["Super G", "Super giant slalom"],
+        "Freestyle skiing": ["Moguls", "Aerials"]
+      },
+      "add": [
+        {
+          "answer": "Giant slalom",
+          "tier": "rare",
+          "aliases": ["GS"]
+        },
+        {
+          "answer": "Moguls",
+          "tier": "rare"
+        },
+        {
+          "answer": "Aerials",
+          "tier": "rare"
+        }
+      ]
+    },
+    {
+      "text": "Name a country that has won the men's soccer World Cup",
+      "aliases": {
+        "Germany": ["West Germany"],
+        "Brazil": ["Brasil"],
+        "Spain": ["Espana"]
+      }
+    },
+    {
+      "text": "Name a country in Africa",
+      "aliases": {
+        "Cabo Verde": ["Cape Verde"],
+        "Ivory Coast": ["Cote d'Ivoire", "Côte d'Ivoire"],
+        "Côte d'Ivoire": ["Ivory Coast", "Cote d'Ivoire"],
+        "Democratic Republic of the Congo": [
+          "DR Congo",
+          "DRC",
+          "Congo-Kinshasa",
+          "Zaire"
+        ],
+        "DR Congo": [
+          "Democratic Republic of the Congo",
+          "DRC",
+          "Congo-Kinshasa",
+          "Zaire"
+        ],
+        "Republic of the Congo": ["Congo", "Congo-Brazzaville"],
+        "Eswatini": ["Swaziland"],
+        "São Tomé and Príncipe": ["Sao Tome and Principe", "Sao Tome"],
+        "Central African Republic": ["CAR"],
+        "South Africa": ["RSA"],
+        "The Gambia": ["Gambia"],
+        "Gambia": ["The Gambia"],
+        "Guinea-Bissau": ["Guinea Bissau"]
+      }
+    },
+    {
+      "text": "Name a national capital that is not its country’s largest city",
+      "aliases": {
+        "Washington, D.C.": ["Washington", "Washington DC", "D.C.", "DC"],
+        "Sri Jayewardenepura Kotte": ["Kotte", "Sri Jayawardenepura Kotte"],
+        "New Delhi": ["Delhi"],
+        "Astana": ["Nur-Sultan", "Nursultan"],
+        "Naypyidaw": ["Nay Pyi Taw", "Naypyitaw"],
+        "The Hague": ["Den Haag"],
+        "Brasilia": ["Brasília"]
+      }
+    },
+    {
+      "text": "Name a desert",
+      "aliases": {
+        "Sahara": ["Sahara Desert"],
+        "Gobi": ["Gobi Desert"],
+        "Mojave": ["Mojave Desert"],
+        "Kalahari": ["Kalahari Desert"],
+        "Atacama": ["Atacama Desert"],
+        "Namib": ["Namib Desert"],
+        "Negev": ["Negev Desert"],
+        "Taklamakan": ["Taklamakan Desert"],
+        "Antarctic Desert": ["Antarctica", "Antarctic"],
+        "Arctic Desert": ["Arctic"],
+        "Arabian Desert": ["Arabian"],
+        "Chihuahuan Desert": ["Chihuahuan"],
+        "Patagonian Desert": ["Patagonia", "Patagonian"],
+        "Thar Desert": ["Thar", "Great Indian Desert"],
+        "Karakum Desert": ["Karakum"],
+        "Kyzylkum Desert": ["Kyzylkum"],
+        "Great Victoria Desert": ["Great Victoria"],
+        "Great Sandy Desert": ["Great Sandy"],
+        "Simpson Desert": ["Simpson"],
+        "Syrian Desert": ["Syrian"],
+        "Sinai Desert": ["Sinai"],
+        "Libyan Desert": ["Libyan"],
+        "Nubian Desert": ["Nubian"],
+        "Sonoran Desert": ["Sonoran"]
+      },
+      "add": [
+        {
+          "answer": "Rub' al Khali",
+          "tier": "rare",
+          "aliases": ["Empty Quarter", "Rub al Khali"],
+          "quip": "The largest continuous sand desert on Earth spans four Arabian countries."
+        },
+        {
+          "answer": "Dasht-e Kavir",
+          "tier": "deepcut",
+          "aliases": ["Great Salt Desert", "Kavir Desert"]
+        },
+        {
+          "answer": "Baja California Desert",
+          "tier": "deepcut",
+          "aliases": ["Baja Desert"]
+        },
+        {
+          "answer": "Aralkum Desert",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Carcross Desert",
+          "tier": "deepcut",
+          "quip": "Yukon's one-square-mile sand dunes are often jokingly called the world's smallest desert."
+        }
+      ]
+    },
+    {
+      "text": "Name a country whose flag includes at least one star",
+      "aliases": {
+        "United States": [
+          "USA",
+          "US",
+          "U.S.",
+          "U.S.A.",
+          "America",
+          "United States of America"
+        ],
+        "China": ["PRC", "People's Republic of China"],
+        "DR Congo": ["DRC", "Democratic Republic of the Congo", "Congo"],
+        "Cape Verde": ["Cabo Verde"],
+        "Bosnia and Herzegovina": ["Bosnia"],
+        "New Zealand": ["NZ", "Aotearoa"],
+        "North Korea": ["DPRK"],
+        "Papua New Guinea": ["PNG"],
+        "Turkey": ["Turkiye", "Türkiye"],
+        "Myanmar": ["Burma"],
+        "Timor-Leste": ["East Timor"],
+        "São Tomé and Príncipe": ["Sao Tome and Principe", "Sao Tome"],
+        "Sao Tome and Principe": ["Sao Tome"],
+        "Saint Kitts and Nevis": [
+          "St. Kitts and Nevis",
+          "St Kitts",
+          "Saint Kitts"
+        ],
+        "Central African Republic": ["CAR"],
+        "Australia": ["Aus", "Oz"],
+        "Micronesia": ["Federated States of Micronesia"]
+      }
+    },
+    {
+      "text": "Name a country whose English name contains J, K, or V",
+      "aliases": {
+        "United Kingdom": ["UK", "U.K.", "Britain", "Great Britain"],
+        "Czech Republic": ["Czechia"],
+        "Ivory Coast": ["Cote d'Ivoire"],
+        "Cape Verde": ["Cabo Verde"],
+        "Bosnia and Herzegovina": ["Bosnia"],
+        "Saint Kitts and Nevis": [
+          "St Kitts",
+          "St. Kitts and Nevis",
+          "Saint Kitts"
+        ],
+        "Saint Vincent and the Grenadines": [
+          "St Vincent",
+          "St. Vincent and the Grenadines",
+          "Saint Vincent"
+        ],
+        "North Korea": ["DPRK"],
+        "South Korea": ["Korea", "ROK"],
+        "Turkiye": ["Turkey"],
+        "Vatican City": ["Vatican", "Holy See"],
+        "Vietnam": ["Viet Nam"]
+      }
+    },
+    {
+      "text": "Name an island country",
+      "aliases": {
+        "United Kingdom": ["UK", "U.K.", "Britain", "Great Britain"],
+        "Cabo Verde": ["Cape Verde"],
+        "Sao Tome and Principe": ["São Tomé and Príncipe", "Sao Tome"],
+        "New Zealand": ["NZ", "Aotearoa"],
+        "Papua New Guinea": ["PNG"],
+        "Dominican Republic": ["DR"],
+        "Timor-Leste": ["East Timor"],
+        "Antigua and Barbuda": ["Antigua"],
+        "Saint Kitts and Nevis": [
+          "St Kitts",
+          "St. Kitts and Nevis",
+          "Saint Kitts"
+        ],
+        "Saint Lucia": ["St Lucia", "St. Lucia"],
+        "Saint Vincent and the Grenadines": [
+          "St Vincent",
+          "St. Vincent and the Grenadines",
+          "Saint Vincent"
+        ],
+        "Trinidad and Tobago": ["Trinidad"],
+        "Taiwan": ["Republic of China"],
+        "Australia": ["Aus", "Oz"],
+        "The Bahamas": ["Bahamas"],
+        "Bahamas": ["The Bahamas"],
+        "Micronesia": ["Federated States of Micronesia"]
+      }
+    },
+    {
+      "text": "Name a country that shares a land border with Germany",
+      "aliases": {
+        "Czechia": ["Czech Republic"],
+        "Netherlands": ["Holland", "The Netherlands"],
+        "Switzerland": ["Swiss"]
+      }
+    },
+    {
+      "text": "Name a country with a coastline",
+      "aliases": {
+        "United States": [
+          "USA",
+          "US",
+          "U.S.",
+          "U.S.A.",
+          "America",
+          "United States of America"
+        ],
+        "United Kingdom": ["UK", "U.K.", "Britain", "Great Britain"],
+        "United Arab Emirates": ["UAE"],
+        "China": ["PRC", "People's Republic of China"],
+        "Russia": ["Russian Federation"],
+        "South Korea": ["Korea", "ROK"],
+        "North Korea": ["DPRK"],
+        "Netherlands": ["Holland", "The Netherlands"],
+        "Turkey": ["Turkiye", "Türkiye"],
+        "Myanmar": ["Burma"],
+        "Ivory Coast": ["Cote d'Ivoire", "Côte d'Ivoire"],
+        "Cabo Verde": ["Cape Verde"],
+        "Cape Verde": ["Cabo Verde"],
+        "DR Congo": ["DRC", "Democratic Republic of the Congo"],
+        "Democratic Republic of the Congo": ["DR Congo", "DRC"],
+        "Republic of the Congo": ["Congo"],
+        "Bosnia and Herzegovina": ["Bosnia"],
+        "New Zealand": ["NZ", "Aotearoa"],
+        "Australia": ["Aus", "Oz"],
+        "South Africa": ["RSA"],
+        "Papua New Guinea": ["PNG"],
+        "Dominican Republic": ["DR"],
+        "Timor-Leste": ["East Timor"],
+        "Antigua and Barbuda": ["Antigua"],
+        "Trinidad and Tobago": ["Trinidad"],
+        "Saint Lucia": ["St Lucia", "St. Lucia"],
+        "Saint Kitts and Nevis": ["St Kitts", "St. Kitts and Nevis"],
+        "Saint Vincent and the Grenadines": [
+          "St Vincent",
+          "St. Vincent and the Grenadines"
+        ],
+        "São Tomé and Príncipe": ["Sao Tome and Principe", "Sao Tome"],
+        "Sao Tome and Principe": ["Sao Tome"],
+        "Taiwan": ["Republic of China"],
+        "Vietnam": ["Viet Nam"]
+      }
+    },
+    {
+      "text": "Name a Pixar feature film",
+      "aliases": {
+        "Monsters, Inc.": ["Monsters Inc", "Monster Inc"],
+        "Monsters University": ["Monsters U"],
+        "The Incredibles": ["Incredibles", "Incredibles 1"],
+        "A Bug's Life": ["Bugs Life", "Bug's Life"],
+        "WALL-E": ["Walle", "Wall E"],
+        "The Good Dinosaur": ["Good Dinosaur"],
+        "Toy Story": ["Toy Story 1"],
+        "Cars": ["Cars 1"],
+        "Inside Out": ["Inside Out 1"]
+      }
+    },
+    {
+      "text": "Name an actor who has played James Bond in an official Bond film",
+      "aliases": {
+        "Sean Connery": ["Connery"],
+        "Daniel Craig": ["Craig"],
+        "Pierce Brosnan": ["Brosnan"],
+        "Roger Moore": ["Moore"],
+        "Timothy Dalton": ["Dalton"],
+        "George Lazenby": ["Lazenby"]
+      }
+    },
+    {
+      "text": "Name a movie starring Harrison Ford",
+      "aliases": {
+        "Raiders of the Lost Ark": [
+          "Indiana Jones",
+          "Indiana Jones and the Raiders of the Lost Ark",
+          "Raiders"
+        ],
+        "Indiana Jones and the Temple of Doom": [
+          "Temple of Doom",
+          "Indiana Jones 2"
+        ],
+        "Indiana Jones and the Last Crusade": [
+          "Last Crusade",
+          "Indiana Jones 3"
+        ],
+        "Indiana Jones and the Kingdom of the Crystal Skull": [
+          "Kingdom of the Crystal Skull",
+          "Crystal Skull",
+          "Indiana Jones 4"
+        ],
+        "Indiana Jones and the Dial of Destiny": [
+          "Dial of Destiny",
+          "Indiana Jones 5"
+        ],
+        "Star Wars": [
+          "Star Wars: A New Hope",
+          "A New Hope",
+          "Episode IV",
+          "Episode 4",
+          "Star Wars Episode 4"
+        ],
+        "The Empire Strikes Back": [
+          "Empire Strikes Back",
+          "Star Wars Episode V",
+          "Star Wars V",
+          "Episode 5"
+        ],
+        "Return of the Jedi": [
+          "Star Wars Episode VI",
+          "Star Wars VI",
+          "Episode 6"
+        ],
+        "Star Wars: The Force Awakens": [
+          "The Force Awakens",
+          "Force Awakens",
+          "Episode VII",
+          "Episode 7"
+        ],
+        "Star Wars: The Rise of Skywalker": [
+          "The Rise of Skywalker",
+          "Rise of Skywalker",
+          "Episode IX",
+          "Episode 9"
+        ],
+        "The Fugitive": ["Fugitive"],
+        "Captain America: Brave New World": [
+          "Brave New World",
+          "Captain America 4"
+        ]
+      },
+      "add": [
+        {
+          "answer": "Star Wars: The Rise of Skywalker",
+          "tier": "rare",
+          "aliases": ["The Rise of Skywalker", "Rise of Skywalker"]
+        },
+        {
+          "answer": "Six Days, Seven Nights",
+          "tier": "deepcut",
+          "aliases": ["Six Days Seven Nights"]
+        },
+        {
+          "answer": "Sabrina",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Morning Glory",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "K-19: The Widowmaker",
+          "tier": "deepcut",
+          "aliases": ["K-19", "K19"]
+        },
+        {
+          "answer": "The Age of Adaline",
+          "tier": "rare",
+          "aliases": ["Age of Adaline"]
+        },
+        {
+          "answer": "Regarding Henry",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Frantic",
+          "tier": "deepcut"
+        }
+      ]
+    },
+    {
+      "text": "Name a movie starring Samuel L. Jackson",
+      "aliases": {
+        "Star Wars: Episode I - The Phantom Menace": [
+          "The Phantom Menace",
+          "Phantom Menace",
+          "Episode 1",
+          "Episode I"
+        ],
+        "Star Wars: Episode II - Attack of the Clones": [
+          "Attack of the Clones",
+          "Episode 2",
+          "Episode II"
+        ],
+        "Star Wars: Episode III - Revenge of the Sith": [
+          "Revenge of the Sith",
+          "Episode 3",
+          "Episode III"
+        ],
+        "The Avengers": ["Avengers", "Avengers 1"],
+        "Avengers: Age of Ultron": ["Age of Ultron", "Avengers 2"],
+        "Avengers: Infinity War": ["Infinity War", "Avengers 3"],
+        "Avengers: Endgame": ["Endgame", "Avengers 4"],
+        "The Incredibles": ["Incredibles", "Incredibles 1"],
+        "Incredibles 2": ["The Incredibles 2"],
+        "Spider-Man: Far From Home": ["Far From Home"],
+        "Captain America: The Winter Soldier": [
+          "The Winter Soldier",
+          "Winter Soldier"
+        ],
+        "Captain America: The First Avenger": [
+          "The First Avenger",
+          "Captain America"
+        ],
+        "Kingsman: The Secret Service": ["Kingsman"],
+        "The Hateful Eight": ["Hateful Eight", "Hateful 8"],
+        "The Hitman's Bodyguard": ["Hitman's Bodyguard"],
+        "Hitman's Wife's Bodyguard": ["The Hitman's Wife's Bodyguard"],
+        "Kong: Skull Island": ["Skull Island"]
+      },
+      "add": [
+        {
+          "answer": "Star Wars: Episode II - Attack of the Clones",
+          "tier": "schooler",
+          "aliases": ["Attack of the Clones", "Episode 2", "Episode II"]
+        },
+        {
+          "answer": "Snakes on a Plane",
+          "tier": "schooler"
+        },
+        {
+          "answer": "Incredibles 2",
+          "tier": "schooler",
+          "aliases": ["The Incredibles 2"]
+        },
+        {
+          "answer": "Spider-Man: Far From Home",
+          "tier": "schooler",
+          "aliases": ["Far From Home"]
+        },
+        {
+          "answer": "Kingsman: The Secret Service",
+          "tier": "schooler",
+          "aliases": ["Kingsman"]
+        },
+        {
+          "answer": "Kong: Skull Island",
+          "tier": "schooler",
+          "aliases": ["Skull Island"]
+        },
+        {
+          "answer": "Shaft",
+          "tier": "rare"
+        },
+        {
+          "answer": "Jackie Brown",
+          "tier": "rare"
+        },
+        {
+          "answer": "Do the Right Thing",
+          "tier": "rare"
+        },
+        {
+          "answer": "The Negotiator",
+          "tier": "rare"
+        },
+        {
+          "answer": "The Hitman's Bodyguard",
+          "tier": "rare"
+        },
+        {
+          "answer": "Iron Man 2",
+          "tier": "rare"
+        },
+        {
+          "answer": "Kill Bill: Volume 2",
+          "tier": "rare",
+          "aliases": ["Kill Bill Vol 2", "Kill Bill 2"]
+        },
+        {
+          "answer": "S.W.A.T.",
+          "tier": "rare",
+          "aliases": ["SWAT"]
+        },
+        {
+          "answer": "Jumper",
+          "tier": "rare"
+        },
+        {
+          "answer": "Spiral",
+          "tier": "rare",
+          "aliases": ["Spiral: From the Book of Saw"]
+        },
+        {
+          "answer": "The Garfield Movie",
+          "tier": "rare",
+          "aliases": ["Garfield"]
+        },
+        {
+          "answer": "RoboCop",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Oldboy",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Lakeview Terrace",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Changing Lanes",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "The Long Kiss Goodnight",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Rules of Engagement",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Sphere",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Jungle Fever",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Patriot Games",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Hard Eight",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Eve's Bayou",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Miss Peregrine's Home for Peculiar Children",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "The Legend of Tarzan",
+          "tier": "deepcut",
+          "aliases": ["Tarzan"]
+        },
+        {
+          "answer": "The Banker",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Freedomland",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "The Caveman's Valentine",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Resurrecting the Champ",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Soul Men",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Paws of Fury: The Legend of Hank",
+          "tier": "deepcut",
+          "aliases": ["Paws of Fury"]
+        }
+      ]
+    },
+    {
+      "text": "Name a character from Aladdin",
+      "aliases": {
+        "Magic Carpet": ["Carpet", "The Carpet"],
+        "Sultan": ["The Sultan"],
+        "Genie": ["The Genie"],
+        "The Peddler": ["Peddler", "Merchant"],
+        "Prince Achmed": ["Achmed"],
+        "Prince Anders": ["Anders"],
+        "Jasmine": ["Princess Jasmine"]
+      },
+      "add": [
+        {
+          "answer": "Mozenrath",
+          "tier": "deepcut",
+          "quip": "The teenage necromancer was the main recurring villain of the Aladdin TV series."
+        },
+        {
+          "answer": "Mirage",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Mechanicles",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Sadira",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Sa'luk",
+          "tier": "rare",
+          "aliases": ["Saluk"]
+        },
+        {
+          "answer": "The Oracle",
+          "tier": "deepcut",
+          "aliases": ["Oracle"]
+        },
+        {
+          "answer": "Eden",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Thundra",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Mek",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Omar",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Zubeida",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Rasoul",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Xerxes",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Sultana",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Prince Uncouthma",
+          "tier": "deepcut",
+          "aliases": ["Uncouthma"]
+        },
+        {
+          "answer": "Saleen",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Malcho",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Nefir Hasenuf",
+          "tier": "deepcut",
+          "aliases": ["Nefir"]
+        }
+      ]
+    },
+    {
+      "text": "Name a movie monster or horror villain",
+      "aliases": {
+        "Dracula": ["Count Dracula", "Vampire"],
+        "Frankenstein's monster": ["Frankenstein", "The Monster"],
+        "Freddy Krueger": ["Freddy", "Krueger"],
+        "Jason Voorhees": ["Jason", "Voorhees"],
+        "Michael Myers": ["Myers", "The Shape"],
+        "Hannibal Lecter": ["Hannibal", "Lecter", "Dr. Lecter"],
+        "Pennywise": ["It", "Pennywise the Dancing Clown"],
+        "Xenomorph": ["Alien", "The Alien"],
+        "Tyrannosaurus rex": ["T-Rex", "T. Rex", "TRex"],
+        "Betelgeuse": ["Beetlejuice"],
+        "The Mummy": ["Mummy", "Imhotep"],
+        "The Wolf Man": ["Wolf Man", "Wolfman", "Werewolf"],
+        "The Invisible Man": ["Invisible Man"],
+        "The Fly": ["Brundlefly"],
+        "Sadako Yamamura": ["Sadako"],
+        "Samara": ["Samara Morgan"],
+        "Jaws": ["Bruce", "Bruce the Shark"],
+        "Nosferatu": ["Count Orlok", "Orlok"],
+        "Art the Clown": ["Art"],
+        "Ghostface": ["Ghost Face", "Scream"],
+        "M3GAN": ["Megan"],
+        "Sulley": ["Sully", "James P. Sullivan"],
+        "Mike Wazowski": ["Wazowski"],
+        "Norman Bates": ["Bates"],
+        "Loch Ness Monster": ["Nessie"],
+        "Bigfoot": ["Sasquatch"],
+        "Yeti": ["Abominable Snowman"]
+      },
+      "add": [
+        {
+          "answer": "Pinhead",
+          "tier": "rare",
+          "aliases": ["Lead Cenobite"]
+        },
+        {
+          "answer": "Jigsaw",
+          "tier": "schooler",
+          "aliases": ["John Kramer", "Billy the Puppet"]
+        },
+        {
+          "answer": "The Thing",
+          "tier": "rare"
+        },
+        {
+          "answer": "The Blob",
+          "tier": "rare",
+          "aliases": ["Blob"]
+        },
+        {
+          "answer": "The Babadook",
+          "tier": "rare",
+          "aliases": ["Babadook"]
+        },
+        {
+          "answer": "Valak",
+          "tier": "rare",
+          "aliases": ["The Nun", "Nun"]
+        },
+        {
+          "answer": "Pazuzu",
+          "tier": "rare",
+          "aliases": ["Regan MacNeil", "Regan"]
+        },
+        {
+          "answer": "Candyman",
+          "tier": "rare",
+          "aliases": ["Daniel Robitaille"]
+        },
+        {
+          "answer": "Carrie White",
+          "tier": "rare",
+          "aliases": ["Carrie"]
+        },
+        {
+          "answer": "Pyramid Head",
+          "tier": "rare",
+          "aliases": ["Red Pyramid Thing"]
+        },
+        {
+          "answer": "Slender Man",
+          "tier": "rare",
+          "aliases": ["Slenderman"]
+        },
+        {
+          "answer": "Pearl",
+          "tier": "rare"
+        },
+        {
+          "answer": "Mothra",
+          "tier": "rare"
+        },
+        {
+          "answer": "King Ghidorah",
+          "tier": "rare",
+          "aliases": ["Ghidorah"]
+        },
+        {
+          "answer": "Rodan",
+          "tier": "rare"
+        },
+        {
+          "answer": "Mechagodzilla",
+          "tier": "rare"
+        },
+        {
+          "answer": "Gamera",
+          "tier": "rare"
+        },
+        {
+          "answer": "Creature from the Black Lagoon",
+          "tier": "rare",
+          "aliases": ["Gill-man", "Gill Man"]
+        },
+        {
+          "answer": "Bride of Frankenstein",
+          "tier": "rare"
+        },
+        {
+          "answer": "Phantom of the Opera",
+          "tier": "rare",
+          "aliases": ["Erik"]
+        },
+        {
+          "answer": "Stripe",
+          "tier": "rare",
+          "aliases": ["Gremlin", "Gremlins"]
+        },
+        {
+          "answer": "Stay Puft Marshmallow Man",
+          "tier": "rare",
+          "aliases": ["Stay Puft", "Mr. Stay Puft"]
+        },
+        {
+          "answer": "Slimer",
+          "tier": "rare"
+        },
+        {
+          "answer": "Smaug",
+          "tier": "rare"
+        },
+        {
+          "answer": "Sauron",
+          "tier": "rare"
+        },
+        {
+          "answer": "Lord Voldemort",
+          "tier": "schooler",
+          "aliases": ["Voldemort"]
+        },
+        {
+          "answer": "The Grabber",
+          "tier": "rare",
+          "aliases": ["Grabber"]
+        },
+        {
+          "answer": "The Pale Man",
+          "tier": "rare",
+          "aliases": ["Pale Man"]
+        },
+        {
+          "answer": "The Creeper",
+          "tier": "rare",
+          "aliases": ["Jeepers Creepers"]
+        },
+        {
+          "answer": "Pumpkinhead",
+          "tier": "rare"
+        },
+        {
+          "answer": "Cujo",
+          "tier": "rare"
+        },
+        {
+          "answer": "Christine",
+          "tier": "rare"
+        },
+        {
+          "answer": "Swamp Thing",
+          "tier": "rare"
+        },
+        {
+          "answer": "Graboid",
+          "tier": "rare",
+          "aliases": ["Graboids"]
+        },
+        {
+          "answer": "Clover",
+          "tier": "rare",
+          "aliases": ["Cloverfield Monster"]
+        },
+        {
+          "answer": "Kayako Saeki",
+          "tier": "rare",
+          "aliases": ["Kayako", "The Grudge"]
+        },
+        {
+          "answer": "Bughuul",
+          "tier": "rare",
+          "aliases": ["Mr. Boogie"]
+        },
+        {
+          "answer": "Esther",
+          "tier": "rare",
+          "aliases": ["Leena Klammer"]
+        },
+        {
+          "answer": "Red",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Sam",
+          "tier": "rare",
+          "quip": "The burlap-masked trick-or-treater enforces the rules of Halloween in Trick 'r Treat."
+        },
+        {
+          "answer": "The Tall Man",
+          "tier": "deepcut",
+          "aliases": ["Tall Man"]
+        },
+        {
+          "answer": "Rancor",
+          "tier": "rare"
+        },
+        {
+          "answer": "Sarlacc",
+          "tier": "rare"
+        },
+        {
+          "answer": "Balrog",
+          "tier": "rare"
+        },
+        {
+          "answer": "Demogorgon",
+          "tier": "schooler"
+        },
+        {
+          "answer": "Vecna",
+          "tier": "schooler"
+        },
+        {
+          "answer": "Medusa",
+          "tier": "rare"
+        },
+        {
+          "answer": "Minotaur",
+          "tier": "rare"
+        },
+        {
+          "answer": "Cthulhu",
+          "tier": "rare"
+        },
+        {
+          "answer": "Wendigo",
+          "tier": "rare"
+        },
+        {
+          "answer": "Longlegs",
+          "tier": "rare"
+        },
+        {
+          "answer": "Gabriel",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Crites",
+          "tier": "deepcut",
+          "aliases": ["Critters"]
+        },
+        {
+          "answer": "Maniac Cop",
+          "tier": "deepcut",
+          "aliases": ["Matt Cordell"]
+        }
+      ]
+    },
+    {
+      "text": "Name a western movie",
+      "aliases": {
+        "The Good, the Bad and the Ugly": ["Good the Bad and the Ugly"],
+        "Butch Cassidy and the Sundance Kid": ["Butch Cassidy"],
+        "The Magnificent Seven": ["Magnificent Seven", "Magnificent 7"],
+        "Django Unchained": ["Django"],
+        "3:10 to Yuma": ["310 to Yuma"],
+        "¡Three Amigos!": ["Three Amigos"],
+        "Once Upon a Time in the West": ["Once Upon a Time in the West"]
+      },
+      "add": [
+        {
+          "answer": "Rio Bravo",
+          "tier": "schooler"
+        },
+        {
+          "answer": "The Quick and the Dead",
+          "tier": "rare"
+        },
+        {
+          "answer": "McCabe & Mrs. Miller",
+          "tier": "rare",
+          "aliases": ["McCabe and Mrs Miller"]
+        },
+        {
+          "answer": "The Treasure of the Sierra Madre",
+          "tier": "rare",
+          "aliases": ["Treasure of the Sierra Madre"]
+        },
+        {
+          "answer": "Lonesome Dove",
+          "tier": "rare"
+        },
+        {
+          "answer": "An American Tail: Fievel Goes West",
+          "tier": "rare",
+          "aliases": ["Fievel Goes West"]
+        },
+        {
+          "answer": "Pale Rider",
+          "tier": "rare"
+        },
+        {
+          "answer": "The Outlaw Josey Wales",
+          "tier": "rare",
+          "aliases": ["Outlaw Josey Wales"]
+        },
+        {
+          "answer": "Silverado",
+          "tier": "rare"
+        },
+        {
+          "answer": "Red River",
+          "tier": "rare"
+        },
+        {
+          "answer": "Shane",
+          "tier": "schooler"
+        },
+        {
+          "answer": "Stagecoach",
+          "tier": "schooler"
+        },
+        {
+          "answer": "The Searchers",
+          "tier": "schooler"
+        },
+        {
+          "answer": "High Noon",
+          "tier": "schooler"
+        },
+        {
+          "answer": "High Plains Drifter",
+          "tier": "rare"
+        },
+        {
+          "answer": "The Shootist",
+          "tier": "rare"
+        },
+        {
+          "answer": "Pat Garrett and Billy the Kid",
+          "tier": "rare"
+        },
+        {
+          "answer": "Open Range",
+          "tier": "rare"
+        },
+        {
+          "answer": "The Professionals",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "El Dorado",
+          "tier": "rare"
+        },
+        {
+          "answer": "Rio Lobo",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Winchester '73",
+          "tier": "deepcut",
+          "aliases": ["Winchester 73"]
+        },
+        {
+          "answer": "The Ox-Bow Incident",
+          "tier": "deepcut",
+          "aliases": ["Ox-Bow Incident"]
+        },
+        {
+          "answer": "The Naked Spur",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Ride the High Country",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "The Tall T",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Slow West",
+          "tier": "rare"
+        },
+        {
+          "answer": "The Sisters Brothers",
+          "tier": "rare"
+        },
+        {
+          "answer": "The Power of the Dog",
+          "tier": "rare"
+        },
+        {
+          "answer": "The Harder They Fall",
+          "tier": "rare"
+        },
+        {
+          "answer": "Hostiles",
+          "tier": "rare"
+        },
+        {
+          "answer": "News of the World",
+          "tier": "rare"
+        },
+        {
+          "answer": "The Homesman",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Sweetwater",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Seraphim Falls",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "The Proposition",
+          "tier": "rare"
+        },
+        {
+          "answer": "Meek's Cutoff",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Quigley Down Under",
+          "tier": "rare"
+        },
+        {
+          "answer": "The Lone Ranger",
+          "tier": "schooler"
+        },
+        {
+          "answer": "Spirit: Stallion of the Cimarron",
+          "tier": "rare",
+          "aliases": ["Spirit"]
+        },
+        {
+          "answer": "Westworld",
+          "tier": "rare"
+        },
+        {
+          "answer": "The Ridiculous 6",
+          "tier": "rare",
+          "aliases": ["Ridiculous 6"]
+        },
+        {
+          "answer": "Shanghai Noon",
+          "tier": "rare"
+        },
+        {
+          "answer": "Wagon Master",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "She Wore a Yellow Ribbon",
+          "tier": "rare"
+        },
+        {
+          "answer": "Fort Apache",
+          "tier": "rare"
+        },
+        {
+          "answer": "Rio Grande",
+          "tier": "rare"
+        },
+        {
+          "answer": "Two Mules for Sister Sara",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "The Sons of Katie Elder",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "The War Wagon",
+          "tier": "deepcut"
+        }
+      ]
+    },
+    {
+      "text": "Name an English word containing “age”",
+      "add": [
+        {
+          "answer": "page",
+          "tier": "plankton"
+        },
+        {
+          "answer": "stage",
+          "tier": "plankton"
+        },
+        {
+          "answer": "cage",
+          "tier": "plankton"
+        },
+        {
+          "answer": "rage",
+          "tier": "plankton"
+        },
+        {
+          "answer": "wage",
+          "tier": "plankton"
+        },
+        {
+          "answer": "sage",
+          "tier": "plankton"
+        },
+        {
+          "answer": "mage",
+          "tier": "schooler"
+        },
+        {
+          "answer": "package",
+          "tier": "plankton"
+        },
+        {
+          "answer": "passage",
+          "tier": "plankton"
+        },
+        {
+          "answer": "percentage",
+          "tier": "plankton"
+        },
+        {
+          "answer": "village",
+          "tier": "plankton"
+        },
+        {
+          "answer": "voyage",
+          "tier": "plankton"
+        },
+        {
+          "answer": "storage",
+          "tier": "plankton"
+        },
+        {
+          "answer": "shortage",
+          "tier": "plankton"
+        },
+        {
+          "answer": "sausage",
+          "tier": "plankton"
+        },
+        {
+          "answer": "teenager",
+          "tier": "plankton"
+        },
+        {
+          "answer": "teenage",
+          "tier": "plankton"
+        },
+        {
+          "answer": "usage",
+          "tier": "plankton"
+        },
+        {
+          "answer": "vintage",
+          "tier": "plankton"
+        },
+        {
+          "answer": "voltage",
+          "tier": "plankton"
+        },
+        {
+          "answer": "wreckage",
+          "tier": "plankton"
+        },
+        {
+          "answer": "postage",
+          "tier": "plankton"
+        },
+        {
+          "answer": "outrage",
+          "tier": "plankton"
+        },
+        {
+          "answer": "orphanage",
+          "tier": "plankton"
+        },
+        {
+          "answer": "mortgage",
+          "tier": "plankton"
+        },
+        {
+          "answer": "luggage",
+          "tier": "plankton"
+        },
+        {
+          "answer": "heritage",
+          "tier": "plankton"
+        },
+        {
+          "answer": "hostage",
+          "tier": "plankton"
+        },
+        {
+          "answer": "garbage",
+          "tier": "plankton"
+        },
+        {
+          "answer": "footage",
+          "tier": "plankton"
+        },
+        {
+          "answer": "foliage",
+          "tier": "plankton"
+        },
+        {
+          "answer": "engagement",
+          "tier": "plankton"
+        },
+        {
+          "answer": "engage",
+          "tier": "plankton"
+        },
+        {
+          "answer": "encourage",
+          "tier": "plankton"
+        },
+        {
+          "answer": "drainage",
+          "tier": "plankton"
+        },
+        {
+          "answer": "discourage",
+          "tier": "plankton"
+        },
+        {
+          "answer": "cottage",
+          "tier": "plankton"
+        },
+        {
+          "answer": "coverage",
+          "tier": "plankton"
+        },
+        {
+          "answer": "cabbage",
+          "tier": "plankton"
+        },
+        {
+          "answer": "beverage",
+          "tier": "plankton"
+        },
+        {
+          "answer": "bandage",
+          "tier": "plankton"
+        },
+        {
+          "answer": "baggage",
+          "tier": "plankton"
+        },
+        {
+          "answer": "average",
+          "tier": "plankton"
+        },
+        {
+          "answer": "sabotage",
+          "tier": "schooler"
+        },
+        {
+          "answer": "salvage",
+          "tier": "schooler"
+        },
+        {
+          "answer": "savage",
+          "tier": "schooler"
+        },
+        {
+          "answer": "sewage",
+          "tier": "schooler"
+        },
+        {
+          "answer": "signage",
+          "tier": "schooler"
+        },
+        {
+          "answer": "spoilage",
+          "tier": "schooler"
+        },
+        {
+          "answer": "stoppage",
+          "tier": "schooler"
+        },
+        {
+          "answer": "suffrage",
+          "tier": "schooler"
+        },
+        {
+          "answer": "triage",
+          "tier": "schooler"
+        },
+        {
+          "answer": "tonnage",
+          "tier": "schooler"
+        },
+        {
+          "answer": "tragedy",
+          "tier": "schooler"
+        },
+        {
+          "answer": "umbrage",
+          "tier": "rare"
+        },
+        {
+          "answer": "underage",
+          "tier": "schooler"
+        },
+        {
+          "answer": "vantage",
+          "tier": "schooler"
+        },
+        {
+          "answer": "verbiage",
+          "tier": "rare"
+        },
+        {
+          "answer": "visage",
+          "tier": "rare"
+        },
+        {
+          "answer": "wastage",
+          "tier": "schooler"
+        },
+        {
+          "answer": "yardage",
+          "tier": "schooler"
+        },
+        {
+          "answer": "pageant",
+          "tier": "schooler"
+        },
+        {
+          "answer": "pageantry",
+          "tier": "rare"
+        },
+        {
+          "answer": "pager",
+          "tier": "schooler"
+        },
+        {
+          "answer": "parentage",
+          "tier": "schooler"
+        },
+        {
+          "answer": "parsonage",
+          "tier": "rare"
+        },
+        {
+          "answer": "patronage",
+          "tier": "schooler"
+        },
+        {
+          "answer": "peerage",
+          "tier": "rare"
+        },
+        {
+          "answer": "personage",
+          "tier": "rare"
+        },
+        {
+          "answer": "pilgrimage",
+          "tier": "schooler"
+        },
+        {
+          "answer": "pillage",
+          "tier": "schooler"
+        },
+        {
+          "answer": "plumage",
+          "tier": "schooler"
+        },
+        {
+          "answer": "portage",
+          "tier": "rare"
+        },
+        {
+          "answer": "potage",
+          "tier": "rare"
+        },
+        {
+          "answer": "presage",
+          "tier": "rare"
+        },
+        {
+          "answer": "rampage",
+          "tier": "schooler"
+        },
+        {
+          "answer": "ravage",
+          "tier": "schooler"
+        },
+        {
+          "answer": "reagent",
+          "tier": "rare"
+        },
+        {
+          "answer": "reportage",
+          "tier": "rare"
+        },
+        {
+          "answer": "rummage",
+          "tier": "schooler"
+        },
+        {
+          "answer": "shrinkage",
+          "tier": "schooler"
+        },
+        {
+          "answer": "silage",
+          "tier": "rare"
+        },
+        {
+          "answer": "slippage",
+          "tier": "schooler"
+        },
+        {
+          "answer": "stagecoach",
+          "tier": "schooler"
+        },
+        {
+          "answer": "steerage",
+          "tier": "rare"
+        },
+        {
+          "answer": "stratagem",
+          "tier": "rare"
+        },
+        {
+          "answer": "tillage",
+          "tier": "rare"
+        },
+        {
+          "answer": "tutelage",
+          "tier": "rare"
+        },
+        {
+          "answer": "upstage",
+          "tier": "schooler"
+        },
+        {
+          "answer": "vicarage",
+          "tier": "rare"
+        },
+        {
+          "answer": "villager",
+          "tier": "schooler"
+        },
+        {
+          "answer": "voyager",
+          "tier": "schooler"
+        },
+        {
+          "answer": "wager",
+          "tier": "schooler"
+        },
+        {
+          "answer": "wattage",
+          "tier": "schooler"
+        },
+        {
+          "answer": "windage",
+          "tier": "rare"
+        },
+        {
+          "answer": "dotage",
+          "tier": "rare"
+        },
+        {
+          "answer": "dosage",
+          "tier": "schooler"
+        },
+        {
+          "answer": "dressage",
+          "tier": "rare"
+        },
+        {
+          "answer": "eager",
+          "tier": "schooler"
+        },
+        {
+          "answer": "enrage",
+          "tier": "schooler"
+        },
+        {
+          "answer": "entourage",
+          "tier": "schooler"
+        },
+        {
+          "answer": "espionage",
+          "tier": "schooler"
+        },
+        {
+          "answer": "forage",
+          "tier": "schooler"
+        },
+        {
+          "answer": "fuselage",
+          "tier": "rare"
+        },
+        {
+          "answer": "hemorrhage",
+          "tier": "rare"
+        },
+        {
+          "answer": "hermitage",
+          "tier": "rare"
+        },
+        {
+          "answer": "homage",
+          "tier": "schooler"
+        },
+        {
+          "answer": "lager",
+          "tier": "schooler"
+        },
+        {
+          "answer": "leakage",
+          "tier": "schooler"
+        },
+        {
+          "answer": "leverage",
+          "tier": "schooler"
+        },
+        {
+          "answer": "lineage",
+          "tier": "schooler"
+        },
+        {
+          "answer": "linkage",
+          "tier": "schooler"
+        },
+        {
+          "answer": "menagerie",
+          "tier": "rare"
+        },
+        {
+          "answer": "mileage",
+          "tier": "schooler"
+        },
+        {
+          "answer": "mucilage",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "offstage",
+          "tier": "schooler"
+        },
+        {
+          "answer": "onstage",
+          "tier": "schooler"
+        },
+        {
+          "answer": "outage",
+          "tier": "schooler"
+        },
+        {
+          "answer": "overage",
+          "tier": "rare"
+        },
+        {
+          "answer": "poundage",
+          "tier": "rare"
+        },
+        {
+          "answer": "roughage",
+          "tier": "rare"
+        },
+        {
+          "answer": "scrimmage",
+          "tier": "rare"
+        },
+        {
+          "answer": "seepage",
+          "tier": "rare"
+        },
+        {
+          "answer": "spillage",
+          "tier": "rare"
+        },
+        {
+          "answer": "subpage",
+          "tier": "rare"
+        },
+        {
+          "answer": "ullage",
+          "tier": "deepcut",
+          "quip": "The empty space above liquid in a wine barrel or bottle."
+        },
+        {
+          "answer": "vassalage",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "wharfage",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "webpage",
+          "tier": "schooler"
+        },
+        {
+          "answer": "frontpage",
+          "tier": "rare"
+        },
+        {
+          "answer": "backstage",
+          "tier": "schooler"
+        },
+        {
+          "answer": "soundstage",
+          "tier": "rare"
+        },
+        {
+          "answer": "centerstage",
+          "tier": "rare"
+        },
+        {
+          "answer": "repackage",
+          "tier": "schooler"
+        },
+        {
+          "answer": "prepackage",
+          "tier": "rare"
+        },
+        {
+          "answer": "assuage",
+          "tier": "rare"
+        },
+        {
+          "answer": "pottage",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "cartilage",
+          "tier": "schooler"
+        },
+        {
+          "answer": "camouflage",
+          "tier": "schooler"
+        },
+        {
+          "answer": "carriage",
+          "tier": "schooler"
+        },
+        {
+          "answer": "cleavage",
+          "tier": "schooler"
+        },
+        {
+          "answer": "collage",
+          "tier": "schooler"
+        },
+        {
+          "answer": "courageous",
+          "tier": "schooler"
+        },
+        {
+          "answer": "disadvantage",
+          "tier": "schooler"
+        },
+        {
+          "answer": "disengage",
+          "tier": "schooler"
+        },
+        {
+          "answer": "outrageous",
+          "tier": "schooler"
+        },
+        {
+          "answer": "unmanageable",
+          "tier": "rare"
+        },
+        {
+          "answer": "salvageable",
+          "tier": "rare"
+        },
+        {
+          "answer": "manageable",
+          "tier": "schooler"
+        },
+        {
+          "answer": "messageboard",
+          "tier": "rare"
+        },
+        {
+          "answer": "voyageur",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "saxifrage",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "selvage",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "socage",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "terrage",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "tronage",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "viduage",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "wainage",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "wreakage",
+          "tier": "deepcut"
+        }
+      ]
+    },
+    {
+      "text": "Name an English word containing “ough”",
+      "add": [
+        {
+          "answer": "rough",
+          "tier": "plankton"
+        },
+        {
+          "answer": "sourdough",
+          "tier": "schooler"
+        },
+        {
+          "answer": "slough",
+          "tier": "rare"
+        },
+        {
+          "answer": "sough",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "plough",
+          "tier": "schooler",
+          "aliases": ["ploughman", "ploughshare"]
+        },
+        {
+          "answer": "thorough",
+          "tier": "plankton"
+        },
+        {
+          "answer": "thoroughly",
+          "tier": "schooler"
+        },
+        {
+          "answer": "thoroughfare",
+          "tier": "rare"
+        },
+        {
+          "answer": "thoroughbred",
+          "tier": "schooler"
+        },
+        {
+          "answer": "thought",
+          "tier": "plankton"
+        },
+        {
+          "answer": "thoughtful",
+          "tier": "plankton"
+        },
+        {
+          "answer": "thoughtless",
+          "tier": "schooler"
+        },
+        {
+          "answer": "thoughts",
+          "tier": "plankton"
+        },
+        {
+          "answer": "though",
+          "tier": "plankton"
+        },
+        {
+          "answer": "sought",
+          "tier": "schooler"
+        },
+        {
+          "answer": "roughneck",
+          "tier": "rare"
+        },
+        {
+          "answer": "roughhouse",
+          "tier": "rare"
+        },
+        {
+          "answer": "roughshod",
+          "tier": "rare"
+        },
+        {
+          "answer": "roughly",
+          "tier": "schooler"
+        },
+        {
+          "answer": "roughness",
+          "tier": "schooler"
+        },
+        {
+          "answer": "overwrought",
+          "tier": "rare"
+        },
+        {
+          "answer": "unthought",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "unwrought",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "unsought",
+          "tier": "rare"
+        },
+        {
+          "answer": "underbough",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "doughy",
+          "tier": "schooler"
+        },
+        {
+          "answer": "doughboy",
+          "tier": "rare"
+        },
+        {
+          "answer": "lough",
+          "tier": "rare",
+          "quip": "Irish and northern English spelling of loch, meaning a lake or sea inlet."
+        },
+        {
+          "answer": "clough",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "nought",
+          "tier": "rare"
+        },
+        {
+          "answer": "doughty",
+          "tier": "rare"
+        },
+        {
+          "answer": "sought-after",
+          "tier": "rare"
+        },
+        {
+          "answer": "watertrough",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "snowplough",
+          "tier": "rare"
+        },
+        {
+          "answer": "playdough",
+          "tier": "schooler"
+        },
+        {
+          "answer": "whooping cough",
+          "tier": "rare"
+        }
+      ]
+    },
+    {
+      "text": "Name an English word containing “anti”",
+      "add": [
+        {
+          "answer": "antivirus",
+          "tier": "plankton"
+        },
+        {
+          "answer": "antioxidant",
+          "tier": "plankton"
+        },
+        {
+          "answer": "antidepressant",
+          "tier": "plankton"
+        },
+        {
+          "answer": "antiseptic",
+          "tier": "plankton"
+        },
+        {
+          "answer": "antigravity",
+          "tier": "schooler"
+        },
+        {
+          "answer": "antimatter",
+          "tier": "plankton"
+        },
+        {
+          "answer": "antisocial",
+          "tier": "plankton"
+        },
+        {
+          "answer": "antique",
+          "tier": "plankton"
+        },
+        {
+          "answer": "antiquity",
+          "tier": "schooler"
+        },
+        {
+          "answer": "antithesis",
+          "tier": "schooler"
+        },
+        {
+          "answer": "antitrust",
+          "tier": "schooler"
+        },
+        {
+          "answer": "antihero",
+          "tier": "plankton"
+        },
+        {
+          "answer": "antihistamine",
+          "tier": "schooler"
+        },
+        {
+          "answer": "antiperspirant",
+          "tier": "schooler"
+        },
+        {
+          "answer": "antipathy",
+          "tier": "rare"
+        },
+        {
+          "answer": "antipode",
+          "tier": "rare"
+        },
+        {
+          "answer": "antipodes",
+          "tier": "rare"
+        },
+        {
+          "answer": "antiquated",
+          "tier": "schooler"
+        },
+        {
+          "answer": "antiquarian",
+          "tier": "rare"
+        },
+        {
+          "answer": "antidotal",
+          "tier": "rare"
+        },
+        {
+          "answer": "antidumping",
+          "tier": "rare"
+        },
+        {
+          "answer": "antifascist",
+          "tier": "schooler"
+        },
+        {
+          "answer": "antifederalist",
+          "tier": "rare"
+        },
+        {
+          "answer": "antigen",
+          "tier": "schooler"
+        },
+        {
+          "answer": "antiinflammatory",
+          "tier": "schooler",
+          "aliases": ["anti-inflammatory"]
+        },
+        {
+          "answer": "antimicrobial",
+          "tier": "schooler"
+        },
+        {
+          "answer": "antimony",
+          "tier": "rare",
+          "quip": "Element 51, whose symbol Sb comes from the Latin stibium."
+        },
+        {
+          "answer": "antipasto",
+          "tier": "schooler"
+        },
+        {
+          "answer": "antiparticle",
+          "tier": "rare"
+        },
+        {
+          "answer": "antipersonnel",
+          "tier": "rare"
+        },
+        {
+          "answer": "antipiracy",
+          "tier": "rare"
+        },
+        {
+          "answer": "antipollution",
+          "tier": "rare"
+        },
+        {
+          "answer": "antipsychotic",
+          "tier": "schooler"
+        },
+        {
+          "answer": "antipyretic",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "antirust",
+          "tier": "rare"
+        },
+        {
+          "answer": "antisemitism",
+          "tier": "schooler"
+        },
+        {
+          "answer": "antislavery",
+          "tier": "schooler"
+        },
+        {
+          "answer": "antismoking",
+          "tier": "schooler"
+        },
+        {
+          "answer": "antispasmodic",
+          "tier": "rare"
+        },
+        {
+          "answer": "antistatic",
+          "tier": "rare"
+        },
+        {
+          "answer": "antitank",
+          "tier": "rare"
+        },
+        {
+          "answer": "antiterrorism",
+          "tier": "schooler"
+        },
+        {
+          "answer": "antitoxin",
+          "tier": "schooler"
+        },
+        {
+          "answer": "antiviral",
+          "tier": "schooler"
+        },
+        {
+          "answer": "antiwar",
+          "tier": "schooler"
+        },
+        {
+          "answer": "atlantis",
+          "tier": "schooler"
+        },
+        {
+          "answer": "cantilever",
+          "tier": "rare"
+        },
+        {
+          "answer": "cantine",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "frantic",
+          "tier": "schooler"
+        },
+        {
+          "answer": "frantically",
+          "tier": "schooler"
+        },
+        {
+          "answer": "gigantic",
+          "tier": "plankton"
+        },
+        {
+          "answer": "mantis",
+          "tier": "schooler"
+        },
+        {
+          "answer": "mantissa",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "pedantic",
+          "tier": "schooler"
+        },
+        {
+          "answer": "planting",
+          "tier": "schooler"
+        },
+        {
+          "answer": "quantitative",
+          "tier": "schooler"
+        },
+        {
+          "answer": "quantity",
+          "tier": "plankton"
+        },
+        {
+          "answer": "ranting",
+          "tier": "schooler"
+        },
+        {
+          "answer": "romantic",
+          "tier": "plankton"
+        },
+        {
+          "answer": "romanticism",
+          "tier": "schooler"
+        },
+        {
+          "answer": "romanticize",
+          "tier": "schooler"
+        },
+        {
+          "answer": "semantic",
+          "tier": "schooler"
+        },
+        {
+          "answer": "semantics",
+          "tier": "schooler"
+        },
+        {
+          "answer": "shanties",
+          "tier": "rare"
+        },
+        {
+          "answer": "slanting",
+          "tier": "rare"
+        },
+        {
+          "answer": "sycophantic",
+          "tier": "rare"
+        },
+        {
+          "answer": "transatlantic",
+          "tier": "schooler"
+        },
+        {
+          "answer": "unromantic",
+          "tier": "rare"
+        },
+        {
+          "answer": "chanting",
+          "tier": "schooler"
+        },
+        {
+          "answer": "enchanting",
+          "tier": "schooler"
+        },
+        {
+          "answer": "granting",
+          "tier": "schooler"
+        },
+        {
+          "answer": "panting",
+          "tier": "schooler"
+        },
+        {
+          "answer": "supplanting",
+          "tier": "rare"
+        },
+        {
+          "answer": "transplanting",
+          "tier": "rare"
+        },
+        {
+          "answer": "implanting",
+          "tier": "rare"
+        },
+        {
+          "answer": "mercantile",
+          "tier": "rare"
+        },
+        {
+          "answer": "mercantilism",
+          "tier": "rare"
+        },
+        {
+          "answer": "byzantine",
+          "tier": "rare"
+        },
+        {
+          "answer": "infantile",
+          "tier": "schooler"
+        },
+        {
+          "answer": "quarantine",
+          "tier": "plankton"
+        },
+        {
+          "answer": "brigantine",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "levantine",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "manticore",
+          "tier": "rare"
+        },
+        {
+          "answer": "chianti",
+          "tier": "rare"
+        },
+        {
+          "answer": "vigilantism",
+          "tier": "rare"
+        },
+        {
+          "answer": "diamantine",
+          "tier": "deepcut"
+        }
+      ]
+    },
+    {
+      "text": "Name an English word ending in “-ism”",
+      "add": [
+        {
+          "answer": "socialism",
+          "tier": "plankton"
+        },
+        {
+          "answer": "racism",
+          "tier": "plankton"
+        },
+        {
+          "answer": "communism",
+          "tier": "plankton"
+        },
+        {
+          "answer": "fascism",
+          "tier": "plankton"
+        },
+        {
+          "answer": "feminism",
+          "tier": "plankton"
+        },
+        {
+          "answer": "nationalism",
+          "tier": "plankton"
+        },
+        {
+          "answer": "patriotism",
+          "tier": "plankton"
+        },
+        {
+          "answer": "journalism",
+          "tier": "plankton"
+        },
+        {
+          "answer": "buddhism",
+          "tier": "plankton"
+        },
+        {
+          "answer": "judaism",
+          "tier": "plankton"
+        },
+        {
+          "answer": "hinduism",
+          "tier": "plankton"
+        },
+        {
+          "answer": "atheism",
+          "tier": "plankton"
+        },
+        {
+          "answer": "autism",
+          "tier": "plankton"
+        },
+        {
+          "answer": "baptism",
+          "tier": "plankton"
+        },
+        {
+          "answer": "prism",
+          "tier": "plankton"
+        },
+        {
+          "answer": "schism",
+          "tier": "schooler"
+        },
+        {
+          "answer": "pacifism",
+          "tier": "schooler"
+        },
+        {
+          "answer": "pragmatism",
+          "tier": "schooler"
+        },
+        {
+          "answer": "populism",
+          "tier": "schooler"
+        },
+        {
+          "answer": "polytheism",
+          "tier": "schooler"
+        },
+        {
+          "answer": "postmodernism",
+          "tier": "schooler"
+        },
+        {
+          "answer": "professionalism",
+          "tier": "schooler"
+        },
+        {
+          "answer": "protectionism",
+          "tier": "schooler"
+        },
+        {
+          "answer": "protestantism",
+          "tier": "schooler"
+        },
+        {
+          "answer": "puritanism",
+          "tier": "schooler"
+        },
+        {
+          "answer": "radicalism",
+          "tier": "schooler"
+        },
+        {
+          "answer": "rationalism",
+          "tier": "schooler"
+        },
+        {
+          "answer": "regionalism",
+          "tier": "rare"
+        },
+        {
+          "answer": "relativism",
+          "tier": "schooler"
+        },
+        {
+          "answer": "republicanism",
+          "tier": "schooler"
+        },
+        {
+          "answer": "revisionism",
+          "tier": "rare"
+        },
+        {
+          "answer": "rheumatism",
+          "tier": "rare"
+        },
+        {
+          "answer": "romanticism",
+          "tier": "schooler"
+        },
+        {
+          "answer": "sadism",
+          "tier": "schooler"
+        },
+        {
+          "answer": "satanism",
+          "tier": "schooler"
+        },
+        {
+          "answer": "secularism",
+          "tier": "schooler"
+        },
+        {
+          "answer": "sensationalism",
+          "tier": "schooler"
+        },
+        {
+          "answer": "separatism",
+          "tier": "schooler"
+        },
+        {
+          "answer": "shamanism",
+          "tier": "rare"
+        },
+        {
+          "answer": "sikhism",
+          "tier": "schooler"
+        },
+        {
+          "answer": "skepticism",
+          "tier": "schooler"
+        },
+        {
+          "answer": "solipsism",
+          "tier": "rare"
+        },
+        {
+          "answer": "somnambulism",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "sophism",
+          "tier": "rare"
+        },
+        {
+          "answer": "spiritualism",
+          "tier": "schooler"
+        },
+        {
+          "answer": "spoonerism",
+          "tier": "rare",
+          "quip": "Swapping initial sounds in words, named after Oxford don William Archibald Spooner."
+        },
+        {
+          "answer": "stoicism",
+          "tier": "schooler"
+        },
+        {
+          "answer": "structuralism",
+          "tier": "rare"
+        },
+        {
+          "answer": "subjectivism",
+          "tier": "rare"
+        },
+        {
+          "answer": "surrealism",
+          "tier": "schooler"
+        },
+        {
+          "answer": "syllogism",
+          "tier": "rare"
+        },
+        {
+          "answer": "symbolism",
+          "tier": "schooler"
+        },
+        {
+          "answer": "syncretism",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "taoism",
+          "tier": "schooler"
+        },
+        {
+          "answer": "theism",
+          "tier": "schooler"
+        },
+        {
+          "answer": "totalitarianism",
+          "tier": "schooler"
+        },
+        {
+          "answer": "traditionalism",
+          "tier": "schooler"
+        },
+        {
+          "answer": "transcendentalism",
+          "tier": "rare"
+        },
+        {
+          "answer": "tribalism",
+          "tier": "schooler"
+        },
+        {
+          "answer": "truism",
+          "tier": "rare"
+        },
+        {
+          "answer": "unionism",
+          "tier": "rare"
+        },
+        {
+          "answer": "universalism",
+          "tier": "rare"
+        },
+        {
+          "answer": "urbanism",
+          "tier": "rare"
+        },
+        {
+          "answer": "utilitarianism",
+          "tier": "schooler"
+        },
+        {
+          "answer": "utopianism",
+          "tier": "rare"
+        },
+        {
+          "answer": "vandalism",
+          "tier": "plankton"
+        },
+        {
+          "answer": "veganism",
+          "tier": "schooler"
+        },
+        {
+          "answer": "vegetarianism",
+          "tier": "schooler"
+        },
+        {
+          "answer": "ventriloquism",
+          "tier": "rare"
+        },
+        {
+          "answer": "vigilantism",
+          "tier": "schooler"
+        },
+        {
+          "answer": "volunteerism",
+          "tier": "schooler"
+        },
+        {
+          "answer": "voyeurism",
+          "tier": "rare"
+        },
+        {
+          "answer": "witticism",
+          "tier": "rare"
+        },
+        {
+          "answer": "zionism",
+          "tier": "schooler"
+        },
+        {
+          "answer": "zoroastrianism",
+          "tier": "rare"
+        },
+        {
+          "answer": "nihilism",
+          "tier": "schooler"
+        },
+        {
+          "answer": "narcissism",
+          "tier": "schooler"
+        },
+        {
+          "answer": "nepotism",
+          "tier": "schooler"
+        },
+        {
+          "answer": "naturalism",
+          "tier": "schooler"
+        },
+        {
+          "answer": "mysticism",
+          "tier": "schooler"
+        },
+        {
+          "answer": "monotheism",
+          "tier": "schooler"
+        },
+        {
+          "answer": "minimalism",
+          "tier": "schooler"
+        },
+        {
+          "answer": "materialism",
+          "tier": "schooler"
+        },
+        {
+          "answer": "masochism",
+          "tier": "schooler"
+        },
+        {
+          "answer": "marxism",
+          "tier": "schooler"
+        },
+        {
+          "answer": "liberalism",
+          "tier": "schooler"
+        },
+        {
+          "answer": "conservatism",
+          "tier": "schooler"
+        },
+        {
+          "answer": "impressionism",
+          "tier": "schooler"
+        },
+        {
+          "answer": "imperialism",
+          "tier": "schooler"
+        },
+        {
+          "answer": "idealism",
+          "tier": "schooler"
+        },
+        {
+          "answer": "humanism",
+          "tier": "schooler"
+        },
+        {
+          "answer": "hedonism",
+          "tier": "schooler"
+        },
+        {
+          "answer": "globalism",
+          "tier": "schooler"
+        },
+        {
+          "answer": "feudalism",
+          "tier": "schooler"
+        },
+        {
+          "answer": "existentialism",
+          "tier": "schooler"
+        },
+        {
+          "answer": "euphemism",
+          "tier": "schooler"
+        },
+        {
+          "answer": "exorcism",
+          "tier": "schooler"
+        },
+        {
+          "answer": "escapism",
+          "tier": "schooler"
+        },
+        {
+          "answer": "environmentalism",
+          "tier": "schooler"
+        },
+        {
+          "answer": "empiricism",
+          "tier": "rare"
+        },
+        {
+          "answer": "egalitarianism",
+          "tier": "rare"
+        },
+        {
+          "answer": "egotism",
+          "tier": "schooler"
+        },
+        {
+          "answer": "dualism",
+          "tier": "rare"
+        },
+        {
+          "answer": "darwinism",
+          "tier": "schooler"
+        },
+        {
+          "answer": "cynicism",
+          "tier": "schooler"
+        },
+        {
+          "answer": "cubism",
+          "tier": "schooler"
+        },
+        {
+          "answer": "creationism",
+          "tier": "schooler"
+        },
+        {
+          "answer": "consumerism",
+          "tier": "schooler"
+        },
+        {
+          "answer": "colonialism",
+          "tier": "schooler"
+        },
+        {
+          "answer": "collectivism",
+          "tier": "rare"
+        },
+        {
+          "answer": "classicism",
+          "tier": "rare"
+        },
+        {
+          "answer": "chauvinism",
+          "tier": "rare"
+        },
+        {
+          "answer": "catholicism",
+          "tier": "schooler"
+        },
+        {
+          "answer": "cannibalism",
+          "tier": "schooler"
+        },
+        {
+          "answer": "botulism",
+          "tier": "rare"
+        },
+        {
+          "answer": "barbarism",
+          "tier": "rare"
+        },
+        {
+          "answer": "astigmatism",
+          "tier": "rare"
+        },
+        {
+          "answer": "anarchism",
+          "tier": "schooler"
+        },
+        {
+          "answer": "anachronism",
+          "tier": "rare"
+        },
+        {
+          "answer": "albinism",
+          "tier": "rare"
+        },
+        {
+          "answer": "ageism",
+          "tier": "schooler"
+        },
+        {
+          "answer": "agnosticism",
+          "tier": "schooler"
+        },
+        {
+          "answer": "malapropism",
+          "tier": "rare"
+        },
+        {
+          "answer": "neologism",
+          "tier": "rare"
+        },
+        {
+          "answer": "ostracism",
+          "tier": "rare"
+        },
+        {
+          "answer": "plagiarism",
+          "tier": "schooler"
+        },
+        {
+          "answer": "macarism",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "meliorism",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "mephitism",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "psittacism",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "quixotism",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "rhotacism",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "solecism",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "tarantism",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "tautologism",
+          "tier": "deepcut"
+        }
+      ]
+    },
+    {
+      "text": "Name an idiom or saying that mentions food",
+      "aliases": {
+        "Don't cry over spilled milk": [
+          "Cry over spilled milk",
+          "Don't cry over spilt milk",
+          "Cry over spilt milk"
+        ],
+        "Piece of cake": ["A piece of cake"],
+        "Easy as pie": ["As easy as pie"],
+        "Cool as a cucumber": ["As cool as a cucumber"]
+      },
+      "add": [
+        {
+          "answer": "Salt of the earth",
+          "tier": "schooler"
+        },
+        {
+          "answer": "Sell like hotcakes",
+          "tier": "schooler",
+          "aliases": ["Selling like hotcakes"]
+        },
+        {
+          "answer": "Sour grapes",
+          "tier": "schooler"
+        },
+        {
+          "answer": "Take it with a grain of salt",
+          "tier": "plankton",
+          "aliases": [
+            "With a grain of salt",
+            "Grain of salt",
+            "Take with a grain of salt",
+            "Pinch of salt"
+          ]
+        },
+        {
+          "answer": "The apple of my eye",
+          "tier": "schooler",
+          "aliases": ["Apple of my eye", "Apple of your eye"]
+        },
+        {
+          "answer": "The best thing since sliced bread",
+          "tier": "plankton",
+          "aliases": [
+            "Best thing since sliced bread",
+            "Greatest thing since sliced bread"
+          ]
+        },
+        {
+          "answer": "The icing on the cake",
+          "tier": "plankton",
+          "aliases": ["Icing on the cake", "Frosting on the cake"]
+        },
+        {
+          "answer": "The proof is in the pudding",
+          "tier": "schooler",
+          "aliases": ["Proof is in the pudding"]
+        },
+        {
+          "answer": "Too many cooks spoil the broth",
+          "tier": "schooler",
+          "aliases": ["Too many cooks in the kitchen"]
+        },
+        {
+          "answer": "Two peas in a pod",
+          "tier": "schooler",
+          "aliases": ["Like two peas in a pod"]
+        },
+        {
+          "answer": "Walk on eggshells",
+          "tier": "schooler",
+          "aliases": ["Walking on eggshells"]
+        },
+        {
+          "answer": "When life gives you lemons",
+          "tier": "plankton",
+          "aliases": ["When life gives you lemons make lemonade"]
+        },
+        {
+          "answer": "Worth its salt",
+          "tier": "rare",
+          "aliases": ["Worth your salt"]
+        },
+        {
+          "answer": "You can't have your cake and eat it too",
+          "tier": "schooler",
+          "aliases": ["Have your cake and eat it too"]
+        },
+        {
+          "answer": "You can't make an omelet without breaking eggs",
+          "tier": "schooler",
+          "aliases": [
+            "You can't make an omelette without breaking eggs",
+            "Break a few eggs"
+          ]
+        },
+        {
+          "answer": "Smart cookie",
+          "tier": "schooler",
+          "aliases": ["One smart cookie"]
+        },
+        {
+          "answer": "Tough cookie",
+          "tier": "schooler"
+        },
+        {
+          "answer": "That's the way the cookie crumbles",
+          "tier": "schooler",
+          "aliases": ["The way the cookie crumbles"]
+        },
+        {
+          "answer": "Spill the tea",
+          "tier": "schooler"
+        },
+        {
+          "answer": "Not my cup of tea",
+          "tier": "schooler",
+          "aliases": ["Cup of tea"]
+        },
+        {
+          "answer": "Storm in a teacup",
+          "tier": "rare",
+          "aliases": ["Tempest in a teapot"]
+        },
+        {
+          "answer": "Sweet tooth",
+          "tier": "schooler"
+        },
+        {
+          "answer": "Sugarcoat",
+          "tier": "schooler",
+          "aliases": ["Sugarcoat it", "Sugar coat"]
+        },
+        {
+          "answer": "Small potatoes",
+          "tier": "rare"
+        },
+        {
+          "answer": "Couch potato",
+          "tier": "schooler"
+        },
+        {
+          "answer": "Meat and potatoes",
+          "tier": "rare"
+        },
+        {
+          "answer": "Throw spaghetti at the wall",
+          "tier": "rare"
+        },
+        {
+          "answer": "Use your noodle",
+          "tier": "rare"
+        },
+        {
+          "answer": "Upper crust",
+          "tier": "rare"
+        },
+        {
+          "answer": "Peanut gallery",
+          "tier": "rare"
+        },
+        {
+          "answer": "Work for peanuts",
+          "tier": "rare",
+          "aliases": ["Paid peanuts"]
+        },
+        {
+          "answer": "Rotten apple",
+          "tier": "schooler",
+          "aliases": ["One bad apple", "Bad apple"]
+        },
+        {
+          "answer": "Compare apples and oranges",
+          "tier": "schooler",
+          "aliases": ["Apples and oranges", "Apples to oranges"]
+        },
+        {
+          "answer": "An apple a day keeps the doctor away",
+          "tier": "schooler",
+          "aliases": ["Apple a day"]
+        },
+        {
+          "answer": "The apple doesn't fall far from the tree",
+          "tier": "schooler",
+          "aliases": ["Apple doesn't fall far from the tree"]
+        },
+        {
+          "answer": "Put all your eggs in one basket",
+          "tier": "schooler",
+          "aliases": ["Don't put all your eggs in one basket"]
+        },
+        {
+          "answer": "Nest egg",
+          "tier": "rare"
+        },
+        {
+          "answer": "Egg on your face",
+          "tier": "schooler"
+        },
+        {
+          "answer": "Save your bacon",
+          "tier": "rare"
+        },
+        {
+          "answer": "Full of beans",
+          "tier": "rare"
+        },
+        {
+          "answer": "Hill of beans",
+          "tier": "rare",
+          "aliases": ["Not worth a hill of beans"]
+        },
+        {
+          "answer": "Butter someone up",
+          "tier": "schooler",
+          "aliases": ["Butter up"]
+        },
+        {
+          "answer": "Bread and butter",
+          "tier": "schooler"
+        },
+        {
+          "answer": "Know which side your bread is buttered on",
+          "tier": "rare"
+        },
+        {
+          "answer": "Butter wouldn't melt in their mouth",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Cherry on top",
+          "tier": "schooler",
+          "aliases": ["The cherry on top"]
+        },
+        {
+          "answer": "Cherry-pick",
+          "tier": "rare",
+          "aliases": ["Cherry pick"]
+        },
+        {
+          "answer": "Life is just a bowl of cherries",
+          "tier": "rare",
+          "aliases": ["Bowl of cherries"]
+        },
+        {
+          "answer": "Cream of the crop",
+          "tier": "schooler"
+        },
+        {
+          "answer": "Gravy train",
+          "tier": "rare"
+        },
+        {
+          "answer": "In a pickle",
+          "tier": "schooler"
+        },
+        {
+          "answer": "In a nutshell",
+          "tier": "schooler"
+        },
+        {
+          "answer": "Low-hanging fruit",
+          "tier": "schooler",
+          "aliases": ["Low hanging fruit"]
+        },
+        {
+          "answer": "Bear fruit",
+          "tier": "rare"
+        },
+        {
+          "answer": "Forbidden fruit",
+          "tier": "schooler"
+        },
+        {
+          "answer": "Go bananas",
+          "tier": "schooler"
+        },
+        {
+          "answer": "Top banana",
+          "tier": "rare"
+        },
+        {
+          "answer": "Second banana",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Peaches and cream",
+          "tier": "rare"
+        },
+        {
+          "answer": "Just peachy",
+          "tier": "rare"
+        },
+        {
+          "answer": "Chew the fat",
+          "tier": "rare"
+        },
+        {
+          "answer": "Bite off more than you can chew",
+          "tier": "schooler"
+        },
+        {
+          "answer": "Eat humble pie",
+          "tier": "schooler",
+          "aliases": ["Humble pie"]
+        },
+        {
+          "answer": "Eat your words",
+          "tier": "schooler"
+        },
+        {
+          "answer": "Eat crow",
+          "tier": "rare"
+        },
+        {
+          "answer": "Half-baked",
+          "tier": "schooler",
+          "aliases": ["Half baked"]
+        },
+        {
+          "answer": "Big cheese",
+          "tier": "rare",
+          "aliases": ["The big cheese"]
+        },
+        {
+          "answer": "Say cheese",
+          "tier": "schooler"
+        },
+        {
+          "answer": "Hard cheese",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Red herring",
+          "tier": "schooler"
+        },
+        {
+          "answer": "Bigger fish to fry",
+          "tier": "schooler"
+        },
+        {
+          "answer": "Fish out of water",
+          "tier": "schooler"
+        },
+        {
+          "answer": "Something smells fishy",
+          "tier": "rare"
+        },
+        {
+          "answer": "Soup to nuts",
+          "tier": "rare",
+          "aliases": ["From soup to nuts"]
+        },
+        {
+          "answer": "In the soup",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Duck soup",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "No use crying over spilled milk",
+          "tier": "schooler"
+        },
+        {
+          "answer": "Milk and honey",
+          "tier": "rare",
+          "aliases": ["Land of milk and honey"]
+        },
+        {
+          "answer": "Spice of life",
+          "tier": "rare",
+          "aliases": ["Variety is the spice of life"]
+        },
+        {
+          "answer": "Rub salt in the wound",
+          "tier": "schooler",
+          "aliases": ["Salt in the wound"]
+        },
+        {
+          "answer": "Sausage fest",
+          "tier": "rare"
+        },
+        {
+          "answer": "How the sausage gets made",
+          "tier": "rare",
+          "aliases": ["How the sausage is made"]
+        },
+        {
+          "answer": "Where's the beef",
+          "tier": "rare"
+        },
+        {
+          "answer": "Have a beef",
+          "tier": "rare"
+        },
+        {
+          "answer": "Sacred cow",
+          "tier": "rare"
+        },
+        {
+          "answer": "Talk turkey",
+          "tier": "rare"
+        },
+        {
+          "answer": "Cold turkey",
+          "tier": "schooler"
+        },
+        {
+          "answer": "Spring chicken",
+          "tier": "rare",
+          "aliases": ["No spring chicken"]
+        },
+        {
+          "answer": "Winner winner chicken dinner",
+          "tier": "schooler"
+        },
+        {
+          "answer": "Melt like butter",
+          "tier": "rare"
+        },
+        {
+          "answer": "Thick as pea soup",
+          "tier": "rare"
+        },
+        {
+          "answer": "Wake up and smell the coffee",
+          "tier": "schooler",
+          "aliases": ["Smell the coffee"]
+        },
+        {
+          "answer": "Stew in your own juices",
+          "tier": "rare"
+        },
+        {
+          "answer": "No free lunch",
+          "tier": "schooler",
+          "aliases": ["There's no such thing as a free lunch"]
+        },
+        {
+          "answer": "Out to lunch",
+          "tier": "rare"
+        },
+        {
+          "answer": "Eat someone's lunch",
+          "tier": "rare"
+        }
+      ]
+    },
+    {
+      "text": "Name a character from Stranger Things",
+      "aliases": {
+        "Dustin Henderson": ["Dustin"],
+        "Eleven": ["El", "Jane", "Jane Hopper", "011", "Jane Ives"],
+        "Jim Hopper": ["Hopper", "Hop", "Chief Hopper"],
+        "Mike Wheeler": ["Mike"],
+        "Steve Harrington": ["Steve"],
+        "Will Byers": ["Will"],
+        "Lucas Sinclair": ["Lucas"],
+        "Max Mayfield": ["Max", "Mad Max"],
+        "Nancy Wheeler": ["Nancy"],
+        "Jonathan Byers": ["Jonathan"],
+        "Joyce Byers": ["Joyce"],
+        "Robin Buckley": ["Robin"],
+        "Eddie Munson": ["Eddie"],
+        "Billy Hargrove": ["Billy"],
+        "Erica Sinclair": ["Erica"],
+        "Barb": ["Barbara", "Barbara Holland"],
+        "Dr. Brenner": ["Brenner", "Martin Brenner", "Papa"],
+        "Vecna": ["Henry Creel", "001", "One"],
+        "Mind Flayer": ["The Mind Flayer", "Shadow Monster"],
+        "Bob Newby": ["Bob"],
+        "Murray Bauman": ["Murray"],
+        "Chrissy Cunningham": ["Chrissy"],
+        "Karen Wheeler": ["Karen"],
+        "Ted Wheeler": ["Ted"],
+        "Holly Wheeler": ["Holly"],
+        "Dr. Owens": ["Sam Owens", "Owens"],
+        "Mr. Clarke": ["Scott Clarke", "Clarke"],
+        "Kali": ["008", "Eight"],
+        "Dmitri": ["Enzo", "Dmitri Antonov"],
+        "Dart": ["D'Artagnan", "Dartagnan"],
+        "Suzie": ["Suzie Bingham", "Suzie-Poo"],
+        "Argyle": ["Argyle"],
+        "Alexei": ["Smirnoff"]
+      }
+    },
+    {
+      "text": "Name a species of great ape",
+      "aliases": {
+        "Chimpanzee": ["Chimp", "Common chimpanzee"],
+        "Human": ["Homo sapiens", "Humans", "People", "Person"],
+        "Gorilla": ["Western gorilla", "Western lowland gorilla"],
+        "Orangutan": ["Sumatran orangutan"]
+      }
+    },
+    {
+      "text": "Name a hot drink",
+      "aliases": {
+        "Hot chocolate": ["Hot cocoa", "Cocoa"],
+        "Chai": ["Chai tea", "Masala chai", "Chai latte"],
+        "Yerba mate": ["Mate"],
+        "Apple cider": ["Hot apple cider", "Cider"],
+        "Mulled wine": ["Gluhwein", "Glühwein"]
+      },
+      "add": [
+        {
+          "answer": "Matcha latte",
+          "tier": "schooler",
+          "aliases": ["Matcha"]
+        },
+        {
+          "answer": "Pumpkin spice latte",
+          "tier": "schooler",
+          "aliases": ["PSL"]
+        },
+        {
+          "answer": "Hot toddy",
+          "tier": "schooler"
+        },
+        {
+          "answer": "Irish coffee",
+          "tier": "schooler"
+        },
+        {
+          "answer": "Flat white",
+          "tier": "schooler"
+        },
+        {
+          "answer": "Cortado",
+          "tier": "rare"
+        },
+        {
+          "answer": "Macchiato",
+          "tier": "schooler",
+          "aliases": ["Caramel macchiato"]
+        },
+        {
+          "answer": "London fog",
+          "tier": "rare"
+        },
+        {
+          "answer": "Golden milk",
+          "tier": "rare",
+          "aliases": ["Turmeric latte"]
+        }
+      ]
+    },
+    {
+      "text": "Name a noodle dish",
+      "aliases": {
+        "Mac and cheese": [
+          "Macaroni and cheese",
+          "Mac n cheese",
+          "Mac & cheese"
+        ],
+        "Spaghetti": ["Spaghetti and meatballs", "Spaghetti bolognese"],
+        "Pad thai": ["Pad Thai"],
+        "Ramen": ["Instant ramen", "Ramen noodles", "Cup noodles"],
+        "Pho": ["Phở"]
+      },
+      "add": [
+        {
+          "answer": "Fettuccine Alfredo",
+          "tier": "plankton",
+          "aliases": ["Alfredo", "Chicken Alfredo"]
+        },
+        {
+          "answer": "Carbonara",
+          "tier": "schooler",
+          "aliases": ["Spaghetti carbonara"]
+        },
+        {
+          "answer": "Cacio e pepe",
+          "tier": "rare"
+        },
+        {
+          "answer": "Penne alla vodka",
+          "tier": "schooler",
+          "aliases": ["Vodka pasta"]
+        },
+        {
+          "answer": "Pad see ew",
+          "tier": "rare"
+        },
+        {
+          "answer": "Drunken noodles",
+          "tier": "rare",
+          "aliases": ["Pad kee mao"]
+        },
+        {
+          "answer": "Dan dan noodles",
+          "tier": "rare",
+          "aliases": ["Dandanmian"]
+        },
+        {
+          "answer": "Japchae",
+          "tier": "rare"
+        },
+        {
+          "answer": "Jjajangmyeon",
+          "tier": "rare",
+          "aliases": ["Jajangmyeon"]
+        },
+        {
+          "answer": "Mi goreng",
+          "tier": "rare",
+          "aliases": ["Mie goreng", "Indomie"]
+        },
+        {
+          "answer": "Khao soi",
+          "tier": "rare"
+        },
+        {
+          "answer": "Laksa",
+          "tier": "rare"
+        }
+      ]
+    }
+  ]
+}

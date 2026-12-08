@@ -1,0 +1,2004 @@
+{
+  "pack": "pop-culture",
+  "prompts": [
+    {
+      "text": "Name a character from the Super Mario franchise",
+      "answers": [
+        { "answer": "Mario", "tier": "plankton" },
+        { "answer": "Luigi", "tier": "plankton" },
+        {
+          "answer": "Princess Peach",
+          "tier": "plankton",
+          "aliases": ["Peach", "Princess Toadstool", "Toadstool"]
+        },
+        {
+          "answer": "Bowser",
+          "tier": "plankton",
+          "aliases": ["King Koopa", "King Bowser"]
+        },
+        { "answer": "Yoshi", "tier": "plankton" },
+        { "answer": "Toad", "tier": "plankton" },
+        {
+          "answer": "Baby Mario",
+          "tier": "tooclever",
+          "quip": "Technically Mario himself, yet Nintendo treats him as a separate racer on almost every roster."
+        },
+        { "answer": "Wario", "tier": "schooler" },
+        { "answer": "Waluigi", "tier": "schooler" },
+        {
+          "answer": "Donkey Kong",
+          "tier": "schooler",
+          "aliases": ["DK"]
+        },
+        {
+          "answer": "Bowser Jr.",
+          "tier": "schooler",
+          "aliases": ["Bowser Junior"]
+        },
+        {
+          "answer": "Princess Daisy",
+          "tier": "schooler",
+          "aliases": ["Daisy"]
+        },
+        { "answer": "Rosalina", "tier": "schooler" },
+        { "answer": "Toadette", "tier": "schooler" },
+        { "answer": "Goomba", "tier": "schooler" },
+        {
+          "answer": "Koopa Troopa",
+          "tier": "schooler",
+          "aliases": ["Koopa"]
+        },
+        { "answer": "Boo", "tier": "schooler" },
+        { "answer": "King Boo", "tier": "schooler" },
+        { "answer": "Shy Guy", "tier": "schooler" },
+        { "answer": "Birdo", "tier": "schooler" },
+        { "answer": "Lakitu", "tier": "schooler" },
+        { "answer": "Kamek", "tier": "schooler" },
+        { "answer": "Diddy Kong", "tier": "schooler" },
+        { "answer": "Dry Bones", "tier": "schooler" },
+        { "answer": "Bullet Bill", "tier": "schooler" },
+        { "answer": "Piranha Plant", "tier": "schooler" },
+        { "answer": "Chain Chomp", "tier": "schooler" },
+        { "answer": "Bob-omb", "tier": "schooler" },
+        { "answer": "Pauline", "tier": "rare" },
+        { "answer": "Captain Toad", "tier": "rare" },
+        {
+          "answer": "Professor E. Gadd",
+          "tier": "rare",
+          "aliases": ["E. Gadd", "Professor Elvin Gadd"]
+        },
+        {
+          "answer": "Larry Koopa",
+          "tier": "rare",
+          "aliases": ["Larry"]
+        },
+        {
+          "answer": "Morton Koopa Jr.",
+          "tier": "rare",
+          "aliases": ["Morton", "Morton Koopa"]
+        },
+        {
+          "answer": "Wendy O. Koopa",
+          "tier": "rare",
+          "aliases": ["Wendy", "Wendy Koopa"]
+        },
+        {
+          "answer": "Iggy Koopa",
+          "tier": "rare",
+          "aliases": ["Iggy"]
+        },
+        {
+          "answer": "Roy Koopa",
+          "tier": "rare",
+          "aliases": ["Roy"]
+        },
+        {
+          "answer": "Lemmy Koopa",
+          "tier": "rare",
+          "aliases": ["Lemmy"]
+        },
+        {
+          "answer": "Ludwig von Koopa",
+          "tier": "rare",
+          "aliases": ["Ludwig", "Ludwig Koopa"]
+        },
+        { "answer": "Petey Piranha", "tier": "rare" },
+        { "answer": "Dry Bowser", "tier": "rare" },
+        {
+          "answer": "Hammer Bro",
+          "tier": "rare",
+          "aliases": ["Hammer Brother"]
+        },
+        { "answer": "Magikoopa", "tier": "rare" },
+        { "answer": "Thwomp", "tier": "rare" },
+        { "answer": "Monty Mole", "tier": "rare" },
+        { "answer": "Blooper", "tier": "rare" },
+        { "answer": "Cheep Cheep", "tier": "rare" },
+        { "answer": "Wiggler", "tier": "rare" },
+        { "answer": "Nabbit", "tier": "rare" },
+        { "answer": "Cappy", "tier": "rare" },
+        { "answer": "Luma", "tier": "rare" },
+        { "answer": "Funky Kong", "tier": "rare" },
+        { "answer": "Dixie Kong", "tier": "rare" },
+        { "answer": "Cranky Kong", "tier": "rare" },
+        { "answer": "Baby Luigi", "tier": "rare" },
+        { "answer": "Baby Peach", "tier": "rare" },
+        { "answer": "Boom Boom", "tier": "rare" },
+        { "answer": "Pom Pom", "tier": "rare" },
+        { "answer": "King Bob-omb", "tier": "rare" },
+        { "answer": "Toadsworth", "tier": "rare" },
+        { "answer": "Metal Mario", "tier": "rare" },
+        {
+          "answer": "Pink Gold Peach",
+          "tier": "rare",
+          "quip": "A metallic Mario Kart 8 roster filler that baffled fans more than any final boss."
+        },
+        { "answer": "Banzai Bill", "tier": "rare" },
+        { "answer": "Spiny", "tier": "rare" },
+        { "answer": "Chargin' Chuck", "tier": "rare" },
+        {
+          "answer": "Geno",
+          "tier": "deepcut",
+          "quip": "A star spirit inhabiting a wooden doll in Super Mario RPG, eternally petitioned for Super Smash Bros."
+        },
+        { "answer": "Mallow", "tier": "deepcut" },
+        {
+          "answer": "Fawful",
+          "tier": "deepcut",
+          "quip": "The beanish villain of the Mario & Luigi RPGs who famously declared, 'I have fury!'"
+        },
+        { "answer": "Vivian", "tier": "deepcut" },
+        { "answer": "Goombella", "tier": "deepcut" },
+        { "answer": "Koops", "tier": "deepcut" },
+        {
+          "answer": "Admiral Bobbery",
+          "tier": "deepcut",
+          "aliases": ["Bobbery"]
+        },
+        { "answer": "Lady Bow", "tier": "deepcut" },
+        { "answer": "Goombario", "tier": "deepcut" },
+        { "answer": "Rawk Hawk", "tier": "deepcut" },
+        { "answer": "Doopliss", "tier": "deepcut" },
+        { "answer": "Count Bleck", "tier": "deepcut" },
+        { "answer": "Dimentio", "tier": "deepcut" },
+        { "answer": "Tippi", "tier": "deepcut" },
+        { "answer": "O'Chunks", "tier": "deepcut" },
+        { "answer": "Nastasia", "tier": "deepcut" },
+        {
+          "answer": "Wart",
+          "tier": "deepcut",
+          "quip": "The vegetable-hating frog king of Subcon, starring as the final boss of Super Mario Bros. 2."
+        },
+        { "answer": "Mouser", "tier": "deepcut" },
+        { "answer": "Tryclyde", "tier": "deepcut" },
+        { "answer": "King Whomp", "tier": "deepcut" },
+        { "answer": "Pianta", "tier": "deepcut" },
+        { "answer": "Noki", "tier": "deepcut" },
+        { "answer": "Il Piantissimo", "tier": "deepcut" },
+        { "answer": "Shadow Mario", "tier": "deepcut" },
+        { "answer": "Polterpup", "tier": "deepcut" },
+        { "answer": "Hellen Gravely", "tier": "deepcut" },
+        { "answer": "Starlow", "tier": "deepcut" },
+        { "answer": "Prince Peasley", "tier": "deepcut" },
+        { "answer": "Cackletta", "tier": "deepcut" },
+        { "answer": "Antasma", "tier": "deepcut" },
+        { "answer": "Midbus", "tier": "deepcut" },
+        { "answer": "Popple", "tier": "deepcut" },
+        { "answer": "Foreman Spike", "tier": "deepcut" },
+        { "answer": "Plessie", "tier": "deepcut" },
+        { "answer": "Poochy", "tier": "deepcut" },
+        {
+          "answer": "Prince Florian",
+          "tier": "deepcut",
+          "aliases": ["Florian"]
+        },
+        { "answer": "Lubba", "tier": "deepcut" },
+        { "answer": "Honey Queen", "tier": "deepcut" },
+        {
+          "answer": "Koopa Kid",
+          "tier": "deepcut",
+          "aliases": ["Mini Bowser"]
+        },
+        { "answer": "Smithy", "tier": "deepcut" },
+        { "answer": "Boshi", "tier": "deepcut" },
+        { "answer": "Ashley", "tier": "deepcut" },
+        { "answer": "Mona", "tier": "deepcut" },
+        { "answer": "9-Volt", "tier": "deepcut" },
+        {
+          "answer": "Tatanga",
+          "tier": "krillion",
+          "quip": "The purple alien who abducted Princess Daisy in 1989's Super Mario Land and vanished after one rematch."
+        },
+        {
+          "answer": "Stanley the Bugman",
+          "tier": "krillion",
+          "aliases": ["Stanley"],
+          "quip": "Star of Donkey Kong 3, who defended his greenhouse from Donkey Kong with a can of bug spray."
+        }
+      ]
+    },
+    {
+      "text": "Name a Disney animated feature film",
+      "answers": [
+        { "answer": "The Lion King", "tier": "plankton" },
+        { "answer": "Frozen", "tier": "plankton" },
+        { "answer": "Aladdin", "tier": "plankton" },
+        { "answer": "Beauty and the Beast", "tier": "plankton" },
+        { "answer": "The Little Mermaid", "tier": "plankton" },
+        { "answer": "Cinderella", "tier": "plankton" },
+        {
+          "answer": "Snow White and the Seven Dwarfs",
+          "tier": "plankton",
+          "aliases": ["Snow White"]
+        },
+        { "answer": "Moana", "tier": "plankton" },
+        {
+          "answer": "Dinosaur",
+          "tier": "tooclever",
+          "quip": "Computer-animated dinosaurs composited onto real landscapes, yet officially feature number 39 in Disney's canon."
+        },
+        { "answer": "Mulan", "tier": "schooler" },
+        { "answer": "Tangled", "tier": "schooler" },
+        { "answer": "Encanto", "tier": "schooler" },
+        {
+          "answer": "Zootopia",
+          "tier": "schooler",
+          "aliases": ["Zootropolis"]
+        },
+        { "answer": "Lilo & Stitch", "tier": "schooler" },
+        { "answer": "Pinocchio", "tier": "schooler" },
+        { "answer": "Dumbo", "tier": "schooler" },
+        { "answer": "Bambi", "tier": "schooler" },
+        { "answer": "Peter Pan", "tier": "schooler" },
+        { "answer": "Sleeping Beauty", "tier": "schooler" },
+        { "answer": "Alice in Wonderland", "tier": "schooler" },
+        { "answer": "Lady and the Tramp", "tier": "schooler" },
+        {
+          "answer": "One Hundred and One Dalmatians",
+          "tier": "schooler",
+          "aliases": ["101 Dalmatians"]
+        },
+        { "answer": "The Jungle Book", "tier": "schooler" },
+        { "answer": "Pocahontas", "tier": "schooler" },
+        { "answer": "Hercules", "tier": "schooler" },
+        { "answer": "Tarzan", "tier": "schooler" },
+        { "answer": "The Princess and the Frog", "tier": "schooler" },
+        { "answer": "Wreck-It Ralph", "tier": "schooler" },
+        { "answer": "Big Hero 6", "tier": "schooler" },
+        {
+          "answer": "Frozen II",
+          "tier": "schooler",
+          "aliases": ["Frozen 2"]
+        },
+        { "answer": "Fantasia", "tier": "rare" },
+        { "answer": "The Sword in the Stone", "tier": "rare" },
+        { "answer": "The Aristocats", "tier": "rare" },
+        { "answer": "Robin Hood", "tier": "rare" },
+        { "answer": "The Fox and the Hound", "tier": "rare" },
+        { "answer": "The Hunchback of Notre Dame", "tier": "rare" },
+        { "answer": "The Emperor's New Groove", "tier": "rare" },
+        {
+          "answer": "Atlantis: The Lost Empire",
+          "tier": "rare",
+          "aliases": ["Atlantis"]
+        },
+        { "answer": "Treasure Planet", "tier": "rare" },
+        { "answer": "Brother Bear", "tier": "rare" },
+        { "answer": "Chicken Little", "tier": "rare" },
+        { "answer": "Meet the Robinsons", "tier": "rare" },
+        { "answer": "Bolt", "tier": "rare" },
+        {
+          "answer": "Ralph Breaks the Internet",
+          "tier": "rare",
+          "aliases": ["Wreck-It Ralph 2"]
+        },
+        { "answer": "Raya and the Last Dragon", "tier": "rare" },
+        { "answer": "Wish", "tier": "rare" },
+        { "answer": "Moana 2", "tier": "rare" },
+        {
+          "answer": "Zootopia 2",
+          "tier": "rare",
+          "aliases": ["Zootropolis 2"]
+        },
+        { "answer": "The Rescuers", "tier": "rare" },
+        { "answer": "Oliver & Company", "tier": "rare" },
+        {
+          "answer": "Winnie the Pooh",
+          "tier": "rare",
+          "aliases": ["Winnie the Pooh (2011)"],
+          "quip": "Disney's 2011 return to the Hundred Acre Wood remains the studio's final hand-drawn theatrical feature."
+        },
+        {
+          "answer": "The Black Cauldron",
+          "tier": "deepcut",
+          "quip": "Its 1985 box-office disaster—and PG rating—nearly shuttered Disney's animation division."
+        },
+        {
+          "answer": "The Great Mouse Detective",
+          "tier": "deepcut",
+          "aliases": ["Basil the Great Mouse Detective"]
+        },
+        { "answer": "The Rescuers Down Under", "tier": "deepcut" },
+        { "answer": "Fantasia 2000", "tier": "deepcut" },
+        {
+          "answer": "Home on the Range",
+          "tier": "deepcut",
+          "quip": "A 2004 yodeling-cow western that marked the temporary end of Disney's traditional 2D era."
+        },
+        {
+          "answer": "Strange World",
+          "tier": "deepcut",
+          "quip": "Pulp-adventure sci-fi that became one of the steepest theatrical write-downs in Disney history."
+        },
+        {
+          "answer": "The Many Adventures of Winnie the Pooh",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Saludos Amigos",
+          "tier": "deepcut",
+          "quip": "At 42 minutes, this 1942 Latin American goodwill anthology is Disney's shortest animated feature."
+        },
+        { "answer": "The Three Caballeros", "tier": "deepcut" },
+        { "answer": "Melody Time", "tier": "deepcut" },
+        {
+          "answer": "The Adventures of Ichabod and Mr. Toad",
+          "tier": "deepcut",
+          "aliases": ["Ichabod and Mr. Toad"]
+        },
+        {
+          "answer": "Make Mine Music",
+          "tier": "krillion",
+          "quip": "Disney's 1946 wartime package film stitched together ten pop-music shorts featuring Benny Goodman and the Andrews Sisters."
+        },
+        {
+          "answer": "Fun and Fancy Free",
+          "tier": "krillion",
+          "quip": "Mickey Mouse's final theatrical turn voiced by Walt Disney himself, paired with Bongo the circus bear."
+        }
+      ]
+    },
+    {
+      "text": "Name a Generation I Pokémon",
+      "answers": [
+        { "answer": "Pikachu", "tier": "plankton" },
+        { "answer": "Charizard", "tier": "plankton" },
+        { "answer": "Bulbasaur", "tier": "plankton" },
+        { "answer": "Charmander", "tier": "plankton" },
+        { "answer": "Squirtle", "tier": "plankton" },
+        { "answer": "Eevee", "tier": "plankton" },
+        { "answer": "Mewtwo", "tier": "plankton" },
+        { "answer": "Snorlax", "tier": "plankton" },
+        { "answer": "Jigglypuff", "tier": "schooler" },
+        { "answer": "Meowth", "tier": "schooler" },
+        { "answer": "Psyduck", "tier": "schooler" },
+        { "answer": "Gengar", "tier": "schooler" },
+        { "answer": "Magikarp", "tier": "schooler" },
+        { "answer": "Gyarados", "tier": "schooler" },
+        { "answer": "Dragonite", "tier": "schooler" },
+        {
+          "answer": "Mew",
+          "tier": "schooler",
+          "quip": "Smuggled into Pokémon Red and Green's spare bytes by Shigeki Morimoto two weeks before release."
+        },
+        { "answer": "Blastoise", "tier": "schooler" },
+        { "answer": "Venusaur", "tier": "schooler" },
+        { "answer": "Raichu", "tier": "schooler" },
+        { "answer": "Geodude", "tier": "schooler" },
+        { "answer": "Onix", "tier": "schooler" },
+        { "answer": "Caterpie", "tier": "schooler" },
+        { "answer": "Metapod", "tier": "schooler" },
+        { "answer": "Butterfree", "tier": "schooler" },
+        { "answer": "Pidgey", "tier": "schooler" },
+        { "answer": "Rattata", "tier": "schooler" },
+        { "answer": "Zubat", "tier": "schooler" },
+        { "answer": "Oddish", "tier": "schooler" },
+        { "answer": "Diglett", "tier": "schooler" },
+        { "answer": "Abra", "tier": "schooler" },
+        { "answer": "Alakazam", "tier": "schooler" },
+        { "answer": "Machamp", "tier": "schooler" },
+        {
+          "answer": "Ditto",
+          "tier": "schooler",
+          "quip": "Shares Mew's exact weight, color, and ability to learn Transform—fueling three decades of fan theories."
+        },
+        { "answer": "Lapras", "tier": "schooler" },
+        { "answer": "Vaporeon", "tier": "schooler" },
+        { "answer": "Jolteon", "tier": "schooler" },
+        { "answer": "Flareon", "tier": "schooler" },
+        { "answer": "Ivysaur", "tier": "rare" },
+        { "answer": "Charmeleon", "tier": "rare" },
+        { "answer": "Wartortle", "tier": "rare" },
+        { "answer": "Weedle", "tier": "rare" },
+        { "answer": "Kakuna", "tier": "rare" },
+        { "answer": "Beedrill", "tier": "rare" },
+        { "answer": "Pidgeotto", "tier": "rare" },
+        { "answer": "Pidgeot", "tier": "rare" },
+        { "answer": "Raticate", "tier": "rare" },
+        { "answer": "Spearow", "tier": "rare" },
+        { "answer": "Ekans", "tier": "rare" },
+        { "answer": "Arbok", "tier": "rare" },
+        { "answer": "Sandshrew", "tier": "rare" },
+        { "answer": "Vulpix", "tier": "rare" },
+        { "answer": "Ninetales", "tier": "rare" },
+        { "answer": "Clefairy", "tier": "rare" },
+        { "answer": "Wigglytuff", "tier": "rare" },
+        { "answer": "Golbat", "tier": "rare" },
+        { "answer": "Growlithe", "tier": "rare" },
+        { "answer": "Arcanine", "tier": "rare" },
+        { "answer": "Poliwag", "tier": "rare" },
+        { "answer": "Poliwhirl", "tier": "rare" },
+        { "answer": "Kadabra", "tier": "rare" },
+        { "answer": "Machop", "tier": "rare" },
+        { "answer": "Bellsprout", "tier": "rare" },
+        { "answer": "Tentacool", "tier": "rare" },
+        { "answer": "Graveler", "tier": "rare" },
+        { "answer": "Golem", "tier": "rare" },
+        { "answer": "Ponyta", "tier": "rare" },
+        { "answer": "Rapidash", "tier": "rare" },
+        { "answer": "Slowpoke", "tier": "rare" },
+        { "answer": "Slowbro", "tier": "rare" },
+        { "answer": "Magnemite", "tier": "rare" },
+        { "answer": "Gastly", "tier": "rare" },
+        { "answer": "Haunter", "tier": "rare" },
+        { "answer": "Cubone", "tier": "rare" },
+        { "answer": "Marowak", "tier": "rare" },
+        { "answer": "Hitmonlee", "tier": "rare" },
+        { "answer": "Hitmonchan", "tier": "rare" },
+        { "answer": "Koffing", "tier": "rare" },
+        { "answer": "Weezing", "tier": "rare" },
+        { "answer": "Chansey", "tier": "rare" },
+        { "answer": "Scyther", "tier": "rare" },
+        { "answer": "Jynx", "tier": "rare" },
+        { "answer": "Electabuzz", "tier": "rare" },
+        { "answer": "Magmar", "tier": "rare" },
+        { "answer": "Pinsir", "tier": "rare" },
+        { "answer": "Tauros", "tier": "rare" },
+        { "answer": "Aerodactyl", "tier": "rare" },
+        { "answer": "Articuno", "tier": "rare" },
+        { "answer": "Zapdos", "tier": "rare" },
+        { "answer": "Moltres", "tier": "rare" },
+        { "answer": "Dratini", "tier": "rare" },
+        { "answer": "Dragonair", "tier": "rare" },
+        { "answer": "Mr. Mime", "tier": "rare" },
+        {
+          "answer": "Farfetch'd",
+          "tier": "rare",
+          "quip": "Generation I's lone Pokémon with an apostrophe in its English name."
+        },
+        { "answer": "Voltorb", "tier": "rare" },
+        { "answer": "Electrode", "tier": "rare" },
+        { "answer": "Grimer", "tier": "rare" },
+        { "answer": "Muk", "tier": "rare" },
+        { "answer": "Kangaskhan", "tier": "rare" },
+        {
+          "answer": "Porygon",
+          "tier": "rare",
+          "quip": "Effectively banished from the anime after a 1997 episode whose flashing strobe lights were actually Pikachu's fault."
+        },
+        { "answer": "Fearow", "tier": "deepcut" },
+        { "answer": "Sandslash", "tier": "deepcut" },
+        {
+          "answer": "Nidoran (Female)",
+          "tier": "deepcut",
+          "aliases": ["Nidoran F", "Nidoran Female", "Nidoran"]
+        },
+        { "answer": "Nidorina", "tier": "deepcut" },
+        { "answer": "Nidoqueen", "tier": "deepcut" },
+        {
+          "answer": "Nidoran (Male)",
+          "tier": "deepcut",
+          "aliases": ["Nidoran M", "Nidoran Male"]
+        },
+        { "answer": "Nidorino", "tier": "deepcut" },
+        { "answer": "Nidoking", "tier": "deepcut" },
+        { "answer": "Clefable", "tier": "deepcut" },
+        { "answer": "Gloom", "tier": "deepcut" },
+        { "answer": "Vileplume", "tier": "deepcut" },
+        { "answer": "Paras", "tier": "deepcut" },
+        { "answer": "Parasect", "tier": "deepcut" },
+        { "answer": "Venonat", "tier": "deepcut" },
+        { "answer": "Venomoth", "tier": "deepcut" },
+        { "answer": "Dugtrio", "tier": "deepcut" },
+        { "answer": "Persian", "tier": "deepcut" },
+        { "answer": "Golduck", "tier": "deepcut" },
+        { "answer": "Mankey", "tier": "deepcut" },
+        { "answer": "Primeape", "tier": "deepcut" },
+        { "answer": "Poliwrath", "tier": "deepcut" },
+        { "answer": "Machoke", "tier": "deepcut" },
+        { "answer": "Weepinbell", "tier": "deepcut" },
+        { "answer": "Victreebel", "tier": "deepcut" },
+        { "answer": "Tentacruel", "tier": "deepcut" },
+        { "answer": "Magneton", "tier": "deepcut" },
+        { "answer": "Doduo", "tier": "deepcut" },
+        { "answer": "Dodrio", "tier": "deepcut" },
+        { "answer": "Seel", "tier": "deepcut" },
+        { "answer": "Dewgong", "tier": "deepcut" },
+        { "answer": "Shellder", "tier": "deepcut" },
+        { "answer": "Cloyster", "tier": "deepcut" },
+        { "answer": "Drowzee", "tier": "deepcut" },
+        { "answer": "Hypno", "tier": "deepcut" },
+        { "answer": "Krabby", "tier": "deepcut" },
+        { "answer": "Kingler", "tier": "deepcut" },
+        { "answer": "Exeggcute", "tier": "deepcut" },
+        { "answer": "Exeggutor", "tier": "deepcut" },
+        { "answer": "Lickitung", "tier": "deepcut" },
+        { "answer": "Rhyhorn", "tier": "deepcut" },
+        {
+          "answer": "Rhydon",
+          "tier": "deepcut",
+          "quip": "The very first Pokémon ever designed, which is why its statue stands inside every Kanto gym."
+        },
+        { "answer": "Horsea", "tier": "deepcut" },
+        { "answer": "Seadra", "tier": "deepcut" },
+        { "answer": "Goldeen", "tier": "deepcut" },
+        { "answer": "Staryu", "tier": "deepcut" },
+        { "answer": "Starmie", "tier": "deepcut" },
+        { "answer": "Omanyte", "tier": "deepcut" },
+        { "answer": "Omastar", "tier": "deepcut" },
+        { "answer": "Kabuto", "tier": "deepcut" },
+        { "answer": "Kabutops", "tier": "deepcut" },
+        {
+          "answer": "Seaking",
+          "tier": "krillion",
+          "quip": "Even in 1996, almost nobody voluntarily leveled a Goldeen all the way to 33."
+        },
+        {
+          "answer": "Tangela",
+          "tier": "krillion",
+          "quip": "Generation I's sole pure Grass-type, hiding two tiny red boots beneath a tangle of blue vines."
+        }
+      ]
+    },
+    {
+      "text": "Name a musical instrument",
+      "answers": [
+        { "answer": "Piano", "tier": "plankton" },
+        { "answer": "Guitar", "tier": "plankton" },
+        { "answer": "Violin", "tier": "plankton" },
+        {
+          "answer": "Drums",
+          "tier": "plankton",
+          "aliases": ["Drum", "Drum kit", "Drum set"]
+        },
+        { "answer": "Trumpet", "tier": "plankton" },
+        { "answer": "Flute", "tier": "plankton" },
+        {
+          "answer": "Saxophone",
+          "tier": "plankton",
+          "aliases": ["Sax"]
+        },
+        {
+          "answer": "Human voice",
+          "tier": "tooclever",
+          "aliases": ["Voice", "Vocals", "Singing voice"],
+          "quip": "Technically an aerophone, and the only instrument you never have to check at an airport."
+        },
+        {
+          "answer": "Turntable",
+          "tier": "tooclever",
+          "aliases": ["Turntables"],
+          "quip": "In hip-hop, two direct-drive decks and a crossfader are as much an instrument as a violin."
+        },
+        { "answer": "Cello", "tier": "schooler" },
+        { "answer": "Clarinet", "tier": "schooler" },
+        { "answer": "Trombone", "tier": "schooler" },
+        { "answer": "Tuba", "tier": "schooler" },
+        { "answer": "Harp", "tier": "schooler" },
+        { "answer": "Banjo", "tier": "schooler" },
+        { "answer": "Ukulele", "tier": "schooler", "aliases": ["Uke"] },
+        {
+          "answer": "Bass guitar",
+          "tier": "schooler",
+          "aliases": ["Electric bass", "Bass"]
+        },
+        { "answer": "Acoustic guitar", "tier": "schooler" },
+        { "answer": "Electric guitar", "tier": "schooler" },
+        { "answer": "Organ", "tier": "schooler", "aliases": ["Pipe organ"] },
+        { "answer": "Accordion", "tier": "schooler" },
+        { "answer": "Harmonica", "tier": "schooler" },
+        { "answer": "Xylophone", "tier": "schooler" },
+        { "answer": "Tambourine", "tier": "schooler" },
+        { "answer": "Triangle", "tier": "schooler" },
+        { "answer": "Snare drum", "tier": "schooler" },
+        { "answer": "Bass drum", "tier": "schooler" },
+        { "answer": "Cymbal", "tier": "schooler", "aliases": ["Cymbals"] },
+        {
+          "answer": "French horn",
+          "tier": "schooler",
+          "aliases": ["Horn"]
+        },
+        { "answer": "Oboe", "tier": "schooler" },
+        { "answer": "Bassoon", "tier": "schooler" },
+        { "answer": "Viola", "tier": "schooler" },
+        {
+          "answer": "Double bass",
+          "tier": "schooler",
+          "aliases": ["Upright bass", "Contrabass", "String bass"]
+        },
+        {
+          "answer": "Bongos",
+          "tier": "schooler",
+          "aliases": ["Bongo", "Bongo drum"]
+        },
+        { "answer": "Maracas", "tier": "schooler", "aliases": ["Maraca"] },
+        { "answer": "Bagpipes", "tier": "schooler", "aliases": ["Bagpipe"] },
+        { "answer": "Recorder", "tier": "schooler" },
+        {
+          "answer": "Synthesizer",
+          "tier": "schooler",
+          "aliases": ["Synth"]
+        },
+        {
+          "answer": "Keyboard",
+          "tier": "schooler",
+          "aliases": ["Electronic keyboard"]
+        },
+        { "answer": "Mandolin", "tier": "rare" },
+        { "answer": "Sitar", "tier": "rare" },
+        { "answer": "Harpsichord", "tier": "rare" },
+        { "answer": "Piccolo", "tier": "rare" },
+        { "answer": "Cornet", "tier": "rare" },
+        { "answer": "Flugelhorn", "tier": "rare" },
+        { "answer": "Euphonium", "tier": "rare" },
+        { "answer": "Sousaphone", "tier": "rare" },
+        { "answer": "Bugle", "tier": "rare" },
+        {
+          "answer": "Timpani",
+          "tier": "rare",
+          "aliases": ["Kettledrum", "Kettle drum"]
+        },
+        { "answer": "Marimba", "tier": "rare" },
+        { "answer": "Vibraphone", "tier": "rare" },
+        { "answer": "Glockenspiel", "tier": "rare" },
+        { "answer": "Celesta", "tier": "rare" },
+        {
+          "answer": "Congas",
+          "tier": "rare",
+          "aliases": ["Conga", "Conga drum"]
+        },
+        { "answer": "Djembe", "tier": "rare" },
+        { "answer": "Cajon", "tier": "rare" },
+        {
+          "answer": "Steelpan",
+          "tier": "rare",
+          "aliases": ["Steel drum", "Steel drums"]
+        },
+        { "answer": "Cowbell", "tier": "rare" },
+        { "answer": "Castanets", "tier": "rare" },
+        { "answer": "Gong", "tier": "rare", "aliases": ["Tam-tam"] },
+        {
+          "answer": "Tubular bells",
+          "tier": "rare",
+          "aliases": ["Chimes"]
+        },
+        { "answer": "Lute", "tier": "rare" },
+        { "answer": "Lyre", "tier": "rare" },
+        { "answer": "Zither", "tier": "rare" },
+        {
+          "answer": "Dulcimer",
+          "tier": "rare",
+          "aliases": ["Hammered dulcimer", "Mountain dulcimer"]
+        },
+        { "answer": "Didgeridoo", "tier": "rare" },
+        { "answer": "Ocarina", "tier": "rare" },
+        {
+          "answer": "Pan flute",
+          "tier": "rare",
+          "aliases": ["Panpipes", "Pan pipes"]
+        },
+        {
+          "answer": "Tin whistle",
+          "tier": "rare",
+          "aliases": ["Penny whistle"]
+        },
+        {
+          "answer": "Theremin",
+          "tier": "rare",
+          "quip": "One of the few instruments played without ever touching it, using two radio-frequency antennas."
+        },
+        { "answer": "Melodica", "tier": "rare" },
+        { "answer": "Keytar", "tier": "rare" },
+        { "answer": "Kazoo", "tier": "rare" },
+        { "answer": "Vuvuzela", "tier": "rare" },
+        { "answer": "Tabla", "tier": "rare" },
+        { "answer": "Erhu", "tier": "rare" },
+        { "answer": "Koto", "tier": "rare" },
+        { "answer": "Shamisen", "tier": "rare" },
+        { "answer": "Balalaika", "tier": "rare" },
+        { "answer": "Bouzouki", "tier": "rare" },
+        {
+          "answer": "Kalimba",
+          "tier": "rare",
+          "aliases": ["Thumb piano", "Mbira"]
+        },
+        {
+          "answer": "English horn",
+          "tier": "rare",
+          "aliases": ["Cor anglais"]
+        },
+        { "answer": "Bass clarinet", "tier": "rare" },
+        { "answer": "Contrabassoon", "tier": "rare" },
+        {
+          "answer": "Hurdy-gurdy",
+          "tier": "deepcut",
+          "quip": "A crank-driven string instrument whose rosined wheel bows the strings continuously like a mechanical violin."
+        },
+        {
+          "answer": "Glass harmonica",
+          "tier": "deepcut",
+          "aliases": ["Glass armonica"],
+          "quip": "Benjamin Franklin invented it in 1761, and called it the invention that gave him the greatest personal satisfaction."
+        },
+        { "answer": "Ondes Martenot", "tier": "deepcut" },
+        { "answer": "Crumhorn", "tier": "deepcut" },
+        { "answer": "Sackbut", "tier": "deepcut" },
+        { "answer": "Serpent", "tier": "deepcut" },
+        { "answer": "Ophicleide", "tier": "deepcut" },
+        { "answer": "Shawm", "tier": "deepcut" },
+        { "answer": "Theorbo", "tier": "deepcut" },
+        { "answer": "Viola da gamba", "tier": "deepcut" },
+        { "answer": "Hardanger fiddle", "tier": "deepcut" },
+        { "answer": "Nyckelharpa", "tier": "deepcut" },
+        { "answer": "Kora", "tier": "deepcut" },
+        { "answer": "Oud", "tier": "deepcut" },
+        { "answer": "Qanun", "tier": "deepcut" },
+        { "answer": "Ney", "tier": "deepcut" },
+        { "answer": "Duduk", "tier": "deepcut" },
+        { "answer": "Sarod", "tier": "deepcut" },
+        { "answer": "Santoor", "tier": "deepcut" },
+        { "answer": "Veena", "tier": "deepcut" },
+        { "answer": "Bansuri", "tier": "deepcut" },
+        { "answer": "Guqin", "tier": "deepcut" },
+        { "answer": "Guzheng", "tier": "deepcut" },
+        { "answer": "Pipa", "tier": "deepcut" },
+        { "answer": "Suona", "tier": "deepcut" },
+        { "answer": "Shakuhachi", "tier": "deepcut" },
+        { "answer": "Biwa", "tier": "deepcut" },
+        { "answer": "Taiko", "tier": "deepcut", "aliases": ["Taiko drum"] },
+        { "answer": "Angklung", "tier": "deepcut" },
+        { "answer": "Charango", "tier": "deepcut" },
+        { "answer": "Berimbau", "tier": "deepcut" },
+        { "answer": "Cuica", "tier": "deepcut" },
+        { "answer": "Bandoneon", "tier": "deepcut" },
+        { "answer": "Concertina", "tier": "deepcut" },
+        {
+          "answer": "Jaw harp",
+          "tier": "deepcut",
+          "aliases": ["Jew's harp", "Mouth harp"]
+        },
+        { "answer": "Musical saw", "tier": "deepcut" },
+        {
+          "answer": "Waterphone",
+          "tier": "deepcut",
+          "quip": "A stainless-steel water resonator responsible for half the eerie metallic screeches in horror soundtracks."
+        },
+        { "answer": "Chapman Stick", "tier": "deepcut" },
+        { "answer": "Mellotron", "tier": "deepcut" },
+        {
+          "answer": "Handpan",
+          "tier": "deepcut",
+          "aliases": ["Hang drum", "Hang"]
+        },
+        { "answer": "Otamatone", "tier": "deepcut" },
+        { "answer": "Claves", "tier": "deepcut", "aliases": ["Clave"] },
+        { "answer": "Guiro", "tier": "deepcut" },
+        { "answer": "Vibraslap", "tier": "deepcut" },
+        { "answer": "Bodhran", "tier": "deepcut" },
+        { "answer": "Uilleann pipes", "tier": "deepcut" },
+        { "answer": "Alphorn", "tier": "deepcut" },
+        { "answer": "Shofar", "tier": "deepcut" },
+        {
+          "answer": "Hydraulis",
+          "tier": "krillion",
+          "quip": "An ancient Greek water-powered pipe organ that once accompanied Roman gladiator bouts."
+        },
+        {
+          "answer": "Pyrophone",
+          "tier": "krillion",
+          "quip": "A 19th-century keyboard instrument whose glass tubes sing when lit by tiny gas flames."
+        }
+      ]
+    },
+    {
+      "text": "Name a genre of music",
+      "answers": [
+        { "answer": "Pop", "tier": "plankton" },
+        { "answer": "Rock", "tier": "plankton", "aliases": ["Rock and roll"] },
+        {
+          "answer": "Hip-hop",
+          "tier": "plankton",
+          "aliases": ["Rap", "Hip hop"]
+        },
+        { "answer": "Jazz", "tier": "plankton" },
+        { "answer": "Classical", "tier": "plankton" },
+        { "answer": "Country", "tier": "plankton" },
+        {
+          "answer": "R&B",
+          "tier": "plankton",
+          "aliases": ["Rhythm and blues", "RnB"]
+        },
+        {
+          "answer": "Muzak",
+          "tier": "tooclever",
+          "aliases": ["Elevator music"],
+          "quip": "Engineered in 1934 to raise factory output, then banished forever to hotel lobbies."
+        },
+        { "answer": "Blues", "tier": "schooler" },
+        {
+          "answer": "Heavy metal",
+          "tier": "schooler",
+          "aliases": ["Metal"]
+        },
+        {
+          "answer": "Punk",
+          "tier": "schooler",
+          "aliases": ["Punk rock"]
+        },
+        { "answer": "Folk", "tier": "schooler" },
+        { "answer": "Reggae", "tier": "schooler" },
+        { "answer": "Soul", "tier": "schooler" },
+        { "answer": "Funk", "tier": "schooler" },
+        { "answer": "Disco", "tier": "schooler" },
+        {
+          "answer": "Electronic",
+          "tier": "schooler",
+          "aliases": ["EDM", "Electronic dance music"]
+        },
+        { "answer": "Techno", "tier": "schooler" },
+        { "answer": "House", "tier": "schooler" },
+        {
+          "answer": "Indie",
+          "tier": "schooler",
+          "aliases": ["Indie rock"]
+        },
+        {
+          "answer": "Alternative rock",
+          "tier": "schooler",
+          "aliases": ["Alternative", "Alt-rock"]
+        },
+        { "answer": "Gospel", "tier": "schooler" },
+        { "answer": "Opera", "tier": "schooler" },
+        { "answer": "Bluegrass", "tier": "schooler" },
+        { "answer": "K-pop", "tier": "schooler" },
+        { "answer": "Latin", "tier": "schooler" },
+        { "answer": "Salsa", "tier": "schooler" },
+        { "answer": "Ska", "tier": "schooler" },
+        { "answer": "Grunge", "tier": "schooler" },
+        { "answer": "Emo", "tier": "schooler" },
+        { "answer": "Dubstep", "tier": "schooler" },
+        { "answer": "Trap", "tier": "schooler" },
+        {
+          "answer": "Progressive rock",
+          "tier": "rare",
+          "aliases": ["Prog rock", "Prog"]
+        },
+        { "answer": "Psychedelic rock", "tier": "rare" },
+        { "answer": "Hard rock", "tier": "rare" },
+        { "answer": "Classic rock", "tier": "rare" },
+        { "answer": "Garage rock", "tier": "rare" },
+        { "answer": "Post-punk", "tier": "rare" },
+        { "answer": "New wave", "tier": "rare" },
+        {
+          "answer": "Shoegaze",
+          "tier": "rare",
+          "quip": "Coined by British music press mocking guitarists who stared down at their sprawling pedalboards all gig."
+        },
+        { "answer": "Synth-pop", "tier": "rare" },
+        { "answer": "Synthwave", "tier": "rare" },
+        { "answer": "Trance", "tier": "rare" },
+        {
+          "answer": "Drum and bass",
+          "tier": "rare",
+          "aliases": ["DnB"]
+        },
+        { "answer": "Ambient", "tier": "rare" },
+        { "answer": "Lo-fi", "tier": "rare" },
+        { "answer": "Vaporwave", "tier": "rare" },
+        { "answer": "Hyperpop", "tier": "rare" },
+        { "answer": "Chiptune", "tier": "rare" },
+        { "answer": "Thrash metal", "tier": "rare" },
+        { "answer": "Death metal", "tier": "rare" },
+        { "answer": "Black metal", "tier": "rare" },
+        { "answer": "Doom metal", "tier": "rare" },
+        { "answer": "Nu metal", "tier": "rare" },
+        { "answer": "Power metal", "tier": "rare" },
+        { "answer": "Metalcore", "tier": "rare" },
+        { "answer": "Hardcore punk", "tier": "rare", "aliases": ["Hardcore"] },
+        { "answer": "Pop punk", "tier": "rare" },
+        { "answer": "Swing", "tier": "rare" },
+        { "answer": "Bebop", "tier": "rare" },
+        { "answer": "Bossa nova", "tier": "rare" },
+        { "answer": "Samba", "tier": "rare" },
+        { "answer": "Tango", "tier": "rare" },
+        { "answer": "Flamenco", "tier": "rare" },
+        { "answer": "Reggaeton", "tier": "rare" },
+        { "answer": "Afrobeat", "tier": "rare" },
+        { "answer": "Afrobeats", "tier": "rare" },
+        { "answer": "Dancehall", "tier": "rare" },
+        { "answer": "Dub", "tier": "rare" },
+        { "answer": "Grime", "tier": "rare" },
+        { "answer": "Drill", "tier": "rare" },
+        { "answer": "Neo-soul", "tier": "rare" },
+        { "answer": "Doo-wop", "tier": "rare" },
+        { "answer": "Rockabilly", "tier": "rare" },
+        { "answer": "Americana", "tier": "rare" },
+        { "answer": "Outlaw country", "tier": "rare" },
+        { "answer": "Honky-tonk", "tier": "rare" },
+        { "answer": "Celtic", "tier": "rare" },
+        { "answer": "J-pop", "tier": "rare" },
+        { "answer": "City pop", "tier": "rare" },
+        { "answer": "Mariachi", "tier": "rare" },
+        { "answer": "Bachata", "tier": "rare" },
+        { "answer": "Merengue", "tier": "rare" },
+        { "answer": "Cumbia", "tier": "rare" },
+        { "answer": "Calypso", "tier": "rare" },
+        { "answer": "Soca", "tier": "rare" },
+        { "answer": "Zydeco", "tier": "rare" },
+        { "answer": "Klezmer", "tier": "rare" },
+        { "answer": "Polka", "tier": "rare" },
+        { "answer": "Baroque", "tier": "rare" },
+        { "answer": "Ragtime", "tier": "rare" },
+        { "answer": "Industrial", "tier": "rare" },
+        { "answer": "Trip-hop", "tier": "rare" },
+        { "answer": "Krautrock", "tier": "deepcut" },
+        { "answer": "Math rock", "tier": "deepcut" },
+        { "answer": "Post-rock", "tier": "deepcut" },
+        { "answer": "Noise rock", "tier": "deepcut" },
+        { "answer": "Breakbeat", "tier": "deepcut" },
+        { "answer": "Jungle", "tier": "deepcut" },
+        {
+          "answer": "UK garage",
+          "tier": "deepcut",
+          "aliases": ["2-step"]
+        },
+        { "answer": "Gabber", "tier": "deepcut" },
+        { "answer": "Hardstyle", "tier": "deepcut" },
+        { "answer": "Acid house", "tier": "deepcut" },
+        { "answer": "Italo disco", "tier": "deepcut" },
+        { "answer": "Eurodance", "tier": "deepcut" },
+        {
+          "answer": "IDM",
+          "tier": "deepcut",
+          "aliases": ["Intelligent dance music"]
+        },
+        { "answer": "Drone", "tier": "deepcut" },
+        { "answer": "Musique concrète", "tier": "deepcut" },
+        { "answer": "Minimalism", "tier": "deepcut" },
+        { "answer": "Gregorian chant", "tier": "deepcut" },
+        { "answer": "Dixieland", "tier": "deepcut" },
+        { "answer": "Jazz fusion", "tier": "deepcut", "aliases": ["Fusion"] },
+        { "answer": "Free jazz", "tier": "deepcut" },
+        { "answer": "Hard bop", "tier": "deepcut" },
+        { "answer": "Gypsy jazz", "tier": "deepcut" },
+        { "answer": "Highlife", "tier": "deepcut" },
+        { "answer": "Soukous", "tier": "deepcut" },
+        { "answer": "Raï", "tier": "deepcut" },
+        { "answer": "Gnawa", "tier": "deepcut" },
+        { "answer": "Qawwali", "tier": "deepcut" },
+        { "answer": "Carnatic", "tier": "deepcut" },
+        { "answer": "Bhangra", "tier": "deepcut" },
+        { "answer": "Fado", "tier": "deepcut" },
+        { "answer": "Rebetiko", "tier": "deepcut", "aliases": ["Rembetiko"] },
+        { "answer": "Chanson", "tier": "deepcut" },
+        { "answer": "Schlager", "tier": "deepcut" },
+        { "answer": "Enka", "tier": "deepcut" },
+        {
+          "answer": "Gagaku",
+          "tier": "deepcut",
+          "quip": "Japan's imperial court music has been performed continuously for more than a thousand years."
+        },
+        { "answer": "Gamelan", "tier": "deepcut" },
+        { "answer": "Dangdut", "tier": "deepcut" },
+        { "answer": "Tropicália", "tier": "deepcut" },
+        { "answer": "Forró", "tier": "deepcut" },
+        { "answer": "Choro", "tier": "deepcut" },
+        { "answer": "Norteño", "tier": "deepcut" },
+        { "answer": "Corrido", "tier": "deepcut" },
+        { "answer": "Tejano", "tier": "deepcut" },
+        { "answer": "Ranchera", "tier": "deepcut" },
+        { "answer": "Vallenato", "tier": "deepcut" },
+        { "answer": "Mambo", "tier": "deepcut" },
+        { "answer": "Son cubano", "tier": "deepcut" },
+        { "answer": "Go-go", "tier": "deepcut" },
+        { "answer": "Phonk", "tier": "deepcut" },
+        { "answer": "Boom bap", "tier": "deepcut" },
+        { "answer": "Screamo", "tier": "deepcut" },
+        { "answer": "Midwest emo", "tier": "deepcut" },
+        { "answer": "Sludge metal", "tier": "deepcut" },
+        {
+          "answer": "Djent",
+          "tier": "deepcut",
+          "quip": "Named for the percussive, palm-muted guitar chug popularized by Swedish metal band Meshuggah."
+        },
+        { "answer": "Grindcore", "tier": "deepcut" },
+        { "answer": "Darkwave", "tier": "deepcut" },
+        { "answer": "Dungeon synth", "tier": "deepcut" },
+        { "answer": "Sea shanty", "tier": "deepcut" },
+        {
+          "answer": "Skiffle",
+          "tier": "deepcut",
+          "quip": "Britain's 1950s washboard-and-tea-chest-bass craze launched the Quarrymen, later known as the Beatles."
+        },
+        { "answer": "Exotica", "tier": "deepcut" },
+        {
+          "answer": "Lowercase",
+          "tier": "krillion",
+          "quip": "An extreme ambient genre built from amplified silence and microscopic sounds like rustling paper."
+        },
+        {
+          "answer": "Zeuhl",
+          "tier": "krillion",
+          "quip": "Invented by French prog band Magma in 1970, complete with its own constructed alien language, Kobaian."
+        }
+      ]
+    },
+    {
+      "text": "Name a classic board game",
+      "answers": [
+        { "answer": "Monopoly", "tier": "plankton" },
+        { "answer": "Chess", "tier": "plankton" },
+        {
+          "answer": "Checkers",
+          "tier": "plankton",
+          "aliases": ["Draughts"]
+        },
+        { "answer": "Scrabble", "tier": "plankton" },
+        { "answer": "Clue", "tier": "plankton", "aliases": ["Cluedo"] },
+        { "answer": "Risk", "tier": "plankton" },
+        { "answer": "Sorry!", "tier": "plankton" },
+        {
+          "answer": "Tic-tac-toe",
+          "tier": "tooclever",
+          "aliases": ["Noughts and crosses"],
+          "quip": "Technically a solved 3-by-3 board game, usually contested on restaurant placemats."
+        },
+        {
+          "answer": "Ouija",
+          "tier": "tooclever",
+          "aliases": ["Ouija board"],
+          "quip": "Patented as a parlor board game in 1891, long before horror movies got hold of it."
+        },
+        {
+          "answer": "The Game of Life",
+          "tier": "schooler",
+          "aliases": ["Life"]
+        },
+        { "answer": "Candy Land", "tier": "schooler" },
+        {
+          "answer": "Chutes and Ladders",
+          "tier": "schooler",
+          "aliases": ["Snakes and Ladders"]
+        },
+        { "answer": "Battleship", "tier": "schooler" },
+        {
+          "answer": "Connect Four",
+          "tier": "schooler",
+          "aliases": ["Connect 4"]
+        },
+        { "answer": "Operation", "tier": "schooler" },
+        { "answer": "Trivial Pursuit", "tier": "schooler" },
+        { "answer": "Pictionary", "tier": "schooler" },
+        { "answer": "Backgammon", "tier": "schooler" },
+        {
+          "answer": "Go",
+          "tier": "schooler",
+          "aliases": ["Baduk", "Weiqi"]
+        },
+        {
+          "answer": "Catan",
+          "tier": "schooler",
+          "aliases": ["Settlers of Catan"]
+        },
+        { "answer": "Ticket to Ride", "tier": "schooler" },
+        { "answer": "Guess Who?", "tier": "schooler" },
+        { "answer": "Mouse Trap", "tier": "schooler" },
+        { "answer": "Stratego", "tier": "schooler" },
+        {
+          "answer": "Othello",
+          "tier": "schooler",
+          "aliases": ["Reversi"]
+        },
+        { "answer": "Mancala", "tier": "schooler" },
+        { "answer": "Trouble", "tier": "schooler" },
+        { "answer": "Parcheesi", "tier": "schooler" },
+        { "answer": "Cranium", "tier": "schooler" },
+        { "answer": "Taboo", "tier": "schooler" },
+        { "answer": "Scattergories", "tier": "schooler" },
+        { "answer": "Chinese Checkers", "tier": "rare" },
+        { "answer": "Shogi", "tier": "rare" },
+        {
+          "answer": "Xiangqi",
+          "tier": "rare",
+          "aliases": ["Chinese Chess"]
+        },
+        { "answer": "Cribbage", "tier": "rare" },
+        { "answer": "Sequence", "tier": "rare" },
+        { "answer": "Blokus", "tier": "rare" },
+        { "answer": "Mastermind", "tier": "rare" },
+        { "answer": "Hungry Hungry Hippos", "tier": "rare" },
+        { "answer": "Payday", "tier": "rare" },
+        { "answer": "Balderdash", "tier": "rare" },
+        { "answer": "Codenames", "tier": "rare" },
+        { "answer": "Carcassonne", "tier": "rare" },
+        { "answer": "Pandemic", "tier": "rare" },
+        {
+          "answer": "Diplomacy",
+          "tier": "rare",
+          "quip": "No dice, no luck, and famously engineered to test how much your friends still trust you after midnight."
+        },
+        { "answer": "Axis & Allies", "tier": "rare" },
+        { "answer": "Acquire", "tier": "rare" },
+        { "answer": "Azul", "tier": "rare" },
+        { "answer": "Splendor", "tier": "rare" },
+        { "answer": "Wingspan", "tier": "rare" },
+        { "answer": "7 Wonders", "tier": "rare" },
+        { "answer": "Agricola", "tier": "rare" },
+        { "answer": "Puerto Rico", "tier": "rare" },
+        { "answer": "Power Grid", "tier": "rare" },
+        { "answer": "Betrayal at House on the Hill", "tier": "rare" },
+        { "answer": "Scotland Yard", "tier": "rare" },
+        { "answer": "Labyrinth", "tier": "rare" },
+        { "answer": "Upwords", "tier": "rare" },
+        { "answer": "Qwirkle", "tier": "rare" },
+        { "answer": "Root", "tier": "rare" },
+        { "answer": "Scythe", "tier": "rare" },
+        { "answer": "Terraforming Mars", "tier": "rare" },
+        { "answer": "Gloomhaven", "tier": "rare" },
+        { "answer": "Arkham Horror", "tier": "rare" },
+        { "answer": "Cosmic Encounter", "tier": "rare" },
+        { "answer": "Small World", "tier": "rare" },
+        { "answer": "King of Tokyo", "tier": "rare" },
+        { "answer": "Forbidden Island", "tier": "rare" },
+        { "answer": "Dixit", "tier": "rare" },
+        { "answer": "Ludo", "tier": "rare" },
+        { "answer": "Pachisi", "tier": "rare" },
+        { "answer": "Carrom", "tier": "rare" },
+        {
+          "answer": "Senet",
+          "tier": "deepcut",
+          "quip": "Ancient Egyptians buried Senet boards in pharaohs' tombs—including Tutankhamun's—for the afterlife."
+        },
+        {
+          "answer": "Hnefatafl",
+          "tier": "deepcut",
+          "aliases": ["Viking Chess"]
+        },
+        { "answer": "Nine Men's Morris", "tier": "deepcut" },
+        {
+          "answer": "Gomoku",
+          "tier": "deepcut",
+          "aliases": ["Five in a Row"]
+        },
+        { "answer": "Fanorona", "tier": "deepcut" },
+        { "answer": "Oware", "tier": "deepcut" },
+        { "answer": "Bao", "tier": "deepcut" },
+        { "answer": "Tablut", "tier": "deepcut" },
+        { "answer": "Fox and Geese", "tier": "deepcut" },
+        { "answer": "Alquerque", "tier": "deepcut" },
+        {
+          "answer": "Chaturanga",
+          "tier": "deepcut",
+          "quip": "The 6th-century Indian strategy game from which chess, shogi, and xiangqi all descend."
+        },
+        { "answer": "Shatranj", "tier": "deepcut" },
+        { "answer": "Game of the Goose", "tier": "deepcut" },
+        { "answer": "Mansion of Happiness", "tier": "deepcut" },
+        { "answer": "Fireball Island", "tier": "deepcut" },
+        { "answer": "HeroQuest", "tier": "deepcut" },
+        { "answer": "Dark Tower", "tier": "deepcut" },
+        { "answer": "Mall Madness", "tier": "deepcut" },
+        { "answer": "Mystery Date", "tier": "deepcut" },
+        { "answer": "Dream Phone", "tier": "deepcut" },
+        { "answer": "13 Dead End Drive", "tier": "deepcut" },
+        { "answer": "Hi Ho! Cherry-O", "tier": "deepcut" },
+        { "answer": "Crokinole", "tier": "deepcut" },
+        { "answer": "Abalone", "tier": "deepcut" },
+        { "answer": "Quarto", "tier": "deepcut" },
+        { "answer": "Tigris & Euphrates", "tier": "deepcut" },
+        { "answer": "El Grande", "tier": "deepcut" },
+        { "answer": "Twilight Struggle", "tier": "deepcut" },
+        { "answer": "Talisman", "tier": "deepcut" },
+        { "answer": "Caylus", "tier": "deepcut" },
+        {
+          "answer": "Brass: Birmingham",
+          "tier": "deepcut",
+          "aliases": ["Brass"]
+        },
+        { "answer": "The Castles of Burgundy", "tier": "deepcut" },
+        { "answer": "Spirit Island", "tier": "deepcut" },
+        {
+          "answer": "The Landlord's Game",
+          "tier": "krillion",
+          "quip": "Elizabeth Magie patented this 1904 anti-monopolist board game thirty years before Parker Brothers sold Monopoly."
+        },
+        {
+          "answer": "The Royal Game of Ur",
+          "tier": "krillion",
+          "aliases": ["Game of Ur"],
+          "quip": "Played in Mesopotamia around 2600 BCE, making its rules older than the Great Pyramid of Giza."
+        }
+      ]
+    },
+    {
+      "text": "Name a superhero from Marvel or DC",
+      "answers": [
+        {
+          "answer": "Spider-Man",
+          "tier": "plankton",
+          "aliases": ["Spiderman", "Peter Parker"]
+        },
+        {
+          "answer": "Batman",
+          "tier": "plankton",
+          "aliases": ["Bruce Wayne"]
+        },
+        {
+          "answer": "Superman",
+          "tier": "plankton",
+          "aliases": ["Clark Kent"]
+        },
+        {
+          "answer": "Iron Man",
+          "tier": "plankton",
+          "aliases": ["Tony Stark"]
+        },
+        {
+          "answer": "Wonder Woman",
+          "tier": "plankton",
+          "aliases": ["Diana Prince"]
+        },
+        {
+          "answer": "Captain America",
+          "tier": "plankton",
+          "aliases": ["Steve Rogers"]
+        },
+        {
+          "answer": "Hulk",
+          "tier": "plankton",
+          "aliases": ["Incredible Hulk", "Bruce Banner"]
+        },
+        { "answer": "Thor", "tier": "plankton" },
+        {
+          "answer": "Krypto",
+          "tier": "tooclever",
+          "aliases": ["Krypto the Superdog"],
+          "quip": "Superman's Kryptonian dog wears a cape and enjoys full heat-vision privileges."
+        },
+        {
+          "answer": "The Flash",
+          "tier": "schooler",
+          "aliases": ["Barry Allen", "Wally West"]
+        },
+        {
+          "answer": "Aquaman",
+          "tier": "schooler",
+          "aliases": ["Arthur Curry"]
+        },
+        {
+          "answer": "Green Lantern",
+          "tier": "schooler",
+          "aliases": ["Hal Jordan", "John Stewart"]
+        },
+        {
+          "answer": "Black Panther",
+          "tier": "schooler",
+          "aliases": ["T'Challa"]
+        },
+        {
+          "answer": "Wolverine",
+          "tier": "schooler",
+          "aliases": ["Logan"]
+        },
+        {
+          "answer": "Deadpool",
+          "tier": "schooler",
+          "aliases": ["Wade Wilson"]
+        },
+        {
+          "answer": "Black Widow",
+          "tier": "schooler",
+          "aliases": ["Natasha Romanoff"]
+        },
+        {
+          "answer": "Hawkeye",
+          "tier": "schooler",
+          "aliases": ["Clint Barton"]
+        },
+        {
+          "answer": "Doctor Strange",
+          "tier": "schooler",
+          "aliases": ["Dr. Strange", "Stephen Strange"]
+        },
+        {
+          "answer": "Ant-Man",
+          "tier": "schooler",
+          "aliases": ["Scott Lang", "Hank Pym"]
+        },
+        {
+          "answer": "Captain Marvel",
+          "tier": "schooler",
+          "aliases": ["Carol Danvers"]
+        },
+        {
+          "answer": "Scarlet Witch",
+          "tier": "schooler",
+          "aliases": ["Wanda Maximoff"]
+        },
+        { "answer": "Vision", "tier": "schooler" },
+        {
+          "answer": "Robin",
+          "tier": "schooler",
+          "aliases": ["Tim Drake", "Damian Wayne"]
+        },
+        {
+          "answer": "Batgirl",
+          "tier": "schooler",
+          "aliases": ["Barbara Gordon"]
+        },
+        {
+          "answer": "Supergirl",
+          "tier": "schooler",
+          "aliases": ["Kara Zor-El"]
+        },
+        {
+          "answer": "Cyborg",
+          "tier": "schooler",
+          "aliases": ["Victor Stone"]
+        },
+        { "answer": "Starfire", "tier": "schooler" },
+        { "answer": "Raven", "tier": "schooler" },
+        { "answer": "Beast Boy", "tier": "schooler" },
+        {
+          "answer": "Nightwing",
+          "tier": "schooler",
+          "aliases": ["Dick Grayson"]
+        },
+        {
+          "answer": "Green Arrow",
+          "tier": "schooler",
+          "aliases": ["Oliver Queen"]
+        },
+        {
+          "answer": "Shazam",
+          "tier": "schooler",
+          "aliases": ["Billy Batson"]
+        },
+        {
+          "answer": "Daredevil",
+          "tier": "schooler",
+          "aliases": ["Matt Murdock"]
+        },
+        {
+          "answer": "Punisher",
+          "tier": "schooler",
+          "aliases": ["Frank Castle"]
+        },
+        { "answer": "Miles Morales", "tier": "schooler" },
+        { "answer": "Cyclops", "tier": "rare", "aliases": ["Scott Summers"] },
+        { "answer": "Storm", "tier": "rare", "aliases": ["Ororo Munroe"] },
+        {
+          "answer": "Jean Grey",
+          "tier": "rare",
+          "aliases": ["Phoenix", "Marvel Girl"]
+        },
+        {
+          "answer": "Professor X",
+          "tier": "rare",
+          "aliases": ["Charles Xavier"]
+        },
+        { "answer": "Beast", "tier": "rare", "aliases": ["Hank McCoy"] },
+        { "answer": "Rogue", "tier": "rare" },
+        { "answer": "Gambit", "tier": "rare", "aliases": ["Remy LeBeau"] },
+        {
+          "answer": "Nightcrawler",
+          "tier": "rare",
+          "aliases": ["Kurt Wagner"]
+        },
+        { "answer": "Colossus", "tier": "rare" },
+        { "answer": "Iceman", "tier": "rare", "aliases": ["Bobby Drake"] },
+        {
+          "answer": "Shadowcat",
+          "tier": "rare",
+          "aliases": ["Kitty Pryde"]
+        },
+        { "answer": "Jubilee", "tier": "rare" },
+        { "answer": "Cable", "tier": "rare" },
+        { "answer": "Psylocke", "tier": "rare" },
+        {
+          "answer": "Silver Surfer",
+          "tier": "rare",
+          "aliases": ["Norrin Radd"]
+        },
+        {
+          "answer": "Mister Fantastic",
+          "tier": "rare",
+          "aliases": ["Mr. Fantastic", "Reed Richards"]
+        },
+        {
+          "answer": "Invisible Woman",
+          "tier": "rare",
+          "aliases": ["Sue Storm"]
+        },
+        {
+          "answer": "Human Torch",
+          "tier": "rare",
+          "aliases": ["Johnny Storm"]
+        },
+        {
+          "answer": "The Thing",
+          "tier": "rare",
+          "aliases": ["Ben Grimm"]
+        },
+        {
+          "answer": "Star-Lord",
+          "tier": "rare",
+          "aliases": ["Peter Quill"]
+        },
+        { "answer": "Gamora", "tier": "rare" },
+        {
+          "answer": "Drax",
+          "tier": "rare",
+          "aliases": ["Drax the Destroyer"]
+        },
+        {
+          "answer": "Rocket Raccoon",
+          "tier": "rare",
+          "aliases": ["Rocket"]
+        },
+        { "answer": "Groot", "tier": "rare" },
+        { "answer": "Mantis", "tier": "rare" },
+        { "answer": "Falcon", "tier": "rare", "aliases": ["Sam Wilson"] },
+        {
+          "answer": "Winter Soldier",
+          "tier": "rare",
+          "aliases": ["Bucky Barnes"]
+        },
+        {
+          "answer": "War Machine",
+          "tier": "rare",
+          "aliases": ["James Rhodes", "Rhodey"]
+        },
+        {
+          "answer": "Wasp",
+          "tier": "rare",
+          "aliases": ["Janet van Dyne", "Hope van Dyne"]
+        },
+        {
+          "answer": "She-Hulk",
+          "tier": "rare",
+          "aliases": ["Jennifer Walters"]
+        },
+        {
+          "answer": "Ms. Marvel",
+          "tier": "rare",
+          "aliases": ["Kamala Khan"]
+        },
+        {
+          "answer": "Moon Knight",
+          "tier": "rare",
+          "aliases": ["Marc Spector"]
+        },
+        {
+          "answer": "Luke Cage",
+          "tier": "rare",
+          "aliases": ["Power Man"]
+        },
+        {
+          "answer": "Iron Fist",
+          "tier": "rare",
+          "aliases": ["Danny Rand"]
+        },
+        { "answer": "Jessica Jones", "tier": "rare" },
+        {
+          "answer": "Ghost Rider",
+          "tier": "rare",
+          "aliases": ["Johnny Blaze"]
+        },
+        { "answer": "Blade", "tier": "rare", "aliases": ["Eric Brooks"] },
+        { "answer": "Shang-Chi", "tier": "rare" },
+        {
+          "answer": "Spider-Gwen",
+          "tier": "rare",
+          "aliases": ["Ghost-Spider", "Gwen Stacy"]
+        },
+        {
+          "answer": "Martian Manhunter",
+          "tier": "rare",
+          "aliases": ["J'onn J'onzz"]
+        },
+        { "answer": "Zatanna", "tier": "rare" },
+        {
+          "answer": "John Constantine",
+          "tier": "rare",
+          "aliases": ["Constantine"]
+        },
+        { "answer": "Hawkman", "tier": "rare" },
+        { "answer": "Hawkgirl", "tier": "rare" },
+        { "answer": "Black Canary", "tier": "rare" },
+        {
+          "answer": "Blue Beetle",
+          "tier": "rare",
+          "aliases": ["Jaime Reyes", "Ted Kord"]
+        },
+        { "answer": "Booster Gold", "tier": "rare" },
+        { "answer": "Plastic Man", "tier": "rare" },
+        { "answer": "The Atom", "tier": "rare", "aliases": ["Ray Palmer"] },
+        { "answer": "Firestorm", "tier": "rare" },
+        {
+          "answer": "Doctor Fate",
+          "tier": "rare",
+          "aliases": ["Dr. Fate"]
+        },
+        { "answer": "Red Hood", "tier": "rare", "aliases": ["Jason Todd"] },
+        { "answer": "Batwoman", "tier": "rare", "aliases": ["Kate Kane"] },
+        { "answer": "Power Girl", "tier": "rare" },
+        { "answer": "Superboy", "tier": "rare" },
+        { "answer": "Kid Flash", "tier": "rare" },
+        {
+          "answer": "Static",
+          "tier": "rare",
+          "aliases": ["Static Shock", "Virgil Hawkins"]
+        },
+        { "answer": "Swamp Thing", "tier": "rare" },
+        { "answer": "Peacemaker", "tier": "rare" },
+        {
+          "answer": "Quicksilver",
+          "tier": "rare",
+          "aliases": ["Pietro Maximoff"]
+        },
+        { "answer": "Valkyrie", "tier": "rare" },
+        {
+          "answer": "Squirrel Girl",
+          "tier": "deepcut",
+          "aliases": ["Doreen Green"],
+          "quip": "She canonically defeated both Doctor Doom and Thanos, usually off-panel."
+        },
+        {
+          "answer": "Nova",
+          "tier": "deepcut",
+          "aliases": ["Richard Rider", "Sam Alexander"]
+        },
+        { "answer": "Adam Warlock", "tier": "deepcut" },
+        {
+          "answer": "Beta Ray Bill",
+          "tier": "deepcut",
+          "quip": "A horse-faced Korbinite who proved worthy of Mjolnir in his very first appearance."
+        },
+        { "answer": "Sentry", "tier": "deepcut" },
+        { "answer": "Blue Marvel", "tier": "deepcut" },
+        {
+          "answer": "Namor",
+          "tier": "deepcut",
+          "aliases": ["Sub-Mariner"]
+        },
+        { "answer": "Black Knight", "tier": "deepcut" },
+        { "answer": "Captain Britain", "tier": "deepcut" },
+        { "answer": "Cloak", "tier": "deepcut" },
+        { "answer": "Dagger", "tier": "deepcut" },
+        { "answer": "Man-Thing", "tier": "deepcut" },
+        { "answer": "Howard the Duck", "tier": "deepcut" },
+        { "answer": "Gwenpool", "tier": "deepcut" },
+        { "answer": "America Chavez", "tier": "deepcut" },
+        { "answer": "Kate Bishop", "tier": "deepcut" },
+        { "answer": "Wiccan", "tier": "deepcut" },
+        { "answer": "Hulkling", "tier": "deepcut" },
+        {
+          "answer": "Magik",
+          "tier": "deepcut",
+          "aliases": ["Illyana Rasputin"]
+        },
+        { "answer": "Dazzler", "tier": "deepcut" },
+        {
+          "answer": "Multiple Man",
+          "tier": "deepcut",
+          "aliases": ["Jamie Madrox"]
+        },
+        { "answer": "Sunspot", "tier": "deepcut" },
+        { "answer": "Tigra", "tier": "deepcut" },
+        { "answer": "Wonder Man", "tier": "deepcut" },
+        {
+          "answer": "Animal Man",
+          "tier": "deepcut",
+          "aliases": ["Buddy Baker"]
+        },
+        { "answer": "Metamorpho", "tier": "deepcut" },
+        { "answer": "Deadman", "tier": "deepcut", "aliases": ["Boston Brand"] },
+        {
+          "answer": "Etrigan",
+          "tier": "deepcut",
+          "aliases": ["Etrigan the Demon"]
+        },
+        {
+          "answer": "The Question",
+          "tier": "deepcut",
+          "aliases": ["Vic Sage", "Renee Montoya"]
+        },
+        {
+          "answer": "Mister Miracle",
+          "tier": "deepcut",
+          "aliases": ["Scott Free"]
+        },
+        { "answer": "Big Barda", "tier": "deepcut" },
+        { "answer": "Orion", "tier": "deepcut" },
+        { "answer": "Adam Strange", "tier": "deepcut" },
+        { "answer": "Jonah Hex", "tier": "deepcut" },
+        { "answer": "Stargirl", "tier": "deepcut" },
+        { "answer": "Wildcat", "tier": "deepcut" },
+        { "answer": "The Spectre", "tier": "deepcut" },
+        { "answer": "Elongated Man", "tier": "deepcut" },
+        { "answer": "Red Tornado", "tier": "deepcut" },
+        { "answer": "Vixen", "tier": "deepcut" },
+        { "answer": "Katana", "tier": "deepcut" },
+        { "answer": "Huntress", "tier": "deepcut" },
+        {
+          "answer": "Arm-Fall-Off-Boy",
+          "tier": "deepcut",
+          "quip": "Rejected by the Legion of Super-Heroes despite his memorable knack for detaching his own limbs as clubs."
+        },
+        { "answer": "Ambush Bug", "tier": "deepcut" },
+        { "answer": "B'wana Beast", "tier": "deepcut" },
+        {
+          "answer": "Matter-Eater Lad",
+          "tier": "krillion",
+          "quip": "A Legion of Super-Heroes member from planet Bismoll whose sole superpower is eating any solid matter."
+        },
+        {
+          "answer": "Doop",
+          "tier": "krillion",
+          "quip": "A floating green potato-shaped X-Statix cameraman who speaks his own untranslated script and once fought Thor to a draw."
+        }
+      ]
+    },
+    {
+      "text": "Name a character from The Simpsons",
+      "answers": [
+        {
+          "answer": "Homer Simpson",
+          "tier": "plankton",
+          "aliases": ["Homer"]
+        },
+        {
+          "answer": "Marge Simpson",
+          "tier": "plankton",
+          "aliases": ["Marge"]
+        },
+        {
+          "answer": "Bart Simpson",
+          "tier": "plankton",
+          "aliases": ["Bart"]
+        },
+        {
+          "answer": "Lisa Simpson",
+          "tier": "plankton",
+          "aliases": ["Lisa"]
+        },
+        {
+          "answer": "Maggie Simpson",
+          "tier": "plankton",
+          "aliases": ["Maggie"]
+        },
+        {
+          "answer": "Ned Flanders",
+          "tier": "plankton",
+          "aliases": ["Flanders"]
+        },
+        {
+          "answer": "Santa's Little Helper",
+          "tier": "tooclever",
+          "quip": "The Simpsons' greyhound has appeared in more episodes than most of Springfield's human residents."
+        },
+        {
+          "answer": "Mr. Burns",
+          "tier": "schooler",
+          "aliases": ["Charles Montgomery Burns", "Montgomery Burns", "Burns"]
+        },
+        {
+          "answer": "Waylon Smithers",
+          "tier": "schooler",
+          "aliases": ["Smithers"]
+        },
+        {
+          "answer": "Moe Szyslak",
+          "tier": "schooler",
+          "aliases": ["Moe"]
+        },
+        {
+          "answer": "Barney Gumble",
+          "tier": "schooler",
+          "aliases": ["Barney"]
+        },
+        {
+          "answer": "Krusty the Clown",
+          "tier": "schooler",
+          "aliases": ["Krusty", "Herschel Krustofsky"]
+        },
+        {
+          "answer": "Milhouse Van Houten",
+          "tier": "schooler",
+          "aliases": ["Milhouse"]
+        },
+        {
+          "answer": "Nelson Muntz",
+          "tier": "schooler",
+          "aliases": ["Nelson"]
+        },
+        {
+          "answer": "Ralph Wiggum",
+          "tier": "schooler",
+          "aliases": ["Ralph"]
+        },
+        {
+          "answer": "Chief Wiggum",
+          "tier": "schooler",
+          "aliases": ["Clancy Wiggum"]
+        },
+        {
+          "answer": "Principal Skinner",
+          "tier": "schooler",
+          "aliases": ["Seymour Skinner", "Skinner"]
+        },
+        {
+          "answer": "Apu Nahasapeemapetilon",
+          "tier": "schooler",
+          "aliases": ["Apu"]
+        },
+        {
+          "answer": "Grampa Simpson",
+          "tier": "schooler",
+          "aliases": ["Abe Simpson", "Abraham Simpson", "Grandpa Simpson"]
+        },
+        {
+          "answer": "Patty Bouvier",
+          "tier": "schooler",
+          "aliases": ["Patty"]
+        },
+        {
+          "answer": "Selma Bouvier",
+          "tier": "schooler",
+          "aliases": ["Selma"]
+        },
+        {
+          "answer": "Sideshow Bob",
+          "tier": "schooler",
+          "aliases": ["Robert Terwilliger"]
+        },
+        {
+          "answer": "Otto Mann",
+          "tier": "schooler",
+          "aliases": ["Otto"]
+        },
+        {
+          "answer": "Comic Book Guy",
+          "tier": "schooler",
+          "aliases": ["Jeff Albertson"]
+        },
+        {
+          "answer": "Edna Krabappel",
+          "tier": "schooler",
+          "aliases": ["Mrs. Krabappel"]
+        },
+        {
+          "answer": "Groundskeeper Willie",
+          "tier": "schooler",
+          "aliases": ["Willie"]
+        },
+        {
+          "answer": "Lenny Leonard",
+          "tier": "schooler",
+          "aliases": ["Lenny"]
+        },
+        {
+          "answer": "Carl Carlson",
+          "tier": "schooler",
+          "aliases": ["Carl"]
+        },
+        {
+          "answer": "Dr. Hibbert",
+          "tier": "schooler",
+          "aliases": ["Julius Hibbert"]
+        },
+        {
+          "answer": "Mayor Quimby",
+          "tier": "schooler",
+          "aliases": ["Joe Quimby", "Quimby"]
+        },
+        {
+          "answer": "Reverend Lovejoy",
+          "tier": "rare",
+          "aliases": ["Timothy Lovejoy"]
+        },
+        { "answer": "Helen Lovejoy", "tier": "rare" },
+        { "answer": "Maude Flanders", "tier": "rare" },
+        { "answer": "Rod Flanders", "tier": "rare", "aliases": ["Rod"] },
+        { "answer": "Todd Flanders", "tier": "rare", "aliases": ["Todd"] },
+        {
+          "answer": "Professor Frink",
+          "tier": "rare",
+          "aliases": ["John Frink", "Frink"]
+        },
+        {
+          "answer": "Dr. Nick",
+          "tier": "rare",
+          "aliases": ["Dr. Nick Riviera", "Nick Riviera"]
+        },
+        { "answer": "Lionel Hutz", "tier": "rare" },
+        { "answer": "Troy McClure", "tier": "rare" },
+        { "answer": "Kent Brockman", "tier": "rare" },
+        {
+          "answer": "Fat Tony",
+          "tier": "rare",
+          "aliases": ["Anthony D'Amico"]
+        },
+        {
+          "answer": "Snake Jailbird",
+          "tier": "rare",
+          "aliases": ["Snake"]
+        },
+        {
+          "answer": "Hans Moleman",
+          "tier": "rare",
+          "aliases": ["Moleman"],
+          "quip": "Despite looking ninety, he once insisted drinking had ruined his life because he was only thirty-one."
+        },
+        { "answer": "Duffman", "tier": "rare" },
+        { "answer": "Disco Stu", "tier": "rare" },
+        {
+          "answer": "Cletus Spuckler",
+          "tier": "rare",
+          "aliases": ["Cletus"]
+        },
+        {
+          "answer": "Brandine Spuckler",
+          "tier": "rare",
+          "aliases": ["Brandine"]
+        },
+        {
+          "answer": "Martin Prince",
+          "tier": "rare",
+          "aliases": ["Martin"]
+        },
+        { "answer": "Sherri", "tier": "rare" },
+        { "answer": "Terri", "tier": "rare" },
+        { "answer": "Jimbo Jones", "tier": "rare", "aliases": ["Jimbo"] },
+        { "answer": "Dolph Starbeam", "tier": "rare", "aliases": ["Dolph"] },
+        {
+          "answer": "Kearney Zzyzwicz",
+          "tier": "rare",
+          "aliases": ["Kearney"]
+        },
+        {
+          "answer": "Superintendent Chalmers",
+          "tier": "rare",
+          "aliases": ["Gary Chalmers", "Chalmers"]
+        },
+        { "answer": "Agnes Skinner", "tier": "rare" },
+        { "answer": "Mona Simpson", "tier": "rare" },
+        {
+          "answer": "Herb Powell",
+          "tier": "rare",
+          "aliases": ["Herbert Powell"]
+        },
+        {
+          "answer": "Snowball II",
+          "tier": "rare",
+          "aliases": ["Snowball", "Snowball 2"]
+        },
+        { "answer": "Itchy", "tier": "rare" },
+        { "answer": "Scratchy", "tier": "rare" },
+        { "answer": "Kang", "tier": "rare" },
+        { "answer": "Kodos", "tier": "rare" },
+        {
+          "answer": "Sideshow Mel",
+          "tier": "rare",
+          "aliases": ["Melvin Van Horne"]
+        },
+        {
+          "answer": "Rainier Wolfcastle",
+          "tier": "rare",
+          "aliases": ["McBain"]
+        },
+        { "answer": "Bumblebee Man", "tier": "rare" },
+        {
+          "answer": "Sea Captain",
+          "tier": "rare",
+          "aliases": ["Horatio McCallister", "Captain McCallister"]
+        },
+        {
+          "answer": "Crazy Cat Lady",
+          "tier": "rare",
+          "aliases": ["Eleanor Abernathy"]
+        },
+        { "answer": "Gil Gunderson", "tier": "rare", "aliases": ["Old Gil"] },
+        { "answer": "Jasper Beardly", "tier": "rare", "aliases": ["Jasper"] },
+        { "answer": "Kirk Van Houten", "tier": "rare" },
+        { "answer": "Luann Van Houten", "tier": "rare" },
+        {
+          "answer": "Manjula Nahasapeemapetilon",
+          "tier": "rare",
+          "aliases": ["Manjula"]
+        },
+        {
+          "answer": "Frank Grimes",
+          "tier": "deepcut",
+          "aliases": ["Grimey"],
+          "quip": "The sole realistic human ever to enter Springfield, driven mad by Homer's inexplicable good fortune."
+        },
+        {
+          "answer": "Hank Scorpio",
+          "tier": "deepcut",
+          "quip": "A Bond-style supervillain who nevertheless remains the kindest boss Homer has ever worked for."
+        },
+        { "answer": "Lyle Lanley", "tier": "deepcut" },
+        { "answer": "Bleeding Gums Murphy", "tier": "deepcut" },
+        {
+          "answer": "Poochie",
+          "tier": "deepcut",
+          "quip": "Died on the way back to his home planet after one poorly received focus-group debut."
+        },
+        {
+          "answer": "Squeaky-Voiced Teen",
+          "tier": "deepcut",
+          "aliases": ["Jeremy Freedman"]
+        },
+        {
+          "answer": "Lunchlady Doris",
+          "tier": "deepcut",
+          "aliases": ["Doris Freedman"]
+        },
+        {
+          "answer": "Miss Hoover",
+          "tier": "deepcut",
+          "aliases": ["Elizabeth Hoover"]
+        },
+        { "answer": "Dewey Largo", "tier": "deepcut" },
+        { "answer": "Lindsey Naegle", "tier": "deepcut" },
+        { "answer": "Rich Texan", "tier": "deepcut" },
+        {
+          "answer": "Judge Snyder",
+          "tier": "deepcut",
+          "aliases": ["Roy Snyder"]
+        },
+        { "answer": "Blue-Haired Lawyer", "tier": "deepcut" },
+        { "answer": "Cookie Kwan", "tier": "deepcut" },
+        { "answer": "Luigi Risotto", "tier": "deepcut" },
+        { "answer": "Herman Hermann", "tier": "deepcut" },
+        { "answer": "Artie Ziff", "tier": "deepcut" },
+        { "answer": "Mindy Simmons", "tier": "deepcut" },
+        { "answer": "Lurleen Lumpkin", "tier": "deepcut" },
+        { "answer": "Uter Zorker", "tier": "deepcut", "aliases": ["Uter"] },
+        { "answer": "Janey Powell", "tier": "deepcut" },
+        { "answer": "Jessica Lovejoy", "tier": "deepcut" },
+        { "answer": "Sarah Wiggum", "tier": "deepcut" },
+        { "answer": "Johnny Tightlips", "tier": "deepcut" },
+        { "answer": "Frankie the Squealer", "tier": "deepcut" },
+        { "answer": "Mr. Teeny", "tier": "deepcut" },
+        { "answer": "Blinky", "tier": "deepcut" },
+        { "answer": "Jub-Jub", "tier": "deepcut" },
+        { "answer": "Stampy", "tier": "deepcut" },
+        { "answer": "Drederick Tatum", "tier": "deepcut" },
+        {
+          "answer": "Dr. Marvin Monroe",
+          "tier": "deepcut",
+          "aliases": ["Marvin Monroe"]
+        },
+        { "answer": "Jacqueline Bouvier", "tier": "deepcut" },
+        { "answer": "Ruth Powers", "tier": "deepcut" },
+        { "answer": "Rex Banner", "tier": "deepcut" },
+        { "answer": "Rabbi Hyman Krustofsky", "tier": "deepcut" },
+        { "answer": "Lou", "tier": "deepcut" },
+        { "answer": "Eddie", "tier": "deepcut" },
+        {
+          "answer": "Handsome Pete",
+          "tier": "krillion",
+          "quip": "Krusty's miniature street-performing doppelgänger who dances for nickels down by the docks."
+        },
+        {
+          "answer": "Joey Joe-Joe Junior Shabadoo",
+          "tier": "krillion",
+          "quip": "Called the worst name Moe had ever heard moments before its actual owner fled the tavern in tears."
+        }
+      ]
+    }
+  ]
+}

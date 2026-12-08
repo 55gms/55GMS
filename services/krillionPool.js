@@ -1,21 +1,35 @@
 import { createHash } from "node:crypto";
 import fs from "node:fs/promises";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
 import zlib from "node:zlib";
-import { KRILLION_CACHE_DIR, lookupKey, normalize } from "./krillion.js";
+import {
+  buildAnswerIndex,
+  KRILLION_CACHE_DIR,
+  lookupKey,
+  normalize,
+} from "./krillion.js";
 
 const gzip = promisify(zlib.gzip);
 const gunzip = promisify(zlib.gunzip);
 
-// Every Krillion prompt this server has, with its whole answer table: the
-// daily prompts services/krillion.js keeps (a new seven each day), and the
-// games krillion.io gives away (the first Unlimited game and the first game
-// of each pack). The rest of Unlimited and the packs, and the archive, are
-// paid on krillion.io and are not fetched. Unlimited (krillionUnlimited.js)
-// and Puffer Party (on the multiplayer server, through /internal/pool) deal
-// from this pool.
+// Every Krillion prompt this server has, with its whole answer table:
+// - curated prompt packs committed in data/krillion/prompts/*.json
+// - the daily prompts services/krillion.js keeps (a new seven each day)
+// - the games krillion.io gives away (the first Unlimited game and the first
+//   game of each pack), repaired and enriched with data/krillion/patches.json
+// Unlimited (krillionUnlimited.js) and Puffer Party (on the multiplayer
+// server, through /internal/pool) deal from this pool.
 const UPSTREAM = "https://krillion.io";
+const CURATED_DIR = path.join(
+  path.dirname(fileURLToPath(import.meta.url)),
+  "..",
+  "data",
+  "krillion",
+);
+const CURATED_PROMPTS_DIR = path.join(CURATED_DIR, "prompts");
+const CURATED_PATCHES_FILE = path.join(CURATED_DIR, "patches.json");
 const FREE_GAMES = [
   ["unlimited-1", "/api/unlimited/1/reveal"],
   ["geography-1", "/api/packs/geography/1/reveal"],
@@ -31,14 +45,15 @@ const FETCH_TIMEOUT_MS = 180_000;
 const LOCK_STALE_MS = 10 * 60_000;
 const RESCAN_MS = 60_000;
 const DAY_FILE = /^(\d{4}-\d{2}-\d{2})\.today\.json$/;
-const TIERS = new Set([
-  "plankton",
-  "tooclever",
-  "schooler",
-  "rare",
-  "deepcut",
-  "krillion",
-]);
+const TIER_SCORES = {
+  plankton: 10,
+  tooclever: 15,
+  schooler: 30,
+  rare: 60,
+  deepcut: 85,
+  krillion: 100,
+};
+const TIERS = new Set(Object.keys(TIER_SCORES));
 
 const freeFile = (name) => path.join(FREE_DIR, `${name}.json.gz`);
 
@@ -60,17 +75,109 @@ function cleanAnswers(list) {
   for (const item of list) {
     if (!item || typeof item.answer !== "string" || !TIERS.has(item.tier))
       continue;
+    if (!normalize(item.answer)) continue;
+    const score =
+      Number.isFinite(Number(item.score)) && Number(item.score) > 0
+        ? Number(item.score)
+        : TIER_SCORES[item.tier];
     const entry = {
       answer: item.answer,
       tier: item.tier,
-      score: Number(item.score) || 0,
+      score,
     };
-    if (typeof item.quip === "string") entry.quip = item.quip;
+    if (typeof item.quip === "string" && item.quip.trim()) {
+      entry.quip = item.quip;
+    }
     if (Array.isArray(item.aliases)) {
-      entry.aliases = item.aliases.filter((a) => typeof a === "string");
+      const aliases = item.aliases.filter(
+        (a) => typeof a === "string" && a.trim(),
+      );
+      if (aliases.length) entry.aliases = aliases;
     }
     out.push(entry);
   }
+  return out;
+}
+
+function mergeAliases(existing, extra) {
+  const out = [];
+  const seen = new Set();
+  for (const list of [existing, extra]) {
+    if (!Array.isArray(list)) continue;
+    for (const a of list) {
+      if (typeof a !== "string" || !a.trim()) continue;
+      const key = normalize(a);
+      if (!key || seen.has(key)) continue;
+      seen.add(key);
+      out.push(a);
+    }
+  }
+  return out;
+}
+
+// Applies a patch entry from data/krillion/patches.json to an upstream prompt:
+// removes bad answers, fixes tiers/quips, attaches aliases, and adds missing
+// answers (for example, the ones krillion.io's pack reveals truncate at 60).
+function applyPatch(answers, patch) {
+  if (!patch) return answers;
+  const removed = new Set(
+    Array.isArray(patch.remove)
+      ? patch.remove.map(normalize).filter(Boolean)
+      : [],
+  );
+  const aliasMap = new Map();
+  if (patch.aliases && typeof patch.aliases === "object") {
+    for (const [name, list] of Object.entries(patch.aliases)) {
+      const key = normalize(name);
+      if (key && Array.isArray(list)) aliasMap.set(key, list);
+    }
+  }
+  const quipMap = new Map();
+  if (patch.quips && typeof patch.quips === "object") {
+    for (const [name, quip] of Object.entries(patch.quips)) {
+      const key = normalize(name);
+      if (key && typeof quip === "string" && quip.trim())
+        quipMap.set(key, quip);
+    }
+  }
+  const tierMap = new Map();
+  if (patch.tiers && typeof patch.tiers === "object") {
+    for (const [name, tier] of Object.entries(patch.tiers)) {
+      const key = normalize(name);
+      if (key && TIERS.has(tier)) tierMap.set(key, tier);
+    }
+  }
+
+  const present = new Set();
+  const out = [];
+  for (const item of answers) {
+    const key = normalize(item.answer);
+    if (!key || removed.has(key) || present.has(key)) continue;
+    present.add(key);
+    const entry = { ...item };
+    const newTier = tierMap.get(key);
+    if (newTier) {
+      entry.tier = newTier;
+      entry.score = TIER_SCORES[newTier];
+    }
+    const newQuip = quipMap.get(key);
+    if (newQuip) entry.quip = newQuip;
+    const extraAliases = aliasMap.get(key);
+    if (extraAliases) {
+      const merged = mergeAliases(entry.aliases, extraAliases);
+      if (merged.length) entry.aliases = merged;
+    }
+    out.push(entry);
+  }
+
+  for (const item of cleanAnswers(patch.add)) {
+    const key = normalize(item.answer);
+    if (!key || removed.has(key) || present.has(key)) continue;
+    present.add(key);
+    out.push(item);
+  }
+
+  out.sort((a, b) => b.score - a.score || a.answer.localeCompare(b.answer));
   return out;
 }
 
@@ -145,11 +252,20 @@ async function readGz(file) {
   return JSON.parse(await gunzip(await fs.readFile(file)));
 }
 
-// The sources on disk, oldest first, with what identifies their contents.
+// The sources on disk, curated first, then past daily games and free games.
 // A day joins once it is over: until then it is the daily game, and its
 // answers are still being added to.
 async function listSources() {
   const sources = [];
+  const curatedFiles = (await fs.readdir(CURATED_PROMPTS_DIR).catch(() => []))
+    .filter((name) => name.endsWith(".json"))
+    .sort();
+  for (const name of curatedFiles) {
+    const file = path.join(CURATED_PROMPTS_DIR, name);
+    const stat = await fs.stat(file).catch(() => null);
+    if (stat)
+      sources.push({ id: `curated:${name}`, kind: "curated", file, stat });
+  }
   const days = await fs.readdir(KRILLION_CACHE_DIR).catch(() => []);
   for (const name of days.sort()) {
     const date = name.match(DAY_FILE)?.[1];
@@ -170,7 +286,25 @@ async function listSources() {
   return sources;
 }
 
+async function loadPatches() {
+  const stat = await fs.stat(CURATED_PATCHES_FILE).catch(() => null);
+  if (!stat) return { sig: "", byId: new Map() };
+  const data = JSON.parse(await fs.readFile(CURATED_PATCHES_FILE, "utf8"));
+  const byId = new Map();
+  for (const patch of Array.isArray(data?.patches) ? data.patches : []) {
+    if (typeof patch?.text !== "string") continue;
+    const id = normalize(patch.text);
+    if (id) byId.set(id, patch);
+  }
+  return { sig: `patches:${stat.size}:${stat.mtimeMs}`, byId };
+}
+
 async function readSource(source) {
+  if (source.kind === "curated") {
+    const data = JSON.parse(await fs.readFile(source.file, "utf8"));
+    const list = Array.isArray(data?.prompts) ? data.prompts : [];
+    return list.map((p) => ({ text: p.text, answers: p.answers }));
+  }
   if (source.kind === "day") {
     const today = JSON.parse(
       await fs.readFile(
@@ -197,9 +331,12 @@ let scannedAt = 0;
 let building = null;
 
 async function build() {
-  const sources = await listSources();
-  const sig = sources
-    .map((s) => `${s.id}:${s.stat.size}:${s.stat.mtimeMs}`)
+  const [sources, patches] = await Promise.all([listSources(), loadPatches()]);
+  const sig = [
+    patches.sig,
+    ...sources.map((s) => `${s.id}:${s.stat.size}:${s.stat.mtimeMs}`),
+  ]
+    .filter(Boolean)
     .join("|");
   if (sig === signature) return pool;
   const seen = new Set();
@@ -212,7 +349,14 @@ async function build() {
     for (const raw of list) {
       if (typeof raw?.text !== "string") continue;
       const id = normalize(raw.text);
-      const answers = cleanAnswers(raw.answers);
+      let answers = cleanAnswers(raw.answers);
+      if (source.kind !== "curated") {
+        answers = applyPatch(answers, patches.byId.get(id));
+      } else {
+        answers.sort(
+          (a, b) => b.score - a.score || a.answer.localeCompare(b.answer),
+        );
+      }
       if (!id || seen.has(id) || answers.length < 5) continue;
       seen.add(id);
       prompts.push({ key: categoryKey(raw.text), text: raw.text, answers });
@@ -244,6 +388,46 @@ export async function getPool() {
   return building;
 }
 
+// Extra alias forms for Puffer Party (whose server strips apostrophes/hyphens
+// to spaces instead of removing them, and only strips a leading "the").
+function partyAliases(answer, aliases) {
+  const seen = new Set();
+  const out = [];
+  const rawAnswer = answer.toLowerCase().trim();
+  const push = (str) => {
+    if (typeof str !== "string") return;
+    const trimmed = str.trim();
+    const low = trimmed.toLowerCase();
+    if (!trimmed || low === rawAnswer || seen.has(low)) return;
+    seen.add(low);
+    out.push(trimmed);
+  };
+  for (const name of aliases || []) push(name);
+  for (const name of [answer, ...(aliases || [])]) {
+    if (typeof name !== "string") continue;
+    let cleaned = name;
+    if (/['’‘`]/.test(cleaned)) {
+      cleaned = cleaned.replace(/['’‘`]/g, "");
+      push(cleaned);
+    }
+    if (/-/.test(cleaned)) {
+      push(cleaned.replace(/-/g, ""));
+    }
+    if (/\b(?:[A-Za-z]\.){2,}/.test(cleaned)) {
+      cleaned = cleaned.replace(/\b(?:[A-Za-z]\.){2,}/g, (m) =>
+        m.replace(/\./g, ""),
+      );
+      push(cleaned);
+    }
+    if (/^(?:a|an)\s+/i.test(cleaned)) {
+      const bare = cleaned.replace(/^(?:a|an)\s+/i, "");
+      push(bare);
+      if (/-/.test(bare)) push(bare.replace(/-/g, ""));
+    }
+  }
+  return out.length ? out : undefined;
+}
+
 // The whole pool as the multiplayer server reads it, gzipped once per version.
 export async function poolForParty() {
   const p = await getPool();
@@ -253,9 +437,12 @@ export async function poolForParty() {
         version: p.version,
         prompts: p.prompts.map(({ text, answers }) => ({
           text,
-          answers: answers.map(({ answer, tier, aliases }) =>
-            aliases ? { answer, tier, aliases } : { answer, tier },
-          ),
+          answers: answers.map(({ answer, tier, aliases }) => {
+            const expanded = partyAliases(answer, aliases);
+            return expanded
+              ? { answer, tier, aliases: expanded }
+              : { answer, tier };
+          }),
         })),
       }),
     );
@@ -266,21 +453,13 @@ export async function poolForParty() {
 // The answer for what a player typed to one prompt, or null.
 export function findInPrompt(prompt, text) {
   if (!prompt.keys) {
-    prompt.keys = new Map();
-    prompt.answers.forEach((item, at) => {
-      for (const name of [item.answer, ...(item.aliases || [])]) {
-        const key = normalize(name);
-        if (!key) continue;
-        const known = prompt.keys.get(key);
-        if (known === undefined || prompt.answers[known].score < item.score) {
-          prompt.keys.set(key, at);
-        }
-      }
-    });
+    const indexed = buildAnswerIndex(prompt.answers);
+    prompt.keys = indexed.keys;
+    prompt.compactKeys = indexed.compactKeys;
   }
   const key = normalize(text);
   if (!key) return null;
-  const at = lookupKey(prompt.keys, key);
+  const at = lookupKey(prompt.keys, key, prompt.compactKeys);
   return at === undefined ? null : prompt.answers[at];
 }
 

@@ -1,0 +1,3175 @@
+{
+  "pack": "everyday",
+  "prompts": [
+    {
+      "text": "Name something with a zipper",
+      "answers": [
+        {
+          "answer": "Jacket",
+          "tier": "plankton",
+          "aliases": ["Zip-Up Jacket", "Zip Jacket"]
+        },
+        {
+          "answer": "Jeans",
+          "tier": "plankton",
+          "aliases": ["Blue Jeans", "Denim Jeans", "Fly"]
+        },
+        {
+          "answer": "Backpack",
+          "tier": "plankton",
+          "aliases": [
+            "Bookbag",
+            "Book Bag",
+            "Rucksack",
+            "School Bag",
+            "Knapsack"
+          ]
+        },
+        {
+          "answer": "Hoodie",
+          "tier": "plankton",
+          "aliases": ["Zip-Up Hoodie", "Zip Hoodie", "Hooded Sweatshirt"]
+        },
+        {
+          "answer": "Suitcase",
+          "tier": "plankton",
+          "aliases": ["Luggage", "Carry-On", "Rolling Suitcase"]
+        },
+        {
+          "answer": "Purse",
+          "tier": "plankton",
+          "aliases": ["Handbag", "Pocketbook", "Clutch"]
+        },
+        { "answer": "Tent", "tier": "plankton", "aliases": ["Camping Tent"] },
+        {
+          "answer": "Your Mouth",
+          "tier": "tooclever",
+          "aliases": ["Mouth", "Lips", "Your Lips"],
+          "quip": "Every elementary teacher's preferred piece of imaginary hardware for quieting a loud classroom."
+        },
+        {
+          "answer": "Zip File",
+          "tier": "tooclever",
+          "aliases": ["Zip Archive", "Zip Folder", ".zip"],
+          "quip": "Named after the zipper by Phil Katz in 1989 to suggest speed, though it contains zero interlocking teeth."
+        },
+        {
+          "answer": "Pants",
+          "tier": "schooler",
+          "aliases": ["Trousers", "Slacks", "Khakis", "Chinos"]
+        },
+        { "answer": "Sleeping Bag", "tier": "schooler" },
+        {
+          "answer": "Boots",
+          "tier": "schooler",
+          "aliases": ["Zip-Up Boots", "Ankle Boots", "Combat Boots"]
+        },
+        {
+          "answer": "Coat",
+          "tier": "schooler",
+          "aliases": ["Winter Coat", "Overcoat", "Trench Coat"]
+        },
+        {
+          "answer": "Wallet",
+          "tier": "schooler",
+          "aliases": ["Zip Wallet", "Zip-Around Wallet"]
+        },
+        {
+          "answer": "Dress",
+          "tier": "schooler",
+          "aliases": ["Evening Gown", "Gown"]
+        },
+        {
+          "answer": "Pencil Case",
+          "tier": "schooler",
+          "aliases": ["Pencil Pouch", "Pencil Bag"]
+        },
+        {
+          "answer": "Duffel Bag",
+          "tier": "schooler",
+          "aliases": ["Duffle Bag", "Weekender Bag"]
+        },
+        {
+          "answer": "Vest",
+          "tier": "schooler",
+          "aliases": ["Puffer Vest", "Gilet", "Fleece Vest"]
+        },
+        {
+          "answer": "Lunchbox",
+          "tier": "schooler",
+          "aliases": ["Lunch Bag", "Lunch Box"]
+        },
+        {
+          "answer": "Fanny Pack",
+          "tier": "schooler",
+          "aliases": ["Bum Bag", "Waist Pack", "Belt Bag", "Crossbody Bag"]
+        },
+        {
+          "answer": "Skirt",
+          "tier": "schooler",
+          "aliases": ["Mini Skirt", "Pencil Skirt"]
+        },
+        {
+          "answer": "Briefcase",
+          "tier": "schooler",
+          "aliases": ["Messenger Bag", "Satchel"]
+        },
+        {
+          "answer": "Wetsuit",
+          "tier": "schooler",
+          "aliases": ["Wet Suit", "Dive Suit"]
+        },
+        {
+          "answer": "Sweatshirt",
+          "tier": "schooler",
+          "aliases": ["Quarter-Zip", "Half-Zip", "Pullover"]
+        },
+        {
+          "answer": "Makeup Bag",
+          "tier": "schooler",
+          "aliases": ["Cosmetic Bag", "Cosmetics Bag"]
+        },
+        {
+          "answer": "Windbreaker",
+          "tier": "schooler",
+          "aliases": ["Anorak", "Shell Jacket"]
+        },
+        {
+          "answer": "Gym Bag",
+          "tier": "schooler",
+          "aliases": ["Sports Bag", "Kit Bag"]
+        },
+        {
+          "answer": "Pillowcase",
+          "tier": "schooler",
+          "aliases": ["Pillow Cover", "Pillow Protector"]
+        },
+        {
+          "answer": "Shorts",
+          "tier": "schooler",
+          "aliases": ["Cargo Shorts", "Denim Shorts"]
+        },
+        {
+          "answer": "Cushion Cover",
+          "tier": "rare",
+          "aliases": ["Couch Cushion", "Sofa Cushion", "Throw Pillow"]
+        },
+        {
+          "answer": "Mattress Cover",
+          "tier": "rare",
+          "aliases": ["Mattress Protector", "Mattress Encasement"]
+        },
+        { "answer": "Ski Pants", "tier": "rare", "aliases": ["Snow Pants"] },
+        {
+          "answer": "Jumpsuit",
+          "tier": "rare",
+          "aliases": ["Onesie", "Catsuit", "Bodysuit"]
+        },
+        { "answer": "Romper", "tier": "rare", "aliases": ["Playsuit"] },
+        {
+          "answer": "Raincoat",
+          "tier": "rare",
+          "aliases": ["Rain Jacket", "Waterproof Jacket", "Mac"]
+        },
+        {
+          "answer": "Parka",
+          "tier": "rare",
+          "aliases": ["Puffer Jacket", "Down Jacket"]
+        },
+        { "answer": "Fleece", "tier": "rare", "aliases": ["Fleece Jacket"] },
+        {
+          "answer": "Snowsuit",
+          "tier": "rare",
+          "aliases": ["Ski Suit", "Bunting"]
+        },
+        {
+          "answer": "Garment Bag",
+          "tier": "rare",
+          "aliases": ["Suit Bag", "Dress Bag"]
+        },
+        { "answer": "Camera Bag", "tier": "rare", "aliases": ["Camera Case"] },
+        {
+          "answer": "Guitar Case",
+          "tier": "rare",
+          "aliases": ["Gig Bag", "Instrument Case"]
+        },
+        {
+          "answer": "Cooler Bag",
+          "tier": "rare",
+          "aliases": ["Soft Cooler", "Insulated Bag"]
+        },
+        {
+          "answer": "Toiletry Bag",
+          "tier": "rare",
+          "aliases": ["Dopp Kit", "Wash Bag", "Sponge Bag"]
+        },
+        { "answer": "Coin Purse", "tier": "rare", "aliases": ["Change Purse"] },
+        {
+          "answer": "Tracksuit",
+          "tier": "rare",
+          "aliases": ["Track Jacket", "Warm-Up Suit", "Jogging Suit"]
+        },
+        {
+          "answer": "Cardigan",
+          "tier": "rare",
+          "aliases": ["Zip Cardigan", "Sweater", "Jumper"]
+        },
+        {
+          "answer": "Coveralls",
+          "tier": "rare",
+          "aliases": ["Boiler Suit", "Boilersuit", "Mechanic Suit"]
+        },
+        {
+          "answer": "Bean Bag",
+          "tier": "rare",
+          "aliases": ["Bean Bag Chair", "Beanbag"]
+        },
+        {
+          "answer": "Life Jacket",
+          "tier": "rare",
+          "aliases": ["Life Vest", "PFD"]
+        },
+        { "answer": "Tool Bag", "tier": "rare", "aliases": ["Tool Pouch"] },
+        { "answer": "Diaper Bag", "tier": "rare", "aliases": ["Nappy Bag"] },
+        {
+          "answer": "Laptop Sleeve",
+          "tier": "rare",
+          "aliases": ["Laptop Bag", "Laptop Case", "Computer Bag"]
+        },
+        {
+          "answer": "Trapper Keeper",
+          "tier": "rare",
+          "aliases": ["Zipper Binder", "Zip Binder"],
+          "quip": "Zippered school binders became a hallway status symbol in the 1990s by keeping loose-leaf paper from escaping."
+        },
+        {
+          "answer": "Duvet Cover",
+          "tier": "rare",
+          "aliases": ["Comforter Cover"]
+        },
+        { "answer": "Golf Bag", "tier": "rare" },
+        { "answer": "Drysuit", "tier": "deepcut", "aliases": ["Dry Suit"] },
+        {
+          "answer": "Hazmat Suit",
+          "tier": "deepcut",
+          "aliases": ["CBRN Suit", "Biohazard Suit"]
+        },
+        {
+          "answer": "Beekeeper Suit",
+          "tier": "deepcut",
+          "aliases": ["Bee Suit", "Beekeeping Suit"],
+          "quip": "Beekeeping veils zip directly onto the collar because even a quarter-inch gap invites dozens of angry scouts."
+        },
+        {
+          "answer": "Flight Suit",
+          "tier": "deepcut",
+          "aliases": ["Pilot Suit", "G-Suit"]
+        },
+        {
+          "answer": "Body Bag",
+          "tier": "deepcut",
+          "aliases": ["Cadaver Pouch", "Human Remains Pouch"]
+        },
+        {
+          "answer": "Bivvy Sack",
+          "tier": "deepcut",
+          "aliases": ["Bivy Bag", "Bivouac Sack"]
+        },
+        {
+          "answer": "Hammock Bug Net",
+          "tier": "deepcut",
+          "aliases": ["Mosquito Net", "Camping Hammock"]
+        },
+        {
+          "answer": "Jeep Soft Top",
+          "tier": "deepcut",
+          "aliases": ["Convertible Top", "Soft Top Window"]
+        },
+        {
+          "answer": "Motorcycle Leathers",
+          "tier": "deepcut",
+          "aliases": ["Racing Leathers", "Biker Jacket", "Leather Jacket"]
+        },
+        {
+          "answer": "Packing Cube",
+          "tier": "deepcut",
+          "aliases": ["Compression Cube", "Travel Organizer"]
+        },
+        {
+          "answer": "Laundry Mesh Bag",
+          "tier": "deepcut",
+          "aliases": ["Delicates Bag", "Mesh Laundry Bag", "Garment Wash Bag"]
+        },
+        {
+          "answer": "Watch Roll",
+          "tier": "deepcut",
+          "aliases": ["Watch Case"]
+        },
+        {
+          "answer": "Violin Case",
+          "tier": "deepcut",
+          "aliases": ["Cello Case"]
+        },
+        {
+          "answer": "Dog Coat",
+          "tier": "deepcut",
+          "aliases": ["Dog Jacket", "Pet Carrier"]
+        },
+        {
+          "answer": "Boat Cover",
+          "tier": "deepcut",
+          "aliases": ["Bimini Top", "Marine Enclosure"]
+        },
+        {
+          "answer": "Car Seat Cover",
+          "tier": "deepcut",
+          "aliases": ["Seat Cover"]
+        },
+        {
+          "answer": "Bounce House",
+          "tier": "deepcut",
+          "aliases": ["Inflatable Castle", "Bouncy Castle"],
+          "quip": "Commercial inflatables rely on heavy-duty deflation zippers along the base so crews can empty them in minutes."
+        },
+        {
+          "answer": "Parachute Container",
+          "tier": "deepcut",
+          "aliases": ["Parachute Harness", "Parachute Pack"]
+        },
+        {
+          "answer": "Surgical Skin Closure",
+          "tier": "deepcut",
+          "aliases": ["Surgical Zipper", "ZipLine Closure", "Wound Closure"],
+          "quip": "Adhesive surgical zippers close certain incisions without stitches or staples, leaving fewer puncture scars behind."
+        },
+        {
+          "answer": "Resealable Bag",
+          "tier": "deepcut",
+          "aliases": [
+            "Ziploc",
+            "Ziploc Bag",
+            "Zipper Bag",
+            "Sandwich Bag",
+            "Freezer Bag"
+          ]
+        },
+        {
+          "answer": "Archery Quiver",
+          "tier": "deepcut",
+          "aliases": ["Bow Case", "Rifle Case"]
+        },
+        {
+          "answer": "Ski Boot Bag",
+          "tier": "deepcut",
+          "aliases": ["Snowboard Bag", "Ski Bag"]
+        },
+        {
+          "answer": "Fencing Jacket",
+          "tier": "deepcut",
+          "aliases": ["Fencing Lame"]
+        },
+        {
+          "answer": "Baseball Cleats",
+          "tier": "deepcut",
+          "aliases": ["High-Top Sneakers", "Zip Sneakers", "Galoshes"]
+        },
+        {
+          "answer": "Horse Blanket",
+          "tier": "deepcut",
+          "aliases": ["Horse Rug", "Turnout Rug"]
+        },
+        {
+          "answer": "Apollo Spacesuit",
+          "tier": "krillion",
+          "aliases": ["Spacesuit", "Space Suit", "Pressure Suit", "EVA Suit"],
+          "quip": "NASA's Apollo suits used pressure-sealed brass zippers tested to 120 pounds of force."
+        },
+        {
+          "answer": "Blimp Envelope",
+          "tier": "krillion",
+          "aliases": ["Blimp", "Airship", "Dirigible", "Goodyear Blimp"],
+          "quip": "Airship hulls include heavy-duty airtight zippers along the belly so technicians can crawl inside during inspections."
+        }
+      ]
+    },
+    {
+      "text": "Name something you find in a toolbox",
+      "answers": [
+        {
+          "answer": "Hammer",
+          "tier": "plankton",
+          "aliases": ["Claw Hammer", "Ball-Peen Hammer"]
+        },
+        {
+          "answer": "Screwdriver",
+          "tier": "plankton",
+          "aliases": ["Phillips Screwdriver", "Flathead Screwdriver"]
+        },
+        {
+          "answer": "Wrench",
+          "tier": "plankton",
+          "aliases": ["Spanner", "Open-End Wrench", "Combination Wrench"]
+        },
+        {
+          "answer": "Pliers",
+          "tier": "plankton",
+          "aliases": ["Slip-Joint Pliers"]
+        },
+        {
+          "answer": "Tape Measure",
+          "tier": "plankton",
+          "aliases": ["Measuring Tape"]
+        },
+        {
+          "answer": "Nails",
+          "tier": "plankton",
+          "aliases": ["Finishing Nails", "Brad Nails"]
+        },
+        {
+          "answer": "Screws",
+          "tier": "plankton",
+          "aliases": ["Wood Screws", "Drywall Screws", "Machine Screws"]
+        },
+        {
+          "answer": "Drill",
+          "tier": "plankton",
+          "aliases": ["Power Drill", "Cordless Drill", "Hand Drill"]
+        },
+        {
+          "answer": "Lost 10mm Socket",
+          "tier": "tooclever",
+          "aliases": ["10mm Socket", "Missing 10mm Socket"],
+          "quip": "Statistically the single item most likely to vanish from any mechanic's toolbox on Earth."
+        },
+        {
+          "answer": "Mystery Spare Screw",
+          "tier": "tooclever",
+          "aliases": [
+            "Spare Screw",
+            "Extra Screw",
+            "Leftover Screw",
+            "Loose Screws"
+          ],
+          "quip": "Every toolbox accumulates orphan fasteners whose parent furniture was assembled years ago."
+        },
+        {
+          "answer": "Saw",
+          "tier": "schooler",
+          "aliases": ["Hand Saw", "Handsaw", "Wood Saw"]
+        },
+        {
+          "answer": "Level",
+          "tier": "schooler",
+          "aliases": ["Spirit Level", "Bubble Level", "Torpedo Level"]
+        },
+        {
+          "answer": "Allen Wrench",
+          "tier": "schooler",
+          "aliases": ["Hex Key", "Allen Key", "Inbus"]
+        },
+        {
+          "answer": "Utility Knife",
+          "tier": "schooler",
+          "aliases": ["Box Cutter", "Stanley Knife", "Razor Knife"]
+        },
+        {
+          "answer": "Duct Tape",
+          "tier": "schooler",
+          "aliases": ["Duck Tape", "Gaffer Tape"]
+        },
+        {
+          "answer": "Nuts",
+          "tier": "schooler",
+          "aliases": ["Hex Nuts", "Wing Nuts", "Lock Nuts"]
+        },
+        {
+          "answer": "Bolts",
+          "tier": "schooler",
+          "aliases": ["Hex Bolts", "Carriage Bolts", "Lag Bolts"]
+        },
+        {
+          "answer": "Washers",
+          "tier": "schooler",
+          "aliases": ["Flat Washers", "Lock Washers"]
+        },
+        {
+          "answer": "Sandpaper",
+          "tier": "schooler",
+          "aliases": ["Emery Paper", "Sanding Block"]
+        },
+        {
+          "answer": "Ratchet",
+          "tier": "schooler",
+          "aliases": ["Socket Wrench", "Ratchet Wrench"]
+        },
+        { "answer": "Socket Set", "tier": "schooler", "aliases": ["Sockets"] },
+        {
+          "answer": "Wire Cutters",
+          "tier": "schooler",
+          "aliases": ["Diagonal Cutters", "Side Cutters", "Dykes", "Snips"]
+        },
+        {
+          "answer": "Electrical Tape",
+          "tier": "schooler",
+          "aliases": ["Insulating Tape", "Black Tape"]
+        },
+        {
+          "answer": "Flashlight",
+          "tier": "schooler",
+          "aliases": ["Torch", "Work Light", "Headlamp"]
+        },
+        {
+          "answer": "Wood Glue",
+          "tier": "schooler",
+          "aliases": ["Glue", "Super Glue", "Epoxy"]
+        },
+        {
+          "answer": "Chisel",
+          "tier": "schooler",
+          "aliases": ["Wood Chisel", "Cold Chisel"]
+        },
+        {
+          "answer": "File",
+          "tier": "schooler",
+          "aliases": ["Metal File", "Bastard File", "Needle File"]
+        },
+        {
+          "answer": "Clamp",
+          "tier": "schooler",
+          "aliases": ["C-Clamp", "Bar Clamp", "Spring Clamp", "F-Clamp"]
+        },
+        { "answer": "Hacksaw", "tier": "schooler", "aliases": ["Hack Saw"] },
+        {
+          "answer": "Stud Finder",
+          "tier": "schooler",
+          "aliases": ["Stud Detector"],
+          "quip": "By unspoken law, nobody may use a stud finder on a wall without first pointing it at their own chest."
+        },
+        {
+          "answer": "Crowbar",
+          "tier": "rare",
+          "aliases": ["Pry Bar", "Wrecking Bar", "Jimmy Bar"]
+        },
+        {
+          "answer": "Mallet",
+          "tier": "rare",
+          "aliases": ["Rubber Mallet", "Dead Blow Hammer"]
+        },
+        {
+          "answer": "Needle-Nose Pliers",
+          "tier": "rare",
+          "aliases": ["Long-Nose Pliers", "Snipe-Nose Pliers"]
+        },
+        {
+          "answer": "Locking Pliers",
+          "tier": "rare",
+          "aliases": ["Vise-Grips", "Vice Grips", "Mole Grips"]
+        },
+        {
+          "answer": "Adjustable Wrench",
+          "tier": "rare",
+          "aliases": ["Crescent Wrench", "Adjustable Spanner", "Shifter"]
+        },
+        {
+          "answer": "Pipe Wrench",
+          "tier": "rare",
+          "aliases": ["Stillson Wrench", "Monkey Wrench"]
+        },
+        {
+          "answer": "Putty Knife",
+          "tier": "rare",
+          "aliases": ["Scraper", "Paint Scraper", "Taping Knife"]
+        },
+        {
+          "answer": "Wire Stripper",
+          "tier": "rare",
+          "aliases": ["Wire Strippers"]
+        },
+        {
+          "answer": "Soldering Iron",
+          "tier": "rare",
+          "aliases": ["Solder", "Soldering Gun"]
+        },
+        {
+          "answer": "Multimeter",
+          "tier": "rare",
+          "aliases": ["Voltmeter", "Ohmmeter", "Circuit Tester"]
+        },
+        { "answer": "Chalk Line", "tier": "rare", "aliases": ["Chalk Box"] },
+        {
+          "answer": "Carpenter Pencil",
+          "tier": "rare",
+          "aliases": ["Pencil", "Sharpie", "Marker"]
+        },
+        {
+          "answer": "Speed Square",
+          "tier": "rare",
+          "aliases": [
+            "Carpenter Square",
+            "Framing Square",
+            "Try Square",
+            "Combination Square"
+          ]
+        },
+        {
+          "answer": "Caulking Gun",
+          "tier": "rare",
+          "aliases": ["Caulk Gun", "Silicone Gun"]
+        },
+        { "answer": "Staple Gun", "tier": "rare", "aliases": ["Tacker"] },
+        {
+          "answer": "Tin Snips",
+          "tier": "rare",
+          "aliases": ["Aviation Snips", "Metal Shears"]
+        },
+        { "answer": "Rasp", "tier": "rare", "aliases": ["Wood Rasp"] },
+        {
+          "answer": "Hand Plane",
+          "tier": "rare",
+          "aliases": ["Block Plane", "Wood Plane", "Jack Plane"]
+        },
+        {
+          "answer": "Awl",
+          "tier": "rare",
+          "aliases": ["Scratch Awl", "Bradawl"]
+        },
+        {
+          "answer": "Center Punch",
+          "tier": "rare",
+          "aliases": ["Nail Set", "Punch"]
+        },
+        {
+          "answer": "Drill Bits",
+          "tier": "rare",
+          "aliases": ["Driver Bits", "Screwdriver Bits", "Hole Saw"]
+        },
+        {
+          "answer": "Plumber's Tape",
+          "tier": "rare",
+          "aliases": ["Teflon Tape", "PTFE Tape", "Thread Seal Tape"]
+        },
+        {
+          "answer": "Safety Glasses",
+          "tier": "rare",
+          "aliases": ["Safety Goggles", "Work Gloves", "Gloves"]
+        },
+        {
+          "answer": "Zip Ties",
+          "tier": "rare",
+          "aliases": ["Cable Ties", "Tie Wraps"]
+        },
+        {
+          "answer": "WD-40",
+          "tier": "rare",
+          "aliases": ["Lubricant", "Penetrating Oil", "Machine Oil"],
+          "quip": "Named for Water Displacement, 40th formula, after Rocket Chemical Company scientists spent 39 attempts trying to stop Atlas missiles from rusting."
+        },
+        {
+          "answer": "Wall Anchors",
+          "tier": "rare",
+          "aliases": ["Drywall Anchors", "Toggle Bolts", "Rawlplugs"]
+        },
+        {
+          "answer": "Feeler Gauge",
+          "tier": "deepcut",
+          "aliases": ["Thickness Gauge"]
+        },
+        {
+          "answer": "Vernier Caliper",
+          "tier": "deepcut",
+          "aliases": ["Caliper", "Digital Caliper"]
+        },
+        {
+          "answer": "Micrometer",
+          "tier": "deepcut",
+          "aliases": ["Outside Micrometer"]
+        },
+        {
+          "answer": "Torque Wrench",
+          "tier": "deepcut",
+          "aliases": ["Click Torque Wrench"]
+        },
+        {
+          "answer": "Tap and Die Set",
+          "tier": "deepcut",
+          "aliases": ["Thread Tap", "Tap Wrench"]
+        },
+        {
+          "answer": "Bolt Cutters",
+          "tier": "deepcut",
+          "aliases": ["Bolt Croppers"]
+        },
+        {
+          "answer": "Rivet Gun",
+          "tier": "deepcut",
+          "aliases": ["Pop Riveter", "Riveter"]
+        },
+        { "answer": "Grease Gun", "tier": "deepcut" },
+        {
+          "answer": "Plumb Bob",
+          "tier": "deepcut",
+          "aliases": ["Plumb Line"],
+          "quip": "A pointed weight on a string that has established true vertical since ancient Egyptian masons laid limestone blocks."
+        },
+        {
+          "answer": "Coping Saw",
+          "tier": "deepcut",
+          "aliases": ["Fret Saw", "Scroll Hand Saw"]
+        },
+        {
+          "answer": "Keyhole Saw",
+          "tier": "deepcut",
+          "aliases": ["Jab Saw", "Drywall Saw"]
+        },
+        { "answer": "Spokeshave", "tier": "deepcut", "aliases": ["Drawknife"] },
+        {
+          "answer": "Countersink Bit",
+          "tier": "deepcut",
+          "aliases": ["Countersink"]
+        },
+        {
+          "answer": "Forstner Bit",
+          "tier": "deepcut",
+          "aliases": ["Spade Bit", "Auger Bit"]
+        },
+        {
+          "answer": "Basin Wrench",
+          "tier": "deepcut",
+          "aliases": ["Sink Wrench"]
+        },
+        {
+          "answer": "Strap Wrench",
+          "tier": "deepcut",
+          "aliases": ["Oil Filter Wrench", "Chain Wrench"]
+        },
+        {
+          "answer": "Crowfoot Wrench",
+          "tier": "deepcut",
+          "aliases": ["Flare Nut Wrench", "Line Wrench"]
+        },
+        {
+          "answer": "Conduit Bender",
+          "tier": "deepcut",
+          "aliases": ["Pipe Bender", "Tube Bender"]
+        },
+        {
+          "answer": "Fish Tape",
+          "tier": "deepcut",
+          "aliases": ["Draw Wire", "Electrician's Snake"]
+        },
+        {
+          "answer": "Voltage Tester",
+          "tier": "deepcut",
+          "aliases": ["Non-Contact Voltage Tester", "Voltage Pen"]
+        },
+        {
+          "answer": "Deburring Tool",
+          "tier": "deepcut",
+          "aliases": ["Reamer", "Pipe Reamer"]
+        },
+        {
+          "answer": "Screw Extractor",
+          "tier": "deepcut",
+          "aliases": ["Easy Out", "EZ-Out", "Bolt Extractor"]
+        },
+        { "answer": "Gasket Scraper", "tier": "deepcut" },
+        {
+          "answer": "Snap Ring Pliers",
+          "tier": "deepcut",
+          "aliases": ["Circlip Pliers", "Retaining Ring Pliers"]
+        },
+        {
+          "answer": "Crimping Tool",
+          "tier": "deepcut",
+          "aliases": ["Crimper", "Wire Crimper"]
+        },
+        {
+          "answer": "Tubing Cutter",
+          "tier": "deepcut",
+          "aliases": ["Pipe Cutter", "PVC Cutter"]
+        },
+        {
+          "answer": "Torx Driver",
+          "tier": "deepcut",
+          "aliases": ["Star Driver", "Torx Key", "Robertson Screwdriver"]
+        },
+        {
+          "answer": "Cat's Paw",
+          "tier": "krillion",
+          "aliases": ["Nail Puller", "Japanese Nail Puller"],
+          "quip": "A hooked steel pry bar shaped to dig beneath recessed nail heads before a claw hammer can get a grip."
+        },
+        {
+          "answer": "Dovetail Marker",
+          "tier": "krillion",
+          "aliases": ["Dovetail Guide", "Dovetail Saddle", "Dovetail Template"],
+          "quip": "A machined brass or aluminum saddle cut to 1:6 and 1:8 angles so cabinetmakers can scribe interlocking joints by hand."
+        }
+      ]
+    },
+    {
+      "text": "Name something you plug into a wall outlet",
+      "answers": [
+        {
+          "answer": "Lamp",
+          "tier": "plankton",
+          "aliases": ["Desk Lamp", "Floor Lamp", "Table Lamp"]
+        },
+        {
+          "answer": "Television",
+          "tier": "plankton",
+          "aliases": ["TV", "Tele", "Telly", "Smart TV"]
+        },
+        {
+          "answer": "Phone Charger",
+          "tier": "plankton",
+          "aliases": [
+            "Charger",
+            "Charging Brick",
+            "USB Charger",
+            "Cell Phone Charger"
+          ]
+        },
+        {
+          "answer": "Toaster",
+          "tier": "plankton",
+          "aliases": ["Toaster Oven"]
+        },
+        {
+          "answer": "Microwave",
+          "tier": "plankton",
+          "aliases": ["Microwave Oven"]
+        },
+        {
+          "answer": "Refrigerator",
+          "tier": "plankton",
+          "aliases": ["Fridge", "Freezer", "Mini Fridge"]
+        },
+        {
+          "answer": "Vacuum Cleaner",
+          "tier": "plankton",
+          "aliases": ["Vacuum", "Hoover"]
+        },
+        {
+          "answer": "Fan",
+          "tier": "plankton",
+          "aliases": ["Box Fan", "Oscillating Fan", "Standing Fan"]
+        },
+        {
+          "answer": "A Fork",
+          "tier": "tooclever",
+          "aliases": ["Fork", "Butter Knife", "Paperclip"],
+          "quip": "Technically fits the slots, though every electrician and parent strongly advises against finding out why."
+        },
+        {
+          "answer": "Outlet Cover",
+          "tier": "tooclever",
+          "aliases": [
+            "Safety Plug",
+            "Outlet Plug",
+            "Childproof Plug",
+            "Socket Cover"
+          ],
+          "quip": "The one object manufactured to plug into a wall outlet solely to stop anything else from doing so."
+        },
+        {
+          "answer": "Computer",
+          "tier": "schooler",
+          "aliases": ["Desktop Computer", "PC", "iMac"]
+        },
+        {
+          "answer": "Laptop Charger",
+          "tier": "schooler",
+          "aliases": ["Laptop", "MacBook Charger"]
+        },
+        {
+          "answer": "Coffee Maker",
+          "tier": "schooler",
+          "aliases": ["Coffee Machine", "Coffee Pot", "Keurig"]
+        },
+        {
+          "answer": "Blender",
+          "tier": "schooler",
+          "aliases": ["NutriBullet", "Vitamix"]
+        },
+        {
+          "answer": "Hair Dryer",
+          "tier": "schooler",
+          "aliases": ["Blow Dryer", "Blowdryer"]
+        },
+        {
+          "answer": "Iron",
+          "tier": "schooler",
+          "aliases": ["Clothes Iron", "Steam Iron", "Garment Steamer"]
+        },
+        {
+          "answer": "Air Conditioner",
+          "tier": "schooler",
+          "aliases": ["AC", "Window AC", "Portable AC"]
+        },
+        {
+          "answer": "Space Heater",
+          "tier": "schooler",
+          "aliases": ["Heater", "Electric Heater", "Radiator"]
+        },
+        {
+          "answer": "Power Strip",
+          "tier": "schooler",
+          "aliases": ["Surge Protector", "Multiplug", "Power Bar"]
+        },
+        {
+          "answer": "Extension Cord",
+          "tier": "schooler",
+          "aliases": ["Extension Lead", "Power Cord"]
+        },
+        {
+          "answer": "Game Console",
+          "tier": "schooler",
+          "aliases": [
+            "PlayStation",
+            "Xbox",
+            "Nintendo Switch",
+            "PS5",
+            "Gaming Console"
+          ]
+        },
+        {
+          "answer": "Wi-Fi Router",
+          "tier": "schooler",
+          "aliases": ["Router", "Modem"]
+        },
+        {
+          "answer": "Printer",
+          "tier": "schooler",
+          "aliases": ["Scanner", "3D Printer"]
+        },
+        {
+          "answer": "Washing Machine",
+          "tier": "schooler",
+          "aliases": ["Washer"]
+        },
+        {
+          "answer": "Clothes Dryer",
+          "tier": "schooler",
+          "aliases": ["Dryer", "Tumble Dryer"]
+        },
+        { "answer": "Dishwasher", "tier": "schooler" },
+        {
+          "answer": "Alarm Clock",
+          "tier": "schooler",
+          "aliases": ["Clock Radio", "Digital Clock", "Clock"]
+        },
+        {
+          "answer": "Nightlight",
+          "tier": "schooler",
+          "aliases": ["Night Light"]
+        },
+        {
+          "answer": "Stand Mixer",
+          "tier": "schooler",
+          "aliases": ["KitchenAid", "Hand Mixer", "Mixer"]
+        },
+        {
+          "answer": "Air Fryer",
+          "tier": "schooler",
+          "aliases": ["Deep Fryer"]
+        },
+        {
+          "answer": "Slow Cooker",
+          "tier": "rare",
+          "aliases": ["Crock-Pot", "Crockpot", "Instant Pot", "Pressure Cooker"]
+        },
+        { "answer": "Rice Cooker", "tier": "rare" },
+        {
+          "answer": "Electric Kettle",
+          "tier": "rare",
+          "aliases": ["Kettle", "Tea Kettle", "Water Boiler"],
+          "quip": "British kettles boil nearly twice as fast as American ones because UK household outlets supply 230 volts instead of 120."
+        },
+        {
+          "answer": "Waffle Maker",
+          "tier": "rare",
+          "aliases": ["Waffle Iron"]
+        },
+        { "answer": "Food Processor", "tier": "rare" },
+        {
+          "answer": "Espresso Machine",
+          "tier": "rare",
+          "aliases": ["Coffee Grinder"]
+        },
+        { "answer": "Humidifier", "tier": "rare" },
+        { "answer": "Dehumidifier", "tier": "rare" },
+        { "answer": "Air Purifier", "tier": "rare", "aliases": ["Air Filter"] },
+        {
+          "answer": "Christmas Lights",
+          "tier": "rare",
+          "aliases": ["String Lights", "Fairy Lights", "LED Strip"]
+        },
+        {
+          "answer": "Electric Blanket",
+          "tier": "rare",
+          "aliases": ["Heated Blanket", "Heating Pad"]
+        },
+        {
+          "answer": "Curling Iron",
+          "tier": "rare",
+          "aliases": ["Hair Straightener", "Flat Iron"]
+        },
+        {
+          "answer": "Electric Shaver",
+          "tier": "rare",
+          "aliases": ["Electric Razor", "Hair Clippers"]
+        },
+        {
+          "answer": "Electric Toothbrush",
+          "tier": "rare",
+          "aliases": ["Toothbrush Charger", "Water Flosser"]
+        },
+        {
+          "answer": "Computer Monitor",
+          "tier": "rare",
+          "aliases": ["Monitor", "Display"]
+        },
+        {
+          "answer": "Speaker",
+          "tier": "rare",
+          "aliases": [
+            "Smart Speaker",
+            "Alexa",
+            "Soundbar",
+            "Subwoofer",
+            "Stereo"
+          ]
+        },
+        {
+          "answer": "Record Player",
+          "tier": "rare",
+          "aliases": ["Turntable", "Vinyl Player"]
+        },
+        { "answer": "Paper Shredder", "tier": "rare", "aliases": ["Shredder"] },
+        { "answer": "Sewing Machine", "tier": "rare", "aliases": ["Serger"] },
+        {
+          "answer": "Air Freshener",
+          "tier": "rare",
+          "aliases": [
+            "Plug-In Air Freshener",
+            "Glade PlugIn",
+            "Oil Diffuser",
+            "Wax Melter"
+          ]
+        },
+        {
+          "answer": "Treadmill",
+          "tier": "rare",
+          "aliases": ["Elliptical", "Peloton"]
+        },
+        {
+          "answer": "Guitar Amp",
+          "tier": "rare",
+          "aliases": ["Amplifier", "Keyboard Amp", "Electric Keyboard"]
+        },
+        { "answer": "Projector", "tier": "rare" },
+        {
+          "answer": "Electric Stove",
+          "tier": "rare",
+          "aliases": [
+            "Oven",
+            "Hot Plate",
+            "Induction Cooktop",
+            "Electric Skillet"
+          ]
+        },
+        {
+          "answer": "Electric Car",
+          "tier": "rare",
+          "aliases": ["EV Charger", "Tesla Charger", "EV"]
+        },
+        {
+          "answer": "Lava Lamp",
+          "tier": "rare",
+          "aliases": ["Neon Sign"],
+          "quip": "Edward Craven Walker's 1963 Astro Lamp relied on an ordinary incandescent bulb to warm wax blobs to the exact density of the surrounding liquid."
+        },
+        {
+          "answer": "CPAP Machine",
+          "tier": "deepcut",
+          "aliases": ["CPAP", "BiPAP"]
+        },
+        {
+          "answer": "Aquarium Heater",
+          "tier": "deepcut",
+          "aliases": ["Aquarium Filter", "Fish Tank Filter", "Air Pump"]
+        },
+        {
+          "answer": "Heat Lamp",
+          "tier": "deepcut",
+          "aliases": ["Terrarium Lamp", "Grow Light"]
+        },
+        { "answer": "Nebulizer", "tier": "deepcut" },
+        { "answer": "Breast Pump", "tier": "deepcut" },
+        {
+          "answer": "Sous Vide Circulator",
+          "tier": "deepcut",
+          "aliases": ["Sous Vide", "Immersion Circulator"]
+        },
+        {
+          "answer": "Food Dehydrator",
+          "tier": "deepcut",
+          "aliases": ["Dehydrator"]
+        },
+        {
+          "answer": "Bread Machine",
+          "tier": "deepcut",
+          "aliases": ["Bread Maker"]
+        },
+        {
+          "answer": "Panini Press",
+          "tier": "deepcut",
+          "aliases": ["George Foreman Grill", "Sandwich Maker"]
+        },
+        {
+          "answer": "Fondue Pot",
+          "tier": "deepcut",
+          "aliases": ["Electric Fondue Pot"]
+        },
+        {
+          "answer": "Ice Cream Maker",
+          "tier": "deepcut",
+          "aliases": ["Popcorn Maker", "Cotton Candy Machine"]
+        },
+        {
+          "answer": "Towel Warmer",
+          "tier": "deepcut",
+          "aliases": ["Mug Warmer", "Boot Dryer"]
+        },
+        {
+          "answer": "Ultrasonic Cleaner",
+          "tier": "deepcut",
+          "aliases": ["Jewelry Cleaner"]
+        },
+        {
+          "answer": "Rock Tumbler",
+          "tier": "deepcut",
+          "aliases": ["Lapidary Tumbler"],
+          "quip": "A modest rock tumbler often stays plugged in continuously for four straight weeks to polish a single batch of agates."
+        },
+        {
+          "answer": "Soldering Station",
+          "tier": "deepcut",
+          "aliases": ["Hot Glue Gun", "Glue Gun", "Heat Gun"]
+        },
+        {
+          "answer": "Battery Tender",
+          "tier": "deepcut",
+          "aliases": ["Trickle Charger", "Car Battery Charger"]
+        },
+        { "answer": "Sump Pump", "tier": "deepcut" },
+        {
+          "answer": "Powerline Adapter",
+          "tier": "deepcut",
+          "aliases": ["Wi-Fi Extender", "Mesh Node", "Ethernet Over Power"]
+        },
+        {
+          "answer": "Smart Plug",
+          "tier": "deepcut",
+          "aliases": ["Outlet Timer", "Lamp Timer"]
+        },
+        {
+          "answer": "White Noise Machine",
+          "tier": "deepcut",
+          "aliases": ["Sound Machine"]
+        },
+        {
+          "answer": "Bug Zapper",
+          "tier": "deepcut",
+          "aliases": ["Ultrasonic Pest Repeller"]
+        },
+        {
+          "answer": "Laminator",
+          "tier": "deepcut",
+          "aliases": ["Label Maker", "Pencil Sharpener"]
+        },
+        {
+          "answer": "Electric Blanket Controller",
+          "tier": "deepcut",
+          "aliases": ["Massage Chair", "Foot Spa"]
+        },
+        {
+          "answer": "Bidet Seat",
+          "tier": "deepcut",
+          "aliases": ["Washlet", "Smart Toilet"]
+        },
+        {
+          "answer": "Kiln",
+          "tier": "deepcut",
+          "aliases": ["Pottery Kiln", "Pottery Wheel"]
+        },
+        {
+          "answer": "Kill A Watt Meter",
+          "tier": "krillion",
+          "aliases": [
+            "Kill A Watt",
+            "Wattmeter",
+            "Electricity Usage Monitor",
+            "Power Meter"
+          ],
+          "quip": "A pass-through plug that measures the exact wattage, voltage, and phantom standby draw of whatever appliance sits behind it."
+        },
+        {
+          "answer": "Engine Block Heater",
+          "tier": "krillion",
+          "aliases": ["Block Heater", "Car Block Heater"],
+          "quip": "In subarctic winters, drivers plug a cord hanging out of their car grille directly into an outlet so engine oil does not turn to sludge."
+        }
+      ]
+    },
+    {
+      "text": "Name something you fold",
+      "answers": [
+        {
+          "answer": "Shirt",
+          "tier": "plankton",
+          "aliases": ["T-Shirt", "Tee Shirt", "Button-Up Shirt", "Dress Shirt"]
+        },
+        {
+          "answer": "Pants",
+          "tier": "plankton",
+          "aliases": ["Jeans", "Trousers", "Slacks"]
+        },
+        {
+          "answer": "Paper",
+          "tier": "plankton",
+          "aliases": ["Sheet of Paper", "Piece of Paper"]
+        },
+        {
+          "answer": "Towel",
+          "tier": "plankton",
+          "aliases": ["Bath Towel", "Beach Towel", "Hand Towel"]
+        },
+        {
+          "answer": "Laundry",
+          "tier": "plankton",
+          "aliases": ["Clothes", "Clothing", "Clean Clothes"]
+        },
+        {
+          "answer": "Blanket",
+          "tier": "plankton",
+          "aliases": ["Throw Blanket", "Quilt", "Comforter", "Afghan"]
+        },
+        {
+          "answer": "Napkin",
+          "tier": "plankton",
+          "aliases": ["Cloth Napkin", "Paper Napkin", "Serviette"]
+        },
+        {
+          "answer": "Bed Sheet",
+          "tier": "plankton",
+          "aliases": ["Sheets", "Flat Sheet", "Bed Linen"]
+        },
+        {
+          "answer": "Poker Hand",
+          "tier": "tooclever",
+          "aliases": [
+            "A Bad Hand",
+            "Your Cards",
+            "Cards",
+            "A Hand",
+            "Poker Cards"
+          ],
+          "quip": "Sometimes the sharpest play at the table is quietly sliding two bad cards face down into the muck."
+        },
+        {
+          "answer": "A Failing Business",
+          "tier": "tooclever",
+          "aliases": [
+            "A Business",
+            "A Company",
+            "A Startup",
+            "A Restaurant",
+            "Shop"
+          ],
+          "quip": "When cash runs out, owners fold up shop without putting a single crease in fabric."
+        },
+        { "answer": "Socks", "tier": "schooler" },
+        {
+          "answer": "Paper Airplane",
+          "tier": "schooler",
+          "aliases": ["Paper Plane"]
+        },
+        {
+          "answer": "Origami",
+          "tier": "schooler",
+          "aliases": ["Origami Paper", "Origami Crane", "Paper Crane"]
+        },
+        {
+          "answer": "Map",
+          "tier": "schooler",
+          "aliases": ["Road Map", "Paper Map"],
+          "quip": "Folding a glovebox road map back along its original creases remains one of modern civilization's quietest humiliations."
+        },
+        {
+          "answer": "Newspaper",
+          "tier": "schooler",
+          "aliases": ["Broadsheet"]
+        },
+        { "answer": "Letter", "tier": "schooler", "aliases": ["Note", "Mail"] },
+        {
+          "answer": "Cardboard Box",
+          "tier": "schooler",
+          "aliases": ["Box", "Moving Box", "Shipping Box"]
+        },
+        {
+          "answer": "Sweater",
+          "tier": "schooler",
+          "aliases": ["Jumper", "Pullover", "Cardigan"]
+        },
+        { "answer": "Hoodie", "tier": "schooler", "aliases": ["Sweatshirt"] },
+        { "answer": "Jacket", "tier": "schooler", "aliases": ["Coat"] },
+        {
+          "answer": "Underwear",
+          "tier": "schooler",
+          "aliases": ["Boxers", "Briefs", "Panties"]
+        },
+        { "answer": "Shorts", "tier": "schooler" },
+        {
+          "answer": "Tablecloth",
+          "tier": "schooler",
+          "aliases": ["Table Linen"]
+        },
+        { "answer": "Pillowcase", "tier": "schooler" },
+        {
+          "answer": "Dollar Bill",
+          "tier": "schooler",
+          "aliases": ["Money", "Cash", "Banknote", "Bills"]
+        },
+        {
+          "answer": "Lawn Chair",
+          "tier": "schooler",
+          "aliases": ["Folding Chair", "Camp Chair", "Beach Chair"]
+        },
+        {
+          "answer": "Stroller",
+          "tier": "schooler",
+          "aliases": ["Baby Stroller", "Pram", "Buggy"]
+        },
+        { "answer": "Dress", "tier": "schooler", "aliases": ["Skirt"] },
+        {
+          "answer": "Fitted Sheet",
+          "tier": "rare",
+          "aliases": ["Elastic Sheet"],
+          "quip": "Most adults eventually abandon geometry and roll a fitted sheet into an apologetic sphere."
+        },
+        {
+          "answer": "Dish Towel",
+          "tier": "rare",
+          "aliases": ["Tea Towel", "Kitchen Towel", "Washcloth"]
+        },
+        {
+          "answer": "Handkerchief",
+          "tier": "rare",
+          "aliases": ["Pocket Square", "Hanky"]
+        },
+        { "answer": "Bandana", "tier": "rare", "aliases": ["Neckerchief"] },
+        { "answer": "Scarf", "tier": "rare", "aliases": ["Shawl"] },
+        { "answer": "Necktie", "tier": "rare", "aliases": ["Tie"] },
+        {
+          "answer": "Pajamas",
+          "tier": "rare",
+          "aliases": ["Pyjamas", "PJs", "Robe", "Bathrobe"]
+        },
+        { "answer": "Apron", "tier": "rare" },
+        {
+          "answer": "Tarp",
+          "tier": "rare",
+          "aliases": ["Tarpaulin", "Drop Cloth"]
+        },
+        {
+          "answer": "Tent",
+          "tier": "rare",
+          "aliases": ["Pop-Up Tent", "Canopy"]
+        },
+        { "answer": "Umbrella", "tier": "rare", "aliases": ["Parasol"] },
+        {
+          "answer": "Folding Bike",
+          "tier": "rare",
+          "aliases": ["Brompton", "Folding Bicycle", "Scooter"]
+        },
+        { "answer": "Treadmill", "tier": "rare" },
+        {
+          "answer": "Ping-Pong Table",
+          "tier": "rare",
+          "aliases": ["Table Tennis Table"]
+        },
+        {
+          "answer": "Card Table",
+          "tier": "rare",
+          "aliases": ["Folding Table", "TV Tray"]
+        },
+        {
+          "answer": "Step Ladder",
+          "tier": "rare",
+          "aliases": ["Ladder", "Step Stool"]
+        },
+        { "answer": "Ironing Board", "tier": "rare" },
+        {
+          "answer": "Pocket Knife",
+          "tier": "rare",
+          "aliases": [
+            "Swiss Army Knife",
+            "Folding Knife",
+            "Penknife",
+            "Switchblade"
+          ]
+        },
+        {
+          "answer": "Brochure",
+          "tier": "rare",
+          "aliases": ["Pamphlet", "Leaflet", "Flyer"]
+        },
+        {
+          "answer": "Greeting Card",
+          "tier": "rare",
+          "aliases": ["Birthday Card", "Menu"]
+        },
+        {
+          "answer": "Egg Whites",
+          "tier": "rare",
+          "aliases": [
+            "Whipped Egg Whites",
+            "Meringue",
+            "Batter",
+            "Cake Batter"
+          ],
+          "quip": "Bakers gently fold beaten egg whites into batter with a spatula so the trapped air bubbles do not collapse."
+        },
+        {
+          "answer": "Tortilla",
+          "tier": "rare",
+          "aliases": ["Burrito", "Quesadilla", "Wrap", "Taco"]
+        },
+        {
+          "answer": "Flip Phone",
+          "tier": "rare",
+          "aliases": ["Foldable Phone", "Galaxy Z Fold", "Razr"]
+        },
+        {
+          "answer": "Pizza Slice",
+          "tier": "rare",
+          "aliases": ["Pizza", "New York Pizza"]
+        },
+        {
+          "answer": "Wallet",
+          "tier": "rare",
+          "aliases": ["Bi-Fold Wallet", "Tri-Fold Wallet"]
+        },
+        {
+          "answer": "Laptop",
+          "tier": "rare",
+          "aliases": ["Notebook Computer"]
+        },
+        {
+          "answer": "Whipped Cream",
+          "tier": "deepcut",
+          "aliases": ["Mousse", "Souffle Batter"]
+        },
+        {
+          "answer": "Crepe",
+          "tier": "deepcut",
+          "aliases": ["Galette", "Blintz"]
+        },
+        {
+          "answer": "Omelette",
+          "tier": "deepcut",
+          "aliases": ["Omelet", "French Omelette"]
+        },
+        {
+          "answer": "Dumpling Wrapper",
+          "tier": "deepcut",
+          "aliases": ["Dumpling", "Gyoza", "Wonton", "Samosa", "Empanada"]
+        },
+        {
+          "answer": "Calzone",
+          "tier": "deepcut",
+          "aliases": ["Stromboli", "Turnover"]
+        },
+        {
+          "answer": "Puff Pastry",
+          "tier": "deepcut",
+          "aliases": [
+            "Croissant Dough",
+            "Laminated Dough",
+            "Pie Dough",
+            "Dough"
+          ],
+          "quip": "Classic puff pastry is folded and rolled repeatedly until butter and dough form hundreds of distinct layers."
+        },
+        {
+          "answer": "Paper Fortune Teller",
+          "tier": "deepcut",
+          "aliases": ["Cootie Catcher", "Chatterbox"]
+        },
+        {
+          "answer": "Paper Boat",
+          "tier": "deepcut",
+          "aliases": ["Paper Hat", "Paper Fan"]
+        },
+        {
+          "answer": "American Flag",
+          "tier": "deepcut",
+          "aliases": ["Flag", "Burial Flag"],
+          "quip": "US flag protocol calls for thirteen triangular folds until only the blue star field remains visible."
+        },
+        {
+          "answer": "Your Arms",
+          "tier": "deepcut",
+          "aliases": ["Arms", "Your Hands", "Hands"]
+        },
+        {
+          "answer": "Folding Cot",
+          "tier": "deepcut",
+          "aliases": ["Murphy Bed", "Sofa Bed", "Futon", "Rollaway Bed"]
+        },
+        { "answer": "Music Stand", "tier": "deepcut", "aliases": ["Easel"] },
+        {
+          "answer": "Windshield Sunshade",
+          "tier": "deepcut",
+          "aliases": ["Sunshade", "Car Sunshade"]
+        },
+        {
+          "answer": "Car Mirrors",
+          "tier": "deepcut",
+          "aliases": ["Side Mirrors", "Wing Mirrors", "Back Seats"]
+        },
+        {
+          "answer": "Folding Kayak",
+          "tier": "deepcut",
+          "aliases": ["Oru Kayak", "Faltboot"]
+        },
+        {
+          "answer": "Kimono",
+          "tier": "deepcut",
+          "aliases": ["Sari", "Saree", "Prayer Mat", "Prayer Rug"]
+        },
+        {
+          "answer": "Book Page",
+          "tier": "deepcut",
+          "aliases": ["Dog-Ear", "Page Corner"]
+        },
+        {
+          "answer": "Grocery Bag",
+          "tier": "deepcut",
+          "aliases": ["Plastic Bag", "Reusable Bag", "Tote Bag"]
+        },
+        {
+          "answer": "Blueprint",
+          "tier": "deepcut",
+          "aliases": ["Architectural Plan", "Nautical Chart"]
+        },
+        {
+          "answer": "Pocket Ruler",
+          "tier": "deepcut",
+          "aliases": ["Folding Rule", "Carpenter's Rule"]
+        },
+        {
+          "answer": "Reading Glasses",
+          "tier": "deepcut",
+          "aliases": ["Glasses", "Sunglasses", "Eyeglasses"]
+        },
+        {
+          "answer": "Accordion",
+          "tier": "deepcut",
+          "aliases": [
+            "Bellows",
+            "Accordion File",
+            "Room Divider",
+            "Folding Screen"
+          ]
+        },
+        {
+          "answer": "Solar Array",
+          "tier": "deepcut",
+          "aliases": ["Satellite Solar Panel", "James Webb Mirror"]
+        },
+        {
+          "answer": "A Protein",
+          "tier": "krillion",
+          "aliases": ["Proteins", "Polypeptide", "Amino Acid Chain"],
+          "quip": "Every living cell folds linear chains of amino acids into exact three-dimensional machinery within milliseconds."
+        },
+        {
+          "answer": "Spacetime",
+          "tier": "krillion",
+          "aliases": ["Space-Time", "Fabric of Spacetime"],
+          "quip": "Theoretical wormhole diagrams imagine folding the fabric of spacetime so two distant points touch."
+        }
+      ]
+    },
+    {
+      "text": "Name something sold in a vending machine",
+      "answers": [
+        {
+          "answer": "Soda",
+          "tier": "plankton",
+          "aliases": [
+            "Pop",
+            "Soft Drink",
+            "Cola",
+            "Coca-Cola",
+            "Pepsi",
+            "Sprite"
+          ]
+        },
+        {
+          "answer": "Chips",
+          "tier": "plankton",
+          "aliases": ["Potato Chips", "Crisps", "Doritos", "Lay's", "Cheetos"]
+        },
+        {
+          "answer": "Candy Bar",
+          "tier": "plankton",
+          "aliases": [
+            "Candy",
+            "Chocolate Bar",
+            "Snickers",
+            "Kit Kat",
+            "M&M's",
+            "Twix"
+          ]
+        },
+        {
+          "answer": "Bottled Water",
+          "tier": "plankton",
+          "aliases": ["Water", "Water Bottle", "Mineral Water"]
+        },
+        {
+          "answer": "Gum",
+          "tier": "plankton",
+          "aliases": ["Chewing Gum", "Bubble Gum", "Gumball"]
+        },
+        {
+          "answer": "Cookies",
+          "tier": "plankton",
+          "aliases": ["Oreos", "Chips Ahoy", "Famous Amos"]
+        },
+        { "answer": "Pretzels", "tier": "plankton", "aliases": ["Rold Gold"] },
+        {
+          "answer": "Crackers",
+          "tier": "plankton",
+          "aliases": [
+            "Cheese Crackers",
+            "Cheez-Its",
+            "Goldfish",
+            "Peanut Butter Crackers"
+          ]
+        },
+        {
+          "answer": "A Stuck Snack",
+          "tier": "tooclever",
+          "aliases": ["Stuck Chips", "Hanging Snack", "Dangling Snack"],
+          "quip": "Purchased twice by two separate optimists yet still clinging defiantly to spiral coil B4."
+        },
+        {
+          "answer": "Trail Mix",
+          "tier": "schooler",
+          "aliases": ["Mixed Nuts"]
+        },
+        {
+          "answer": "Peanuts",
+          "tier": "schooler",
+          "aliases": ["Salted Peanuts", "Planters Peanuts"]
+        },
+        { "answer": "Popcorn", "tier": "schooler", "aliases": ["Smartfood"] },
+        {
+          "answer": "Granola Bar",
+          "tier": "schooler",
+          "aliases": ["Nature Valley", "Cereal Bar"]
+        },
+        {
+          "answer": "Energy Drink",
+          "tier": "schooler",
+          "aliases": ["Red Bull", "Monster", "Celsius"]
+        },
+        {
+          "answer": "Juice",
+          "tier": "schooler",
+          "aliases": ["Orange Juice", "Apple Juice", "Cranberry Juice"]
+        },
+        {
+          "answer": "Iced Tea",
+          "tier": "schooler",
+          "aliases": ["Tea", "Green Tea", "Snapple", "Arizona"]
+        },
+        {
+          "answer": "Coffee",
+          "tier": "schooler",
+          "aliases": ["Iced Coffee", "Canned Coffee", "Hot Coffee", "Espresso"]
+        },
+        {
+          "answer": "Sports Drink",
+          "tier": "schooler",
+          "aliases": ["Gatorade", "Powerade"]
+        },
+        {
+          "answer": "Gummy Bears",
+          "tier": "schooler",
+          "aliases": ["Gummies", "Gummy Worms", "Skittles", "Starburst"]
+        },
+        {
+          "answer": "Mints",
+          "tier": "schooler",
+          "aliases": ["Altoids", "Tic Tacs", "Breath Mints"]
+        },
+        {
+          "answer": "Donut",
+          "tier": "schooler",
+          "aliases": ["Mini Donuts", "Powdered Donuts"]
+        },
+        {
+          "answer": "Honey Bun",
+          "tier": "schooler",
+          "aliases": ["Pastry", "Danish", "Cinnamon Roll"]
+        },
+        {
+          "answer": "Beef Jerky",
+          "tier": "schooler",
+          "aliases": ["Jerky", "Slim Jim", "Meat Stick"]
+        },
+        {
+          "answer": "Fruit Snacks",
+          "tier": "schooler",
+          "aliases": ["Welch's Fruit Snacks"]
+        },
+        {
+          "answer": "Muffin",
+          "tier": "schooler",
+          "aliases": ["Blueberry Muffin"]
+        },
+        {
+          "answer": "Pop-Tarts",
+          "tier": "schooler",
+          "aliases": ["Pop Tart", "Toaster Pastry"]
+        },
+        {
+          "answer": "Hot Chocolate",
+          "tier": "schooler",
+          "aliases": ["Hot Cocoa"]
+        },
+        {
+          "answer": "Sandwich",
+          "tier": "rare",
+          "aliases": ["Wrap", "Sub", "Ham Sandwich"]
+        },
+        { "answer": "Salad", "tier": "rare", "aliases": ["Farmer's Fridge"] },
+        {
+          "answer": "Cup Noodles",
+          "tier": "rare",
+          "aliases": ["Ramen", "Instant Noodles", "Soup"]
+        },
+        {
+          "answer": "Ice Cream",
+          "tier": "rare",
+          "aliases": [
+            "Ice Cream Bar",
+            "Popsicle",
+            "Dippin' Dots",
+            "Frozen Yogurt"
+          ]
+        },
+        {
+          "answer": "Pizza",
+          "tier": "rare",
+          "aliases": ["Hot Pizza", "Frozen Pizza"]
+        },
+        {
+          "answer": "Burrito",
+          "tier": "rare",
+          "aliases": ["Frozen Burrito", "Hot Pocket"]
+        },
+        {
+          "answer": "Apple",
+          "tier": "rare",
+          "aliases": ["Fresh Fruit", "Banana", "Orange"]
+        },
+        { "answer": "Hard-Boiled Egg", "tier": "rare", "aliases": ["Eggs"] },
+        {
+          "answer": "Protein Bar",
+          "tier": "rare",
+          "aliases": ["Clif Bar", "Quest Bar", "Protein Shake"]
+        },
+        {
+          "answer": "Sunflower Seeds",
+          "tier": "rare",
+          "aliases": ["Pistachios", "Almonds", "Cashews"]
+        },
+        { "answer": "Raisins", "tier": "rare", "aliases": ["Dried Fruit"] },
+        {
+          "answer": "Rice Krispies Treat",
+          "tier": "rare",
+          "aliases": ["Brownie", "Cupcake", "Twinkie"]
+        },
+        {
+          "answer": "Milk",
+          "tier": "rare",
+          "aliases": ["Chocolate Milk", "Yoohoo"]
+        },
+        {
+          "answer": "Sparkling Water",
+          "tier": "rare",
+          "aliases": ["Seltzer", "LaCroix", "Perrier"]
+        },
+        { "answer": "Lemonade", "tier": "rare", "aliases": ["Pink Lemonade"] },
+        {
+          "answer": "Cheese Stick",
+          "tier": "rare",
+          "aliases": ["String Cheese", "Yogurt"]
+        },
+        {
+          "answer": "Corn Nuts",
+          "tier": "rare",
+          "aliases": ["Pork Rinds", "Fritos"]
+        },
+        {
+          "answer": "Cigarettes",
+          "tier": "rare",
+          "aliases": ["Tobacco", "Matches", "Lighter"],
+          "quip": "Once a fixture in every American diner lobby, cigarette vending machines were restricted to adult-only venues in 2010."
+        },
+        { "answer": "Newspaper", "tier": "rare", "aliases": ["Magazine"] },
+        { "answer": "Condoms", "tier": "rare", "aliases": ["Contraceptives"] },
+        {
+          "answer": "Tampons",
+          "tier": "rare",
+          "aliases": ["Sanitary Pads", "Pads"]
+        },
+        {
+          "answer": "Laundry Detergent",
+          "tier": "rare",
+          "aliases": ["Dryer Sheets", "Bleach", "Fabric Softener"]
+        },
+        {
+          "answer": "Toys",
+          "tier": "rare",
+          "aliases": [
+            "Capsule Toy",
+            "Gachapon",
+            "Bouncy Ball",
+            "Stickers",
+            "Temporary Tattoos"
+          ]
+        },
+        {
+          "answer": "Headphones",
+          "tier": "rare",
+          "aliases": ["Earbuds", "AirPods"]
+        },
+        {
+          "answer": "Phone Charger",
+          "tier": "rare",
+          "aliases": ["Charging Cable", "Power Bank", "Batteries"]
+        },
+        { "answer": "Postage Stamps", "tier": "rare", "aliases": ["Stamps"] },
+        {
+          "answer": "Earplugs",
+          "tier": "deepcut",
+          "aliases": ["Eye Mask", "Travel Pillow"]
+        },
+        {
+          "answer": "Toothbrush",
+          "tier": "deepcut",
+          "aliases": ["Toothpaste", "Deodorant", "Comb", "Razor"]
+        },
+        {
+          "answer": "Aspirin",
+          "tier": "deepcut",
+          "aliases": [
+            "Ibuprofen",
+            "Tylenol",
+            "Painkillers",
+            "Bandages",
+            "Advil"
+          ]
+        },
+        {
+          "answer": "Pregnancy Test",
+          "tier": "deepcut",
+          "aliases": ["Emergency Contraception", "COVID Test"]
+        },
+        {
+          "answer": "Hand Sanitizer",
+          "tier": "deepcut",
+          "aliases": ["Face Mask", "Tissues", "Wet Wipes", "Lip Balm"]
+        },
+        { "answer": "Umbrella", "tier": "deepcut", "aliases": ["Rain Poncho"] },
+        {
+          "answer": "Flip-Flops",
+          "tier": "deepcut",
+          "aliases": ["Ballet Flats", "Socks", "T-Shirt", "Necktie"]
+        },
+        {
+          "answer": "Paperback Book",
+          "tier": "deepcut",
+          "aliases": ["Books", "Short Story"]
+        },
+        {
+          "answer": "Pokemon Cards",
+          "tier": "deepcut",
+          "aliases": ["Trading Cards", "Baseball Cards"]
+        },
+        {
+          "answer": "Transit Card",
+          "tier": "deepcut",
+          "aliases": [
+            "MetroCard",
+            "Subway Ticket",
+            "Train Ticket",
+            "Parking Ticket"
+          ]
+        },
+        {
+          "answer": "Fishing Bait",
+          "tier": "deepcut",
+          "aliases": ["Live Worms", "Nightcrawlers", "Minnows", "Tackle"],
+          "quip": "Refrigerated bait machines near lakeside boat ramps dispense live nightcrawlers round the clock for dawn anglers."
+        },
+        {
+          "answer": "Live Crabs",
+          "tier": "deepcut",
+          "aliases": ["Hairy Crabs", "Live Lobster"],
+          "quip": "Subway stations in Nanjing, China keep live hairy crabs chilled at 41 degrees Fahrenheit in dormant hibernation until purchased."
+        },
+        {
+          "answer": "Fresh Flowers",
+          "tier": "deepcut",
+          "aliases": ["Bouquet", "Roses"]
+        },
+        {
+          "answer": "Gold Bars",
+          "tier": "deepcut",
+          "aliases": ["Gold Coins", "Bullion", "Gold to Go"],
+          "quip": "Luxury hotels in Abu Dhabi and Las Vegas have hosted gilded ATMs that update bullion prices every ten minutes."
+        },
+        {
+          "answer": "Champagne",
+          "tier": "deepcut",
+          "aliases": ["Moet", "Beer", "Sake", "Wine"]
+        },
+        {
+          "answer": "Caviar",
+          "tier": "deepcut",
+          "aliases": ["Truffles", "Escargot"]
+        },
+        {
+          "answer": "Fresh Bread",
+          "tier": "deepcut",
+          "aliases": ["Baguette", "Sourdough"]
+        },
+        {
+          "answer": "Raw Milk",
+          "tier": "deepcut",
+          "aliases": ["Farm Milk", "Cheese"]
+        },
+        {
+          "answer": "French Fries",
+          "tier": "deepcut",
+          "aliases": ["Hot Fries", "Mashed Potatoes"]
+        },
+        {
+          "answer": "Cupcakes",
+          "tier": "deepcut",
+          "aliases": ["Sprinkles Cupcakes", "Cake Slice"]
+        },
+        {
+          "answer": "Contact Lenses",
+          "tier": "deepcut",
+          "aliases": ["Reading Glasses", "Sunglasses"]
+        },
+        {
+          "answer": "Guitar Strings",
+          "tier": "deepcut",
+          "aliases": ["Guitar Picks", "Drumsticks", "Bike Inner Tube"]
+        },
+        {
+          "answer": "Firewood",
+          "tier": "deepcut",
+          "aliases": ["Ice", "Propane"]
+        },
+        {
+          "answer": "Souvenir Penny",
+          "tier": "deepcut",
+          "aliases": ["Pressed Penny", "Commemorative Coin"]
+        },
+        {
+          "answer": "Holy Water",
+          "tier": "krillion",
+          "aliases": ["Blessed Water"],
+          "quip": "Hero of Alexandria designed the earliest recorded vending machine around 62 AD to dispense measured splashes of holy water for a five-drachma coin."
+        },
+        {
+          "answer": "Used Cars",
+          "tier": "krillion",
+          "aliases": ["Cars", "Automobiles", "A Car"],
+          "quip": "Carvana's multi-story glass towers lower purchased vehicles down automated lifts after buyers drop in an oversized token."
+        }
+      ]
+    },
+    {
+      "text": "Name something you wear on your head",
+      "answers": [
+        { "answer": "Hat", "tier": "plankton", "aliases": ["Winter Hat"] },
+        {
+          "answer": "Baseball Cap",
+          "tier": "plankton",
+          "aliases": ["Cap", "Ball Cap", "Snapback", "Trucker Hat"]
+        },
+        {
+          "answer": "Helmet",
+          "tier": "plankton",
+          "aliases": ["Bike Helmet", "Motorcycle Helmet", "Football Helmet"]
+        },
+        {
+          "answer": "Beanie",
+          "tier": "plankton",
+          "aliases": ["Toque", "Tuque", "Knit Cap", "Skullcap", "Watch Cap"]
+        },
+        {
+          "answer": "Glasses",
+          "tier": "plankton",
+          "aliases": ["Eyeglasses", "Spectacles", "Reading Glasses"]
+        },
+        {
+          "answer": "Headphones",
+          "tier": "plankton",
+          "aliases": ["Headset", "Over-Ear Headphones"]
+        },
+        {
+          "answer": "Crown",
+          "tier": "plankton",
+          "aliases": ["Diadem", "Coronet"]
+        },
+        {
+          "answer": "Wig",
+          "tier": "plankton",
+          "aliases": ["Toupee", "Hairpiece"]
+        },
+        {
+          "answer": "A Bad Haircut",
+          "tier": "tooclever",
+          "aliases": ["Hair", "Haircut", "Hairstyle", "Mullet"],
+          "quip": "You did not exactly put it on this morning, yet you still have to carry it around in public."
+        },
+        {
+          "answer": "Thinking Cap",
+          "tier": "tooclever",
+          "aliases": ["Your Thinking Cap"],
+          "quip": "Strictly metaphorical millinery, traditionally donned right before a difficult trivia round."
+        },
+        { "answer": "Sunglasses", "tier": "schooler", "aliases": ["Shades"] },
+        {
+          "answer": "Headband",
+          "tier": "schooler",
+          "aliases": ["Sweatband", "Alice Band"]
+        },
+        {
+          "answer": "Bandana",
+          "tier": "schooler",
+          "aliases": ["Kerchief", "Headscarf", "Durag", "Do-Rag"]
+        },
+        { "answer": "Beret", "tier": "schooler" },
+        { "answer": "Fedora", "tier": "schooler", "aliases": ["Trilby"] },
+        {
+          "answer": "Cowboy Hat",
+          "tier": "schooler",
+          "aliases": ["Stetson", "Ten-Gallon Hat"]
+        },
+        { "answer": "Sombrero", "tier": "schooler" },
+        {
+          "answer": "Top Hat",
+          "tier": "schooler",
+          "aliases": ["Stovepipe Hat", "Silk Hat"]
+        },
+        {
+          "answer": "Hard Hat",
+          "tier": "schooler",
+          "aliases": ["Construction Helmet"]
+        },
+        {
+          "answer": "Swim Cap",
+          "tier": "schooler",
+          "aliases": ["Bathing Cap", "Swimming Cap"]
+        },
+        { "answer": "Shower Cap", "tier": "schooler" },
+        {
+          "answer": "Earmuffs",
+          "tier": "schooler",
+          "aliases": ["Ear Muffs", "Ear Warmers"]
+        },
+        { "answer": "Tiara", "tier": "schooler" },
+        {
+          "answer": "Veil",
+          "tier": "schooler",
+          "aliases": ["Bridal Veil", "Wedding Veil"]
+        },
+        {
+          "answer": "Turban",
+          "tier": "schooler",
+          "aliases": ["Dastar", "Pagri"]
+        },
+        {
+          "answer": "Hair Clip",
+          "tier": "schooler",
+          "aliases": ["Barrette", "Claw Clip", "Bobby Pin", "Hairpin"]
+        },
+        {
+          "answer": "Scrunchie",
+          "tier": "schooler",
+          "aliases": ["Hair Tie", "Hair Band", "Ponytail Holder"]
+        },
+        { "answer": "Hood", "tier": "schooler", "aliases": ["Hoodie Hood"] },
+        {
+          "answer": "Bucket Hat",
+          "tier": "schooler",
+          "aliases": ["Fisherman Hat"]
+        },
+        {
+          "answer": "Santa Hat",
+          "tier": "schooler",
+          "aliases": ["Party Hat", "Birthday Hat", "Chef Hat", "Toque Blanche"]
+        },
+        { "answer": "Visor", "tier": "rare", "aliases": ["Sun Visor"] },
+        {
+          "answer": "Sun Hat",
+          "tier": "rare",
+          "aliases": ["Floppy Hat", "Beach Hat"]
+        },
+        {
+          "answer": "Straw Hat",
+          "tier": "rare",
+          "aliases": ["Panama Hat", "Boater"]
+        },
+        {
+          "answer": "Bowler Hat",
+          "tier": "rare",
+          "aliases": ["Derby Hat", "Derby"]
+        },
+        {
+          "answer": "Newsboy Cap",
+          "tier": "rare",
+          "aliases": ["Flat Cap", "Ivy Cap", "Driving Cap", "Paperboy Cap"]
+        },
+        { "answer": "Pork Pie Hat", "tier": "rare" },
+        {
+          "answer": "Ushanka",
+          "tier": "rare",
+          "aliases": [
+            "Trapper Hat",
+            "Russian Fur Hat",
+            "Aviator Hat",
+            "Bomber Hat"
+          ]
+        },
+        { "answer": "Balaclava", "tier": "rare", "aliases": ["Ski Mask"] },
+        {
+          "answer": "Goggles",
+          "tier": "rare",
+          "aliases": ["Ski Goggles", "Swim Goggles", "Safety Goggles"]
+        },
+        {
+          "answer": "VR Headset",
+          "tier": "rare",
+          "aliases": ["Virtual Reality Headset", "Oculus", "Apple Vision Pro"]
+        },
+        {
+          "answer": "Earbuds",
+          "tier": "rare",
+          "aliases": ["AirPods", "Earphones"]
+        },
+        {
+          "answer": "Hairnet",
+          "tier": "rare",
+          "aliases": ["Hair Net", "Bonnet", "Sleep Bonnet"]
+        },
+        { "answer": "Fascinator", "tier": "rare" },
+        { "answer": "Yarmulke", "tier": "rare", "aliases": ["Kippah", "Kipa"] },
+        { "answer": "Hijab", "tier": "rare", "aliases": ["Shayla", "Khimar"] },
+        { "answer": "Fez", "tier": "rare", "aliases": ["Tarboosh"] },
+        {
+          "answer": "Graduation Cap",
+          "tier": "rare",
+          "aliases": ["Mortarboard", "Trencher Cap"]
+        },
+        {
+          "answer": "Headlamp",
+          "tier": "rare",
+          "aliases": ["Miner's Helmet", "Head Torch"]
+        },
+        {
+          "answer": "Flower Crown",
+          "tier": "rare",
+          "aliases": ["Garland", "Laurel Wreath", "Wreath"]
+        },
+        {
+          "answer": "Face Mask",
+          "tier": "rare",
+          "aliases": ["Surgical Mask", "Gas Mask", "Respirator"]
+        },
+        {
+          "answer": "Hair Bow",
+          "tier": "rare",
+          "aliases": ["Ribbon", "Hair Ribbon"]
+        },
+        {
+          "answer": "Dunce Cap",
+          "tier": "rare",
+          "aliases": ["Wizard Hat", "Witch Hat"]
+        },
+        {
+          "answer": "Deerstalker",
+          "tier": "rare",
+          "aliases": ["Sherlock Holmes Hat"],
+          "quip": "Arthur Conan Doyle never named the deerstalker in his stories; illustrator Sidney Paget put it on Sherlock Holmes in 1891."
+        },
+        {
+          "answer": "Towel",
+          "tier": "rare",
+          "aliases": ["Hair Towel", "Turban Towel"]
+        },
+        {
+          "answer": "Bandage",
+          "tier": "rare",
+          "aliases": ["Gauze", "Head Wrap"]
+        },
+        {
+          "answer": "Tin Foil Hat",
+          "tier": "rare",
+          "aliases": ["Aluminum Foil Hat", "Tinfoil Hat"],
+          "quip": "A 2005 MIT student experiment found that foil helmets actually amplified certain government-allocated radio frequencies instead of blocking them."
+        },
+        {
+          "answer": "Mitre",
+          "tier": "deepcut",
+          "aliases": ["Miter", "Bishop's Hat"]
+        },
+        {
+          "answer": "Zucchetto",
+          "tier": "deepcut",
+          "aliases": ["Biretta", "Papal Skullcap"]
+        },
+        {
+          "answer": "Keffiyeh",
+          "tier": "deepcut",
+          "aliases": ["Shemagh", "Ghutra"]
+        },
+        {
+          "answer": "Kufi",
+          "tier": "deepcut",
+          "aliases": ["Taqiya", "Songkok", "Peci"]
+        },
+        {
+          "answer": "Tam o' Shanter",
+          "tier": "deepcut",
+          "aliases": ["Glengarry", "Balmoral Bonnet"]
+        },
+        {
+          "answer": "Tricorne",
+          "tier": "deepcut",
+          "aliases": ["Tricorn Hat", "Pirate Hat", "Bicorne"]
+        },
+        {
+          "answer": "Shako",
+          "tier": "deepcut",
+          "aliases": ["Marching Band Hat"]
+        },
+        {
+          "answer": "Pickelhaube",
+          "tier": "deepcut",
+          "aliases": ["Spiked Helmet"]
+        },
+        {
+          "answer": "Pith Helmet",
+          "tier": "deepcut",
+          "aliases": ["Safari Helmet", "Solar Topee"]
+        },
+        {
+          "answer": "Bearskin",
+          "tier": "deepcut",
+          "aliases": ["Busby", "King's Guard Hat"],
+          "quip": "The tall black bearskins worn by Britain's Foot Guards stand roughly eighteen inches high and were originally meant to make grenadiers look intimidating in battle."
+        },
+        { "answer": "Cloche", "tier": "deepcut", "aliases": ["Cloche Hat"] },
+        { "answer": "Pillbox Hat", "tier": "deepcut", "aliases": ["Pillbox"] },
+        {
+          "answer": "Wimple",
+          "tier": "deepcut",
+          "aliases": ["Coif", "Snood", "Hennin"]
+        },
+        {
+          "answer": "Welding Helmet",
+          "tier": "deepcut",
+          "aliases": ["Welding Mask", "Face Shield"]
+        },
+        {
+          "answer": "Diving Helmet",
+          "tier": "deepcut",
+          "aliases": ["Scuba Mask", "Snorkel Mask"]
+        },
+        {
+          "answer": "Conical Asian Hat",
+          "tier": "deepcut",
+          "aliases": ["Non La", "Bamboo Hat", "Rice Hat", "Sedge Hat", "Kasa"]
+        },
+        {
+          "answer": "Akubra",
+          "tier": "deepcut",
+          "aliases": ["Slouch Hat", "Boonie Hat"]
+        },
+        {
+          "answer": "Homburg",
+          "tier": "deepcut",
+          "aliases": ["Tyrolean Hat", "Alpine Hat"]
+        },
+        {
+          "answer": "Garrison Cap",
+          "tier": "deepcut",
+          "aliases": ["Side Cap", "Overseas Cap", "Peaked Cap", "Kepi"]
+        },
+        {
+          "answer": "Bathing Helmet",
+          "tier": "deepcut",
+          "aliases": ["Scrum Cap", "Wrestling Headgear", "Boxing Headgear"]
+        },
+        {
+          "answer": "EEG Cap",
+          "tier": "deepcut",
+          "aliases": ["Electrode Cap", "Hair Dryer Hood"]
+        },
+        {
+          "answer": "Nightcap",
+          "tier": "deepcut",
+          "aliases": ["Sleeping Cap"]
+        },
+        { "answer": "Shtreimel", "tier": "deepcut", "aliases": ["Spodik"] },
+        { "answer": "Kokochnik", "tier": "deepcut", "aliases": ["Kokoshnik"] },
+        {
+          "answer": "Manta",
+          "tier": "deepcut",
+          "aliases": ["Mantilla", "Peineta"]
+        },
+        {
+          "answer": "Phrygian Cap",
+          "tier": "krillion",
+          "aliases": ["Liberty Cap"],
+          "quip": "A soft conical felt hat from ancient Anatolia that became the emblem of the French Revolution and sits atop every Smurf."
+        },
+        {
+          "answer": "Chullo",
+          "tier": "krillion",
+          "aliases": ["Andean Hat", "Peruvian Earflap Hat"],
+          "quip": "A finely knitted alpaca-wool hat with braided earflaps worn across the high Andes to block mountain wind."
+        }
+      ]
+    },
+    {
+      "text": "Name something with wheels",
+      "answers": [
+        {
+          "answer": "Car",
+          "tier": "plankton",
+          "aliases": ["Automobile", "Sedan", "SUV", "Coupe", "Hatchback"]
+        },
+        {
+          "answer": "Bicycle",
+          "tier": "plankton",
+          "aliases": ["Bike", "Mountain Bike", "Road Bike"]
+        },
+        {
+          "answer": "Bus",
+          "tier": "plankton",
+          "aliases": ["School Bus", "City Bus", "Double-Decker Bus", "Coach"]
+        },
+        {
+          "answer": "Truck",
+          "tier": "plankton",
+          "aliases": [
+            "Pickup Truck",
+            "Lorry",
+            "Semi-Truck",
+            "18-Wheeler",
+            "Tractor-Trailer"
+          ]
+        },
+        {
+          "answer": "Train",
+          "tier": "plankton",
+          "aliases": ["Locomotive", "Subway", "Freight Train", "Railcar"]
+        },
+        {
+          "answer": "Skateboard",
+          "tier": "plankton",
+          "aliases": ["Longboard", "Penny Board"]
+        },
+        {
+          "answer": "Motorcycle",
+          "tier": "plankton",
+          "aliases": ["Motorbike", "Chopper", "Dirt Bike"]
+        },
+        {
+          "answer": "Scooter",
+          "tier": "plankton",
+          "aliases": ["Kick Scooter", "Electric Scooter", "Vespa", "Moped"]
+        },
+        {
+          "answer": "Wheel of Cheese",
+          "tier": "tooclever",
+          "aliases": ["Cheese Wheel", "Parmesan Wheel", "Gouda Wheel"],
+          "quip": "Technically it is the wheel itself, though an aged Double Gloucester rolls remarkably fast down Cooper's Hill."
+        },
+        {
+          "answer": "Wheel of Fortune",
+          "tier": "tooclever",
+          "aliases": ["Prize Wheel", "Game Show Wheel"],
+          "quip": "A single wheel that travels nowhere at all yet has decided millions of dollars in cash and vowel purchases."
+        },
+        {
+          "answer": "Airplane",
+          "tier": "schooler",
+          "aliases": ["Plane", "Jet", "Aeroplane", "Landing Gear"]
+        },
+        {
+          "answer": "Shopping Cart",
+          "tier": "schooler",
+          "aliases": ["Grocery Cart", "Shopping Trolley", "Buggy"]
+        },
+        {
+          "answer": "Stroller",
+          "tier": "schooler",
+          "aliases": ["Baby Stroller", "Pram"]
+        },
+        {
+          "answer": "Wheelchair",
+          "tier": "schooler",
+          "aliases": ["Mobility Scooter"]
+        },
+        {
+          "answer": "Roller Skates",
+          "tier": "schooler",
+          "aliases": ["Quad Skates", "Rollerblades", "Inline Skates"]
+        },
+        {
+          "answer": "Suitcase",
+          "tier": "schooler",
+          "aliases": ["Rolling Luggage", "Carry-On", "Luggage"],
+          "quip": "Humankind put wheeled rovers on the Moon in 1971—a full year after Bernard Sadow patented the first wheeled suitcase."
+        },
+        {
+          "answer": "Wagon",
+          "tier": "schooler",
+          "aliases": ["Radio Flyer", "Covered Wagon", "Station Wagon"]
+        },
+        {
+          "answer": "Tractor",
+          "tier": "schooler",
+          "aliases": ["Combine Harvester"]
+        },
+        { "answer": "Ambulance", "tier": "schooler" },
+        {
+          "answer": "Fire Truck",
+          "tier": "schooler",
+          "aliases": ["Fire Engine"]
+        },
+        {
+          "answer": "Van",
+          "tier": "schooler",
+          "aliases": ["Minivan", "Camper Van", "Cargo Van"]
+        },
+        {
+          "answer": "Taxi",
+          "tier": "schooler",
+          "aliases": ["Cab", "Yellow Cab"]
+        },
+        {
+          "answer": "Golf Cart",
+          "tier": "schooler",
+          "aliases": ["Golf Buggy"]
+        },
+        { "answer": "Forklift", "tier": "schooler", "aliases": ["Lift Truck"] },
+        {
+          "answer": "Lawn Mower",
+          "tier": "schooler",
+          "aliases": ["Lawnmower", "Riding Mower"]
+        },
+        { "answer": "Wheelbarrow", "tier": "schooler" },
+        {
+          "answer": "Office Chair",
+          "tier": "schooler",
+          "aliases": ["Desk Chair", "Swivel Chair", "Rolling Chair"]
+        },
+        {
+          "answer": "Tricycle",
+          "tier": "schooler",
+          "aliases": ["Trike", "Big Wheel"]
+        },
+        {
+          "answer": "Police Car",
+          "tier": "schooler",
+          "aliases": ["Cruiser", "Squad Car"]
+        },
+        {
+          "answer": "Race Car",
+          "tier": "schooler",
+          "aliases": ["Formula 1 Car", "NASCAR", "IndyCar", "Sports Car"]
+        },
+        {
+          "answer": "Dump Truck",
+          "tier": "rare",
+          "aliases": ["Garbage Truck", "Tow Truck"]
+        },
+        {
+          "answer": "Cement Mixer",
+          "tier": "rare",
+          "aliases": ["Concrete Mixer"]
+        },
+        { "answer": "Limousine", "tier": "rare", "aliases": ["Limo"] },
+        { "answer": "Hearse", "tier": "rare" },
+        {
+          "answer": "Rickshaw",
+          "tier": "rare",
+          "aliases": ["Tuk-Tuk", "Auto Rickshaw", "Pedicab"]
+        },
+        {
+          "answer": "Stagecoach",
+          "tier": "rare",
+          "aliases": ["Horse Carriage", "Carriage", "Horse-Drawn Carriage"]
+        },
+        { "answer": "Chariot", "tier": "rare" },
+        { "answer": "Unicycle", "tier": "rare" },
+        {
+          "answer": "Tandem Bike",
+          "tier": "rare",
+          "aliases": ["Tandem Bicycle"]
+        },
+        {
+          "answer": "ATV",
+          "tier": "rare",
+          "aliases": ["Four-Wheeler", "Quad Bike", "Dune Buggy"]
+        },
+        {
+          "answer": "Go-Kart",
+          "tier": "rare",
+          "aliases": ["Go Cart", "Bumper Car"]
+        },
+        { "answer": "Zamboni", "tier": "rare", "aliases": ["Ice Resurfacer"] },
+        { "answer": "Street Sweeper", "tier": "rare", "aliases": ["Snowplow"] },
+        {
+          "answer": "Tank",
+          "tier": "rare",
+          "aliases": ["Armored Car", "Humvee", "Jeep"],
+          "quip": "Even tracked tanks rely on rows of solid road wheels inside the treads to carry their weight across rough ground."
+        },
+        {
+          "answer": "Trailer",
+          "tier": "rare",
+          "aliases": ["Camper", "RV", "Motorhome", "Caravan", "Mobile Home"]
+        },
+        {
+          "answer": "Food Truck",
+          "tier": "rare",
+          "aliases": ["Ice Cream Truck", "Hot Dog Cart"]
+        },
+        {
+          "answer": "Ferris Wheel",
+          "tier": "rare",
+          "aliases": ["Observation Wheel", "Water Wheel", "Watermill"]
+        },
+        {
+          "answer": "Pizza Cutter",
+          "tier": "rare",
+          "aliases": ["Pizza Wheel", "Pastry Wheel"]
+        },
+        {
+          "answer": "Trash Can",
+          "tier": "rare",
+          "aliases": ["Wheelie Bin", "Garbage Bin", "Dumpster"]
+        },
+        { "answer": "Walker", "tier": "rare", "aliases": ["Rollator"] },
+        {
+          "answer": "Heelys",
+          "tier": "rare",
+          "aliases": ["Roller Shoes", "Wheeled Shoes"]
+        },
+        {
+          "answer": "Toy Car",
+          "tier": "rare",
+          "aliases": ["Hot Wheels", "Matchbox Car", "RC Car", "Model Train"]
+        },
+        {
+          "answer": "Barbecue Grill",
+          "tier": "rare",
+          "aliases": ["Grill", "Smoker"]
+        },
+        { "answer": "Cooler", "tier": "rare", "aliases": ["Rolling Cooler"] },
+        {
+          "answer": "Tram",
+          "tier": "rare",
+          "aliases": ["Streetcar", "Trolley", "Cable Car", "Light Rail"]
+        },
+        {
+          "answer": "Crane",
+          "tier": "rare",
+          "aliases": [
+            "Excavator",
+            "Backhoe",
+            "Steamroller",
+            "Bulldozer",
+            "Grader"
+          ]
+        },
+        {
+          "answer": "Hand Truck",
+          "tier": "deepcut",
+          "aliases": ["Dolly", "Sack Truck", "Appliance Dolly"]
+        },
+        {
+          "answer": "Pallet Jack",
+          "tier": "deepcut",
+          "aliases": ["Pallet Truck"]
+        },
+        {
+          "answer": "Mechanic's Creeper",
+          "tier": "deepcut",
+          "aliases": ["Creeper", "Auto Creeper"]
+        },
+        {
+          "answer": "Hospital Gurney",
+          "tier": "deepcut",
+          "aliases": ["Gurney", "Hospital Bed", "Stretcher", "IV Stand"]
+        },
+        {
+          "answer": "Bar Cart",
+          "tier": "deepcut",
+          "aliases": [
+            "Tea Trolley",
+            "Serving Cart",
+            "Airline Beverage Cart",
+            "Dim Sum Cart"
+          ]
+        },
+        {
+          "answer": "Luggage Cart",
+          "tier": "deepcut",
+          "aliases": ["Bellhop Cart", "Baggage Cart"]
+        },
+        {
+          "answer": "Camera Dolly",
+          "tier": "deepcut",
+          "aliases": ["Piano Dolly", "Furniture Dolly"]
+        },
+        {
+          "answer": "Handcar",
+          "tier": "deepcut",
+          "aliases": ["Pump Trolley", "Draisine"]
+        },
+        {
+          "answer": "Penny-Farthing",
+          "tier": "deepcut",
+          "aliases": ["High-Wheeler", "Velocipede", "Ordinary Bicycle"],
+          "quip": "Named after two British coins of wildly different sizes, its giant front wheel was driven directly by the pedals before chain drives existed."
+        },
+        {
+          "answer": "Segway",
+          "tier": "deepcut",
+          "aliases": ["Hoverboard", "Onewheel", "Electric Unicycle"]
+        },
+        {
+          "answer": "Soap Box Derby Car",
+          "tier": "deepcut",
+          "aliases": ["Soapbox Car", "Gravity Racer"]
+        },
+        {
+          "answer": "Spinning Wheel",
+          "tier": "deepcut",
+          "aliases": ["Potter's Wheel"]
+        },
+        { "answer": "Roulette Wheel", "tier": "deepcut" },
+        {
+          "answer": "Mechanical Watch",
+          "tier": "deepcut",
+          "aliases": [
+            "Clockwork",
+            "Balance Wheel",
+            "Gear Train",
+            "Grandfather Clock"
+          ]
+        },
+        {
+          "answer": "Pulley",
+          "tier": "deepcut",
+          "aliases": ["Block and Tackle", "Sheave", "Caster"]
+        },
+        {
+          "answer": "Hamster Cage",
+          "tier": "deepcut",
+          "aliases": ["Hamster Wheel", "Exercise Wheel"]
+        },
+        {
+          "answer": "Measuring Wheel",
+          "tier": "deepcut",
+          "aliases": ["Surveyor's Wheel", "Trundle Wheel"]
+        },
+        {
+          "answer": "Sliding Door",
+          "tier": "deepcut",
+          "aliases": ["Garage Door", "Barn Door", "Shower Door"]
+        },
+        {
+          "answer": "Grand Piano",
+          "tier": "deepcut",
+          "aliases": ["Upright Piano", "Xylophone", "Marimba"]
+        },
+        {
+          "answer": "Cannon",
+          "tier": "deepcut",
+          "aliases": ["Artillery", "Howitzer", "Gun Carriage"]
+        },
+        {
+          "answer": "Lunar Roving Vehicle",
+          "tier": "deepcut",
+          "aliases": ["Moon Buggy", "Lunar Rover"]
+        },
+        { "answer": "Ab Roller", "tier": "deepcut", "aliases": ["Ab Wheel"] },
+        {
+          "answer": "Velomobile",
+          "tier": "deepcut",
+          "aliases": ["Recumbent Trike"]
+        },
+        {
+          "answer": "Trolleybus",
+          "tier": "deepcut",
+          "aliases": ["Trackless Trolley"]
+        },
+        {
+          "answer": "Boat Trailer",
+          "tier": "deepcut",
+          "aliases": ["Pop-Up Camper"]
+        },
+        {
+          "answer": "Mars Rover",
+          "tier": "krillion",
+          "aliases": [
+            "Curiosity",
+            "Curiosity Rover",
+            "Perseverance",
+            "Perseverance Rover",
+            "Opportunity",
+            "Spirit",
+            "Sojourner"
+          ],
+          "quip": "NASA's Curiosity rover rolls across Gale Crater on six machined aluminum wheels stamped with Morse code for JPL."
+        },
+        {
+          "answer": "Bagger 288",
+          "tier": "krillion",
+          "aliases": ["Bucket-Wheel Excavator"],
+          "quip": "A 13,500-ton German strip-mining machine built around a 70-foot rotating bucket wheel that creeps forward at a third of a mile per hour."
+        }
+      ]
+    },
+    {
+      "text": "Name something that has keys",
+      "answers": [
+        {
+          "answer": "Piano",
+          "tier": "plankton",
+          "aliases": ["Grand Piano", "Upright Piano", "Digital Piano"]
+        },
+        {
+          "answer": "Keyboard",
+          "tier": "plankton",
+          "aliases": [
+            "Computer Keyboard",
+            "Mechanical Keyboard",
+            "Musical Keyboard"
+          ]
+        },
+        {
+          "answer": "Car",
+          "tier": "plankton",
+          "aliases": ["Automobile", "Truck", "Vehicle", "Ignition"]
+        },
+        {
+          "answer": "House",
+          "tier": "plankton",
+          "aliases": ["Home", "Apartment", "Front Door"]
+        },
+        {
+          "answer": "Lock",
+          "tier": "plankton",
+          "aliases": ["Deadbolt", "Door Lock"]
+        },
+        { "answer": "Padlock", "tier": "plankton", "aliases": ["Master Lock"] },
+        {
+          "answer": "Door",
+          "tier": "plankton",
+          "aliases": ["Back Door", "Garage Door"]
+        },
+        {
+          "answer": "Safe",
+          "tier": "plankton",
+          "aliases": ["Lockbox", "Safety Deposit Box", "Vault"]
+        },
+        {
+          "answer": "Florida",
+          "tier": "tooclever",
+          "aliases": [
+            "Florida Keys",
+            "The Florida Keys",
+            "Key West",
+            "Key Largo"
+          ],
+          "quip": "A 120-mile archipelago of coral cays curving off the southern tip of the state from Key Largo down to Key West."
+        },
+        {
+          "answer": "A Song",
+          "tier": "tooclever",
+          "aliases": [
+            "Music",
+            "Musical Piece",
+            "Symphony",
+            "Melody",
+            "Sheet Music"
+          ],
+          "quip": "Nearly every tonal composition sits in a musical key, even when performed by an unaccompanied choir."
+        },
+        {
+          "answer": "Laptop",
+          "tier": "schooler",
+          "aliases": ["MacBook", "Chromebook", "Computer"]
+        },
+        { "answer": "Typewriter", "tier": "schooler" },
+        {
+          "answer": "Calculator",
+          "tier": "schooler",
+          "aliases": ["Graphing Calculator"]
+        },
+        {
+          "answer": "Organ",
+          "tier": "schooler",
+          "aliases": ["Pipe Organ", "Hammond Organ"]
+        },
+        { "answer": "Synthesizer", "tier": "schooler", "aliases": ["Synth"] },
+        { "answer": "Accordion", "tier": "schooler" },
+        { "answer": "Clarinet", "tier": "schooler" },
+        { "answer": "Flute", "tier": "schooler", "aliases": ["Concert Flute"] },
+        {
+          "answer": "Saxophone",
+          "tier": "schooler",
+          "aliases": ["Alto Sax", "Tenor Sax", "Sax"]
+        },
+        { "answer": "Oboe", "tier": "schooler" },
+        { "answer": "Bassoon", "tier": "schooler" },
+        {
+          "answer": "Map",
+          "tier": "schooler",
+          "aliases": ["Atlas", "Map Legend", "Chart"]
+        },
+        {
+          "answer": "Cash Register",
+          "tier": "schooler",
+          "aliases": ["Register", "Till"]
+        },
+        {
+          "answer": "ATM",
+          "tier": "schooler",
+          "aliases": ["Cash Machine", "Keypad", "PIN Pad"]
+        },
+        {
+          "answer": "Mailbox",
+          "tier": "schooler",
+          "aliases": ["Post Box", "PO Box"]
+        },
+        {
+          "answer": "Locker",
+          "tier": "schooler",
+          "aliases": ["Gym Locker", "School Locker"]
+        },
+        {
+          "answer": "Filing Cabinet",
+          "tier": "schooler",
+          "aliases": ["File Cabinet", "Desk Drawer"]
+        },
+        { "answer": "Diary", "tier": "schooler", "aliases": ["Journal"] },
+        { "answer": "Handcuffs", "tier": "schooler", "aliases": ["Cuffs"] },
+        {
+          "answer": "Treasure Chest",
+          "tier": "schooler",
+          "aliases": ["Chest", "Jewelry Box"]
+        },
+        {
+          "answer": "Harpsichord",
+          "tier": "rare",
+          "aliases": ["Spinet", "Virginal"]
+        },
+        { "answer": "Clavichord", "tier": "rare" },
+        {
+          "answer": "Celesta",
+          "tier": "rare",
+          "aliases": ["Celeste"],
+          "quip": "Tchaikovsky secretly imported a Parisian celesta for The Nutcracker so no rival composer would hear its bell-like keys first."
+        },
+        {
+          "answer": "Melodica",
+          "tier": "rare",
+          "aliases": ["Blow-Organ", "Pianica"]
+        },
+        { "answer": "Keytar", "tier": "rare" },
+        { "answer": "Concertina", "tier": "rare", "aliases": ["Bandoneon"] },
+        { "answer": "Piccolo", "tier": "rare" },
+        {
+          "answer": "English Horn",
+          "tier": "rare",
+          "aliases": ["Cor Anglais"]
+        },
+        {
+          "answer": "Contrabassoon",
+          "tier": "rare",
+          "aliases": ["Bass Clarinet"]
+        },
+        {
+          "answer": "Cell Phone",
+          "tier": "rare",
+          "aliases": [
+            "Phone",
+            "Telephone",
+            "Payphone",
+            "Flip Phone",
+            "BlackBerry"
+          ]
+        },
+        {
+          "answer": "Remote Control",
+          "tier": "rare",
+          "aliases": ["TV Remote", "Remote"]
+        },
+        {
+          "answer": "Hotel Room",
+          "tier": "rare",
+          "aliases": ["Motel Room", "Keycard"]
+        },
+        { "answer": "Bike Lock", "tier": "rare", "aliases": ["U-Lock"] },
+        {
+          "answer": "Suitcase",
+          "tier": "rare",
+          "aliases": ["Briefcase", "Luggage", "Trunk"]
+        },
+        {
+          "answer": "Boat",
+          "tier": "rare",
+          "aliases": ["Motorboat", "Yacht", "Jet Ski"]
+        },
+        {
+          "answer": "Motorcycle",
+          "tier": "rare",
+          "aliases": ["Moped", "Scooter", "Golf Cart", "Forklift"]
+        },
+        {
+          "answer": "Shed",
+          "tier": "rare",
+          "aliases": ["Gate", "Storage Unit", "Garage"]
+        },
+        {
+          "answer": "Vending Machine",
+          "tier": "rare",
+          "aliases": ["Arcade Machine", "Jukebox"]
+        },
+        {
+          "answer": "Keychain",
+          "tier": "rare",
+          "aliases": ["Keyring", "Key Ring", "Janitor"]
+        },
+        {
+          "answer": "Crossword Puzzle",
+          "tier": "rare",
+          "aliases": ["Answer Key", "Test", "Quiz", "Workbook"]
+        },
+        {
+          "answer": "Graph",
+          "tier": "rare",
+          "aliases": ["Pie Chart", "Bar Chart", "Infographic", "Periodic Table"]
+        },
+        {
+          "answer": "Grandfather Clock",
+          "tier": "rare",
+          "aliases": ["Wind-Up Clock", "Clock", "Pocket Watch", "Music Box"]
+        },
+        {
+          "answer": "Wind-Up Toy",
+          "tier": "rare",
+          "aliases": ["Tin Toy", "Automaton"]
+        },
+        {
+          "answer": "Elevator",
+          "tier": "rare",
+          "aliases": ["Lift", "Firefighter's Key"]
+        },
+        {
+          "answer": "Sardine Can",
+          "tier": "rare",
+          "aliases": ["Corned Beef Can", "Spam Can", "Tin Can"],
+          "quip": "Key-wind sardine tins let nineteenth-century sailors roll back a soldered lid strip without owning a can opener."
+        },
+        {
+          "answer": "Glove Box",
+          "tier": "rare",
+          "aliases": ["Glove Compartment", "Car Trunk", "Roof Box"]
+        },
+        {
+          "answer": "Encryption",
+          "tier": "deepcut",
+          "aliases": [
+            "Cryptography",
+            "Public-Key Cryptography",
+            "SSH",
+            "PGP",
+            "SSL",
+            "Bitcoin Wallet"
+          ]
+        },
+        {
+          "answer": "Database Table",
+          "tier": "deepcut",
+          "aliases": ["Database", "SQL Table", "Primary Key", "Foreign Key"]
+        },
+        {
+          "answer": "JSON Object",
+          "tier": "deepcut",
+          "aliases": [
+            "Hash Map",
+            "Dictionary",
+            "Key-Value Store",
+            "Associative Array"
+          ]
+        },
+        {
+          "answer": "Telegraph",
+          "tier": "deepcut",
+          "aliases": ["Morse Key", "Straight Key", "Telegraph Key"]
+        },
+        {
+          "answer": "Linotype Machine",
+          "tier": "deepcut",
+          "aliases": ["Typesetting Machine"],
+          "quip": "Linotype keyboards arranged their 90 keys by letter frequency—starting with etaoin shrdlu—so operators could cast molten type at speed."
+        },
+        {
+          "answer": "Stenotype",
+          "tier": "deepcut",
+          "aliases": ["Steno Machine", "Court Reporter Machine"]
+        },
+        {
+          "answer": "Braille Writer",
+          "tier": "deepcut",
+          "aliases": ["Perkins Brailler"]
+        },
+        {
+          "answer": "Adding Machine",
+          "tier": "deepcut",
+          "aliases": ["Mechanical Calculator", "Comptometer"]
+        },
+        {
+          "answer": "Dichotomous Key",
+          "tier": "deepcut",
+          "aliases": ["Taxonomic Key", "Field Guide", "Identification Key"]
+        },
+        {
+          "answer": "Hurdy-Gurdy",
+          "tier": "deepcut",
+          "aliases": ["Wheel Fiddle"]
+        },
+        {
+          "answer": "Ophicleide",
+          "tier": "deepcut",
+          "aliases": ["Keyed Bugle", "Serpent"]
+        },
+        {
+          "answer": "Uilleann Pipes",
+          "tier": "deepcut",
+          "aliases": ["Northumbrian Smallpipes", "Irish Bagpipes"]
+        },
+        {
+          "answer": "Sarrusophone",
+          "tier": "deepcut",
+          "aliases": ["Basset Horn", "Heckelphone"]
+        },
+        {
+          "answer": "Roller Skates",
+          "tier": "deepcut",
+          "aliases": ["Clamp-On Skates", "Metal Roller Skates"],
+          "quip": "Before boots were permanently riveted to wheels, kids wore a skate key on a shoelace to tighten steel clamps onto their sneakers."
+        },
+        {
+          "answer": "Radiator",
+          "tier": "deepcut",
+          "aliases": [
+            "Radiator Valve",
+            "Bleed Valve",
+            "Water Spigot",
+            "Sillcock"
+          ]
+        },
+        {
+          "answer": "Drum Set",
+          "tier": "deepcut",
+          "aliases": ["Snare Drum", "Drum Kit", "Timpani", "Drum Key"]
+        },
+        { "answer": "Chastity Belt", "tier": "deepcut" },
+        {
+          "answer": "City",
+          "tier": "deepcut",
+          "aliases": ["Key to the City"],
+          "quip": "Ceremonial keys to the city trace back to medieval walled towns where honored guests were trusted with access through the gates."
+        },
+        {
+          "answer": "Enigma Machine",
+          "tier": "deepcut",
+          "aliases": ["Cipher Machine"]
+        },
+        {
+          "answer": "Chroma Key",
+          "tier": "deepcut",
+          "aliases": ["Green Screen", "Blue Screen"]
+        },
+        {
+          "answer": "Keyway Shaft",
+          "tier": "deepcut",
+          "aliases": ["Drive Shaft", "Woodruff Key", "Machine Shaft"]
+        },
+        {
+          "answer": "Gas Fireplace",
+          "tier": "deepcut",
+          "aliases": ["Fireplace Valve"]
+        },
+        {
+          "answer": "Tuning Pegs",
+          "tier": "deepcut",
+          "aliases": ["Guitar Tuning Keys", "Machine Heads", "Harp"]
+        },
+        {
+          "answer": "Paper Towel Dispenser",
+          "tier": "deepcut",
+          "aliases": ["Soap Dispenser", "Toilet Paper Dispenser"]
+        },
+        {
+          "answer": "Basketball Court",
+          "tier": "krillion",
+          "aliases": ["The Key", "Free Throw Lane", "The Paint"],
+          "quip": "Called the key because the original narrow free-throw lane and circular top looked like an oversized keyhole from above."
+        },
+        {
+          "answer": "Nyckelharpa",
+          "tier": "krillion",
+          "aliases": ["Keyed Fiddle", "Swedish Keyed Fiddle"],
+          "quip": "A 600-year-old Swedish bowed string instrument whose pitch is changed by pressing up to 37 wooden sliding keys."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,2292 @@
+{
+  "pack": "food-and-drink",
+  "prompts": [
+    {
+      "text": "Name a type of cheese",
+      "answers": [
+        {
+          "answer": "Cheddar",
+          "tier": "plankton",
+          "aliases": ["Sharp Cheddar", "White Cheddar", "Aged Cheddar"]
+        },
+        {
+          "answer": "Mozzarella",
+          "tier": "plankton",
+          "aliases": [
+            "Fresh Mozzarella",
+            "Buffalo Mozzarella",
+            "Mozzarella di Bufala"
+          ]
+        },
+        {
+          "answer": "Parmesan",
+          "tier": "plankton",
+          "aliases": ["Parmigiano-Reggiano", "Parmigiano", "Parm"]
+        },
+        { "answer": "Swiss", "tier": "plankton", "aliases": ["Swiss Cheese"] },
+        {
+          "answer": "American",
+          "tier": "plankton",
+          "aliases": ["American Cheese", "Kraft Singles"]
+        },
+        { "answer": "Brie", "tier": "plankton" },
+        {
+          "answer": "Gouda",
+          "tier": "plankton",
+          "aliases": ["Smoked Gouda", "Aged Gouda"]
+        },
+        { "answer": "Feta", "tier": "plankton" },
+        {
+          "answer": "Head Cheese",
+          "tier": "tooclever",
+          "aliases": ["Brawn", "Souse"],
+          "quip": "Despite the name, it is a cold-cut terrine of simmered meat suspended in aspic with zero dairy anywhere near it."
+        },
+        {
+          "answer": "Spray Cheese",
+          "tier": "tooclever",
+          "aliases": [
+            "Easy Cheese",
+            "Cheez Whiz",
+            "Cheese in a Can",
+            "Aerosol Cheese"
+          ],
+          "quip": "Introduced by Nabisco in 1965 as a shelf-stable pasteurized cheese spread propelled onto crackers by nitrogen gas."
+        },
+        { "answer": "Provolone", "tier": "schooler" },
+        {
+          "answer": "Pepper Jack",
+          "tier": "schooler",
+          "aliases": ["Pepperjack"]
+        },
+        { "answer": "Monterey Jack", "tier": "schooler" },
+        {
+          "answer": "Blue Cheese",
+          "tier": "schooler",
+          "aliases": ["Bleu Cheese", "Bleu"]
+        },
+        { "answer": "Gorgonzola", "tier": "schooler" },
+        {
+          "answer": "Ricotta",
+          "tier": "schooler",
+          "aliases": ["Ricotta Salata"]
+        },
+        {
+          "answer": "Cream Cheese",
+          "tier": "schooler",
+          "aliases": ["Philadelphia Cream Cheese"]
+        },
+        { "answer": "Cottage Cheese", "tier": "schooler" },
+        { "answer": "Goat Cheese", "tier": "schooler", "aliases": ["Chevre"] },
+        { "answer": "Camembert", "tier": "schooler" },
+        { "answer": "Gruyère", "tier": "schooler" },
+        { "answer": "Asiago", "tier": "schooler" },
+        {
+          "answer": "Romano",
+          "tier": "schooler",
+          "aliases": ["Pecorino Romano"]
+        },
+        {
+          "answer": "Colby",
+          "tier": "schooler",
+          "aliases": ["Colby-Jack", "Co-Jack"]
+        },
+        { "answer": "Havarti", "tier": "schooler" },
+        { "answer": "Muenster", "tier": "schooler", "aliases": ["Munster"] },
+        { "answer": "Manchego", "tier": "schooler" },
+        { "answer": "Mascarpone", "tier": "schooler" },
+        {
+          "answer": "Halloumi",
+          "tier": "schooler",
+          "aliases": ["Haloumi"],
+          "quip": "Cypriot halloumi has a melting point high enough to sear directly on a grill without turning into a puddle."
+        },
+        { "answer": "Paneer", "tier": "schooler" },
+        {
+          "answer": "Emmental",
+          "tier": "rare",
+          "aliases": ["Emmentaler", "Emmenthal"]
+        },
+        { "answer": "Fontina", "tier": "rare" },
+        { "answer": "Roquefort", "tier": "rare" },
+        { "answer": "Stilton", "tier": "rare", "aliases": ["Blue Stilton"] },
+        { "answer": "Edam", "tier": "rare" },
+        { "answer": "Jarlsberg", "tier": "rare" },
+        {
+          "answer": "Limburger",
+          "tier": "rare",
+          "aliases": ["Limburg"],
+          "quip": "Its unmistakable odor comes from Brevibacterium linens, the same bacterium responsible for the smell of human feet."
+        },
+        { "answer": "Burrata", "tier": "rare" },
+        { "answer": "String Cheese", "tier": "rare" },
+        {
+          "answer": "Queso Fresco",
+          "tier": "rare",
+          "aliases": ["Queso Blanco"]
+        },
+        { "answer": "Cotija", "tier": "rare" },
+        { "answer": "Oaxaca", "tier": "rare", "aliases": ["Quesillo"] },
+        { "answer": "Panela", "tier": "rare", "aliases": ["Queso Panela"] },
+        {
+          "answer": "Pecorino",
+          "tier": "rare",
+          "aliases": ["Pecorino Toscano", "Pecorino Sardo"]
+        },
+        { "answer": "Taleggio", "tier": "rare" },
+        { "answer": "Raclette", "tier": "rare" },
+        { "answer": "Comté", "tier": "rare" },
+        { "answer": "Reblochon", "tier": "rare" },
+        { "answer": "Neufchâtel", "tier": "rare" },
+        { "answer": "Red Leicester", "tier": "rare" },
+        { "answer": "Wensleydale", "tier": "rare" },
+        {
+          "answer": "Double Gloucester",
+          "tier": "rare",
+          "aliases": ["Gloucester"]
+        },
+        { "answer": "Grana Padano", "tier": "rare" },
+        { "answer": "Bocconcini", "tier": "rare", "aliases": ["Ciliegine"] },
+        { "answer": "Velveeta", "tier": "rare", "aliases": ["Nacho Cheese"] },
+        {
+          "answer": "Boursin",
+          "tier": "rare",
+          "aliases": ["Babybel", "Laughing Cow"]
+        },
+        {
+          "answer": "Casu Marzu",
+          "tier": "deepcut",
+          "aliases": ["Casu Martzu", "Maggot Cheese"],
+          "quip": "Sardinian sheep's milk cheese intentionally fermented with live cheese fly larvae that can leap six inches when disturbed."
+        },
+        {
+          "answer": "Époisses",
+          "tier": "deepcut",
+          "aliases": ["Epoisses de Bourgogne"]
+        },
+        {
+          "answer": "Morbier",
+          "tier": "deepcut",
+          "aliases": ["Morbier Cheese"],
+          "quip": "The thin dark line through the center originally came from wood ash dusted over morning curds to keep flies off until the evening milking."
+        },
+        {
+          "answer": "Mimolette",
+          "tier": "deepcut",
+          "aliases": ["Boule de Lille"]
+        },
+        { "answer": "Pont-l'Évêque", "tier": "deepcut" },
+        { "answer": "Maroilles", "tier": "deepcut" },
+        { "answer": "Livarot", "tier": "deepcut" },
+        { "answer": "Saint-Nectaire", "tier": "deepcut" },
+        {
+          "answer": "Tomme de Savoie",
+          "tier": "deepcut",
+          "aliases": ["Tomme"]
+        },
+        { "answer": "Ossau-Iraty", "tier": "deepcut" },
+        { "answer": "Beaufort", "tier": "deepcut" },
+        { "answer": "Appenzeller", "tier": "deepcut" },
+        { "answer": "Tête de Moine", "tier": "deepcut" },
+        { "answer": "Sbrinz", "tier": "deepcut" },
+        { "answer": "Caciocavallo", "tier": "deepcut" },
+        { "answer": "Scamorza", "tier": "deepcut" },
+        { "answer": "Stracciatella", "tier": "deepcut" },
+        { "answer": "Robiola", "tier": "deepcut" },
+        { "answer": "Piave", "tier": "deepcut" },
+        { "answer": "Idiazabal", "tier": "deepcut" },
+        { "answer": "Cabrales", "tier": "deepcut" },
+        { "answer": "Mahón", "tier": "deepcut" },
+        { "answer": "Tetilla", "tier": "deepcut" },
+        {
+          "answer": "Kasseri",
+          "tier": "deepcut",
+          "aliases": ["Kefalotyri", "Graviera", "Mizithra"]
+        },
+        { "answer": "Tilsit", "tier": "deepcut", "aliases": ["Tilsiter"] },
+        { "answer": "Quark", "tier": "deepcut", "aliases": ["Topfen"] },
+        {
+          "answer": "Labneh",
+          "tier": "deepcut",
+          "aliases": ["Ackawi", "Nabulsi"]
+        },
+        { "answer": "Humboldt Fog", "tier": "deepcut" },
+        { "answer": "Stinking Bishop", "tier": "deepcut" },
+        {
+          "answer": "Cheshire",
+          "tier": "deepcut",
+          "aliases": ["Lancashire", "Caerphilly", "Shropshire Blue"]
+        },
+        {
+          "answer": "Pule",
+          "tier": "krillion",
+          "aliases": ["Donkey Cheese", "Serbian Donkey Cheese"],
+          "quip": "A crumbly Serbian cheese made from Balkan donkey milk that requires roughly 25 liters per kilogram and commands hundreds of dollars a pound."
+        },
+        {
+          "answer": "Brunost",
+          "tier": "krillion",
+          "aliases": ["Gjetost", "Brown Cheese", "Mysost", "Ski Queen"],
+          "quip": "A sweet, caramel-colored Norwegian cheese made by boiling down whey until the milk sugars caramelize into fudge-like blocks."
+        }
+      ]
+    },
+    {
+      "text": "Name a spice or dried herb",
+      "answers": [
+        {
+          "answer": "Black Pepper",
+          "tier": "plankton",
+          "aliases": ["Pepper", "Peppercorn", "Cracked Pepper"]
+        },
+        {
+          "answer": "Cinnamon",
+          "tier": "plankton",
+          "aliases": ["Cassia", "Ceylon Cinnamon"]
+        },
+        {
+          "answer": "Paprika",
+          "tier": "plankton",
+          "aliases": ["Sweet Paprika", "Hungarian Paprika"]
+        },
+        { "answer": "Oregano", "tier": "plankton" },
+        { "answer": "Basil", "tier": "plankton", "aliases": ["Sweet Basil"] },
+        {
+          "answer": "Garlic Powder",
+          "tier": "plankton",
+          "aliases": ["Granulated Garlic", "Garlic Salt"]
+        },
+        { "answer": "Cumin", "tier": "plankton", "aliases": ["Jeera"] },
+        { "answer": "Thyme", "tier": "plankton" },
+        {
+          "answer": "Salt",
+          "tier": "tooclever",
+          "aliases": ["Table Salt", "Sea Salt", "Kosher Salt", "Fleur de Sel"],
+          "quip": "Geologically a mineral rather than a plant, yet it still claims the front row of every spice rack on Earth."
+        },
+        {
+          "answer": "MSG",
+          "tier": "tooclever",
+          "aliases": ["Monosodium Glutamate", "Accent"],
+          "quip": "Neither seed, bark, nor leaf, but a crystallized umami seasoning first isolated from kelp broth in 1908."
+        },
+        { "answer": "Rosemary", "tier": "schooler" },
+        { "answer": "Parsley", "tier": "schooler" },
+        {
+          "answer": "Chili Powder",
+          "tier": "schooler",
+          "aliases": ["Chilli Powder"]
+        },
+        {
+          "answer": "Cayenne Pepper",
+          "tier": "schooler",
+          "aliases": ["Cayenne"]
+        },
+        {
+          "answer": "Ginger",
+          "tier": "schooler",
+          "aliases": ["Ground Ginger", "Dried Ginger"]
+        },
+        {
+          "answer": "Nutmeg",
+          "tier": "schooler",
+          "aliases": ["Ground Nutmeg"],
+          "quip": "In 1667 the Dutch traded Manhattan to England partly to lock up a monopoly on the tiny Banda Islands where nutmeg grew."
+        },
+        {
+          "answer": "Cloves",
+          "tier": "schooler",
+          "aliases": ["Ground Cloves"]
+        },
+        { "answer": "Turmeric", "tier": "schooler", "aliases": ["Haldi"] },
+        { "answer": "Curry Powder", "tier": "schooler", "aliases": ["Curry"] },
+        {
+          "answer": "Onion Powder",
+          "tier": "schooler",
+          "aliases": ["Dried Onion", "Minced Onion"]
+        },
+        {
+          "answer": "Bay Leaf",
+          "tier": "schooler",
+          "aliases": ["Laurel Leaf"]
+        },
+        { "answer": "Sage", "tier": "schooler" },
+        {
+          "answer": "Dill",
+          "tier": "schooler",
+          "aliases": ["Dill Weed", "Dill Seed"]
+        },
+        {
+          "answer": "Mint",
+          "tier": "schooler",
+          "aliases": ["Peppermint", "Spearmint"]
+        },
+        {
+          "answer": "Red Pepper Flakes",
+          "tier": "schooler",
+          "aliases": ["Crushed Red Pepper", "Chili Flakes"]
+        },
+        {
+          "answer": "Coriander",
+          "tier": "schooler",
+          "aliases": ["Coriander Seed", "Dhania"]
+        },
+        {
+          "answer": "Mustard Seed",
+          "tier": "schooler",
+          "aliases": ["Mustard Powder", "Dry Mustard"]
+        },
+        {
+          "answer": "Allspice",
+          "tier": "schooler",
+          "aliases": ["Pimento", "Jamaica Pepper"]
+        },
+        {
+          "answer": "Saffron",
+          "tier": "schooler",
+          "aliases": ["Saffron Threads"],
+          "quip": "Roughly 75,000 hand-plucked crocus flowers are needed to yield a single pound of dried saffron stigmas."
+        },
+        {
+          "answer": "Vanilla",
+          "tier": "schooler",
+          "aliases": ["Vanilla Bean", "Vanilla Powder"]
+        },
+        {
+          "answer": "Cardamom",
+          "tier": "rare",
+          "aliases": ["Green Cardamom", "Black Cardamom", "Elaichi"]
+        },
+        { "answer": "Star Anise", "tier": "rare" },
+        {
+          "answer": "Fennel Seed",
+          "tier": "rare",
+          "aliases": ["Fennel", "Saunf"]
+        },
+        { "answer": "Caraway", "tier": "rare", "aliases": ["Caraway Seed"] },
+        { "answer": "Tarragon", "tier": "rare" },
+        { "answer": "Marjoram", "tier": "rare" },
+        { "answer": "Chives", "tier": "rare", "aliases": ["Dried Chives"] },
+        { "answer": "Cilantro", "tier": "rare", "aliases": ["Dried Cilantro"] },
+        { "answer": "Lemongrass", "tier": "rare" },
+        {
+          "answer": "White Pepper",
+          "tier": "rare",
+          "aliases": ["Green Peppercorn"]
+        },
+        { "answer": "Smoked Paprika", "tier": "rare", "aliases": ["Pimentón"] },
+        { "answer": "Garam Masala", "tier": "rare" },
+        {
+          "answer": "Five-Spice Powder",
+          "tier": "rare",
+          "aliases": ["Chinese Five Spice", "Five Spice"]
+        },
+        { "answer": "Herbes de Provence", "tier": "rare" },
+        {
+          "answer": "Italian Seasoning",
+          "tier": "rare",
+          "aliases": ["Poultry Seasoning", "Pumpkin Pie Spice"]
+        },
+        {
+          "answer": "Old Bay",
+          "tier": "rare",
+          "aliases": ["Cajun Seasoning", "Creole Seasoning", "Tajin"]
+        },
+        { "answer": "Celery Seed", "tier": "rare", "aliases": ["Celery Salt"] },
+        { "answer": "Poppy Seed", "tier": "rare" },
+        {
+          "answer": "Sesame Seed",
+          "tier": "rare",
+          "aliases": ["Black Sesame"]
+        },
+        {
+          "answer": "Fenugreek",
+          "tier": "rare",
+          "aliases": ["Methi", "Kasuri Methi"]
+        },
+        { "answer": "Mace", "tier": "rare", "aliases": ["Nutmeg Aril"] },
+        {
+          "answer": "Aniseed",
+          "tier": "rare",
+          "aliases": ["Anise", "Anise Seed"]
+        },
+        {
+          "answer": "Savory",
+          "tier": "rare",
+          "aliases": ["Summer Savory", "Winter Savory"]
+        },
+        { "answer": "Juniper Berry", "tier": "rare", "aliases": ["Juniper"] },
+        { "answer": "Pink Peppercorn", "tier": "rare" },
+        {
+          "answer": "Sichuan Peppercorn",
+          "tier": "rare",
+          "aliases": ["Szechuan Pepper", "Szechuan Peppercorn", "Huajiao"],
+          "quip": "A citrus relative whose hydroxy-alpha-sanshool makes the tongue vibrate at roughly 50 hertz, mimicking a mild electric buzz."
+        },
+        { "answer": "Sumac", "tier": "deepcut" },
+        { "answer": "Za'atar", "tier": "deepcut" },
+        {
+          "answer": "Urfa Biber",
+          "tier": "deepcut",
+          "aliases": ["Isot Pepper"]
+        },
+        {
+          "answer": "Aleppo Pepper",
+          "tier": "deepcut",
+          "aliases": ["Halaby Pepper", "Pul Biber"]
+        },
+        {
+          "answer": "Gochugaru",
+          "tier": "deepcut",
+          "aliases": ["Korean Chili Flakes"]
+        },
+        {
+          "answer": "Shichimi Togarashi",
+          "tier": "deepcut",
+          "aliases": ["Togarashi", "Seven Spice"]
+        },
+        { "answer": "Ras el Hanout", "tier": "deepcut" },
+        { "answer": "Berbere", "tier": "deepcut" },
+        { "answer": "Baharat", "tier": "deepcut" },
+        { "answer": "Dukkah", "tier": "deepcut" },
+        { "answer": "Advieh", "tier": "deepcut" },
+        {
+          "answer": "Panch Phoron",
+          "tier": "deepcut",
+          "aliases": ["Bengal Five Spice"]
+        },
+        {
+          "answer": "Ajwain",
+          "tier": "deepcut",
+          "aliases": ["Carom Seed", "Ajowan"]
+        },
+        {
+          "answer": "Nigella Seed",
+          "tier": "deepcut",
+          "aliases": ["Kalonji", "Black Cumin", "Black Caraway"]
+        },
+        {
+          "answer": "Amchur",
+          "tier": "deepcut",
+          "aliases": ["Amchoor", "Dried Mango Powder"]
+        },
+        { "answer": "Annatto", "tier": "deepcut", "aliases": ["Achiote"] },
+        {
+          "answer": "Galangal",
+          "tier": "deepcut",
+          "aliases": ["Siamese Ginger"]
+        },
+        {
+          "answer": "Kaffir Lime Leaf",
+          "tier": "deepcut",
+          "aliases": ["Makrut Lime Leaf"]
+        },
+        { "answer": "Curry Leaf", "tier": "deepcut" },
+        { "answer": "Epazote", "tier": "deepcut" },
+        { "answer": "Mexican Oregano", "tier": "deepcut" },
+        { "answer": "Lovage", "tier": "deepcut" },
+        { "answer": "Hyssop", "tier": "deepcut" },
+        { "answer": "Chervil", "tier": "deepcut" },
+        {
+          "answer": "Lemon Verbena",
+          "tier": "deepcut",
+          "aliases": ["Lavender", "Borage"]
+        },
+        {
+          "answer": "Long Pepper",
+          "tier": "deepcut",
+          "aliases": ["Pippali", "Cubeb Pepper"]
+        },
+        { "answer": "Mahlab", "tier": "deepcut", "aliases": ["Mahleb"] },
+        {
+          "answer": "Tonka Bean",
+          "tier": "deepcut",
+          "quip": "Bans on its coumarin content have kept this vanilla-and-almond-scented Amazonian seed technically illegal in US restaurants since 1954."
+        },
+        {
+          "answer": "Sansho Pepper",
+          "tier": "deepcut",
+          "aliases": ["Japanese Pepper"]
+        },
+        {
+          "answer": "Ancho Chili Powder",
+          "tier": "deepcut",
+          "aliases": ["Chipotle Powder", "Pasilla", "Guajillo"]
+        },
+        {
+          "answer": "Asafoetida",
+          "tier": "krillion",
+          "aliases": ["Hing", "Devil's Dung"],
+          "quip": "Dried resin from a giant fennel root that smells pungently of sulfur raw yet mellows into a savory leek-and-garlic base in hot oil."
+        },
+        {
+          "answer": "Grains of Paradise",
+          "tier": "krillion",
+          "aliases": ["Melegueta Pepper", "Alligator Pepper"],
+          "quip": "A West African seed in the ginger family that medieval Europeans prized as a citrusy, peppery stand-in for black pepper."
+        }
+      ]
+    },
+    {
+      "text": "Name a pasta shape",
+      "answers": [
+        {
+          "answer": "Spaghetti",
+          "tier": "plankton",
+          "aliases": ["Spaghettini"]
+        },
+        {
+          "answer": "Macaroni",
+          "tier": "plankton",
+          "aliases": ["Elbow Macaroni", "Elbows", "Maccheroni"]
+        },
+        {
+          "answer": "Penne",
+          "tier": "plankton",
+          "aliases": ["Penne Rigate", "Penne Lisce"]
+        },
+        {
+          "answer": "Fettuccine",
+          "tier": "plankton",
+          "aliases": ["Fettucine"]
+        },
+        { "answer": "Linguine", "tier": "plankton", "aliases": ["Linguini"] },
+        { "answer": "Lasagna", "tier": "plankton", "aliases": ["Lasagne"] },
+        { "answer": "Ravioli", "tier": "plankton" },
+        { "answer": "Rigatoni", "tier": "plankton" },
+        {
+          "answer": "Alphabet Pasta",
+          "tier": "tooclever",
+          "aliases": [
+            "Alphabets",
+            "ABC Pasta",
+            "Alphabet Soup Pasta",
+            "Alfabeto"
+          ],
+          "quip": "Technically twenty-six distinct shapes, nearly all of which sink to the bottom of a soup bowl before spelling anything coherent."
+        },
+        {
+          "answer": "Dinosaur Pasta",
+          "tier": "tooclever",
+          "aliases": ["Character Pasta", "Animal Pasta", "Fun Shapes"],
+          "quip": "Extruded through novelty bronze or Teflon dies to persuade children that semolina tastes better shaped like a stegosaurus."
+        },
+        {
+          "answer": "Fusilli",
+          "tier": "schooler",
+          "aliases": ["Spirals", "Corkscrew"]
+        },
+        { "answer": "Rotini", "tier": "schooler" },
+        {
+          "answer": "Farfalle",
+          "tier": "schooler",
+          "aliases": ["Bowtie", "Bow Tie", "Bowtie Pasta", "Butterflies"]
+        },
+        { "answer": "Tortellini", "tier": "schooler" },
+        {
+          "answer": "Angel Hair",
+          "tier": "schooler",
+          "aliases": ["Capellini", "Capelli d'Angelo"]
+        },
+        { "answer": "Ziti", "tier": "schooler" },
+        { "answer": "Orzo", "tier": "schooler", "aliases": ["Risoni"] },
+        {
+          "answer": "Shells",
+          "tier": "schooler",
+          "aliases": [
+            "Conchiglie",
+            "Jumbo Shells",
+            "Conchiglioni",
+            "Medium Shells"
+          ]
+        },
+        { "answer": "Gnocchi", "tier": "schooler" },
+        { "answer": "Cannelloni", "tier": "schooler" },
+        { "answer": "Manicotti", "tier": "schooler" },
+        { "answer": "Pappardelle", "tier": "schooler" },
+        { "answer": "Tagliatelle", "tier": "schooler" },
+        {
+          "answer": "Bucatini",
+          "tier": "schooler",
+          "aliases": ["Perciatelli"],
+          "quip": "Long hollow straws of pasta that double as tiny sauce-splattering tubes whenever you slurp them too fast."
+        },
+        {
+          "answer": "Orecchiette",
+          "tier": "schooler",
+          "aliases": ["Little Ears"]
+        },
+        { "answer": "Vermicelli", "tier": "schooler" },
+        {
+          "answer": "Cavatappi",
+          "tier": "schooler",
+          "aliases": ["Cellentani", "Scoobi Do"]
+        },
+        { "answer": "Gemelli", "tier": "schooler" },
+        {
+          "answer": "Ditalini",
+          "tier": "schooler",
+          "aliases": ["Tubetti", "Ditali"]
+        },
+        {
+          "answer": "Egg Noodles",
+          "tier": "schooler",
+          "aliases": ["Tagliolini", "Kluski"]
+        },
+        { "answer": "Acini di Pepe", "tier": "rare" },
+        { "answer": "Campanelle", "tier": "rare", "aliases": ["Gigli"] },
+        {
+          "answer": "Radiatori",
+          "tier": "rare",
+          "aliases": ["Radiators"],
+          "quip": "Modeled after cast-iron heating radiators in the 1960s specifically to maximize the number of nooks catching thick sauce."
+        },
+        {
+          "answer": "Rotelle",
+          "tier": "rare",
+          "aliases": ["Wagon Wheels", "Ruote", "Wheels"]
+        },
+        {
+          "answer": "Stelline",
+          "tier": "rare",
+          "aliases": ["Little Stars", "Stars"]
+        },
+        { "answer": "Pastina", "tier": "rare" },
+        {
+          "answer": "Lumache",
+          "tier": "rare",
+          "aliases": ["Lumaconi", "Snails"]
+        },
+        { "answer": "Paccheri", "tier": "rare" },
+        { "answer": "Mezze Maniche", "tier": "rare" },
+        { "answer": "Garganelli", "tier": "rare" },
+        {
+          "answer": "Strozzapreti",
+          "tier": "rare",
+          "aliases": ["Priest Stranglers"],
+          "quip": "Its Emilia-Romagna name translates to priest stranglers, a nod to folk tales of gluttonous clergy eating the chewy twists too fast."
+        },
+        { "answer": "Trofie", "tier": "rare" },
+        { "answer": "Cavatelli", "tier": "rare" },
+        {
+          "answer": "Malloreddus",
+          "tier": "rare",
+          "aliases": ["Gnocchetti Sardi"]
+        },
+        { "answer": "Casarecce", "tier": "rare" },
+        {
+          "answer": "Mafaldine",
+          "tier": "rare",
+          "aliases": ["Mafalde", "Reginette"]
+        },
+        { "answer": "Bigoli", "tier": "rare" },
+        { "answer": "Pici", "tier": "rare" },
+        {
+          "answer": "Tonnarelli",
+          "tier": "rare",
+          "aliases": ["Spaghetti alla Chitarra"]
+        },
+        { "answer": "Agnolotti", "tier": "rare" },
+        { "answer": "Cappelletti", "tier": "rare" },
+        { "answer": "Mezzelune", "tier": "rare", "aliases": ["Half Moons"] },
+        { "answer": "Tortelloni", "tier": "rare" },
+        { "answer": "Fregola", "tier": "rare", "aliases": ["Fregula"] },
+        { "answer": "Mostaccioli", "tier": "rare" },
+        {
+          "answer": "Mezzani",
+          "tier": "rare",
+          "aliases": ["Rigati", "Mezzi Rigatoni"]
+        },
+        { "answer": "Busiate", "tier": "deepcut" },
+        { "answer": "Lorighittas", "tier": "deepcut" },
+        { "answer": "Culurgiones", "tier": "deepcut" },
+        { "answer": "Pansoti", "tier": "deepcut", "aliases": ["Pansotti"] },
+        { "answer": "Casoncelli", "tier": "deepcut" },
+        {
+          "answer": "Fagottini",
+          "tier": "deepcut",
+          "aliases": ["Sacchetti", "Sacchettini"]
+        },
+        { "answer": "Caramelle", "tier": "deepcut" },
+        { "answer": "Gramigna", "tier": "deepcut" },
+        { "answer": "Sedani", "tier": "deepcut", "aliases": ["Sedanini"] },
+        { "answer": "Torchietti", "tier": "deepcut", "aliases": ["Torchio"] },
+        {
+          "answer": "Creste di Gallo",
+          "tier": "deepcut",
+          "aliases": ["Cockscombs"]
+        },
+        {
+          "answer": "Dischi Volanti",
+          "tier": "deepcut",
+          "aliases": ["Flying Saucers"]
+        },
+        { "answer": "Quadrefiore", "tier": "deepcut" },
+        { "answer": "Riccioli", "tier": "deepcut", "aliases": ["Ricciutelle"] },
+        { "answer": "Scialatielli", "tier": "deepcut" },
+        {
+          "answer": "Stringozzi",
+          "tier": "deepcut",
+          "aliases": ["Strangozzi"]
+        },
+        { "answer": "Testaroli", "tier": "deepcut" },
+        { "answer": "Pizzoccheri", "tier": "deepcut" },
+        {
+          "answer": "Anelli",
+          "tier": "deepcut",
+          "aliases": ["Anellini", "SpaghettiOs", "Rings"]
+        },
+        { "answer": "Tripoline", "tier": "deepcut" },
+        { "answer": "Trenette", "tier": "deepcut", "aliases": ["Bavette"] },
+        { "answer": "Tajarin", "tier": "deepcut" },
+        {
+          "answer": "Mandilli di Seta",
+          "tier": "deepcut",
+          "aliases": ["Silk Handkerchiefs"]
+        },
+        {
+          "answer": "Maltagliati",
+          "tier": "deepcut",
+          "aliases": ["Badly Cut Pasta"]
+        },
+        {
+          "answer": "Cascatelli",
+          "tier": "deepcut",
+          "quip": "Designed in 2021 by podcast host Dan Pashman specifically to optimize forkability, sauceability, and toothsinkability."
+        },
+        { "answer": "Fideua", "tier": "deepcut", "aliases": ["Fideos"] },
+        {
+          "answer": "Su Filindeu",
+          "tier": "krillion",
+          "aliases": ["Filindeu", "Threads of God"],
+          "quip": "A 300-year-old Sardinian pasta pulled by hand into 256 hair-thin strands by only a handful of practitioners in Nuoro."
+        },
+        {
+          "answer": "Corzetti",
+          "tier": "krillion",
+          "aliases": ["Croxetti"],
+          "quip": "Coin-shaped Ligurian pasta discs embossed between carved wooden stamps bearing crests or botanical motifs to hold pesto."
+        }
+      ]
+    },
+    {
+      "text": "Name a sauce or condiment",
+      "answers": [
+        {
+          "answer": "Ketchup",
+          "tier": "plankton",
+          "aliases": ["Catsup", "Tomato Ketchup", "Tomato Sauce"]
+        },
+        {
+          "answer": "Mustard",
+          "tier": "plankton",
+          "aliases": ["Yellow Mustard", "Brown Mustard", "Spicy Brown Mustard"]
+        },
+        { "answer": "Mayonnaise", "tier": "plankton", "aliases": ["Mayo"] },
+        {
+          "answer": "Ranch",
+          "tier": "plankton",
+          "aliases": ["Ranch Dressing"]
+        },
+        {
+          "answer": "Barbecue Sauce",
+          "tier": "plankton",
+          "aliases": ["BBQ Sauce", "BBQ"]
+        },
+        {
+          "answer": "Hot Sauce",
+          "tier": "plankton",
+          "aliases": ["Frank's RedHot", "Cholula", "Tapatio", "Valentina"]
+        },
+        {
+          "answer": "Soy Sauce",
+          "tier": "plankton",
+          "aliases": ["Shoyu", "Tamari"]
+        },
+        { "answer": "Salsa", "tier": "plankton", "aliases": ["Salsa Roja"] },
+        {
+          "answer": "Secret Sauce",
+          "tier": "tooclever",
+          "aliases": [
+            "Special Sauce",
+            "House Sauce",
+            "Burger Sauce",
+            "Big Mac Sauce"
+          ],
+          "quip": "Nearly always mayonnaise, ketchup, and sweet pickle relish wrapped in a thin veil of corporate mystery."
+        },
+        {
+          "answer": "Lemon Juice",
+          "tier": "tooclever",
+          "aliases": ["Lime Juice", "Squeezed Lemon"],
+          "quip": "Technically plain fruit juice, yet handed out beside fried fish and tacos in the exact same packets as ketchup."
+        },
+        {
+          "answer": "Relish",
+          "tier": "schooler",
+          "aliases": ["Sweet Relish", "Dill Relish", "Pickle Relish"]
+        },
+        {
+          "answer": "Sriracha",
+          "tier": "schooler",
+          "aliases": ["Rooster Sauce"]
+        },
+        {
+          "answer": "Teriyaki Sauce",
+          "tier": "schooler",
+          "aliases": ["Teriyaki"]
+        },
+        {
+          "answer": "Tartar Sauce",
+          "tier": "schooler",
+          "aliases": ["Tartare Sauce"]
+        },
+        {
+          "answer": "Marinara",
+          "tier": "schooler",
+          "aliases": ["Marinara Sauce", "Pasta Sauce", "Spaghetti Sauce"]
+        },
+        {
+          "answer": "Alfredo Sauce",
+          "tier": "schooler",
+          "aliases": ["Alfredo"]
+        },
+        { "answer": "Pesto", "tier": "schooler", "aliases": ["Basil Pesto"] },
+        {
+          "answer": "Gravy",
+          "tier": "schooler",
+          "aliases": ["Brown Gravy", "White Gravy", "Country Gravy"]
+        },
+        { "answer": "Honey Mustard", "tier": "schooler" },
+        {
+          "answer": "Buffalo Sauce",
+          "tier": "schooler",
+          "aliases": ["Wing Sauce"]
+        },
+        {
+          "answer": "Sweet and Sour Sauce",
+          "tier": "schooler",
+          "aliases": ["Sweet and Sour"]
+        },
+        {
+          "answer": "Worcestershire Sauce",
+          "tier": "schooler",
+          "aliases": ["Worcestershire", "Lea and Perrins"],
+          "quip": "Its inventors reportedly abandoned the first foul-tasting barrel in a cellar for two years before realizing fermentation had turned it savory."
+        },
+        {
+          "answer": "Steak Sauce",
+          "tier": "schooler",
+          "aliases": ["A1", "A.1. Sauce", "A1 Steak Sauce"]
+        },
+        {
+          "answer": "Tabasco",
+          "tier": "schooler",
+          "aliases": ["Tabasco Sauce"]
+        },
+        { "answer": "Guacamole", "tier": "schooler", "aliases": ["Guac"] },
+        { "answer": "Hummus", "tier": "schooler" },
+        { "answer": "Sour Cream", "tier": "schooler", "aliases": ["Crema"] },
+        {
+          "answer": "Vinegar",
+          "tier": "schooler",
+          "aliases": [
+            "Balsamic Vinegar",
+            "Malt Vinegar",
+            "Vinaigrette",
+            "Balsamic Glaze"
+          ]
+        },
+        {
+          "answer": "Olive Oil",
+          "tier": "schooler",
+          "aliases": ["EVOO", "Chili Oil"]
+        },
+        {
+          "answer": "Maple Syrup",
+          "tier": "schooler",
+          "aliases": ["Syrup", "Honey", "Hot Honey"]
+        },
+        {
+          "answer": "Dijon Mustard",
+          "tier": "rare",
+          "aliases": ["Dijon", "Whole Grain Mustard", "English Mustard"]
+        },
+        { "answer": "Aioli", "tier": "rare", "aliases": ["Garlic Aioli"] },
+        { "answer": "Chimichurri", "tier": "rare" },
+        { "answer": "Tzatziki", "tier": "rare" },
+        { "answer": "Tahini", "tier": "rare" },
+        { "answer": "Hoisin Sauce", "tier": "rare", "aliases": ["Hoisin"] },
+        { "answer": "Oyster Sauce", "tier": "rare" },
+        {
+          "answer": "Fish Sauce",
+          "tier": "rare",
+          "aliases": ["Nam Pla", "Nuoc Mam"]
+        },
+        { "answer": "Duck Sauce", "tier": "rare", "aliases": ["Plum Sauce"] },
+        {
+          "answer": "Peanut Sauce",
+          "tier": "rare",
+          "aliases": ["Satay Sauce"]
+        },
+        {
+          "answer": "Mole",
+          "tier": "rare",
+          "aliases": ["Mole Poblano", "Mole Negro"]
+        },
+        { "answer": "Enchilada Sauce", "tier": "rare" },
+        {
+          "answer": "Salsa Verde",
+          "tier": "rare",
+          "aliases": ["Tomatillo Salsa"]
+        },
+        {
+          "answer": "Pico de Gallo",
+          "tier": "rare",
+          "aliases": ["Salsa Fresca"]
+        },
+        {
+          "answer": "Blue Cheese Dressing",
+          "tier": "rare",
+          "aliases": [
+            "Caesar Dressing",
+            "Thousand Island",
+            "Italian Dressing",
+            "French Dressing"
+          ]
+        },
+        {
+          "answer": "Hollandaise",
+          "tier": "rare",
+          "aliases": ["Hollandaise Sauce"]
+        },
+        {
+          "answer": "Béarnaise",
+          "tier": "rare",
+          "aliases": ["Bearnaise Sauce"]
+        },
+        {
+          "answer": "Chutney",
+          "tier": "rare",
+          "aliases": ["Mango Chutney", "Mint Chutney", "Tamarind Chutney"]
+        },
+        {
+          "answer": "Horseradish",
+          "tier": "rare",
+          "aliases": ["Horseradish Sauce", "Cocktail Sauce"]
+        },
+        { "answer": "Wasabi", "tier": "rare" },
+        {
+          "answer": "Bolognese",
+          "tier": "rare",
+          "aliases": ["Ragu", "Meat Sauce"]
+        },
+        { "answer": "Béchamel", "tier": "rare", "aliases": ["White Sauce"] },
+        {
+          "answer": "Vodka Sauce",
+          "tier": "rare",
+          "aliases": ["Alla Vodka", "Pink Sauce"]
+        },
+        {
+          "answer": "Sweet Chili Sauce",
+          "tier": "rare",
+          "aliases": ["Thai Sweet Chili"]
+        },
+        {
+          "answer": "Mint Jelly",
+          "tier": "rare",
+          "aliases": ["Cranberry Sauce", "Applesauce"]
+        },
+        {
+          "answer": "Cheese Sauce",
+          "tier": "rare",
+          "aliases": ["Queso", "Nacho Cheese"]
+        },
+        {
+          "answer": "Gochujang",
+          "tier": "deepcut",
+          "aliases": ["Ssamjang", "Doenjang"]
+        },
+        { "answer": "Sambal Oelek", "tier": "deepcut", "aliases": ["Sambal"] },
+        { "answer": "Harissa", "tier": "deepcut" },
+        {
+          "answer": "Toum",
+          "tier": "deepcut",
+          "aliases": ["Lebanese Garlic Sauce"]
+        },
+        { "answer": "Zhoug", "tier": "deepcut", "aliases": ["Zhug", "Skhug"] },
+        { "answer": "Muhammara", "tier": "deepcut" },
+        { "answer": "Romesco", "tier": "deepcut" },
+        {
+          "answer": "Gremolata",
+          "tier": "deepcut",
+          "aliases": ["Salsa Verde Italiana"]
+        },
+        { "answer": "Salsa Macha", "tier": "deepcut" },
+        { "answer": "Chamoy", "tier": "deepcut" },
+        {
+          "answer": "Maggi Seasoning",
+          "tier": "deepcut",
+          "aliases": ["Maggi", "Liquid Aminos"]
+        },
+        {
+          "answer": "Marmite",
+          "tier": "deepcut",
+          "aliases": ["Vegemite", "Bovril"]
+        },
+        {
+          "answer": "HP Sauce",
+          "tier": "deepcut",
+          "aliases": ["Brown Sauce", "Daddies Sauce"],
+          "quip": "Named after the Houses of Parliament after its grocer creator heard it was being served in the Westminster dining room."
+        },
+        {
+          "answer": "Piccalilli",
+          "tier": "deepcut",
+          "aliases": ["Branston Pickle"]
+        },
+        {
+          "answer": "Rémoulade",
+          "tier": "deepcut",
+          "aliases": ["Comeback Sauce", "Fry Sauce"]
+        },
+        {
+          "answer": "Tonkatsu Sauce",
+          "tier": "deepcut",
+          "aliases": ["Katsu Sauce", "Okonomiyaki Sauce", "Bulldog Sauce"]
+        },
+        { "answer": "Ponzu", "tier": "deepcut", "aliases": ["Ponzu Sauce"] },
+        { "answer": "Yuzu Kosho", "tier": "deepcut" },
+        {
+          "answer": "Chili Crisp",
+          "tier": "deepcut",
+          "aliases": ["Lao Gan Ma", "Chili Oil Crisp"]
+        },
+        {
+          "answer": "Nuoc Cham",
+          "tier": "deepcut",
+          "aliases": ["Prik Nam Pla", "Jeow Som"]
+        },
+        { "answer": "Ajvar", "tier": "deepcut", "aliases": ["Lutenitsa"] },
+        {
+          "answer": "Tkhemali",
+          "tier": "deepcut",
+          "aliases": ["Georgian Plum Sauce"]
+        },
+        {
+          "answer": "Green Goddess",
+          "tier": "deepcut",
+          "aliases": ["Green Goddess Dressing"]
+        },
+        {
+          "answer": "Beurre Blanc",
+          "tier": "deepcut",
+          "aliases": ["Bordelaise", "Veloute", "Espagnole", "Mornay"]
+        },
+        {
+          "answer": "Puttanesca",
+          "tier": "deepcut",
+          "aliases": ["Arrabbiata", "Amatriciana"]
+        },
+        {
+          "answer": "Banana Ketchup",
+          "tier": "deepcut",
+          "aliases": ["Jufran"],
+          "quip": "Invented by Filipina food technologist Maria Orosa during World War II tomato shortages using mashed bananas, vinegar, and red dye."
+        },
+        {
+          "answer": "XO Sauce",
+          "tier": "deepcut",
+          "quip": "Created in 1980s Hong Kong using dried scallops and cured ham, borrowing its name from extra-old cognac to signal luxury."
+        },
+        {
+          "answer": "Aji Verde",
+          "tier": "deepcut",
+          "aliases": ["Peruvian Green Sauce", "Huancaina"]
+        },
+        {
+          "answer": "Garum",
+          "tier": "krillion",
+          "aliases": ["Liquamen", "Roman Fish Sauce"],
+          "quip": "A fermented fish-gut condiment manufactured in industrial stone vats across the Roman Empire and poured over almost everything."
+        },
+        {
+          "answer": "Lizano Sauce",
+          "tier": "krillion",
+          "aliases": ["Salsa Lizano"],
+          "quip": "A subtly sweet, cumin-and-vegetable table condiment created in 1920 that sits on virtually every dining table in Costa Rica."
+        }
+      ]
+    },
+    {
+      "text": "Name a type of pastry or baked good",
+      "answers": [
+        { "answer": "Croissant", "tier": "plankton" },
+        {
+          "answer": "Donut",
+          "tier": "plankton",
+          "aliases": ["Doughnut", "Glazed Donut"]
+        },
+        {
+          "answer": "Muffin",
+          "tier": "plankton",
+          "aliases": ["Blueberry Muffin", "Bran Muffin"]
+        },
+        {
+          "answer": "Cookie",
+          "tier": "plankton",
+          "aliases": ["Chocolate Chip Cookie", "Sugar Cookie"]
+        },
+        {
+          "answer": "Cake",
+          "tier": "plankton",
+          "aliases": ["Birthday Cake", "Chocolate Cake", "Layer Cake"]
+        },
+        {
+          "answer": "Pie",
+          "tier": "plankton",
+          "aliases": ["Apple Pie", "Pumpkin Pie", "Cherry Pie"]
+        },
+        {
+          "answer": "Brownie",
+          "tier": "plankton",
+          "aliases": ["Fudge Brownie"]
+        },
+        { "answer": "Cupcake", "tier": "plankton" },
+        {
+          "answer": "Fruitcake",
+          "tier": "tooclever",
+          "aliases": ["Christmas Fruitcake"],
+          "quip": "So dense with candied fruit and preservatives that families have famously passed the same loaf back and forth for decades."
+        },
+        {
+          "answer": "Toaster Strudel",
+          "tier": "tooclever",
+          "aliases": ["Pop-Tart", "Pop-Tarts", "Toaster Pastry"],
+          "quip": "A factory-sealed pastry whose sole baking step is a two-minute stay inside a pop-up toaster."
+        },
+        { "answer": "Bagel", "tier": "schooler" },
+        {
+          "answer": "Cinnamon Roll",
+          "tier": "schooler",
+          "aliases": ["Cinnamon Bun", "Sticky Bun"]
+        },
+        {
+          "answer": "Danish",
+          "tier": "schooler",
+          "aliases": ["Danish Pastry", "Cheese Danish"]
+        },
+        { "answer": "Scone", "tier": "schooler" },
+        {
+          "answer": "Biscuit",
+          "tier": "schooler",
+          "aliases": ["Buttermilk Biscuit"]
+        },
+        {
+          "answer": "Bread",
+          "tier": "schooler",
+          "aliases": ["White Bread", "Wheat Bread", "Loaf of Bread"]
+        },
+        {
+          "answer": "Baguette",
+          "tier": "schooler",
+          "aliases": ["French Bread"]
+        },
+        {
+          "answer": "Pretzel",
+          "tier": "schooler",
+          "aliases": ["Soft Pretzel"]
+        },
+        {
+          "answer": "Éclair",
+          "tier": "schooler",
+          "aliases": ["Chocolate Eclair"]
+        },
+        { "answer": "Cheesecake", "tier": "schooler" },
+        {
+          "answer": "Tart",
+          "tier": "schooler",
+          "aliases": ["Fruit Tart", "Tartlet"]
+        },
+        {
+          "answer": "Turnover",
+          "tier": "schooler",
+          "aliases": ["Apple Turnover"]
+        },
+        {
+          "answer": "Strudel",
+          "tier": "schooler",
+          "aliases": ["Apple Strudel", "Apfelstrudel"]
+        },
+        { "answer": "Baklava", "tier": "schooler" },
+        {
+          "answer": "Macaron",
+          "tier": "schooler",
+          "aliases": ["French Macaron", "Macaroon"]
+        },
+        {
+          "answer": "Cream Puff",
+          "tier": "schooler",
+          "aliases": ["Profiterole", "Choux Pastry"]
+        },
+        { "answer": "Cannoli", "tier": "schooler", "aliases": ["Cannolo"] },
+        {
+          "answer": "Banana Bread",
+          "tier": "schooler",
+          "aliases": ["Zucchini Bread"]
+        },
+        {
+          "answer": "Cornbread",
+          "tier": "schooler",
+          "aliases": ["Corn Bread"]
+        },
+        {
+          "answer": "Pound Cake",
+          "tier": "schooler",
+          "aliases": ["Coffee Cake", "Bundt Cake"]
+        },
+        {
+          "answer": "Pain au Chocolat",
+          "tier": "rare",
+          "aliases": ["Chocolate Croissant", "Chocolatine"],
+          "quip": "Whether to call it pain au chocolat or chocolatine remains one of France's fiercest regional linguistic fault lines."
+        },
+        { "answer": "Brioche", "tier": "rare" },
+        { "answer": "Focaccia", "tier": "rare" },
+        { "answer": "Ciabatta", "tier": "rare" },
+        {
+          "answer": "Sourdough",
+          "tier": "rare",
+          "aliases": ["Sourdough Bread"]
+        },
+        { "answer": "Challah", "tier": "rare" },
+        { "answer": "Rye Bread", "tier": "rare", "aliases": ["Pumpernickel"] },
+        { "answer": "Pita", "tier": "rare", "aliases": ["Naan", "Flatbread"] },
+        { "answer": "Churro", "tier": "rare" },
+        { "answer": "Beignet", "tier": "rare" },
+        {
+          "answer": "Mille-Feuille",
+          "tier": "rare",
+          "aliases": ["Napoleon", "Vanilla Slice"]
+        },
+        { "answer": "Madeleine", "tier": "rare", "aliases": ["Madeline"] },
+        {
+          "answer": "Palmier",
+          "tier": "rare",
+          "aliases": ["Elephant Ear", "Palm Leaf"]
+        },
+        {
+          "answer": "Shortbread",
+          "tier": "rare",
+          "aliases": ["Shortbread Cookie"]
+        },
+        { "answer": "Biscotti", "tier": "rare", "aliases": ["Cantucci"] },
+        {
+          "answer": "Gingerbread",
+          "tier": "rare",
+          "aliases": ["Gingerbread Cookie"]
+        },
+        {
+          "answer": "Angel Food Cake",
+          "tier": "rare",
+          "aliases": [
+            "Sponge Cake",
+            "Chiffon Cake",
+            "Carrot Cake",
+            "Red Velvet Cake"
+          ]
+        },
+        { "answer": "Tiramisu", "tier": "rare" },
+        { "answer": "Galette", "tier": "rare" },
+        {
+          "answer": "Cobbler",
+          "tier": "rare",
+          "aliases": ["Peach Cobbler", "Crumble", "Apple Crisp"]
+        },
+        { "answer": "Blondie", "tier": "rare" },
+        {
+          "answer": "Bear Claw",
+          "tier": "rare",
+          "aliases": ["Fritter", "Apple Fritter", "Cruller", "Long John"]
+        },
+        {
+          "answer": "Empanada",
+          "tier": "rare",
+          "aliases": ["Sausage Roll", "Meat Pie", "Hand Pie", "Pasty"]
+        },
+        { "answer": "Kolache", "tier": "rare", "aliases": ["Klobasnek"] },
+        { "answer": "Babka", "tier": "rare", "aliases": ["Chocolate Babka"] },
+        { "answer": "Panettone", "tier": "rare", "aliases": ["Pandoro"] },
+        {
+          "answer": "Canelé",
+          "tier": "deepcut",
+          "aliases": ["Cannelé"],
+          "quip": "Baked in fluted copper molds brushed with beeswax so the custard center develops a dark, crackly caramelized crust."
+        },
+        { "answer": "Financier", "tier": "deepcut" },
+        { "answer": "Clafoutis", "tier": "deepcut" },
+        {
+          "answer": "Paris-Brest",
+          "tier": "deepcut",
+          "quip": "Shaped like a bicycle wheel in 1910 to commemorate the grueling 750-mile Paris-Brest-Paris cycling race."
+        },
+        {
+          "answer": "Saint-Honoré",
+          "tier": "deepcut",
+          "aliases": ["Religieuse"]
+        },
+        {
+          "answer": "Opera Cake",
+          "tier": "deepcut",
+          "aliases": ["Dacquoise", "Charlotte"]
+        },
+        { "answer": "Rugelach", "tier": "deepcut" },
+        {
+          "answer": "Hamantaschen",
+          "tier": "deepcut",
+          "aliases": ["Hamentaschen"]
+        },
+        {
+          "answer": "Sufganiyah",
+          "tier": "deepcut",
+          "aliases": ["Paczki", "Berliner", "Krapfen"]
+        },
+        { "answer": "Kringle", "tier": "deepcut", "aliases": ["Povitica"] },
+        {
+          "answer": "Sfogliatella",
+          "tier": "deepcut",
+          "aliases": ["Lobster Tail Pastry"]
+        },
+        {
+          "answer": "Bomboloni",
+          "tier": "deepcut",
+          "aliases": ["Zeppole", "Maritozzo"]
+        },
+        {
+          "answer": "Pastel de Nata",
+          "tier": "deepcut",
+          "aliases": ["Portuguese Egg Tart", "Egg Tart", "Dan Tat"]
+        },
+        { "answer": "Alfajor", "tier": "deepcut", "aliases": ["Alfajores"] },
+        { "answer": "Concha", "tier": "deepcut", "aliases": ["Pan Dulce"] },
+        {
+          "answer": "Tres Leches Cake",
+          "tier": "deepcut",
+          "aliases": ["Tres Leches"]
+        },
+        {
+          "answer": "Pineapple Bun",
+          "tier": "deepcut",
+          "aliases": ["Bolo Bao", "Melonpan", "Ensaymada"]
+        },
+        {
+          "answer": "Mooncake",
+          "tier": "deepcut",
+          "aliases": ["Taiyaki", "Dorayaki"]
+        },
+        {
+          "answer": "Baumkuchen",
+          "tier": "deepcut",
+          "aliases": ["Tree Cake"],
+          "quip": "Built up one thin broiled layer at a time on a rotating spit so each slice reveals rings like a felled tree trunk."
+        },
+        {
+          "answer": "Stollen",
+          "tier": "deepcut",
+          "aliases": [
+            "Lebkuchen",
+            "Sachertorte",
+            "Linzer Torte",
+            "Black Forest Cake"
+          ]
+        },
+        {
+          "answer": "Semla",
+          "tier": "deepcut",
+          "aliases": ["Cardamom Bun", "Kanelbulle"]
+        },
+        {
+          "answer": "Stroopwafel",
+          "tier": "deepcut",
+          "aliases": ["Speculoos"]
+        },
+        {
+          "answer": "Eccles Cake",
+          "tier": "deepcut",
+          "aliases": ["Bakewell Tart", "Victoria Sponge", "Battenberg Cake"]
+        },
+        { "answer": "Lamington", "tier": "deepcut", "aliases": ["Pavlova"] },
+        {
+          "answer": "Spanakopita",
+          "tier": "deepcut",
+          "aliases": ["Börek", "Khachapuri", "Knish"]
+        },
+        { "answer": "Cronut", "tier": "deepcut", "aliases": ["Cruffin"] },
+        {
+          "answer": "Kouign-Amann",
+          "tier": "krillion",
+          "quip": "A caramelized Breton pastry whose name literally means butter cake and whose dough is laminated with nearly equal parts butter and sugar."
+        },
+        {
+          "answer": "Kürtőskalács",
+          "tier": "krillion",
+          "aliases": ["Chimney Cake", "Trdelník"],
+          "quip": "A hollow ribbon of sweet yeast dough baked on a turning wooden cylinder over glowing coals across Transylvania and Hungary."
+        }
+      ]
+    },
+    {
+      "text": "Name a pizza topping",
+      "answers": [
+        { "answer": "Pepperoni", "tier": "plankton" },
+        {
+          "answer": "Cheese",
+          "tier": "plankton",
+          "aliases": ["Extra Cheese", "Mozzarella"]
+        },
+        { "answer": "Mushrooms", "tier": "plankton", "aliases": ["Mushroom"] },
+        {
+          "answer": "Sausage",
+          "tier": "plankton",
+          "aliases": ["Italian Sausage", "Pork Sausage"]
+        },
+        {
+          "answer": "Onions",
+          "tier": "plankton",
+          "aliases": ["Red Onion", "White Onion", "Yellow Onion"]
+        },
+        { "answer": "Olives", "tier": "plankton", "aliases": ["Black Olives"] },
+        { "answer": "Bacon", "tier": "plankton" },
+        {
+          "answer": "Bell Peppers",
+          "tier": "plankton",
+          "aliases": ["Peppers", "Green Peppers", "Red Peppers"]
+        },
+        {
+          "answer": "Edible Gold Leaf",
+          "tier": "tooclever",
+          "aliases": ["Gold Leaf", "Gold Flakes", "24K Gold"],
+          "quip": "Contributes zero flavor and several hundred dollars to stunt pizzas photographed exclusively for social media."
+        },
+        {
+          "answer": "Ranch Dressing",
+          "tier": "tooclever",
+          "aliases": ["Ranch"],
+          "quip": "Rarely baked onto the pie in the oven, yet drizzled over enough Midwestern slices to claim topping status by sheer volume."
+        },
+        { "answer": "Ham", "tier": "schooler", "aliases": ["Canadian Bacon"] },
+        {
+          "answer": "Pineapple",
+          "tier": "schooler",
+          "aliases": ["Ananas"],
+          "quip": "First put on a pizza in Chatham, Ontario in 1962 by Greek immigrant Sam Panopoulos, and still dividing dinner tables sixty years later."
+        },
+        {
+          "answer": "Chicken",
+          "tier": "schooler",
+          "aliases": ["Grilled Chicken", "BBQ Chicken", "Buffalo Chicken"]
+        },
+        { "answer": "Spinach", "tier": "schooler" },
+        {
+          "answer": "Tomatoes",
+          "tier": "schooler",
+          "aliases": ["Cherry Tomatoes", "Roma Tomatoes", "Sliced Tomatoes"]
+        },
+        {
+          "answer": "Jalapeños",
+          "tier": "schooler",
+          "aliases": ["Jalapeno Peppers"]
+        },
+        {
+          "answer": "Garlic",
+          "tier": "schooler",
+          "aliases": ["Roasted Garlic", "Minced Garlic"]
+        },
+        { "answer": "Basil", "tier": "schooler", "aliases": ["Fresh Basil"] },
+        { "answer": "Anchovies", "tier": "schooler", "aliases": ["Anchovy"] },
+        {
+          "answer": "Ground Beef",
+          "tier": "schooler",
+          "aliases": ["Beef", "Hamburger"]
+        },
+        { "answer": "Meatballs", "tier": "schooler" },
+        { "answer": "Salami", "tier": "schooler" },
+        { "answer": "Prosciutto", "tier": "schooler" },
+        { "answer": "Parmesan", "tier": "schooler", "aliases": ["Parmigiano"] },
+        { "answer": "Ricotta", "tier": "schooler" },
+        { "answer": "Feta", "tier": "schooler", "aliases": ["Feta Cheese"] },
+        { "answer": "Pesto", "tier": "schooler" },
+        { "answer": "Arugula", "tier": "schooler", "aliases": ["Rocket"] },
+        {
+          "answer": "Banana Peppers",
+          "tier": "schooler",
+          "aliases": ["Pepperoncini"]
+        },
+        {
+          "answer": "Artichoke Hearts",
+          "tier": "schooler",
+          "aliases": ["Artichokes"]
+        },
+        {
+          "answer": "Sun-Dried Tomatoes",
+          "tier": "rare",
+          "aliases": ["Sundried Tomatoes"]
+        },
+        { "answer": "Roasted Red Peppers", "tier": "rare" },
+        {
+          "answer": "Green Olives",
+          "tier": "rare",
+          "aliases": ["Kalamata Olives"]
+        },
+        { "answer": "Goat Cheese", "tier": "rare" },
+        { "answer": "Gorgonzola", "tier": "rare", "aliases": ["Blue Cheese"] },
+        {
+          "answer": "Cheddar",
+          "tier": "rare",
+          "aliases": ["Provolone", "Fontina", "Smoked Gouda"]
+        },
+        { "answer": "Burrata", "tier": "rare" },
+        { "answer": "Broccoli", "tier": "rare", "aliases": ["Broccoli Rabe"] },
+        { "answer": "Corn", "tier": "rare", "aliases": ["Sweet Corn"] },
+        { "answer": "Zucchini", "tier": "rare", "aliases": ["Courgette"] },
+        { "answer": "Eggplant", "tier": "rare", "aliases": ["Aubergine"] },
+        { "answer": "Caramelized Onions", "tier": "rare" },
+        { "answer": "Chorizo", "tier": "rare" },
+        {
+          "answer": "Steak",
+          "tier": "rare",
+          "aliases": ["Philly Cheesesteak", "Brisket", "Pulled Pork"]
+        },
+        { "answer": "Shrimp", "tier": "rare", "aliases": ["Prawns"] },
+        {
+          "answer": "Clams",
+          "tier": "rare",
+          "quip": "Frank Pepe's white clam pie put New Haven apizza on the culinary map in the 1960s with freshly shucked littlenecks, garlic, and olive oil."
+        },
+        {
+          "answer": "Hot Honey",
+          "tier": "rare",
+          "aliases": ["Mike's Hot Honey", "Honey"]
+        },
+        {
+          "answer": "Egg",
+          "tier": "rare",
+          "aliases": ["Fried Egg", "Runny Egg"]
+        },
+        {
+          "answer": "Potatoes",
+          "tier": "rare",
+          "aliases": ["Sliced Potatoes", "Rosemary Potatoes"]
+        },
+        {
+          "answer": "French Fries",
+          "tier": "rare",
+          "aliases": ["Fries"],
+          "quip": "Sold on Italian children's menus everywhere as pizza con patatine, frequently accompanied by sliced hot dogs."
+        },
+        {
+          "answer": "Mac and Cheese",
+          "tier": "rare",
+          "aliases": ["Macaroni and Cheese"]
+        },
+        { "answer": "Pickles", "tier": "rare", "aliases": ["Dill Pickles"] },
+        {
+          "answer": "Tuna",
+          "tier": "rare",
+          "aliases": ["Smoked Salmon", "Salmon"]
+        },
+        {
+          "answer": "Red Pepper Flakes",
+          "tier": "rare",
+          "aliases": ["Oregano", "Rosemary"]
+        },
+        { "answer": "Capers", "tier": "rare" },
+        {
+          "answer": "Soppressata",
+          "tier": "rare",
+          "aliases": ["Capicola", "Gabagool"]
+        },
+        { "answer": "Mortadella", "tier": "deepcut" },
+        { "answer": "Pancetta", "tier": "deepcut", "aliases": ["Guanciale"] },
+        {
+          "answer": "'Nduja",
+          "tier": "deepcut",
+          "quip": "A fiery, spreadable Calabrian pork salumi made with roasted hot chilies that melts into red puddles inside a wood-fired oven."
+        },
+        { "answer": "Bresaola", "tier": "deepcut", "aliases": ["Speck"] },
+        {
+          "answer": "Lamb",
+          "tier": "deepcut",
+          "aliases": ["Duck", "Venison", "Kebab Meat", "Doner Meat"]
+        },
+        {
+          "answer": "Calamari",
+          "tier": "deepcut",
+          "aliases": ["Squid", "Mussels", "Scallops", "Crab", "Lobster"]
+        },
+        {
+          "answer": "Truffles",
+          "tier": "deepcut",
+          "aliases": ["Black Truffle", "White Truffle", "Truffle Oil"]
+        },
+        {
+          "answer": "Chanterelles",
+          "tier": "deepcut",
+          "aliases": ["Shiitake Mushrooms", "Porcini", "Portobello"]
+        },
+        {
+          "answer": "Pine Nuts",
+          "tier": "deepcut",
+          "aliases": ["Pistachios", "Walnuts"]
+        },
+        {
+          "answer": "Figs",
+          "tier": "deepcut",
+          "aliases": ["Pears", "Apples", "Peaches"]
+        },
+        { "answer": "Kimchi", "tier": "deepcut", "aliases": ["Bulgogi"] },
+        {
+          "answer": "Tandoori Chicken",
+          "tier": "deepcut",
+          "aliases": ["Paneer", "Butter Chicken"]
+        },
+        {
+          "answer": "Corned Beef",
+          "tier": "deepcut",
+          "aliases": ["Pastrami", "Sauerkraut"]
+        },
+        {
+          "answer": "Ricotta Salata",
+          "tier": "deepcut",
+          "aliases": ["Taleggio", "Scamorza", "Pecorino"]
+        },
+        {
+          "answer": "Butternut Squash",
+          "tier": "deepcut",
+          "aliases": ["Pumpkin", "Sweet Potato"]
+        },
+        {
+          "answer": "Brussels Sprouts",
+          "tier": "deepcut",
+          "aliases": ["Kale", "Asparagus", "Fennel"]
+        },
+        {
+          "answer": "Habanero",
+          "tier": "deepcut",
+          "aliases": ["Calabrian Chilies", "Fresno Peppers", "Poblano"]
+        },
+        {
+          "answer": "Hot Dogs",
+          "tier": "deepcut",
+          "aliases": ["Wurstel", "Spam"]
+        },
+        {
+          "answer": "Mayonnaise",
+          "tier": "deepcut",
+          "aliases": ["Kewpie Mayo", "Japanese Mayo"],
+          "quip": "Japanese chains like Domino's Japan routinely pipe thick crosshatches of Kewpie mayonnaise across corn-and-potato pies."
+        },
+        { "answer": "Avocado", "tier": "deepcut" },
+        {
+          "answer": "Balsamic Glaze",
+          "tier": "deepcut",
+          "aliases": ["Fig Jam"]
+        },
+        {
+          "answer": "Caviar",
+          "tier": "deepcut",
+          "aliases": ["Sea Urchin", "Uni"]
+        },
+        { "answer": "Escargot", "tier": "deepcut", "aliases": ["Snails"] },
+        {
+          "answer": "Peas",
+          "tier": "deepcut",
+          "aliases": ["Green Peas", "Hearts of Palm"]
+        },
+        {
+          "answer": "Banana Curry",
+          "tier": "krillion",
+          "aliases": ["Banana", "Bananas", "Banana and Curry"],
+          "quip": "A mainstream Swedish pizzeria favorite pairing sliced bananas, curry powder, ham, and peanuts on a standard tomato-and-cheese pie."
+        },
+        {
+          "answer": "Bottarga",
+          "tier": "krillion",
+          "aliases": ["Cured Fish Roe", "Mullet Roe"],
+          "quip": "Salted, sun-cured gray mullet roe shaved thinly over Sardinian white pizzas for a concentrated briny finish."
+        }
+      ]
+    },
+    {
+      "text": "Name a cocktail or mixed drink",
+      "answers": [
+        {
+          "answer": "Margarita",
+          "tier": "plankton",
+          "aliases": ["Frozen Margarita", "Spicy Margarita"]
+        },
+        {
+          "answer": "Martini",
+          "tier": "plankton",
+          "aliases": ["Dry Martini", "Vodka Martini", "Gin Martini"]
+        },
+        { "answer": "Mojito", "tier": "plankton" },
+        { "answer": "Old Fashioned", "tier": "plankton" },
+        { "answer": "Piña Colada", "tier": "plankton" },
+        {
+          "answer": "Bloody Mary",
+          "tier": "plankton",
+          "aliases": ["Caesar", "Bloody Caesar"]
+        },
+        { "answer": "Mimosa", "tier": "plankton" },
+        { "answer": "Gin and Tonic", "tier": "plankton", "aliases": ["G&T"] },
+        {
+          "answer": "Shirley Temple",
+          "tier": "tooclever",
+          "aliases": ["Kiddie Cocktail", "Roy Rogers"],
+          "quip": "Technically a zero-proof mocktail of ginger ale and grenadine, though it has been served with cocktail cherries since the 1930s."
+        },
+        {
+          "answer": "Jungle Juice",
+          "tier": "tooclever",
+          "aliases": ["Hunch Punch", "Trash Can Punch", "Wop"],
+          "quip": "Whatever bottles remained in the dorm closet emptied into an insulated cooler alongside an optimistic amount of fruit punch."
+        },
+        { "answer": "Cosmopolitan", "tier": "schooler", "aliases": ["Cosmo"] },
+        {
+          "answer": "Daiquiri",
+          "tier": "schooler",
+          "aliases": ["Strawberry Daiquiri"]
+        },
+        { "answer": "Manhattan", "tier": "schooler" },
+        {
+          "answer": "Whiskey Sour",
+          "tier": "schooler",
+          "aliases": ["Whisky Sour"]
+        },
+        { "answer": "Negroni", "tier": "schooler" },
+        {
+          "answer": "Aperol Spritz",
+          "tier": "schooler",
+          "aliases": ["Spritz"]
+        },
+        {
+          "answer": "Moscow Mule",
+          "tier": "schooler",
+          "aliases": ["Kentucky Mule", "Mexican Mule"]
+        },
+        {
+          "answer": "Long Island Iced Tea",
+          "tier": "schooler",
+          "aliases": ["Long Island"]
+        },
+        { "answer": "Mai Tai", "tier": "schooler" },
+        { "answer": "Tequila Sunrise", "tier": "schooler" },
+        {
+          "answer": "Screwdriver",
+          "tier": "schooler",
+          "aliases": ["Vodka Orange"]
+        },
+        {
+          "answer": "Rum and Coke",
+          "tier": "schooler",
+          "aliases": ["Cuba Libre", "Jack and Coke", "Whiskey and Coke"]
+        },
+        {
+          "answer": "Vodka Soda",
+          "tier": "schooler",
+          "aliases": ["Vodka Cranberry", "Vodka Tonic"]
+        },
+        { "answer": "Espresso Martini", "tier": "schooler" },
+        {
+          "answer": "White Russian",
+          "tier": "schooler",
+          "aliases": ["Black Russian"]
+        },
+        { "answer": "Paloma", "tier": "schooler" },
+        { "answer": "Mint Julep", "tier": "schooler" },
+        { "answer": "Bellini", "tier": "schooler" },
+        { "answer": "Sangria", "tier": "schooler" },
+        { "answer": "Sex on the Beach", "tier": "schooler" },
+        {
+          "answer": "Tom Collins",
+          "tier": "rare",
+          "aliases": ["John Collins"]
+        },
+        { "answer": "Gimlet", "tier": "rare" },
+        { "answer": "Sidecar", "tier": "rare" },
+        {
+          "answer": "French 75",
+          "tier": "rare",
+          "quip": "Named after the rapid-firing French 75mm field gun of World War I because champagne over gin packs an unexpectedly sharp kick."
+        },
+        {
+          "answer": "Dark and Stormy",
+          "tier": "rare",
+          "aliases": ["Dark 'n' Stormy"],
+          "quip": "Gosling Brothers holds a registered US trademark on the name, insisting it only counts if made with Goslings Black Seal rum."
+        },
+        { "answer": "Irish Coffee", "tier": "rare" },
+        { "answer": "Mudslide", "tier": "rare" },
+        { "answer": "Hurricane", "tier": "rare" },
+        { "answer": "Zombie", "tier": "rare" },
+        { "answer": "Painkiller", "tier": "rare" },
+        {
+          "answer": "Planter's Punch",
+          "tier": "rare",
+          "aliases": ["Rum Punch"]
+        },
+        { "answer": "Sazerac", "tier": "rare" },
+        { "answer": "Boulevardier", "tier": "rare" },
+        { "answer": "Vesper", "tier": "rare", "aliases": ["Vesper Martini"] },
+        { "answer": "Dirty Martini", "tier": "rare", "aliases": ["Gibson"] },
+        {
+          "answer": "Lemon Drop",
+          "tier": "rare",
+          "aliases": ["Lemon Drop Martini"]
+        },
+        { "answer": "Amaretto Sour", "tier": "rare" },
+        { "answer": "Pisco Sour", "tier": "rare" },
+        { "answer": "Caipirinha", "tier": "rare" },
+        { "answer": "Kir Royale", "tier": "rare", "aliases": ["Kir"] },
+        { "answer": "Hugo Spritz", "tier": "rare", "aliases": ["Hugo"] },
+        {
+          "answer": "Sea Breeze",
+          "tier": "rare",
+          "aliases": ["Bay Breeze", "Cape Codder", "Greyhound", "Salty Dog"]
+        },
+        { "answer": "Harvey Wallbanger", "tier": "rare" },
+        {
+          "answer": "Kamikaze",
+          "tier": "rare",
+          "aliases": ["Jagerbomb", "Irish Car Bomb"]
+        },
+        { "answer": "Michelada", "tier": "rare" },
+        {
+          "answer": "Hot Toddy",
+          "tier": "rare",
+          "aliases": ["Mulled Wine", "Eggnog"]
+        },
+        {
+          "answer": "Aviation",
+          "tier": "deepcut",
+          "quip": "Gets its pale sky-blue tint from creme de violette, an obscure violet liqueur that disappeared from US shelves for decades."
+        },
+        {
+          "answer": "Last Word",
+          "tier": "deepcut",
+          "aliases": ["The Last Word"]
+        },
+        { "answer": "Bee's Knees", "tier": "deepcut" },
+        { "answer": "Paper Plane", "tier": "deepcut" },
+        { "answer": "Naked and Famous", "tier": "deepcut" },
+        { "answer": "Jungle Bird", "tier": "deepcut" },
+        { "answer": "Penicillin", "tier": "deepcut" },
+        { "answer": "Gold Rush", "tier": "deepcut" },
+        { "answer": "Bramble", "tier": "deepcut" },
+        { "answer": "Clover Club", "tier": "deepcut" },
+        {
+          "answer": "Ramos Gin Fizz",
+          "tier": "deepcut",
+          "aliases": ["Gin Fizz"],
+          "quip": "Henry Ramos once hired teams of up to thirty shaker boys in New Orleans to pass each tin down a line for twelve solid minutes."
+        },
+        { "answer": "Vieux Carré", "tier": "deepcut" },
+        { "answer": "Hanky Panky", "tier": "deepcut" },
+        { "answer": "Martinez", "tier": "deepcut" },
+        { "answer": "Bijou", "tier": "deepcut", "aliases": ["Tuxedo"] },
+        {
+          "answer": "Rusty Nail",
+          "tier": "deepcut",
+          "aliases": ["Godfather", "Rob Roy"]
+        },
+        { "answer": "Blood and Sand", "tier": "deepcut" },
+        { "answer": "New York Sour", "tier": "deepcut" },
+        { "answer": "Garibaldi", "tier": "deepcut", "aliases": ["Americano"] },
+        {
+          "answer": "Ranch Water",
+          "tier": "deepcut",
+          "aliases": ["Batanga", "El Diablo"]
+        },
+        { "answer": "Ti' Punch", "tier": "deepcut" },
+        {
+          "answer": "Hemingway Daiquiri",
+          "tier": "deepcut",
+          "aliases": ["Papa Doble"]
+        },
+        { "answer": "Singapore Sling", "tier": "deepcut" },
+        {
+          "answer": "Suffering Bastard",
+          "tier": "deepcut",
+          "aliases": ["Saturn", "Fog Cutter", "Blue Hawaii"]
+        },
+        {
+          "answer": "Grasshopper",
+          "tier": "deepcut",
+          "aliases": ["Brandy Alexander", "Pink Squirrel", "Stinger"]
+        },
+        {
+          "answer": "Pimm's Cup",
+          "tier": "deepcut",
+          "aliases": ["Horse's Neck", "Shandy"]
+        },
+        {
+          "answer": "Kalimotxo",
+          "tier": "deepcut",
+          "aliases": ["Calimocho", "Fernet con Coca"]
+        },
+        {
+          "answer": "Trinidad Sour",
+          "tier": "krillion",
+          "quip": "One of the only modern classics built on a full ounce and a half of Angostura bitters as its base spirit rather than a few dashes."
+        },
+        {
+          "answer": "Corpse Reviver No. 2",
+          "tier": "krillion",
+          "aliases": ["Corpse Reviver", "Corpse Reviver #2"],
+          "quip": "Harry Craddock's 1930 Savoy recipe of gin, Cointreau, Lillet, lemon, and absinthe warned that four in succession would un-revive the corpse again."
+        }
+      ]
+    },
+    {
+      "text": "Name a type of candy or chocolate bar",
+      "answers": [
+        {
+          "answer": "Snickers",
+          "tier": "plankton",
+          "quip": "Named in 1930 after the Mars family's favorite racehorse, which died months before the bar hit store shelves."
+        },
+        { "answer": "Kit Kat", "tier": "plankton", "aliases": ["KitKat"] },
+        {
+          "answer": "Reese's",
+          "tier": "plankton",
+          "aliases": [
+            "Reese's Peanut Butter Cups",
+            "Reese's Cups",
+            "Reese's Pieces"
+          ]
+        },
+        { "answer": "M&M's", "tier": "plankton", "aliases": ["Peanut M&M's"] },
+        { "answer": "Twix", "tier": "plankton" },
+        {
+          "answer": "Hershey's",
+          "tier": "plankton",
+          "aliases": [
+            "Hershey Bar",
+            "Hershey's Milk Chocolate",
+            "Hershey's Kisses"
+          ]
+        },
+        { "answer": "Skittles", "tier": "plankton" },
+        { "answer": "Milky Way", "tier": "plankton" },
+        {
+          "answer": "Circus Peanuts",
+          "tier": "tooclever",
+          "aliases": ["Orange Circus Peanuts"],
+          "quip": "Banana-flavored marshmallow confections molded like peanuts and dyed safety orange, raising three separate culinary questions at once."
+        },
+        {
+          "answer": "Candy Corn",
+          "tier": "tooclever",
+          "aliases": ["Indian Corn"],
+          "quip": "Introduced in the 1880s under the name Chicken Feed and still provoking the exact same debate every October."
+        },
+        { "answer": "Butterfinger", "tier": "schooler" },
+        {
+          "answer": "Crunch",
+          "tier": "schooler",
+          "aliases": ["Nestle Crunch", "Crunch Bar"]
+        },
+        {
+          "answer": "3 Musketeers",
+          "tier": "schooler",
+          "aliases": ["Three Musketeers"]
+        },
+        { "answer": "Almond Joy", "tier": "schooler" },
+        { "answer": "Mounds", "tier": "schooler" },
+        { "answer": "Baby Ruth", "tier": "schooler" },
+        { "answer": "PayDay", "tier": "schooler", "aliases": ["Pay Day"] },
+        {
+          "answer": "100 Grand",
+          "tier": "schooler",
+          "aliases": ["100 Grand Bar", "$100,000 Bar"]
+        },
+        {
+          "answer": "Toblerone",
+          "tier": "schooler",
+          "quip": "The Bernese bear is hidden in negative space along the left slope of the Matterhorn logo on every triangular box."
+        },
+        {
+          "answer": "Starburst",
+          "tier": "schooler",
+          "aliases": ["Opal Fruits"]
+        },
+        { "answer": "Sour Patch Kids", "tier": "schooler" },
+        {
+          "answer": "Gummy Bears",
+          "tier": "schooler",
+          "aliases": ["Haribo", "Gummy Worms", "Trolli"]
+        },
+        { "answer": "Swedish Fish", "tier": "schooler" },
+        {
+          "answer": "Nerds",
+          "tier": "schooler",
+          "aliases": ["Nerds Rope", "Nerds Gummy Clusters"]
+        },
+        {
+          "answer": "Jolly Rancher",
+          "tier": "schooler",
+          "aliases": ["Jolly Ranchers"]
+        },
+        {
+          "answer": "Twizzlers",
+          "tier": "schooler",
+          "aliases": ["Licorice", "Red Vines"]
+        },
+        { "answer": "Airheads", "tier": "schooler" },
+        {
+          "answer": "Lollipop",
+          "tier": "schooler",
+          "aliases": ["Sucker", "Dum Dums", "Blow Pop", "Chupa Chups"]
+        },
+        {
+          "answer": "Cotton Candy",
+          "tier": "schooler",
+          "aliases": ["Candy Floss", "Fairy Floss"]
+        },
+        {
+          "answer": "Jelly Beans",
+          "tier": "schooler",
+          "aliases": ["Jelly Belly"]
+        },
+        { "answer": "Heath", "tier": "rare", "aliases": ["Heath Bar", "Skor"] },
+        { "answer": "Mr. Goodbar", "tier": "rare", "aliases": ["Krackel"] },
+        { "answer": "Whatchamacallit", "tier": "rare" },
+        {
+          "answer": "Take 5",
+          "tier": "rare",
+          "aliases": ["Reese's Take 5", "Fast Break"]
+        },
+        {
+          "answer": "Fifth Avenue",
+          "tier": "rare",
+          "aliases": ["5th Avenue", "Clark Bar"]
+        },
+        {
+          "answer": "Zero Bar",
+          "tier": "rare",
+          "aliases": ["Charleston Chew", "Oh Henry"]
+        },
+        {
+          "answer": "Cadbury Dairy Milk",
+          "tier": "rare",
+          "aliases": ["Dairy Milk", "Cadbury", "Cadbury Creme Egg", "Flake"]
+        },
+        {
+          "answer": "Aero",
+          "tier": "rare",
+          "aliases": ["Crunchie", "Mars Bar", "Bounty"]
+        },
+        { "answer": "Maltesers", "tier": "rare", "aliases": ["Whoppers"] },
+        { "answer": "Smarties", "tier": "rare", "aliases": ["Rockets"] },
+        { "answer": "Milk Duds", "tier": "rare", "aliases": ["Rolos", "Rolo"] },
+        {
+          "answer": "Junior Mints",
+          "tier": "rare",
+          "aliases": ["York Peppermint Pattie", "Andes Mints"]
+        },
+        {
+          "answer": "Raisinets",
+          "tier": "rare",
+          "aliases": ["Goobers", "Sno-Caps"]
+        },
+        {
+          "answer": "Mike and Ike",
+          "tier": "rare",
+          "aliases": ["Hot Tamales", "Good & Plenty"]
+        },
+        {
+          "answer": "Tootsie Roll",
+          "tier": "rare",
+          "aliases": ["Tootsie Pop"]
+        },
+        {
+          "answer": "Ring Pop",
+          "tier": "rare",
+          "aliases": ["Push Pop", "Baby Bottle Pop"]
+        },
+        {
+          "answer": "Life Savers",
+          "tier": "rare",
+          "aliases": ["Lifesavers", "Werther's Original", "Butterscotch"]
+        },
+        {
+          "answer": "Lemonheads",
+          "tier": "rare",
+          "aliases": ["Runts", "Gobstoppers", "Jawbreaker"]
+        },
+        {
+          "answer": "SweeTARTS",
+          "tier": "rare",
+          "aliases": ["Sweet Tarts", "Spree", "Bottle Caps"]
+        },
+        {
+          "answer": "Pixy Stix",
+          "tier": "rare",
+          "aliases": ["Fun Dip", "Pez"]
+        },
+        {
+          "answer": "Pop Rocks",
+          "tier": "rare",
+          "quip": "Made by trapping carbon dioxide inside molten sugar at 600 pounds per square inch so the shards burst audibly on contact with saliva."
+        },
+        { "answer": "Warheads", "tier": "rare", "aliases": ["Toxic Waste"] },
+        {
+          "answer": "Ferrero Rocher",
+          "tier": "rare",
+          "aliases": ["Lindor", "Lindt", "Ghirardelli"]
+        },
+        {
+          "answer": "Kinder Bueno",
+          "tier": "rare",
+          "aliases": ["Kinder Surprise", "Kinder Joy", "Kinder Egg"]
+        },
+        { "answer": "Ritter Sport", "tier": "rare", "aliases": ["Milka"] },
+        {
+          "answer": "Candy Cane",
+          "tier": "rare",
+          "aliases": [
+            "Peppermint",
+            "Salt Water Taffy",
+            "Taffy",
+            "Fudge",
+            "Toffee",
+            "Rock Candy"
+          ]
+        },
+        {
+          "answer": "Abba-Zaba",
+          "tier": "deepcut",
+          "aliases": ["Big Hunk", "Look Bar"]
+        },
+        { "answer": "U-No Bar", "tier": "deepcut", "aliases": ["Zagnut"] },
+        { "answer": "Valomilk", "tier": "deepcut" },
+        {
+          "answer": "Goo Goo Cluster",
+          "tier": "deepcut",
+          "quip": "Created in Nashville in 1912 as America's first combination candy bar, packing marshmallow, caramel, peanuts, and milk chocolate into one mound."
+        },
+        {
+          "answer": "Idaho Spud",
+          "tier": "deepcut",
+          "aliases": ["Twin Bing", "Nut Goodie", "Salted Nut Roll"]
+        },
+        {
+          "answer": "Chick-O-Stick",
+          "tier": "deepcut",
+          "aliases": ["Bit-O-Honey", "Mary Jane"]
+        },
+        {
+          "answer": "Necco Wafers",
+          "tier": "deepcut",
+          "aliases": ["Conversation Hearts", "Sweethearts"]
+        },
+        { "answer": "Boston Baked Beans", "tier": "deepcut" },
+        {
+          "answer": "Jujyfruits",
+          "tier": "deepcut",
+          "aliases": ["Jujubes", "Dots", "Chuckles"]
+        },
+        {
+          "answer": "Nik-L-Nip",
+          "tier": "deepcut",
+          "aliases": ["Wax Bottles", "Satellite Wafers"]
+        },
+        {
+          "answer": "Sugar Daddy",
+          "tier": "deepcut",
+          "aliases": ["Sugar Babies", "Slo Poke", "Cow Tales", "Caramel Creams"]
+        },
+        {
+          "answer": "Coffee Crisp",
+          "tier": "deepcut",
+          "aliases": ["Caramilk", "Wunderbar", "Crispy Crunch", "Eat-More"]
+        },
+        {
+          "answer": "Cherry Ripe",
+          "tier": "deepcut",
+          "aliases": ["Tim Tam", "Freddo"]
+        },
+        {
+          "answer": "Lion Bar",
+          "tier": "deepcut",
+          "aliases": [
+            "Double Decker",
+            "Wispa",
+            "Curly Wurly",
+            "Twirl",
+            "Picnic"
+          ]
+        },
+        {
+          "answer": "Daim",
+          "tier": "deepcut",
+          "aliases": ["Dime Bar", "Fazer Geisha"]
+        },
+        {
+          "answer": "Salmiakki",
+          "tier": "deepcut",
+          "aliases": ["Salty Licorice"],
+          "quip": "Nordic black licorice seasoned with ammonium chloride so intensely sharp that tourists routinely mistake it for a practical joke."
+        },
+        {
+          "answer": "White Rabbit",
+          "tier": "deepcut",
+          "aliases": ["White Rabbit Creamy Candy"]
+        },
+        {
+          "answer": "Hi-Chew",
+          "tier": "deepcut",
+          "aliases": ["Pocky", "Botan Rice Candy", "Konpeito"]
+        },
+        {
+          "answer": "Pulparindo",
+          "tier": "deepcut",
+          "aliases": ["Mazapan", "Duvalin", "Pelon Pelo Rico"]
+        },
+        {
+          "answer": "Turkish Delight",
+          "tier": "deepcut",
+          "aliases": ["Lokum"]
+        },
+        {
+          "answer": "Halva",
+          "tier": "deepcut",
+          "aliases": ["Halvah", "Nougat", "Marzipan", "Praline", "Torrone"]
+        },
+        { "answer": "Guylian", "tier": "deepcut", "aliases": ["Mozartkugel"] },
+        {
+          "answer": "Black Jack",
+          "tier": "deepcut",
+          "aliases": ["Clove Gum", "Beemans", "Thrills Gum"]
+        },
+        {
+          "answer": "Horehound",
+          "tier": "deepcut",
+          "aliases": ["Horehound Candy", "Ribbon Candy"]
+        },
+        {
+          "answer": "Sky Bar",
+          "tier": "krillion",
+          "aliases": ["Necco Sky Bar"],
+          "quip": "Launched in 1938 with a skywriting campaign over Boston, it divides one chocolate bar into four chambers filled with caramel, vanilla, peanut, and fudge."
+        },
+        {
+          "answer": "Violet Crumble",
+          "tier": "krillion",
+          "quip": "An Australian honeycomb toffee bar coated in milk chocolate since 1913 whose longtime slogan insists it is the way it shatters that matters."
+        }
+      ]
+    }
+  ]
+}

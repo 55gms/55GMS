@@ -1,0 +1,3207 @@
+{
+  "pack": "geography",
+  "prompts": [
+    {
+      "text": "Name a landlocked country",
+      "answers": [
+        {
+          "answer": "Switzerland",
+          "tier": "plankton"
+        },
+        {
+          "answer": "Austria",
+          "tier": "plankton"
+        },
+        {
+          "answer": "Nepal",
+          "tier": "plankton"
+        },
+        {
+          "answer": "Mongolia",
+          "tier": "plankton"
+        },
+        {
+          "answer": "Bolivia",
+          "tier": "plankton",
+          "quip": "More than a century after losing its Pacific coast to Chile, Bolivia still maintains an active navy on Lake Titicaca."
+        },
+        {
+          "answer": "Vatican City",
+          "tier": "tooclever",
+          "aliases": ["The Vatican", "Holy See"],
+          "quip": "Landlocked inside a single Italian city, the world's smallest sovereign state covers less than half a square kilometre."
+        },
+        {
+          "answer": "Liechtenstein",
+          "tier": "tooclever",
+          "quip": "Wedged between Switzerland and Austria, Liechtenstein is one of only two doubly landlocked countries on Earth."
+        },
+        {
+          "answer": "Afghanistan",
+          "tier": "schooler"
+        },
+        {
+          "answer": "Hungary",
+          "tier": "schooler"
+        },
+        {
+          "answer": "Czechia",
+          "tier": "schooler",
+          "aliases": ["Czech Republic"]
+        },
+        {
+          "answer": "Slovakia",
+          "tier": "schooler",
+          "aliases": ["Slovak Republic"]
+        },
+        {
+          "answer": "Serbia",
+          "tier": "schooler"
+        },
+        {
+          "answer": "Belarus",
+          "tier": "schooler"
+        },
+        {
+          "answer": "Paraguay",
+          "tier": "schooler"
+        },
+        {
+          "answer": "Ethiopia",
+          "tier": "schooler",
+          "quip": "Since Eritrea's independence in 1993, Ethiopia has been the most populous landlocked country in the world."
+        },
+        {
+          "answer": "Uganda",
+          "tier": "schooler"
+        },
+        {
+          "answer": "Zimbabwe",
+          "tier": "schooler"
+        },
+        {
+          "answer": "Kazakhstan",
+          "tier": "schooler",
+          "quip": "Earth's largest landlocked nation borders the Caspian Sea, which has no natural outlet to the world ocean."
+        },
+        {
+          "answer": "Luxembourg",
+          "tier": "schooler"
+        },
+        {
+          "answer": "Armenia",
+          "tier": "rare"
+        },
+        {
+          "answer": "Azerbaijan",
+          "tier": "rare"
+        },
+        {
+          "answer": "Bhutan",
+          "tier": "rare"
+        },
+        {
+          "answer": "Laos",
+          "tier": "rare",
+          "aliases": ["Lao PDR"],
+          "quip": "Laos is the only landlocked country in all of Southeast Asia."
+        },
+        {
+          "answer": "Kyrgyzstan",
+          "tier": "rare",
+          "aliases": ["Kyrgyz Republic"]
+        },
+        {
+          "answer": "Tajikistan",
+          "tier": "rare"
+        },
+        {
+          "answer": "Turkmenistan",
+          "tier": "rare"
+        },
+        {
+          "answer": "Moldova",
+          "tier": "rare",
+          "quip": "Moldova comes within two kilometres of the Black Sea without ever touching saltwater."
+        },
+        {
+          "answer": "North Macedonia",
+          "tier": "rare",
+          "aliases": ["Macedonia"]
+        },
+        {
+          "answer": "Botswana",
+          "tier": "rare"
+        },
+        {
+          "answer": "Zambia",
+          "tier": "rare"
+        },
+        {
+          "answer": "Rwanda",
+          "tier": "rare"
+        },
+        {
+          "answer": "Chad",
+          "tier": "rare"
+        },
+        {
+          "answer": "Andorra",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "San Marino",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Kosovo",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Mali",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Niger",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Burkina Faso",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Malawi",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Burundi",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Central African Republic",
+          "tier": "deepcut",
+          "aliases": ["CAR"]
+        },
+        {
+          "answer": "South Sudan",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Eswatini",
+          "tier": "deepcut",
+          "aliases": ["Swaziland"]
+        },
+        {
+          "answer": "Uzbekistan",
+          "tier": "krillion",
+          "quip": "Alongside Liechtenstein, Uzbekistan is the only country on Earth you must cross two national borders to leave for the open ocean."
+        },
+        {
+          "answer": "Lesotho",
+          "tier": "krillion",
+          "quip": "Completely encircled by South Africa, Lesotho is the only independent nation whose entire territory sits above 1,000 metres."
+        }
+      ]
+    },
+    {
+      "text": "Name a major river",
+      "answers": [
+        {
+          "answer": "Nile River",
+          "tier": "plankton",
+          "aliases": ["Nile"]
+        },
+        {
+          "answer": "Amazon River",
+          "tier": "plankton",
+          "aliases": ["Amazon"]
+        },
+        {
+          "answer": "Mississippi River",
+          "tier": "plankton",
+          "aliases": ["Mississippi"]
+        },
+        {
+          "answer": "Yangtze River",
+          "tier": "plankton",
+          "aliases": ["Yangtze", "Chang Jiang"]
+        },
+        {
+          "answer": "River Thames",
+          "tier": "plankton",
+          "aliases": ["Thames", "Thames River"]
+        },
+        {
+          "answer": "Danube River",
+          "tier": "plankton",
+          "aliases": ["Danube"]
+        },
+        {
+          "answer": "Colorado River",
+          "tier": "plankton",
+          "aliases": ["Colorado"]
+        },
+        {
+          "answer": "Missouri River",
+          "tier": "schooler",
+          "aliases": ["Missouri"]
+        },
+        {
+          "answer": "Rio Grande",
+          "tier": "schooler",
+          "aliases": ["Rio Bravo"]
+        },
+        {
+          "answer": "Hudson River",
+          "tier": "schooler",
+          "aliases": ["Hudson"]
+        },
+        {
+          "answer": "Ohio River",
+          "tier": "schooler",
+          "aliases": ["Ohio"]
+        },
+        {
+          "answer": "Columbia River",
+          "tier": "schooler",
+          "aliases": ["Columbia"]
+        },
+        {
+          "answer": "Yukon River",
+          "tier": "schooler",
+          "aliases": ["Yukon"]
+        },
+        {
+          "answer": "St. Lawrence River",
+          "tier": "schooler",
+          "aliases": ["Saint Lawrence River", "St. Lawrence", "Saint Lawrence"]
+        },
+        {
+          "answer": "Seine River",
+          "tier": "schooler",
+          "aliases": ["Seine", "River Seine"]
+        },
+        {
+          "answer": "Rhine River",
+          "tier": "schooler",
+          "aliases": ["Rhine"]
+        },
+        {
+          "answer": "Tiber River",
+          "tier": "schooler",
+          "aliases": ["Tiber"]
+        },
+        {
+          "answer": "Volga River",
+          "tier": "schooler",
+          "aliases": ["Volga"]
+        },
+        {
+          "answer": "Tigris River",
+          "tier": "schooler",
+          "aliases": ["Tigris"]
+        },
+        {
+          "answer": "Euphrates River",
+          "tier": "schooler",
+          "aliases": ["Euphrates"]
+        },
+        {
+          "answer": "Ganges River",
+          "tier": "schooler",
+          "aliases": ["Ganges", "Ganga"]
+        },
+        {
+          "answer": "Indus River",
+          "tier": "schooler",
+          "aliases": ["Indus"]
+        },
+        {
+          "answer": "Yellow River",
+          "tier": "schooler",
+          "aliases": ["Huang He"]
+        },
+        {
+          "answer": "Mekong River",
+          "tier": "schooler",
+          "aliases": ["Mekong"]
+        },
+        {
+          "answer": "Congo River",
+          "tier": "schooler",
+          "aliases": ["Congo", "Zaire River"],
+          "quip": "Plunging more than 220 metres in places, the Congo is the deepest river in the world and crosses the Equator twice."
+        },
+        {
+          "answer": "Niger River",
+          "tier": "rare",
+          "aliases": ["Niger"]
+        },
+        {
+          "answer": "Zambezi River",
+          "tier": "rare",
+          "aliases": ["Zambezi"]
+        },
+        {
+          "answer": "Limpopo River",
+          "tier": "rare",
+          "aliases": ["Limpopo"]
+        },
+        {
+          "answer": "Orange River",
+          "tier": "rare",
+          "aliases": ["Gariep River"]
+        },
+        {
+          "answer": "Orinoco River",
+          "tier": "rare",
+          "aliases": ["Orinoco"]
+        },
+        {
+          "answer": "Paraná River",
+          "tier": "rare",
+          "aliases": ["Parana"]
+        },
+        {
+          "answer": "Uruguay River",
+          "tier": "rare",
+          "aliases": ["Uruguay"]
+        },
+        {
+          "answer": "São Francisco River",
+          "tier": "rare",
+          "aliases": ["Sao Francisco"]
+        },
+        {
+          "answer": "Mackenzie River",
+          "tier": "rare",
+          "aliases": ["Mackenzie"]
+        },
+        {
+          "answer": "Fraser River",
+          "tier": "rare",
+          "aliases": ["Fraser"]
+        },
+        {
+          "answer": "Potomac River",
+          "tier": "rare",
+          "aliases": ["Potomac"]
+        },
+        {
+          "answer": "Delaware River",
+          "tier": "rare",
+          "aliases": ["Delaware"]
+        },
+        {
+          "answer": "Tennessee River",
+          "tier": "rare",
+          "aliases": ["Tennessee"]
+        },
+        {
+          "answer": "Arkansas River",
+          "tier": "rare",
+          "aliases": ["Arkansas"]
+        },
+        {
+          "answer": "Snake River",
+          "tier": "rare"
+        },
+        {
+          "answer": "Red River",
+          "tier": "rare",
+          "aliases": ["Red River of the South", "Red River of the North"]
+        },
+        {
+          "answer": "Po River",
+          "tier": "rare",
+          "aliases": ["Po"]
+        },
+        {
+          "answer": "Loire River",
+          "tier": "rare",
+          "aliases": ["Loire"]
+        },
+        {
+          "answer": "Rhône River",
+          "tier": "rare",
+          "aliases": ["Rhone"]
+        },
+        {
+          "answer": "Elbe River",
+          "tier": "rare",
+          "aliases": ["Elbe"]
+        },
+        {
+          "answer": "Oder River",
+          "tier": "rare",
+          "aliases": ["Oder", "Odra"]
+        },
+        {
+          "answer": "Vistula River",
+          "tier": "rare",
+          "aliases": ["Vistula", "Wisla"]
+        },
+        {
+          "answer": "Dnieper River",
+          "tier": "rare",
+          "aliases": ["Dnieper", "Dnipro", "Dnipro River"]
+        },
+        {
+          "answer": "Don River",
+          "tier": "rare",
+          "aliases": ["Don"]
+        },
+        {
+          "answer": "Brahmaputra River",
+          "tier": "rare",
+          "aliases": ["Brahmaputra", "Yarlung Tsangpo"]
+        },
+        {
+          "answer": "Irrawaddy River",
+          "tier": "rare",
+          "aliases": ["Irrawaddy", "Ayeyarwady", "Ayeyarwady River"]
+        },
+        {
+          "answer": "Murray River",
+          "tier": "rare",
+          "aliases": ["Murray"]
+        },
+        {
+          "answer": "Jordan River",
+          "tier": "rare",
+          "aliases": ["River Jordan"]
+        },
+        {
+          "answer": "Yenisei River",
+          "tier": "deepcut",
+          "aliases": ["Yenisei", "Yenisey"]
+        },
+        {
+          "answer": "Ob River",
+          "tier": "deepcut",
+          "aliases": ["Ob"]
+        },
+        {
+          "answer": "Lena River",
+          "tier": "deepcut",
+          "aliases": ["Lena"]
+        },
+        {
+          "answer": "Amur River",
+          "tier": "deepcut",
+          "aliases": ["Amur", "Heilong Jiang"]
+        },
+        {
+          "answer": "Kolyma River",
+          "tier": "deepcut",
+          "aliases": ["Kolyma"]
+        },
+        {
+          "answer": "Pearl River",
+          "tier": "deepcut",
+          "aliases": ["Zhujiang"]
+        },
+        {
+          "answer": "Salween River",
+          "tier": "deepcut",
+          "aliases": ["Salween", "Nu River"]
+        },
+        {
+          "answer": "Chao Phraya River",
+          "tier": "deepcut",
+          "aliases": ["Chao Phraya"]
+        },
+        {
+          "answer": "Godavari River",
+          "tier": "deepcut",
+          "aliases": ["Godavari"]
+        },
+        {
+          "answer": "Krishna River",
+          "tier": "deepcut",
+          "aliases": ["Krishna"]
+        },
+        {
+          "answer": "Narmada River",
+          "tier": "deepcut",
+          "aliases": ["Narmada"]
+        },
+        {
+          "answer": "Yamuna River",
+          "tier": "deepcut",
+          "aliases": ["Yamuna"]
+        },
+        {
+          "answer": "Amu Darya",
+          "tier": "deepcut",
+          "aliases": ["Oxus", "Oxus River"],
+          "quip": "Known to the ancients as the Oxus, heavy Soviet irrigation diversions left it rarely reaching the shrinking Aral Sea."
+        },
+        {
+          "answer": "Syr Darya",
+          "tier": "deepcut",
+          "aliases": ["Jaxartes"]
+        },
+        {
+          "answer": "Tarim River",
+          "tier": "deepcut",
+          "aliases": ["Tarim"]
+        },
+        {
+          "answer": "Shatt al-Arab",
+          "tier": "deepcut",
+          "aliases": ["Arvand Rud"]
+        },
+        {
+          "answer": "Magdalena River",
+          "tier": "deepcut",
+          "aliases": ["Magdalena"]
+        },
+        {
+          "answer": "Madeira River",
+          "tier": "deepcut",
+          "aliases": ["Madeira"]
+        },
+        {
+          "answer": "Rio Negro",
+          "tier": "deepcut",
+          "quip": "Its tea-dark waters run side by side with the sandy Amazon for miles near Manaus before the two finally mix."
+        },
+        {
+          "answer": "Tocantins River",
+          "tier": "deepcut",
+          "aliases": ["Tocantins"]
+        },
+        {
+          "answer": "Purus River",
+          "tier": "deepcut",
+          "aliases": ["Purus"]
+        },
+        {
+          "answer": "Senegal River",
+          "tier": "deepcut",
+          "aliases": ["Senegal"]
+        },
+        {
+          "answer": "Gambia River",
+          "tier": "deepcut",
+          "aliases": ["Gambia"]
+        },
+        {
+          "answer": "Volta River",
+          "tier": "deepcut",
+          "aliases": ["Volta"]
+        },
+        {
+          "answer": "Ubangi River",
+          "tier": "deepcut",
+          "aliases": ["Ubangi", "Oubangui"]
+        },
+        {
+          "answer": "Kasai River",
+          "tier": "deepcut",
+          "aliases": ["Kasai"]
+        },
+        {
+          "answer": "Darling River",
+          "tier": "deepcut",
+          "aliases": ["Darling"]
+        },
+        {
+          "answer": "Waikato River",
+          "tier": "deepcut",
+          "aliases": ["Waikato"]
+        },
+        {
+          "answer": "Sepik River",
+          "tier": "deepcut",
+          "aliases": ["Sepik"]
+        },
+        {
+          "answer": "Fly River",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Tagus River",
+          "tier": "deepcut",
+          "aliases": ["Tagus", "Tajo", "Tejo"]
+        },
+        {
+          "answer": "Ebro River",
+          "tier": "deepcut",
+          "aliases": ["Ebro"]
+        },
+        {
+          "answer": "Douro River",
+          "tier": "deepcut",
+          "aliases": ["Douro", "Duero"]
+        },
+        {
+          "answer": "Guadalquivir River",
+          "tier": "deepcut",
+          "aliases": ["Guadalquivir"]
+        },
+        {
+          "answer": "River Shannon",
+          "tier": "deepcut",
+          "aliases": ["Shannon", "Shannon River"]
+        },
+        {
+          "answer": "River Severn",
+          "tier": "deepcut",
+          "aliases": ["Severn", "Severn River"]
+        },
+        {
+          "answer": "Dniester River",
+          "tier": "deepcut",
+          "aliases": ["Dniester", "Dnister"]
+        },
+        {
+          "answer": "Daugava River",
+          "tier": "deepcut",
+          "aliases": ["Daugava", "Western Dvina"]
+        },
+        {
+          "answer": "Garonne River",
+          "tier": "deepcut",
+          "aliases": ["Garonne"]
+        },
+        {
+          "answer": "Meuse River",
+          "tier": "deepcut",
+          "aliases": ["Meuse", "Maas"]
+        },
+        {
+          "answer": "Casiquiare Canal",
+          "tier": "deepcut",
+          "aliases": ["Casiquiare River", "Casiquiare"],
+          "quip": "A rare natural river bifurcation in southern Venezuela that connects the Orinoco and Amazon river basins."
+        },
+        {
+          "answer": "Okavango River",
+          "tier": "krillion",
+          "aliases": ["Okavango"],
+          "quip": "Instead of reaching an ocean, the Okavango spills into Botswana's Kalahari sands to form one of Earth's largest inland deltas."
+        },
+        {
+          "answer": "Irtysh River",
+          "tier": "krillion",
+          "aliases": ["Irtysh"],
+          "quip": "At 4,248 kilometres, Central Asia's Irtysh is the longest tributary river on Earth—longer than the Ob it empties into."
+        }
+      ]
+    },
+    {
+      "text": "Name a mountain range",
+      "answers": [
+        {
+          "answer": "Himalayas",
+          "tier": "plankton",
+          "aliases": ["Himalaya", "Himalayan Mountains"]
+        },
+        {
+          "answer": "Andes",
+          "tier": "plankton",
+          "aliases": ["Andes Mountains"]
+        },
+        {
+          "answer": "Rocky Mountains",
+          "tier": "plankton",
+          "aliases": ["Rockies"]
+        },
+        {
+          "answer": "Alps",
+          "tier": "plankton",
+          "aliases": ["Alpine Mountains"]
+        },
+        {
+          "answer": "Appalachian Mountains",
+          "tier": "plankton",
+          "aliases": ["Appalachians"]
+        },
+        {
+          "answer": "Sierra Nevada",
+          "tier": "plankton",
+          "aliases": ["Sierra Nevada Mountains", "Sierras"]
+        },
+        {
+          "answer": "Mid-Atlantic Ridge",
+          "tier": "tooclever",
+          "aliases": ["Mid-Ocean Ridge"],
+          "quip": "Snaking 16,000 kilometres along the Atlantic seafloor, it forms part of Earth's longest mountain range—almost entirely underwater."
+        },
+        {
+          "answer": "Ural Mountains",
+          "tier": "schooler",
+          "aliases": ["Urals"]
+        },
+        {
+          "answer": "Pyrenees",
+          "tier": "schooler",
+          "aliases": ["Pyrenees Mountains"]
+        },
+        {
+          "answer": "Carpathian Mountains",
+          "tier": "schooler",
+          "aliases": ["Carpathians"]
+        },
+        {
+          "answer": "Caucasus Mountains",
+          "tier": "schooler",
+          "aliases": ["Caucasus"]
+        },
+        {
+          "answer": "Cascade Range",
+          "tier": "schooler",
+          "aliases": ["Cascades", "Cascade Mountains"]
+        },
+        {
+          "answer": "Atlas Mountains",
+          "tier": "schooler",
+          "aliases": ["Atlas"]
+        },
+        {
+          "answer": "Apennines",
+          "tier": "schooler",
+          "aliases": ["Apennine Mountains"]
+        },
+        {
+          "answer": "Dolomites",
+          "tier": "schooler",
+          "aliases": ["Dolomite Mountains"]
+        },
+        {
+          "answer": "Scottish Highlands",
+          "tier": "schooler",
+          "aliases": ["Highlands"]
+        },
+        {
+          "answer": "Great Dividing Range",
+          "tier": "schooler"
+        },
+        {
+          "answer": "Southern Alps",
+          "tier": "schooler"
+        },
+        {
+          "answer": "Drakensberg",
+          "tier": "schooler",
+          "aliases": ["Drakensberg Mountains"]
+        },
+        {
+          "answer": "Ozark Mountains",
+          "tier": "schooler",
+          "aliases": ["Ozarks"]
+        },
+        {
+          "answer": "Adirondack Mountains",
+          "tier": "schooler",
+          "aliases": ["Adirondacks"]
+        },
+        {
+          "answer": "Catskill Mountains",
+          "tier": "schooler",
+          "aliases": ["Catskills"]
+        },
+        {
+          "answer": "Great Smoky Mountains",
+          "tier": "schooler",
+          "aliases": ["Smoky Mountains", "Smokies"]
+        },
+        {
+          "answer": "Karakoram",
+          "tier": "rare",
+          "aliases": ["Karakoram Range"],
+          "quip": "Home to K2 and four of the world's fourteen 8,000-metre peaks, the Karakoram holds the highest concentration of towering summits on Earth."
+        },
+        {
+          "answer": "Hindu Kush",
+          "tier": "rare"
+        },
+        {
+          "answer": "Pamir Mountains",
+          "tier": "rare",
+          "aliases": ["Pamirs"]
+        },
+        {
+          "answer": "Tian Shan",
+          "tier": "rare",
+          "aliases": ["Tien Shan"]
+        },
+        {
+          "answer": "Kunlun Mountains",
+          "tier": "rare",
+          "aliases": ["Kunlun"]
+        },
+        {
+          "answer": "Altai Mountains",
+          "tier": "rare",
+          "aliases": ["Altai", "Altay Mountains"]
+        },
+        {
+          "answer": "Zagros Mountains",
+          "tier": "rare",
+          "aliases": ["Zagros"]
+        },
+        {
+          "answer": "Taurus Mountains",
+          "tier": "rare",
+          "aliases": ["Taurus"]
+        },
+        {
+          "answer": "Pontic Mountains",
+          "tier": "rare"
+        },
+        {
+          "answer": "Balkan Mountains",
+          "tier": "rare",
+          "aliases": ["Stara Planina"]
+        },
+        {
+          "answer": "Dinaric Alps",
+          "tier": "rare",
+          "aliases": ["Dinarides"]
+        },
+        {
+          "answer": "Pennines",
+          "tier": "rare",
+          "aliases": ["Pennine Hills"]
+        },
+        {
+          "answer": "Grampian Mountains",
+          "tier": "rare",
+          "aliases": ["Grampians"]
+        },
+        {
+          "answer": "Scandinavian Mountains",
+          "tier": "rare",
+          "aliases": ["Scandes"]
+        },
+        {
+          "answer": "Sierra Madre Occidental",
+          "tier": "rare"
+        },
+        {
+          "answer": "Sierra Madre Oriental",
+          "tier": "rare"
+        },
+        {
+          "answer": "Alaska Range",
+          "tier": "rare"
+        },
+        {
+          "answer": "Brooks Range",
+          "tier": "rare"
+        },
+        {
+          "answer": "Coast Mountains",
+          "tier": "rare"
+        },
+        {
+          "answer": "Wasatch Range",
+          "tier": "rare",
+          "aliases": ["Wasatch Mountains"]
+        },
+        {
+          "answer": "Teton Range",
+          "tier": "rare",
+          "aliases": ["Tetons", "Grand Tetons"]
+        },
+        {
+          "answer": "White Mountains",
+          "tier": "rare"
+        },
+        {
+          "answer": "Green Mountains",
+          "tier": "rare"
+        },
+        {
+          "answer": "Blue Ridge Mountains",
+          "tier": "rare",
+          "aliases": ["Blue Ridge"]
+        },
+        {
+          "answer": "Black Hills",
+          "tier": "rare"
+        },
+        {
+          "answer": "Transantarctic Mountains",
+          "tier": "deepcut",
+          "quip": "Running 3,500 kilometres across the frozen continent, this range splits East Antarctica from West Antarctica."
+        },
+        {
+          "answer": "Ellsworth Mountains",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Virunga Mountains",
+          "tier": "deepcut",
+          "aliases": ["Virungas"]
+        },
+        {
+          "answer": "Simien Mountains",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Hoggar Mountains",
+          "tier": "deepcut",
+          "aliases": ["Ahaggar Mountains", "Ahaggar"]
+        },
+        {
+          "answer": "Tibesti Mountains",
+          "tier": "deepcut",
+          "aliases": ["Tibesti"]
+        },
+        {
+          "answer": "Western Ghats",
+          "tier": "deepcut",
+          "aliases": ["Sahyadri"]
+        },
+        {
+          "answer": "Eastern Ghats",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Aravalli Range",
+          "tier": "deepcut",
+          "aliases": ["Aravallis"],
+          "quip": "Worn down over nearly two billion years, India's Aravallis are among the oldest fold mountains on Earth."
+        },
+        {
+          "answer": "Vindhya Range",
+          "tier": "deepcut",
+          "aliases": ["Vindhyas"]
+        },
+        {
+          "answer": "Satpura Range",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Hengduan Mountains",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Qinling Mountains",
+          "tier": "deepcut",
+          "aliases": ["Qinling"]
+        },
+        {
+          "answer": "Sayan Mountains",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Chersky Range",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Stanovoy Range",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Japanese Alps",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Barisan Mountains",
+          "tier": "deepcut",
+          "aliases": ["Bukit Barisan"]
+        },
+        {
+          "answer": "Owen Stanley Range",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Sudirman Range",
+          "tier": "deepcut",
+          "aliases": ["Maoke Mountains"]
+        },
+        {
+          "answer": "Flinders Ranges",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "MacDonnell Ranges",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Cantabrian Mountains",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Jura Mountains",
+          "tier": "deepcut",
+          "aliases": ["Jura"],
+          "quip": "These limestone ridges straddling France and Switzerland lent their name to the entire Jurassic geological period."
+        },
+        {
+          "answer": "Vosges Mountains",
+          "tier": "deepcut",
+          "aliases": ["Vosges"]
+        },
+        {
+          "answer": "Harz Mountains",
+          "tier": "deepcut",
+          "aliases": ["Harz"]
+        },
+        {
+          "answer": "Pindus Mountains",
+          "tier": "deepcut",
+          "aliases": ["Pindus"]
+        },
+        {
+          "answer": "Rhodope Mountains",
+          "tier": "deepcut",
+          "aliases": ["Rhodopes"]
+        },
+        {
+          "answer": "Alborz Mountains",
+          "tier": "deepcut",
+          "aliases": ["Alborz", "Elburz Mountains"]
+        },
+        {
+          "answer": "Serra do Mar",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Cordillera Blanca",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Torngat Mountains",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Laurentian Mountains",
+          "tier": "deepcut",
+          "aliases": ["Laurentians"]
+        },
+        {
+          "answer": "Olympic Mountains",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Sawtooth Range",
+          "tier": "deepcut",
+          "aliases": ["Sawtooth Mountains"]
+        },
+        {
+          "answer": "Bighorn Mountains",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Sangre de Cristo Mountains",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Klamath Mountains",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Chugach Mountains",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Rwenzori Mountains",
+          "tier": "krillion",
+          "aliases": ["Ruwenzori", "Mountains of the Moon"],
+          "quip": "Crowned by equatorial glaciers on the Uganda–Congo border, these misty peaks inspired Ptolemy's fabled Mountains of the Moon."
+        },
+        {
+          "answer": "Verkhoyansk Range",
+          "tier": "krillion",
+          "aliases": ["Verkhoyansk Mountains"],
+          "quip": "Arcing across northeastern Siberia, this range cradles the Northern Hemisphere's coldest inhabited settlements."
+        }
+      ]
+    },
+    {
+      "text": "Name a world currency",
+      "answers": [
+        {
+          "answer": "United States Dollar",
+          "tier": "plankton",
+          "aliases": ["US Dollar", "Dollar", "USD", "American Dollar"]
+        },
+        {
+          "answer": "Euro",
+          "tier": "plankton",
+          "aliases": ["EUR"]
+        },
+        {
+          "answer": "British Pound",
+          "tier": "plankton",
+          "aliases": ["Pound Sterling", "Pound", "GBP", "UK Pound", "Sterling"]
+        },
+        {
+          "answer": "Japanese Yen",
+          "tier": "plankton",
+          "aliases": ["Yen", "JPY"]
+        },
+        {
+          "answer": "Canadian Dollar",
+          "tier": "plankton",
+          "aliases": ["CAD", "Loonie"]
+        },
+        {
+          "answer": "Australian Dollar",
+          "tier": "plankton",
+          "aliases": ["AUD"]
+        },
+        {
+          "answer": "Chinese Yuan",
+          "tier": "plankton",
+          "aliases": ["Renminbi", "Yuan", "CNY", "RMB"]
+        },
+        {
+          "answer": "Panamanian Balboa",
+          "tier": "tooclever",
+          "aliases": ["Balboa", "PAB"],
+          "quip": "Panama's official currency exists strictly as coins, with U.S. dollars handling all paper banknote duties since 1904."
+        },
+        {
+          "answer": "Swiss Franc",
+          "tier": "schooler",
+          "aliases": ["CHF", "Franc"]
+        },
+        {
+          "answer": "Indian Rupee",
+          "tier": "schooler",
+          "aliases": ["INR", "Rupee"]
+        },
+        {
+          "answer": "Mexican Peso",
+          "tier": "schooler",
+          "aliases": ["MXN", "Peso"]
+        },
+        {
+          "answer": "Brazilian Real",
+          "tier": "schooler",
+          "aliases": ["BRL", "Real"]
+        },
+        {
+          "answer": "South Korean Won",
+          "tier": "schooler",
+          "aliases": ["KRW", "Won", "Korean Won"]
+        },
+        {
+          "answer": "Russian Ruble",
+          "tier": "schooler",
+          "aliases": ["RUB", "Ruble", "Rouble"]
+        },
+        {
+          "answer": "Turkish Lira",
+          "tier": "schooler",
+          "aliases": ["TRY", "Lira"]
+        },
+        {
+          "answer": "Swedish Krona",
+          "tier": "schooler",
+          "aliases": ["SEK", "Krona"]
+        },
+        {
+          "answer": "Norwegian Krone",
+          "tier": "schooler",
+          "aliases": ["NOK", "Krone"]
+        },
+        {
+          "answer": "Danish Krone",
+          "tier": "schooler",
+          "aliases": ["DKK"]
+        },
+        {
+          "answer": "New Zealand Dollar",
+          "tier": "schooler",
+          "aliases": ["NZD", "Kiwi Dollar"]
+        },
+        {
+          "answer": "Singapore Dollar",
+          "tier": "schooler",
+          "aliases": ["SGD"]
+        },
+        {
+          "answer": "Hong Kong Dollar",
+          "tier": "schooler",
+          "aliases": ["HKD"]
+        },
+        {
+          "answer": "South African Rand",
+          "tier": "schooler",
+          "aliases": ["ZAR", "Rand"]
+        },
+        {
+          "answer": "Saudi Riyal",
+          "tier": "schooler",
+          "aliases": ["SAR", "Riyal"]
+        },
+        {
+          "answer": "Polish Zloty",
+          "tier": "schooler",
+          "aliases": ["PLN", "Zloty", "Złoty"]
+        },
+        {
+          "answer": "Thai Baht",
+          "tier": "rare",
+          "aliases": ["THB", "Baht"]
+        },
+        {
+          "answer": "Israeli New Shekel",
+          "tier": "rare",
+          "aliases": ["ILS", "Shekel", "Israeli Shekel"]
+        },
+        {
+          "answer": "Egyptian Pound",
+          "tier": "rare",
+          "aliases": ["EGP"]
+        },
+        {
+          "answer": "Philippine Peso",
+          "tier": "rare",
+          "aliases": ["PHP"]
+        },
+        {
+          "answer": "Indonesian Rupiah",
+          "tier": "rare",
+          "aliases": ["IDR", "Rupiah"]
+        },
+        {
+          "answer": "Malaysian Ringgit",
+          "tier": "rare",
+          "aliases": ["MYR", "Ringgit"]
+        },
+        {
+          "answer": "Vietnamese Dong",
+          "tier": "rare",
+          "aliases": ["VND", "Dong"]
+        },
+        {
+          "answer": "Pakistani Rupee",
+          "tier": "rare",
+          "aliases": ["PKR"]
+        },
+        {
+          "answer": "New Taiwan Dollar",
+          "tier": "rare",
+          "aliases": ["TWD", "Taiwan Dollar", "Taiwanese Dollar"]
+        },
+        {
+          "answer": "United Arab Emirates Dirham",
+          "tier": "rare",
+          "aliases": ["UAE Dirham", "Emirati Dirham", "AED", "Dirham"]
+        },
+        {
+          "answer": "Argentine Peso",
+          "tier": "rare",
+          "aliases": ["ARS"]
+        },
+        {
+          "answer": "Chilean Peso",
+          "tier": "rare",
+          "aliases": ["CLP"]
+        },
+        {
+          "answer": "Colombian Peso",
+          "tier": "rare",
+          "aliases": ["COP"]
+        },
+        {
+          "answer": "Peruvian Sol",
+          "tier": "rare",
+          "aliases": ["PEN", "Sol"]
+        },
+        {
+          "answer": "Czech Koruna",
+          "tier": "rare",
+          "aliases": ["CZK", "Koruna"]
+        },
+        {
+          "answer": "Hungarian Forint",
+          "tier": "rare",
+          "aliases": ["HUF", "Forint"]
+        },
+        {
+          "answer": "Romanian Leu",
+          "tier": "rare",
+          "aliases": ["RON", "Leu"]
+        },
+        {
+          "answer": "Ukrainian Hryvnia",
+          "tier": "rare",
+          "aliases": ["UAH", "Hryvnia"]
+        },
+        {
+          "answer": "Icelandic Króna",
+          "tier": "rare",
+          "aliases": ["ISK"]
+        },
+        {
+          "answer": "Moroccan Dirham",
+          "tier": "rare",
+          "aliases": ["MAD"]
+        },
+        {
+          "answer": "Nigerian Naira",
+          "tier": "rare",
+          "aliases": ["NGN", "Naira"]
+        },
+        {
+          "answer": "Kenyan Shilling",
+          "tier": "rare",
+          "aliases": ["KES", "Shilling"]
+        },
+        {
+          "answer": "Qatari Riyal",
+          "tier": "rare",
+          "aliases": ["QAR"]
+        },
+        {
+          "answer": "Kuwaiti Dinar",
+          "tier": "rare",
+          "aliases": ["KWD", "Dinar"],
+          "quip": "Trading above three U.S. dollars per unit, the Kuwaiti dinar is the highest-valued currency in the world."
+        },
+        {
+          "answer": "Bahraini Dinar",
+          "tier": "rare",
+          "aliases": ["BHD"]
+        },
+        {
+          "answer": "Omani Rial",
+          "tier": "rare",
+          "aliases": ["OMR"]
+        },
+        {
+          "answer": "Jordanian Dinar",
+          "tier": "rare",
+          "aliases": ["JOD"]
+        },
+        {
+          "answer": "Iranian Rial",
+          "tier": "rare",
+          "aliases": ["IRR", "Rial"]
+        },
+        {
+          "answer": "Bulgarian Lev",
+          "tier": "deepcut",
+          "aliases": ["BGN", "Lev"]
+        },
+        {
+          "answer": "Serbian Dinar",
+          "tier": "deepcut",
+          "aliases": ["RSD"]
+        },
+        {
+          "answer": "Bosnia and Herzegovina Convertible Mark",
+          "tier": "deepcut",
+          "aliases": ["Convertible Mark", "BAM"]
+        },
+        {
+          "answer": "Albanian Lek",
+          "tier": "deepcut",
+          "aliases": ["ALL", "Lek"]
+        },
+        {
+          "answer": "Georgian Lari",
+          "tier": "deepcut",
+          "aliases": ["GEL", "Lari"]
+        },
+        {
+          "answer": "Armenian Dram",
+          "tier": "deepcut",
+          "aliases": ["AMD", "Dram"]
+        },
+        {
+          "answer": "Azerbaijani Manat",
+          "tier": "deepcut",
+          "aliases": ["AZN", "Manat"]
+        },
+        {
+          "answer": "Kazakhstani Tenge",
+          "tier": "deepcut",
+          "aliases": ["KZT", "Tenge"]
+        },
+        {
+          "answer": "Uzbekistani Som",
+          "tier": "deepcut",
+          "aliases": ["UZS", "Som"]
+        },
+        {
+          "answer": "Kyrgyzstani Som",
+          "tier": "deepcut",
+          "aliases": ["KGS"]
+        },
+        {
+          "answer": "Tajikistani Somoni",
+          "tier": "deepcut",
+          "aliases": ["TJS", "Somoni"]
+        },
+        {
+          "answer": "Turkmenistani Manat",
+          "tier": "deepcut",
+          "aliases": ["TMT"]
+        },
+        {
+          "answer": "Mongolian Tögrög",
+          "tier": "deepcut",
+          "aliases": ["MNT", "Tugrik", "Togrog"]
+        },
+        {
+          "answer": "Bangladeshi Taka",
+          "tier": "deepcut",
+          "aliases": ["BDT", "Taka"]
+        },
+        {
+          "answer": "Sri Lankan Rupee",
+          "tier": "deepcut",
+          "aliases": ["LKR"]
+        },
+        {
+          "answer": "Nepalese Rupee",
+          "tier": "deepcut",
+          "aliases": ["NPR"]
+        },
+        {
+          "answer": "Myanmar Kyat",
+          "tier": "deepcut",
+          "aliases": ["MMK", "Kyat", "Burmese Kyat"]
+        },
+        {
+          "answer": "Cambodian Riel",
+          "tier": "deepcut",
+          "aliases": ["KHR", "Riel"]
+        },
+        {
+          "answer": "Lao Kip",
+          "tier": "deepcut",
+          "aliases": ["LAK", "Kip"]
+        },
+        {
+          "answer": "Brunei Dollar",
+          "tier": "deepcut",
+          "aliases": ["BND"]
+        },
+        {
+          "answer": "Ghanaian Cedi",
+          "tier": "deepcut",
+          "aliases": ["GHS", "Cedi"]
+        },
+        {
+          "answer": "Ethiopian Birr",
+          "tier": "deepcut",
+          "aliases": ["ETB", "Birr"]
+        },
+        {
+          "answer": "Tanzanian Shilling",
+          "tier": "deepcut",
+          "aliases": ["TZS"]
+        },
+        {
+          "answer": "Ugandan Shilling",
+          "tier": "deepcut",
+          "aliases": ["UGX"]
+        },
+        {
+          "answer": "Zambian Kwacha",
+          "tier": "deepcut",
+          "aliases": ["ZMW", "Kwacha"]
+        },
+        {
+          "answer": "Botswana Pula",
+          "tier": "deepcut",
+          "aliases": ["BWP", "Pula"],
+          "quip": "Its name translates to 'rain' in Setswana, honoring what is most precious in the Kalahari."
+        },
+        {
+          "answer": "Mozambican Metical",
+          "tier": "deepcut",
+          "aliases": ["MZN", "Metical"]
+        },
+        {
+          "answer": "Angolan Kwanza",
+          "tier": "deepcut",
+          "aliases": ["AOA", "Kwanza"]
+        },
+        {
+          "answer": "West African CFA Franc",
+          "tier": "deepcut",
+          "aliases": ["XOF", "CFA Franc"]
+        },
+        {
+          "answer": "Central African CFA Franc",
+          "tier": "deepcut",
+          "aliases": ["XAF"]
+        },
+        {
+          "answer": "Tunisian Dinar",
+          "tier": "deepcut",
+          "aliases": ["TND"]
+        },
+        {
+          "answer": "Algerian Dinar",
+          "tier": "deepcut",
+          "aliases": ["DZD"]
+        },
+        {
+          "answer": "Iraqi Dinar",
+          "tier": "deepcut",
+          "aliases": ["IQD"]
+        },
+        {
+          "answer": "Lebanese Pound",
+          "tier": "deepcut",
+          "aliases": ["LBP"]
+        },
+        {
+          "answer": "Venezuelan Bolívar",
+          "tier": "deepcut",
+          "aliases": ["VES", "Bolivar"]
+        },
+        {
+          "answer": "Bolivian Boliviano",
+          "tier": "deepcut",
+          "aliases": ["BOB", "Boliviano"]
+        },
+        {
+          "answer": "Paraguayan Guaraní",
+          "tier": "deepcut",
+          "aliases": ["PYG", "Guarani"]
+        },
+        {
+          "answer": "Uruguayan Peso",
+          "tier": "deepcut",
+          "aliases": ["UYU"]
+        },
+        {
+          "answer": "Costa Rican Colón",
+          "tier": "deepcut",
+          "aliases": ["CRC", "Colon"]
+        },
+        {
+          "answer": "Guatemalan Quetzal",
+          "tier": "deepcut",
+          "aliases": ["GTQ", "Quetzal"],
+          "quip": "Named for the iridescent cloud-forest bird whose long green tail feathers the ancient Maya used as currency."
+        },
+        {
+          "answer": "Honduran Lempira",
+          "tier": "deepcut",
+          "aliases": ["HNL", "Lempira"]
+        },
+        {
+          "answer": "Nicaraguan Córdoba",
+          "tier": "deepcut",
+          "aliases": ["NIO", "Cordoba"]
+        },
+        {
+          "answer": "Jamaican Dollar",
+          "tier": "deepcut",
+          "aliases": ["JMD"]
+        },
+        {
+          "answer": "East Caribbean Dollar",
+          "tier": "deepcut",
+          "aliases": ["XCD"]
+        },
+        {
+          "answer": "Fijian Dollar",
+          "tier": "deepcut",
+          "aliases": ["FJD"]
+        },
+        {
+          "answer": "Papua New Guinean Kina",
+          "tier": "deepcut",
+          "aliases": ["PGK", "Kina"]
+        },
+        {
+          "answer": "Samoan Tālā",
+          "tier": "deepcut",
+          "aliases": ["WST", "Tala"]
+        },
+        {
+          "answer": "Tongan Paʻanga",
+          "tier": "deepcut",
+          "aliases": ["TOP", "Paanga"]
+        },
+        {
+          "answer": "Afghan Afghani",
+          "tier": "deepcut",
+          "aliases": ["AFN", "Afghani"]
+        },
+        {
+          "answer": "Maldivian Rufiyaa",
+          "tier": "deepcut",
+          "aliases": ["MVR", "Rufiyaa"]
+        },
+        {
+          "answer": "Malagasy Ariary",
+          "tier": "deepcut",
+          "aliases": ["MGA", "Ariary"],
+          "quip": "One of only two non-decimal currencies still in circulation, dividing into five iraimbilanja rather than a hundred cents."
+        },
+        {
+          "answer": "Mauritanian Ouguiya",
+          "tier": "krillion",
+          "aliases": ["MRU", "Ouguiya"],
+          "quip": "Alongside Madagascar's ariary, Mauritania's ouguiya is one of only two non-decimal currencies left on Earth, splitting into five khoums."
+        },
+        {
+          "answer": "Bhutanese Ngultrum",
+          "tier": "krillion",
+          "aliases": ["BTN", "Ngultrum"],
+          "quip": "Literally meaning 'silver coin' in Dzongkha, the ngultrum has been pegged one-to-one with the Indian rupee since 1974."
+        }
+      ]
+    },
+    {
+      "text": "Name a U.S. state that touches an ocean or the Gulf of Mexico",
+      "answers": [
+        {
+          "answer": "California",
+          "tier": "plankton"
+        },
+        {
+          "answer": "Florida",
+          "tier": "plankton"
+        },
+        {
+          "answer": "Texas",
+          "tier": "plankton"
+        },
+        {
+          "answer": "New York",
+          "tier": "plankton"
+        },
+        {
+          "answer": "Hawaii",
+          "tier": "tooclever",
+          "aliases": ["Hawaiʻi"],
+          "quip": "Surrounded completely by the Pacific, Hawaii is the only U.S. state with no inland borders at all."
+        },
+        {
+          "answer": "Alaska",
+          "tier": "tooclever",
+          "quip": "Alaska has more coastline than the other 49 states combined, fronting both the Pacific and Arctic oceans."
+        },
+        {
+          "answer": "Maine",
+          "tier": "schooler"
+        },
+        {
+          "answer": "Massachusetts",
+          "tier": "schooler"
+        },
+        {
+          "answer": "New Jersey",
+          "tier": "schooler"
+        },
+        {
+          "answer": "North Carolina",
+          "tier": "schooler"
+        },
+        {
+          "answer": "South Carolina",
+          "tier": "schooler"
+        },
+        {
+          "answer": "Virginia",
+          "tier": "schooler"
+        },
+        {
+          "answer": "Washington",
+          "tier": "schooler",
+          "aliases": ["Washington State"]
+        },
+        {
+          "answer": "Oregon",
+          "tier": "schooler"
+        },
+        {
+          "answer": "Georgia",
+          "tier": "rare"
+        },
+        {
+          "answer": "Maryland",
+          "tier": "rare"
+        },
+        {
+          "answer": "Louisiana",
+          "tier": "rare"
+        },
+        {
+          "answer": "Rhode Island",
+          "tier": "rare"
+        },
+        {
+          "answer": "Delaware",
+          "tier": "rare"
+        },
+        {
+          "answer": "Alabama",
+          "tier": "deepcut",
+          "quip": "Alabama meets the Gulf of Mexico along a compact 53-mile stretch anchored by Mobile Bay and Dauphin Island."
+        },
+        {
+          "answer": "Mississippi",
+          "tier": "deepcut",
+          "quip": "Mississippi's 44-mile Gulf coast sits sheltered behind a line of barrier islands along the Mississippi Sound."
+        },
+        {
+          "answer": "Connecticut",
+          "tier": "deepcut",
+          "quip": "Connecticut never faces open Atlantic surf, touching the ocean strictly through Long Island Sound."
+        },
+        {
+          "answer": "New Hampshire",
+          "tier": "krillion",
+          "quip": "With roughly 13 miles of general shoreline, New Hampshire has the shortest oceanfront of any coastal U.S. state."
+        }
+      ]
+    },
+    {
+      "text": "Name a famous bridge",
+      "answers": [
+        {
+          "answer": "Golden Gate Bridge",
+          "tier": "plankton",
+          "aliases": ["Golden Gate"]
+        },
+        {
+          "answer": "Brooklyn Bridge",
+          "tier": "plankton"
+        },
+        {
+          "answer": "Tower Bridge",
+          "tier": "plankton"
+        },
+        {
+          "answer": "London Bridge",
+          "tier": "plankton",
+          "quip": "Routinely confused with neighboring Tower Bridge; the 1831 London Bridge was dismantled and rebuilt in Lake Havasu City, Arizona."
+        },
+        {
+          "answer": "Sydney Harbour Bridge",
+          "tier": "plankton",
+          "aliases": ["Sydney Harbor Bridge"]
+        },
+        {
+          "answer": "Ponte Vecchio",
+          "tier": "plankton"
+        },
+        {
+          "answer": "Øresund Bridge",
+          "tier": "tooclever",
+          "aliases": ["Oresund Bridge"],
+          "quip": "Halfway between Sweden and Denmark, this bridge gives up on being a bridge and dives into an underwater tunnel to clear Copenhagen Airport's flight path."
+        },
+        {
+          "answer": "George Washington Bridge",
+          "tier": "schooler",
+          "aliases": ["GWB"]
+        },
+        {
+          "answer": "San Francisco–Oakland Bay Bridge",
+          "tier": "schooler",
+          "aliases": ["Bay Bridge", "Oakland Bay Bridge"]
+        },
+        {
+          "answer": "Verrazzano-Narrows Bridge",
+          "tier": "schooler",
+          "aliases": ["Verrazano Bridge", "Verrazzano Bridge"]
+        },
+        {
+          "answer": "Mackinac Bridge",
+          "tier": "schooler",
+          "aliases": ["Mighty Mac"]
+        },
+        {
+          "answer": "Chesapeake Bay Bridge",
+          "tier": "schooler",
+          "aliases": ["Chesapeake Bay Bridge-Tunnel"]
+        },
+        {
+          "answer": "Bridge of Sighs",
+          "tier": "schooler"
+        },
+        {
+          "answer": "Rialto Bridge",
+          "tier": "schooler",
+          "aliases": ["Ponte di Rialto"]
+        },
+        {
+          "answer": "Pont Neuf",
+          "tier": "schooler"
+        },
+        {
+          "answer": "Charles Bridge",
+          "tier": "schooler"
+        },
+        {
+          "answer": "Millau Viaduct",
+          "tier": "schooler",
+          "quip": "Soaring 343 metres above southern France's Tarn gorge, its tallest mast rises higher than the Eiffel Tower."
+        },
+        {
+          "answer": "Akashi Kaikyo Bridge",
+          "tier": "schooler",
+          "aliases": ["Pearl Bridge"]
+        },
+        {
+          "answer": "Bosphorus Bridge",
+          "tier": "schooler",
+          "aliases": ["15 July Martyrs Bridge", "Bosporus Bridge"]
+        },
+        {
+          "answer": "Manhattan Bridge",
+          "tier": "schooler"
+        },
+        {
+          "answer": "Williamsburg Bridge",
+          "tier": "schooler"
+        },
+        {
+          "answer": "Westminster Bridge",
+          "tier": "schooler"
+        },
+        {
+          "answer": "Pont du Gard",
+          "tier": "schooler"
+        },
+        {
+          "answer": "Forth Bridge",
+          "tier": "rare",
+          "aliases": ["Firth of Forth Bridge", "Forth Rail Bridge"]
+        },
+        {
+          "answer": "Clifton Suspension Bridge",
+          "tier": "rare"
+        },
+        {
+          "answer": "Humber Bridge",
+          "tier": "rare"
+        },
+        {
+          "answer": "Millennium Bridge",
+          "tier": "rare"
+        },
+        {
+          "answer": "Pont Alexandre III",
+          "tier": "rare"
+        },
+        {
+          "answer": "Pont d'Avignon",
+          "tier": "rare",
+          "aliases": ["Pont Saint-Bénézet"]
+        },
+        {
+          "answer": "Kapellbrücke",
+          "tier": "rare",
+          "aliases": ["Chapel Bridge"]
+        },
+        {
+          "answer": "Széchenyi Chain Bridge",
+          "tier": "rare",
+          "aliases": ["Chain Bridge"]
+        },
+        {
+          "answer": "Stari Most",
+          "tier": "rare",
+          "aliases": ["Mostar Bridge"]
+        },
+        {
+          "answer": "Vasco da Gama Bridge",
+          "tier": "rare"
+        },
+        {
+          "answer": "25 de Abril Bridge",
+          "tier": "rare",
+          "aliases": ["Ponte 25 de Abril"]
+        },
+        {
+          "answer": "Great Belt Bridge",
+          "tier": "rare",
+          "aliases": ["Storebælt Bridge", "Storebaelt Bridge"]
+        },
+        {
+          "answer": "Erasmus Bridge",
+          "tier": "rare",
+          "aliases": ["Erasmusbrug"]
+        },
+        {
+          "answer": "Confederation Bridge",
+          "tier": "rare"
+        },
+        {
+          "answer": "Lions Gate Bridge",
+          "tier": "rare"
+        },
+        {
+          "answer": "Ambassador Bridge",
+          "tier": "rare"
+        },
+        {
+          "answer": "Sunshine Skyway Bridge",
+          "tier": "rare",
+          "aliases": ["Sunshine Skyway"]
+        },
+        {
+          "answer": "Seven Mile Bridge",
+          "tier": "rare"
+        },
+        {
+          "answer": "Tacoma Narrows Bridge",
+          "tier": "rare",
+          "aliases": ["Galloping Gertie"]
+        },
+        {
+          "answer": "Royal Gorge Bridge",
+          "tier": "rare"
+        },
+        {
+          "answer": "New River Gorge Bridge",
+          "tier": "rare"
+        },
+        {
+          "answer": "Lake Pontchartrain Causeway",
+          "tier": "rare",
+          "quip": "Running nearly 38 kilometres straight across Louisiana's Lake Pontchartrain, it is the longest continuous bridge over water on Earth."
+        },
+        {
+          "answer": "Bixby Creek Bridge",
+          "tier": "rare",
+          "aliases": ["Bixby Bridge"]
+        },
+        {
+          "answer": "Coronado Bridge",
+          "tier": "rare",
+          "aliases": ["San Diego–Coronado Bridge"]
+        },
+        {
+          "answer": "Ponte Sant'Angelo",
+          "tier": "rare"
+        },
+        {
+          "answer": "Danyang–Kunshan Grand Bridge",
+          "tier": "deepcut",
+          "quip": "Carrying China's Beijing–Shanghai high-speed rail for 164.8 kilometres, it is the longest bridge of any kind in the world."
+        },
+        {
+          "answer": "Hong Kong–Zhuhai–Macau Bridge",
+          "tier": "deepcut",
+          "aliases": ["HZMB"]
+        },
+        {
+          "answer": "Beipanjiang Bridge",
+          "tier": "deepcut",
+          "aliases": ["Duge Bridge"]
+        },
+        {
+          "answer": "Zhangjiajie Glass Bridge",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Banpo Bridge",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Howrah Bridge",
+          "tier": "deepcut",
+          "aliases": ["Rabindra Setu"]
+        },
+        {
+          "answer": "Bandra–Worli Sea Link",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Chenab Rail Bridge",
+          "tier": "deepcut",
+          "aliases": ["Chenab Bridge"],
+          "quip": "Arching 359 metres above the Chenab River in Jammu and Kashmir, it is the world's highest railway bridge."
+        },
+        {
+          "answer": "Auckland Harbour Bridge",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Story Bridge",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Glenfinnan Viaduct",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Pontcysyllte Aqueduct",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Puente Nuevo",
+          "tier": "deepcut",
+          "aliases": ["Ronda Bridge"]
+        },
+        {
+          "answer": "Alcántara Bridge",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Hohenzollern Bridge",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Göltzsch Viaduct",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Rakotzbrücke",
+          "tier": "deepcut",
+          "aliases": ["Devil's Bridge"]
+        },
+        {
+          "answer": "Hardanger Bridge",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Russky Bridge",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Rio–Antirrio Bridge",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Kintai Bridge",
+          "tier": "deepcut",
+          "aliases": ["Kintaikyo"]
+        },
+        {
+          "answer": "Seto Ohashi",
+          "tier": "deepcut",
+          "aliases": ["Great Seto Bridge"]
+        },
+        {
+          "answer": "Mike O'Callaghan–Pat Tillman Memorial Bridge",
+          "tier": "deepcut",
+          "aliases": ["Hoover Dam Bypass"]
+        },
+        {
+          "answer": "Astoria–Megler Bridge",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Zakim Bridge",
+          "tier": "deepcut",
+          "aliases": ["Leonard P. Zakim Bunker Hill Memorial Bridge"]
+        },
+        {
+          "answer": "Mario M. Cuomo Bridge",
+          "tier": "deepcut",
+          "aliases": ["Tappan Zee Bridge"]
+        },
+        {
+          "answer": "Benjamin Franklin Bridge",
+          "tier": "deepcut",
+          "aliases": ["Ben Franklin Bridge"]
+        },
+        {
+          "answer": "Delaware Memorial Bridge",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Khaju Bridge",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Zhaozhou Bridge",
+          "tier": "deepcut",
+          "aliases": ["Anji Bridge"],
+          "quip": "Completed around 605 CE in China's Hebei province, this stone arch is the oldest standing open-spandrel bridge on Earth."
+        },
+        {
+          "answer": "1915 Çanakkale Bridge",
+          "tier": "krillion",
+          "aliases": ["Canakkale Bridge", "Dardanelles Bridge"],
+          "quip": "Crossing Turkey's Dardanelles with a 2,023-metre main span, it overtook Japan's Akashi Kaikyo in 2022 as the world's longest suspension bridge."
+        },
+        {
+          "answer": "Iron Bridge",
+          "tier": "krillion",
+          "aliases": ["The Iron Bridge"],
+          "quip": "Cast across England's River Severn in 1779, this modest Shropshire arch was the first major bridge in the world made of cast iron."
+        }
+      ]
+    },
+    {
+      "text": "Name a body of water that is a sea, strait, or gulf",
+      "answers": [
+        {
+          "answer": "Mediterranean Sea",
+          "tier": "plankton",
+          "aliases": ["Mediterranean"]
+        },
+        {
+          "answer": "Red Sea",
+          "tier": "plankton"
+        },
+        {
+          "answer": "Black Sea",
+          "tier": "plankton"
+        },
+        {
+          "answer": "Caribbean Sea",
+          "tier": "plankton",
+          "aliases": ["Caribbean"]
+        },
+        {
+          "answer": "Gulf of Mexico",
+          "tier": "plankton"
+        },
+        {
+          "answer": "Dead Sea",
+          "tier": "plankton"
+        },
+        {
+          "answer": "Bering Strait",
+          "tier": "plankton"
+        },
+        {
+          "answer": "Sargasso Sea",
+          "tier": "tooclever",
+          "quip": "Named for its floating mats of seaweed, the Sargasso is the only sea on Earth bounded entirely by ocean currents rather than land."
+        },
+        {
+          "answer": "Caspian Sea",
+          "tier": "tooclever",
+          "aliases": ["Caspian"],
+          "quip": "Despite its name, the Caspian is geographically the world's largest inland lake, cut off completely from the global ocean."
+        },
+        {
+          "answer": "North Sea",
+          "tier": "schooler"
+        },
+        {
+          "answer": "Baltic Sea",
+          "tier": "schooler"
+        },
+        {
+          "answer": "Adriatic Sea",
+          "tier": "schooler",
+          "aliases": ["Adriatic"]
+        },
+        {
+          "answer": "Aegean Sea",
+          "tier": "schooler",
+          "aliases": ["Aegean"]
+        },
+        {
+          "answer": "Arabian Sea",
+          "tier": "schooler"
+        },
+        {
+          "answer": "South China Sea",
+          "tier": "schooler"
+        },
+        {
+          "answer": "East China Sea",
+          "tier": "schooler"
+        },
+        {
+          "answer": "Sea of Japan",
+          "tier": "schooler",
+          "aliases": ["East Sea"]
+        },
+        {
+          "answer": "Coral Sea",
+          "tier": "schooler"
+        },
+        {
+          "answer": "Tasman Sea",
+          "tier": "schooler"
+        },
+        {
+          "answer": "Persian Gulf",
+          "tier": "schooler",
+          "aliases": ["Arabian Gulf"]
+        },
+        {
+          "answer": "Gulf of California",
+          "tier": "schooler",
+          "aliases": ["Sea of Cortez"]
+        },
+        {
+          "answer": "Gulf of Alaska",
+          "tier": "schooler"
+        },
+        {
+          "answer": "Strait of Gibraltar",
+          "tier": "schooler",
+          "aliases": ["Gibraltar Strait"]
+        },
+        {
+          "answer": "Strait of Hormuz",
+          "tier": "schooler",
+          "aliases": ["Hormuz Strait"]
+        },
+        {
+          "answer": "Strait of Malacca",
+          "tier": "schooler",
+          "aliases": ["Malacca Strait"]
+        },
+        {
+          "answer": "Bosphorus",
+          "tier": "schooler",
+          "aliases": ["Bosporus", "Bosphorus Strait", "Strait of Istanbul"]
+        },
+        {
+          "answer": "Dardanelles",
+          "tier": "schooler",
+          "aliases": ["Hellespont", "Strait of Gallipoli"]
+        },
+        {
+          "answer": "Bering Sea",
+          "tier": "schooler"
+        },
+        {
+          "answer": "Tyrrhenian Sea",
+          "tier": "rare"
+        },
+        {
+          "answer": "Ionian Sea",
+          "tier": "rare"
+        },
+        {
+          "answer": "Ligurian Sea",
+          "tier": "rare"
+        },
+        {
+          "answer": "Sea of Azov",
+          "tier": "rare",
+          "quip": "Averaging just seven metres deep, the Sea of Azov is the shallowest sea in the world."
+        },
+        {
+          "answer": "Sea of Marmara",
+          "tier": "rare"
+        },
+        {
+          "answer": "Irish Sea",
+          "tier": "schooler"
+        },
+        {
+          "answer": "Celtic Sea",
+          "tier": "rare"
+        },
+        {
+          "answer": "Norwegian Sea",
+          "tier": "rare"
+        },
+        {
+          "answer": "Barents Sea",
+          "tier": "rare"
+        },
+        {
+          "answer": "White Sea",
+          "tier": "rare"
+        },
+        {
+          "answer": "Kara Sea",
+          "tier": "rare"
+        },
+        {
+          "answer": "Yellow Sea",
+          "tier": "schooler"
+        },
+        {
+          "answer": "Philippine Sea",
+          "tier": "rare"
+        },
+        {
+          "answer": "Andaman Sea",
+          "tier": "rare"
+        },
+        {
+          "answer": "Java Sea",
+          "tier": "rare"
+        },
+        {
+          "answer": "Arafura Sea",
+          "tier": "rare"
+        },
+        {
+          "answer": "Timor Sea",
+          "tier": "rare"
+        },
+        {
+          "answer": "Weddell Sea",
+          "tier": "rare"
+        },
+        {
+          "answer": "Ross Sea",
+          "tier": "rare"
+        },
+        {
+          "answer": "Beaufort Sea",
+          "tier": "rare"
+        },
+        {
+          "answer": "Chukchi Sea",
+          "tier": "rare"
+        },
+        {
+          "answer": "Labrador Sea",
+          "tier": "rare"
+        },
+        {
+          "answer": "Gulf of Aden",
+          "tier": "schooler"
+        },
+        {
+          "answer": "Gulf of Oman",
+          "tier": "rare"
+        },
+        {
+          "answer": "Gulf of Thailand",
+          "tier": "rare",
+          "aliases": ["Gulf of Siam"]
+        },
+        {
+          "answer": "Gulf of Guinea",
+          "tier": "rare"
+        },
+        {
+          "answer": "Gulf of Suez",
+          "tier": "rare"
+        },
+        {
+          "answer": "Gulf of Aqaba",
+          "tier": "rare"
+        },
+        {
+          "answer": "Gulf of St. Lawrence",
+          "tier": "rare",
+          "aliases": ["Gulf of Saint Lawrence"]
+        },
+        {
+          "answer": "Gulf of Tonkin",
+          "tier": "rare"
+        },
+        {
+          "answer": "Strait of Magellan",
+          "tier": "schooler"
+        },
+        {
+          "answer": "Strait of Dover",
+          "tier": "schooler"
+        },
+        {
+          "answer": "Strait of Messina",
+          "tier": "rare"
+        },
+        {
+          "answer": "Taiwan Strait",
+          "tier": "rare",
+          "aliases": ["Formosa Strait"]
+        },
+        {
+          "answer": "Korea Strait",
+          "tier": "rare"
+        },
+        {
+          "answer": "Bass Strait",
+          "tier": "rare"
+        },
+        {
+          "answer": "Cook Strait",
+          "tier": "rare"
+        },
+        {
+          "answer": "Torres Strait",
+          "tier": "rare"
+        },
+        {
+          "answer": "Straits of Florida",
+          "tier": "rare",
+          "aliases": ["Florida Straits", "Florida Strait"]
+        },
+        {
+          "answer": "Strait of Juan de Fuca",
+          "tier": "rare"
+        },
+        {
+          "answer": "Sea of Okhotsk",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Laptev Sea",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "East Siberian Sea",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Greenland Sea",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Irminger Sea",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Lincoln Sea",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Scotia Sea",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Amundsen Sea",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Bellingshausen Sea",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Sulu Sea",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Celebes Sea",
+          "tier": "deepcut",
+          "aliases": ["Sulawesi Sea"]
+        },
+        {
+          "answer": "Banda Sea",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Flores Sea",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Molucca Sea",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Bismarck Sea",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Solomon Sea",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Alboran Sea",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Balearic Sea",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Levantine Sea",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Aral Sea",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Sea of Galilee",
+          "tier": "deepcut",
+          "aliases": ["Lake Tiberias", "Kinneret"]
+        },
+        {
+          "answer": "Salton Sea",
+          "tier": "deepcut",
+          "quip": "California's largest lake was created by accident in 1905 when an irrigation canal breached and flooded a desert basin for two years."
+        },
+        {
+          "answer": "Gulf of Bothnia",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Gulf of Finland",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Gulf of Riga",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Gulf of Carpentaria",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Gulf of Maine",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Gulf of Panama",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Gulf of Sidra",
+          "tier": "deepcut",
+          "aliases": ["Gulf of Sirte"]
+        },
+        {
+          "answer": "Gulf of Mannar",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Gulf of Khambhat",
+          "tier": "deepcut",
+          "aliases": ["Gulf of Cambay"]
+        },
+        {
+          "answer": "Gulf of Kutch",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Gulf of Fonseca",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Gulf of Paria",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Gulf of Venezuela",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Strait of Bonifacio",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Strait of Otranto",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Kerch Strait",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Strait of Tartary",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Tsugaru Strait",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Sunda Strait",
+          "tier": "deepcut",
+          "quip": "Separating Java and Sumatra, this narrow waterway is where Krakatoa erupted catastrophically in 1883."
+        },
+        {
+          "answer": "Lombok Strait",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Makassar Strait",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Palk Strait",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Luzon Strait",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Davis Strait",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Denmark Strait",
+          "tier": "deepcut",
+          "quip": "Beneath its icy surface between Iceland and Greenland plunges the Denmark Strait cataract, Earth's tallest underwater waterfall."
+        },
+        {
+          "answer": "Nares Strait",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Hudson Strait",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Strait of Georgia",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Straits of Mackinac",
+          "tier": "deepcut",
+          "aliases": ["Strait of Mackinac"]
+        },
+        {
+          "answer": "Skagerrak",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Kattegat",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Øresund",
+          "tier": "deepcut",
+          "aliases": ["Oresund", "The Sound"]
+        },
+        {
+          "answer": "Golden Gate",
+          "tier": "deepcut",
+          "aliases": ["Golden Gate Strait"]
+        },
+        {
+          "answer": "Bab-el-Mandeb",
+          "tier": "krillion",
+          "aliases": ["Bab al-Mandab", "Strait of Mandeb"],
+          "quip": "Translated from Arabic as the 'Gate of Grief,' this narrow strait links the Red Sea to the Gulf of Aden."
+        },
+        {
+          "answer": "Wadden Sea",
+          "tier": "krillion",
+          "quip": "Stretching from the Netherlands to Denmark, the Wadden Sea is the world's largest unbroken system of intertidal sand and mud flats."
+        }
+      ]
+    },
+    {
+      "text": "Name a national park",
+      "answers": [
+        {
+          "answer": "Yellowstone National Park",
+          "tier": "plankton",
+          "aliases": ["Yellowstone"]
+        },
+        {
+          "answer": "Yosemite National Park",
+          "tier": "plankton",
+          "aliases": ["Yosemite"]
+        },
+        {
+          "answer": "Grand Canyon National Park",
+          "tier": "plankton",
+          "aliases": ["Grand Canyon"]
+        },
+        {
+          "answer": "Zion National Park",
+          "tier": "plankton",
+          "aliases": ["Zion"]
+        },
+        {
+          "answer": "Great Smoky Mountains National Park",
+          "tier": "plankton",
+          "aliases": ["Great Smoky Mountains", "Smoky Mountains"]
+        },
+        {
+          "answer": "Glacier National Park",
+          "tier": "plankton",
+          "aliases": ["Glacier"]
+        },
+        {
+          "answer": "Everglades National Park",
+          "tier": "plankton",
+          "aliases": ["Everglades"]
+        },
+        {
+          "answer": "Gateway Arch National Park",
+          "tier": "tooclever",
+          "aliases": ["Gateway Arch"],
+          "quip": "Covering just 91 acres in downtown St. Louis, it is the smallest U.S. national park and the only one built around a monument."
+        },
+        {
+          "answer": "Hot Springs National Park",
+          "tier": "tooclever",
+          "aliases": ["Hot Springs"],
+          "quip": "Protected as a federal reservation in 1832—forty years before Yellowstone—Hot Springs wraps right around a row of bathhouses on Main Street."
+        },
+        {
+          "answer": "Acadia National Park",
+          "tier": "schooler",
+          "aliases": ["Acadia"]
+        },
+        {
+          "answer": "Arches National Park",
+          "tier": "schooler",
+          "aliases": ["Arches"]
+        },
+        {
+          "answer": "Bryce Canyon National Park",
+          "tier": "schooler",
+          "aliases": ["Bryce Canyon"]
+        },
+        {
+          "answer": "Grand Teton National Park",
+          "tier": "schooler",
+          "aliases": ["Grand Teton"]
+        },
+        {
+          "answer": "Rocky Mountain National Park",
+          "tier": "schooler",
+          "aliases": ["Rocky Mountain"]
+        },
+        {
+          "answer": "Joshua Tree National Park",
+          "tier": "schooler",
+          "aliases": ["Joshua Tree"]
+        },
+        {
+          "answer": "Death Valley National Park",
+          "tier": "schooler",
+          "aliases": ["Death Valley"]
+        },
+        {
+          "answer": "Sequoia National Park",
+          "tier": "schooler",
+          "aliases": ["Sequoia"]
+        },
+        {
+          "answer": "Redwood National Park",
+          "tier": "schooler",
+          "aliases": ["Redwood", "Redwood National and State Parks"]
+        },
+        {
+          "answer": "Olympic National Park",
+          "tier": "schooler",
+          "aliases": ["Olympic"]
+        },
+        {
+          "answer": "Mount Rainier National Park",
+          "tier": "schooler",
+          "aliases": ["Mount Rainier", "Mt. Rainier"]
+        },
+        {
+          "answer": "Denali National Park",
+          "tier": "schooler",
+          "aliases": ["Denali"]
+        },
+        {
+          "answer": "Shenandoah National Park",
+          "tier": "schooler",
+          "aliases": ["Shenandoah"]
+        },
+        {
+          "answer": "Badlands National Park",
+          "tier": "schooler",
+          "aliases": ["Badlands"]
+        },
+        {
+          "answer": "Crater Lake National Park",
+          "tier": "schooler",
+          "aliases": ["Crater Lake"]
+        },
+        {
+          "answer": "Banff National Park",
+          "tier": "schooler",
+          "aliases": ["Banff"]
+        },
+        {
+          "answer": "Serengeti National Park",
+          "tier": "schooler",
+          "aliases": ["Serengeti"]
+        },
+        {
+          "answer": "Kruger National Park",
+          "tier": "schooler",
+          "aliases": ["Kruger"]
+        },
+        {
+          "answer": "Big Bend National Park",
+          "tier": "rare",
+          "aliases": ["Big Bend"]
+        },
+        {
+          "answer": "Canyonlands National Park",
+          "tier": "rare",
+          "aliases": ["Canyonlands"]
+        },
+        {
+          "answer": "Capitol Reef National Park",
+          "tier": "rare",
+          "aliases": ["Capitol Reef"]
+        },
+        {
+          "answer": "Carlsbad Caverns National Park",
+          "tier": "rare",
+          "aliases": ["Carlsbad Caverns"]
+        },
+        {
+          "answer": "Mammoth Cave National Park",
+          "tier": "rare",
+          "aliases": ["Mammoth Cave"]
+        },
+        {
+          "answer": "Mesa Verde National Park",
+          "tier": "rare",
+          "aliases": ["Mesa Verde"]
+        },
+        {
+          "answer": "Hawaiʻi Volcanoes National Park",
+          "tier": "rare",
+          "aliases": ["Hawaii Volcanoes", "Hawaii Volcanoes National Park"]
+        },
+        {
+          "answer": "Haleakalā National Park",
+          "tier": "rare",
+          "aliases": ["Haleakala"]
+        },
+        {
+          "answer": "Kings Canyon National Park",
+          "tier": "rare",
+          "aliases": ["Kings Canyon"]
+        },
+        {
+          "answer": "Petrified Forest National Park",
+          "tier": "rare",
+          "aliases": ["Petrified Forest"]
+        },
+        {
+          "answer": "Saguaro National Park",
+          "tier": "rare",
+          "aliases": ["Saguaro"]
+        },
+        {
+          "answer": "White Sands National Park",
+          "tier": "rare",
+          "aliases": ["White Sands"]
+        },
+        {
+          "answer": "Great Sand Dunes National Park",
+          "tier": "rare",
+          "aliases": ["Great Sand Dunes"]
+        },
+        {
+          "answer": "Cuyahoga Valley National Park",
+          "tier": "rare",
+          "aliases": ["Cuyahoga Valley"]
+        },
+        {
+          "answer": "Indiana Dunes National Park",
+          "tier": "rare",
+          "aliases": ["Indiana Dunes"]
+        },
+        {
+          "answer": "New River Gorge National Park",
+          "tier": "rare",
+          "aliases": ["New River Gorge"]
+        },
+        {
+          "answer": "Channel Islands National Park",
+          "tier": "rare",
+          "aliases": ["Channel Islands"]
+        },
+        {
+          "answer": "Glacier Bay National Park",
+          "tier": "rare",
+          "aliases": ["Glacier Bay"]
+        },
+        {
+          "answer": "Kenai Fjords National Park",
+          "tier": "rare",
+          "aliases": ["Kenai Fjords"]
+        },
+        {
+          "answer": "North Cascades National Park",
+          "tier": "rare",
+          "aliases": ["North Cascades"]
+        },
+        {
+          "answer": "Lassen Volcanic National Park",
+          "tier": "rare",
+          "aliases": ["Lassen Volcanic", "Lassen"]
+        },
+        {
+          "answer": "Jasper National Park",
+          "tier": "rare",
+          "aliases": ["Jasper"]
+        },
+        {
+          "answer": "Galápagos National Park",
+          "tier": "rare",
+          "aliases": ["Galapagos"]
+        },
+        {
+          "answer": "Torres del Paine National Park",
+          "tier": "rare",
+          "aliases": ["Torres del Paine"]
+        },
+        {
+          "answer": "Iguazú National Park",
+          "tier": "rare",
+          "aliases": ["Iguazu", "Iguacu National Park"]
+        },
+        {
+          "answer": "Lake District National Park",
+          "tier": "rare",
+          "aliases": ["Lake District"]
+        },
+        {
+          "answer": "Plitvice Lakes National Park",
+          "tier": "rare",
+          "aliases": ["Plitvice Lakes", "Plitvice"],
+          "quip": "Sixteen terraced turquoise lakes cascade into one another across natural travertine dams in central Croatia."
+        },
+        {
+          "answer": "Kilimanjaro National Park",
+          "tier": "rare",
+          "aliases": ["Mount Kilimanjaro National Park"]
+        },
+        {
+          "answer": "Fiordland National Park",
+          "tier": "rare",
+          "aliases": ["Fiordland"]
+        },
+        {
+          "answer": "Uluru-Kata Tjuta National Park",
+          "tier": "rare",
+          "aliases": ["Uluru", "Ayers Rock"]
+        },
+        {
+          "answer": "Kakadu National Park",
+          "tier": "rare",
+          "aliases": ["Kakadu"]
+        },
+        {
+          "answer": "Biscayne National Park",
+          "tier": "deepcut",
+          "aliases": ["Biscayne"]
+        },
+        {
+          "answer": "Black Canyon of the Gunnison National Park",
+          "tier": "deepcut",
+          "aliases": ["Black Canyon of the Gunnison", "Black Canyon"]
+        },
+        {
+          "answer": "Congaree National Park",
+          "tier": "deepcut",
+          "aliases": ["Congaree"]
+        },
+        {
+          "answer": "Dry Tortugas National Park",
+          "tier": "deepcut",
+          "aliases": ["Dry Tortugas"],
+          "quip": "Ninety-nine percent open water seventy miles west of Key West, it is reachable only by boat or seaplane."
+        },
+        {
+          "answer": "Gates of the Arctic National Park",
+          "tier": "deepcut",
+          "aliases": ["Gates of the Arctic"],
+          "quip": "Containing not a single road or established trail, this vast Alaskan wilderness is the least-visited U.S. national park."
+        },
+        {
+          "answer": "Great Basin National Park",
+          "tier": "deepcut",
+          "aliases": ["Great Basin"]
+        },
+        {
+          "answer": "Guadalupe Mountains National Park",
+          "tier": "deepcut",
+          "aliases": ["Guadalupe Mountains"]
+        },
+        {
+          "answer": "Isle Royale National Park",
+          "tier": "deepcut",
+          "aliases": ["Isle Royale"]
+        },
+        {
+          "answer": "Katmai National Park",
+          "tier": "deepcut",
+          "aliases": ["Katmai"]
+        },
+        {
+          "answer": "Lake Clark National Park",
+          "tier": "deepcut",
+          "aliases": ["Lake Clark"]
+        },
+        {
+          "answer": "National Park of American Samoa",
+          "tier": "deepcut",
+          "aliases": ["American Samoa National Park"]
+        },
+        {
+          "answer": "Pinnacles National Park",
+          "tier": "deepcut",
+          "aliases": ["Pinnacles"]
+        },
+        {
+          "answer": "Theodore Roosevelt National Park",
+          "tier": "deepcut",
+          "aliases": ["Theodore Roosevelt"]
+        },
+        {
+          "answer": "Virgin Islands National Park",
+          "tier": "deepcut",
+          "aliases": ["Virgin Islands"]
+        },
+        {
+          "answer": "Voyageurs National Park",
+          "tier": "deepcut",
+          "aliases": ["Voyageurs"]
+        },
+        {
+          "answer": "Wind Cave National Park",
+          "tier": "deepcut",
+          "aliases": ["Wind Cave"]
+        },
+        {
+          "answer": "Wrangell–St. Elias National Park",
+          "tier": "deepcut",
+          "aliases": ["Wrangell-St. Elias"],
+          "quip": "At 13.2 million acres, America's largest national park is bigger than the entire country of Switzerland."
+        },
+        {
+          "answer": "Yoho National Park",
+          "tier": "deepcut",
+          "aliases": ["Yoho"]
+        },
+        {
+          "answer": "Eryri National Park",
+          "tier": "deepcut",
+          "aliases": ["Snowdonia", "Snowdonia National Park"]
+        },
+        {
+          "answer": "Peak District National Park",
+          "tier": "deepcut",
+          "aliases": ["Peak District"]
+        },
+        {
+          "answer": "Cairngorms National Park",
+          "tier": "deepcut",
+          "aliases": ["Cairngorms"]
+        },
+        {
+          "answer": "Vatnajökull National Park",
+          "tier": "deepcut",
+          "aliases": ["Vatnajokull"]
+        },
+        {
+          "answer": "Þingvellir National Park",
+          "tier": "deepcut",
+          "aliases": ["Thingvellir", "Thingvellir National Park"]
+        },
+        {
+          "answer": "Swiss National Park",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Cinque Terre National Park",
+          "tier": "deepcut",
+          "aliases": ["Cinque Terre"]
+        },
+        {
+          "answer": "Tongariro National Park",
+          "tier": "deepcut",
+          "aliases": ["Tongariro"]
+        },
+        {
+          "answer": "Blue Mountains National Park",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Daintree National Park",
+          "tier": "deepcut",
+          "aliases": ["Daintree"]
+        },
+        {
+          "answer": "Komodo National Park",
+          "tier": "deepcut",
+          "aliases": ["Komodo"]
+        },
+        {
+          "answer": "Gunung Mulu National Park",
+          "tier": "deepcut",
+          "aliases": ["Gunung Mulu"]
+        },
+        {
+          "answer": "Zhangjiajie National Forest Park",
+          "tier": "deepcut",
+          "aliases": ["Zhangjiajie"]
+        },
+        {
+          "answer": "Fuji-Hakone-Izu National Park",
+          "tier": "deepcut",
+          "aliases": ["Fuji-Hakone-Izu"]
+        },
+        {
+          "answer": "Sagarmatha National Park",
+          "tier": "deepcut",
+          "aliases": ["Sagarmatha"],
+          "quip": "Named for the Nepali word for Mount Everest, this Himalayan park spans elevations from 2,845 metres all the way to Earth's highest summit."
+        },
+        {
+          "answer": "Chitwan National Park",
+          "tier": "deepcut",
+          "aliases": ["Chitwan"]
+        },
+        {
+          "answer": "Jim Corbett National Park",
+          "tier": "deepcut",
+          "aliases": ["Jim Corbett", "Corbett National Park"]
+        },
+        {
+          "answer": "Kaziranga National Park",
+          "tier": "deepcut",
+          "aliases": ["Kaziranga"]
+        },
+        {
+          "answer": "Sundarbans National Park",
+          "tier": "deepcut",
+          "aliases": ["Sundarbans"]
+        },
+        {
+          "answer": "Etosha National Park",
+          "tier": "deepcut",
+          "aliases": ["Etosha"]
+        },
+        {
+          "answer": "Chobe National Park",
+          "tier": "deepcut",
+          "aliases": ["Chobe"]
+        },
+        {
+          "answer": "Amboseli National Park",
+          "tier": "deepcut",
+          "aliases": ["Amboseli"]
+        },
+        {
+          "answer": "Bwindi Impenetrable National Park",
+          "tier": "deepcut",
+          "aliases": ["Bwindi", "Bwindi Impenetrable"]
+        },
+        {
+          "answer": "Los Glaciares National Park",
+          "tier": "deepcut",
+          "aliases": ["Los Glaciares"]
+        },
+        {
+          "answer": "Manú National Park",
+          "tier": "deepcut",
+          "aliases": ["Manu"]
+        },
+        {
+          "answer": "Tikal National Park",
+          "tier": "deepcut",
+          "aliases": ["Tikal"]
+        },
+        {
+          "answer": "Corcovado National Park",
+          "tier": "deepcut",
+          "aliases": ["Corcovado"]
+        },
+        {
+          "answer": "Kobuk Valley National Park",
+          "tier": "krillion",
+          "aliases": ["Kobuk Valley"],
+          "quip": "Tucked above the Arctic Circle in Alaska, this roadless park hides 25 square miles of Sahara-like sand dunes."
+        },
+        {
+          "answer": "Northeast Greenland National Park",
+          "tier": "krillion",
+          "aliases": ["Northeast Greenland"],
+          "quip": "Larger than Egypt and home to fewer than fifty people year-round, it is the biggest national park on Earth."
+        }
+      ]
+    }
+  ]
+}
