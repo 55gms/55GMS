@@ -1,0 +1,1545 @@
+{
+  "pack": "language-and-words",
+  "prompts": [
+    {
+      "text": "Name a palindrome (a word or phrase read the same forwards and backwards)",
+      "answers": [
+        { "answer": "Mom", "tier": "plankton" },
+        { "answer": "Dad", "tier": "plankton" },
+        { "answer": "Racecar", "tier": "plankton", "aliases": ["Race car"] },
+        { "answer": "Kayak", "tier": "plankton" },
+        { "answer": "Level", "tier": "plankton" },
+        { "answer": "Radar", "tier": "plankton" },
+        { "answer": "Madam", "tier": "plankton" },
+        { "answer": "Noon", "tier": "plankton" },
+        {
+          "answer": "Aibohphobia",
+          "tier": "tooclever",
+          "quip": "The joking term for a fear of palindromes is itself a palindrome, which is either linguistic poetry or cruel entrapment."
+        },
+        {
+          "answer": "I",
+          "tier": "tooclever",
+          "quip": "A single-letter pronoun is technically symmetrical, and yes, the judges are rolling their eyes while awarding the points."
+        },
+        { "answer": "Civic", "tier": "schooler" },
+        { "answer": "Refer", "tier": "schooler" },
+        { "answer": "Rotor", "tier": "schooler" },
+        { "answer": "Tenet", "tier": "schooler" },
+        { "answer": "Pop", "tier": "schooler" },
+        { "answer": "Wow", "tier": "schooler" },
+        { "answer": "Bob", "tier": "schooler" },
+        { "answer": "Hannah", "tier": "schooler" },
+        { "answer": "Anna", "tier": "schooler" },
+        { "answer": "Otto", "tier": "schooler" },
+        { "answer": "Eye", "tier": "schooler" },
+        { "answer": "Eve", "tier": "schooler" },
+        { "answer": "Did", "tier": "schooler" },
+        { "answer": "Gag", "tier": "schooler" },
+        { "answer": "Gig", "tier": "schooler" },
+        { "answer": "Nun", "tier": "schooler" },
+        { "answer": "Pep", "tier": "schooler" },
+        { "answer": "Pip", "tier": "schooler" },
+        { "answer": "Sis", "tier": "schooler" },
+        { "answer": "Tot", "tier": "schooler" },
+        { "answer": "Stats", "tier": "rare" },
+        { "answer": "Solos", "tier": "rare" },
+        { "answer": "Sagas", "tier": "rare" },
+        { "answer": "Sees", "tier": "rare" },
+        { "answer": "Shahs", "tier": "rare" },
+        { "answer": "Deed", "tier": "rare" },
+        { "answer": "Peep", "tier": "rare" },
+        { "answer": "Poop", "tier": "rare" },
+        { "answer": "Toot", "tier": "rare" },
+        { "answer": "Deified", "tier": "rare" },
+        { "answer": "Repaper", "tier": "rare" },
+        { "answer": "Reviver", "tier": "rare" },
+        { "answer": "Rotator", "tier": "rare" },
+        { "answer": "Redder", "tier": "rare" },
+        { "answer": "Minim", "tier": "rare" },
+        { "answer": "Sexes", "tier": "rare" },
+        { "answer": "Aha", "tier": "rare" },
+        { "answer": "Ewe", "tier": "rare" },
+        { "answer": "Bib", "tier": "rare" },
+        { "answer": "Dud", "tier": "rare" },
+        { "answer": "Eke", "tier": "rare" },
+        { "answer": "Ere", "tier": "rare" },
+        { "answer": "Mum", "tier": "rare" },
+        { "answer": "Nan", "tier": "rare" },
+        { "answer": "Pup", "tier": "rare" },
+        { "answer": "Tat", "tier": "rare" },
+        { "answer": "Tut", "tier": "rare" },
+        { "answer": "Yay", "tier": "rare" },
+        { "answer": "Naan", "tier": "rare" },
+        { "answer": "Abba", "tier": "rare" },
+        { "answer": "Ada", "tier": "rare" },
+        { "answer": "Ava", "tier": "rare" },
+        { "answer": "Elle", "tier": "rare" },
+        {
+          "answer": "Taco cat",
+          "tier": "rare",
+          "aliases": ["Tacocat"],
+          "quip": "A modern internet darling that proved all a good palindrome needs is a feline and Mexican street food."
+        },
+        { "answer": "Never odd or even", "tier": "rare" },
+        { "answer": "Step on no pets", "tier": "rare" },
+        {
+          "answer": "A man, a plan, a canal, Panama",
+          "tier": "rare",
+          "quip": "Coined in 1948 by puzzle writer Leigh Mercer, turning Teddy Roosevelt's favorite engineering project into English's most famous palindromic sentence."
+        },
+        { "answer": "Was it a car or a cat I saw", "tier": "rare" },
+        { "answer": "Madam, in Eden, I'm Adam", "tier": "rare" },
+        {
+          "answer": "Rotavator",
+          "tier": "deepcut",
+          "quip": "A rotary tilling machine that also happens to be one of the longest everyday palindromes in British English."
+        },
+        { "answer": "Redivider", "tier": "deepcut" },
+        {
+          "answer": "Detartrated",
+          "tier": "deepcut",
+          "quip": "A genuine chemistry verb meaning to remove tartrates, clocking in at eleven flawless mirror-image letters."
+        },
+        {
+          "answer": "Malayalam",
+          "tier": "deepcut",
+          "quip": "The official language of Kerala, India, spoken by over 35 million people and spelled identically in either direction."
+        },
+        { "answer": "Deleveled", "tier": "deepcut" },
+        { "answer": "Evitative", "tier": "deepcut" },
+        { "answer": "Releveler", "tier": "deepcut" },
+        { "answer": "Halalah", "tier": "deepcut" },
+        { "answer": "Murdrum", "tier": "deepcut" },
+        { "answer": "Pullup", "tier": "deepcut", "aliases": ["Pull up"] },
+        { "answer": "Succus", "tier": "deepcut" },
+        { "answer": "Terret", "tier": "deepcut" },
+        { "answer": "Alula", "tier": "deepcut" },
+        { "answer": "Anana", "tier": "deepcut" },
+        { "answer": "Deedeed", "tier": "deepcut" },
+        { "answer": "Hadedah", "tier": "deepcut" },
+        { "answer": "Marram", "tier": "deepcut" },
+        { "answer": "Nauruan", "tier": "deepcut" },
+        { "answer": "Oho", "tier": "deepcut" },
+        { "answer": "Peeweep", "tier": "deepcut" },
+        { "answer": "Siris", "tier": "deepcut" },
+        { "answer": "Tevet", "tier": "deepcut" },
+        { "answer": "Torot", "tier": "deepcut" },
+        { "answer": "Zuz", "tier": "deepcut" },
+        { "answer": "Xanax", "tier": "deepcut" },
+        { "answer": "Glenelg", "tier": "deepcut" },
+        { "answer": "Qaanaaq", "tier": "deepcut" },
+        { "answer": "Neuquen", "tier": "deepcut" },
+        { "answer": "Wassamassaw", "tier": "deepcut" },
+        { "answer": "Do geese see God", "tier": "deepcut" },
+        { "answer": "No lemon, no melon", "tier": "deepcut" },
+        { "answer": "Borrow or rob", "tier": "deepcut" },
+        { "answer": "Mr. Owl ate my metal worm", "tier": "deepcut" },
+        { "answer": "Go hang a salami, I'm a lasagna hog", "tier": "deepcut" },
+        { "answer": "Rats live on no evil star", "tier": "deepcut" },
+        { "answer": "Eva, can I see bees in a cave", "tier": "deepcut" },
+        {
+          "answer": "Able was I ere I saw Elba",
+          "tier": "deepcut",
+          "quip": "A nineteenth-century puzzle writer's fictional lament for Napoleon's island exile that refuses to die."
+        },
+        { "answer": "Draw, o coward", "tier": "deepcut" },
+        { "answer": "Live not on evil", "tier": "deepcut" },
+        { "answer": "Murder for a jar of red rum", "tier": "deepcut" },
+        { "answer": "Sit on a potato pan, Otis", "tier": "deepcut" },
+        { "answer": "Yo, banana boy", "tier": "deepcut" },
+        { "answer": "A Toyota's a Toyota", "tier": "deepcut" },
+        { "answer": "Rise to vote, sir", "tier": "deepcut" },
+        { "answer": "Dammit, I'm mad", "tier": "deepcut" },
+        { "answer": "Too bad I hid a boot", "tier": "deepcut" },
+        { "answer": "Ma is as selfless as I am", "tier": "deepcut" },
+        { "answer": "No devil lived on", "tier": "deepcut" },
+        { "answer": "Stressed desserts", "tier": "deepcut" },
+        {
+          "answer": "Tattarrattat",
+          "tier": "krillion",
+          "quip": "Coined by James Joyce in Ulysses to imitate a knock at the door, it remains the longest single-word palindrome in the Oxford English Dictionary."
+        },
+        {
+          "answer": "Kinnikinnik",
+          "tier": "krillion",
+          "quip": "An Algonquian word for a traditional herbal smoking mixture and bearberry plant, clocking in at eleven symmetrical letters."
+        }
+      ]
+    },
+    {
+      "text": "Name an English word borrowed from Japanese",
+      "answers": [
+        { "answer": "Sushi", "tier": "plankton" },
+        { "answer": "Anime", "tier": "plankton" },
+        { "answer": "Manga", "tier": "plankton" },
+        { "answer": "Karate", "tier": "plankton" },
+        { "answer": "Ninja", "tier": "plankton" },
+        { "answer": "Samurai", "tier": "plankton" },
+        { "answer": "Tsunami", "tier": "plankton" },
+        { "answer": "Emoji", "tier": "plankton" },
+        {
+          "answer": "Tycoon",
+          "tier": "tooclever",
+          "quip": "Straight from the Japanese taikun ('great lord'), adopted by nineteenth-century Americans to nickname Abraham Lincoln and later railroad billionaires."
+        },
+        {
+          "answer": "Honcho",
+          "tier": "tooclever",
+          "quip": "Picked up by American troops in occupied Japan from hancho ('squad leader'), though most speakers assume it wandered in from Spanish."
+        },
+        { "answer": "Origami", "tier": "schooler" },
+        { "answer": "Karaoke", "tier": "schooler" },
+        { "answer": "Sudoku", "tier": "schooler" },
+        { "answer": "Ramen", "tier": "schooler" },
+        { "answer": "Tofu", "tier": "schooler" },
+        { "answer": "Sake", "tier": "schooler" },
+        { "answer": "Wasabi", "tier": "schooler" },
+        { "answer": "Tempura", "tier": "schooler" },
+        { "answer": "Teriyaki", "tier": "schooler" },
+        { "answer": "Miso", "tier": "schooler" },
+        { "answer": "Matcha", "tier": "schooler" },
+        { "answer": "Bonsai", "tier": "schooler" },
+        { "answer": "Haiku", "tier": "schooler" },
+        { "answer": "Kimono", "tier": "schooler" },
+        { "answer": "Sumo", "tier": "schooler" },
+        { "answer": "Judo", "tier": "schooler" },
+        { "answer": "Dojo", "tier": "schooler" },
+        { "answer": "Sensei", "tier": "schooler" },
+        { "answer": "Katana", "tier": "schooler" },
+        { "answer": "Kamikaze", "tier": "schooler" },
+        { "answer": "Edamame", "tier": "rare" },
+        { "answer": "Udon", "tier": "rare" },
+        { "answer": "Soba", "tier": "rare" },
+        { "answer": "Sashimi", "tier": "rare" },
+        { "answer": "Mochi", "tier": "rare" },
+        { "answer": "Bento", "tier": "rare" },
+        {
+          "answer": "Umami",
+          "tier": "rare",
+          "quip": "Coined by chemist Kikunae Ikeda in 1908 after isolating glutamate from kombu broth, finally giving savory its own seat at the taste-bud table."
+        },
+        { "answer": "Kombucha", "tier": "rare" },
+        { "answer": "Gyoza", "tier": "rare" },
+        { "answer": "Yakitori", "tier": "rare" },
+        { "answer": "Shoyu", "tier": "rare" },
+        { "answer": "Daikon", "tier": "rare" },
+        { "answer": "Shiitake", "tier": "rare" },
+        { "answer": "Panko", "tier": "rare" },
+        { "answer": "Wagyu", "tier": "rare" },
+        { "answer": "Koi", "tier": "rare" },
+        { "answer": "Akita", "tier": "rare" },
+        { "answer": "Shiba Inu", "tier": "rare", "aliases": ["Shiba"] },
+        { "answer": "Aikido", "tier": "rare" },
+        { "answer": "Kendo", "tier": "rare" },
+        {
+          "answer": "Jujitsu",
+          "tier": "rare",
+          "aliases": ["Jujutsu", "Jiu-jitsu"]
+        },
+        { "answer": "Shogun", "tier": "rare" },
+        { "answer": "Geisha", "tier": "rare" },
+        { "answer": "Ronin", "tier": "rare" },
+        { "answer": "Seppuku", "tier": "rare" },
+        { "answer": "Harakiri", "tier": "rare", "aliases": ["Hara-kiri"] },
+        { "answer": "Futon", "tier": "rare" },
+        { "answer": "Tatami", "tier": "rare" },
+        { "answer": "Shoji", "tier": "rare" },
+        { "answer": "Zen", "tier": "rare" },
+        { "answer": "Kawaii", "tier": "rare" },
+        { "answer": "Otaku", "tier": "rare" },
+        { "answer": "Senpai", "tier": "rare" },
+        { "answer": "Cosplay", "tier": "rare" },
+        { "answer": "Pachinko", "tier": "rare" },
+        {
+          "answer": "Rickshaw",
+          "tier": "rare",
+          "quip": "Shortened from jinrikisha — literally 'human-powered vehicle' — after the two-wheeled carts took Tokyo by storm in 1869."
+        },
+        {
+          "answer": "Soy",
+          "tier": "rare",
+          "aliases": ["Soya"],
+          "quip": "Reached English via Dutch merchants trading in Nagasaki who clipped Japanese shoyu down to a single syllable."
+        },
+        { "answer": "Ginkgo", "tier": "rare", "aliases": ["Gingko"] },
+        { "answer": "Kudzu", "tier": "rare" },
+        { "answer": "Ikebana", "tier": "deepcut" },
+        {
+          "answer": "Kintsugi",
+          "tier": "deepcut",
+          "quip": "The craft of mending shattered pottery with gold-dusted lacquer, turning breakage into the main attraction."
+        },
+        { "answer": "Wabi-sabi", "tier": "deepcut" },
+        { "answer": "Ikigai", "tier": "deepcut" },
+        { "answer": "Shinrin-yoku", "tier": "deepcut" },
+        { "answer": "Komorebi", "tier": "deepcut" },
+        { "answer": "Karoshi", "tier": "deepcut" },
+        { "answer": "Hikikomori", "tier": "deepcut" },
+        { "answer": "Kabuki", "tier": "deepcut" },
+        { "answer": "Noh", "tier": "deepcut" },
+        { "answer": "Bunraku", "tier": "deepcut" },
+        { "answer": "Koto", "tier": "deepcut" },
+        { "answer": "Shamisen", "tier": "deepcut" },
+        { "answer": "Taiko", "tier": "deepcut" },
+        { "answer": "Shakuhachi", "tier": "deepcut" },
+        { "answer": "Netsuke", "tier": "deepcut" },
+        { "answer": "Ukiyo-e", "tier": "deepcut" },
+        { "answer": "Torii", "tier": "deepcut" },
+        { "answer": "Shinto", "tier": "deepcut" },
+        { "answer": "Kami", "tier": "deepcut" },
+        { "answer": "Tengu", "tier": "deepcut" },
+        { "answer": "Oni", "tier": "deepcut" },
+        { "answer": "Kappa", "tier": "deepcut" },
+        { "answer": "Kitsune", "tier": "deepcut" },
+        { "answer": "Tanuki", "tier": "deepcut" },
+        { "answer": "Yokai", "tier": "deepcut" },
+        { "answer": "Daimyo", "tier": "deepcut" },
+        { "answer": "Bushido", "tier": "deepcut" },
+        { "answer": "Shuriken", "tier": "deepcut" },
+        { "answer": "Nunchaku", "tier": "deepcut", "aliases": ["Nunchucks"] },
+        { "answer": "Wakizashi", "tier": "deepcut" },
+        { "answer": "Tanto", "tier": "deepcut" },
+        { "answer": "Obi", "tier": "deepcut" },
+        { "answer": "Yukata", "tier": "deepcut" },
+        { "answer": "Tabi", "tier": "deepcut" },
+        { "answer": "Geta", "tier": "deepcut" },
+        { "answer": "Zori", "tier": "deepcut" },
+        { "answer": "Hakama", "tier": "deepcut" },
+        { "answer": "Furoshiki", "tier": "deepcut" },
+        { "answer": "Tansu", "tier": "deepcut" },
+        { "answer": "Onsen", "tier": "deepcut" },
+        { "answer": "Ryokan", "tier": "deepcut" },
+        { "answer": "Izakaya", "tier": "deepcut" },
+        { "answer": "Omakase", "tier": "deepcut" },
+        { "answer": "Kaiseki", "tier": "deepcut" },
+        { "answer": "Nori", "tier": "deepcut" },
+        { "answer": "Dashi", "tier": "deepcut" },
+        { "answer": "Mirin", "tier": "deepcut" },
+        { "answer": "Ponzu", "tier": "deepcut" },
+        { "answer": "Yuzu", "tier": "deepcut" },
+        { "answer": "Natto", "tier": "deepcut" },
+        { "answer": "Onigiri", "tier": "deepcut" },
+        { "answer": "Takoyaki", "tier": "deepcut" },
+        { "answer": "Okonomiyaki", "tier": "deepcut" },
+        { "answer": "Tonkatsu", "tier": "deepcut", "aliases": ["Katsu"] },
+        { "answer": "Shabu-shabu", "tier": "deepcut" },
+        { "answer": "Sukiyaki", "tier": "deepcut" },
+        { "answer": "Hibachi", "tier": "deepcut" },
+        { "answer": "Teppanyaki", "tier": "deepcut" },
+        { "answer": "Yakuza", "tier": "deepcut" },
+        { "answer": "Zaibatsu", "tier": "deepcut" },
+        { "answer": "Keiretsu", "tier": "deepcut" },
+        { "answer": "Kaizen", "tier": "deepcut" },
+        {
+          "answer": "Kanban",
+          "tier": "deepcut",
+          "quip": "Toyota's factory-floor 'signboard' card system, now firmly entrenched in every software team's endless columns of sticky notes."
+        },
+        { "answer": "Banzai", "tier": "deepcut" },
+        { "answer": "Sayonara", "tier": "deepcut" },
+        { "answer": "Moxa", "tier": "deepcut" },
+        { "answer": "Satsuma", "tier": "deepcut" },
+        { "answer": "Mikado", "tier": "deepcut" },
+        { "answer": "Raku", "tier": "deepcut" },
+        { "answer": "Kokeshi", "tier": "deepcut" },
+        {
+          "answer": "Skosh",
+          "tier": "krillion",
+          "quip": "Entered American slang via Korean War-era soldiers clipping sukoshi ('a little bit'), making it the stealthiest Japanese loanword in your grandfather's vocabulary."
+        },
+        {
+          "answer": "Tsundoku",
+          "tier": "krillion",
+          "quip": "The habit of buying books and letting them pile up unread — a concept so universally familiar that English borrowed it without even trying to translate."
+        }
+      ]
+    },
+    {
+      "text": "Name an English word starting with X or Z",
+      "answers": [
+        { "answer": "Zebra", "tier": "plankton" },
+        { "answer": "Zoo", "tier": "plankton" },
+        { "answer": "Zero", "tier": "plankton" },
+        { "answer": "Zipper", "tier": "plankton" },
+        { "answer": "Zombie", "tier": "plankton" },
+        { "answer": "Xylophone", "tier": "plankton" },
+        { "answer": "X-ray", "tier": "plankton", "aliases": ["Xray"] },
+        { "answer": "Zone", "tier": "plankton" },
+        {
+          "answer": "Xi",
+          "tier": "tooclever",
+          "quip": "Every Scrabble player's favorite two-letter panic button when staring down an X tile with nowhere to go."
+        },
+        {
+          "answer": "Za",
+          "tier": "tooclever",
+          "quip": "Short for pizza and legalized by the Official Scrabble Players Dictionary in 2006, much to the enduring fury of purists."
+        },
+        { "answer": "Zip", "tier": "schooler" },
+        { "answer": "Zigzag", "tier": "schooler" },
+        { "answer": "Zoom", "tier": "schooler" },
+        { "answer": "Zest", "tier": "schooler" },
+        { "answer": "Zeal", "tier": "schooler" },
+        { "answer": "Zenith", "tier": "schooler" },
+        { "answer": "Zodiac", "tier": "schooler" },
+        { "answer": "Zucchini", "tier": "schooler" },
+        { "answer": "Zinc", "tier": "schooler" },
+        { "answer": "Zillion", "tier": "schooler" },
+        { "answer": "Zany", "tier": "schooler" },
+        { "answer": "Zap", "tier": "schooler" },
+        { "answer": "Zen", "tier": "schooler" },
+        { "answer": "Zit", "tier": "schooler" },
+        { "answer": "Zookeeper", "tier": "schooler" },
+        { "answer": "Zoology", "tier": "schooler" },
+        { "answer": "Xenophobia", "tier": "schooler" },
+        { "answer": "Xerox", "tier": "schooler" },
+        { "answer": "Xmas", "tier": "schooler", "aliases": ["X-mas"] },
+        { "answer": "Zesty", "tier": "schooler" },
+        { "answer": "Zipline", "tier": "schooler", "aliases": ["Zip line"] },
+        { "answer": "Zinger", "tier": "schooler" },
+        {
+          "answer": "Zephyr",
+          "tier": "rare",
+          "quip": "A gentle west breeze named after the Greek wind god Zephyrus, proving even weather has a literary department."
+        },
+        { "answer": "Zealot", "tier": "rare" },
+        { "answer": "Zealous", "tier": "rare" },
+        { "answer": "Zeppelin", "tier": "rare" },
+        { "answer": "Zircon", "tier": "rare" },
+        { "answer": "Zirconium", "tier": "rare" },
+        {
+          "answer": "Ziggurat",
+          "tier": "rare",
+          "quip": "A terraced Mesopotamian temple tower that gives Scrabble players a magnificent eight-letter payoff."
+        },
+        { "answer": "Zither", "tier": "rare" },
+        { "answer": "Zinnia", "tier": "rare" },
+        { "answer": "Zebrafish", "tier": "rare" },
+        { "answer": "Zoologist", "tier": "rare" },
+        { "answer": "Zoonotic", "tier": "rare" },
+        { "answer": "Zygote", "tier": "rare" },
+        { "answer": "Zillionaire", "tier": "rare" },
+        { "answer": "Zeta", "tier": "rare" },
+        { "answer": "Zloty", "tier": "rare" },
+        { "answer": "Zounds", "tier": "rare" },
+        { "answer": "Zwieback", "tier": "rare" },
+        { "answer": "Xenon", "tier": "rare" },
+        {
+          "answer": "Xylem",
+          "tier": "rare",
+          "quip": "The vascular tissue that pumps water up a plant's stem — remembered forever by anyone who survived high school biology."
+        },
+        { "answer": "Xenolith", "tier": "rare" },
+        { "answer": "Xenophobe", "tier": "rare" },
+        { "answer": "Xenophobic", "tier": "rare" },
+        { "answer": "Xerophyte", "tier": "rare" },
+        { "answer": "Xerography", "tier": "rare" },
+        { "answer": "Xanthan", "tier": "rare" },
+        { "answer": "Xanthic", "tier": "rare" },
+        {
+          "answer": "Xebec",
+          "tier": "rare",
+          "quip": "A swift three-masted Mediterranean sailing vessel favored by Barbary corsairs and crossword constructors alike."
+        },
+        { "answer": "Zeitgeist", "tier": "rare" },
+        { "answer": "Zilch", "tier": "rare" },
+        { "answer": "Zinfandel", "tier": "rare" },
+        { "answer": "Zing", "tier": "rare" },
+        { "answer": "Xiphoid", "tier": "deepcut" },
+        { "answer": "Xylophagous", "tier": "deepcut" },
+        { "answer": "Xanthophyll", "tier": "deepcut" },
+        { "answer": "Xanthoma", "tier": "deepcut" },
+        { "answer": "Xanthous", "tier": "deepcut" },
+        { "answer": "Xenial", "tier": "deepcut" },
+        { "answer": "Xenogenesis", "tier": "deepcut" },
+        { "answer": "Xenograft", "tier": "deepcut" },
+        { "answer": "Xenophile", "tier": "deepcut" },
+        { "answer": "Xenophilia", "tier": "deepcut" },
+        { "answer": "Xeriscape", "tier": "deepcut" },
+        { "answer": "Xeroderma", "tier": "deepcut" },
+        { "answer": "Xerophthalmia", "tier": "deepcut" },
+        { "answer": "Xerosis", "tier": "deepcut" },
+        { "answer": "Xerothermic", "tier": "deepcut" },
+        { "answer": "Xystus", "tier": "deepcut" },
+        { "answer": "Xylocarp", "tier": "deepcut" },
+        { "answer": "Xyloid", "tier": "deepcut" },
+        { "answer": "Zaftig", "tier": "deepcut" },
+        { "answer": "Zarzuela", "tier": "deepcut" },
+        { "answer": "Zax", "tier": "deepcut" },
+        { "answer": "Zebu", "tier": "deepcut" },
+        { "answer": "Zed", "tier": "deepcut" },
+        { "answer": "Zemstvo", "tier": "deepcut" },
+        { "answer": "Zendo", "tier": "deepcut" },
+        { "answer": "Zeolite", "tier": "deepcut" },
+        { "answer": "Zeppole", "tier": "deepcut" },
+        { "answer": "Zetetic", "tier": "deepcut" },
+        { "answer": "Zibeline", "tier": "deepcut" },
+        { "answer": "Zoanthropy", "tier": "deepcut" },
+        { "answer": "Zoetrope", "tier": "deepcut" },
+        { "answer": "Zoic", "tier": "deepcut" },
+        { "answer": "Zonked", "tier": "deepcut" },
+        { "answer": "Zoogeography", "tier": "deepcut" },
+        { "answer": "Zoomorphic", "tier": "deepcut" },
+        { "answer": "Zoonosis", "tier": "deepcut" },
+        { "answer": "Zoophyte", "tier": "deepcut" },
+        { "answer": "Zooplankton", "tier": "deepcut" },
+        { "answer": "Zoospore", "tier": "deepcut" },
+        { "answer": "Zootomy", "tier": "deepcut" },
+        { "answer": "Zorilla", "tier": "deepcut" },
+        { "answer": "Zoster", "tier": "deepcut" },
+        { "answer": "Zouave", "tier": "deepcut" },
+        { "answer": "Zydeco", "tier": "deepcut" },
+        { "answer": "Zygoma", "tier": "deepcut" },
+        { "answer": "Zygomorphic", "tier": "deepcut" },
+        { "answer": "Zygospore", "tier": "deepcut" },
+        {
+          "answer": "Zugzwang",
+          "tier": "deepcut",
+          "quip": "A German chess loanword for the miserable predicament where any legal move you make only worsens your position."
+        },
+        { "answer": "Zymology", "tier": "deepcut" },
+        { "answer": "Zymotic", "tier": "deepcut" },
+        {
+          "answer": "Zyzzyva",
+          "tier": "krillion",
+          "quip": "A genus of South American weevils that holds the proud distinction of sitting dead last in many English dictionaries."
+        },
+        {
+          "answer": "Zymurgy",
+          "tier": "krillion",
+          "quip": "The applied chemistry of fermentation — meaning homebrewers and sourdough bakers have been practicing the final word in classic dictionaries all along."
+        }
+      ]
+    },
+    {
+      "text": "Name a punctuation mark or typographic symbol",
+      "answers": [
+        {
+          "answer": "Period",
+          "tier": "plankton",
+          "aliases": ["Full Stop", "Dot"]
+        },
+        { "answer": "Comma", "tier": "plankton" },
+        { "answer": "Question Mark", "tier": "plankton" },
+        {
+          "answer": "Exclamation Mark",
+          "tier": "plankton",
+          "aliases": ["Exclamation Point"]
+        },
+        { "answer": "Colon", "tier": "plankton" },
+        { "answer": "Semicolon", "tier": "plankton" },
+        { "answer": "Apostrophe", "tier": "plankton" },
+        {
+          "answer": "Quotation Mark",
+          "tier": "plankton",
+          "aliases": [
+            "Quotation Marks",
+            "Quotes",
+            "Speech Marks",
+            "Inverted Commas"
+          ]
+        },
+        {
+          "answer": "Interrobang",
+          "tier": "tooclever",
+          "aliases": ["Interabang"],
+          "quip": "Invented by a 1962 Madison Avenue ad executive to pack shocked disbelief into one glyph — it never made it onto keyboards, only into trivia games."
+        },
+        {
+          "answer": "Octothorpe",
+          "tier": "tooclever",
+          "aliases": ["Octothorp"],
+          "quip": "Bell Labs engineers coined this delightfully overengineered name for the # symbol, and nobody can even agree why it ends in 'thorpe.'"
+        },
+        { "answer": "Hyphen", "tier": "schooler" },
+        { "answer": "Dash", "tier": "schooler" },
+        {
+          "answer": "Parenthesis",
+          "tier": "schooler",
+          "aliases": ["Parentheses", "Round Brackets"]
+        },
+        {
+          "answer": "Bracket",
+          "tier": "schooler",
+          "aliases": ["Brackets", "Square Brackets"]
+        },
+        {
+          "answer": "Brace",
+          "tier": "schooler",
+          "aliases": ["Braces", "Curly Brackets", "Curly Braces"]
+        },
+        {
+          "answer": "Ellipsis",
+          "tier": "schooler",
+          "aliases": ["Ellipses", "Suspension Points"]
+        },
+        {
+          "answer": "Slash",
+          "tier": "schooler",
+          "aliases": ["Forward Slash", "Virgule", "Solidus"]
+        },
+        {
+          "answer": "Backslash",
+          "tier": "schooler",
+          "aliases": ["Reverse Solidus"]
+        },
+        { "answer": "Ampersand", "tier": "schooler" },
+        {
+          "answer": "Asterisk",
+          "tier": "schooler",
+          "aliases": ["Star"],
+          "quip": "From the Greek asteriskos ('little star'), originally used by ancient Alexandrian editors to mark lines they suspected were forged."
+        },
+        {
+          "answer": "At Sign",
+          "tier": "schooler",
+          "aliases": ["At Symbol", "Commercial At"]
+        },
+        {
+          "answer": "Hashtag",
+          "tier": "schooler",
+          "aliases": ["Number Sign", "Pound Sign", "Hash"]
+        },
+        {
+          "answer": "Percent Sign",
+          "tier": "schooler",
+          "aliases": ["Percentage Sign", "Percent"]
+        },
+        { "answer": "Dollar Sign", "tier": "schooler" },
+        {
+          "answer": "Underscore",
+          "tier": "schooler",
+          "aliases": ["Low Line", "Understrike"]
+        },
+        { "answer": "Tilde", "tier": "schooler" },
+        { "answer": "Em Dash", "tier": "rare" },
+        { "answer": "En Dash", "tier": "rare" },
+        {
+          "answer": "Angle Bracket",
+          "tier": "rare",
+          "aliases": ["Angle Brackets", "Chevron", "Chevrons"]
+        },
+        { "answer": "Caret", "tier": "rare", "aliases": ["Circumflex"] },
+        {
+          "answer": "Pipe",
+          "tier": "rare",
+          "aliases": ["Vertical Bar", "Vertical Line"]
+        },
+        {
+          "answer": "Section Sign",
+          "tier": "rare",
+          "aliases": ["Section Symbol", "Silcrow"]
+        },
+        {
+          "answer": "Pilcrow",
+          "tier": "rare",
+          "aliases": ["Paragraph Mark", "Paragraph Sign", "Blind P"],
+          "quip": "The backward-P paragraph mark evolved from a medieval C for capitulum and now mostly lurks invisibly until someone accidentally toggles formatting marks."
+        },
+        { "answer": "Dagger", "tier": "rare", "aliases": ["Obelisk"] },
+        { "answer": "Double Dagger", "tier": "rare", "aliases": ["Diesis"] },
+        { "answer": "Bullet", "tier": "rare", "aliases": ["Bullet Point"] },
+        {
+          "answer": "Copyright Symbol",
+          "tier": "rare",
+          "aliases": ["Copyright Sign"]
+        },
+        {
+          "answer": "Trademark Symbol",
+          "tier": "rare",
+          "aliases": ["Trademark Sign"]
+        },
+        {
+          "answer": "Registered Trademark Symbol",
+          "tier": "rare",
+          "aliases": ["Registered Sign", "Registered Symbol"]
+        },
+        {
+          "answer": "Degree Symbol",
+          "tier": "rare",
+          "aliases": ["Degree Sign"]
+        },
+        { "answer": "Plus Sign", "tier": "rare" },
+        { "answer": "Minus Sign", "tier": "rare" },
+        { "answer": "Equals Sign", "tier": "rare", "aliases": ["Equal Sign"] },
+        { "answer": "Multiplication Sign", "tier": "rare" },
+        { "answer": "Division Sign", "tier": "rare", "aliases": ["Obelus"] },
+        {
+          "answer": "Guillemet",
+          "tier": "rare",
+          "aliases": ["Guillemets", "French Quotes"],
+          "quip": "The double-chevron quotation marks used in French and Russian, named after sixteenth-century punchcutter Guillaume Le Be."
+        },
+        { "answer": "Prime", "tier": "rare", "aliases": ["Prime Symbol"] },
+        { "answer": "Double Prime", "tier": "rare" },
+        {
+          "answer": "Grave Accent",
+          "tier": "rare",
+          "aliases": ["Backtick", "Backquote"]
+        },
+        { "answer": "Acute Accent", "tier": "rare" },
+        {
+          "answer": "Diaeresis",
+          "tier": "rare",
+          "aliases": ["Umlaut", "Trema"]
+        },
+        { "answer": "Cedilla", "tier": "rare" },
+        { "answer": "Macron", "tier": "rare" },
+        { "answer": "Dinkus", "tier": "deepcut" },
+        {
+          "answer": "Fleuron",
+          "tier": "deepcut",
+          "aliases": ["Aldus Leaf", "Hedera"],
+          "quip": "A tiny botanical ivy-leaf ornament used by Renaissance printers to break up paragraphs with far more grace than a modern horizontal rule."
+        },
+        { "answer": "Lozenge", "tier": "deepcut" },
+        {
+          "answer": "Permille",
+          "tier": "deepcut",
+          "aliases": ["Per Mille Sign"]
+        },
+        {
+          "answer": "Per Myriad",
+          "tier": "deepcut",
+          "aliases": ["Basis Point Sign"]
+        },
+        { "answer": "Tironian Et", "tier": "deepcut" },
+        {
+          "answer": "Irony Mark",
+          "tier": "deepcut",
+          "aliases": ["Percontation Point"],
+          "quip": "Proposed in the 1580s as a reversed question mark to flag rhetorical or sarcastic sentences, proving people struggled with tone in print centuries before text messages."
+        },
+        { "answer": "Snark Mark", "tier": "deepcut" },
+        { "answer": "Inverted Question Mark", "tier": "deepcut" },
+        { "answer": "Inverted Exclamation Mark", "tier": "deepcut" },
+        {
+          "answer": "Interpunct",
+          "tier": "deepcut",
+          "aliases": ["Middle Dot", "Midpoint", "Centered Dot"]
+        },
+        {
+          "answer": "Reference Mark",
+          "tier": "deepcut",
+          "aliases": ["Komejirushi"]
+        },
+        { "answer": "Ditto Mark", "tier": "deepcut" },
+        {
+          "answer": "Numero Sign",
+          "tier": "deepcut",
+          "aliases": ["Numero Symbol"]
+        },
+        { "answer": "Currency Sign", "tier": "deepcut", "aliases": ["Scarab"] },
+        { "answer": "Euro Sign", "tier": "deepcut" },
+        {
+          "answer": "Pound Sterling Sign",
+          "tier": "deepcut",
+          "aliases": ["Sterling Sign"]
+        },
+        { "answer": "Yen Sign", "tier": "deepcut" },
+        { "answer": "Cent Sign", "tier": "deepcut" },
+        { "answer": "Plus-Minus Sign", "tier": "deepcut" },
+        { "answer": "Approximately Equal Sign", "tier": "deepcut" },
+        {
+          "answer": "Infinity Symbol",
+          "tier": "deepcut",
+          "aliases": ["Lemniscate"]
+        },
+        { "answer": "Therefore Sign", "tier": "deepcut" },
+        { "answer": "Because Sign", "tier": "deepcut" },
+        {
+          "answer": "Radical Sign",
+          "tier": "deepcut",
+          "aliases": ["Square Root Sign"]
+        },
+        { "answer": "Integral Sign", "tier": "deepcut" },
+        { "answer": "Breve", "tier": "deepcut" },
+        { "answer": "Caron", "tier": "deepcut", "aliases": ["Hacek"] },
+        { "answer": "Ogonek", "tier": "deepcut" },
+        { "answer": "Swung Dash", "tier": "deepcut" },
+        { "answer": "Figure Dash", "tier": "deepcut" },
+        {
+          "answer": "Horizontal Bar",
+          "tier": "deepcut",
+          "aliases": ["Quotation Dash"]
+        },
+        { "answer": "Undertie", "tier": "deepcut" },
+        {
+          "answer": "Asterism",
+          "tier": "krillion",
+          "quip": "Three asterisks arranged in a tiny triangle to mark a quiet pause between scenes, now almost extinct outside nineteenth-century novels."
+        },
+        {
+          "answer": "Manicule",
+          "tier": "krillion",
+          "aliases": ["Printer's Fist", "Bishop's Fist"],
+          "quip": "A miniature pointing hand drawn in medieval margins to shout 'read this part,' surviving today as the ancestor of every cursor and pointing emoji."
+        }
+      ]
+    },
+    {
+      "text": "Name a style of dance",
+      "answers": [
+        { "answer": "Ballet", "tier": "plankton" },
+        { "answer": "Salsa", "tier": "plankton" },
+        { "answer": "Tango", "tier": "plankton" },
+        { "answer": "Waltz", "tier": "plankton" },
+        { "answer": "Hip Hop", "tier": "plankton", "aliases": ["Hiphop"] },
+        {
+          "answer": "Tap",
+          "tier": "plankton",
+          "aliases": ["Tap Dance", "Tap Dancing"]
+        },
+        { "answer": "Jazz", "tier": "plankton", "aliases": ["Jazz Dance"] },
+        {
+          "answer": "Breakdancing",
+          "tier": "plankton",
+          "aliases": ["Breaking", "Breakdance", "B-boying"]
+        },
+        {
+          "answer": "Floss",
+          "tier": "tooclever",
+          "aliases": ["The Floss", "Flossing"],
+          "quip": "Yes, swinging your arms behind your hips while deadpanning at a camera technically counts as a dance style."
+        },
+        { "answer": "Flamenco", "tier": "schooler" },
+        { "answer": "Swing", "tier": "schooler" },
+        {
+          "answer": "Cha-cha",
+          "tier": "schooler",
+          "aliases": ["Cha-cha-cha", "Chacha"]
+        },
+        { "answer": "Rumba", "tier": "schooler", "aliases": ["Rhumba"] },
+        { "answer": "Samba", "tier": "schooler" },
+        { "answer": "Foxtrot", "tier": "schooler" },
+        { "answer": "Polka", "tier": "schooler" },
+        { "answer": "Ballroom", "tier": "schooler" },
+        { "answer": "Contemporary", "tier": "schooler" },
+        { "answer": "Modern", "tier": "schooler", "aliases": ["Modern Dance"] },
+        { "answer": "Disco", "tier": "schooler" },
+        {
+          "answer": "Line Dance",
+          "tier": "schooler",
+          "aliases": ["Line Dancing"]
+        },
+        {
+          "answer": "Square Dance",
+          "tier": "schooler",
+          "aliases": ["Square Dancing"]
+        },
+        {
+          "answer": "Belly Dance",
+          "tier": "schooler",
+          "aliases": ["Belly Dancing", "Raqs Sharqi"]
+        },
+        { "answer": "Hula", "tier": "schooler" },
+        {
+          "answer": "Irish Stepdance",
+          "tier": "schooler",
+          "aliases": ["Irish Dance", "Stepdance"]
+        },
+        { "answer": "Jive", "tier": "schooler" },
+        { "answer": "Quickstep", "tier": "schooler" },
+        { "answer": "Bachata", "tier": "schooler" },
+        { "answer": "Merengue", "tier": "schooler" },
+        {
+          "answer": "Lindy Hop",
+          "tier": "rare",
+          "quip": "Born in Harlem's Savoy Ballroom in the late 1920s and reportedly nicknamed after Charles Lindbergh's transatlantic 'hop.'"
+        },
+        { "answer": "Charleston", "tier": "rare" },
+        { "answer": "Jitterbug", "tier": "rare" },
+        { "answer": "Mambo", "tier": "rare" },
+        { "answer": "Paso Doble", "tier": "rare" },
+        { "answer": "Bolero", "tier": "rare" },
+        { "answer": "Cumbia", "tier": "rare" },
+        {
+          "answer": "Capoeira",
+          "tier": "rare",
+          "quip": "Developed by enslaved Africans in Brazil who disguised martial arts training as acrobatic dance set to berimbau music."
+        },
+        {
+          "answer": "Voguing",
+          "tier": "rare",
+          "aliases": ["Vogue"],
+          "quip": "Emerged from Harlem's Black and Latino ballroom scene in the 1980s, turning glossy magazine poses into razor-sharp kinetic choreography."
+        },
+        { "answer": "Popping", "tier": "rare" },
+        { "answer": "Locking", "tier": "rare" },
+        { "answer": "Krumping", "tier": "rare", "aliases": ["Krump"] },
+        { "answer": "Waacking", "tier": "rare" },
+        { "answer": "House", "tier": "rare", "aliases": ["House Dance"] },
+        {
+          "answer": "Shuffle",
+          "tier": "rare",
+          "aliases": ["Melbourne Shuffle"]
+        },
+        { "answer": "Can-can", "tier": "rare", "aliases": ["Cancan"] },
+        { "answer": "Minuet", "tier": "rare" },
+        { "answer": "Gavotte", "tier": "rare" },
+        {
+          "answer": "Tarantella",
+          "tier": "rare",
+          "quip": "A frantic southern Italian folk dance once prescribed as the only reliable medical cure for a wolf spider's bite."
+        },
+        { "answer": "Bhangra", "tier": "rare" },
+        { "answer": "Bollywood", "tier": "rare" },
+        { "answer": "Kathak", "tier": "rare" },
+        { "answer": "Bharatanatyam", "tier": "rare" },
+        { "answer": "Haka", "tier": "rare" },
+        { "answer": "Kizomba", "tier": "rare" },
+        { "answer": "Zouk", "tier": "rare" },
+        { "answer": "Reggaeton", "tier": "rare" },
+        {
+          "answer": "Two-Step",
+          "tier": "rare",
+          "aliases": ["Texas Two-Step", "Country Two-Step"]
+        },
+        { "answer": "West Coast Swing", "tier": "rare" },
+        { "answer": "East Coast Swing", "tier": "rare" },
+        { "answer": "Viennese Waltz", "tier": "rare" },
+        { "answer": "Nihon Buyo", "tier": "deepcut" },
+        { "answer": "Odissi", "tier": "deepcut" },
+        { "answer": "Kathakali", "tier": "deepcut" },
+        { "answer": "Kuchipudi", "tier": "deepcut" },
+        { "answer": "Manipuri", "tier": "deepcut" },
+        { "answer": "Mohiniyattam", "tier": "deepcut" },
+        { "answer": "Sattriya", "tier": "deepcut" },
+        { "answer": "Garba", "tier": "deepcut" },
+        { "answer": "Dandiya", "tier": "deepcut" },
+        { "answer": "Dabke", "tier": "deepcut" },
+        { "answer": "Sirtaki", "tier": "deepcut", "aliases": ["Syrtaki"] },
+        { "answer": "Hasapiko", "tier": "deepcut" },
+        { "answer": "Hora", "tier": "deepcut" },
+        { "answer": "Kolo", "tier": "deepcut" },
+        { "answer": "Hopak", "tier": "deepcut", "aliases": ["Gopak"] },
+        { "answer": "Mazurka", "tier": "deepcut" },
+        { "answer": "Polonaise", "tier": "deepcut" },
+        { "answer": "Krakowiak", "tier": "deepcut" },
+        {
+          "answer": "Csardas",
+          "tier": "deepcut",
+          "aliases": ["Czardas"],
+          "quip": "A traditional Hungarian tavern dance that begins at a glacial, moody pace before accelerating into a blur of spinning boots."
+        },
+        { "answer": "Fandango", "tier": "deepcut" },
+        { "answer": "Sevillanas", "tier": "deepcut" },
+        { "answer": "Jota", "tier": "deepcut" },
+        { "answer": "Sardana", "tier": "deepcut" },
+        {
+          "answer": "Morris Dance",
+          "tier": "deepcut",
+          "aliases": ["Morris Dancing"]
+        },
+        { "answer": "Highland Fling", "tier": "deepcut" },
+        { "answer": "Clogging", "tier": "deepcut" },
+        { "answer": "Zydeco", "tier": "deepcut" },
+        { "answer": "Balboa", "tier": "deepcut" },
+        {
+          "answer": "Shag",
+          "tier": "deepcut",
+          "aliases": ["Carolina Shag", "Collegiate Shag"]
+        },
+        { "answer": "Boogie-Woogie", "tier": "deepcut" },
+        { "answer": "Peabody", "tier": "deepcut" },
+        { "answer": "Maxixe", "tier": "deepcut" },
+        { "answer": "Forro", "tier": "deepcut" },
+        { "answer": "Frevo", "tier": "deepcut" },
+        { "answer": "Lambada", "tier": "deepcut" },
+        { "answer": "Milonga", "tier": "deepcut" },
+        { "answer": "Cueca", "tier": "deepcut" },
+        { "answer": "Marinera", "tier": "deepcut" },
+        { "answer": "Joropo", "tier": "deepcut" },
+        { "answer": "Dancehall", "tier": "deepcut" },
+        { "answer": "Azonto", "tier": "deepcut" },
+        { "answer": "Gumboot Dance", "tier": "deepcut" },
+        {
+          "answer": "Sufi Whirling",
+          "tier": "deepcut",
+          "aliases": ["Whirling Dervish"]
+        },
+        { "answer": "Kecak", "tier": "deepcut" },
+        { "answer": "Legong", "tier": "deepcut" },
+        { "answer": "Pavane", "tier": "deepcut" },
+        { "answer": "Galliard", "tier": "deepcut" },
+        { "answer": "Sarabande", "tier": "deepcut" },
+        { "answer": "Allemande", "tier": "deepcut" },
+        { "answer": "Gigue", "tier": "deepcut" },
+        { "answer": "Quadrille", "tier": "deepcut" },
+        { "answer": "Cotillion", "tier": "deepcut" },
+        { "answer": "Hornpipe", "tier": "deepcut" },
+        { "answer": "Strathspey", "tier": "deepcut" },
+        { "answer": "Tutting", "tier": "deepcut" },
+        {
+          "answer": "Memphis Jookin",
+          "tier": "deepcut",
+          "aliases": ["Jookin"]
+        },
+        {
+          "answer": "Chicago Footwork",
+          "tier": "deepcut",
+          "aliases": ["Footwork"]
+        },
+        { "answer": "Contact Improvisation", "tier": "deepcut" },
+        { "answer": "Lyrical", "tier": "deepcut" },
+        {
+          "answer": "Butoh",
+          "tier": "krillion",
+          "quip": "Born in postwar Japan as an avant-garde rebellion against Western ballet, performed in white body paint at glacial, hauntingly grotesque speeds."
+        },
+        {
+          "answer": "Tinikling",
+          "tier": "krillion",
+          "quip": "The Philippine national dance requires leaping between clashing bamboo poles at breakneck speed, inspired by birds dodging rice-field traps."
+        }
+      ]
+    },
+    {
+      "text": "Name a shade of blue or green",
+      "answers": [
+        { "answer": "Navy", "tier": "plankton", "aliases": ["Navy Blue"] },
+        { "answer": "Sky Blue", "tier": "plankton" },
+        { "answer": "Turquoise", "tier": "plankton" },
+        { "answer": "Teal", "tier": "plankton" },
+        { "answer": "Lime", "tier": "plankton", "aliases": ["Lime Green"] },
+        { "answer": "Olive", "tier": "plankton", "aliases": ["Olive Green"] },
+        {
+          "answer": "Emerald",
+          "tier": "plankton",
+          "aliases": ["Emerald Green"]
+        },
+        { "answer": "Forest Green", "tier": "plankton" },
+        {
+          "answer": "Chartreuse",
+          "tier": "tooclever",
+          "quip": "Named after a French monastery's herbal liqueur, it sits squarely on the border of yellow and green and wins arguments at paint counters."
+        },
+        {
+          "answer": "Grue",
+          "tier": "tooclever",
+          "quip": "Both a linguist's label for languages that merge blue and green and philosopher Nelson Goodman's notoriously annoying thought experiment."
+        },
+        { "answer": "Royal Blue", "tier": "schooler" },
+        { "answer": "Baby Blue", "tier": "schooler" },
+        { "answer": "Light Blue", "tier": "schooler" },
+        { "answer": "Dark Blue", "tier": "schooler" },
+        { "answer": "Cobalt", "tier": "schooler", "aliases": ["Cobalt Blue"] },
+        { "answer": "Cyan", "tier": "schooler" },
+        { "answer": "Aqua", "tier": "schooler" },
+        { "answer": "Aquamarine", "tier": "schooler" },
+        { "answer": "Indigo", "tier": "schooler" },
+        {
+          "answer": "Sapphire",
+          "tier": "schooler",
+          "aliases": ["Sapphire Blue"]
+        },
+        { "answer": "Midnight Blue", "tier": "schooler" },
+        { "answer": "Mint", "tier": "schooler", "aliases": ["Mint Green"] },
+        { "answer": "Sage", "tier": "schooler", "aliases": ["Sage Green"] },
+        { "answer": "Jade", "tier": "schooler", "aliases": ["Jade Green"] },
+        {
+          "answer": "Seafoam",
+          "tier": "schooler",
+          "aliases": ["Seafoam Green"]
+        },
+        { "answer": "Kelly Green", "tier": "schooler" },
+        { "answer": "Hunter Green", "tier": "schooler" },
+        { "answer": "Neon Green", "tier": "schooler" },
+        { "answer": "Moss Green", "tier": "schooler", "aliases": ["Moss"] },
+        { "answer": "Periwinkle", "tier": "schooler" },
+        { "answer": "Cerulean", "tier": "rare", "aliases": ["Cerulean Blue"] },
+        { "answer": "Azure", "tier": "rare" },
+        {
+          "answer": "Ultramarine",
+          "tier": "rare",
+          "quip": "Ground from Afghan lapis lazuli and shipped 'beyond the sea,' it cost Renaissance painters more by weight than gold."
+        },
+        { "answer": "Prussian Blue", "tier": "rare" },
+        {
+          "answer": "Cornflower Blue",
+          "tier": "rare",
+          "aliases": ["Cornflower"]
+        },
+        { "answer": "Powder Blue", "tier": "rare" },
+        { "answer": "Steel Blue", "tier": "rare" },
+        { "answer": "Slate Blue", "tier": "rare" },
+        {
+          "answer": "Robin's Egg Blue",
+          "tier": "rare",
+          "aliases": ["Robin Egg Blue", "Tiffany Blue"]
+        },
+        { "answer": "Denim Blue", "tier": "rare", "aliases": ["Denim"] },
+        { "answer": "Electric Blue", "tier": "rare" },
+        { "answer": "Ice Blue", "tier": "rare" },
+        { "answer": "Peacock Blue", "tier": "rare" },
+        { "answer": "Petrol Blue", "tier": "rare", "aliases": ["Petrol"] },
+        { "answer": "Dodger Blue", "tier": "rare" },
+        { "answer": "Carolina Blue", "tier": "rare" },
+        {
+          "answer": "Pistachio",
+          "tier": "rare",
+          "aliases": ["Pistachio Green"]
+        },
+        { "answer": "Avocado", "tier": "rare", "aliases": ["Avocado Green"] },
+        { "answer": "Fern", "tier": "rare", "aliases": ["Fern Green"] },
+        { "answer": "Pine Green", "tier": "rare" },
+        { "answer": "Shamrock", "tier": "rare", "aliases": ["Shamrock Green"] },
+        { "answer": "Spring Green", "tier": "rare" },
+        { "answer": "Sea Green", "tier": "rare" },
+        {
+          "answer": "Celadon",
+          "tier": "rare",
+          "quip": "A pale jade-gray green immortalized by Chinese and Korean stoneware glazes and named after a shepherd in a 17th-century French novel."
+        },
+        { "answer": "Viridian", "tier": "rare" },
+        { "answer": "Malachite", "tier": "rare" },
+        {
+          "answer": "British Racing Green",
+          "tier": "rare",
+          "aliases": ["Racing Green"]
+        },
+        {
+          "answer": "Army Green",
+          "tier": "rare",
+          "aliases": ["Military Green", "Olive Drab"]
+        },
+        { "answer": "Apple Green", "tier": "rare" },
+        { "answer": "Laurel Green", "tier": "rare" },
+        { "answer": "Lapis Lazuli", "tier": "deepcut", "aliases": ["Lapis"] },
+        {
+          "answer": "Egyptian Blue",
+          "tier": "deepcut",
+          "quip": "Synthesized around 2500 BCE from sand, copper, and lime, making it humanity's oldest known artificial pigment."
+        },
+        { "answer": "Maya Blue", "tier": "deepcut" },
+        { "answer": "Han Blue", "tier": "deepcut" },
+        {
+          "answer": "International Klein Blue",
+          "tier": "deepcut",
+          "aliases": ["Klein Blue", "IKB"],
+          "quip": "French artist Yves Klein patented the resin binder for this electric matte ultramarine so he could spend years painting monochromatic canvases in one shade."
+        },
+        {
+          "answer": "Phthalo Blue",
+          "tier": "deepcut",
+          "aliases": ["Phthalocyanine Blue"]
+        },
+        {
+          "answer": "Phthalo Green",
+          "tier": "deepcut",
+          "aliases": ["Phthalocyanine Green"]
+        },
+        { "answer": "Smalt", "tier": "deepcut" },
+        { "answer": "Woad", "tier": "deepcut" },
+        { "answer": "Zaffre", "tier": "deepcut" },
+        { "answer": "Glaucous", "tier": "deepcut" },
+        {
+          "answer": "Verdigris",
+          "tier": "deepcut",
+          "quip": "Literally 'green of Greece' in Old French — the exact weathered copper patina coating the Statue of Liberty."
+        },
+        { "answer": "Verditer", "tier": "deepcut" },
+        { "answer": "Paris Green", "tier": "deepcut" },
+        { "answer": "Hooker's Green", "tier": "deepcut" },
+        { "answer": "Sap Green", "tier": "deepcut" },
+        {
+          "answer": "Terre Verte",
+          "tier": "deepcut",
+          "aliases": ["Green Earth"]
+        },
+        { "answer": "Chrysoprase", "tier": "deepcut" },
+        { "answer": "Peridot", "tier": "deepcut" },
+        { "answer": "Absinthe", "tier": "deepcut" },
+        { "answer": "Billiard Green", "tier": "deepcut" },
+        { "answer": "Brunswick Green", "tier": "deepcut" },
+        { "answer": "Cadmium Green", "tier": "deepcut" },
+        { "answer": "Chrome Green", "tier": "deepcut" },
+        { "answer": "Feldgrau", "tier": "deepcut" },
+        { "answer": "Harlequin", "tier": "deepcut" },
+        { "answer": "Lincoln Green", "tier": "deepcut" },
+        { "answer": "Mantis", "tier": "deepcut" },
+        { "answer": "Myrtle", "tier": "deepcut", "aliases": ["Myrtle Green"] },
+        { "answer": "Nyanza", "tier": "deepcut" },
+        { "answer": "Reseda Green", "tier": "deepcut" },
+        { "answer": "Rifle Green", "tier": "deepcut" },
+        { "answer": "Skobeloff", "tier": "deepcut" },
+        { "answer": "Xanadu", "tier": "deepcut" },
+        { "answer": "Air Force Blue", "tier": "deepcut" },
+        { "answer": "Alice Blue", "tier": "deepcut" },
+        { "answer": "Bice", "tier": "deepcut" },
+        { "answer": "Bleu de France", "tier": "deepcut" },
+        { "answer": "Bondi Blue", "tier": "deepcut" },
+        { "answer": "Cadet Blue", "tier": "deepcut" },
+        { "answer": "Cambridge Blue", "tier": "deepcut" },
+        { "answer": "Capri", "tier": "deepcut", "aliases": ["Capri Blue"] },
+        { "answer": "Delft Blue", "tier": "deepcut" },
+        { "answer": "Duck Egg Blue", "tier": "deepcut" },
+        { "answer": "Eton Blue", "tier": "deepcut" },
+        { "answer": "Majorelle Blue", "tier": "deepcut" },
+        { "answer": "Mazarine", "tier": "deepcut" },
+        { "answer": "Oxford Blue", "tier": "deepcut" },
+        { "answer": "Persian Blue", "tier": "deepcut" },
+        { "answer": "Savoy Blue", "tier": "deepcut" },
+        { "answer": "Yale Blue", "tier": "deepcut" },
+        { "answer": "Zomp", "tier": "deepcut" },
+        {
+          "answer": "YInMn Blue",
+          "tier": "krillion",
+          "quip": "Discovered completely by accident in an Oregon State University lab in 2009, it was the first new inorganic blue pigment found in over two centuries."
+        },
+        {
+          "answer": "Scheele's Green",
+          "tier": "krillion",
+          "quip": "A dazzling eighteenth-century wallpaper pigment laced with arsenic that looked lovely in damp Victorian bedrooms and may have helped poison Napoleon."
+        }
+      ]
+    },
+    {
+      "text": "Name a type of fabric or textile",
+      "answers": [
+        { "answer": "Cotton", "tier": "plankton" },
+        { "answer": "Silk", "tier": "plankton" },
+        { "answer": "Wool", "tier": "plankton" },
+        {
+          "answer": "Denim",
+          "tier": "plankton",
+          "quip": "Short for serge de Nimes — a sturdy French twill that crossed the Atlantic and ended up riveted into gold-rush work pants."
+        },
+        { "answer": "Polyester", "tier": "plankton" },
+        { "answer": "Linen", "tier": "plankton" },
+        { "answer": "Velvet", "tier": "plankton" },
+        { "answer": "Lace", "tier": "plankton" },
+        {
+          "answer": "Gore-Tex",
+          "tier": "tooclever",
+          "quip": "A trademarked PTFE membrane stretched into microscopic pores rather than a traditional weave, yet your rain jacket insists it counts."
+        },
+        { "answer": "Satin", "tier": "schooler" },
+        { "answer": "Cashmere", "tier": "schooler" },
+        { "answer": "Fleece", "tier": "schooler" },
+        { "answer": "Flannel", "tier": "schooler" },
+        { "answer": "Corduroy", "tier": "schooler" },
+        { "answer": "Tweed", "tier": "schooler" },
+        { "answer": "Suede", "tier": "schooler" },
+        { "answer": "Leather", "tier": "schooler" },
+        { "answer": "Nylon", "tier": "schooler" },
+        {
+          "answer": "Spandex",
+          "tier": "schooler",
+          "aliases": ["Elastane", "Lycra"]
+        },
+        { "answer": "Rayon", "tier": "schooler", "aliases": ["Viscose"] },
+        { "answer": "Acrylic", "tier": "schooler" },
+        { "answer": "Chiffon", "tier": "schooler" },
+        { "answer": "Tulle", "tier": "schooler" },
+        { "answer": "Canvas", "tier": "schooler" },
+        { "answer": "Burlap", "tier": "schooler", "aliases": ["Hessian"] },
+        { "answer": "Felt", "tier": "schooler" },
+        { "answer": "Jersey", "tier": "schooler" },
+        { "answer": "Organza", "tier": "rare" },
+        { "answer": "Taffeta", "tier": "rare" },
+        { "answer": "Brocade", "tier": "rare" },
+        { "answer": "Damask", "tier": "rare" },
+        { "answer": "Jacquard", "tier": "rare" },
+        {
+          "answer": "Seersucker",
+          "tier": "rare",
+          "quip": "Derived from the Persian shir-o-shakar ('milk and sugar') for its alternating smooth and puckered stripes."
+        },
+        { "answer": "Chambray", "tier": "rare" },
+        { "answer": "Gingham", "tier": "rare" },
+        { "answer": "Tartan", "tier": "rare", "aliases": ["Plaid"] },
+        { "answer": "Houndstooth", "tier": "rare" },
+        { "answer": "Herringbone", "tier": "rare" },
+        { "answer": "Twill", "tier": "rare" },
+        { "answer": "Poplin", "tier": "rare" },
+        {
+          "answer": "Muslin",
+          "tier": "rare",
+          "quip": "Named after Mosul, Iraq, though the legendary gossamer varieties spun in Dhaka were once nicknamed 'woven wind.'"
+        },
+        { "answer": "Gauze", "tier": "rare" },
+        { "answer": "Cheesecloth", "tier": "rare" },
+        {
+          "answer": "Terrycloth",
+          "tier": "rare",
+          "aliases": ["Terry Cloth"]
+        },
+        { "answer": "Microfiber", "tier": "rare" },
+        { "answer": "Neoprene", "tier": "rare" },
+        {
+          "answer": "Kevlar",
+          "tier": "rare",
+          "quip": "Invented by DuPont chemist Stephanie Kwolek in 1965 while searching for lightweight tire fibers, five times stronger than steel by weight."
+        },
+        { "answer": "Hemp", "tier": "rare" },
+        { "answer": "Mohair", "tier": "rare" },
+        { "answer": "Alpaca", "tier": "rare" },
+        { "answer": "Angora", "tier": "rare" },
+        { "answer": "Merino", "tier": "rare" },
+        { "answer": "Lyocell", "tier": "rare", "aliases": ["Tencel"] },
+        { "answer": "Modal", "tier": "rare" },
+        { "answer": "Chino", "tier": "rare" },
+        { "answer": "Gabardine", "tier": "rare" },
+        { "answer": "Velour", "tier": "rare" },
+        { "answer": "Velveteen", "tier": "rare" },
+        { "answer": "Chenille", "tier": "rare" },
+        { "answer": "Crepe", "tier": "rare" },
+        { "answer": "Georgette", "tier": "rare" },
+        { "answer": "Batiste", "tier": "deepcut" },
+        { "answer": "Voile", "tier": "deepcut" },
+        { "answer": "Lawn", "tier": "deepcut" },
+        { "answer": "Organdy", "tier": "deepcut", "aliases": ["Organdie"] },
+        { "answer": "Cambric", "tier": "deepcut" },
+        { "answer": "Calico", "tier": "deepcut" },
+        { "answer": "Chintz", "tier": "deepcut" },
+        { "answer": "Percale", "tier": "deepcut" },
+        { "answer": "Sateen", "tier": "deepcut" },
+        { "answer": "Broadcloth", "tier": "deepcut" },
+        { "answer": "Oxford Cloth", "tier": "deepcut", "aliases": ["Oxford"] },
+        { "answer": "Pique", "tier": "deepcut" },
+        { "answer": "Ponte", "tier": "deepcut", "aliases": ["Ponte Roma"] },
+        { "answer": "Boucle", "tier": "deepcut" },
+        { "answer": "Matelasse", "tier": "deepcut" },
+        { "answer": "Faille", "tier": "deepcut" },
+        { "answer": "Bengaline", "tier": "deepcut" },
+        { "answer": "Shantung", "tier": "deepcut" },
+        { "answer": "Dupioni", "tier": "deepcut" },
+        { "answer": "Habotai", "tier": "deepcut" },
+        { "answer": "Charmeuse", "tier": "deepcut" },
+        { "answer": "Challis", "tier": "deepcut" },
+        { "answer": "Foulard", "tier": "deepcut" },
+        { "answer": "Lame", "tier": "deepcut" },
+        { "answer": "Moire", "tier": "deepcut" },
+        { "answer": "Plisse", "tier": "deepcut" },
+        { "answer": "Crinoline", "tier": "deepcut" },
+        { "answer": "Buckram", "tier": "deepcut" },
+        {
+          "answer": "Duck Cloth",
+          "tier": "deepcut",
+          "aliases": ["Cotton Duck", "Canvas Duck"]
+        },
+        { "answer": "Ripstop", "tier": "deepcut" },
+        { "answer": "Cordura", "tier": "deepcut" },
+        { "answer": "Oilcloth", "tier": "deepcut" },
+        { "answer": "Barkcloth", "tier": "deepcut", "aliases": ["Tapa"] },
+        { "answer": "Kente", "tier": "deepcut" },
+        { "answer": "Ikat", "tier": "deepcut" },
+        { "answer": "Batik", "tier": "deepcut" },
+        { "answer": "Worsted", "tier": "deepcut" },
+        { "answer": "Melton", "tier": "deepcut" },
+        { "answer": "Loden", "tier": "deepcut" },
+        { "answer": "Vicuna", "tier": "deepcut" },
+        { "answer": "Pashmina", "tier": "deepcut" },
+        {
+          "answer": "Shahtoosh",
+          "tier": "deepcut",
+          "quip": "So impossibly fine a whole shawl slides through a wedding ring, and strictly banned worldwide to protect the endangered Tibetan antelope."
+        },
+        { "answer": "Ramie", "tier": "deepcut" },
+        { "answer": "Jute", "tier": "deepcut" },
+        { "answer": "Sisal", "tier": "deepcut" },
+        { "answer": "Coir", "tier": "deepcut" },
+        { "answer": "Abaca", "tier": "deepcut" },
+        { "answer": "Pina", "tier": "deepcut" },
+        { "answer": "Nankeen", "tier": "deepcut" },
+        { "answer": "Fustian", "tier": "deepcut" },
+        { "answer": "Linsey-Woolsey", "tier": "deepcut" },
+        { "answer": "Dimity", "tier": "deepcut" },
+        { "answer": "Osnaburg", "tier": "deepcut" },
+        { "answer": "Ticking", "tier": "deepcut" },
+        { "answer": "Toile", "tier": "deepcut" },
+        {
+          "answer": "Byssus",
+          "tier": "krillion",
+          "aliases": ["Sea Silk"],
+          "quip": "Spun from the golden filaments of a giant Mediterranean clam, it was once worth more than gold and is now woven by a lone surviving master in Sardinia."
+        },
+        {
+          "answer": "Qiviut",
+          "tier": "krillion",
+          "quip": "The downy underwool of the Arctic muskox is eight times warmer than sheep's wool and never shrinks in hot water."
+        }
+      ]
+    },
+    {
+      "text": "Name a type of cloud",
+      "answers": [
+        { "answer": "Cumulus", "tier": "plankton" },
+        { "answer": "Stratus", "tier": "plankton" },
+        { "answer": "Cirrus", "tier": "plankton" },
+        { "answer": "Cumulonimbus", "tier": "plankton" },
+        { "answer": "Nimbus", "tier": "plankton" },
+        {
+          "answer": "Fog",
+          "tier": "tooclever",
+          "quip": "Meteorologically just a stratus cloud with zero ambition that decided to lie down on the ground."
+        },
+        {
+          "answer": "Contrail",
+          "tier": "tooclever",
+          "aliases": ["Condensation Trail", "Homogenitus"],
+          "quip": "Jet-exhaust ice trails are officially cataloged by the World Meteorological Organization as Cirrus homogenitus, so this snarky pick is completely legal."
+        },
+        { "answer": "Nimbostratus", "tier": "schooler" },
+        { "answer": "Stratocumulus", "tier": "schooler" },
+        { "answer": "Altocumulus", "tier": "schooler" },
+        { "answer": "Altostratus", "tier": "schooler" },
+        { "answer": "Cirrocumulus", "tier": "schooler" },
+        { "answer": "Cirrostratus", "tier": "schooler" },
+        {
+          "answer": "Thunderhead",
+          "tier": "schooler",
+          "aliases": ["Anvil Cloud"]
+        },
+        {
+          "answer": "Lenticular",
+          "tier": "schooler",
+          "aliases": ["Lenticular Cloud", "Altocumulus Lenticularis"],
+          "quip": "Smooth, lens-shaped mountain clouds responsible for more mistaken UFO reports than almost anything else in the sky."
+        },
+        {
+          "answer": "Mammatus",
+          "tier": "schooler",
+          "aliases": ["Mamma", "Mammatus Cloud"],
+          "quip": "Dramatic pouch-like lobes hanging beneath thunderstorm anvils, named from the Latin for udder by meteorologists who did not overthink it."
+        },
+        { "answer": "Shelf Cloud", "tier": "schooler", "aliases": ["Arcus"] },
+        { "answer": "Wall Cloud", "tier": "schooler", "aliases": ["Murus"] },
+        { "answer": "Funnel Cloud", "tier": "schooler", "aliases": ["Tuba"] },
+        {
+          "answer": "Cumulus Humilis",
+          "tier": "rare",
+          "aliases": ["Fair Weather Cumulus"]
+        },
+        { "answer": "Cumulus Mediocris", "tier": "rare" },
+        {
+          "answer": "Cumulus Congestus",
+          "tier": "rare",
+          "aliases": ["Towering Cumulus", "Congestus"]
+        },
+        {
+          "answer": "Cumulus Fractus",
+          "tier": "rare",
+          "aliases": ["Fractus", "Scud", "Scud Cloud"]
+        },
+        { "answer": "Stratus Fractus", "tier": "rare" },
+        { "answer": "Stratus Nebulosus", "tier": "rare" },
+        {
+          "answer": "Cirrus Uncinus",
+          "tier": "rare",
+          "aliases": ["Mare's Tails"]
+        },
+        { "answer": "Cirrus Fibratus", "tier": "rare" },
+        { "answer": "Cirrus Spissatus", "tier": "rare" },
+        {
+          "answer": "Altocumulus Castellanus",
+          "tier": "rare",
+          "aliases": ["Castellanus"]
+        },
+        {
+          "answer": "Altocumulus Floccus",
+          "tier": "rare",
+          "aliases": ["Floccus"]
+        },
+        { "answer": "Roll Cloud", "tier": "rare", "aliases": ["Volutus"] },
+        {
+          "answer": "Pileus",
+          "tier": "rare",
+          "aliases": ["Cap Cloud", "Scarf Cloud"]
+        },
+        { "answer": "Virga", "tier": "rare" },
+        {
+          "answer": "Noctilucent",
+          "tier": "rare",
+          "aliases": ["Noctilucent Cloud", "Polar Mesospheric Cloud"],
+          "quip": "The highest clouds on Earth, glowing electric blue fifty miles up in the mesosphere long after sunset."
+        },
+        {
+          "answer": "Pyrocumulus",
+          "tier": "rare",
+          "aliases": ["Flammagenitus"]
+        },
+        { "answer": "Pyrocumulonimbus", "tier": "rare", "aliases": ["PyroCb"] },
+        {
+          "answer": "Morning Glory",
+          "tier": "rare",
+          "aliases": ["Morning Glory Cloud"]
+        },
+        {
+          "answer": "Kelvin-Helmholtz",
+          "tier": "deepcut",
+          "aliases": ["Kelvin-Helmholtz Cloud", "Fluctus"],
+          "quip": "Row after row of breaking ocean-wave curls sculpted by wind shear, lasting only minutes before dissolving back into the sky."
+        },
+        {
+          "answer": "Fallstreak Hole",
+          "tier": "deepcut",
+          "aliases": ["Hole Punch Cloud", "Cavum"],
+          "quip": "A circular void punched through a supercooled cloud deck when a passing airplane triggers a sudden chain reaction of freezing."
+        },
+        { "answer": "Pannus", "tier": "deepcut" },
+        { "answer": "Velum", "tier": "deepcut" },
+        { "answer": "Incus", "tier": "deepcut" },
+        { "answer": "Calvus", "tier": "deepcut" },
+        { "answer": "Capillatus", "tier": "deepcut" },
+        { "answer": "Praecipitatio", "tier": "deepcut" },
+        { "answer": "Mackerel Sky", "tier": "deepcut" },
+        { "answer": "Banner Cloud", "tier": "deepcut" },
+        { "answer": "Rotor Cloud", "tier": "deepcut" },
+        {
+          "answer": "Horseshoe Vortex",
+          "tier": "deepcut",
+          "aliases": ["Horseshoe Cloud"]
+        },
+        {
+          "answer": "Actinoform",
+          "tier": "deepcut",
+          "aliases": ["Actinoform Cloud"]
+        },
+        { "answer": "Ship Track", "tier": "deepcut" },
+        { "answer": "Cataractagenitus", "tier": "deepcut" },
+        { "answer": "Silvagenitus", "tier": "deepcut" },
+        { "answer": "Homomutatus", "tier": "deepcut" },
+        { "answer": "Cirrus Intortus", "tier": "deepcut" },
+        { "answer": "Cirrus Vertebratus", "tier": "deepcut" },
+        { "answer": "Cirrus Radiatus", "tier": "deepcut" },
+        { "answer": "Cirrus Duplicatus", "tier": "deepcut" },
+        {
+          "answer": "Altocumulus Undulatus",
+          "tier": "deepcut",
+          "aliases": ["Undulatus"]
+        },
+        { "answer": "Altocumulus Perlucidus", "tier": "deepcut" },
+        { "answer": "Altocumulus Translucidus", "tier": "deepcut" },
+        { "answer": "Altocumulus Opacus", "tier": "deepcut" },
+        {
+          "answer": "Altocumulus Lacunosus",
+          "tier": "deepcut",
+          "aliases": ["Lacunosus"]
+        },
+        { "answer": "Stratocumulus Undulatus", "tier": "deepcut" },
+        { "answer": "Cirrocumulus Stratiformis", "tier": "deepcut" },
+        { "answer": "Cirrocumulus Lenticularis", "tier": "deepcut" },
+        { "answer": "Cloud Street", "tier": "deepcut" },
+        {
+          "answer": "Asperitas",
+          "tier": "krillion",
+          "aliases": ["Undulatus Asperatus", "Asperatus"],
+          "quip": "Added to the International Cloud Atlas in 2017 after a decade-long campaign by the Cloud Appreciation Society, looking like the turbulent underside of a stormy sea."
+        },
+        {
+          "answer": "Nacreous",
+          "tier": "krillion",
+          "aliases": [
+            "Nacreous Cloud",
+            "Mother-of-Pearl Cloud",
+            "Polar Stratospheric Cloud"
+          ],
+          "quip": "Forming fifteen miles up in the frigid polar stratosphere, they shimmer with iridescent pastels while quietly catalyzing ozone depletion."
+        }
+      ]
+    }
+  ]
+}

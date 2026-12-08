@@ -1,0 +1,1337 @@
+{
+  "pack": "sports-and-games",
+  "prompts": [
+    {
+      "text": "Name an NFL team",
+      "answers": [
+        {
+          "answer": "Dallas Cowboys",
+          "tier": "plankton",
+          "aliases": ["Cowboys"]
+        },
+        {
+          "answer": "Kansas City Chiefs",
+          "tier": "plankton",
+          "aliases": ["Chiefs"]
+        },
+        {
+          "answer": "New England Patriots",
+          "tier": "plankton",
+          "aliases": ["Patriots", "Pats"]
+        },
+        {
+          "answer": "Green Bay Packers",
+          "tier": "plankton",
+          "aliases": ["Packers", "Pack"]
+        },
+        {
+          "answer": "Philadelphia Eagles",
+          "tier": "plankton",
+          "aliases": ["Eagles"]
+        },
+        {
+          "answer": "San Francisco 49ers",
+          "tier": "plankton",
+          "aliases": ["49ers", "Niners"]
+        },
+        {
+          "answer": "Pittsburgh Steelers",
+          "tier": "plankton",
+          "aliases": ["Steelers"]
+        },
+        {
+          "answer": "Chicago Bears",
+          "tier": "plankton",
+          "aliases": ["Bears"]
+        },
+        {
+          "answer": "Washington Football Team",
+          "tier": "tooclever",
+          "quip": "For two full seasons, a 90-year-old NFL franchise simply went without a nickname."
+        },
+        {
+          "answer": "Buffalo Bills",
+          "tier": "schooler",
+          "aliases": ["Bills"]
+        },
+        {
+          "answer": "Miami Dolphins",
+          "tier": "schooler",
+          "aliases": ["Dolphins", "Fins"]
+        },
+        {
+          "answer": "New York Jets",
+          "tier": "schooler",
+          "aliases": ["Jets"]
+        },
+        {
+          "answer": "New York Giants",
+          "tier": "schooler",
+          "aliases": ["Giants"]
+        },
+        {
+          "answer": "Baltimore Ravens",
+          "tier": "schooler",
+          "aliases": ["Ravens"]
+        },
+        {
+          "answer": "Cincinnati Bengals",
+          "tier": "schooler",
+          "aliases": ["Bengals"]
+        },
+        {
+          "answer": "Cleveland Browns",
+          "tier": "schooler",
+          "aliases": ["Browns"]
+        },
+        {
+          "answer": "Denver Broncos",
+          "tier": "schooler",
+          "aliases": ["Broncos"]
+        },
+        {
+          "answer": "Las Vegas Raiders",
+          "tier": "schooler",
+          "aliases": ["Raiders"]
+        },
+        {
+          "answer": "Los Angeles Chargers",
+          "tier": "schooler",
+          "aliases": ["Chargers", "Bolts"]
+        },
+        {
+          "answer": "Los Angeles Rams",
+          "tier": "schooler",
+          "aliases": ["Rams"]
+        },
+        {
+          "answer": "Seattle Seahawks",
+          "tier": "schooler",
+          "aliases": ["Seahawks", "Hawks"]
+        },
+        {
+          "answer": "Detroit Lions",
+          "tier": "schooler",
+          "aliases": ["Lions"]
+        },
+        {
+          "answer": "Minnesota Vikings",
+          "tier": "schooler",
+          "aliases": ["Vikings", "Vikes"]
+        },
+        {
+          "answer": "New Orleans Saints",
+          "tier": "schooler",
+          "aliases": ["Saints"]
+        },
+        {
+          "answer": "Tampa Bay Buccaneers",
+          "tier": "schooler",
+          "aliases": ["Buccaneers", "Bucs"]
+        },
+        {
+          "answer": "Atlanta Falcons",
+          "tier": "schooler",
+          "aliases": ["Falcons"]
+        },
+        {
+          "answer": "Washington Commanders",
+          "tier": "schooler",
+          "aliases": ["Commanders"]
+        },
+        {
+          "answer": "Indianapolis Colts",
+          "tier": "rare",
+          "aliases": ["Colts"]
+        },
+        {
+          "answer": "Houston Texans",
+          "tier": "rare",
+          "aliases": ["Texans"]
+        },
+        {
+          "answer": "Jacksonville Jaguars",
+          "tier": "rare",
+          "aliases": ["Jaguars", "Jags"]
+        },
+        {
+          "answer": "Tennessee Titans",
+          "tier": "rare",
+          "aliases": ["Titans"]
+        },
+        {
+          "answer": "Carolina Panthers",
+          "tier": "rare",
+          "aliases": ["Panthers"]
+        },
+        {
+          "answer": "Arizona Cardinals",
+          "tier": "rare",
+          "aliases": ["Cardinals", "Cards"]
+        },
+        {
+          "answer": "Houston Oilers",
+          "tier": "rare",
+          "aliases": ["Oilers", "Tennessee Oilers"]
+        },
+        { "answer": "Oakland Raiders", "tier": "rare" },
+        { "answer": "San Diego Chargers", "tier": "rare" },
+        {
+          "answer": "St. Louis Rams",
+          "tier": "rare",
+          "aliases": ["Saint Louis Rams"]
+        },
+        { "answer": "Baltimore Colts", "tier": "rare" },
+        { "answer": "Washington Redskins", "tier": "rare" },
+        { "answer": "Los Angeles Raiders", "tier": "rare" },
+        {
+          "answer": "St. Louis Cardinals",
+          "tier": "rare",
+          "aliases": ["Saint Louis Cardinals"]
+        },
+        { "answer": "Phoenix Cardinals", "tier": "rare" },
+        { "answer": "Chicago Cardinals", "tier": "rare" },
+        { "answer": "Boston Patriots", "tier": "rare" },
+        { "answer": "New York Titans", "tier": "rare" },
+        { "answer": "Dallas Texans", "tier": "rare" },
+        {
+          "answer": "Canton Bulldogs",
+          "tier": "deepcut",
+          "quip": "Led by Jim Thorpe and undefeated across 1922–23, they helped make Canton home to the Pro Football Hall of Fame."
+        },
+        {
+          "answer": "Decatur Staleys",
+          "tier": "deepcut",
+          "quip": "Founded by a starch company in 1920 before relocating to Chicago and becoming the Bears."
+        },
+        {
+          "answer": "Dayton Triangles",
+          "tier": "deepcut",
+          "quip": "Won the very first NFL game in October 1920 and never won another franchise home after 1929."
+        },
+        {
+          "answer": "Providence Steam Roller",
+          "tier": "deepcut",
+          "aliases": ["Providence Steamroller"],
+          "quip": "The 1928 NFL champions played inside a converted bicycle-racing velodrome in Rhode Island."
+        },
+        { "answer": "Frankford Yellow Jackets", "tier": "deepcut" },
+        { "answer": "Portsmouth Spartans", "tier": "deepcut" },
+        { "answer": "Akron Pros", "tier": "deepcut" },
+        { "answer": "Duluth Eskimos", "tier": "deepcut" },
+        {
+          "answer": "Steagles",
+          "tier": "deepcut",
+          "aliases": ["Phil-Pitt Steagles", "Philadelphia-Pittsburgh Steagles"],
+          "quip": "A 1943 wartime merger of the Eagles and Steelers forced by World War II player shortages."
+        },
+        { "answer": "Card-Pitt", "tier": "deepcut" },
+        { "answer": "Cleveland Rams", "tier": "deepcut" },
+        { "answer": "Boston Redskins", "tier": "deepcut" },
+        { "answer": "Boston Braves", "tier": "deepcut" },
+        { "answer": "New York Yanks", "tier": "deepcut" },
+        { "answer": "Boston Yanks", "tier": "deepcut" },
+        { "answer": "Brooklyn Dodgers", "tier": "deepcut" },
+        { "answer": "Staten Island Stapletons", "tier": "deepcut" },
+        { "answer": "Rochester Jeffersons", "tier": "deepcut" },
+        {
+          "answer": "Oorang Indians",
+          "tier": "deepcut",
+          "quip": "An all-Native American traveling squad sponsored by an Ohio Airedale terrier kennel in 1922–23."
+        },
+        { "answer": "Columbus Panhandles", "tier": "deepcut" },
+        { "answer": "Hammond Pros", "tier": "deepcut" },
+        { "answer": "Muncie Flyers", "tier": "deepcut" },
+        { "answer": "Cleveland Bulldogs", "tier": "deepcut" },
+        { "answer": "Minneapolis Red Jackets", "tier": "deepcut" },
+        { "answer": "Cincinnati Celts", "tier": "deepcut" },
+        {
+          "answer": "Pottsville Maroons",
+          "tier": "krillion",
+          "quip": "Won the 1925 NFL title on the field, only to be stripped of it for playing an unauthorized exhibition game."
+        },
+        {
+          "answer": "Tonawanda Kardex",
+          "tier": "krillion",
+          "quip": "Played exactly one NFL game in 1921, lost 45–0 to the Rochester Jeffersons, and folded on the spot."
+        }
+      ]
+    },
+    {
+      "text": "Name an MLB team",
+      "answers": [
+        {
+          "answer": "New York Yankees",
+          "tier": "plankton",
+          "aliases": ["Yankees", "Yanks"]
+        },
+        {
+          "answer": "Boston Red Sox",
+          "tier": "plankton",
+          "aliases": ["Red Sox", "BoSox"]
+        },
+        {
+          "answer": "Los Angeles Dodgers",
+          "tier": "plankton",
+          "aliases": ["Dodgers"]
+        },
+        {
+          "answer": "Chicago Cubs",
+          "tier": "plankton",
+          "aliases": ["Cubs", "Cubbies"]
+        },
+        {
+          "answer": "New York Mets",
+          "tier": "plankton",
+          "aliases": ["Mets"]
+        },
+        {
+          "answer": "Atlanta Braves",
+          "tier": "plankton",
+          "aliases": ["Braves"]
+        },
+        {
+          "answer": "Houston Astros",
+          "tier": "plankton",
+          "aliases": ["Astros", "Stros"]
+        },
+        {
+          "answer": "Los Angeles Angels of Anaheim",
+          "tier": "tooclever",
+          "quip": "From 2005 to 2015, their official bilingual name translated to 'The The Angels Angels of Anaheim.'"
+        },
+        {
+          "answer": "Philadelphia Phillies",
+          "tier": "schooler",
+          "aliases": ["Phillies", "Phils"]
+        },
+        {
+          "answer": "San Francisco Giants",
+          "tier": "schooler",
+          "aliases": ["Giants"]
+        },
+        {
+          "answer": "St. Louis Cardinals",
+          "tier": "schooler",
+          "aliases": ["Cardinals", "Cards", "Saint Louis Cardinals"]
+        },
+        {
+          "answer": "Chicago White Sox",
+          "tier": "schooler",
+          "aliases": ["White Sox", "ChiSox"]
+        },
+        {
+          "answer": "San Diego Padres",
+          "tier": "schooler",
+          "aliases": ["Padres", "Friars"]
+        },
+        {
+          "answer": "Los Angeles Angels",
+          "tier": "schooler",
+          "aliases": ["Angels", "Halos"]
+        },
+        {
+          "answer": "Toronto Blue Jays",
+          "tier": "schooler",
+          "aliases": ["Blue Jays", "Jays"]
+        },
+        {
+          "answer": "Texas Rangers",
+          "tier": "schooler",
+          "aliases": ["Rangers"]
+        },
+        {
+          "answer": "Seattle Mariners",
+          "tier": "schooler",
+          "aliases": ["Mariners", "M's"]
+        },
+        {
+          "answer": "Baltimore Orioles",
+          "tier": "schooler",
+          "aliases": ["Orioles", "O's"]
+        },
+        {
+          "answer": "Detroit Tigers",
+          "tier": "schooler",
+          "aliases": ["Tigers"]
+        },
+        {
+          "answer": "Pittsburgh Pirates",
+          "tier": "schooler",
+          "aliases": ["Pirates", "Bucs"]
+        },
+        {
+          "answer": "Cincinnati Reds",
+          "tier": "schooler",
+          "aliases": ["Reds"]
+        },
+        {
+          "answer": "Minnesota Twins",
+          "tier": "schooler",
+          "aliases": ["Twins"]
+        },
+        {
+          "answer": "Washington Nationals",
+          "tier": "schooler",
+          "aliases": ["Nationals", "Nats"]
+        },
+        {
+          "answer": "Athletics",
+          "tier": "schooler",
+          "aliases": ["A's", "Sacramento Athletics"]
+        },
+        {
+          "answer": "Oakland Athletics",
+          "tier": "schooler",
+          "aliases": ["Oakland A's"]
+        },
+        {
+          "answer": "Cleveland Guardians",
+          "tier": "rare",
+          "aliases": ["Guardians"]
+        },
+        {
+          "answer": "Milwaukee Brewers",
+          "tier": "rare",
+          "aliases": ["Brewers", "Brew Crew"]
+        },
+        {
+          "answer": "Arizona Diamondbacks",
+          "tier": "rare",
+          "aliases": ["Diamondbacks", "D-backs", "Dbacks"]
+        },
+        {
+          "answer": "Colorado Rockies",
+          "tier": "rare",
+          "aliases": ["Rockies", "Rox"]
+        },
+        {
+          "answer": "Kansas City Royals",
+          "tier": "rare",
+          "aliases": ["Royals"]
+        },
+        {
+          "answer": "Tampa Bay Rays",
+          "tier": "rare",
+          "aliases": ["Rays"]
+        },
+        {
+          "answer": "Miami Marlins",
+          "tier": "rare",
+          "aliases": ["Marlins"]
+        },
+        {
+          "answer": "Montreal Expos",
+          "tier": "rare",
+          "aliases": ["Expos"]
+        },
+        { "answer": "Brooklyn Dodgers", "tier": "rare" },
+        { "answer": "New York Giants", "tier": "rare" },
+        { "answer": "Cleveland Indians", "tier": "rare" },
+        { "answer": "Florida Marlins", "tier": "rare" },
+        {
+          "answer": "Tampa Bay Devil Rays",
+          "tier": "rare",
+          "aliases": ["Devil Rays"]
+        },
+        { "answer": "California Angels", "tier": "rare" },
+        { "answer": "Anaheim Angels", "tier": "rare" },
+        {
+          "answer": "Washington Senators",
+          "tier": "rare",
+          "aliases": ["Senators"]
+        },
+        {
+          "answer": "St. Louis Browns",
+          "tier": "deepcut",
+          "aliases": ["Saint Louis Browns"]
+        },
+        { "answer": "Kansas City Athletics", "tier": "deepcut" },
+        { "answer": "Philadelphia Athletics", "tier": "deepcut" },
+        { "answer": "Boston Braves", "tier": "deepcut" },
+        { "answer": "Milwaukee Braves", "tier": "deepcut" },
+        {
+          "answer": "Houston Colt .45s",
+          "tier": "deepcut",
+          "aliases": ["Colt .45s", "Houston Colt 45s"],
+          "quip": "Houston's expansion team bore a revolver on its jerseys until the Astrodome inspired a 1965 rebrand."
+        },
+        { "answer": "New York Highlanders", "tier": "deepcut" },
+        {
+          "answer": "Cleveland Naps",
+          "tier": "deepcut",
+          "quip": "Named after their star second baseman and player-manager, Hall of Famer Nap Lajoie."
+        },
+        { "answer": "Brooklyn Superbas", "tier": "deepcut" },
+        { "answer": "Brooklyn Robins", "tier": "deepcut" },
+        { "answer": "Boston Beaneaters", "tier": "deepcut" },
+        { "answer": "Boston Doves", "tier": "deepcut" },
+        { "answer": "Louisville Colonels", "tier": "deepcut" },
+        { "answer": "Providence Grays", "tier": "deepcut" },
+        { "answer": "Baltimore Terrapins", "tier": "deepcut" },
+        { "answer": "Chicago Whales", "tier": "deepcut" },
+        { "answer": "Troy Trojans", "tier": "deepcut" },
+        { "answer": "Buffalo Bisons", "tier": "deepcut" },
+        {
+          "answer": "Worcester Worcesters",
+          "tier": "deepcut",
+          "aliases": ["Worcester Ruby Legs"],
+          "quip": "Home to the very first perfect game in Major League history, thrown by Lee Richmond in 1880."
+        },
+        { "answer": "Pittsburgh Alleghenys", "tier": "deepcut" },
+        { "answer": "St. Louis Perfectos", "tier": "deepcut" },
+        { "answer": "Detroit Wolverines", "tier": "deepcut" },
+        {
+          "answer": "Cleveland Spiders",
+          "tier": "krillion",
+          "quip": "Finished 20–134 in 1899 after their owners traded all the best players to their other team in St. Louis."
+        },
+        {
+          "answer": "Seattle Pilots",
+          "tier": "krillion",
+          "aliases": ["Pilots"],
+          "quip": "Lasted one chaotic 1969 expansion season—immortalized in Jim Bouton's Ball Four—before moving to Milwaukee."
+        }
+      ]
+    },
+    {
+      "text": "Name an NHL team",
+      "answers": [
+        {
+          "answer": "Boston Bruins",
+          "tier": "plankton",
+          "aliases": ["Bruins", "B's"]
+        },
+        {
+          "answer": "Toronto Maple Leafs",
+          "tier": "plankton",
+          "aliases": ["Maple Leafs", "Leafs"]
+        },
+        {
+          "answer": "Montreal Canadiens",
+          "tier": "plankton",
+          "aliases": ["Canadiens", "Habs"]
+        },
+        {
+          "answer": "New York Rangers",
+          "tier": "plankton",
+          "aliases": ["Rangers"]
+        },
+        {
+          "answer": "Chicago Blackhawks",
+          "tier": "plankton",
+          "aliases": ["Blackhawks", "Hawks"]
+        },
+        {
+          "answer": "Detroit Red Wings",
+          "tier": "plankton",
+          "aliases": ["Red Wings", "Wings"]
+        },
+        {
+          "answer": "Pittsburgh Penguins",
+          "tier": "plankton",
+          "aliases": ["Penguins", "Pens"]
+        },
+        {
+          "answer": "Utah Hockey Club",
+          "tier": "tooclever",
+          "aliases": ["Utah HC"],
+          "quip": "Played the entire 2024–25 NHL season under a placeholder name before settling on Mammoth."
+        },
+        {
+          "answer": "Edmonton Oilers",
+          "tier": "schooler",
+          "aliases": ["Oilers"]
+        },
+        {
+          "answer": "Washington Capitals",
+          "tier": "schooler",
+          "aliases": ["Capitals", "Caps"]
+        },
+        {
+          "answer": "Colorado Avalanche",
+          "tier": "schooler",
+          "aliases": ["Avalanche", "Avs"]
+        },
+        {
+          "answer": "Tampa Bay Lightning",
+          "tier": "schooler",
+          "aliases": ["Lightning", "Bolts"]
+        },
+        {
+          "answer": "Vegas Golden Knights",
+          "tier": "schooler",
+          "aliases": ["Golden Knights", "Knights", "VGK"]
+        },
+        {
+          "answer": "Philadelphia Flyers",
+          "tier": "schooler",
+          "aliases": ["Flyers"]
+        },
+        {
+          "answer": "Florida Panthers",
+          "tier": "schooler",
+          "aliases": ["Panthers", "Cats"]
+        },
+        {
+          "answer": "New Jersey Devils",
+          "tier": "schooler",
+          "aliases": ["Devils"]
+        },
+        {
+          "answer": "New York Islanders",
+          "tier": "schooler",
+          "aliases": ["Islanders", "Isles"]
+        },
+        {
+          "answer": "Los Angeles Kings",
+          "tier": "schooler",
+          "aliases": ["Kings"]
+        },
+        {
+          "answer": "Vancouver Canucks",
+          "tier": "schooler",
+          "aliases": ["Canucks", "Nucks"]
+        },
+        {
+          "answer": "Dallas Stars",
+          "tier": "schooler",
+          "aliases": ["Stars"]
+        },
+        {
+          "answer": "St. Louis Blues",
+          "tier": "schooler",
+          "aliases": ["Blues", "Saint Louis Blues"]
+        },
+        {
+          "answer": "Seattle Kraken",
+          "tier": "schooler",
+          "aliases": ["Kraken"]
+        },
+        {
+          "answer": "San Jose Sharks",
+          "tier": "schooler",
+          "aliases": ["Sharks"]
+        },
+        {
+          "answer": "Anaheim Ducks",
+          "tier": "schooler",
+          "aliases": ["Ducks"]
+        },
+        {
+          "answer": "Calgary Flames",
+          "tier": "rare",
+          "aliases": ["Flames"]
+        },
+        {
+          "answer": "Ottawa Senators",
+          "tier": "rare",
+          "aliases": ["Senators", "Sens"]
+        },
+        {
+          "answer": "Winnipeg Jets",
+          "tier": "rare",
+          "aliases": ["Jets"]
+        },
+        {
+          "answer": "Buffalo Sabres",
+          "tier": "rare",
+          "aliases": ["Sabres"]
+        },
+        {
+          "answer": "Carolina Hurricanes",
+          "tier": "rare",
+          "aliases": ["Hurricanes", "Canes"]
+        },
+        {
+          "answer": "Nashville Predators",
+          "tier": "rare",
+          "aliases": ["Predators", "Preds"]
+        },
+        {
+          "answer": "Minnesota Wild",
+          "tier": "rare",
+          "aliases": ["Wild"]
+        },
+        {
+          "answer": "Columbus Blue Jackets",
+          "tier": "rare",
+          "aliases": ["Blue Jackets", "CBJ"]
+        },
+        {
+          "answer": "Utah Mammoth",
+          "tier": "rare",
+          "aliases": ["Mammoth"]
+        },
+        {
+          "answer": "Quebec Nordiques",
+          "tier": "rare",
+          "aliases": ["Nordiques"]
+        },
+        {
+          "answer": "Hartford Whalers",
+          "tier": "rare",
+          "aliases": ["Whalers"],
+          "quip": "Left Connecticut in 1997, though their iconic negative-space logo and Brass Bonanza refuse to die."
+        },
+        {
+          "answer": "Arizona Coyotes",
+          "tier": "rare",
+          "aliases": ["Coyotes", "Phoenix Coyotes"]
+        },
+        {
+          "answer": "Minnesota North Stars",
+          "tier": "rare",
+          "aliases": ["North Stars"]
+        },
+        {
+          "answer": "Atlanta Thrashers",
+          "tier": "rare",
+          "aliases": ["Thrashers"]
+        },
+        {
+          "answer": "Mighty Ducks of Anaheim",
+          "tier": "rare",
+          "aliases": ["Mighty Ducks"]
+        },
+        { "answer": "Atlanta Flames", "tier": "deepcut" },
+        {
+          "answer": "California Golden Seals",
+          "tier": "deepcut",
+          "aliases": ["Oakland Seals", "California Seals", "Golden Seals"],
+          "quip": "Owned by Charlie Finley, they briefly wore white skates on the ice during the 1970s."
+        },
+        {
+          "answer": "Kansas City Scouts",
+          "tier": "deepcut",
+          "aliases": ["Scouts"]
+        },
+        {
+          "answer": "Cleveland Barons",
+          "tier": "deepcut",
+          "aliases": ["Barons"]
+        },
+        {
+          "answer": "Colorado Rockies",
+          "tier": "deepcut",
+          "quip": "Before the baseball team borrowed the name, Denver's NHL Rockies played six seasons before becoming the Devils."
+        },
+        {
+          "answer": "Montreal Maroons",
+          "tier": "deepcut",
+          "aliases": ["Maroons"]
+        },
+        {
+          "answer": "New York Americans",
+          "tier": "deepcut",
+          "aliases": ["Brooklyn Americans"]
+        },
+        {
+          "answer": "St. Louis Eagles",
+          "tier": "deepcut",
+          "aliases": ["Saint Louis Eagles"]
+        },
+        { "answer": "Pittsburgh Pirates", "tier": "deepcut" },
+        { "answer": "Hamilton Tigers", "tier": "deepcut" },
+        {
+          "answer": "Quebec Bulldogs",
+          "tier": "deepcut",
+          "aliases": ["Quebec Athletics"]
+        },
+        { "answer": "Toronto Arenas", "tier": "deepcut" },
+        {
+          "answer": "Toronto St. Patricks",
+          "tier": "deepcut",
+          "aliases": ["Toronto St. Pats"]
+        },
+        { "answer": "Detroit Cougars", "tier": "deepcut" },
+        { "answer": "Detroit Falcons", "tier": "deepcut" },
+        {
+          "answer": "Montreal Wanderers",
+          "tier": "krillion",
+          "aliases": ["Wanderers"],
+          "quip": "Played just four games in the NHL's inaugural 1917–18 season before their arena burned down and they folded."
+        },
+        {
+          "answer": "Philadelphia Quakers",
+          "tier": "krillion",
+          "aliases": ["Quakers"],
+          "quip": "Won only four of 44 games in their lone 1930–31 season, a single-season futility record that still stands."
+        }
+      ]
+    },
+    {
+      "text": "Name a sport contested at the Summer Olympics",
+      "answers": [
+        { "answer": "Swimming", "tier": "plankton" },
+        {
+          "answer": "Athletics",
+          "tier": "plankton",
+          "aliases": ["Track and field", "Track"]
+        },
+        {
+          "answer": "Gymnastics",
+          "tier": "plankton",
+          "aliases": ["Artistic gymnastics"]
+        },
+        { "answer": "Basketball", "tier": "plankton" },
+        {
+          "answer": "Soccer",
+          "tier": "plankton",
+          "aliases": ["Football", "Association football"]
+        },
+        { "answer": "Tennis", "tier": "plankton" },
+        { "answer": "Volleyball", "tier": "plankton" },
+        { "answer": "Boxing", "tier": "plankton" },
+        {
+          "answer": "Breaking",
+          "tier": "tooclever",
+          "aliases": ["Breakdancing", "Break dancing"],
+          "quip": "Made its Olympic debut at Paris 2024 and was promptly dropped before Los Angeles 2028."
+        },
+        {
+          "answer": "Tug of war",
+          "tier": "tooclever",
+          "quip": "Contested at five Summer Olympics between 1900 and 1920, where British police squads dominated."
+        },
+        { "answer": "Diving", "tier": "schooler" },
+        { "answer": "Water polo", "tier": "schooler" },
+        { "answer": "Archery", "tier": "schooler" },
+        { "answer": "Badminton", "tier": "schooler" },
+        {
+          "answer": "Table tennis",
+          "tier": "schooler",
+          "aliases": ["Ping pong", "Ping-pong"]
+        },
+        { "answer": "Rowing", "tier": "schooler" },
+        { "answer": "Fencing", "tier": "schooler" },
+        { "answer": "Cycling", "tier": "schooler" },
+        { "answer": "Weightlifting", "tier": "schooler" },
+        { "answer": "Wrestling", "tier": "schooler" },
+        { "answer": "Judo", "tier": "schooler" },
+        { "answer": "Taekwondo", "tier": "schooler" },
+        { "answer": "Golf", "tier": "schooler" },
+        {
+          "answer": "Rugby",
+          "tier": "schooler",
+          "aliases": ["Rugby sevens", "Rugby union"]
+        },
+        { "answer": "Beach volleyball", "tier": "schooler" },
+        { "answer": "Handball", "tier": "schooler" },
+        {
+          "answer": "Field hockey",
+          "tier": "schooler",
+          "aliases": ["Hockey"]
+        },
+        { "answer": "Skateboarding", "tier": "schooler" },
+        { "answer": "Surfing", "tier": "schooler" },
+        { "answer": "Baseball", "tier": "schooler" },
+        { "answer": "Softball", "tier": "schooler" },
+        { "answer": "Triathlon", "tier": "schooler" },
+        { "answer": "Equestrian", "tier": "schooler" },
+        {
+          "answer": "Sailing",
+          "tier": "schooler",
+          "aliases": ["Yachting"]
+        },
+        { "answer": "Shooting", "tier": "schooler" },
+        {
+          "answer": "Artistic swimming",
+          "tier": "rare",
+          "aliases": ["Synchronized swimming"]
+        },
+        { "answer": "Rhythmic gymnastics", "tier": "rare" },
+        {
+          "answer": "Trampoline",
+          "tier": "rare",
+          "aliases": ["Trampoline gymnastics"]
+        },
+        {
+          "answer": "Marathon swimming",
+          "tier": "rare",
+          "aliases": ["Open water swimming"]
+        },
+        {
+          "answer": "Canoeing",
+          "tier": "rare",
+          "aliases": ["Canoe", "Canoe sprint"]
+        },
+        { "answer": "Kayaking", "tier": "rare", "aliases": ["Kayak"] },
+        { "answer": "Canoe slalom", "tier": "rare" },
+        { "answer": "Track cycling", "tier": "rare" },
+        { "answer": "Road cycling", "tier": "rare" },
+        { "answer": "Mountain biking", "tier": "rare" },
+        {
+          "answer": "BMX",
+          "tier": "rare",
+          "aliases": ["BMX racing", "BMX freestyle"]
+        },
+        {
+          "answer": "Modern pentathlon",
+          "tier": "rare",
+          "quip": "Invented by Baron de Coubertin to test a 19th-century cavalry officer's skills—shooting, fencing, swimming, riding, and running."
+        },
+        {
+          "answer": "Sport climbing",
+          "tier": "rare",
+          "aliases": ["Climbing", "Rock climbing"]
+        },
+        { "answer": "Karate", "tier": "rare" },
+        { "answer": "3x3 basketball", "tier": "rare" },
+        { "answer": "Greco-Roman wrestling", "tier": "rare" },
+        { "answer": "Freestyle wrestling", "tier": "rare" },
+        { "answer": "Dressage", "tier": "rare" },
+        { "answer": "Show jumping", "tier": "rare" },
+        { "answer": "Eventing", "tier": "rare" },
+        { "answer": "Cricket", "tier": "rare" },
+        {
+          "answer": "Lacrosse",
+          "tier": "rare",
+          "aliases": ["Lacrosse sixes"]
+        },
+        { "answer": "Squash", "tier": "rare" },
+        { "answer": "Flag football", "tier": "rare" },
+        { "answer": "Polo", "tier": "rare" },
+        { "answer": "Decathlon", "tier": "rare" },
+        { "answer": "Heptathlon", "tier": "rare" },
+        {
+          "answer": "Racewalking",
+          "tier": "rare",
+          "aliases": ["Race walking"]
+        },
+        { "answer": "Croquet", "tier": "deepcut" },
+        {
+          "answer": "Basque pelota",
+          "tier": "deepcut",
+          "aliases": ["Pelota", "Jai alai"]
+        },
+        {
+          "answer": "Rackets",
+          "tier": "deepcut",
+          "aliases": ["Racquets"]
+        },
+        {
+          "answer": "Water motorsports",
+          "tier": "deepcut",
+          "aliases": ["Motorboating", "Powerboating"],
+          "quip": "Held only at London 1908, where choppy seas sank or stranded most of the entries."
+        },
+        { "answer": "Kayak cross", "tier": "deepcut" },
+        { "answer": "Solo synchronized swimming", "tier": "deepcut" },
+        {
+          "answer": "Plunge for distance",
+          "tier": "deepcut",
+          "quip": "A 1904 St. Louis swimming event won by diving in and floating motionless as far as possible."
+        },
+        { "answer": "Obstacle swimming", "tier": "deepcut" },
+        { "answer": "Rope climbing", "tier": "deepcut" },
+        { "answer": "Club swinging", "tier": "deepcut" },
+        { "answer": "Standing high jump", "tier": "deepcut" },
+        { "answer": "Standing long jump", "tier": "deepcut" },
+        { "answer": "Skeet shooting", "tier": "deepcut" },
+        { "answer": "Trap shooting", "tier": "deepcut" },
+        { "answer": "Running deer shooting", "tier": "deepcut" },
+        {
+          "answer": "Live pigeon shooting",
+          "tier": "deepcut",
+          "quip": "An infamous Paris 1900 event that left hundreds of birds on the lawn and never returned to the Games."
+        },
+        {
+          "answer": "Roque",
+          "tier": "krillion",
+          "quip": "An American hard-court variant of croquet with banked walls, contested solely at St. Louis 1904."
+        },
+        {
+          "answer": "Jeu de paume",
+          "tier": "krillion",
+          "aliases": ["Real tennis"],
+          "quip": "The medieval indoor ancestor of tennis, awarding its only Olympic gold medal at London 1908."
+        }
+      ]
+    },
+    {
+      "text": "Name a martial art or combat sport",
+      "answers": [
+        { "answer": "Karate", "tier": "plankton" },
+        { "answer": "Judo", "tier": "plankton" },
+        {
+          "answer": "Taekwondo",
+          "tier": "plankton",
+          "aliases": ["Tae kwon do"]
+        },
+        {
+          "answer": "Kung fu",
+          "tier": "plankton",
+          "aliases": ["Wushu", "Gongfu"]
+        },
+        { "answer": "Boxing", "tier": "plankton" },
+        { "answer": "Wrestling", "tier": "plankton" },
+        {
+          "answer": "Mixed martial arts",
+          "tier": "plankton",
+          "aliases": ["MMA"]
+        },
+        {
+          "answer": "Chess boxing",
+          "tier": "tooclever",
+          "aliases": ["Chessboxing"],
+          "quip": "Alternates rounds of blitz chess and boxing, proving a clean hook beats endgame theory."
+        },
+        {
+          "answer": "Jiu-jitsu",
+          "tier": "schooler",
+          "aliases": ["Jujutsu", "Jujitsu"]
+        },
+        {
+          "answer": "Brazilian jiu-jitsu",
+          "tier": "schooler",
+          "aliases": ["BJJ"]
+        },
+        { "answer": "Kickboxing", "tier": "schooler" },
+        { "answer": "Muay Thai", "tier": "schooler" },
+        { "answer": "Krav Maga", "tier": "schooler" },
+        { "answer": "Aikido", "tier": "schooler" },
+        {
+          "answer": "Tai chi",
+          "tier": "schooler",
+          "aliases": ["Tai chi chuan", "Taijiquan"]
+        },
+        {
+          "answer": "Sumo",
+          "tier": "schooler",
+          "aliases": ["Sumo wrestling"]
+        },
+        { "answer": "Capoeira", "tier": "schooler" },
+        { "answer": "Kendo", "tier": "schooler" },
+        { "answer": "Fencing", "tier": "schooler" },
+        { "answer": "Greco-Roman wrestling", "tier": "schooler" },
+        { "answer": "Freestyle wrestling", "tier": "schooler" },
+        { "answer": "Wing Chun", "tier": "schooler" },
+        { "answer": "Jeet Kune Do", "tier": "schooler" },
+        { "answer": "Ninjutsu", "tier": "schooler" },
+        { "answer": "Hapkido", "tier": "schooler" },
+        { "answer": "Sambo", "tier": "schooler" },
+        { "answer": "Savate", "tier": "rare" },
+        {
+          "answer": "Lethwei",
+          "tier": "rare",
+          "quip": "Burmese bare-knuckle boxing known as the art of nine limbs because headbutts are completely legal."
+        },
+        {
+          "answer": "Silat",
+          "tier": "rare",
+          "aliases": ["Pencak silat"]
+        },
+        {
+          "answer": "Eskrima",
+          "tier": "rare",
+          "aliases": ["Arnis", "Kali"]
+        },
+        {
+          "answer": "Kyokushin",
+          "tier": "rare",
+          "aliases": ["Kyokushin karate"]
+        },
+        { "answer": "Shotokan", "tier": "rare" },
+        { "answer": "Goju-ryu", "tier": "rare" },
+        { "answer": "Shaolin kung fu", "tier": "rare" },
+        { "answer": "Baguazhang", "tier": "rare" },
+        { "answer": "Xingyiquan", "tier": "rare" },
+        { "answer": "Sanda", "tier": "rare", "aliases": ["Sanshou"] },
+        { "answer": "Shuai jiao", "tier": "rare" },
+        { "answer": "Iaido", "tier": "rare" },
+        { "answer": "Kenjutsu", "tier": "rare" },
+        { "answer": "Kyudo", "tier": "rare" },
+        { "answer": "Naginatajutsu", "tier": "rare" },
+        { "answer": "Kobudo", "tier": "rare" },
+        { "answer": "Tang Soo Do", "tier": "rare" },
+        { "answer": "Taekkyon", "tier": "rare" },
+        { "answer": "Ssireum", "tier": "rare" },
+        { "answer": "Kuk Sool Won", "tier": "rare" },
+        {
+          "answer": "Pankration",
+          "tier": "rare",
+          "quip": "The ancient Greek Olympic cage fight where virtually everything except biting and eye-gouging was legal."
+        },
+        { "answer": "Catch wrestling", "tier": "rare" },
+        {
+          "answer": "Folkstyle wrestling",
+          "tier": "rare",
+          "aliases": ["Collegiate wrestling"]
+        },
+        {
+          "answer": "Submission grappling",
+          "tier": "rare",
+          "aliases": ["No-gi grappling"]
+        },
+        { "answer": "Vale tudo", "tier": "rare" },
+        { "answer": "Luta livre", "tier": "rare" },
+        { "answer": "Shoot boxing", "tier": "rare" },
+        { "answer": "Bare-knuckle boxing", "tier": "rare" },
+        {
+          "answer": "HEMA",
+          "tier": "rare",
+          "aliases": ["Historical European martial arts"]
+        },
+        { "answer": "Kalaripayattu", "tier": "rare" },
+        { "answer": "Bokator", "tier": "rare" },
+        { "answer": "Pradal Serey", "tier": "rare" },
+        { "answer": "Muay Boran", "tier": "rare" },
+        { "answer": "Vovinam", "tier": "rare" },
+        { "answer": "Kenpo", "tier": "rare", "aliases": ["American Kenpo"] },
+        { "answer": "Systema", "tier": "rare" },
+        {
+          "answer": "Glima",
+          "tier": "deepcut",
+          "quip": "An Icelandic belt-wrestling art practiced since the Viking Age and demonstrated at the 1912 Olympics."
+        },
+        { "answer": "Schwingen", "tier": "deepcut" },
+        {
+          "answer": "Oil wrestling",
+          "tier": "deepcut",
+          "aliases": ["Yagli gures"],
+          "quip": "Turkey's 660-year-old Kırkpınar tournament slathers competitors in olive oil before they grapple in leather trousers."
+        },
+        {
+          "answer": "Kushti",
+          "tier": "deepcut",
+          "aliases": ["Pehlwani"]
+        },
+        {
+          "answer": "Laamb",
+          "tier": "deepcut",
+          "aliases": ["Senegalese wrestling"]
+        },
+        { "answer": "Nguni stick fighting", "tier": "deepcut" },
+        { "answer": "Tahtib", "tier": "deepcut" },
+        { "answer": "Gatka", "tier": "deepcut" },
+        { "answer": "Silambam", "tier": "deepcut" },
+        { "answer": "Mardani khel", "tier": "deepcut" },
+        { "answer": "Thang-ta", "tier": "deepcut" },
+        { "answer": "Vajra-mushti", "tier": "deepcut" },
+        { "answer": "Bando", "tier": "deepcut" },
+        { "answer": "Banshay", "tier": "deepcut" },
+        { "answer": "Krabi-krabong", "tier": "deepcut" },
+        { "answer": "Tomoi", "tier": "deepcut" },
+        { "answer": "Dumog", "tier": "deepcut" },
+        { "answer": "Yaw-Yan", "tier": "deepcut" },
+        { "answer": "Sikaran", "tier": "deepcut" },
+        { "answer": "Okichitaw", "tier": "deepcut" },
+        {
+          "answer": "Kapu Kuialua",
+          "tier": "deepcut",
+          "aliases": ["Lua"]
+        },
+        { "answer": "Kajukenbo", "tier": "deepcut" },
+        { "answer": "Gouren", "tier": "deepcut" },
+        { "answer": "Cornish wrestling", "tier": "deepcut" },
+        { "answer": "Backhold wrestling", "tier": "deepcut" },
+        {
+          "answer": "Bukh",
+          "tier": "deepcut",
+          "aliases": ["Mongolian wrestling"]
+        },
+        { "answer": "Kurash", "tier": "deepcut" },
+        { "answer": "Chidaoba", "tier": "deepcut" },
+        { "answer": "Singlestick", "tier": "deepcut" },
+        { "answer": "Canne de combat", "tier": "deepcut" },
+        { "answer": "Jogo do pau", "tier": "deepcut" },
+        { "answer": "Shooto", "tier": "deepcut" },
+        {
+          "answer": "Bartitsu",
+          "tier": "krillion",
+          "quip": "An Edwardian gentleman's self-defense art blending jujutsu, boxing, and walking-cane strikes—immortalized by Sherlock Holmes."
+        },
+        {
+          "answer": "Dambe",
+          "tier": "krillion",
+          "quip": "A traditional Hausa boxing art from northern Nigeria in which fighters wrap their striking fist in knotted rope."
+        }
+      ]
+    },
+    {
+      "text": "Name a sport played with a racket, paddle, bat, or stick",
+      "answers": [
+        { "answer": "Tennis", "tier": "plankton" },
+        { "answer": "Baseball", "tier": "plankton" },
+        { "answer": "Cricket", "tier": "plankton" },
+        { "answer": "Golf", "tier": "plankton" },
+        {
+          "answer": "Ice hockey",
+          "tier": "plankton",
+          "aliases": ["Hockey"]
+        },
+        { "answer": "Badminton", "tier": "plankton" },
+        {
+          "answer": "Table tennis",
+          "tier": "plankton",
+          "aliases": ["Ping pong", "Ping-pong"]
+        },
+        { "answer": "Pickleball", "tier": "plankton" },
+        {
+          "answer": "Pool",
+          "tier": "tooclever",
+          "aliases": ["Pocket billiards"],
+          "quip": "A cue stick still counts as a stick, even when the arena is a dimly lit bar."
+        },
+        {
+          "answer": "Air hockey",
+          "tier": "tooclever",
+          "quip": "Technically a paddle sport, even if most courts run on arcade tokens."
+        },
+        { "answer": "Softball", "tier": "schooler" },
+        { "answer": "Field hockey", "tier": "schooler" },
+        { "answer": "Lacrosse", "tier": "schooler" },
+        { "answer": "Squash", "tier": "schooler" },
+        { "answer": "Racquetball", "tier": "schooler" },
+        { "answer": "Polo", "tier": "schooler" },
+        { "answer": "Croquet", "tier": "schooler" },
+        { "answer": "Padel", "tier": "schooler" },
+        {
+          "answer": "Wiffle ball",
+          "tier": "schooler",
+          "aliases": ["Wiffleball"]
+        },
+        { "answer": "Rounders", "tier": "schooler" },
+        {
+          "answer": "T-ball",
+          "tier": "schooler",
+          "aliases": ["Tee-ball"]
+        },
+        { "answer": "Hurling", "tier": "schooler" },
+        { "answer": "Floorball", "tier": "schooler" },
+        { "answer": "Street hockey", "tier": "schooler" },
+        {
+          "answer": "Roller hockey",
+          "tier": "schooler",
+          "aliases": ["Inline hockey"]
+        },
+        { "answer": "Snooker", "tier": "schooler" },
+        { "answer": "Billiards", "tier": "schooler" },
+        {
+          "answer": "Mini golf",
+          "tier": "schooler",
+          "aliases": ["Miniature golf", "Putt-putt"]
+        },
+        { "answer": "Beach tennis", "tier": "schooler" },
+        { "answer": "Paddle tennis", "tier": "schooler" },
+        { "answer": "Platform tennis", "tier": "rare" },
+        {
+          "answer": "Real tennis",
+          "tier": "rare",
+          "aliases": ["Jeu de paume"]
+        },
+        { "answer": "Rackets", "tier": "rare", "aliases": ["Racquets"] },
+        { "answer": "Bandy", "tier": "rare" },
+        { "answer": "Ringette", "tier": "rare" },
+        { "answer": "Shinty", "tier": "rare" },
+        { "answer": "Camogie", "tier": "rare" },
+        {
+          "answer": "Underwater hockey",
+          "tier": "rare",
+          "aliases": ["Octopush"],
+          "quip": "Snorkeling players dive to the bottom of a pool to push a lead-weighted puck with foot-long sticks."
+        },
+        { "answer": "Broomball", "tier": "rare" },
+        {
+          "answer": "Sled hockey",
+          "tier": "rare",
+          "aliases": ["Sledge hockey", "Para ice hockey"]
+        },
+        { "answer": "Floor hockey", "tier": "rare" },
+        {
+          "answer": "Bike polo",
+          "tier": "rare",
+          "aliases": ["Cycle polo", "Hardcourt bike polo"]
+        },
+        { "answer": "Canoe polo", "tier": "rare" },
+        { "answer": "Elephant polo", "tier": "rare" },
+        { "answer": "Stickball", "tier": "rare" },
+        {
+          "answer": "Pesäpallo",
+          "tier": "rare",
+          "aliases": ["Finnish baseball"],
+          "quip": "Finland's national sport pitches the ball straight up into the air right beside the batter."
+        },
+        { "answer": "Corkball", "tier": "rare" },
+        { "answer": "Over-the-line", "tier": "rare" },
+        {
+          "answer": "Crossminton",
+          "tier": "rare",
+          "aliases": ["Speedminton"]
+        },
+        { "answer": "Touchtennis", "tier": "rare" },
+        { "answer": "Matkot", "tier": "rare" },
+        { "answer": "Frescobol", "tier": "rare" },
+        { "answer": "Frontenis", "tier": "rare" },
+        { "answer": "Paleta fronton", "tier": "rare" },
+        { "answer": "Basque pelota", "tier": "rare" },
+        { "answer": "Gateball", "tier": "rare" },
+        { "answer": "Roque", "tier": "rare" },
+        { "answer": "Woodball", "tier": "rare" },
+        { "answer": "Speed golf", "tier": "rare" },
+        {
+          "answer": "Shuffleboard",
+          "tier": "rare",
+          "aliases": ["Deck shuffleboard"]
+        },
+        { "answer": "Stoolball", "tier": "rare" },
+        { "answer": "Paddleball", "tier": "rare" },
+        { "answer": "Indoor cricket", "tier": "rare" },
+        { "answer": "French cricket", "tier": "deepcut" },
+        { "answer": "Vigoro", "tier": "deepcut" },
+        { "answer": "Brännboll", "tier": "deepcut" },
+        { "answer": "Oină", "tier": "deepcut" },
+        { "answer": "Lapta", "tier": "deepcut" },
+        { "answer": "Town ball", "tier": "deepcut" },
+        { "answer": "Bat and trap", "tier": "deepcut" },
+        {
+          "answer": "Kilikiti",
+          "tier": "deepcut",
+          "aliases": ["Kirikiti"],
+          "quip": "Samoa's exuberant version of cricket uses three-sided wooden clubs and allows entire villages to field."
+        },
+        { "answer": "Danish longball", "tier": "deepcut" },
+        { "answer": "Schlagball", "tier": "deepcut" },
+        { "answer": "Vitilla", "tier": "deepcut" },
+        {
+          "answer": "Gilli-danda",
+          "tier": "deepcut",
+          "quip": "A South Asian street game where a wooden bat flicks a tapered peg into the air before swatting it across the pitch."
+        },
+        { "answer": "Xare", "tier": "deepcut" },
+        { "answer": "Squash tennis", "tier": "deepcut" },
+        {
+          "answer": "Rink hockey",
+          "tier": "deepcut",
+          "aliases": ["Quad hockey"]
+        },
+        { "answer": "Unicycle hockey", "tier": "deepcut" },
+        { "answer": "Snow polo", "tier": "deepcut" },
+        { "answer": "Polocrosse", "tier": "deepcut" },
+        { "answer": "Chovgan", "tier": "deepcut" },
+        { "answer": "Knattleikr", "tier": "deepcut" },
+        { "answer": "Palín", "tier": "deepcut", "aliases": ["Chueca"] },
+        { "answer": "Kolf", "tier": "deepcut" },
+        { "answer": "Jeu de mail", "tier": "deepcut" },
+        { "answer": "Park golf", "tier": "deepcut" },
+        { "answer": "Ground golf", "tier": "deepcut" },
+        { "answer": "Pitch and putt", "tier": "deepcut" },
+        { "answer": "English billiards", "tier": "deepcut" },
+        { "answer": "Three-cushion billiards", "tier": "deepcut" },
+        { "answer": "Russian pyramid", "tier": "deepcut" },
+        { "answer": "Novuss", "tier": "deepcut" },
+        {
+          "answer": "Hornussen",
+          "tier": "krillion",
+          "quip": "A Swiss Alpine game where batters launch a whistling puck with a whip-like rod while defenders fling wooden shingles skyward to swat it down."
+        },
+        {
+          "answer": "Pall-mall",
+          "tier": "krillion",
+          "quip": "A 17th-century mallet-and-ball lawn game that gave London's Pall Mall avenue—and modern shopping malls—their name."
+        }
+      ]
+    }
+  ]
+}

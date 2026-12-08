@@ -69,12 +69,17 @@ const lockFile = path.join(CACHE_DIR, "fetch.lock");
 export const isDate = (value) => typeof value === "string" && DATE.test(value);
 
 // "Mr. Peabody & Sherman", "mr peabody and sherman" and "Mr Peabody and
-// Sherman" are one answer.
+// Sherman" are one answer; apostrophes, dotted initials ("U.S.A.", "D.C."),
+// and C++/C#/F# stay distinct and consistent.
 export function normalize(text) {
   return String(text)
     .normalize("NFKD")
-    .replace(/[̀-ͯ]/g, "")
+    .replace(/[\u0300-\u036f]/g, "")
     .toLowerCase()
+    .replace(/['’‘`]/g, "")
+    .replace(/\b(?:[a-z]\.){2,}/g, (m) => m.replace(/\./g, ""))
+    .replace(/(^|[\s(/])([a-z])\+\+(?=$|[\s),.!?;:/])/g, "$1$2 plus plus")
+    .replace(/(^|[\s(/])([a-z])#(?=$|[\s),.!?;:/])/g, "$1$2 sharp")
     .replace(/&/g, " and ")
     .replace(/[^\p{L}\p{N}]+/gu, " ")
     .trim();
@@ -145,15 +150,49 @@ function buildReveal(today, { rounds, roundsAt, popularity, fetchedAt }) {
   return { date: today.date, fetchedAt, roundsAt, prompts };
 }
 
+// Indexes normalized answer names (and their aliases) into exact and spaceless
+// maps so "WALL-E" matches "walle" and "A Bug's Life" matches "Bugs Life".
+export function buildAnswerIndex(answers) {
+  const keys = new Map();
+  const compactKeys = new Map();
+  const addKey = (map, key, at, score) => {
+    const known = map.get(key);
+    if (known === undefined || answers[known].score < score) {
+      map.set(key, at);
+    }
+  };
+  answers.forEach((item, at) => {
+    const score = Number(item.score) || 0;
+    for (const name of [item.answer, ...(item.aliases || [])]) {
+      const key = normalize(name);
+      if (!key) continue;
+      addKey(keys, key, at, score);
+      const compact = key.replace(/\s+/g, "");
+      if (compact.length >= 4 && compact !== key) {
+        addKey(compactKeys, compact, at, score);
+      }
+      // Also index without a leading article ("The Beatles" -> "beatles").
+      const bare = key.replace(/^(?:the|a|an) /, "");
+      if (bare !== key && bare) {
+        addKey(keys, bare, at, score);
+        const bareCompact = bare.replace(/\s+/g, "");
+        if (bareCompact.length >= 4 && bareCompact !== bare) {
+          addKey(compactKeys, bareCompact, at, score);
+        }
+      }
+    }
+  });
+  return { keys, compactKeys };
+}
+
 // The answers as a lookup, one per prompt. Only what a reply needs is kept
 // (the reveal file itself is served from the compressed copy).
 function indexDay(today, todayText, revealGz, reveal) {
   const prompts = new Map();
   for (const prompt of reveal.prompts) {
     const answers = [];
-    const keys = new Map();
     for (const item of prompt.answers) {
-      const entry = {
+      answers.push({
         answer: String(item.answer),
         tier: String(item.tier),
         score: Number(item.score),
@@ -162,18 +201,13 @@ function indexDay(today, todayText, revealGz, reveal) {
           typeof item.displayAnswer === "string"
             ? item.displayAnswer
             : undefined,
-      };
-      const at = answers.push(entry) - 1;
-      for (const name of [item.answer, ...(item.aliases || [])]) {
-        const key = normalize(name);
-        if (!key) continue;
-        const known = keys.get(key);
-        if (known === undefined || answers[known].score < entry.score) {
-          keys.set(key, at);
-        }
-      }
+        aliases: Array.isArray(item.aliases) ? item.aliases : undefined,
+      });
     }
-    prompts.set(prompt.id, { answers, keys });
+    const { keys, compactKeys } = buildAnswerIndex(answers);
+    // Drop aliases from the in-memory daily entries once indexed.
+    for (const entry of answers) delete entry.aliases;
+    prompts.set(prompt.id, { answers, keys, compactKeys });
   }
   // The counts, for the results screen's popularity (days fetched before
   // the counts were kept have none).
@@ -609,22 +643,75 @@ export async function getPopularity(date) {
   return day && day.date === date ? day.popularityText : null;
 }
 
+const PREFIX_SWAPS = [
+  ["st ", "saint "],
+  ["saint ", "st "],
+  ["mt ", "mount "],
+  ["mount ", "mt "],
+  ["ft ", "fort "],
+  ["fort ", "ft "],
+  ["dr ", "doctor "],
+  ["doctor ", "dr "],
+];
+
+function pluralVariants(form) {
+  if (form.length < 4) return [];
+  if (form.endsWith("ies") && form.length >= 5) {
+    return [`${form.slice(0, -3)}y`, form.slice(0, -1)];
+  }
+  if (form.endsWith("ves") && form.length >= 5) {
+    return [
+      `${form.slice(0, -3)}f`,
+      `${form.slice(0, -3)}fe`,
+      form.slice(0, -1),
+    ];
+  }
+  if (form.endsWith("es")) {
+    return [form.slice(0, -1), form.slice(0, -2)];
+  }
+  if (form.endsWith("s")) {
+    return [form.slice(0, -1)];
+  }
+  if (/[bcdfghjklmnpqrstvwxz]y$/.test(form)) {
+    return [`${form.slice(0, -1)}ies`, `${form}s`];
+  }
+  return [`${form}s`, `${form}es`];
+}
+
 // Where a normalized answer is in a prompt's keys: as typed, without a
-// leading "the", or as the singular or plural of a listed answer (the counts
-// carry one name per answer, without the reveal's aliases).
-export function lookupKey(keys, key) {
-  const forms = key.startsWith("the ") ? [key, key.slice(4)] : [key];
+// leading article, with St./Saint or Mt./Mount swapped, as singular/plural,
+// or spaceless ("walle" -> "wall e").
+export function lookupKey(keys, key, compactKeys = null) {
+  const base = [key];
+  const bare = key.replace(/^(?:the|a|an) /, "");
+  if (bare !== key && bare) base.push(bare);
+
+  const forms = [...base];
+  for (const form of base) {
+    for (const [from, to] of PREFIX_SWAPS) {
+      if (form.startsWith(from)) forms.push(`${to}${form.slice(from.length)}`);
+    }
+  }
+
   for (const form of forms) {
     if (keys.has(form)) return keys.get(form);
   }
   for (const form of forms) {
-    if (form.length < 4) continue;
-    const other = form.endsWith("es")
-      ? [form.slice(0, -1), form.slice(0, -2)]
-      : form.endsWith("s")
-        ? [form.slice(0, -1)]
-        : [`${form}s`, `${form}es`];
-    for (const o of other) if (keys.has(o)) return keys.get(o);
+    for (const alt of pluralVariants(form)) {
+      if (keys.has(alt)) return keys.get(alt);
+    }
+  }
+  if (compactKeys) {
+    for (const form of forms) {
+      const compact = form.replace(/\s+/g, "");
+      if (compact.length < 4) continue;
+      if (compactKeys.has(compact)) return compactKeys.get(compact);
+      if (keys.has(compact)) return keys.get(compact);
+      for (const alt of pluralVariants(compact)) {
+        if (compactKeys.has(alt)) return compactKeys.get(alt);
+        if (keys.has(alt)) return keys.get(alt);
+      }
+    }
   }
   return undefined;
 }
@@ -635,7 +722,7 @@ export function findAnswer(day, promptId, text) {
   if (!prompt) return null;
   const key = normalize(text);
   if (!key) return null;
-  const at = lookupKey(prompt.keys, key);
+  const at = lookupKey(prompt.keys, key, prompt.compactKeys);
   return at === undefined ? null : prompt.answers[at];
 }
 

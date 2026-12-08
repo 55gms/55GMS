@@ -1,0 +1,3405 @@
+{
+  "pack": "science-and-nature",
+  "prompts": [
+    {
+      "text": "Name a bone in the human body",
+      "answers": [
+        {
+          "answer": "Femur",
+          "tier": "plankton",
+          "aliases": ["Thigh bone", "Thighbone"]
+        },
+        {
+          "answer": "Humerus",
+          "tier": "plankton",
+          "aliases": ["Upper arm bone"]
+        },
+        {
+          "answer": "Rib",
+          "tier": "plankton",
+          "aliases": ["Ribs", "Rib bone"]
+        },
+        {
+          "answer": "Tibia",
+          "tier": "plankton",
+          "aliases": ["Shinbone", "Shin bone"]
+        },
+        {
+          "answer": "Patella",
+          "tier": "plankton",
+          "aliases": ["Kneecap", "Knee cap"]
+        },
+        {
+          "answer": "Clavicle",
+          "tier": "plankton",
+          "aliases": ["Collarbone", "Collar bone"]
+        },
+        {
+          "answer": "Hyoid",
+          "tier": "tooclever",
+          "aliases": ["Hyoid bone", "Lingual bone"],
+          "quip": "Floating beneath the tongue, the hyoid is the only human bone not directly jointed to another bone."
+        },
+        {
+          "answer": "Stapes",
+          "tier": "tooclever",
+          "aliases": ["Stirrup", "Stirrup bone"],
+          "quip": "Smaller than a grain of rice, the stapes in the middle ear is the tiniest bone in the human body."
+        },
+        {
+          "answer": "Fibula",
+          "tier": "schooler",
+          "aliases": ["Calf bone"]
+        },
+        {
+          "answer": "Radius",
+          "tier": "schooler"
+        },
+        {
+          "answer": "Ulna",
+          "tier": "schooler"
+        },
+        {
+          "answer": "Sternum",
+          "tier": "schooler",
+          "aliases": ["Breastbone", "Breast bone"]
+        },
+        {
+          "answer": "Scapula",
+          "tier": "schooler",
+          "aliases": ["Shoulder blade", "Shoulderblade"]
+        },
+        {
+          "answer": "Mandible",
+          "tier": "schooler",
+          "aliases": ["Jawbone", "Jaw bone", "Lower jaw"]
+        },
+        {
+          "answer": "Maxilla",
+          "tier": "schooler",
+          "aliases": ["Upper jaw", "Upper jawbone"]
+        },
+        {
+          "answer": "Coccyx",
+          "tier": "schooler",
+          "aliases": ["Tailbone", "Tail bone"]
+        },
+        {
+          "answer": "Sacrum",
+          "tier": "schooler",
+          "aliases": ["Sacral bone"]
+        },
+        {
+          "answer": "Hip bone",
+          "tier": "schooler",
+          "aliases": [
+            "Coxal bone",
+            "Os coxae",
+            "Innominate bone",
+            "Pelvic bone"
+          ]
+        },
+        {
+          "answer": "Vertebra",
+          "tier": "schooler",
+          "aliases": ["Vertebrae"]
+        },
+        {
+          "answer": "Phalanx",
+          "tier": "schooler",
+          "aliases": ["Phalanges", "Finger bone", "Toe bone"]
+        },
+        {
+          "answer": "Metacarpal",
+          "tier": "schooler",
+          "aliases": ["Metacarpals", "Metacarpal bone"]
+        },
+        {
+          "answer": "Metatarsal",
+          "tier": "schooler",
+          "aliases": ["Metatarsals", "Metatarsal bone"]
+        },
+        {
+          "answer": "Carpal",
+          "tier": "schooler",
+          "aliases": ["Carpals", "Wrist bone"]
+        },
+        {
+          "answer": "Tarsal",
+          "tier": "schooler",
+          "aliases": ["Tarsals", "Ankle bone"]
+        },
+        {
+          "answer": "Frontal bone",
+          "tier": "rare",
+          "aliases": ["Frontal", "Forehead bone"]
+        },
+        {
+          "answer": "Parietal bone",
+          "tier": "rare",
+          "aliases": ["Parietal"]
+        },
+        {
+          "answer": "Temporal bone",
+          "tier": "rare",
+          "aliases": ["Temporal"]
+        },
+        {
+          "answer": "Occipital bone",
+          "tier": "rare",
+          "aliases": ["Occipital"]
+        },
+        {
+          "answer": "Zygomatic bone",
+          "tier": "rare",
+          "aliases": ["Zygomatic", "Cheekbone", "Cheek bone", "Malar bone"]
+        },
+        {
+          "answer": "Nasal bone",
+          "tier": "rare",
+          "aliases": ["Bridge of the nose"]
+        },
+        {
+          "answer": "Malleus",
+          "tier": "rare",
+          "aliases": ["Hammer", "Hammer bone"]
+        },
+        {
+          "answer": "Incus",
+          "tier": "rare",
+          "aliases": ["Anvil", "Anvil bone"]
+        },
+        {
+          "answer": "Ilium",
+          "tier": "rare",
+          "aliases": ["Iliac bone"]
+        },
+        {
+          "answer": "Ischium",
+          "tier": "rare",
+          "aliases": ["Sit bone", "Sitting bone"]
+        },
+        {
+          "answer": "Pubis",
+          "tier": "rare",
+          "aliases": ["Pubic bone"]
+        },
+        {
+          "answer": "Atlas",
+          "tier": "rare",
+          "aliases": ["C1", "C1 vertebra", "Atlas vertebra"],
+          "quip": "Named for the Titan who held up the sky, this ring-shaped top vertebra supports the entire weight of the skull."
+        },
+        {
+          "answer": "Axis",
+          "tier": "rare",
+          "aliases": ["C2", "C2 vertebra", "Axis vertebra"]
+        },
+        {
+          "answer": "Calcaneus",
+          "tier": "rare",
+          "aliases": ["Heel bone", "Heelbone"]
+        },
+        {
+          "answer": "Talus",
+          "tier": "rare",
+          "aliases": ["Astragalus"]
+        },
+        {
+          "answer": "Scaphoid",
+          "tier": "rare",
+          "aliases": ["Scaphoid bone"]
+        },
+        {
+          "answer": "Lunate",
+          "tier": "rare",
+          "aliases": ["Lunate bone", "Semilunar bone"]
+        },
+        {
+          "answer": "Pisiform",
+          "tier": "rare",
+          "aliases": ["Pisiform bone"],
+          "quip": "This pea-sized wrist bone is actually a sesamoid embedded inside a forearm tendon."
+        },
+        {
+          "answer": "Trapezium",
+          "tier": "rare",
+          "aliases": ["Trapezium bone"]
+        },
+        {
+          "answer": "Capitate",
+          "tier": "rare",
+          "aliases": ["Capitate bone"]
+        },
+        {
+          "answer": "Hamate",
+          "tier": "rare",
+          "aliases": ["Hamate bone", "Unciform bone"]
+        },
+        {
+          "answer": "Navicular",
+          "tier": "rare",
+          "aliases": ["Navicular bone"]
+        },
+        {
+          "answer": "Cuboid",
+          "tier": "rare",
+          "aliases": ["Cuboid bone"]
+        },
+        {
+          "answer": "Ethmoid bone",
+          "tier": "rare",
+          "aliases": ["Ethmoid"]
+        },
+        {
+          "answer": "Sphenoid bone",
+          "tier": "rare",
+          "aliases": ["Sphenoid"],
+          "quip": "Shaped like a bat with outstretched wings, the sphenoid wedges behind the eyes and touches every other cranial bone."
+        },
+        {
+          "answer": "Vomer",
+          "tier": "deepcut",
+          "aliases": ["Vomer bone"],
+          "quip": "Named for a Roman plowshare, this paper-thin bone forms the lower back wall of the nasal septum."
+        },
+        {
+          "answer": "Lacrimal bone",
+          "tier": "deepcut",
+          "aliases": ["Lacrimal"]
+        },
+        {
+          "answer": "Palatine bone",
+          "tier": "deepcut",
+          "aliases": ["Palatine"]
+        },
+        {
+          "answer": "Inferior nasal concha",
+          "tier": "deepcut",
+          "aliases": ["Inferior turbinate", "Nasal concha"]
+        },
+        {
+          "answer": "Triquetrum",
+          "tier": "deepcut",
+          "aliases": ["Triquetral bone", "Triquetral"]
+        },
+        {
+          "answer": "Trapezoid bone",
+          "tier": "deepcut",
+          "aliases": ["Trapezoid"]
+        },
+        {
+          "answer": "Medial cuneiform",
+          "tier": "deepcut",
+          "aliases": ["First cuneiform"]
+        },
+        {
+          "answer": "Intermediate cuneiform",
+          "tier": "deepcut",
+          "aliases": ["Middle cuneiform", "Second cuneiform"]
+        },
+        {
+          "answer": "Lateral cuneiform",
+          "tier": "deepcut",
+          "aliases": ["Third cuneiform"]
+        },
+        {
+          "answer": "Cervical vertebra",
+          "tier": "deepcut",
+          "aliases": ["Cervical vertebrae", "Neck vertebra"]
+        },
+        {
+          "answer": "Thoracic vertebra",
+          "tier": "deepcut",
+          "aliases": ["Thoracic vertebrae"]
+        },
+        {
+          "answer": "Lumbar vertebra",
+          "tier": "deepcut",
+          "aliases": ["Lumbar vertebrae"]
+        },
+        {
+          "answer": "Vertebra prominens",
+          "tier": "deepcut",
+          "aliases": ["C7", "C7 vertebra"]
+        },
+        {
+          "answer": "Proximal phalanx",
+          "tier": "deepcut",
+          "aliases": ["Proximal phalanges"]
+        },
+        {
+          "answer": "Middle phalanx",
+          "tier": "deepcut",
+          "aliases": ["Intermediate phalanx", "Middle phalanges"]
+        },
+        {
+          "answer": "Distal phalanx",
+          "tier": "deepcut",
+          "aliases": ["Distal phalanges", "Ungual phalanx"]
+        },
+        {
+          "answer": "Sesamoid bone",
+          "tier": "deepcut",
+          "aliases": ["Sesamoid", "Hallux sesamoid"]
+        },
+        {
+          "answer": "Sutural bone",
+          "tier": "deepcut",
+          "aliases": ["Wormian bone", "Intrasutural bone"]
+        },
+        {
+          "answer": "Inca bone",
+          "tier": "deepcut",
+          "aliases": ["Interparietal bone", "Os incae"]
+        },
+        {
+          "answer": "Cyamella",
+          "tier": "deepcut",
+          "aliases": ["Popliteal sesamoid"]
+        },
+        {
+          "answer": "Os peroneum",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Accessory navicular",
+          "tier": "deepcut",
+          "aliases": ["Os tibiale externum", "Os naviculare accessorium"]
+        },
+        {
+          "answer": "Os vesalianum",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Os styloideum",
+          "tier": "deepcut",
+          "aliases": ["Carpal boss"]
+        },
+        {
+          "answer": "Os acromiale",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Fabella",
+          "tier": "krillion",
+          "quip": "A tiny sesamoid bone tucked behind the knee that appears in over a third of people today, roughly triple its rate a century ago."
+        },
+        {
+          "answer": "Os trigonum",
+          "tier": "krillion",
+          "aliases": ["Accessory talus"],
+          "quip": "An extra bone behind the ankle present in roughly one in ten people and notorious for nagging ballet dancers en pointe."
+        }
+      ]
+    },
+    {
+      "text": "Name a constellation",
+      "answers": [
+        {
+          "answer": "Orion",
+          "tier": "plankton",
+          "aliases": ["The Hunter"]
+        },
+        {
+          "answer": "Ursa Major",
+          "tier": "plankton",
+          "aliases": ["Big Dipper", "Great Bear", "The Plough"]
+        },
+        {
+          "answer": "Ursa Minor",
+          "tier": "plankton",
+          "aliases": ["Little Dipper", "Little Bear"]
+        },
+        {
+          "answer": "Cassiopeia",
+          "tier": "plankton"
+        },
+        {
+          "answer": "Leo",
+          "tier": "plankton",
+          "aliases": ["The Lion"]
+        },
+        {
+          "answer": "Taurus",
+          "tier": "plankton",
+          "aliases": ["The Bull"]
+        },
+        {
+          "answer": "Scorpius",
+          "tier": "plankton",
+          "aliases": ["Scorpio", "The Scorpion"]
+        },
+        {
+          "answer": "Ophiuchus",
+          "tier": "tooclever",
+          "aliases": ["Serpent Bearer", "The Serpent Bearer"],
+          "quip": "The Sun spends more days crossing Ophiuchus than Scorpius, making it the zodiac's unofficial thirteenth sign."
+        },
+        {
+          "answer": "Crux",
+          "tier": "tooclever",
+          "aliases": ["Southern Cross"],
+          "quip": "The smallest of all 88 official constellations, yet prominent enough to appear on five national flags."
+        },
+        {
+          "answer": "Aries",
+          "tier": "schooler",
+          "aliases": ["The Ram"]
+        },
+        {
+          "answer": "Gemini",
+          "tier": "schooler",
+          "aliases": ["The Twins"]
+        },
+        {
+          "answer": "Cancer",
+          "tier": "schooler",
+          "aliases": ["The Crab"]
+        },
+        {
+          "answer": "Virgo",
+          "tier": "schooler",
+          "aliases": ["The Maiden"]
+        },
+        {
+          "answer": "Libra",
+          "tier": "schooler",
+          "aliases": ["The Scales"]
+        },
+        {
+          "answer": "Sagittarius",
+          "tier": "schooler",
+          "aliases": ["The Archer"]
+        },
+        {
+          "answer": "Capricornus",
+          "tier": "schooler",
+          "aliases": ["Capricorn", "The Sea Goat"]
+        },
+        {
+          "answer": "Aquarius",
+          "tier": "schooler",
+          "aliases": ["The Water Bearer"]
+        },
+        {
+          "answer": "Pisces",
+          "tier": "schooler",
+          "aliases": ["The Fishes"]
+        },
+        {
+          "answer": "Andromeda",
+          "tier": "schooler"
+        },
+        {
+          "answer": "Pegasus",
+          "tier": "schooler"
+        },
+        {
+          "answer": "Perseus",
+          "tier": "schooler"
+        },
+        {
+          "answer": "Draco",
+          "tier": "schooler",
+          "aliases": ["The Dragon"]
+        },
+        {
+          "answer": "Canis Major",
+          "tier": "schooler",
+          "aliases": ["Great Dog"]
+        },
+        {
+          "answer": "Cygnus",
+          "tier": "schooler",
+          "aliases": ["The Swan", "Northern Cross"]
+        },
+        {
+          "answer": "Lyra",
+          "tier": "schooler",
+          "aliases": ["The Lyre", "The Harp"]
+        },
+        {
+          "answer": "Hercules",
+          "tier": "schooler"
+        },
+        {
+          "answer": "Centaurus",
+          "tier": "schooler",
+          "aliases": ["The Centaur"]
+        },
+        {
+          "answer": "Aquila",
+          "tier": "rare",
+          "aliases": ["The Eagle"]
+        },
+        {
+          "answer": "Auriga",
+          "tier": "rare",
+          "aliases": ["The Charioteer"]
+        },
+        {
+          "answer": "Boötes",
+          "tier": "rare",
+          "aliases": ["The Herdsman"]
+        },
+        {
+          "answer": "Canis Minor",
+          "tier": "rare",
+          "aliases": ["Lesser Dog"]
+        },
+        {
+          "answer": "Carina",
+          "tier": "rare",
+          "aliases": ["The Keel"]
+        },
+        {
+          "answer": "Cepheus",
+          "tier": "rare"
+        },
+        {
+          "answer": "Cetus",
+          "tier": "rare",
+          "aliases": ["The Whale", "The Sea Monster"]
+        },
+        {
+          "answer": "Corona Borealis",
+          "tier": "rare",
+          "aliases": ["Northern Crown"]
+        },
+        {
+          "answer": "Corvus",
+          "tier": "rare",
+          "aliases": ["The Crow"]
+        },
+        {
+          "answer": "Delphinus",
+          "tier": "rare",
+          "aliases": ["The Dolphin"]
+        },
+        {
+          "answer": "Eridanus",
+          "tier": "rare",
+          "aliases": ["The River"]
+        },
+        {
+          "answer": "Hydra",
+          "tier": "rare",
+          "aliases": ["Water Snake"],
+          "quip": "Sprawling across more than a quarter of the sky's circumference, Hydra is the largest constellation by area."
+        },
+        {
+          "answer": "Lepus",
+          "tier": "rare",
+          "aliases": ["The Hare"]
+        },
+        {
+          "answer": "Lupus",
+          "tier": "rare",
+          "aliases": ["The Wolf"]
+        },
+        {
+          "answer": "Lynx",
+          "tier": "rare"
+        },
+        {
+          "answer": "Monoceros",
+          "tier": "rare",
+          "aliases": ["The Unicorn"]
+        },
+        {
+          "answer": "Pavo",
+          "tier": "rare",
+          "aliases": ["The Peacock"]
+        },
+        {
+          "answer": "Phoenix",
+          "tier": "rare"
+        },
+        {
+          "answer": "Piscis Austrinus",
+          "tier": "rare",
+          "aliases": ["Southern Fish"]
+        },
+        {
+          "answer": "Puppis",
+          "tier": "rare",
+          "aliases": ["The Stern"]
+        },
+        {
+          "answer": "Sagitta",
+          "tier": "rare",
+          "aliases": ["The Arrow"]
+        },
+        {
+          "answer": "Serpens",
+          "tier": "rare",
+          "aliases": ["The Serpent", "Serpens Caput", "Serpens Cauda"],
+          "quip": "Serpens is the only modern constellation split into two separate halves, cut cleanly in two by Ophiuchus."
+        },
+        {
+          "answer": "Triangulum",
+          "tier": "rare",
+          "aliases": ["The Triangle"]
+        },
+        {
+          "answer": "Vela",
+          "tier": "rare",
+          "aliases": ["The Sails"]
+        },
+        {
+          "answer": "Coma Berenices",
+          "tier": "rare",
+          "aliases": ["Berenice's Hair"],
+          "quip": "Named for Queen Berenice II of Egypt's shorn locks, it is the only constellation honoring a historical person."
+        },
+        {
+          "answer": "Apus",
+          "tier": "deepcut",
+          "aliases": ["Bird of Paradise"]
+        },
+        {
+          "answer": "Ara",
+          "tier": "deepcut",
+          "aliases": ["The Altar"]
+        },
+        {
+          "answer": "Caelum",
+          "tier": "deepcut",
+          "aliases": ["The Chisel"]
+        },
+        {
+          "answer": "Camelopardalis",
+          "tier": "deepcut",
+          "aliases": ["The Giraffe"]
+        },
+        {
+          "answer": "Canes Venatici",
+          "tier": "deepcut",
+          "aliases": ["Hunting Dogs"]
+        },
+        {
+          "answer": "Chamaeleon",
+          "tier": "deepcut",
+          "aliases": ["The Chameleon"]
+        },
+        {
+          "answer": "Circinus",
+          "tier": "deepcut",
+          "aliases": ["The Compass"]
+        },
+        {
+          "answer": "Columba",
+          "tier": "deepcut",
+          "aliases": ["The Dove"]
+        },
+        {
+          "answer": "Corona Australis",
+          "tier": "deepcut",
+          "aliases": ["Southern Crown"]
+        },
+        {
+          "answer": "Crater",
+          "tier": "deepcut",
+          "aliases": ["The Cup"]
+        },
+        {
+          "answer": "Dorado",
+          "tier": "deepcut",
+          "aliases": ["The Dolphinfish", "The Swordfish"]
+        },
+        {
+          "answer": "Equuleus",
+          "tier": "deepcut",
+          "aliases": ["Little Horse"]
+        },
+        {
+          "answer": "Fornax",
+          "tier": "deepcut",
+          "aliases": ["The Furnace"]
+        },
+        {
+          "answer": "Grus",
+          "tier": "deepcut",
+          "aliases": ["The Crane"]
+        },
+        {
+          "answer": "Horologium",
+          "tier": "deepcut",
+          "aliases": ["The Pendulum Clock", "The Clock"]
+        },
+        {
+          "answer": "Hydrus",
+          "tier": "deepcut",
+          "aliases": ["Male Water Snake"]
+        },
+        {
+          "answer": "Indus",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Lacerta",
+          "tier": "deepcut",
+          "aliases": ["The Lizard"]
+        },
+        {
+          "answer": "Leo Minor",
+          "tier": "deepcut",
+          "aliases": ["Lesser Lion"]
+        },
+        {
+          "answer": "Microscopium",
+          "tier": "deepcut",
+          "aliases": ["The Microscope"]
+        },
+        {
+          "answer": "Musca",
+          "tier": "deepcut",
+          "aliases": ["The Fly"]
+        },
+        {
+          "answer": "Norma",
+          "tier": "deepcut",
+          "aliases": ["The Carpenter's Square"]
+        },
+        {
+          "answer": "Octans",
+          "tier": "deepcut",
+          "aliases": ["The Octant"],
+          "quip": "Home to the south celestial pole, though its pole star Sigma Octantis is barely visible to the naked eye."
+        },
+        {
+          "answer": "Pictor",
+          "tier": "deepcut",
+          "aliases": ["The Painter's Easel", "The Easel"]
+        },
+        {
+          "answer": "Pyxis",
+          "tier": "deepcut",
+          "aliases": ["The Mariner's Compass"]
+        },
+        {
+          "answer": "Reticulum",
+          "tier": "deepcut",
+          "aliases": ["The Reticle"]
+        },
+        {
+          "answer": "Sculptor",
+          "tier": "deepcut",
+          "aliases": ["The Sculptor"]
+        },
+        {
+          "answer": "Scutum",
+          "tier": "deepcut",
+          "aliases": ["The Shield"]
+        },
+        {
+          "answer": "Sextans",
+          "tier": "deepcut",
+          "aliases": ["The Sextant"]
+        },
+        {
+          "answer": "Telescopium",
+          "tier": "deepcut",
+          "aliases": ["The Telescope"]
+        },
+        {
+          "answer": "Triangulum Australe",
+          "tier": "deepcut",
+          "aliases": ["Southern Triangle"]
+        },
+        {
+          "answer": "Tucana",
+          "tier": "deepcut",
+          "aliases": ["The Toucan"]
+        },
+        {
+          "answer": "Volans",
+          "tier": "deepcut",
+          "aliases": ["The Flying Fish"]
+        },
+        {
+          "answer": "Vulpecula",
+          "tier": "deepcut",
+          "aliases": ["The Little Fox"]
+        },
+        {
+          "answer": "Mensa",
+          "tier": "krillion",
+          "aliases": ["Table Mountain"],
+          "quip": "Named for South Africa's Table Mountain, Mensa is the only constellation celebrating a real terrestrial landmark."
+        },
+        {
+          "answer": "Antlia",
+          "tier": "krillion",
+          "aliases": ["The Air Pump", "Air Pump"],
+          "quip": "Eighteenth-century astronomer Nicolas-Louis de Lacaille honored the laboratory vacuum pump with this faint southern constellation."
+        }
+      ]
+    },
+    {
+      "text": "Name a moon in our solar system",
+      "answers": [
+        {
+          "answer": "Europa",
+          "tier": "plankton"
+        },
+        {
+          "answer": "Titan",
+          "tier": "plankton"
+        },
+        {
+          "answer": "Io",
+          "tier": "plankton"
+        },
+        {
+          "answer": "Ganymede",
+          "tier": "plankton"
+        },
+        {
+          "answer": "Callisto",
+          "tier": "plankton"
+        },
+        {
+          "answer": "Phobos",
+          "tier": "plankton"
+        },
+        {
+          "answer": "The Moon",
+          "tier": "tooclever",
+          "aliases": ["Moon", "Luna"],
+          "quip": "Earth's lone natural satellite is the fifth-largest moon in the solar system and the biggest relative to its host planet."
+        },
+        {
+          "answer": "Charon",
+          "tier": "tooclever",
+          "quip": "Pluto lost its planet badge, yet Charon still counts as a solar-system moon—and measures half as wide as Pluto itself."
+        },
+        {
+          "answer": "Deimos",
+          "tier": "schooler"
+        },
+        {
+          "answer": "Enceladus",
+          "tier": "schooler"
+        },
+        {
+          "answer": "Triton",
+          "tier": "schooler",
+          "quip": "Orbiting Neptune backwards, Triton is almost certainly a captured Kuiper Belt object."
+        },
+        {
+          "answer": "Miranda",
+          "tier": "schooler",
+          "quip": "Uranus's stitched-together moon boasts Verona Rupes, a sheer ice cliff roughly twenty kilometres tall."
+        },
+        {
+          "answer": "Titania",
+          "tier": "schooler"
+        },
+        {
+          "answer": "Oberon",
+          "tier": "schooler"
+        },
+        {
+          "answer": "Mimas",
+          "tier": "schooler",
+          "quip": "Its 130-kilometre Herschel Crater gives this small Saturnian moon an uncanny resemblance to the Death Star."
+        },
+        {
+          "answer": "Rhea",
+          "tier": "schooler"
+        },
+        {
+          "answer": "Iapetus",
+          "tier": "schooler",
+          "quip": "One hemisphere of Iapetus is dark as coal and the other bright as snow, split cleanly by an equatorial mountain ridge."
+        },
+        {
+          "answer": "Dione",
+          "tier": "schooler"
+        },
+        {
+          "answer": "Tethys",
+          "tier": "schooler"
+        },
+        {
+          "answer": "Hyperion",
+          "tier": "schooler"
+        },
+        {
+          "answer": "Ariel",
+          "tier": "rare"
+        },
+        {
+          "answer": "Umbriel",
+          "tier": "rare"
+        },
+        {
+          "answer": "Phoebe",
+          "tier": "rare"
+        },
+        {
+          "answer": "Atlas",
+          "tier": "rare"
+        },
+        {
+          "answer": "Prometheus",
+          "tier": "rare"
+        },
+        {
+          "answer": "Pandora",
+          "tier": "rare"
+        },
+        {
+          "answer": "Janus",
+          "tier": "rare"
+        },
+        {
+          "answer": "Epimetheus",
+          "tier": "rare"
+        },
+        {
+          "answer": "Amalthea",
+          "tier": "rare"
+        },
+        {
+          "answer": "Metis",
+          "tier": "rare"
+        },
+        {
+          "answer": "Adrastea",
+          "tier": "rare"
+        },
+        {
+          "answer": "Thebe",
+          "tier": "rare"
+        },
+        {
+          "answer": "Himalia",
+          "tier": "rare"
+        },
+        {
+          "answer": "Proteus",
+          "tier": "rare"
+        },
+        {
+          "answer": "Nereid",
+          "tier": "rare"
+        },
+        {
+          "answer": "Larissa",
+          "tier": "rare"
+        },
+        {
+          "answer": "Galatea",
+          "tier": "rare"
+        },
+        {
+          "answer": "Despina",
+          "tier": "rare"
+        },
+        {
+          "answer": "Thalassa",
+          "tier": "rare"
+        },
+        {
+          "answer": "Naiad",
+          "tier": "rare"
+        },
+        {
+          "answer": "Nix",
+          "tier": "rare"
+        },
+        {
+          "answer": "Hydra",
+          "tier": "rare"
+        },
+        {
+          "answer": "Puck",
+          "tier": "rare"
+        },
+        {
+          "answer": "Pan",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Daphnis",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Helene",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Telesto",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Calypso",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Methone",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Pallene",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Polydeuces",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Kiviuq",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Ijiraq",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Paaliaq",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Albiorix",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Siarnaq",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Elara",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Pasiphae",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Sinope",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Lysithea",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Carme",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Ananke",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Leda",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Themisto",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Portia",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Juliet",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Belinda",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Cressida",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Rosalind",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Desdemona",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Bianca",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Ophelia",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Cordelia",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Caliban",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Sycorax",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Prospero",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Setebos",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Stephano",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Trinculo",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Margaret",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Ferdinand",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Halimede",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Sao",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Laomedeia",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Psamathe",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Neso",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Kerberos",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Styx",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Dysnomia",
+          "tier": "deepcut",
+          "quip": "Named for the Greek spirit of lawlessness—and slyly honoring Xena actress Lucy Lawless—it orbits dwarf planet Eris."
+        },
+        {
+          "answer": "Hi'iaka",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Namaka",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Vanth",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Weywot",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Dactyl",
+          "tier": "deepcut",
+          "quip": "Photographed around asteroid 243 Ida in 1993, Dactyl was the first asteroid moon ever confirmed."
+        },
+        {
+          "answer": "Hippocamp",
+          "tier": "krillion",
+          "quip": "Neptune's tiniest inner moon, barely 35 kilometres wide, is likely a chipped-off fragment of neighboring Proteus."
+        },
+        {
+          "answer": "Dimorphos",
+          "tier": "krillion",
+          "quip": "In 2022, NASA's DART spacecraft slammed into this 160-metre asteroid moonlet and shortened its orbit by 33 minutes."
+        }
+      ]
+    },
+    {
+      "text": "Name a dog breed",
+      "answers": [
+        {
+          "answer": "Labrador Retriever",
+          "tier": "plankton",
+          "aliases": ["Lab", "Labrador"]
+        },
+        {
+          "answer": "Golden Retriever",
+          "tier": "plankton",
+          "aliases": ["Golden"]
+        },
+        {
+          "answer": "German Shepherd",
+          "tier": "plankton",
+          "aliases": ["GSD", "Alsatian"]
+        },
+        {
+          "answer": "Poodle",
+          "tier": "plankton",
+          "aliases": ["Standard Poodle", "Toy Poodle", "Miniature Poodle"]
+        },
+        {
+          "answer": "Bulldog",
+          "tier": "plankton",
+          "aliases": ["English Bulldog"]
+        },
+        {
+          "answer": "Beagle",
+          "tier": "plankton"
+        },
+        {
+          "answer": "Chihuahua",
+          "tier": "plankton"
+        },
+        {
+          "answer": "Dachshund",
+          "tier": "plankton",
+          "aliases": ["Doxie", "Wiener dog", "Sausage dog"]
+        },
+        {
+          "answer": "French Bulldog",
+          "tier": "schooler",
+          "aliases": ["Frenchie"]
+        },
+        {
+          "answer": "Siberian Husky",
+          "tier": "schooler",
+          "aliases": ["Husky"]
+        },
+        {
+          "answer": "Pug",
+          "tier": "schooler"
+        },
+        {
+          "answer": "Rottweiler",
+          "tier": "schooler",
+          "aliases": ["Rottie"]
+        },
+        {
+          "answer": "Boxer",
+          "tier": "schooler"
+        },
+        {
+          "answer": "Yorkshire Terrier",
+          "tier": "schooler",
+          "aliases": ["Yorkie"]
+        },
+        {
+          "answer": "Great Dane",
+          "tier": "schooler"
+        },
+        {
+          "answer": "Doberman Pinscher",
+          "tier": "schooler",
+          "aliases": ["Doberman", "Dobie"]
+        },
+        {
+          "answer": "Dalmatian",
+          "tier": "schooler"
+        },
+        {
+          "answer": "Border Collie",
+          "tier": "schooler"
+        },
+        {
+          "answer": "Australian Shepherd",
+          "tier": "schooler",
+          "aliases": ["Aussie"]
+        },
+        {
+          "answer": "Shih Tzu",
+          "tier": "schooler"
+        },
+        {
+          "answer": "Pomeranian",
+          "tier": "schooler",
+          "aliases": ["Pom"]
+        },
+        {
+          "answer": "Pembroke Welsh Corgi",
+          "tier": "schooler",
+          "aliases": ["Corgi", "Welsh Corgi"]
+        },
+        {
+          "answer": "Shiba Inu",
+          "tier": "schooler",
+          "aliases": ["Shiba"]
+        },
+        {
+          "answer": "Cocker Spaniel",
+          "tier": "schooler",
+          "aliases": ["American Cocker Spaniel", "English Cocker Spaniel"]
+        },
+        {
+          "answer": "Saint Bernard",
+          "tier": "schooler",
+          "aliases": ["St. Bernard"]
+        },
+        {
+          "answer": "Greyhound",
+          "tier": "schooler"
+        },
+        {
+          "answer": "Boston Terrier",
+          "tier": "schooler"
+        },
+        {
+          "answer": "American Pit Bull Terrier",
+          "tier": "schooler",
+          "aliases": ["Pit Bull", "Pitbull", "Pitty"]
+        },
+        {
+          "answer": "Bernese Mountain Dog",
+          "tier": "schooler",
+          "aliases": ["Berner"]
+        },
+        {
+          "answer": "Basset Hound",
+          "tier": "schooler",
+          "aliases": ["Basset"]
+        },
+        {
+          "answer": "Bloodhound",
+          "tier": "schooler"
+        },
+        {
+          "answer": "Chow Chow",
+          "tier": "schooler",
+          "aliases": ["Chow"]
+        },
+        {
+          "answer": "Akita",
+          "tier": "schooler",
+          "aliases": ["Akita Inu", "American Akita"]
+        },
+        {
+          "answer": "Alaskan Malamute",
+          "tier": "rare",
+          "aliases": ["Malamute"]
+        },
+        {
+          "answer": "Samoyed",
+          "tier": "rare",
+          "aliases": ["Sammy"]
+        },
+        {
+          "answer": "Newfoundland",
+          "tier": "rare",
+          "aliases": ["Newfie"]
+        },
+        {
+          "answer": "Great Pyrenees",
+          "tier": "rare",
+          "aliases": ["Pyrenean Mountain Dog"]
+        },
+        {
+          "answer": "Bichon Frise",
+          "tier": "rare",
+          "aliases": ["Bichon"]
+        },
+        {
+          "answer": "Maltese",
+          "tier": "rare"
+        },
+        {
+          "answer": "Cavalier King Charles Spaniel",
+          "tier": "rare",
+          "aliases": ["Cavalier"]
+        },
+        {
+          "answer": "English Springer Spaniel",
+          "tier": "rare",
+          "aliases": ["Springer Spaniel"]
+        },
+        {
+          "answer": "German Shorthaired Pointer",
+          "tier": "rare",
+          "aliases": ["GSP"]
+        },
+        {
+          "answer": "Weimaraner",
+          "tier": "rare"
+        },
+        {
+          "answer": "Vizsla",
+          "tier": "rare"
+        },
+        {
+          "answer": "Irish Setter",
+          "tier": "rare"
+        },
+        {
+          "answer": "Jack Russell Terrier",
+          "tier": "rare",
+          "aliases": ["Jack Russell", "Parson Russell Terrier"]
+        },
+        {
+          "answer": "Bull Terrier",
+          "tier": "rare"
+        },
+        {
+          "answer": "Staffordshire Bull Terrier",
+          "tier": "rare",
+          "aliases": ["Staffy", "Staffie"]
+        },
+        {
+          "answer": "American Staffordshire Terrier",
+          "tier": "rare",
+          "aliases": ["Amstaff"]
+        },
+        {
+          "answer": "West Highland White Terrier",
+          "tier": "rare",
+          "aliases": ["Westie"]
+        },
+        {
+          "answer": "Scottish Terrier",
+          "tier": "rare",
+          "aliases": ["Scottie"]
+        },
+        {
+          "answer": "Airedale Terrier",
+          "tier": "rare",
+          "aliases": ["Airedale"]
+        },
+        {
+          "answer": "Miniature Schnauzer",
+          "tier": "rare",
+          "aliases": ["Schnauzer", "Standard Schnauzer", "Giant Schnauzer"]
+        },
+        {
+          "answer": "Shetland Sheepdog",
+          "tier": "rare",
+          "aliases": ["Sheltie"]
+        },
+        {
+          "answer": "Old English Sheepdog",
+          "tier": "rare"
+        },
+        {
+          "answer": "Rough Collie",
+          "tier": "rare",
+          "aliases": ["Collie"]
+        },
+        {
+          "answer": "Belgian Malinois",
+          "tier": "rare",
+          "aliases": ["Malinois"]
+        },
+        {
+          "answer": "Whippet",
+          "tier": "rare"
+        },
+        {
+          "answer": "Italian Greyhound",
+          "tier": "rare",
+          "aliases": ["Iggy"]
+        },
+        {
+          "answer": "Afghan Hound",
+          "tier": "rare"
+        },
+        {
+          "answer": "Irish Wolfhound",
+          "tier": "rare"
+        },
+        {
+          "answer": "Mastiff",
+          "tier": "rare",
+          "aliases": ["English Mastiff"]
+        },
+        {
+          "answer": "Bullmastiff",
+          "tier": "rare"
+        },
+        {
+          "answer": "Cane Corso",
+          "tier": "rare"
+        },
+        {
+          "answer": "Shar-Pei",
+          "tier": "rare",
+          "aliases": ["Chinese Shar-Pei"]
+        },
+        {
+          "answer": "Pekingese",
+          "tier": "deepcut",
+          "aliases": ["Peke"]
+        },
+        {
+          "answer": "Lhasa Apso",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Papillon",
+          "tier": "rare"
+        },
+        {
+          "answer": "Rhodesian Ridgeback",
+          "tier": "rare",
+          "aliases": ["Ridgeback"]
+        },
+        {
+          "answer": "Australian Cattle Dog",
+          "tier": "rare",
+          "aliases": ["Blue Heeler", "Red Heeler", "Heeler"]
+        },
+        {
+          "answer": "Basenji",
+          "tier": "deepcut",
+          "quip": "Shaped with an unusual larynx, the Central African Basenji cannot bark and instead lets out a sharp yodel."
+        },
+        {
+          "answer": "Xoloitzcuintli",
+          "tier": "deepcut",
+          "aliases": ["Xolo", "Mexican Hairless Dog"],
+          "quip": "Revered by the Aztecs as guides for souls in the underworld, this ancient hairless breed is far easier to pet than to spell."
+        },
+        {
+          "answer": "Borzoi",
+          "tier": "deepcut",
+          "aliases": ["Russian Wolfhound"]
+        },
+        {
+          "answer": "Saluki",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Komondor",
+          "tier": "deepcut",
+          "quip": "Its heavy white corded coat looks like a floor mop and doubles as wolf-proof armor for Hungarian flocks."
+        },
+        {
+          "answer": "Puli",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Kuvasz",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Cardigan Welsh Corgi",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Schipperke",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Keeshond",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Belgian Tervuren",
+          "tier": "deepcut",
+          "aliases": ["Tervuren"]
+        },
+        {
+          "answer": "Briard",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Beauceron",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Bouvier des Flandres",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Tibetan Mastiff",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Neapolitan Mastiff",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Dogue de Bordeaux",
+          "tier": "deepcut",
+          "aliases": ["French Mastiff"]
+        },
+        {
+          "answer": "Dogo Argentino",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Leonberger",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Anatolian Shepherd",
+          "tier": "deepcut",
+          "aliases": ["Kangal", "Kangal Shepherd Dog"]
+        },
+        {
+          "answer": "Caucasian Shepherd Dog",
+          "tier": "deepcut",
+          "aliases": ["Caucasian Ovcharka"]
+        },
+        {
+          "answer": "Portuguese Water Dog",
+          "tier": "deepcut",
+          "aliases": ["Portie"]
+        },
+        {
+          "answer": "Lagotto Romagnolo",
+          "tier": "deepcut",
+          "quip": "The curly-coated Lagotto Romagnolo is the only breed in the world specialized exclusively in sniffing out truffles."
+        },
+        {
+          "answer": "Chesapeake Bay Retriever",
+          "tier": "deepcut",
+          "aliases": ["Chessie"]
+        },
+        {
+          "answer": "Nova Scotia Duck Tolling Retriever",
+          "tier": "deepcut",
+          "aliases": ["Toller"]
+        },
+        {
+          "answer": "Flat-Coated Retriever",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Pharaoh Hound",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Ibizan Hound",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Scottish Deerhound",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Norwegian Elkhound",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Finnish Spitz",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Karelian Bear Dog",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Chinese Crested",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Affenpinscher",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Brussels Griffon",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Bedlington Terrier",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Kerry Blue Terrier",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Soft Coated Wheaten Terrier",
+          "tier": "deepcut",
+          "aliases": ["Wheaten Terrier"]
+        },
+        {
+          "answer": "Cairn Terrier",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Dandie Dinmont Terrier",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Coton de Tulear",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Havanese",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Tibetan Terrier",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Japanese Chin",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Catahoula Leopard Dog",
+          "tier": "deepcut",
+          "aliases": ["Catahoula"]
+        },
+        {
+          "answer": "Thai Ridgeback",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Bergamasco Sheepdog",
+          "tier": "deepcut",
+          "aliases": ["Bergamasco"]
+        },
+        {
+          "answer": "Azawakh",
+          "tier": "krillion",
+          "quip": "Bred by nomadic Tuareg peoples across the Sahel, this tall sighthound is so lean its ribs and hip bones show by design."
+        },
+        {
+          "answer": "Norwegian Lundehund",
+          "tier": "krillion",
+          "aliases": ["Lundehund"],
+          "quip": "Built to scale sheer Arctic cliffs for puffins, the Lundehund sports six toes on each foot and ears it can fold shut."
+        }
+      ]
+    },
+    {
+      "text": "Name a gemstone or precious mineral",
+      "answers": [
+        {
+          "answer": "Diamond",
+          "tier": "plankton"
+        },
+        {
+          "answer": "Ruby",
+          "tier": "plankton"
+        },
+        {
+          "answer": "Emerald",
+          "tier": "plankton"
+        },
+        {
+          "answer": "Sapphire",
+          "tier": "plankton"
+        },
+        {
+          "answer": "Amethyst",
+          "tier": "plankton"
+        },
+        {
+          "answer": "Opal",
+          "tier": "plankton"
+        },
+        {
+          "answer": "Pearl",
+          "tier": "tooclever",
+          "quip": "Not a mineral at all, a pearl is an organic gemstone built up in concentric layers of nacre inside a mollusk."
+        },
+        {
+          "answer": "Amber",
+          "tier": "tooclever",
+          "quip": "Fossilized tree resin rather than a crystal, amber still earns gemstone status—complete with the occasional trapped insect."
+        },
+        {
+          "answer": "Topaz",
+          "tier": "schooler"
+        },
+        {
+          "answer": "Turquoise",
+          "tier": "schooler"
+        },
+        {
+          "answer": "Garnet",
+          "tier": "schooler"
+        },
+        {
+          "answer": "Jade",
+          "tier": "schooler",
+          "aliases": ["Jadeite", "Nephrite"]
+        },
+        {
+          "answer": "Quartz",
+          "tier": "schooler",
+          "aliases": ["Rose quartz", "Smoky quartz"]
+        },
+        {
+          "answer": "Citrine",
+          "tier": "schooler"
+        },
+        {
+          "answer": "Aquamarine",
+          "tier": "schooler"
+        },
+        {
+          "answer": "Peridot",
+          "tier": "schooler",
+          "aliases": ["Olivine"]
+        },
+        {
+          "answer": "Onyx",
+          "tier": "schooler"
+        },
+        {
+          "answer": "Agate",
+          "tier": "schooler"
+        },
+        {
+          "answer": "Tourmaline",
+          "tier": "schooler"
+        },
+        {
+          "answer": "Jasper",
+          "tier": "schooler"
+        },
+        {
+          "answer": "Obsidian",
+          "tier": "schooler"
+        },
+        {
+          "answer": "Moonstone",
+          "tier": "schooler"
+        },
+        {
+          "answer": "Lapis lazuli",
+          "tier": "schooler",
+          "aliases": ["Lapis"]
+        },
+        {
+          "answer": "Malachite",
+          "tier": "schooler"
+        },
+        {
+          "answer": "Tanzanite",
+          "tier": "rare",
+          "quip": "Every gem-quality tanzanite on Earth comes from a single four-kilometre strip of hills near Mount Kilimanjaro."
+        },
+        {
+          "answer": "Alexandrite",
+          "tier": "rare",
+          "quip": "Famous for shifting from emerald green in daylight to ruby red under candlelight, this chrysoberyl was first found in Russia's Urals."
+        },
+        {
+          "answer": "Spinel",
+          "tier": "rare",
+          "quip": "For centuries, royal treasuries mistook red spinel for ruby—including the Black Prince's Ruby set in Britain's Imperial State Crown."
+        },
+        {
+          "answer": "Zircon",
+          "tier": "rare"
+        },
+        {
+          "answer": "Morganite",
+          "tier": "rare"
+        },
+        {
+          "answer": "Sunstone",
+          "tier": "rare"
+        },
+        {
+          "answer": "Labradorite",
+          "tier": "rare"
+        },
+        {
+          "answer": "Chrysocolla",
+          "tier": "rare"
+        },
+        {
+          "answer": "Bloodstone",
+          "tier": "rare",
+          "aliases": ["Heliotrope"]
+        },
+        {
+          "answer": "Carnelian",
+          "tier": "rare"
+        },
+        {
+          "answer": "Chalcedony",
+          "tier": "rare"
+        },
+        {
+          "answer": "Fluorite",
+          "tier": "rare"
+        },
+        {
+          "answer": "Rhodochrosite",
+          "tier": "rare"
+        },
+        {
+          "answer": "Rhodonite",
+          "tier": "rare"
+        },
+        {
+          "answer": "Kyanite",
+          "tier": "rare"
+        },
+        {
+          "answer": "Kunzite",
+          "tier": "rare"
+        },
+        {
+          "answer": "Azurite",
+          "tier": "rare"
+        },
+        {
+          "answer": "Tiger's eye",
+          "tier": "rare"
+        },
+        {
+          "answer": "Chrysoprase",
+          "tier": "rare"
+        },
+        {
+          "answer": "Aventurine",
+          "tier": "rare"
+        },
+        {
+          "answer": "Iolite",
+          "tier": "rare",
+          "aliases": ["Cordierite"]
+        },
+        {
+          "answer": "Pyrite",
+          "tier": "rare",
+          "aliases": ["Fool's gold"]
+        },
+        {
+          "answer": "Beryl",
+          "tier": "rare"
+        },
+        {
+          "answer": "Corundum",
+          "tier": "rare"
+        },
+        {
+          "answer": "Red beryl",
+          "tier": "deepcut",
+          "aliases": ["Bixbite", "Scarlet emerald"]
+        },
+        {
+          "answer": "Taaffeite",
+          "tier": "deepcut",
+          "quip": "Discovered in 1945 inside a Dublin jeweler's box of cut spinels, it was the first mineral identified from an already faceted gem."
+        },
+        {
+          "answer": "Musgravite",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Jeremejevite",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Grandidierite",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Poudretteite",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Serendibite",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Larimar",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Charoite",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Sugilite",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Moldavite",
+          "tier": "deepcut",
+          "quip": "This bottle-green glass formed 15 million years ago when a meteorite slammed into southern Germany and sprayed molten rock into Bohemia."
+        },
+        {
+          "answer": "Ammolite",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Sphene",
+          "tier": "deepcut",
+          "aliases": ["Titanite"]
+        },
+        {
+          "answer": "Andalusite",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Dioptase",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Demantoid",
+          "tier": "deepcut",
+          "aliases": ["Demantoid garnet"]
+        },
+        {
+          "answer": "Tsavorite",
+          "tier": "deepcut",
+          "aliases": ["Tsavorite garnet"]
+        },
+        {
+          "answer": "Padparadscha",
+          "tier": "deepcut",
+          "aliases": ["Padparadscha sapphire"]
+        },
+        {
+          "answer": "Paraiba tourmaline",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Ametrine",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Apatite",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Danburite",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Euclase",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Hiddenite",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Kornerupine",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Phenakite",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Prehnite",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Scapolite",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Zoisite",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Jet",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Red coral",
+          "tier": "deepcut",
+          "aliases": ["Precious coral"]
+        },
+        {
+          "answer": "Sphalerite",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Sodalite",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Howlite",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Chrysoberyl",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Painite",
+          "tier": "krillion",
+          "quip": "Once the rarest mineral on Earth with only two known crystals, this deep reddish-brown borate comes almost exclusively from Myanmar."
+        },
+        {
+          "answer": "Benitoite",
+          "tier": "krillion",
+          "quip": "California's official state gem glows electric blue under ultraviolet light and was first found in San Benito County in 1907."
+        }
+      ]
+    },
+    {
+      "text": "Name a weather phenomenon or storm",
+      "answers": [
+        {
+          "answer": "Hurricane",
+          "tier": "plankton",
+          "aliases": ["Tropical cyclone"]
+        },
+        {
+          "answer": "Tornado",
+          "tier": "plankton",
+          "aliases": ["Twister"]
+        },
+        {
+          "answer": "Blizzard",
+          "tier": "plankton"
+        },
+        {
+          "answer": "Thunderstorm",
+          "tier": "plankton"
+        },
+        {
+          "answer": "Hail",
+          "tier": "plankton",
+          "aliases": ["Hailstorm"]
+        },
+        {
+          "answer": "Rainbow",
+          "tier": "plankton"
+        },
+        {
+          "answer": "Fog",
+          "tier": "plankton"
+        },
+        {
+          "answer": "Rain",
+          "tier": "plankton",
+          "aliases": ["Rainfall", "Rainstorm", "Downpour"]
+        },
+        {
+          "answer": "Snow",
+          "tier": "plankton",
+          "aliases": ["Snowfall"]
+        },
+        {
+          "answer": "Wind",
+          "tier": "plankton",
+          "aliases": ["Windstorm", "Gale"]
+        },
+        {
+          "answer": "Dew",
+          "tier": "tooclever",
+          "quip": "Quietly condensing on cool grass overnight, dew still qualifies as an official hydrometeor in meteorology."
+        },
+        {
+          "answer": "Sunshower",
+          "tier": "tooclever",
+          "aliases": ["Sun shower"],
+          "quip": "Rain falling out of a passing cloud under bright sunshine is a real weather event with folklore names in dozens of languages."
+        },
+        {
+          "answer": "Typhoon",
+          "tier": "schooler"
+        },
+        {
+          "answer": "Cyclone",
+          "tier": "schooler"
+        },
+        {
+          "answer": "Monsoon",
+          "tier": "schooler"
+        },
+        {
+          "answer": "Drought",
+          "tier": "schooler"
+        },
+        {
+          "answer": "Heatwave",
+          "tier": "schooler",
+          "aliases": ["Heat wave"]
+        },
+        {
+          "answer": "Sleet",
+          "tier": "schooler"
+        },
+        {
+          "answer": "Freezing rain",
+          "tier": "schooler"
+        },
+        {
+          "answer": "Ice storm",
+          "tier": "schooler"
+        },
+        {
+          "answer": "Dust storm",
+          "tier": "schooler",
+          "aliases": ["Sandstorm"]
+        },
+        {
+          "answer": "Lightning",
+          "tier": "schooler"
+        },
+        {
+          "answer": "Frost",
+          "tier": "schooler"
+        },
+        {
+          "answer": "Mist",
+          "tier": "schooler"
+        },
+        {
+          "answer": "Drizzle",
+          "tier": "schooler"
+        },
+        {
+          "answer": "Squall",
+          "tier": "schooler",
+          "aliases": ["Squall line"]
+        },
+        {
+          "answer": "Waterspout",
+          "tier": "schooler"
+        },
+        {
+          "answer": "Snowstorm",
+          "tier": "schooler",
+          "aliases": ["Snow squall"]
+        },
+        {
+          "answer": "Nor'easter",
+          "tier": "rare"
+        },
+        {
+          "answer": "Derecho",
+          "tier": "rare",
+          "quip": "Named from the Spanish word for 'straight,' a derecho is an inland windstorm that can cut a swath of hurricane-force gusts hundreds of miles long."
+        },
+        {
+          "answer": "Supercell",
+          "tier": "rare",
+          "aliases": ["Supercell thunderstorm"]
+        },
+        {
+          "answer": "Microburst",
+          "tier": "rare"
+        },
+        {
+          "answer": "Haboob",
+          "tier": "rare",
+          "quip": "Born when a collapsing thunderstorm slams cold air into dry ground, a haboob rolls forward as a towering wall of dust."
+        },
+        {
+          "answer": "El Niño",
+          "tier": "rare"
+        },
+        {
+          "answer": "La Niña",
+          "tier": "rare"
+        },
+        {
+          "answer": "Polar vortex",
+          "tier": "rare"
+        },
+        {
+          "answer": "Chinook",
+          "tier": "rare",
+          "aliases": ["Chinook wind"]
+        },
+        {
+          "answer": "Santa Ana winds",
+          "tier": "rare",
+          "aliases": ["Santa Ana wind"]
+        },
+        {
+          "answer": "Sirocco",
+          "tier": "rare"
+        },
+        {
+          "answer": "Mistral",
+          "tier": "rare"
+        },
+        {
+          "answer": "Foehn",
+          "tier": "rare",
+          "aliases": ["Fohn", "Foehn wind"]
+        },
+        {
+          "answer": "Dust devil",
+          "tier": "rare"
+        },
+        {
+          "answer": "Fire whirl",
+          "tier": "rare",
+          "aliases": ["Firenado", "Fire tornado"]
+        },
+        {
+          "answer": "Ball lightning",
+          "tier": "rare"
+        },
+        {
+          "answer": "Heat lightning",
+          "tier": "rare"
+        },
+        {
+          "answer": "Virga",
+          "tier": "rare",
+          "quip": "Streaks of rain or snow that evaporate in dry air before a single drop reaches the ground."
+        },
+        {
+          "answer": "Graupel",
+          "tier": "rare",
+          "aliases": ["Soft hail", "Snow pellets"]
+        },
+        {
+          "answer": "Rime",
+          "tier": "rare",
+          "aliases": ["Rime ice"]
+        },
+        {
+          "answer": "Hoarfrost",
+          "tier": "rare",
+          "aliases": ["Hoar frost"]
+        },
+        {
+          "answer": "Sun dog",
+          "tier": "rare",
+          "aliases": ["Sundog", "Parhelion"]
+        },
+        {
+          "answer": "Fogbow",
+          "tier": "rare",
+          "aliases": ["White rainbow"]
+        },
+        {
+          "answer": "Lake-effect snow",
+          "tier": "rare"
+        },
+        {
+          "answer": "Bomb cyclone",
+          "tier": "deepcut",
+          "aliases": ["Bombogenesis", "Weather bomb"]
+        },
+        {
+          "answer": "Atmospheric river",
+          "tier": "deepcut",
+          "aliases": ["Pineapple Express"]
+        },
+        {
+          "answer": "Thundersnow",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Katabatic wind",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Bora",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Harmattan",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Khamsin",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Shamal",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Williwaw",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Macroburst",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Gustnado",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Landspout",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Steam devil",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Mammatus cloud",
+          "tier": "deepcut",
+          "aliases": ["Mammatus"]
+        },
+        {
+          "answer": "Lenticular cloud",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Noctilucent cloud",
+          "tier": "deepcut",
+          "aliases": ["Night shining cloud"]
+        },
+        {
+          "answer": "St. Elmo's fire",
+          "tier": "deepcut",
+          "aliases": ["Saint Elmo's fire"]
+        },
+        {
+          "answer": "Red sprite",
+          "tier": "deepcut",
+          "aliases": ["Sprite"],
+          "quip": "A millisecond-long burst of crimson electrical plasma flashing high in the mesosphere above intense thunderstorms."
+        },
+        {
+          "answer": "Blue jet",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Diamond dust",
+          "tier": "deepcut",
+          "quip": "Ground-level ice crystals sparkling out of a clear polar sky like floating glitter."
+        },
+        {
+          "answer": "Freezing fog",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Ice fog",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Fata Morgana",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Brocken spectre",
+          "tier": "deepcut",
+          "aliases": ["Brocken specter"]
+        },
+        {
+          "answer": "Green flash",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Omega block",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Heat dome",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Trade winds",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Jet stream",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Pogonip",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Catatumbo lightning",
+          "tier": "krillion",
+          "quip": "Where the Catatumbo River meets Lake Maracaibo in Venezuela, storms flash up to 28 times a minute for half the year."
+        },
+        {
+          "answer": "Morning Glory cloud",
+          "tier": "krillion",
+          "aliases": ["Morning Glory"],
+          "quip": "A rare rolling tube of cloud up to 1,000 kilometres long that glides reliably over Australia's Gulf of Carpentaria each spring."
+        }
+      ]
+    },
+    {
+      "text": "Name a species of tree",
+      "answers": [
+        {
+          "answer": "Oak",
+          "tier": "plankton",
+          "aliases": ["Oak tree", "White oak", "Red oak"]
+        },
+        {
+          "answer": "Pine",
+          "tier": "plankton",
+          "aliases": ["Pine tree"]
+        },
+        {
+          "answer": "Maple",
+          "tier": "plankton",
+          "aliases": ["Maple tree", "Sugar maple"]
+        },
+        {
+          "answer": "Birch",
+          "tier": "plankton",
+          "aliases": ["Birch tree", "Silver birch", "Paper birch"]
+        },
+        {
+          "answer": "Willow",
+          "tier": "plankton",
+          "aliases": ["Weeping willow", "Willow tree"]
+        },
+        {
+          "answer": "Palm",
+          "tier": "plankton",
+          "aliases": ["Palm tree", "Coconut palm", "Date palm"]
+        },
+        {
+          "answer": "Coast redwood",
+          "tier": "plankton",
+          "aliases": ["Redwood", "California redwood"]
+        },
+        {
+          "answer": "Ginkgo",
+          "tier": "tooclever",
+          "aliases": ["Ginkgo biloba", "Maidenhair tree"],
+          "quip": "A living fossil with no close living relatives, Ginkgo biloba has survived essentially unchanged for over 200 million years."
+        },
+        {
+          "answer": "Quaking aspen",
+          "tier": "tooclever",
+          "aliases": ["Aspen", "Trembling aspen"],
+          "quip": "Utah's Pando grove of quaking aspens shares a single underground root system, making it one organism weighing 6,000 metric tons."
+        },
+        {
+          "answer": "Cedar",
+          "tier": "schooler",
+          "aliases": ["Cedar tree", "Lebanon cedar"]
+        },
+        {
+          "answer": "Spruce",
+          "tier": "schooler",
+          "aliases": ["Spruce tree", "Blue spruce", "Norway spruce"]
+        },
+        {
+          "answer": "Fir",
+          "tier": "schooler",
+          "aliases": ["Fir tree", "Balsam fir"]
+        },
+        {
+          "answer": "Cypress",
+          "tier": "schooler",
+          "aliases": ["Cypress tree", "Bald cypress"]
+        },
+        {
+          "answer": "Elm",
+          "tier": "schooler",
+          "aliases": ["Elm tree", "American elm"]
+        },
+        {
+          "answer": "Ash",
+          "tier": "schooler",
+          "aliases": ["Ash tree", "White ash"]
+        },
+        {
+          "answer": "Beech",
+          "tier": "schooler",
+          "aliases": ["Beech tree", "American beech"]
+        },
+        {
+          "answer": "Poplar",
+          "tier": "schooler",
+          "aliases": ["Poplar tree"]
+        },
+        {
+          "answer": "Chestnut",
+          "tier": "schooler",
+          "aliases": ["Chestnut tree", "American chestnut"]
+        },
+        {
+          "answer": "Walnut",
+          "tier": "schooler",
+          "aliases": ["Walnut tree", "Black walnut"]
+        },
+        {
+          "answer": "Hickory",
+          "tier": "schooler",
+          "aliases": ["Hickory tree", "Shagbark hickory"]
+        },
+        {
+          "answer": "Sycamore",
+          "tier": "schooler",
+          "aliases": ["Sycamore tree", "Plane tree"]
+        },
+        {
+          "answer": "Magnolia",
+          "tier": "schooler",
+          "aliases": ["Magnolia tree"]
+        },
+        {
+          "answer": "Cherry",
+          "tier": "schooler",
+          "aliases": ["Cherry tree", "Cherry blossom", "Sakura"]
+        },
+        {
+          "answer": "Apple tree",
+          "tier": "schooler",
+          "aliases": ["Apple"]
+        },
+        {
+          "answer": "Eucalyptus",
+          "tier": "schooler",
+          "aliases": ["Gum tree"]
+        },
+        {
+          "answer": "Banyan",
+          "tier": "schooler",
+          "aliases": ["Banyan tree"]
+        },
+        {
+          "answer": "Baobab",
+          "tier": "schooler",
+          "aliases": ["Baobab tree"]
+        },
+        {
+          "answer": "Dogwood",
+          "tier": "schooler",
+          "aliases": ["Flowering dogwood"]
+        },
+        {
+          "answer": "Giant sequoia",
+          "tier": "rare",
+          "aliases": ["Sequoia", "Giant redwood"]
+        },
+        {
+          "answer": "Douglas fir",
+          "tier": "rare"
+        },
+        {
+          "answer": "Hemlock",
+          "tier": "rare",
+          "aliases": ["Eastern hemlock", "Western hemlock"]
+        },
+        {
+          "answer": "Larch",
+          "tier": "rare",
+          "aliases": ["Tamarack"]
+        },
+        {
+          "answer": "Yew",
+          "tier": "rare",
+          "aliases": ["English yew", "Pacific yew"]
+        },
+        {
+          "answer": "Juniper",
+          "tier": "rare"
+        },
+        {
+          "answer": "Alder",
+          "tier": "rare",
+          "aliases": ["Red alder"]
+        },
+        {
+          "answer": "Hawthorn",
+          "tier": "rare"
+        },
+        {
+          "answer": "Holly",
+          "tier": "rare",
+          "aliases": ["American holly"]
+        },
+        {
+          "answer": "Black locust",
+          "tier": "rare",
+          "aliases": ["Locust", "Honey locust"]
+        },
+        {
+          "answer": "Cottonwood",
+          "tier": "rare"
+        },
+        {
+          "answer": "Mahogany",
+          "tier": "rare"
+        },
+        {
+          "answer": "Teak",
+          "tier": "rare"
+        },
+        {
+          "answer": "Ebony",
+          "tier": "rare"
+        },
+        {
+          "answer": "Sandalwood",
+          "tier": "rare"
+        },
+        {
+          "answer": "Balsa",
+          "tier": "rare",
+          "aliases": ["Balsa tree"]
+        },
+        {
+          "answer": "Acacia",
+          "tier": "rare"
+        },
+        {
+          "answer": "Mangrove",
+          "tier": "rare",
+          "aliases": ["Red mangrove"]
+        },
+        {
+          "answer": "Olive tree",
+          "tier": "rare",
+          "aliases": ["Olive"]
+        },
+        {
+          "answer": "Fig tree",
+          "tier": "rare",
+          "aliases": ["Fig"]
+        },
+        {
+          "answer": "Pecan",
+          "tier": "rare",
+          "aliases": ["Pecan tree"]
+        },
+        {
+          "answer": "Mulberry",
+          "tier": "rare"
+        },
+        {
+          "answer": "Persimmon",
+          "tier": "rare"
+        },
+        {
+          "answer": "Catalpa",
+          "tier": "rare"
+        },
+        {
+          "answer": "Buckeye",
+          "tier": "rare",
+          "aliases": ["Horse chestnut", "Ohio buckeye"]
+        },
+        {
+          "answer": "Basswood",
+          "tier": "rare",
+          "aliases": ["Linden", "Lime tree"]
+        },
+        {
+          "answer": "Sassafras",
+          "tier": "rare"
+        },
+        {
+          "answer": "Sweetgum",
+          "tier": "rare"
+        },
+        {
+          "answer": "Tulip tree",
+          "tier": "rare",
+          "aliases": ["Tulip poplar", "Yellow poplar"]
+        },
+        {
+          "answer": "Jacaranda",
+          "tier": "rare"
+        },
+        {
+          "answer": "Bristlecone pine",
+          "tier": "deepcut",
+          "aliases": ["Great Basin bristlecone pine"],
+          "quip": "A Great Basin bristlecone pine named Methuselah in California's White Mountains has been growing for nearly 4,850 years."
+        },
+        {
+          "answer": "Monkey puzzle tree",
+          "tier": "deepcut",
+          "aliases": ["Monkey puzzle", "Araucaria"]
+        },
+        {
+          "answer": "Dawn redwood",
+          "tier": "deepcut",
+          "aliases": ["Metasequoia"],
+          "quip": "Known only from fossils until a living grove turned up in central China in 1944, this deciduous conifer is now planted worldwide."
+        },
+        {
+          "answer": "Dragon's blood tree",
+          "tier": "deepcut",
+          "aliases": ["Socotra dragon tree", "Dragon tree"],
+          "quip": "Growing only on Yemen's Socotra Island, its umbrella-shaped canopy channels coastal mist straight down to its roots."
+        },
+        {
+          "answer": "Rainbow eucalyptus",
+          "tier": "deepcut",
+          "quip": "Shedding strips of bark at different times of year reveals bright green, orange, purple, and maroon streaks up its trunk."
+        },
+        {
+          "answer": "Cannonball tree",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Sausage tree",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Quiver tree",
+          "tier": "deepcut",
+          "aliases": ["Kokerboom"]
+        },
+        {
+          "answer": "Kauri",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Rimu",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Pohutukawa",
+          "tier": "deepcut",
+          "aliases": ["New Zealand Christmas tree"]
+        },
+        {
+          "answer": "Osage orange",
+          "tier": "deepcut",
+          "aliases": ["Bois d'arc", "Hedge apple"]
+        },
+        {
+          "answer": "Hornbeam",
+          "tier": "deepcut",
+          "aliases": ["Ironwood", "Musclewood"]
+        },
+        {
+          "answer": "Rowan",
+          "tier": "deepcut",
+          "aliases": ["Mountain ash"]
+        },
+        {
+          "answer": "Serviceberry",
+          "tier": "deepcut",
+          "aliases": ["Juneberry"]
+        },
+        {
+          "answer": "Pawpaw",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Tupelo",
+          "tier": "deepcut",
+          "aliases": ["Black gum", "Black tupelo"]
+        },
+        {
+          "answer": "Redbud",
+          "tier": "deepcut",
+          "aliases": ["Eastern redbud"]
+        },
+        {
+          "answer": "Hackberry",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Boxelder",
+          "tier": "deepcut",
+          "aliases": ["Box elder"]
+        },
+        {
+          "answer": "Paulownia",
+          "tier": "deepcut",
+          "aliases": ["Empress tree", "Princess tree"]
+        },
+        {
+          "answer": "Camphor tree",
+          "tier": "deepcut",
+          "aliases": ["Camphor"]
+        },
+        {
+          "answer": "Tamarind",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Kapok",
+          "tier": "deepcut",
+          "aliases": ["Ceiba", "Silk-cotton tree"]
+        },
+        {
+          "answer": "Brazil nut tree",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Rubber tree",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Cacao tree",
+          "tier": "deepcut",
+          "aliases": ["Cocoa tree"]
+        },
+        {
+          "answer": "Neem",
+          "tier": "deepcut",
+          "aliases": ["Neem tree"]
+        },
+        {
+          "answer": "Peepal",
+          "tier": "deepcut",
+          "aliases": ["Bodhi tree", "Sacred fig"]
+        },
+        {
+          "answer": "Argan tree",
+          "tier": "deepcut",
+          "aliases": ["Argan"]
+        },
+        {
+          "answer": "Cork oak",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Ponderosa pine",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Lodgepole pine",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Scots pine",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Japanese maple",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Live oak",
+          "tier": "deepcut",
+          "aliases": ["Southern live oak"]
+        },
+        {
+          "answer": "Joshua tree",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Wollemi pine",
+          "tier": "krillion",
+          "quip": "Thought extinct for two million years, fewer than a hundred wild Wollemi pines survive in a secret rainforest gorge outside Sydney."
+        },
+        {
+          "answer": "Manchineel",
+          "tier": "krillion",
+          "aliases": ["Manchineel tree"],
+          "quip": "Standing beneath a Caribbean manchineel in the rain can blister your skin, earning it the Spanish name arbol de la muerte."
+        }
+      ]
+    },
+    {
+      "text": "Name a venomous animal",
+      "answers": [
+        {
+          "answer": "King cobra",
+          "tier": "plankton",
+          "aliases": ["Cobra"]
+        },
+        {
+          "answer": "Rattlesnake",
+          "tier": "plankton",
+          "aliases": ["Diamondback rattlesnake"]
+        },
+        {
+          "answer": "Black widow",
+          "tier": "plankton",
+          "aliases": ["Black widow spider"]
+        },
+        {
+          "answer": "Scorpion",
+          "tier": "plankton"
+        },
+        {
+          "answer": "Honeybee",
+          "tier": "plankton",
+          "aliases": ["Bee", "Honey bee"]
+        },
+        {
+          "answer": "Jellyfish",
+          "tier": "plankton"
+        },
+        {
+          "answer": "Wasp",
+          "tier": "plankton"
+        },
+        {
+          "answer": "Platypus",
+          "tier": "tooclever",
+          "aliases": ["Duck-billed platypus"],
+          "quip": "Male platypuses wield venomous spurs on their hind legs capable of inflicting agonizing, morphine-resistant pain."
+        },
+        {
+          "answer": "Slow loris",
+          "tier": "tooclever",
+          "quip": "The only known venomous primate licks a gland on its elbow to mix toxin with saliva before biting."
+        },
+        {
+          "answer": "Black mamba",
+          "tier": "schooler"
+        },
+        {
+          "answer": "Copperhead",
+          "tier": "schooler"
+        },
+        {
+          "answer": "Cottonmouth",
+          "tier": "schooler",
+          "aliases": ["Water moccasin"]
+        },
+        {
+          "answer": "Coral snake",
+          "tier": "schooler"
+        },
+        {
+          "answer": "Viper",
+          "tier": "schooler",
+          "aliases": ["Adder"]
+        },
+        {
+          "answer": "Brown recluse",
+          "tier": "schooler",
+          "aliases": ["Brown recluse spider", "Fiddleback spider"]
+        },
+        {
+          "answer": "Tarantula",
+          "tier": "schooler"
+        },
+        {
+          "answer": "Hornet",
+          "tier": "schooler"
+        },
+        {
+          "answer": "Yellowjacket",
+          "tier": "schooler",
+          "aliases": ["Yellow jacket"]
+        },
+        {
+          "answer": "Fire ant",
+          "tier": "schooler"
+        },
+        {
+          "answer": "Box jellyfish",
+          "tier": "schooler",
+          "aliases": ["Sea wasp"]
+        },
+        {
+          "answer": "Portuguese man o' war",
+          "tier": "schooler",
+          "aliases": ["Man o' war", "Bluebottle"]
+        },
+        {
+          "answer": "Stingray",
+          "tier": "schooler"
+        },
+        {
+          "answer": "Lionfish",
+          "tier": "schooler"
+        },
+        {
+          "answer": "Stonefish",
+          "tier": "schooler"
+        },
+        {
+          "answer": "Gila monster",
+          "tier": "schooler"
+        },
+        {
+          "answer": "Blue-ringed octopus",
+          "tier": "schooler",
+          "quip": "Barely the size of a golf ball, this octopus carries enough tetrodotoxin to kill two dozen people, with no antivenom."
+        },
+        {
+          "answer": "Centipede",
+          "tier": "schooler",
+          "aliases": ["Giant centipede"]
+        },
+        {
+          "answer": "Inland taipan",
+          "tier": "rare",
+          "aliases": ["Fierce snake", "Taipan"],
+          "quip": "Drop for drop, this shy Australian snake carries the most potent venom of any land reptile."
+        },
+        {
+          "answer": "Coastal taipan",
+          "tier": "rare"
+        },
+        {
+          "answer": "Puff adder",
+          "tier": "rare"
+        },
+        {
+          "answer": "Gaboon viper",
+          "tier": "rare"
+        },
+        {
+          "answer": "Saw-scaled viper",
+          "tier": "rare"
+        },
+        {
+          "answer": "Russell's viper",
+          "tier": "rare"
+        },
+        {
+          "answer": "Fer-de-lance",
+          "tier": "rare"
+        },
+        {
+          "answer": "Bushmaster",
+          "tier": "rare"
+        },
+        {
+          "answer": "Boomslang",
+          "tier": "rare"
+        },
+        {
+          "answer": "Sea snake",
+          "tier": "rare",
+          "aliases": ["Yellow-bellied sea snake"]
+        },
+        {
+          "answer": "Green mamba",
+          "tier": "rare"
+        },
+        {
+          "answer": "Tiger snake",
+          "tier": "rare"
+        },
+        {
+          "answer": "Eastern brown snake",
+          "tier": "rare",
+          "aliases": ["Brown snake"]
+        },
+        {
+          "answer": "Death adder",
+          "tier": "rare"
+        },
+        {
+          "answer": "Indian cobra",
+          "tier": "rare",
+          "aliases": ["Spectacled cobra"]
+        },
+        {
+          "answer": "Spitting cobra",
+          "tier": "rare"
+        },
+        {
+          "answer": "Sydney funnel-web spider",
+          "tier": "rare",
+          "aliases": ["Funnel-web spider"]
+        },
+        {
+          "answer": "Brazilian wandering spider",
+          "tier": "rare",
+          "aliases": ["Banana spider", "Armed spider"]
+        },
+        {
+          "answer": "Redback spider",
+          "tier": "rare",
+          "aliases": ["Redback"]
+        },
+        {
+          "answer": "Deathstalker scorpion",
+          "tier": "rare",
+          "aliases": ["Deathstalker"]
+        },
+        {
+          "answer": "Emperor scorpion",
+          "tier": "rare"
+        },
+        {
+          "answer": "Bullet ant",
+          "tier": "rare"
+        },
+        {
+          "answer": "Tarantula hawk",
+          "tier": "rare"
+        },
+        {
+          "answer": "Cone snail",
+          "tier": "rare",
+          "aliases": ["Geography cone"],
+          "quip": "A slow marine snail that hunts fish by firing a disposable, venom-laced tooth like a harpoon."
+        },
+        {
+          "answer": "Crown-of-thorns starfish",
+          "tier": "rare"
+        },
+        {
+          "answer": "Komodo dragon",
+          "tier": "rare"
+        },
+        {
+          "answer": "Mexican beaded lizard",
+          "tier": "rare",
+          "aliases": ["Beaded lizard"]
+        },
+        {
+          "answer": "Bumblebee",
+          "tier": "rare",
+          "aliases": ["Bumble bee"]
+        },
+        {
+          "answer": "Northern short-tailed shrew",
+          "tier": "deepcut",
+          "aliases": ["Short-tailed shrew"],
+          "quip": "One of North America's few venomous mammals, it paralyzes worms and mice to keep them alive in underground larders."
+        },
+        {
+          "answer": "Eurasian water shrew",
+          "tier": "deepcut",
+          "aliases": ["European water shrew", "Water shrew"]
+        },
+        {
+          "answer": "Irukandji jellyfish",
+          "tier": "deepcut",
+          "aliases": ["Irukandji"],
+          "quip": "No larger than a fingernail, this tiny box jelly delivers a sting famous for triggering an overwhelming sense of impending doom."
+        },
+        {
+          "answer": "Fire coral",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Flower urchin",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Weeverfish",
+          "tier": "deepcut",
+          "aliases": ["Weever", "Lesser weever"]
+        },
+        {
+          "answer": "Scorpionfish",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Striped eel catfish",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Rabbitfish",
+          "tier": "deepcut",
+          "aliases": ["Foxface"]
+        },
+        {
+          "answer": "Puss caterpillar",
+          "tier": "deepcut",
+          "aliases": ["Asp caterpillar", "Southern flannel moth"]
+        },
+        {
+          "answer": "Saddleback caterpillar",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Common krait",
+          "tier": "deepcut",
+          "aliases": ["Krait", "Banded krait"]
+        },
+        {
+          "answer": "King brown snake",
+          "tier": "deepcut",
+          "aliases": ["Mulga snake"]
+        },
+        {
+          "answer": "Habu",
+          "tier": "deepcut",
+          "aliases": ["Okinawa habu"]
+        },
+        {
+          "answer": "Eyelash viper",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Rinkhals",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Twig snake",
+          "tier": "deepcut",
+          "aliases": ["Vine snake"]
+        },
+        {
+          "answer": "Six-eyed sand spider",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Yellow sac spider",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Arizona bark scorpion",
+          "tier": "deepcut",
+          "aliases": ["Bark scorpion"]
+        },
+        {
+          "answer": "Fat-tailed scorpion",
+          "tier": "deepcut",
+          "aliases": ["Fattail scorpion"]
+        },
+        {
+          "answer": "Asian giant hornet",
+          "tier": "deepcut",
+          "aliases": ["Northern giant hornet", "Murder hornet"]
+        },
+        {
+          "answer": "Velvet ant",
+          "tier": "deepcut",
+          "aliases": ["Cow killer"]
+        },
+        {
+          "answer": "Jack jumper ant",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Maricopa harvester ant",
+          "tier": "deepcut",
+          "aliases": ["Harvester ant"]
+        },
+        {
+          "answer": "Executioner wasp",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Assassin bug",
+          "tier": "deepcut",
+          "aliases": ["Wheel bug"]
+        },
+        {
+          "answer": "Giant water bug",
+          "tier": "deepcut",
+          "aliases": ["Toe-biter"]
+        },
+        {
+          "answer": "Bloodworm",
+          "tier": "deepcut",
+          "aliases": ["Glycera"]
+        },
+        {
+          "answer": "Bruno's casque-headed frog",
+          "tier": "deepcut",
+          "quip": "Unlike merely poisonous frogs, this Brazilian tree frog headbutts predators with venomous spines on its skull."
+        },
+        {
+          "answer": "Solenodon",
+          "tier": "krillion",
+          "aliases": ["Hispaniolan solenodon", "Cuban solenodon"],
+          "quip": "One of the few venomous mammals on Earth, this nocturnal Caribbean burrowing creature injects toxic saliva through grooved lower incisors."
+        },
+        {
+          "answer": "Remipede",
+          "tier": "krillion",
+          "aliases": ["Xibalbanus tulumensis"],
+          "quip": "Blind and centipede-like in flooded Yucatán caves, this ghostly swimmer is the only known venomous crustacean."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1603 @@
+{
+  "pack": "history-and-myth",
+  "prompts": [
+    {
+      "text": "Name a figure from Greek mythology",
+      "answers": [
+        { "answer": "Zeus", "tier": "plankton" },
+        { "answer": "Poseidon", "tier": "plankton" },
+        { "answer": "Hades", "tier": "plankton" },
+        { "answer": "Athena", "tier": "plankton" },
+        { "answer": "Apollo", "tier": "plankton" },
+        { "answer": "Aphrodite", "tier": "plankton" },
+        { "answer": "Ares", "tier": "plankton" },
+        {
+          "answer": "Hercules",
+          "tier": "plankton",
+          "aliases": ["Heracles", "Herakles"]
+        },
+        {
+          "answer": "Nike",
+          "tier": "tooclever",
+          "quip": "Long before she sponsored sneakers, she was the winged goddess of victory who perched in Athena's palm."
+        },
+        {
+          "answer": "Atlas",
+          "tier": "tooclever",
+          "quip": "He never actually held up a globe — he held up the sky, though mapmakers clearly preferred the remix."
+        },
+        { "answer": "Hera", "tier": "schooler" },
+        { "answer": "Artemis", "tier": "schooler" },
+        { "answer": "Hermes", "tier": "schooler" },
+        {
+          "answer": "Hephaestus",
+          "tier": "schooler",
+          "aliases": ["Hephaistos"]
+        },
+        { "answer": "Demeter", "tier": "schooler" },
+        { "answer": "Dionysus", "tier": "schooler", "aliases": ["Dionysos"] },
+        { "answer": "Hestia", "tier": "schooler" },
+        { "answer": "Persephone", "tier": "schooler", "aliases": ["Kore"] },
+        { "answer": "Medusa", "tier": "schooler" },
+        { "answer": "Achilles", "tier": "schooler" },
+        { "answer": "Odysseus", "tier": "schooler", "aliases": ["Ulysses"] },
+        { "answer": "Perseus", "tier": "schooler" },
+        { "answer": "Theseus", "tier": "schooler" },
+        { "answer": "Icarus", "tier": "schooler" },
+        { "answer": "Pegasus", "tier": "schooler" },
+        { "answer": "Cerberus", "tier": "schooler", "aliases": ["Kerberos"] },
+        { "answer": "Minotaur", "tier": "schooler", "aliases": ["Asterion"] },
+        { "answer": "Cyclops", "tier": "schooler", "aliases": ["Cyclopes"] },
+        { "answer": "Prometheus", "tier": "schooler" },
+        { "answer": "Pandora", "tier": "schooler" },
+        { "answer": "Cronus", "tier": "rare", "aliases": ["Kronos", "Cronos"] },
+        { "answer": "Rhea", "tier": "rare" },
+        { "answer": "Gaia", "tier": "rare", "aliases": ["Gaea"] },
+        { "answer": "Uranus", "tier": "rare", "aliases": ["Ouranos"] },
+        { "answer": "Eros", "tier": "rare" },
+        { "answer": "Psyche", "tier": "rare" },
+        { "answer": "Orpheus", "tier": "rare" },
+        { "answer": "Eurydice", "tier": "rare" },
+        { "answer": "Jason", "tier": "rare" },
+        { "answer": "Medea", "tier": "rare" },
+        { "answer": "Helen of Troy", "tier": "rare", "aliases": ["Helen"] },
+        { "answer": "Hector", "tier": "rare" },
+        { "answer": "Paris", "tier": "rare" },
+        { "answer": "Agamemnon", "tier": "rare" },
+        { "answer": "Menelaus", "tier": "rare" },
+        { "answer": "Ajax", "tier": "rare", "aliases": ["Aias"] },
+        { "answer": "Cassandra", "tier": "rare" },
+        { "answer": "Circe", "tier": "rare" },
+        { "answer": "Calypso", "tier": "rare" },
+        { "answer": "Siren", "tier": "rare", "aliases": ["Sirens"] },
+        { "answer": "Narcissus", "tier": "rare" },
+        { "answer": "Echo", "tier": "rare" },
+        { "answer": "Midas", "tier": "rare", "aliases": ["King Midas"] },
+        { "answer": "Daedalus", "tier": "rare" },
+        {
+          "answer": "Sisyphus",
+          "tier": "rare",
+          "quip": "He cheated death twice by chaining Thanatos in a closet and talking his way out of the underworld, earning an eternity of uphill cardio."
+        },
+        {
+          "answer": "Tantalus",
+          "tier": "rare",
+          "quip": "Forever waist-deep in receding water beneath fruit he can never grasp, he gave English the word 'tantalize.'"
+        },
+        { "answer": "Charon", "tier": "rare" },
+        { "answer": "Pan", "tier": "rare" },
+        { "answer": "Nemesis", "tier": "deepcut" },
+        { "answer": "Hecate", "tier": "deepcut", "aliases": ["Hekate"] },
+        { "answer": "Hypnos", "tier": "deepcut" },
+        { "answer": "Thanatos", "tier": "deepcut" },
+        { "answer": "Morpheus", "tier": "deepcut" },
+        { "answer": "Nyx", "tier": "deepcut" },
+        { "answer": "Erebus", "tier": "deepcut" },
+        { "answer": "Chaos", "tier": "deepcut" },
+        { "answer": "Typhon", "tier": "deepcut", "aliases": ["Typhoeus"] },
+        { "answer": "Echidna", "tier": "deepcut" },
+        { "answer": "Chimera", "tier": "deepcut", "aliases": ["Chimaera"] },
+        { "answer": "Hydra", "tier": "deepcut", "aliases": ["Lernaean Hydra"] },
+        { "answer": "Sphinx", "tier": "deepcut" },
+        { "answer": "Scylla", "tier": "deepcut" },
+        { "answer": "Charybdis", "tier": "deepcut" },
+        { "answer": "Polyphemus", "tier": "deepcut" },
+        { "answer": "Tiresias", "tier": "deepcut" },
+        { "answer": "Oedipus", "tier": "deepcut" },
+        { "answer": "Antigone", "tier": "deepcut" },
+        { "answer": "Electra", "tier": "deepcut" },
+        { "answer": "Orestes", "tier": "deepcut" },
+        { "answer": "Atalanta", "tier": "deepcut" },
+        { "answer": "Bellerophon", "tier": "deepcut" },
+        { "answer": "Cadmus", "tier": "deepcut" },
+        { "answer": "Europa", "tier": "deepcut" },
+        { "answer": "Ariadne", "tier": "deepcut" },
+        { "answer": "Phaedra", "tier": "deepcut" },
+        { "answer": "Pasiphae", "tier": "deepcut" },
+        { "answer": "Minos", "tier": "deepcut", "aliases": ["King Minos"] },
+        { "answer": "Aegeus", "tier": "deepcut" },
+        { "answer": "Chiron", "tier": "deepcut" },
+        { "answer": "Ganymede", "tier": "deepcut" },
+        { "answer": "Hebe", "tier": "deepcut" },
+        { "answer": "Iris", "tier": "deepcut" },
+        { "answer": "Selene", "tier": "deepcut" },
+        { "answer": "Helios", "tier": "deepcut" },
+        { "answer": "Eos", "tier": "deepcut" },
+        { "answer": "Boreas", "tier": "deepcut" },
+        { "answer": "Zephyrus", "tier": "deepcut", "aliases": ["Zephyr"] },
+        {
+          "answer": "Asclepius",
+          "tier": "deepcut",
+          "aliases": ["Aesculapius"]
+        },
+        { "answer": "Hygieia", "tier": "deepcut", "aliases": ["Hygeia"] },
+        { "answer": "Calliope", "tier": "deepcut" },
+        { "answer": "Clio", "tier": "deepcut" },
+        { "answer": "Terpsichore", "tier": "deepcut" },
+        {
+          "answer": "Eris",
+          "tier": "deepcut",
+          "quip": "Left off a single wedding guest list, the goddess of discord tossed one golden apple into the room and started the Trojan War."
+        },
+        { "answer": "Tyche", "tier": "deepcut" },
+        { "answer": "Adonis", "tier": "deepcut" },
+        { "answer": "Daphne", "tier": "deepcut" },
+        { "answer": "Arachne", "tier": "deepcut" },
+        { "answer": "Pygmalion", "tier": "deepcut" },
+        { "answer": "Galatea", "tier": "deepcut" },
+        { "answer": "Patroclus", "tier": "deepcut" },
+        { "answer": "Diomedes", "tier": "deepcut" },
+        { "answer": "Priam", "tier": "deepcut", "aliases": ["King Priam"] },
+        { "answer": "Aeneas", "tier": "deepcut" },
+        { "answer": "Penelope", "tier": "deepcut" },
+        { "answer": "Telemachus", "tier": "deepcut" },
+        {
+          "answer": "Mentor",
+          "tier": "deepcut",
+          "quip": "Odysseus's friend whose name became a synonym for wise guidance, even though Athena had to impersonate him whenever he actually gave good advice."
+        },
+        {
+          "answer": "Procrustes",
+          "tier": "deepcut",
+          "quip": "A bandit innkeeper who guaranteed every guest fit his iron bed by stretching the short ones and sawing off the feet of the tall."
+        },
+        {
+          "answer": "Talos",
+          "tier": "krillion",
+          "quip": "Hephaestus's bronze automaton patrolled Crete three times a day, making him antiquity's earliest killer robot with a single fatal ankle plug."
+        },
+        {
+          "answer": "Semele",
+          "tier": "krillion",
+          "quip": "Dionysus's mortal mother demanded to see Zeus in his full divine glory and was instantly vaporized, proving curiosity can be literally incandescent."
+        }
+      ]
+    },
+    {
+      "text": "Name a figure or realm from Norse mythology",
+      "answers": [
+        { "answer": "Thor", "tier": "plankton" },
+        { "answer": "Odin", "tier": "plankton", "aliases": ["Woden", "Wotan"] },
+        { "answer": "Loki", "tier": "plankton" },
+        { "answer": "Valhalla", "tier": "plankton", "aliases": ["Valholl"] },
+        { "answer": "Asgard", "tier": "plankton", "aliases": ["Asgardr"] },
+        { "answer": "Midgard", "tier": "plankton", "aliases": ["Midgardr"] },
+        {
+          "answer": "Sleipnir",
+          "tier": "tooclever",
+          "quip": "Naming Odin's eight-legged horse is cheeky, though given that Loki personally gave birth to him, he has stronger family credentials than most."
+        },
+        { "answer": "Freya", "tier": "schooler", "aliases": ["Freyja"] },
+        { "answer": "Frigg", "tier": "schooler", "aliases": ["Frigga"] },
+        { "answer": "Heimdall", "tier": "schooler", "aliases": ["Heimdallr"] },
+        {
+          "answer": "Baldur",
+          "tier": "schooler",
+          "aliases": ["Baldr", "Balder"]
+        },
+        { "answer": "Tyr", "tier": "schooler" },
+        { "answer": "Hel", "tier": "schooler", "aliases": ["Helheim"] },
+        { "answer": "Valkyrie", "tier": "schooler", "aliases": ["Valkyries"] },
+        {
+          "answer": "Fenrir",
+          "tier": "schooler",
+          "aliases": ["Fenris", "Fenrisulfr"],
+          "quip": "The gods bound the monstrous wolf in a ribbon woven from cat footsteps and fish breath, costing Tyr his right hand in the process."
+        },
+        {
+          "answer": "Jormungandr",
+          "tier": "schooler",
+          "aliases": ["Jormungand", "Midgard Serpent", "World Serpent"]
+        },
+        {
+          "answer": "Jotunheim",
+          "tier": "schooler",
+          "aliases": ["Jotunheimr"]
+        },
+        { "answer": "Niflheim", "tier": "schooler" },
+        { "answer": "Muspelheim", "tier": "schooler", "aliases": ["Muspell"] },
+        { "answer": "Alfheim", "tier": "schooler", "aliases": ["Alfheimr"] },
+        { "answer": "Svartalfheim", "tier": "schooler" },
+        { "answer": "Vanaheim", "tier": "schooler", "aliases": ["Vanaheimr"] },
+        {
+          "answer": "Ymir",
+          "tier": "schooler",
+          "aliases": ["Aurgelmir"],
+          "quip": "Odin and his brothers recycled this primeval frost giant into the entire world, using his skull for the sky and his eyebrows as Midgard's boundary wall."
+        },
+        { "answer": "Freyr", "tier": "rare", "aliases": ["Frey"] },
+        { "answer": "Sif", "tier": "rare" },
+        { "answer": "Idunn", "tier": "rare", "aliases": ["Idun"] },
+        { "answer": "Bragi", "tier": "rare" },
+        { "answer": "Skadi", "tier": "rare" },
+        { "answer": "Njord", "tier": "rare", "aliases": ["Njordr"] },
+        { "answer": "Vidar", "tier": "rare", "aliases": ["Vidarr"] },
+        { "answer": "Hodr", "tier": "rare", "aliases": ["Hod", "Hoder"] },
+        { "answer": "Forseti", "tier": "rare" },
+        { "answer": "Ullr", "tier": "rare", "aliases": ["Ull"] },
+        { "answer": "Surtr", "tier": "rare", "aliases": ["Surt"] },
+        {
+          "answer": "Mimir",
+          "tier": "rare",
+          "quip": "Beheaded during a hostage exchange, he remained so useful that Odin embalmed his head in herbs and kept consulting it for advice."
+        },
+        { "answer": "Huginn", "tier": "rare", "aliases": ["Hugin"] },
+        { "answer": "Muninn", "tier": "rare", "aliases": ["Munin"] },
+        { "answer": "Norns", "tier": "rare", "aliases": ["Norn"] },
+        { "answer": "Nidhogg", "tier": "rare", "aliases": ["Nidhoggr"] },
+        { "answer": "Nidavellir", "tier": "rare" },
+        { "answer": "Folkvangr", "tier": "rare", "aliases": ["Folkvang"] },
+        { "answer": "Ginnungagap", "tier": "rare" },
+        { "answer": "Geri", "tier": "rare" },
+        { "answer": "Freki", "tier": "rare" },
+        { "answer": "Fafnir", "tier": "rare" },
+        {
+          "answer": "Ratatoskr",
+          "tier": "deepcut",
+          "aliases": ["Ratatosk"],
+          "quip": "A gossiping squirrel whose entire cosmic job description is ferrying insults up and down Yggdrasil between an eagle and a dragon."
+        },
+        { "answer": "Aegir", "tier": "deepcut" },
+        { "answer": "Ran", "tier": "deepcut" },
+        { "answer": "Angrboda", "tier": "deepcut" },
+        { "answer": "Sigyn", "tier": "deepcut" },
+        { "answer": "Narfi", "tier": "deepcut", "aliases": ["Nari"] },
+        { "answer": "Vali", "tier": "deepcut" },
+        { "answer": "Modi", "tier": "deepcut" },
+        { "answer": "Magni", "tier": "deepcut" },
+        { "answer": "Thrud", "tier": "deepcut", "aliases": ["Thrudr"] },
+        { "answer": "Hermod", "tier": "deepcut", "aliases": ["Hermodr"] },
+        { "answer": "Eir", "tier": "deepcut" },
+        { "answer": "Gefjon", "tier": "deepcut", "aliases": ["Gefjun"] },
+        { "answer": "Gerd", "tier": "deepcut", "aliases": ["Gerdr"] },
+        { "answer": "Gullveig", "tier": "deepcut" },
+        { "answer": "Hoenir", "tier": "deepcut" },
+        { "answer": "Lodurr", "tier": "deepcut" },
+        { "answer": "Sol", "tier": "deepcut", "aliases": ["Sunna"] },
+        { "answer": "Mani", "tier": "deepcut" },
+        { "answer": "Skoll", "tier": "deepcut" },
+        { "answer": "Hati", "tier": "deepcut" },
+        { "answer": "Buri", "tier": "deepcut" },
+        { "answer": "Borr", "tier": "deepcut", "aliases": ["Burr"] },
+        { "answer": "Bestla", "tier": "deepcut" },
+        {
+          "answer": "Thrym",
+          "tier": "deepcut",
+          "aliases": ["Thrymr"],
+          "quip": "The frost giant who stole Thor's hammer and demanded Freya's hand in marriage, only to get clobbered by Thor wearing a bridal veil."
+        },
+        {
+          "answer": "Utgard-Loki",
+          "tier": "deepcut",
+          "aliases": ["Utgarda-Loki", "Skrymir"]
+        },
+        { "answer": "Hrungnir", "tier": "deepcut" },
+        { "answer": "Geirrod", "tier": "deepcut", "aliases": ["Geirrodr"] },
+        { "answer": "Brokkr", "tier": "deepcut", "aliases": ["Brokk"] },
+        { "answer": "Eitri", "tier": "deepcut", "aliases": ["Sindri"] },
+        { "answer": "Dvalinn", "tier": "deepcut", "aliases": ["Dvalin"] },
+        { "answer": "Hraesvelgr", "tier": "deepcut" },
+        { "answer": "Gullinbursti", "tier": "deepcut" },
+        { "answer": "Tanngrisnir", "tier": "deepcut" },
+        { "answer": "Tanngnjostr", "tier": "deepcut" },
+        { "answer": "Sigurd", "tier": "deepcut", "aliases": ["Siegfried"] },
+        {
+          "answer": "Brynhildr",
+          "tier": "deepcut",
+          "aliases": ["Brunhilde", "Brynhild"]
+        },
+        { "answer": "Volundr", "tier": "deepcut", "aliases": ["Wayland"] },
+        { "answer": "Vili", "tier": "deepcut" },
+        { "answer": "Ve", "tier": "deepcut" },
+        { "answer": "Urd", "tier": "deepcut", "aliases": ["Urdr"] },
+        { "answer": "Verdandi", "tier": "deepcut" },
+        { "answer": "Skuld", "tier": "deepcut" },
+        { "answer": "Bilskirnir", "tier": "deepcut" },
+        { "answer": "Gladsheim", "tier": "deepcut" },
+        { "answer": "Thrudheim", "tier": "deepcut" },
+        {
+          "answer": "Kvasir",
+          "tier": "krillion",
+          "quip": "Born from the pooled saliva of the Aesir and Vanir sealing their truce, he became the wisest being alive until two dwarves brewed his blood into the Mead of Poetry."
+        },
+        {
+          "answer": "Audhumla",
+          "tier": "krillion",
+          "aliases": ["Audumbla", "Audhumbla"],
+          "quip": "The primeval cow who licked the first god out of salty ice blocks, proving Norse cosmology begins with dairy and mineral licks."
+        }
+      ]
+    },
+    {
+      "text": "Name a U.S. President",
+      "answers": [
+        {
+          "answer": "George Washington",
+          "tier": "plankton",
+          "aliases": ["Washington"]
+        },
+        {
+          "answer": "Abraham Lincoln",
+          "tier": "plankton",
+          "aliases": ["Lincoln", "Abe Lincoln", "Honest Abe"]
+        },
+        {
+          "answer": "Barack Obama",
+          "tier": "plankton",
+          "aliases": ["Obama", "Barack Hussein Obama"]
+        },
+        {
+          "answer": "Donald Trump",
+          "tier": "plankton",
+          "aliases": ["Trump", "Donald J. Trump", "Donald John Trump"]
+        },
+        {
+          "answer": "Joe Biden",
+          "tier": "plankton",
+          "aliases": [
+            "Biden",
+            "Joseph Biden",
+            "Joseph R. Biden",
+            "Joseph Robinette Biden"
+          ]
+        },
+        {
+          "answer": "John F. Kennedy",
+          "tier": "plankton",
+          "aliases": [
+            "Kennedy",
+            "JFK",
+            "John Kennedy",
+            "John Fitzgerald Kennedy"
+          ]
+        },
+        {
+          "answer": "Grover Cleveland",
+          "tier": "tooclever",
+          "aliases": ["Cleveland", "Stephen Grover Cleveland"],
+          "quip": "Picking the president who served two non-consecutive terms is classic trivia-night hedging, though he still only counts once."
+        },
+        {
+          "answer": "Thomas Jefferson",
+          "tier": "schooler",
+          "aliases": ["Jefferson"]
+        },
+        {
+          "answer": "Theodore Roosevelt",
+          "tier": "schooler",
+          "aliases": ["Teddy Roosevelt", "Teddy", "TR"]
+        },
+        {
+          "answer": "Franklin D. Roosevelt",
+          "tier": "schooler",
+          "aliases": ["FDR", "Franklin Roosevelt", "Franklin Delano Roosevelt"]
+        },
+        {
+          "answer": "Ronald Reagan",
+          "tier": "schooler",
+          "aliases": ["Reagan", "Ronald Wilson Reagan"]
+        },
+        {
+          "answer": "Bill Clinton",
+          "tier": "schooler",
+          "aliases": ["Clinton", "William Clinton", "William Jefferson Clinton"]
+        },
+        {
+          "answer": "George W. Bush",
+          "tier": "schooler",
+          "aliases": [
+            "George Walker Bush",
+            "George Bush Jr",
+            "Bush Jr",
+            "Dubya",
+            "GWB"
+          ]
+        },
+        {
+          "answer": "Richard Nixon",
+          "tier": "schooler",
+          "aliases": [
+            "Nixon",
+            "Richard M. Nixon",
+            "Richard Milhous Nixon",
+            "Tricky Dick"
+          ]
+        },
+        {
+          "answer": "Andrew Jackson",
+          "tier": "schooler",
+          "aliases": ["Jackson", "Old Hickory"]
+        },
+        {
+          "answer": "Ulysses S. Grant",
+          "tier": "schooler",
+          "aliases": ["Grant", "Ulysses Grant", "Hiram Ulysses Grant"]
+        },
+        {
+          "answer": "Jimmy Carter",
+          "tier": "schooler",
+          "aliases": ["Carter", "James Carter", "James Earl Carter"]
+        },
+        {
+          "answer": "Dwight D. Eisenhower",
+          "tier": "schooler",
+          "aliases": ["Eisenhower", "Dwight Eisenhower", "Ike"]
+        },
+        {
+          "answer": "Harry S. Truman",
+          "tier": "schooler",
+          "aliases": ["Truman", "Harry Truman"]
+        },
+        {
+          "answer": "Woodrow Wilson",
+          "tier": "schooler",
+          "aliases": ["Wilson", "Thomas Woodrow Wilson"]
+        },
+        {
+          "answer": "George H. W. Bush",
+          "tier": "schooler",
+          "aliases": [
+            "George Herbert Walker Bush",
+            "George Bush Sr",
+            "Bush Sr",
+            "GHWB"
+          ]
+        },
+        {
+          "answer": "John Adams",
+          "tier": "rare"
+        },
+        {
+          "answer": "James Madison",
+          "tier": "rare",
+          "aliases": ["Madison"]
+        },
+        {
+          "answer": "James Monroe",
+          "tier": "rare",
+          "aliases": ["Monroe"]
+        },
+        {
+          "answer": "John Quincy Adams",
+          "tier": "rare",
+          "aliases": ["JQA", "Quincy Adams"],
+          "quip": "After losing re-election he served nine terms in the House and kept a pet alligator in the East Room bathroom — or so Washington gossip insisted."
+        },
+        {
+          "answer": "Lyndon B. Johnson",
+          "tier": "rare",
+          "aliases": ["LBJ", "Lyndon Johnson", "Lyndon Baines Johnson"]
+        },
+        {
+          "answer": "Gerald Ford",
+          "tier": "rare",
+          "aliases": ["Ford", "Gerald R. Ford", "Jerry Ford"]
+        },
+        {
+          "answer": "Herbert Hoover",
+          "tier": "rare",
+          "aliases": ["Hoover", "Herbert Clark Hoover"]
+        },
+        {
+          "answer": "William Howard Taft",
+          "tier": "rare",
+          "aliases": ["Taft", "William Taft"]
+        },
+        {
+          "answer": "Calvin Coolidge",
+          "tier": "rare",
+          "aliases": ["Coolidge", "Silent Cal"],
+          "quip": "When a dinner guest bet she could get more than two words out of him, Silent Cal reportedly replied 'You lose' and went back to eating."
+        },
+        {
+          "answer": "William McKinley",
+          "tier": "rare",
+          "aliases": ["McKinley"]
+        },
+        {
+          "answer": "William Henry Harrison",
+          "tier": "rare",
+          "aliases": ["WHH", "Tippecanoe"],
+          "quip": "Delivered an 8,445-word inaugural address in freezing rain and died thirty-one days later, setting the unenviable record for shortest presidency."
+        },
+        {
+          "answer": "Martin Van Buren",
+          "tier": "rare",
+          "aliases": ["Van Buren", "Old Kinderhook"]
+        },
+        {
+          "answer": "John Tyler",
+          "tier": "deepcut",
+          "aliases": ["Tyler"]
+        },
+        {
+          "answer": "James K. Polk",
+          "tier": "deepcut",
+          "aliases": ["Polk", "James Polk", "James Knox Polk"],
+          "quip": "Campaigned on four promises, kept every single one of them, declined to run for a second term, and died three months after leaving office."
+        },
+        {
+          "answer": "Zachary Taylor",
+          "tier": "deepcut",
+          "aliases": ["Taylor", "Old Rough and Ready"]
+        },
+        {
+          "answer": "Millard Fillmore",
+          "tier": "deepcut",
+          "aliases": ["Fillmore"],
+          "quip": "The last Whig president spent so much of history as a punchline for obscurity that even his own portrait looks apologetic."
+        },
+        {
+          "answer": "Franklin Pierce",
+          "tier": "deepcut",
+          "aliases": ["Pierce"]
+        },
+        {
+          "answer": "James Buchanan",
+          "tier": "deepcut",
+          "aliases": ["Buchanan"]
+        },
+        {
+          "answer": "Andrew Johnson",
+          "tier": "deepcut",
+          "aliases": ["Andy Johnson"]
+        },
+        {
+          "answer": "Rutherford B. Hayes",
+          "tier": "deepcut",
+          "aliases": ["Hayes", "Rutherford Hayes", "Rutherford Birchard Hayes"]
+        },
+        {
+          "answer": "James A. Garfield",
+          "tier": "deepcut",
+          "aliases": ["Garfield", "James Garfield", "James Abram Garfield"]
+        },
+        {
+          "answer": "Warren G. Harding",
+          "tier": "deepcut",
+          "aliases": ["Harding", "Warren Harding", "Warren Gamaliel Harding"]
+        },
+        {
+          "answer": "Chester A. Arthur",
+          "tier": "krillion",
+          "aliases": ["Arthur", "Chester Arthur", "Chester Alan Arthur"],
+          "quip": "He owned eighty pairs of pants, redecorated the White House in Tiffany glass, and somehow remains the president everyone forgets existed."
+        },
+        {
+          "answer": "Benjamin Harrison",
+          "tier": "krillion",
+          "aliases": ["Ben Harrison"],
+          "quip": "Sandwiched between Grover Cleveland's two terms, he was the first president to have electricity in the White House and was too terrified of shocks to touch the switches."
+        }
+      ]
+    },
+    {
+      "text": "Name an ancient civilization or historical empire",
+      "answers": [
+        {
+          "answer": "Roman Empire",
+          "tier": "plankton",
+          "aliases": ["Rome", "Ancient Rome", "Romans", "Roman Republic"]
+        },
+        {
+          "answer": "Ancient Egypt",
+          "tier": "plankton",
+          "aliases": ["Egypt", "Egyptian Empire", "Egyptians"]
+        },
+        {
+          "answer": "Ancient Greece",
+          "tier": "plankton",
+          "aliases": ["Greece", "Greeks", "Classical Greece"]
+        },
+        {
+          "answer": "Ottoman Empire",
+          "tier": "plankton",
+          "aliases": ["Ottomans"]
+        },
+        {
+          "answer": "British Empire",
+          "tier": "plankton"
+        },
+        {
+          "answer": "Mongol Empire",
+          "tier": "plankton",
+          "aliases": ["Mongols"]
+        },
+        {
+          "answer": "Maya Civilization",
+          "tier": "plankton",
+          "aliases": ["Maya", "Mayans", "Mayan Civilization", "Mayan Empire"]
+        },
+        {
+          "answer": "Holy Roman Empire",
+          "tier": "tooclever",
+          "quip": "Voltaire pointed out it was neither holy, nor Roman, nor an empire — yet it lasted a thousand years and still clears this prompt."
+        },
+        {
+          "answer": "Aztec Empire",
+          "tier": "schooler",
+          "aliases": ["Aztecs", "Aztec", "Mexica"]
+        },
+        {
+          "answer": "Inca Empire",
+          "tier": "schooler",
+          "aliases": ["Incas", "Inca", "Tawantinsuyu"]
+        },
+        {
+          "answer": "Persian Empire",
+          "tier": "schooler",
+          "aliases": ["Persia", "Persians", "Achaemenid Empire", "Achaemenids"]
+        },
+        {
+          "answer": "Byzantine Empire",
+          "tier": "schooler",
+          "aliases": ["Byzantium", "Byzantines", "Eastern Roman Empire"]
+        },
+        {
+          "answer": "Mesopotamia",
+          "tier": "schooler",
+          "aliases": ["Mesopotamians"]
+        },
+        {
+          "answer": "Sumer",
+          "tier": "schooler",
+          "aliases": ["Sumeria", "Sumerians", "Sumerian Civilization"]
+        },
+        {
+          "answer": "Babylon",
+          "tier": "schooler",
+          "aliases": ["Babylonian Empire", "Babylonia", "Babylonians"]
+        },
+        { "answer": "Spanish Empire", "tier": "schooler" },
+        {
+          "answer": "French Empire",
+          "tier": "schooler",
+          "aliases": [
+            "First French Empire",
+            "Napoleonic Empire",
+            "French Colonial Empire"
+          ]
+        },
+        { "answer": "Russian Empire", "tier": "schooler" },
+        {
+          "answer": "Qing Dynasty",
+          "tier": "schooler",
+          "aliases": ["Qing Empire"]
+        },
+        {
+          "answer": "Han Dynasty",
+          "tier": "schooler",
+          "aliases": ["Han Empire"]
+        },
+        {
+          "answer": "Ming Dynasty",
+          "tier": "schooler",
+          "aliases": ["Ming Empire"]
+        },
+        {
+          "answer": "Tang Dynasty",
+          "tier": "schooler",
+          "aliases": ["Tang Empire"]
+        },
+        {
+          "answer": "Macedonian Empire",
+          "tier": "schooler",
+          "aliases": ["Macedon", "Macedonia", "Macedonians"]
+        },
+        {
+          "answer": "Carthage",
+          "tier": "schooler",
+          "aliases": ["Carthaginian Empire", "Carthaginians"],
+          "quip": "A Mediterranean trading juggernaut whose elephants crossed the Alps, until Rome ended the rivalry by razing the city stone by stone."
+        },
+        {
+          "answer": "Austro-Hungarian Empire",
+          "tier": "schooler",
+          "aliases": ["Austria-Hungary", "Austrian Empire", "Habsburg Empire"]
+        },
+        {
+          "answer": "Empire of Japan",
+          "tier": "schooler",
+          "aliases": ["Japanese Empire", "Imperial Japan"]
+        },
+        {
+          "answer": "Indus Valley Civilization",
+          "tier": "rare",
+          "aliases": ["Harappan Civilization", "Harappa", "Indus Valley"],
+          "quip": "Engineered grid-planned cities with indoor plumbing and covered sewers four thousand years ago, then left behind a script nobody has cracked."
+        },
+        {
+          "answer": "Phoenicia",
+          "tier": "rare",
+          "aliases": ["Phoenicians"],
+          "quip": "Sea-faring traders who sold crushed-snail purple dye to royalty and accidentally gave the Western world its alphabet."
+        },
+        {
+          "answer": "Assyrian Empire",
+          "tier": "rare",
+          "aliases": ["Assyria", "Assyrians"]
+        },
+        {
+          "answer": "Akkadian Empire",
+          "tier": "rare",
+          "aliases": ["Akkad", "Akkadians"]
+        },
+        {
+          "answer": "Hittite Empire",
+          "tier": "rare",
+          "aliases": ["Hittites"]
+        },
+        {
+          "answer": "Minoan Civilization",
+          "tier": "rare",
+          "aliases": ["Minoans", "Minoan Crete"]
+        },
+        {
+          "answer": "Mycenaean Civilization",
+          "tier": "rare",
+          "aliases": ["Mycenaeans", "Mycenae"]
+        },
+        {
+          "answer": "Etruscan Civilization",
+          "tier": "rare",
+          "aliases": ["Etruscans", "Etruria"]
+        },
+        {
+          "answer": "Parthian Empire",
+          "tier": "rare",
+          "aliases": ["Parthia", "Parthians"]
+        },
+        {
+          "answer": "Sasanian Empire",
+          "tier": "rare",
+          "aliases": ["Sassanid Empire", "Sassanians", "Sassanids", "Sasanians"]
+        },
+        {
+          "answer": "Maurya Empire",
+          "tier": "rare",
+          "aliases": ["Mauryan Empire", "Mauryas"]
+        },
+        { "answer": "Gupta Empire", "tier": "rare", "aliases": ["Guptas"] },
+        { "answer": "Mughal Empire", "tier": "rare", "aliases": ["Mughals"] },
+        {
+          "answer": "Khmer Empire",
+          "tier": "rare",
+          "aliases": ["Khmer", "Angkor", "Angkor Empire"],
+          "quip": "Built Angkor Wat and a hydraulic metropolis so vast that laser scans are still uncovering neighborhoods beneath the Cambodian jungle."
+        },
+        { "answer": "Mali Empire", "tier": "rare", "aliases": ["Mali"] },
+        {
+          "answer": "Songhai Empire",
+          "tier": "rare",
+          "aliases": ["Songhai", "Songhay"]
+        },
+        {
+          "answer": "Kingdom of Kush",
+          "tier": "rare",
+          "aliases": ["Kush", "Kushites"]
+        },
+        {
+          "answer": "Aksumite Empire",
+          "tier": "rare",
+          "aliases": ["Kingdom of Aksum", "Aksum", "Axum", "Axumite Empire"],
+          "quip": "Named by a third-century Persian prophet as one of the world's four great powers alongside Rome, Persia, and China."
+        },
+        {
+          "answer": "Olmec Civilization",
+          "tier": "rare",
+          "aliases": ["Olmecs", "Olmec"]
+        },
+        { "answer": "Portuguese Empire", "tier": "rare" },
+        {
+          "answer": "Dutch Empire",
+          "tier": "rare",
+          "aliases": ["Dutch Colonial Empire"]
+        },
+        { "answer": "German Empire", "tier": "rare" },
+        {
+          "answer": "Prussia",
+          "tier": "rare",
+          "aliases": ["Kingdom of Prussia", "Prussian Empire"]
+        },
+        {
+          "answer": "Umayyad Caliphate",
+          "tier": "rare",
+          "aliases": ["Umayyads"]
+        },
+        {
+          "answer": "Abbasid Caliphate",
+          "tier": "rare",
+          "aliases": ["Abbasids"]
+        },
+        {
+          "answer": "Elam",
+          "tier": "deepcut",
+          "aliases": ["Elamites", "Elamite Empire"]
+        },
+        {
+          "answer": "Urartu",
+          "tier": "deepcut",
+          "aliases": ["Kingdom of Van"]
+        },
+        { "answer": "Mitanni", "tier": "deepcut" },
+        {
+          "answer": "Nabataean Kingdom",
+          "tier": "deepcut",
+          "aliases": ["Nabataeans", "Nabataea"]
+        },
+        {
+          "answer": "Lydia",
+          "tier": "deepcut",
+          "aliases": ["Lydian Empire", "Lydians"]
+        },
+        { "answer": "Phrygia", "tier": "deepcut", "aliases": ["Phrygians"] },
+        {
+          "answer": "Seleucid Empire",
+          "tier": "deepcut",
+          "aliases": ["Seleucids"]
+        },
+        {
+          "answer": "Ptolemaic Kingdom",
+          "tier": "deepcut",
+          "aliases": ["Ptolemaic Egypt", "Ptolemies"]
+        },
+        {
+          "answer": "Kushan Empire",
+          "tier": "deepcut",
+          "aliases": ["Kushans"]
+        },
+        {
+          "answer": "Chola Empire",
+          "tier": "deepcut",
+          "aliases": ["Chola Dynasty", "Cholas"]
+        },
+        {
+          "answer": "Vijayanagara Empire",
+          "tier": "deepcut",
+          "aliases": ["Vijayanagara"]
+        },
+        {
+          "answer": "Srivijaya",
+          "tier": "deepcut",
+          "aliases": ["Srivijaya Empire"]
+        },
+        {
+          "answer": "Majapahit",
+          "tier": "deepcut",
+          "aliases": ["Majapahit Empire"]
+        },
+        { "answer": "Goguryeo", "tier": "deepcut" },
+        { "answer": "Silla", "tier": "deepcut", "aliases": ["Silla Kingdom"] },
+        { "answer": "Baekje", "tier": "deepcut" },
+        {
+          "answer": "Joseon Dynasty",
+          "tier": "deepcut",
+          "aliases": ["Joseon"]
+        },
+        {
+          "answer": "Qin Dynasty",
+          "tier": "deepcut",
+          "aliases": ["Qin Empire"]
+        },
+        { "answer": "Song Dynasty", "tier": "deepcut" },
+        { "answer": "Yuan Dynasty", "tier": "deepcut" },
+        { "answer": "Zhou Dynasty", "tier": "deepcut" },
+        { "answer": "Shang Dynasty", "tier": "deepcut" },
+        {
+          "answer": "Safavid Empire",
+          "tier": "deepcut",
+          "aliases": ["Safavids"]
+        },
+        {
+          "answer": "Timurid Empire",
+          "tier": "deepcut",
+          "aliases": ["Timurids"]
+        },
+        {
+          "answer": "Seljuk Empire",
+          "tier": "deepcut",
+          "aliases": ["Seljuks"]
+        },
+        {
+          "answer": "Fatimid Caliphate",
+          "tier": "deepcut",
+          "aliases": ["Fatimids"]
+        },
+        {
+          "answer": "Mamluk Sultanate",
+          "tier": "deepcut",
+          "aliases": ["Mamluks"]
+        },
+        { "answer": "Ghana Empire", "tier": "deepcut", "aliases": ["Wagadou"] },
+        {
+          "answer": "Benin Empire",
+          "tier": "deepcut",
+          "aliases": ["Kingdom of Benin"]
+        },
+        { "answer": "Great Zimbabwe", "tier": "deepcut" },
+        { "answer": "Nubia", "tier": "deepcut", "aliases": ["Nubians"] },
+        { "answer": "Nok Culture", "tier": "deepcut", "aliases": ["Nok"] },
+        {
+          "answer": "Zapotec Civilization",
+          "tier": "deepcut",
+          "aliases": ["Zapotecs", "Zapotec"]
+        },
+        {
+          "answer": "Toltec Civilization",
+          "tier": "deepcut",
+          "aliases": ["Toltecs", "Toltec"]
+        },
+        {
+          "answer": "Moche Civilization",
+          "tier": "deepcut",
+          "aliases": ["Moche"]
+        },
+        {
+          "answer": "Nazca Civilization",
+          "tier": "deepcut",
+          "aliases": ["Nazca"]
+        },
+        { "answer": "Tiwanaku", "tier": "deepcut", "aliases": ["Tiahuanaco"] },
+        {
+          "answer": "Wari Empire",
+          "tier": "deepcut",
+          "aliases": ["Wari", "Huari"]
+        },
+        {
+          "answer": "Chimu Empire",
+          "tier": "deepcut",
+          "aliases": ["Chimu", "Chimor"]
+        },
+        {
+          "answer": "Mississippian Culture",
+          "tier": "deepcut",
+          "aliases": ["Cahokia"]
+        },
+        { "answer": "Polish-Lithuanian Commonwealth", "tier": "deepcut" },
+        { "answer": "Swedish Empire", "tier": "deepcut" },
+        {
+          "answer": "Republic of Venice",
+          "tier": "deepcut",
+          "aliases": ["Venetian Republic"]
+        },
+        { "answer": "Kievan Rus", "tier": "deepcut" },
+        {
+          "answer": "Sogdia",
+          "tier": "krillion",
+          "aliases": ["Sogdiana", "Sogdians"],
+          "quip": "The Silk Road's indispensable middlemen spoke a language that served as Central Asia's lingua franca for centuries before vanishing almost completely into the desert."
+        },
+        {
+          "answer": "Caral-Supe Civilization",
+          "tier": "krillion",
+          "aliases": ["Norte Chico", "Caral", "Norte Chico Civilization"],
+          "quip": "Building pyramids in coastal Peru around 3000 BCE without pottery or writing, it was the oldest known civilization in the Americas."
+        }
+      ]
+    },
+    {
+      "text": "Name a named phobia",
+      "answers": [
+        { "answer": "Arachnophobia", "tier": "plankton" },
+        { "answer": "Claustrophobia", "tier": "plankton" },
+        { "answer": "Acrophobia", "tier": "plankton" },
+        { "answer": "Agoraphobia", "tier": "plankton" },
+        {
+          "answer": "Hydrophobia",
+          "tier": "plankton",
+          "aliases": ["Aquaphobia"]
+        },
+        { "answer": "Trypophobia", "tier": "plankton" },
+        {
+          "answer": "Hippopotomonstrosesquippedaliophobia",
+          "tier": "tooclever",
+          "aliases": [
+            "Hippopotomonstrosesquipedaliophobia",
+            "Sesquipedalophobia"
+          ],
+          "quip": "A 36-letter practical joke disguised as the fear of long words, clearly coined by someone with a mean streak."
+        },
+        {
+          "answer": "Phobophobia",
+          "tier": "tooclever",
+          "quip": "The fear of having a phobia — which is either profound recursion or a neat existential loophole."
+        },
+        {
+          "answer": "Aerophobia",
+          "tier": "schooler",
+          "aliases": ["Aviophobia"]
+        },
+        { "answer": "Coulrophobia", "tier": "schooler" },
+        {
+          "answer": "Nyctophobia",
+          "tier": "schooler",
+          "aliases": ["Achluophobia", "Scotophobia"]
+        },
+        { "answer": "Ophidiophobia", "tier": "schooler" },
+        { "answer": "Cynophobia", "tier": "schooler" },
+        {
+          "answer": "Hemophobia",
+          "tier": "schooler",
+          "aliases": ["Haemophobia"]
+        },
+        {
+          "answer": "Trypanophobia",
+          "tier": "schooler",
+          "aliases": ["Belonephobia"]
+        },
+        {
+          "answer": "Mysophobia",
+          "tier": "schooler",
+          "aliases": ["Germaphobia", "Germophobia", "Verminophobia"]
+        },
+        { "answer": "Xenophobia", "tier": "schooler" },
+        { "answer": "Thalassophobia", "tier": "schooler" },
+        {
+          "answer": "Astraphobia",
+          "tier": "schooler",
+          "aliases": ["Brontophobia", "Keraunophobia"]
+        },
+        { "answer": "Pyrophobia", "tier": "schooler" },
+        { "answer": "Necrophobia", "tier": "schooler" },
+        { "answer": "Thanatophobia", "tier": "schooler" },
+        { "answer": "Glossophobia", "tier": "schooler" },
+        { "answer": "Megalophobia", "tier": "schooler" },
+        {
+          "answer": "Entomophobia",
+          "tier": "rare",
+          "aliases": ["Insectophobia"]
+        },
+        { "answer": "Ailurophobia", "tier": "rare", "aliases": ["Gatophobia"] },
+        { "answer": "Ornithophobia", "tier": "rare" },
+        { "answer": "Musophobia", "tier": "rare", "aliases": ["Murophobia"] },
+        { "answer": "Apiphobia", "tier": "rare", "aliases": ["Melissophobia"] },
+        { "answer": "Emetophobia", "tier": "rare" },
+        { "answer": "Nosophobia", "tier": "rare" },
+        {
+          "answer": "Dentophobia",
+          "tier": "rare",
+          "aliases": ["Odontophobia"]
+        },
+        { "answer": "Iatrophobia", "tier": "rare" },
+        { "answer": "Aichmophobia", "tier": "rare" },
+        { "answer": "Automatonophobia", "tier": "rare" },
+        { "answer": "Pediophobia", "tier": "rare" },
+        { "answer": "Kenophobia", "tier": "rare" },
+        { "answer": "Monophobia", "tier": "rare", "aliases": ["Autophobia"] },
+        { "answer": "Anthropophobia", "tier": "rare" },
+        { "answer": "Sociophobia", "tier": "rare" },
+        { "answer": "Atelophobia", "tier": "rare" },
+        { "answer": "Atychiphobia", "tier": "rare" },
+        { "answer": "Chronophobia", "tier": "rare" },
+        { "answer": "Somniphobia", "tier": "rare" },
+        { "answer": "Photophobia", "tier": "rare" },
+        {
+          "answer": "Phonophobia",
+          "tier": "rare",
+          "aliases": ["Acousticophobia"]
+        },
+        { "answer": "Osmophobia", "tier": "rare" },
+        {
+          "answer": "Haphephobia",
+          "tier": "rare",
+          "aliases": ["Aphenphosmphobia"]
+        },
+        { "answer": "Ergophobia", "tier": "rare" },
+        {
+          "answer": "Triskaidekaphobia",
+          "tier": "rare",
+          "quip": "The fear of the number thirteen is widespread enough that skyscrapers quietly skip straight from the twelfth floor to the fourteenth."
+        },
+        {
+          "answer": "Nomophobia",
+          "tier": "rare",
+          "quip": "Coined by a 2008 British postal study as shorthand for 'no-mobile-phone phobia,' proving modern anxiety gets named by marketing surveys."
+        },
+        {
+          "answer": "Panphobia",
+          "tier": "deepcut",
+          "aliases": ["Pantophobia"]
+        },
+        {
+          "answer": "Paraskevidekatriaphobia",
+          "tier": "deepcut",
+          "aliases": ["Friggatriskaidekaphobia"]
+        },
+        { "answer": "Tetraphobia", "tier": "deepcut" },
+        {
+          "answer": "Hexakosioihexekontahexaphobia",
+          "tier": "deepcut",
+          "quip": "The fear of the number 666, which Ronald and Nancy Reagan notably respected by changing their Bel Air street address from 666 to 668."
+        },
+        {
+          "answer": "Arithmophobia",
+          "tier": "deepcut",
+          "aliases": ["Numerophobia"]
+        },
+        { "answer": "Bibliophobia", "tier": "deepcut" },
+        { "answer": "Logophobia", "tier": "deepcut" },
+        { "answer": "Gamophobia", "tier": "deepcut" },
+        { "answer": "Philophobia", "tier": "deepcut" },
+        { "answer": "Gynophobia", "tier": "deepcut" },
+        { "answer": "Androphobia", "tier": "deepcut" },
+        { "answer": "Tokophobia", "tier": "deepcut" },
+        { "answer": "Pedophobia", "tier": "deepcut" },
+        { "answer": "Gerontophobia", "tier": "deepcut" },
+        {
+          "answer": "Spectrophobia",
+          "tier": "deepcut",
+          "aliases": ["Eisoptrophobia"]
+        },
+        { "answer": "Catoptrophobia", "tier": "deepcut" },
+        { "answer": "Phasmophobia", "tier": "deepcut" },
+        { "answer": "Demonophobia", "tier": "deepcut" },
+        { "answer": "Chionophobia", "tier": "deepcut" },
+        {
+          "answer": "Ombrophobia",
+          "tier": "deepcut",
+          "aliases": ["Pluviophobia"]
+        },
+        { "answer": "Anemophobia", "tier": "deepcut" },
+        { "answer": "Heliophobia", "tier": "deepcut" },
+        { "answer": "Selenophobia", "tier": "deepcut" },
+        { "answer": "Astrophobia", "tier": "deepcut" },
+        { "answer": "Barophobia", "tier": "deepcut" },
+        { "answer": "Bathophobia", "tier": "deepcut" },
+        {
+          "answer": "Gephyrophobia",
+          "tier": "deepcut",
+          "quip": "The fear of crossing bridges is common enough that Michigan's Mackinac Bridge employs staff specifically to drive nervous travelers' cars across."
+        },
+        { "answer": "Hodophobia", "tier": "deepcut" },
+        {
+          "answer": "Amaxophobia",
+          "tier": "deepcut",
+          "aliases": ["Vehophobia"]
+        },
+        { "answer": "Turophobia", "tier": "deepcut" },
+        { "answer": "Cibophobia", "tier": "deepcut" },
+        { "answer": "Lachanophobia", "tier": "deepcut" },
+        { "answer": "Mycophobia", "tier": "deepcut" },
+        { "answer": "Botanophobia", "tier": "deepcut" },
+        { "answer": "Dendrophobia", "tier": "deepcut" },
+        { "answer": "Anthophobia", "tier": "deepcut" },
+        {
+          "answer": "Pogonophobia",
+          "tier": "deepcut",
+          "quip": "The fear of beards — a tough affliction to navigate in any century that features philosophers or craft breweries."
+        },
+        {
+          "answer": "Chaetophobia",
+          "tier": "deepcut",
+          "aliases": ["Trichophobia"]
+        },
+        { "answer": "Podophobia", "tier": "deepcut" },
+        { "answer": "Chirophobia", "tier": "deepcut" },
+        { "answer": "Omphalophobia", "tier": "deepcut" },
+        { "answer": "Ablutophobia", "tier": "deepcut" },
+        { "answer": "Basophobia", "tier": "deepcut" },
+        { "answer": "Decidophobia", "tier": "deepcut" },
+        { "answer": "Equinophobia", "tier": "deepcut" },
+        { "answer": "Ichthyophobia", "tier": "deepcut" },
+        {
+          "answer": "Galeophobia",
+          "tier": "deepcut",
+          "aliases": ["Selachophobia"]
+        },
+        { "answer": "Herpetophobia", "tier": "deepcut" },
+        {
+          "answer": "Ranidaphobia",
+          "tier": "deepcut",
+          "aliases": ["Batrachophobia"]
+        },
+        {
+          "answer": "Lepidopterophobia",
+          "tier": "deepcut",
+          "aliases": ["Mottephobia"]
+        },
+        { "answer": "Katsaridaphobia", "tier": "deepcut" },
+        { "answer": "Myrmecophobia", "tier": "deepcut" },
+        {
+          "answer": "Vermiphobia",
+          "tier": "deepcut",
+          "aliases": ["Scoleciphobia"]
+        },
+        { "answer": "Gelotophobia", "tier": "deepcut" },
+        { "answer": "Scopophobia", "tier": "deepcut" },
+        { "answer": "Erythrophobia", "tier": "deepcut" },
+        { "answer": "Chromophobia", "tier": "deepcut" },
+        { "answer": "Xanthophobia", "tier": "deepcut" },
+        { "answer": "Vestiphobia", "tier": "deepcut" },
+        { "answer": "Kleptophobia", "tier": "deepcut" },
+        {
+          "answer": "Koumpounophobia",
+          "tier": "krillion",
+          "quip": "The fear of buttons on clothing, famously shared by Steve Jobs — which goes a long way toward explaining the black turtleneck."
+        },
+        {
+          "answer": "Sidonglobophobia",
+          "tier": "krillion",
+          "quip": "The specific dread of cotton balls, triggered by their fibrous squeak and the sheer audacity of pill-bottle stuffing."
+        }
+      ]
+    },
+    {
+      "text": "Name a historical explorer or navigator",
+      "answers": [
+        {
+          "answer": "Christopher Columbus",
+          "tier": "plankton",
+          "aliases": ["Columbus"]
+        },
+        {
+          "answer": "Ferdinand Magellan",
+          "tier": "plankton",
+          "aliases": ["Magellan"]
+        },
+        { "answer": "Marco Polo", "tier": "plankton" },
+        {
+          "answer": "Vasco da Gama",
+          "tier": "plankton",
+          "aliases": ["Da Gama"]
+        },
+        {
+          "answer": "James Cook",
+          "tier": "plankton",
+          "aliases": ["Captain Cook", "Cook"]
+        },
+        {
+          "answer": "Leif Erikson",
+          "tier": "plankton",
+          "aliases": ["Leif Ericson", "Leif Eriksson"]
+        },
+        {
+          "answer": "Neil Armstrong",
+          "tier": "tooclever",
+          "aliases": ["Armstrong"],
+          "quip": "Technically an astronaut, though planting a boot on another world is pretty hard to disqualify as exploration."
+        },
+        {
+          "answer": "Amerigo Vespucci",
+          "tier": "schooler",
+          "aliases": ["Vespucci"]
+        },
+        {
+          "answer": "Hernan Cortes",
+          "tier": "schooler",
+          "aliases": ["Cortes", "Hernando Cortes"]
+        },
+        {
+          "answer": "Francisco Pizarro",
+          "tier": "schooler",
+          "aliases": ["Pizarro"]
+        },
+        {
+          "answer": "Juan Ponce de Leon",
+          "tier": "schooler",
+          "aliases": ["Ponce de Leon"]
+        },
+        {
+          "answer": "Sir Francis Drake",
+          "tier": "schooler",
+          "aliases": ["Francis Drake", "Drake"]
+        },
+        { "answer": "Henry Hudson", "tier": "schooler", "aliases": ["Hudson"] },
+        {
+          "answer": "Meriwether Lewis",
+          "tier": "schooler",
+          "aliases": ["Lewis"]
+        },
+        { "answer": "William Clark", "tier": "schooler", "aliases": ["Clark"] },
+        { "answer": "Sacagawea", "tier": "schooler", "aliases": ["Sacajawea"] },
+        {
+          "answer": "Roald Amundsen",
+          "tier": "schooler",
+          "aliases": ["Amundsen"]
+        },
+        {
+          "answer": "Ernest Shackleton",
+          "tier": "schooler",
+          "aliases": ["Shackleton", "Sir Ernest Shackleton"]
+        },
+        {
+          "answer": "Robert Falcon Scott",
+          "tier": "schooler",
+          "aliases": ["Robert Scott", "Captain Scott"]
+        },
+        {
+          "answer": "Edmund Hillary",
+          "tier": "schooler",
+          "aliases": ["Sir Edmund Hillary", "Hillary"]
+        },
+        {
+          "answer": "Tenzing Norgay",
+          "tier": "schooler",
+          "aliases": ["Norgay"]
+        },
+        {
+          "answer": "Amelia Earhart",
+          "tier": "schooler",
+          "aliases": ["Earhart"]
+        },
+        {
+          "answer": "Zheng He",
+          "tier": "schooler",
+          "quip": "Commanded fifteenth-century Ming treasure fleets so massive that Columbus's Santa Maria could have fit comfortably on one ship's deck."
+        },
+        {
+          "answer": "Ibn Battuta",
+          "tier": "schooler",
+          "quip": "Left Morocco for a pilgrimage in 1325 and didn't return for twenty-four years, logging roughly triple Marco Polo's mileage."
+        },
+        {
+          "answer": "David Livingstone",
+          "tier": "schooler",
+          "aliases": ["Livingstone", "Dr. Livingstone"]
+        },
+        {
+          "answer": "John Cabot",
+          "tier": "rare",
+          "aliases": ["Giovanni Caboto", "Cabot"]
+        },
+        { "answer": "Jacques Cartier", "tier": "rare", "aliases": ["Cartier"] },
+        {
+          "answer": "Samuel de Champlain",
+          "tier": "rare",
+          "aliases": ["Champlain"]
+        },
+        {
+          "answer": "Bartolomeu Dias",
+          "tier": "rare",
+          "aliases": ["Bartholomew Diaz", "Dias"]
+        },
+        {
+          "answer": "Vasco Nunez de Balboa",
+          "tier": "rare",
+          "aliases": ["Balboa"]
+        },
+        {
+          "answer": "Hernando de Soto",
+          "tier": "rare",
+          "aliases": ["De Soto"]
+        },
+        {
+          "answer": "Francisco Vazquez de Coronado",
+          "tier": "rare",
+          "aliases": ["Coronado"]
+        },
+        {
+          "answer": "Giovanni da Verrazzano",
+          "tier": "rare",
+          "aliases": ["Verrazzano", "Verrazano"]
+        },
+        {
+          "answer": "Sir Walter Raleigh",
+          "tier": "rare",
+          "aliases": ["Walter Raleigh", "Raleigh"]
+        },
+        { "answer": "Abel Tasman", "tier": "rare", "aliases": ["Tasman"] },
+        { "answer": "Vitus Bering", "tier": "rare", "aliases": ["Bering"] },
+        {
+          "answer": "Willem Barentsz",
+          "tier": "rare",
+          "aliases": ["Barents", "Willem Barents"]
+        },
+        { "answer": "Erik the Red", "tier": "rare" },
+        { "answer": "Robert Peary", "tier": "rare", "aliases": ["Peary"] },
+        {
+          "answer": "Matthew Henson",
+          "tier": "rare",
+          "aliases": ["Henson"],
+          "quip": "Mastered Inuit sledding and survival skills on Robert Peary's Arctic expeditions and was likely the first member of the party to reach the North Pole."
+        },
+        {
+          "answer": "Richard E. Byrd",
+          "tier": "rare",
+          "aliases": ["Admiral Byrd", "Richard Byrd", "Byrd"]
+        },
+        {
+          "answer": "Henry Morton Stanley",
+          "tier": "rare",
+          "aliases": ["Stanley"]
+        },
+        {
+          "answer": "Richard Francis Burton",
+          "tier": "rare",
+          "aliases": ["Sir Richard Burton"]
+        },
+        {
+          "answer": "John Hanning Speke",
+          "tier": "rare",
+          "aliases": ["Speke"]
+        },
+        {
+          "answer": "Alexander von Humboldt",
+          "tier": "rare",
+          "aliases": ["Humboldt"]
+        },
+        { "answer": "Charles Darwin", "tier": "rare", "aliases": ["Darwin"] },
+        {
+          "answer": "Jacques Cousteau",
+          "tier": "rare",
+          "aliases": ["Cousteau"]
+        },
+        {
+          "answer": "Nellie Bly",
+          "tier": "rare",
+          "aliases": ["Elizabeth Cochrane"]
+        },
+        { "answer": "Gertrude Bell", "tier": "rare" },
+        {
+          "answer": "Juan Sebastian Elcano",
+          "tier": "deepcut",
+          "aliases": ["Elcano"],
+          "quip": "Magellan gets the textbook credit, but Elcano was the Basque captain who actually brought the battered Victoria home to finish the first circumnavigation."
+        },
+        {
+          "answer": "Pedro Alvares Cabral",
+          "tier": "deepcut",
+          "aliases": ["Cabral"]
+        },
+        {
+          "answer": "Prince Henry the Navigator",
+          "tier": "deepcut",
+          "aliases": ["Henry the Navigator"]
+        },
+        {
+          "answer": "Alvar Nunez Cabeza de Vaca",
+          "tier": "deepcut",
+          "aliases": ["Cabeza de Vaca"]
+        },
+        {
+          "answer": "Francisco de Orellana",
+          "tier": "deepcut",
+          "aliases": ["Orellana"]
+        },
+        {
+          "answer": "Lope de Aguirre",
+          "tier": "deepcut",
+          "aliases": ["Aguirre"]
+        },
+        {
+          "answer": "Willem Janszoon",
+          "tier": "deepcut",
+          "aliases": ["Janszoon"]
+        },
+        { "answer": "Dirk Hartog", "tier": "deepcut" },
+        {
+          "answer": "Louis Antoine de Bougainville",
+          "tier": "deepcut",
+          "aliases": ["Bougainville"]
+        },
+        {
+          "answer": "Jean-Francois de La Perouse",
+          "tier": "deepcut",
+          "aliases": ["La Perouse"]
+        },
+        {
+          "answer": "George Vancouver",
+          "tier": "deepcut",
+          "aliases": ["Vancouver"]
+        },
+        {
+          "answer": "Matthew Flinders",
+          "tier": "deepcut",
+          "aliases": ["Flinders"]
+        },
+        {
+          "answer": "William Dampier",
+          "tier": "deepcut",
+          "aliases": ["Dampier"]
+        },
+        {
+          "answer": "John Franklin",
+          "tier": "deepcut",
+          "aliases": ["Sir John Franklin"]
+        },
+        {
+          "answer": "Fridtjof Nansen",
+          "tier": "deepcut",
+          "aliases": ["Nansen"]
+        },
+        {
+          "answer": "Adolf Erik Nordenskiold",
+          "tier": "deepcut",
+          "aliases": ["Nordenskiold"]
+        },
+        {
+          "answer": "Fabian Gottlieb von Bellingshausen",
+          "tier": "deepcut",
+          "aliases": ["Bellingshausen"]
+        },
+        {
+          "answer": "James Clark Ross",
+          "tier": "deepcut",
+          "aliases": ["Ross"]
+        },
+        {
+          "answer": "John Wesley Powell",
+          "tier": "deepcut",
+          "aliases": ["Powell"]
+        },
+        { "answer": "Zebulon Pike", "tier": "deepcut", "aliases": ["Pike"] },
+        {
+          "answer": "John C. Fremont",
+          "tier": "deepcut",
+          "aliases": ["Fremont"]
+        },
+        {
+          "answer": "Alexander Mackenzie",
+          "tier": "deepcut",
+          "aliases": ["Mackenzie"]
+        },
+        { "answer": "David Thompson", "tier": "deepcut" },
+        { "answer": "Mungo Park", "tier": "deepcut" },
+        { "answer": "Mary Kingsley", "tier": "deepcut" },
+        { "answer": "Freya Stark", "tier": "deepcut" },
+        { "answer": "Isabella Bird", "tier": "deepcut" },
+        { "answer": "Xuanzang", "tier": "deepcut" },
+        { "answer": "Faxian", "tier": "deepcut" },
+        { "answer": "Zhang Qian", "tier": "deepcut" },
+        {
+          "answer": "Pytheas",
+          "tier": "deepcut",
+          "aliases": ["Pytheas of Massalia"],
+          "quip": "Sailed from ancient Marseille to Britain and the Arctic Circle around 325 BCE, only for later Greek geographers to dismiss his accounts of sea ice as tall tales."
+        },
+        {
+          "answer": "Hanno the Navigator",
+          "tier": "deepcut",
+          "aliases": ["Hanno"]
+        },
+        {
+          "answer": "Ahmad ibn Fadlan",
+          "tier": "deepcut",
+          "aliases": ["Ibn Fadlan"]
+        },
+        { "answer": "Kupe", "tier": "deepcut" },
+        {
+          "answer": "Thor Heyerdahl",
+          "tier": "deepcut",
+          "aliases": ["Heyerdahl"]
+        },
+        {
+          "answer": "Robert Ballard",
+          "tier": "deepcut",
+          "aliases": ["Ballard"]
+        },
+        { "answer": "Jacques Piccard", "tier": "deepcut" },
+        {
+          "answer": "Tupaia",
+          "tier": "krillion",
+          "quip": "The Tahitian master navigator guided Captain Cook across thousands of miles of open Pacific without a compass and drew a chart spanning 74 islands from memory."
+        },
+        {
+          "answer": "Jeanne Baret",
+          "tier": "krillion",
+          "aliases": ["Jeanne Barret"],
+          "quip": "Disguised as a male valet aboard Bougainville's expedition in 1766, she quietly became the first woman to circumnavigate the globe."
+        }
+      ]
+    }
+  ]
+}
