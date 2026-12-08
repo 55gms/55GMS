@@ -243,11 +243,11 @@
         350,
       );
 
-      // Settings can point the browser at another Wisp server; anything that
+      // Settings can point the browser at another server; anything that
       // is not a ws(s):// URL falls back to this site's.
       function customEndpoint() {
         try {
-          const saved = localStorage.getItem("gms-proxy-server");
+          const saved = localStorage.getItem("gms-connection-server");
           if (!saved) return null;
           const url = new URL(saved);
           if (url.protocol === "wss:") return url.href;
@@ -287,7 +287,7 @@
             "Couldn't connect",
             reason +
               (customServer
-                ? " Your custom proxy server may be down. Change it in Settings, or try again."
+                ? " Your custom connection server may be down. Change it in Settings, or try again."
                 : " Check your connection and try again."),
             true,
           );

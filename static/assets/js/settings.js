@@ -219,20 +219,20 @@ document.addEventListener("DOMContentLoaded", function () {
 
   setupAdSettings();
   setupImportDialog();
-  setupProxyServer();
+  setupConnectionServer();
 });
 
-// Proxy server: a Wisp server of the visitor's own, read by embed.html in
+// Connection server: a server of the visitor's own, read by embed.html in
 // place of this site's /api/live/. Empty means the site's own server.
-var PROXY_SERVER_KEY = "gms-proxy-server";
+var CONNECTION_SERVER_KEY = "gms-connection-server";
 
 // Returns the normalized URL, or throws with a message for the visitor.
-function normalizeProxyServer(value) {
+function normalizeConnectionServer(value) {
   var url;
   try {
     url = new URL(value);
   } catch {
-    throw new Error("Enter a full URL, like wss://example.com/wisp/");
+    throw new Error("Enter a full URL, like wss://example.com/");
   }
   if (url.protocol !== "wss:" && url.protocol !== "ws:") {
     throw new Error("The URL must start with wss:// (or ws://).");
@@ -247,49 +247,49 @@ function normalizeProxyServer(value) {
   return url.href;
 }
 
-function showProxyServerStatus(text, isError) {
-  var status = document.getElementById("proxyServerStatus");
+function showConnectionServerStatus(text, isError) {
+  var status = document.getElementById("connectionServerStatus");
   if (!status) return;
   status.textContent = text;
   status.classList.toggle("is-error", !!isError);
 }
 
-function setupProxyServer() {
-  var input = document.getElementById("proxyServer");
+function setupConnectionServer() {
+  var input = document.getElementById("connectionServer");
   if (!input) return;
-  var saved = localStorage.getItem(PROXY_SERVER_KEY) || "";
+  var saved = localStorage.getItem(CONNECTION_SERVER_KEY) || "";
   input.value = saved;
-  showProxyServerStatus(
+  showConnectionServerStatus(
     saved ? "Using your server." : "Using the 55GMS server.",
   );
   input.addEventListener("keydown", function (event) {
-    if (event.key === "Enter") saveProxyServer();
+    if (event.key === "Enter") saveConnectionServer();
   });
 }
 
-function saveProxyServer() {
-  var input = document.getElementById("proxyServer");
+function saveConnectionServer() {
+  var input = document.getElementById("connectionServer");
   var value = input.value.trim();
   if (!value) {
-    resetProxyServer();
+    resetConnectionServer();
     return;
   }
   try {
-    var url = normalizeProxyServer(value);
-    localStorage.setItem(PROXY_SERVER_KEY, url);
+    var url = normalizeConnectionServer(value);
+    localStorage.setItem(CONNECTION_SERVER_KEY, url);
     input.value = url;
-    showProxyServerStatus(
+    showConnectionServerStatus(
       "Saved. The browser connects through it next time it opens.",
     );
   } catch (error) {
-    showProxyServerStatus(error.message, true);
+    showConnectionServerStatus(error.message, true);
   }
 }
 
-function resetProxyServer() {
-  localStorage.removeItem(PROXY_SERVER_KEY);
-  document.getElementById("proxyServer").value = "";
-  showProxyServerStatus("Using the 55GMS server.");
+function resetConnectionServer() {
+  localStorage.removeItem(CONNECTION_SERVER_KEY);
+  document.getElementById("connectionServer").value = "";
+  showConnectionServerStatus("Using the 55GMS server.");
 }
 
 // Ads card: premium accounts pick their ads (read by adChoices() in
