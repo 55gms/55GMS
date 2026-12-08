@@ -174,7 +174,20 @@ function applyPatch(answers, patch) {
     const key = normalize(item.answer);
     if (!key || removed.has(key) || present.has(key)) continue;
     present.add(key);
-    out.push(item);
+    const entry = { ...item };
+    const newTier = tierMap.get(key);
+    if (newTier) {
+      entry.tier = newTier;
+      entry.score = TIER_SCORES[newTier];
+    }
+    const newQuip = quipMap.get(key);
+    if (newQuip) entry.quip = newQuip;
+    const extraAliases = aliasMap.get(key);
+    if (extraAliases) {
+      const merged = mergeAliases(entry.aliases, extraAliases);
+      if (merged.length) entry.aliases = merged;
+    }
+    out.push(entry);
   }
 
   out.sort((a, b) => b.score - a.score || a.answer.localeCompare(b.answer));
@@ -339,8 +352,9 @@ async function build() {
     .filter(Boolean)
     .join("|");
   if (sig === signature) return pool;
-  const seen = new Set();
+  const seen = new Map();
   const prompts = [];
+  const byKey = new Map();
   for (const source of sources) {
     // A source that cannot be read now keeps the pool as it was: a pool
     // without it would drop prompts Unlimited games were dealt. The next
@@ -349,6 +363,15 @@ async function build() {
     for (const raw of list) {
       if (typeof raw?.text !== "string") continue;
       const id = normalize(raw.text);
+      if (!id) continue;
+      const key = categoryKey(raw.text);
+      const existing = seen.get(id);
+      if (existing) {
+        // Keep alternate categoryKeys pointing to the winning prompt so
+        // previously dealt Unlimited games stay playable if punctuation differs.
+        if (!byKey.has(key)) byKey.set(key, existing);
+        continue;
+      }
       let answers = cleanAnswers(raw.answers);
       if (source.kind !== "curated") {
         answers = applyPatch(answers, patches.byId.get(id));
@@ -357,16 +380,18 @@ async function build() {
           (a, b) => b.score - a.score || a.answer.localeCompare(b.answer),
         );
       }
-      if (!id || seen.has(id) || answers.length < 5) continue;
-      seen.add(id);
-      prompts.push({ key: categoryKey(raw.text), text: raw.text, answers });
+      if (answers.length < 5) continue;
+      const prompt = { key, text: raw.text, answers };
+      seen.set(id, prompt);
+      prompts.push(prompt);
+      byKey.set(key, prompt);
     }
   }
   const version = createHash("sha1").update(sig).digest("hex").slice(0, 16);
   pool = {
     version,
     prompts,
-    byKey: new Map(prompts.map((p) => [p.key, p])),
+    byKey,
     json: null,
   };
   signature = sig;

@@ -29,9 +29,17 @@ const errors = [];
 const warnings = [];
 const seenPrompts = new Map();
 
-const files = (await fs.readdir(PROMPTS_DIR).catch(() => []))
-  .filter((f) => f.endsWith(".json"))
-  .sort();
+let files = [];
+try {
+  files = (await fs.readdir(PROMPTS_DIR))
+    .filter((f) => f.endsWith(".json"))
+    .sort();
+  if (files.length === 0) {
+    errors.push(`${PROMPTS_DIR}: no curated prompt JSON files found`);
+  }
+} catch (err) {
+  errors.push(`${PROMPTS_DIR}: failed to read directory: ${err.message}`);
+}
 
 let totalPrompts = 0;
 let totalAnswers = 0;
@@ -180,6 +188,18 @@ try {
 // End-to-end pool check
 const pool = await getPool();
 const party = await poolForParty();
+if (pool.prompts.length < totalPrompts) {
+  errors.push(
+    `Merged pool has fewer prompts (${pool.prompts.length}) than curated packs (${totalPrompts}); a cache source may be corrupt`,
+  );
+} else {
+  const poolById = new Set(pool.prompts.map((p) => normalize(p.text)));
+  for (const [id, file] of seenPrompts) {
+    if (!poolById.has(id)) {
+      errors.push(`Merged pool is missing curated prompt "${id}" from ${file}`);
+    }
+  }
+}
 console.log(
   `Curated: ${files.length} packs, ${totalPrompts} prompts, ${totalAnswers} answers`,
 );

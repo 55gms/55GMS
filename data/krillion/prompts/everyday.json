@@ -1805,7 +1805,7 @@
         {
           "answer": "Rice Krispies Treat",
           "tier": "rare",
-          "aliases": ["Brownie", "Cupcake", "Twinkie"]
+          "aliases": ["Brownie", "Twinkie"]
         },
         {
           "answer": "Milk",
@@ -1976,7 +1976,7 @@
         {
           "answer": "Cupcakes",
           "tier": "deepcut",
-          "aliases": ["Sprinkles Cupcakes", "Cake Slice"]
+          "aliases": ["Cupcake", "Sprinkles Cupcakes", "Cake Slice"]
         },
         {
           "answer": "Contact Lenses",

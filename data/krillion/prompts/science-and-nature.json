@@ -2185,6 +2185,21 @@
           "tier": "plankton"
         },
         {
+          "answer": "Rain",
+          "tier": "plankton",
+          "aliases": ["Rainfall", "Rainstorm", "Downpour"]
+        },
+        {
+          "answer": "Snow",
+          "tier": "plankton",
+          "aliases": ["Snowfall"]
+        },
+        {
+          "answer": "Wind",
+          "tier": "plankton",
+          "aliases": ["Windstorm", "Gale"]
+        },
+        {
           "answer": "Dew",
           "tier": "tooclever",
           "quip": "Quietly condensing on cool grass overnight, dew still qualifies as an official hydrometeor in meteorology."
