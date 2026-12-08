@@ -110,6 +110,18 @@
   margin-top: auto;
 }
 
+.settings-field-note {
+  min-height: 1.2em;
+  margin: 8px 0 0;
+  color: var(--site-muted, rgba(255, 255, 255, 0.72));
+  font-size: 0.85rem;
+  overflow-wrap: anywhere;
+}
+
+.settings-field-note.is-error {
+  color: #ff8a8a;
+}
+
 .settings-card-compact .settings-actions {
   margin-top: 4px;
 }

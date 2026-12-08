@@ -243,10 +243,26 @@
         350,
       );
 
+      // Settings can point the browser at another Wisp server; anything that
+      // is not a ws(s):// URL falls back to this site's.
+      function customEndpoint() {
+        try {
+          const saved = localStorage.getItem("gms-proxy-server");
+          if (!saved) return null;
+          const url = new URL(saved);
+          if (url.protocol === "wss:") return url.href;
+          if (url.protocol === "ws:" && location.protocol !== "https:")
+            return url.href;
+        } catch {}
+        return null;
+      }
+
+      const customServer = customEndpoint();
       const endpoint =
+        customServer ||
         (location.protocol === "https:" ? "wss://" : "ws://") +
-        location.host +
-        "/api/live/";
+          location.host +
+          "/api/live/";
 
       const ready = frameRuntime
         .createController(endpoint)
@@ -269,7 +285,10 @@
               : "The connection failed to start.";
           showStatus(
             "Couldn't connect",
-            reason + " Check your connection and try again.",
+            reason +
+              (customServer
+                ? " Your custom proxy server may be down. Change it in Settings, or try again."
+                : " Check your connection and try again."),
             true,
           );
           emit("browser:error", {

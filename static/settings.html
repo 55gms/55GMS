@@ -23,8 +23,8 @@
   <meta http-equiv="Cache-control" content="public">
   <link rel="stylesheet" type="text/css" href="/assets/css/style.css?v=7" />
   <link rel="stylesheet" href="/assets/css/nav.css?v=7" />
-  <script src="/assets/js/settings.js?v=9"></script>
-  <link rel="stylesheet" href="/assets/css/settings.css?v=10" />
+  <script src="/assets/js/settings.js?v=10"></script>
+  <link rel="stylesheet" href="/assets/css/settings.css?v=11" />
   <link rel="icon" type="image/x-icon" href="/img/favicon.ico" />
   <script src="/assets/js/font.js" defer></script>
   <script src="/assets/js/easteregg.min.js" async></script>
@@ -152,6 +152,25 @@
         <label for="link">Exit URL</label>
         <input class="site-input-small" type="text" id="link" name="link" placeholder="https://google.com/"
           onkeyup="setPanicLink()">
+      </article>
+
+      <article class="settings-card">
+        <div class="settings-card-header">
+          <i class="fa-solid fa-server" aria-hidden="true"></i>
+          <div>
+            <h2>Proxy server</h2>
+            <p>Use your own Wisp server for the browser.</p>
+          </div>
+        </div>
+        <label for="proxyServer">Wisp server URL</label>
+        <input class="site-input-small" type="url" id="proxyServer" name="proxyServer" placeholder="Default (55GMS)"
+          spellcheck="false" autocomplete="off">
+        <p class="settings-field-note" id="proxyServerStatus" role="status"></p>
+        <div class="settings-actions">
+          <button class="harry-potter" type="button" onclick="saveProxyServer();">Save</button>
+          <button class="harry-potter harry-potter-secondary" type="button" onclick="resetProxyServer();">Use
+            default</button>
+        </div>
       </article>
 
       <article class="settings-card" id="adsCard">
