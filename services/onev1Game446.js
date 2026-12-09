@@ -13,10 +13,12 @@ import {
 import { sequelize } from "../models/index.js";
 import {
   SEASON_446,
+  coinPack446,
   coinPrice446,
   emoteSlots446,
   isEmote446,
   passTiers446,
+  tierUpPrice446,
 } from "./onev1Config446.js";
 import { serverUser446 } from "./onev1User446.js";
 
@@ -89,18 +91,107 @@ function passPlacements(pass, premium) {
   return out;
 }
 
+// 4.46 never asks to claim a pass reward: the server hands out every reward
+// the player has reached (premium ones while the account is premium) and the
+// game shows them as claimed. Runs under the profile lock; the claimed lists
+// and the ledger's unique source keep each reward to one payout.
+async function grantReachedRewards(uuid, premium, transaction) {
+  const pass = await passRow446(uuid, transaction, true);
+  const claimed = { free: [...pass.claimed_free], premium: [...pass.claimed_premium] };
+  let changed = false;
+  for (const tier of passTiers446().slice(0, tierOf446(pass.xp) + 1)) {
+    for (const [track, ids] of [
+      ["free", tier.free_rewards],
+      ["premium", premium ? tier.premium_rewards : []],
+    ]) {
+      for (const id of ids) {
+        if (claimed[track].includes(id)) continue;
+        const pack = coinPack446(id);
+        if (pack) {
+          await addCoins(uuid, pack.amount, "battle_pass", `bp:${uuid}:${SEASON_446}:${track}:${id}`, transaction);
+        } else {
+          await grantItem(uuid, id, "bp", transaction);
+        }
+        claimed[track].push(id);
+        changed = true;
+      }
+    }
+  }
+  if (changed) {
+    await exec(
+      `UPDATE onev1_battle_pass SET claimed_free = :free, claimed_premium = :premium
+        WHERE uuid = :uuid AND season = :season`,
+      {
+        uuid,
+        season: SEASON_446,
+        free: JSON.stringify(claimed.free),
+        premium: JSON.stringify(claimed.premium),
+      },
+      transaction,
+    );
+  }
+}
+
+// battlePass/buyTierUp: the next tier for our price, once per tier (the
+// ledger's unique source), rewards paid out as at login. The game sends the
+// pass id, which names nothing we need.
+export async function buyTierUp446(uuid) {
+  await sequelize.transaction(async (transaction) => {
+    await lockProfile(uuid, transaction);
+    const pass = await passRow446(uuid, transaction, true);
+    const tiers = passTiers446();
+    const next = tierOf446(pass.xp) + 1;
+    if (next >= tiers.length) throw new GameError("Already at the last tier");
+    const price = tierUpPrice446();
+    if ((await coinBalance(uuid, transaction)) < price) {
+      throw new GameError("not enough money");
+    }
+    const recorded = await addCoins(
+      uuid,
+      -price,
+      "tier_up",
+      `tierup:${uuid}:${SEASON_446}:${next}`,
+      transaction,
+    );
+    if (!recorded) throw new GameError("Already bought");
+    await exec(
+      `UPDATE onev1_battle_pass
+          SET xp = GREATEST(xp, :xp), tiers_bought = tiers_bought + 1
+        WHERE uuid = :uuid AND season = :season`,
+      { uuid, season: SEASON_446, xp: tiers[next].xp },
+      transaction,
+    );
+  });
+  return purchaseReply(uuid);
+}
+
+// LOL Pass premium comes with 55GMS Premium, as in 3.800: a premium account
+// is told it worked, anyone else gets a 402, on which the page offers /premium.
+export async function buyPremium446(uuid) {
+  const account = await accountOf(uuid);
+  if (!account.premium) throw new GameError("premium", 402);
+  return purchaseReply(uuid);
+}
+
+// ProductPurchaseResponse<UserBattlePass>.
+async function purchaseReply(uuid) {
+  const { BattlePass } = await loginReply446(uuid);
+  return { PurchaseData: BattlePass, TransactionId: "" };
+}
+
 // --- login -------------------------------------------------------------------
 
 export async function loginReply446(uuid) {
   return sequelize.transaction(async (transaction) => {
     const account = await accountOf(uuid, transaction);
     const profile = await lockProfile(uuid, transaction);
+    const premium = Boolean(account.premium);
+    await grantReachedRewards(uuid, premium, transaction);
     const [coins, items, pass] = await Promise.all([
       coinBalance(uuid, transaction),
       ownedItems(uuid, transaction),
       passRow446(uuid, transaction),
     ]);
-    const premium = Boolean(account.premium);
     const equipped = profile.equipped || {};
     const elo = ratingOf(profile, COMPETITIVE_1V1);
     const placements = passPlacements(pass, premium);
@@ -252,6 +343,18 @@ export function mount(router, handle) {
   router.post(
     "/battlePass/refreshBattlePass",
     handle(async (uuid) => (await loginReply446(uuid)).BattlePass),
+  );
+  router.all("/battlePass/buyTierUp", handle(buyTierUp446));
+  router.all("/battlePass/buyPremium", handle(buyPremium446));
+  // Rewards are handed out without asking, so the first look is only noted.
+  router.all(
+    "/battlePass/engageFirstTimeWithBpSeason",
+    handle(async (uuid) => (await loginReply446(uuid)).BattlePass),
+  );
+  // Leaderboards are off in the remote config; these answer if asked anyway.
+  router.all("/leaderboards/getLeaderboardsData", (req, res) => res.json({}));
+  router.all("/leaderboards/checkForClaimableRewards", (req, res) =>
+    res.json({ Nickname: "", Leaderboards: {} }),
   );
   // The game's own report of a match: the referee's result counts, so this
   // answers with the user as stored.
