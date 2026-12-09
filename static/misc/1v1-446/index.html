@@ -344,6 +344,8 @@
         }
       };
       const ad = (method, value) => send("PersistantObjects", method, value);
+      // An ad that never settles must not hold the game: give up after a while.
+      const within = (promise, ms) => Promise.race([promise, new Promise((resolve) => setTimeout(resolve, ms))]);
       window.initWebRVAd = () => setTimeout(() => ad("OnWebRVReady"), 30);
       // Before a match: an interstitial, then OnWebInterstitialEnded, which
       // releases the matchmaking the game held for it.
@@ -351,7 +353,7 @@
         try {
           if (window.GMSAds && bannersOn()) {
             ad("OnWebInterstitialStarted");
-            await window.GMSAds.showInterstitial({ placement: "break" });
+            await within(window.GMSAds.showInterstitial({ placement: "break" }), 45e3);
           }
         } catch {}
         setTimeout(() => ad("OnWebInterstitialEnded", "false"), 50);
@@ -364,7 +366,7 @@
         const t0 = Date.now();
         setTimeout(() => ad("OnWebRVStarted"), 30);
         try {
-          const result = await window.GMSAds?.showRewardedAd({ placement: "rv", rewardId: "1v1-rv" });
+          const result = await within(window.GMSAds?.showRewardedAd({ placement: "rv", rewardId: "1v1-rv" }), 120e3);
           if (result?.rewardGranted && result.grant?.id) account.adGrant = result.grant;
         } catch {}
         setTimeout(() => {

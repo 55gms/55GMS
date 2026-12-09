@@ -211,5 +211,9 @@ Event streams are accepted and dropped.
 
 `requestNewAd` (interstitial between matches) must end with
 `OnWebInterstitialEnded`; the game holds matchmaking until it does.
-`showWebRVAd` answers `OnWebRVStarted`, then `OnWebRVEnded` with `"true"`
-or `"false"`, then `OnWebRVReady`. A no-fill ends at once with `"false"`.
+`showWebRVAd` answers `OnWebRVStarted`, then `OnWebRVEnded` (no argument:
+the game cannot be told the ad was not watched), then `OnWebRVReady`. A
+no-fill or a blocked ad script ends at once; an ad that never settles is
+given up after 45 s (interstitial) or 120 s (rewarded). The reward is paid by
+55GMS only with the 55GMS Ads grant the page sends with the next rewarded
+call (`X-GMS-Ad-Grant`).
