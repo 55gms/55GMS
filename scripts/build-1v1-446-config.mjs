@@ -15,6 +15,9 @@ const oldPass = old.BattlePass.battle_passes[old.BattlePassId];
 
 const SALE_START = "2024-01-01T00:00:00.000Z";
 const SALE_END = "2099-01-01T00:00:00.000Z";
+// sale_start_date..sale_end_date is a sale window, not availability: a
+// closed window means the plain price.
+const NO_SALE = "2000-01-01T00:00:00.000Z";
 const NO_IMAGE = { image_data_type: "Url", image_data: {} };
 
 function product(name, currency, prices, rarity, extra = {}) {
@@ -26,9 +29,9 @@ function product(name, currency, prices, rarity, extra = {}) {
     DisplaySize: "Normal",
     Currency: currency,
     Prices: prices,
-    sale_start_date: SALE_START,
+    sale_start_date: NO_SALE,
     Rarity: rarity,
-    sale_end_date: SALE_END,
+    sale_end_date: NO_SALE,
     SalePrices: {},
     DiscountPercentage: 0,
     IsLimitedEdition: false,
@@ -231,7 +234,7 @@ const store = {
     {
       LayoutGroupType: "Horizontal",
       GroupType: "InGameCurrency",
-      GroupNameLocalizationKey: "tab_coins",
+      GroupNameLocalizationKey: "tab_currency",
       DailyProducts: [Object.keys(coins).map(storeProduct)],
     },
   ],

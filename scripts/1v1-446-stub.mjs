@@ -32,19 +32,25 @@ const idToken = `${b64({ alg: "HS256", typ: "JWT" })}.${token}`;
 
 // Replies by path; a function gets (params, req). Filled in as the game's
 // screens are worked through.
+const stubUser = (params) =>
+  serverUser446({
+    uuid: UUID,
+    nickname: "stub",
+    coins: 1234,
+    xp: 3000,
+    skins: ["lol.1v1.playerskins.pack.1", "lol.1v1.playerskins.pack.2"],
+    equippedSkin: params.equippedSkin || "lol.1v1.playerskins.pack.1",
+    pass: { xp: 600, claimed: [], earned: [] },
+  });
 const REPLIES = {
   "player/getRegionInfo": { Country: "US", Region: "us", IsBlocked: false, HasAgeGate: false, AgeGateLimit: 13 },
   "player/guestLogin": { PsfToken: "" },
-  "player/login": (params) =>
-    serverUser446({
-      uuid: UUID,
-      nickname: "stub",
-      coins: 1234,
-      xp: 3000,
-      skins: ["lol.1v1.playerskins.pack.1", "lol.1v1.playerskins.pack.2"],
-      equippedSkin: params.equippedSkin || "lol.1v1.playerskins.pack.1",
-      pass: { xp: 600, claimed: [], earned: [] },
-    }),
+  "player/login": (params) => stubUser(params),
+  // UserBattlePass, as player/login carries it.
+  "battlePass/refreshBattlePass": () => stubUser({}).BattlePass,
+  // A JSON string, RFC 1123, as 3.800's multiplayer server answers.
+  "userSettings/time": () => new Date().toUTCString(),
+  friends: { Friends: [], SentInvites: [], PendingInvites: [], RecentlyPlayed: [] },
   "dailySpins/getDailySpinData2": { SpinsLeft: 0, RvsLeft: 0, MaxRvs: 0, MaxSpins: 0, LastTimeUsed: 0 },
   "challenges/getChallengesData": { DailyChallenges: {}, SeasonalChallenges: {}, SeasonalDropDays: [] },
 };
@@ -88,6 +94,17 @@ app.all("/api/1v1/fn/*", (req, res) => {
     reply,
   });
   res.json(reply);
+});
+// What the multiplayer server asks (MP_SHARED_SECRET is not checked here).
+app.post("/api/1v1/internal/verify", (req, res) => {
+  const known = req.body?.token === token;
+  log({ kind: "internal", path: "verify", known });
+  if (!known) return res.status(404).json({});
+  res.json({ uuid: UUID, handle: "stub", ratings: {} });
+});
+app.post("/api/1v1/internal/match", (req, res) => {
+  log({ kind: "internal", path: "match", body: req.body });
+  res.json({ ok: true });
 });
 app.use(express.static(root));
 
