@@ -64,3 +64,8 @@ export function rankRoad446() {
     xpPerRank: config.RankXPGainPerGameMode.default_xp_per_rank,
   };
 }
+
+// The bonus for claiming all of a day's quests: [{ RewardType, Amount }].
+export function dailyBonus446() {
+  return config.ChallengesV2.daily_bonus_rewards;
+}

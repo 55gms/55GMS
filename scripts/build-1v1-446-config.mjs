@@ -253,7 +253,9 @@ const challenges = {
   daily_rotation_hour: 0,
   daily_reroll_data: { cost: 0, currency_type: "LC" },
   seasonal_reroll_data: { cost: 0, currency_type: "LC" },
-  daily_bonus_rewards: noReward,
+  // Paid by services/onev1Challenges.js once all three daily quests are
+  // claimed; the game always shows the bonus, so it must be real.
+  daily_bonus_rewards: [{ RewardType: "BPExp", Amount: 250 }],
   streak_bonus_days_count: 0,
   is_streak_bonus_enabled: false,
   streak_bonus_rewards: noReward,

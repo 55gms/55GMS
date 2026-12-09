@@ -11,6 +11,7 @@ import {
   skinPrice,
 } from "./onev1Config.js";
 import { SEASON_446 } from "./onev1Config446.js";
+import { COUNTER_CAPS, addChallengeProgress, matchProgress } from "./onev1Challenges.js";
 
 // 1v1.lol accounts on 55GMS (docs/1v1-backend.md): profiles, cosmetics,
 // the battle pass, leaderboards and match results. Mounted by
@@ -497,6 +498,16 @@ async function ratedLastHour(uuid, transaction) {
   return row.n;
 }
 
+// Optional per-player counters from the referee: known names only,
+// non-negative integers (each is capped where it is used).
+function validCounters(counters) {
+  if (counters === undefined) return true;
+  if (!counters || typeof counters !== "object" || Array.isArray(counters)) return false;
+  return Object.entries(counters).every(
+    ([name, value]) => name in COUNTER_CAPS && Number.isInteger(value) && value >= 0,
+  );
+}
+
 function validMatch(body) {
   const { matchId, mode, teams, winner, players } = body;
   if (typeof matchId !== "string" || !matchId || matchId.length > 128)
@@ -513,7 +524,7 @@ function validMatch(body) {
   if (!(winner === 0 || winner === 1 || winner === null)) return false;
   if (
     !Array.isArray(players) ||
-    !players.every((p) => p && UUID.test(p.uuid))
+    !players.every((p) => p && UUID.test(p.uuid) && validCounters(p.counters))
   ) {
     return false;
   }
@@ -523,7 +534,8 @@ function validMatch(body) {
 // Applies one result the multiplayer server decided (routes/onev1.js,
 // /internal/match). Idempotent on matchId. Body:
 // { matchId, mode, rated, teams: [[uuid…], [uuid…]], winner: 0|1|null,
-//   players: [{ uuid, kills, deaths, left }] }. Only accounts are listed.
+//   players: [{ uuid, kills, deaths, left, counters? }] }. Only accounts are
+// listed; counters feed 4.46's daily challenges (onev1Challenges.js).
 export async function applyMatch(body) {
   if (!validMatch(body)) throw new GameError("Bad match");
   const { matchId, mode, winner } = body;
@@ -662,6 +674,18 @@ export async function applyMatch(body) {
           stats: JSON.stringify(stats),
           ratings: JSON.stringify(ratings),
         },
+        transaction,
+      );
+      const reported = body.players.find((x) => x.uuid === p.uuid);
+      await addChallengeProgress(
+        p.uuid,
+        matchProgress({
+          outcome: p.outcome,
+          kills: p.kills,
+          left: Boolean(reported?.left),
+          counters: reported?.counters,
+        }),
+        Date.now(),
         transaction,
       );
       if (xp) {

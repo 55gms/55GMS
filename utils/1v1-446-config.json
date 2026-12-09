@@ -9456,7 +9456,12 @@
    "cost": 0,
    "currency_type": "LC"
   },
-  "daily_bonus_rewards": [],
+  "daily_bonus_rewards": [
+   {
+    "RewardType": "BPExp",
+    "Amount": 250
+   }
+  ],
   "streak_bonus_days_count": 0,
   "is_streak_bonus_enabled": false,
   "streak_bonus_rewards": [],

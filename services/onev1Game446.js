@@ -21,6 +21,7 @@ import {
   tierUpPrice446,
 } from "./onev1Config446.js";
 import { serverUser446 } from "./onev1User446.js";
+import { challengesData, challengesReply, claimChallenges } from "./onev1Challenges.js";
 
 // The calls of build 4.46 (docs/1v1-backend.md), which it names
 // v446_<group>/<call>; routes/onev1.js strips the prefix and mounts these on
@@ -95,7 +96,7 @@ function passPlacements(pass, premium) {
 // the player has reached (premium ones while the account is premium) and the
 // game shows them as claimed. Runs under the profile lock; the claimed lists
 // and the ledger's unique source keep each reward to one payout.
-async function grantReachedRewards(uuid, premium, transaction) {
+export async function grantReachedRewards(uuid, premium, transaction) {
   const pass = await passRow446(uuid, transaction, true);
   const claimed = { free: [...pass.claimed_free], premium: [...pass.claimed_premium] };
   let changed = false;
@@ -187,10 +188,11 @@ export async function loginReply446(uuid) {
     const profile = await lockProfile(uuid, transaction);
     const premium = Boolean(account.premium);
     await grantReachedRewards(uuid, premium, transaction);
-    const [coins, items, pass] = await Promise.all([
+    const [coins, items, pass, challenges] = await Promise.all([
       coinBalance(uuid, transaction),
       ownedItems(uuid, transaction),
       passRow446(uuid, transaction),
+      challengesReply(uuid, Date.now(), transaction),
     ]);
     const equipped = profile.equipped || {};
     const elo = ratingOf(profile, COMPETITIVE_1V1);
@@ -213,6 +215,7 @@ export async function loginReply446(uuid) {
       pass: { xp: pass.xp, ...placements },
       // The rank road follows the competitive 1v1 rating.
       rankRoad: { xp: elo, highestXp: elo, available: [], claimed: [] },
+      challenges,
     });
   });
 }
@@ -331,10 +334,8 @@ export function mountGuest(router, handle) {
   // Guests are refused for ranked by the multiplayer server's verify path;
   // the game's own MMR for them is not kept.
   router.all("/rating/guestMMR", (req, res) => res.json({}));
-  // Asked before login. Empty until Task 6's daily challenges.
-  router.get("/challenges/getChallengesData", (req, res) =>
-    res.json({ DailyChallenges: {}, SeasonalChallenges: {}, SeasonalDropDays: [] }),
-  );
+  // Asked before login: the day's challenges.
+  router.get("/challenges/getChallengesData", (req, res) => res.json(challengesData()));
 }
 
 export function mount(router, handle) {
@@ -355,6 +356,18 @@ export function mount(router, handle) {
   router.all("/leaderboards/getLeaderboardsData", (req, res) => res.json({}));
   router.all("/leaderboards/checkForClaimableRewards", (req, res) =>
     res.json({ Nickname: "", Leaderboards: {} }),
+  );
+  router.all("/challenges/getUserChallenges", handle((uuid) => challengesReply(uuid)));
+  // The game counts its own progress and reports it; only the referee's
+  // results count, so this answers with progress as stored.
+  router.all("/challenges/updateChallengesProgress", handle((uuid) => challengesReply(uuid)));
+  router.post(
+    "/challenges/claimChallenges",
+    handle(async (uuid, params) => {
+      await claimChallenges(uuid, params);
+      const user = await loginReply446(uuid);
+      return { UserBattlePass: user.BattlePass, UserChallenges: user.Challenges };
+    }),
   );
   // The game's own report of a match: the referee's result counts, so this
   // answers with the user as stored.
