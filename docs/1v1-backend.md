@@ -1,6 +1,6 @@
 # 1v1.lol backend (build 4.46)
 
-1v1.LOL 4.46 (`static/misc/1v1-446/`) keeps a signed-in player's data on
+1v1.LOL 4.46 (`static/misc/nowgg/`) keeps a signed-in player's data on
 its own backend, Firebase Cloud Functions at
 `https://us-central1-justbuild-cdb86.cloudfunctions.net/`, its configuration
 in Firebase Remote Config and its login and telemetry on Playtika's PSF. None

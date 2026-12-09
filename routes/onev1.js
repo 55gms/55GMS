@@ -18,7 +18,7 @@ import { friendUuids } from "../services/onev1Friends.js";
 // - GET  /api/1v1/config446: the same for build 4.46
 // - /api/1v1/fn/<path>: the game's own backend calls, which the page
 //   (static/misc/nowgg/index.html) sends here with the token in auth-token;
-//   build 4.46 (static/misc/1v1-446/) names them v446_<path>, answered by
+//   build 4.46 (static/misc/nowgg/) names them v446_<path>, answered by
 //   services/onev1Game446.js
 // - /api/1v1/psf/*: 4.46's Playtika platform calls (services/onev1Psf.js)
 // - /api/1v1/internal/*: for the multiplayer server only (MP_SHARED_SECRET)

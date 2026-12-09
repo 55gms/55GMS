@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en-us">
-
 <head>
+  <meta charset="utf-8">
   <script src="/assets/js/save-agent.js?v=4"></script>
   <script
     src="https://cdn.jsdelivr.net/gh/55gms/gms-ads@b995962daa60e71ea2ab3bdaf6e10f8c6853a7fe/embed/dist/sdk.min.js"
@@ -10,650 +10,451 @@
     data-game-id="nowgg"
     data-compat=""
   ></script>
-    <link rel="stylesheet" href="/assets/css/unity-cdn-loader.css?v=5gz9swuael">
-    <script type="module" src="/assets/js/unity-cdn-loader.js?v=5gz9swuael"></script>
-    <script src="/assets/js/script.js?v=29"></script>
-    <script>
-      // 1v1.lol's Photon servers are shut down. Send the game to the 55GMS
-      // multiplayer server instead (github.com/55gms/multiplayer), on this
-      // page's own host so every domain works.
-      (() => {
-        let base = `${location.protocol === "https:" ? "wss" : "ws"}://${location.host}/api/mp`;
+  <script src="/assets/js/loader-ui.js?v=5gz9swuael"></script>
+  <script src="/assets/js/game-loader.js?v=5gz9swuael" data-title="1v1.LOL"></script>
+  <script src="/assets/js/game-parts.js?v=5gz9swuael"></script>
+  <script>
+    // 1v1.LOL 4.46 (docs/1v1-backend.md). Everything the game expects from
+    // its own web page and servers is answered from 55GMS:
+    // - its backend calls (us-central1-justbuild-cdb86.cloudfunctions.net) go
+    //   to /api/1v1/fn/, its Playtika services to /api/1v1/psf/;
+    // - Photon (realtime and chat) goes to the 55GMS multiplayer server;
+    // - its Google login is the 55GMS account, through POST /api/1v1/token;
+    // - its remote config comes from GET /api/1v1/config446;
+    // - its ads are 55GMS Ads and its coin shop is Stripe.
+    // Locally: localStorage["gms-mp-base"] = "ws://localhost:8093/api/mp"
+    (() => {
+      let base = `${location.protocol === "https:" ? "wss" : "ws"}://${location.host}/api/mp`;
+      try {
+        base = localStorage.getItem("gms-mp-base") || base;
+      } catch {}
+      const httpBase = base.replace(/^ws/, "http");
+
+      // --- the 55GMS account -------------------------------------------------
+      // A game token for the signed-in account; without one the player is a
+      // guest. idToken is the same token with a JWT header in front, because
+      // the game reads its login answer as a JWT (header.payload.signature).
+      const account = { token: null, idToken: null, handle: null };
+      window.GMS1v1 = account;
+      const session = () => {
         try {
-          base = localStorage.getItem("gms-mp-base") || base;
-        } catch {}
-        // The 55GMS account stands in for the game's Google login
-        // (docs/1v1-backend.md). A game token for the signed-in account is
-        // fetched now; the login stand-ins at the end of the page hand it to
-        // the game, and Photon connections carry it so the multiplayer server
-        // knows who is playing. Without an account the player is a guest.
-        const account = { token: null, handle: null };
-        window.GMS1v1 = account;
-        async function fetchToken() {
-          try {
-            let session = null;
-            try {
-              session = localStorage.getItem("gms-session");
-            } catch {}
-            const response = await fetch(`${location.origin}/api/1v1/token`, {
-              method: "POST",
-              credentials: "same-origin",
-              headers: session ? { "X-GMS-Session": session } : {},
-            });
-            if (!response.ok) {
-              // Signed out: forget the account, so the game cannot use it.
-              if (response.status === 401 || response.status === 409) account.token = account.handle = null;
-              return false;
-            }
-            const data = await response.json();
-            account.token = data.token;
-            account.handle = data.handle;
-            return true;
-          } catch {
+          return localStorage.getItem("gms-session");
+        } catch {
+          return null;
+        }
+      };
+      function forget() {
+        account.token = account.idToken = account.handle = null;
+      }
+      async function fetchToken() {
+        try {
+          const s = session();
+          const response = await fetch(`${location.origin}/api/1v1/token`, {
+            method: "POST",
+            credentials: "same-origin",
+            headers: s ? { "X-GMS-Session": s } : {},
+          });
+          if (!response.ok) {
+            if (response.status === 401 || response.status === 409) forget();
             return false;
           }
-        }
-        account.ready = fetchToken();
-        // Signing out in another tab removes the session; stop using it here.
-        window.addEventListener("storage", (event) => {
-          if ((event.key === "gms-session" || event.key === "uuid" || event.key === null) && !event.newValue) {
-            account.token = account.handle = null;
-          }
-        });
-        // Tokens last 12 hours; keep a long session's fresh.
-        setInterval(() => account.token && fetchToken(), 6 * 3600e3);
-
-        // The game's guest names came from its dead login service, so players
-        // join with no name. Use the 55GMS handle, or a saved guest name; the
-        // server hands it to the game as its Photon nickname.
-        let guestName = "";
-        try {
-          guestName = localStorage.getItem("gms-1v1-guest") || "";
-          if (!guestName) localStorage.setItem("gms-1v1-guest", (guestName = `Guest${Math.floor(1000 + Math.random() * 9000)}`));
+          const data = await response.json();
+          account.token = data.token;
+          account.idToken = data.idToken;
+          account.handle = data.handle;
+          return true;
         } catch {
-          guestName = `Guest${Math.floor(1000 + Math.random() * 9000)}`;
+          return false;
         }
-        const withName = (url) => {
-          const u = new URL(url);
-          u.searchParams.set("name", account.handle || guestName);
-          if (account.token) u.searchParams.set("gms", account.token);
-          return u.toString();
-        };
-        const photon = /(^|\.)(exitgames\.com|exitgamescloud\.com|photonengine\.io)$/i;
-        const rewrite = (url) => {
-          try {
-            const u = new URL(url, location.href);
-            if (photon.test(u.hostname)) return withName(`${base}/1v1/ns`);
-            if (u.pathname.startsWith("/api/mp/")) return withName(base + u.pathname.slice("/api/mp".length) + u.search);
-          } catch {}
-          return url;
-        };
-        const Native = window.WebSocket;
-        function GMSWebSocket(url, protocols) {
-          return protocols === undefined ? new Native(rewrite(url)) : new Native(rewrite(url), protocols);
+      }
+      account.ready = fetchToken();
+      account.refresh = fetchToken;
+      window.addEventListener("storage", (event) => {
+        if ((event.key === "gms-session" || event.key === "uuid" || event.key === null) && !event.newValue) forget();
+      });
+      setInterval(() => account.token && fetchToken(), 6 * 3600e3);
+
+      let guestName = "";
+      try {
+        guestName = localStorage.getItem("gms-1v1-guest") || "";
+        if (!guestName) localStorage.setItem("gms-1v1-guest", (guestName = `Guest${Math.floor(1000 + Math.random() * 9000)}`));
+      } catch {
+        guestName = `Guest${Math.floor(1000 + Math.random() * 9000)}`;
+      }
+      account.guestName = guestName;
+
+      // --- sockets -------------------------------------------------------------
+      const withName = (url) => {
+        const u = new URL(url);
+        u.searchParams.set("name", account.handle || guestName);
+        if (account.token) u.searchParams.set("gms", account.token);
+        return u.toString();
+      };
+      const photon = /(^|\.)(exitgames\.com|exitgamescloud\.com|photonengine\.io)$/i;
+      const socketUrl = (url) => {
+        try {
+          const u = new URL(url, location.href);
+          if (photon.test(u.hostname)) return withName(`${base}/1v1/ns`);
+          if (u.pathname.startsWith("/api/mp/")) return withName(base + u.pathname.slice("/api/mp".length) + u.search);
+        } catch {}
+        return url;
+      };
+      const Native = window.WebSocket;
+      function GMSWebSocket(url, protocols) {
+        return protocols === undefined ? new Native(socketUrl(url)) : new Native(socketUrl(url), protocols);
+      }
+      GMSWebSocket.prototype = Native.prototype;
+      for (const k of ["CONNECTING", "OPEN", "CLOSING", "CLOSED"]) GMSWebSocket[k] = Native[k];
+      window.WebSocket = GMSWebSocket;
+
+      // --- HTTP ----------------------------------------------------------------
+      const backend = /^https:\/\/us-central1-(justbuild-cdb86|rcfunctions1v1|dev1v1)\.cloudfunctions\.net\//;
+      // Playtika's platform (registration, login, event streams, messaging).
+      const psf = /^https:\/\/[^/]*\.playtika\.com\/(.*)$/;
+      const psfPath = /\/((?:[a-z]+-)*(?:registration-service|login-service|event-stream|nucleus)\/.*)$/;
+      // Crash and analytics reporting the game sends to its vendors.
+      const dropped = /^https:\/\/([^/]*\.)?(bugsnag\.com|unity3d\.com|cpmstar\.com|facebook\.(com|net)|appsflyer\.com|google-analytics\.com)\//;
+      const regionPing = /^https?:\/\/[^/]+\/photon\/m\//;
+      const route = (url) => {
+        const u = String(url);
+        if (backend.test(u)) return `${location.origin}/api/1v1/fn/${u.replace(backend, "")}`;
+        const p = psf.exec(u) || (/^https:/.test(u) && !u.startsWith(location.origin) && psfPath.exec(u));
+        if (p) return `${location.origin}/api/1v1/psf/${p[1]}`;
+        if (dropped.test(u)) return "data:application/json,{}";
+        if (regionPing.test(u)) return `${httpBase}/1v1/ping`;
+        return null;
+      };
+      // Calls to /api/1v1/fn carry the 55GMS session (the cookie does not reach
+      // every host) and, for rewarded calls, the 55GMS Ads grant for the watch.
+      const REWARDED = /\/api\/1v1\/fn\/(product\/rvCoinPurchase|lootBox\/claimSpinsAsGuest|dailySpins\/consumeRv2|player\/rv)\b/;
+      function gameHeaders(url, headers) {
+        const s = session();
+        if (s) headers["X-GMS-Session"] = s;
+        if (REWARDED.test(url) && account.adGrant) {
+          headers["X-GMS-Ad-Grant"] = `${account.adGrant.id}.${account.adGrant.signature}`;
+          account.adGrant = null;
         }
-        GMSWebSocket.prototype = Native.prototype;
-        for (const k of ["CONNECTING", "OPEN", "CLOSING", "CLOSED"]) GMSWebSocket[k] = Native[k];
-        window.WebSocket = GMSWebSocket;
-
-        // The game's server clock (userSettings/time, a dead Firebase function)
-        // picks the day's modes; the multiplayer server answers it instead.
-        const httpBase = base.replace(/^ws/, "http");
-        const clock = /^https:\/\/us-central1-justbuild-cdb86\.cloudfunctions\.net\/userSettings\/time\b/;
-        // PUN times an HTTP GET to https://<region host>/photon/m/?ping to pick
-        // a region; with every ping failing it never settles on one, and the
-        // mode list stays on its offline set.
-        const regionPing = /^https?:\/\/[^/]+\/photon\/m\//;
-        // Every other call to the game's backend goes to 55GMS, which keeps
-        // signed-in players' data (routes/onev1.js).
-        const backend = /^https:\/\/us-central1-justbuild-cdb86\.cloudfunctions\.net\//;
-        const route = (url) => {
-          const u = String(url);
-          if (clock.test(u)) return `${httpBase}/1v1/time`;
-          if (regionPing.test(u)) return `${httpBase}/1v1/ping`;
-          if (backend.test(u)) return `${location.origin}/api/1v1/fn/${u.replace(backend, "")}`;
-          return url;
-        };
-        const open = XMLHttpRequest.prototype.open;
-        const send = XMLHttpRequest.prototype.send;
-        XMLHttpRequest.prototype.open = function (method, url, ...rest) {
-          this.gmsUrl = route(url);
-          return open.call(this, method, this.gmsUrl, ...rest);
-        };
-        XMLHttpRequest.prototype.send = function (body) {
-          const url = String(this.gmsUrl || "");
-          if (url.includes("/api/1v1/fn/")) {
-            // Game calls need the 55GMS session too (the cookie does not reach
-            // every host), as other pages send it.
-            try {
-              const session = localStorage.getItem("gms-session");
-              if (session) this.setRequestHeader("X-GMS-Session", session);
-            } catch {}
-            // A rewarded-ad watch carries the grant 55GMS Ads gave for it.
-            if (url.includes("/api/1v1/fn/player/rv") && account.adGrant) {
-              const grant = new URLSearchParams({ grantId: account.adGrant.id, signature: account.adGrant.signature });
-              body = body ? `${body}&${grant}` : String(grant);
-              account.adGrant = null;
-            }
-            this.addEventListener("load", () => {
-              // Signed out of 55GMS elsewhere, or the token ran out.
-              if (this.status === 401) account.token = null;
-              // LOL Pass premium comes with 55GMS Premium.
-              if (this.status === 402 && url.includes("/battlePass/buyPremium")) account.offerPremium?.();
-            });
-          }
-          return send.call(this, body);
-        };
-        const nativeFetch = window.fetch;
-        window.fetch = (input, init) => nativeFetch(typeof input === "string" ? route(input) : input, init);
-
-        // The shop pays through Xsolla's widget, loaded from its CDN by the
-        // game. Stripe takes its place: the "token" 55GMS returned for the
-        // purchase is a Stripe Checkout address, opened in a new tab from a
-        // panel here, and the panel waits for 55GMS to see the payment.
-        const scriptSrc = Object.getOwnPropertyDescriptor(HTMLScriptElement.prototype, "src");
-        Object.defineProperty(HTMLScriptElement.prototype, "src", {
-          ...scriptSrc,
-          set(value) {
-            if (/^https:\/\/cdn\.xsolla\.net\//.test(String(value))) value = "data:text/javascript,";
-            scriptSrc.set.call(this, value);
-          },
+      }
+      function answered(url, status) {
+        // Signed out of 55GMS elsewhere, or the token ran out: the next login
+        // answer is the guest one.
+        if (status === 401 && account.token) forget();
+        if (status === 402 && url.includes("/battlePass/buyPremium")) account.offerPremium?.();
+      }
+      const nativeFetch = window.fetch;
+      window.fetch = function (input, init) {
+        const raw = typeof input === "string" || input instanceof URL ? String(input) : input?.url;
+        const url = (raw && route(raw)) || null;
+        if (!url) return nativeFetch.call(this, input, init);
+        const options = { ...(init || {}) };
+        if (url.includes("/api/1v1/fn/")) {
+          const headers = {};
+          new Headers(options.headers || {}).forEach((v, k) => (headers[k] = v));
+          gameHeaders(url, headers);
+          options.headers = headers;
+          options.credentials = "same-origin";
+        }
+        return nativeFetch.call(this, url, options).then((response) => {
+          if (url.includes("/api/1v1/fn/")) answered(url, response.status);
+          return response;
         });
-        function panel(title, text, actions) {
-          const shade = document.createElement("div");
-          shade.style.cssText = "position:fixed;inset:0;z-index:2147483647;background:rgba(5,10,20,.75);display:grid;place-items:center;font:16px system-ui,sans-serif;color:#fff";
-          const box = document.createElement("div");
-          box.style.cssText = "background:#1f2f45;border-radius:12px;padding:24px;max-width:340px;text-align:center;box-shadow:0 10px 40px #0008";
-          const h = document.createElement("h2");
-          h.style.cssText = "margin:0 0 8px;font-size:20px";
-          h.textContent = title;
-          const p = document.createElement("p");
-          p.style.cssText = "margin:0 0 16px;line-height:1.4;opacity:.9";
-          p.textContent = text;
-          const row = document.createElement("div");
-          row.style.cssText = "display:flex;gap:8px;justify-content:center;flex-wrap:wrap";
-          for (const [label, action, href] of actions) {
-            const b = document.createElement(href ? "a" : "button");
-            b.textContent = label;
-            b.style.cssText = "border:0;border-radius:8px;padding:10px 16px;font:inherit;font-weight:600;cursor:pointer;text-decoration:none;color:#fff;background:" + (href ? "#01b6d8" : "#46566d");
-            if (href) Object.assign(b, { href, target: "_blank", rel: "noopener" });
-            b.addEventListener("click", () => action?.(b));
-            row.append(b);
-          }
-          box.append(h, p, row);
-          shade.append(box);
-          document.body.append(shade);
-          return { close: () => shade.remove(), text: (value) => (p.textContent = value) };
+      };
+      const open = XMLHttpRequest.prototype.open;
+      const send = XMLHttpRequest.prototype.send;
+      XMLHttpRequest.prototype.open = function (method, url, ...rest) {
+        this.gmsUrl = route(url) || String(url);
+        return open.call(this, method, this.gmsUrl, ...rest);
+      };
+      XMLHttpRequest.prototype.send = function (body) {
+        const url = String(this.gmsUrl || "");
+        if (url.includes("/api/1v1/fn/")) {
+          const headers = {};
+          gameHeaders(url, headers);
+          for (const [k, v] of Object.entries(headers)) this.setRequestHeader(k, v);
+          this.addEventListener("load", () => answered(url, this.status));
         }
-        account.offerPremium = () => {
-          const view = panel("LOL Pass Premium", "The premium pass comes with 55GMS Premium. Get it, then reload the game.", [
-            ["Get Premium", () => view.close(), `${location.origin}/premium`],
-            ["Not now", () => view.close()],
-          ]);
+        return send.call(this, body);
+      };
+
+      // --- Stripe in place of Xsolla ------------------------------------------
+      function panel(title, text, actions) {
+        const shade = document.createElement("div");
+        shade.style.cssText = "position:fixed;inset:0;z-index:2147483647;background:rgba(5,10,20,.75);display:grid;place-items:center;font:16px system-ui,sans-serif;color:#fff";
+        const box = document.createElement("div");
+        box.style.cssText = "background:#1f2f45;border-radius:12px;padding:24px;max-width:340px;margin:16px;text-align:center;box-shadow:0 10px 40px #0008";
+        const h = document.createElement("h2");
+        h.style.cssText = "margin:0 0 8px;font-size:20px";
+        h.textContent = title;
+        const p = document.createElement("p");
+        p.style.cssText = "margin:0 0 16px;line-height:1.4;opacity:.9";
+        p.textContent = text;
+        const row = document.createElement("div");
+        row.style.cssText = "display:flex;gap:8px;justify-content:center;flex-wrap:wrap";
+        for (const [label, action, href] of actions) {
+          const b = document.createElement(href ? "a" : "button");
+          b.textContent = label;
+          b.style.cssText = "border:0;border-radius:8px;padding:10px 16px;font:inherit;font-weight:600;cursor:pointer;text-decoration:none;color:#fff;background:" + (href ? "#01b6d8" : "#46566d");
+          if (href) Object.assign(b, { href, target: "_blank", rel: "noopener" });
+          b.addEventListener("click", () => action?.(b));
+          row.append(b);
+        }
+        box.append(h, p, row);
+        shade.append(box);
+        document.body.append(shade);
+        return { close: () => shade.remove(), text: (value) => (p.textContent = value) };
+      }
+      account.offerPremium = () => {
+        const view = panel("LOL Pass Premium", "The premium pass comes with 55GMS Premium. Get it, then reload the game.", [
+          ["Get Premium", () => view.close(), `${location.origin}/premium`],
+          ["Not now", () => view.close()],
+        ]);
+      };
+      // The game asks product/xsollaToken for a coin pack, then hands the
+      // token to xsollaPurchase. 55GMS answered with a Stripe Checkout address.
+      window.xsollaPurchase = (token, isSandbox, productId, done) => {
+        const url = String(token || "");
+        const id = (url.match(/cs_[A-Za-z0-9_]+/) || [])[0];
+        if (!id || !account.token) return done("false");
+        let polling = null;
+        const finish = (ok) => {
+          clearInterval(polling);
+          view.close();
+          done(ok ? "true" : "false");
         };
-        const XPay = { handlers: {}, token: null };
-        window.XPayStationWidget = {
-          eventTypes: { STATUS_DONE: "done", STATUS_TROUBLED: "troubled", CLOSE: "close" },
-          init(options) {
-            XPay.token = String(options?.access_token || "");
-            XPay.handlers = {};
-          },
-          on(type, handler) {
-            (XPay.handlers[type] ||= []).push(handler);
-          },
-          open() {
-            const url = XPay.token;
-            const session = (url.match(/cs_[A-Za-z0-9_]+/) || [])[0];
-            const fire = (type) => (XPay.handlers[type] || []).forEach((handler) => handler({}, {}));
-            if (!session || !account.token) return fire("troubled");
-            let polling = null;
-            const finish = (type) => {
-              clearInterval(polling);
-              view.close();
-              fire(type);
-            };
-            const view = panel("Buy coins", "You pay on Stripe in a new tab. The coins arrive here once it's done.", [
-              ["Continue to payment", () => {
-                view.text("Waiting for your payment… Keep this tab open.");
-                clearInterval(polling);
-                const started = Date.now();
-                polling = setInterval(async () => {
-                  if (Date.now() - started > 30 * 60e3) return finish("troubled");
-                  try {
-                    const r = await nativeFetch(`${location.origin}/api/1v1/fn/coins/status?session=${session}`, { headers: { "auth-token": account.token } });
-                    const s = await r.json();
-                    if (s.done) finish("done");
-                    else if (s.expired) finish("troubled");
-                  } catch {}
-                }, 3000);
-              }, url],
-              ["Cancel", () => finish("close")],
-            ]);
-          },
-        };
-      })();
-    </script>
-    <base href="https://cdn.jsdelivr.net/gh/55gms/assets@2c05066a1a62b4eba0d75cfe3b821cb2aa17e90a/misc/nowgg/">
+        const view = panel("Buy coins", "You pay on Stripe in a new tab. The coins arrive here once it's done.", [
+          ["Continue to payment", () => {
+            view.text("Waiting for your payment… Keep this tab open.");
+            clearInterval(polling);
+            const started = Date.now();
+            polling = setInterval(async () => {
+              if (Date.now() - started > 30 * 60e3) return finish(false);
+              try {
+                const r = await nativeFetch(`${location.origin}/api/1v1/fn/coins/status?session=${id}`, {
+                  headers: { "auth-token": account.idToken || "", ...(session() ? { "X-GMS-Session": session() } : {}) },
+                });
+                const s = await r.json();
+                if (s.done) finish(true);
+                else if (s.expired) finish(false);
+              } catch {}
+            }, 3000);
+          }, url],
+          ["Cancel", () => finish(false)],
+        ]);
+      };
+    })();
+  </script>
+  <base href="https://cdn.jsdelivr.net/gh/55gms/assets@5e1aa7b35daaff12fd6b1e5246f8b9b606cc26fb/misc/1v1-446/" />
+  <title>1v1.LOL</title>
+  <link rel="icon" type="image/png" href="https://cdn.jsdelivr.net/gh/55gms/assets@2c05066a1a62b4eba0d75cfe3b821cb2aa17e90a/misc/nowgg/favicon.png?v2" />
+  <meta property="og:title" content="1v1.LOL" />
+  <meta property="og:type" content="website" />
+  <meta property="og:description" content="Discover 1v1, the online building simulator &amp; third person shooting game. Battle royale, build fight, box fight, zone wars and more game modes to enjoy!" />
+  <meta name="description" content="Discover 1v1, the online building simulator &amp; third person shooting game. Battle royale, build fight, box fight, zone wars and more game modes to enjoy!" />
+  <meta name="keywords" content="just,build,simulator,practice,free,online,battle,royale" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <style>
+    html, body { margin: 0; padding: 0; background: #000; overflow: hidden; height: 100vh; height: 100dvh; overscroll-behavior: none; }
+    #unity-canvas { display: block; width: 100%; height: 100vh; height: 100dvh; background: #000; }
+  </style>
+  <script>
+    // The functions the game's framework calls on its page (its jslib
+    // externs), written from the build itself (docs/1v1-backend.md).
+    (() => {
+      const account = window.GMS1v1;
+      // Messages the game's calls answer before createUnityInstance has
+      // resolved wait for it.
+      const queued = [];
+      const deliver = ([object, method, value]) => {
+        try {
+          if (value === undefined) window.unityInstance.SendMessage(object, method);
+          else window.unityInstance.SendMessage(object, method, value);
+        } catch (error) {
+          console.warn("[1v1]", object, method, error);
+        }
+      };
+      const send = (...message) => (window.unityInstance ? deliver(message) : queued.push(message));
+      window.addEventListener("gms-unity-ready", () => queued.splice(0).forEach(deliver));
 
-	<meta charset="utf-8" />
-	<title>1v1.LOL</title>
+      // Login. Every answer goes to FirebaseManager.OnGotWebResponse as
+      // { Result: 0 ok | 1 cancelled, Response }. Response is the game's
+      // token: a JWT for an account, "Not connected" for a guest.
+      const GUEST = "Not connected";
+      const loginAnswer = (result, response) => send("PersistantObjects", "OnGotWebResponse", JSON.stringify({ Result: result, Response: response }));
+      const current = () => account.ready.then(() => account.idToken || GUEST);
+      // On load the game asks whether someone is signed in.
+      window.checkIfConnected = () => current().then((token) => loginAnswer(0, token));
+      window.signInAnonymously = () => loginAnswer(0, GUEST);
+      window.signInSilently = () => current().then((token) => loginAnswer(0, token));
+      // The login button: the 55GMS account, or the 55GMS sign-in page.
+      window.signInWithGoogle = () =>
+        account.ready.then(async () => {
+          if (!account.idToken) await account.refresh?.();
+          if (account.idToken) return loginAnswer(0, account.idToken);
+          loginAnswer(1, "");
+          let here = "/";
+          try {
+            here = window.top.location.pathname + window.top.location.search;
+          } catch {}
+          const target = `${location.origin}/login?next=${encodeURIComponent(here)}`;
+          try {
+            window.top.location.href = target;
+          } catch {
+            location.href = target;
+          }
+        });
+      // Logging out in the game leaves the 55GMS account signed in; the game
+      // goes back to guest play until the login button is pressed.
+      window.signOut = () => setTimeout(() => loginAnswer(0, GUEST), 50);
+      window.returnIdToken = () => {
+        current().then((token) => loginAnswer(0, token));
+        return account.idToken || GUEST;
+      };
 
+      // Remote config: the game waits for one ActivateRemoteConfig after it
+      // has started Firebase (initializeFireBase), with every section as a
+      // string. Sent once: a second one breaks its loading.
+      let config = null;
+      let firebaseStarted = false;
+      let configSent = false;
+      fetch(`${location.origin}/api/1v1/config446`)
+        .then((response) => (response.ok ? response.json() : Promise.reject(response.status)))
+        .then((served) => {
+          config = {};
+          for (const [key, value] of Object.entries(served)) config[key] = typeof value === "string" ? value : JSON.stringify(value);
+        })
+        .catch((error) => {
+          console.warn("[1v1] remote config:", error);
+          config = {};
+        })
+        .finally(sendConfig);
+      function sendConfig() {
+        if (configSent || !config || !firebaseStarted || !window.unityInstance) return;
+        configSent = true;
+        setTimeout(() => send("PersistantObjects", "ActivateRemoteConfig", JSON.stringify(config)), 1000);
+      }
+      window.initializeFireBase = () => {
+        firebaseStarted = true;
+        sendConfig();
+      };
+      window.addEventListener("gms-unity-ready", sendConfig);
+      window.onUnityReady = () => {};
 
+      // Ads: AdsManager waits for each request to end, and 4.46 has no "no
+      // ad" answer, so every request ends whether or not 55GMS Ads filled it.
+      const bannersOn = () => {
+        try {
+          return typeof adChoices !== "function" || adChoices().banners;
+        } catch {
+          return true;
+        }
+      };
+      const ad = (method, value) => send("PersistantObjects", method, value);
+      // An ad that never settles must not hold the game: give up after a while.
+      const within = (promise, ms) => Promise.race([promise, new Promise((resolve) => setTimeout(resolve, ms))]);
+      window.initWebRVAd = () => setTimeout(() => ad("OnWebRVReady"), 30);
+      // Before a match: an interstitial, then OnWebInterstitialEnded, which
+      // releases the matchmaking the game held for it.
+      window.requestNewAd = async () => {
+        try {
+          if (window.GMSAds && bannersOn()) {
+            ad("OnWebInterstitialStarted");
+            await within(window.GMSAds.showInterstitial({ placement: "break" }), 45e3);
+          }
+        } catch {}
+        setTimeout(() => ad("OnWebInterstitialEnded", "false"), 50);
+      };
+      window.showInter = () => window.requestNewAd();
+      // Rewarded: Started, the ad, then Ended on every outcome (watched,
+      // closed, no fill, blocked); the reward is granted by 55GMS only with
+      // the 55GMS Ads grant, which goes with the game's next rewarded call.
+      window.showWebRVAd = async () => {
+        const t0 = Date.now();
+        setTimeout(() => ad("OnWebRVStarted"), 30);
+        try {
+          const result = await within(window.GMSAds?.showRewardedAd({ placement: "rv", rewardId: "1v1-rv" }), 120e3);
+          if (result?.rewardGranted && result.grant?.id) account.adGrant = result.grant;
+        } catch {}
+        setTimeout(() => {
+          ad("OnWebRVEnded");
+          setTimeout(() => ad("OnWebRVReady"), 50);
+        }, Math.max(0, 90 - (Date.now() - t0)));
+      };
+      window.showAds = () => {};
+      window.hideAds = () => {};
+      window.impl = { initalizeCpmStar() {}, injectAdsCss() {}, createAds() {} };
+      document.bannersLoaded = true;
 
-
-
-
-
-	<link rel="icon" type="image/png" href="favicon.png?v2" />
-	<meta property="og:title" content="1v1.LOL" />
-	<meta property="og:type" content="website" />
-	<meta property="og:description"
-		content="Discover 1v1, the online building simulator & third person shooting game. Battle royale, build fight, box fight, zone wars and more game modes to enjoy!" />
-	<link rel="stylesheet" href="css/style.css" />
-	<style>
-		/* A box whose 55GMS Ads slot went unfilled (ads.js hides it) or was
-		   never added shows nothing, not an empty dark square. */
-		.ads .ad:not(:has(> [data-55gms-ad]:not([style*="display: none"]))) {
-			visibility: hidden;
-		}
-	</style>
-	<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
-	<meta name="description"
-		content="Discover 1v1, the online building simulator & third person shooting game. Battle royale, build fight, box fight, zone wars and more game modes to enjoy!" />
-	<meta name="keywords" content="just,build,simulator,practice,free,online,battle,royale" />
-
-
-	<!-- ZONETAG - PLACE INTO HEAD SECTION OR RUN CODE AT STARTUP -->
-
-	<!-- MIDROLL/INTERSTITIAL VIDEO API -->
-
+      // Firestore listeners (party and friend notifications on the original
+      // backend) are not used here: friends go through Photon Chat.
+      let listeners = 0;
+      window.getFirestoreListener = (collection, documentId) => {
+        console.log("[1v1] firestore listener", collection, documentId);
+        return ++listeners;
+      };
+      window.detachFirestoreListener = () => {};
+      window.setCOPPAFlag = () => {};
+      window.updateFullscreen = () => {
+        const canvas = document.getElementById("unity-canvas");
+        if (document.fullscreenElement) document.exitFullscreen?.();
+        else canvas?.requestFullscreen?.();
+      };
+      window.lockedOccured = false;
+      window.alert = (message) => console.log(message);
+    })();
+  </script>
 </head>
-
 <body>
-    <div id="unity-cdn-loading" data-title="1v1.lol" role="status" aria-live="polite">LOADING...</div>
-	<!-- The menu's ad column (the game calls showAds/hideAds) holds 55GMS Ads.
-	     The upper slot is in the markup, so script.js loads the embed (or
-	     drops the slot when the visitor has banners off); the lower one is
-	     added by injectAdByWindowSize for the window's height. -->
-	<div class="ads">
-		<div class="ad-smallscreen">
-			<div class="ad ad-rectangle-bottom"></div>
-		</div>
-		<div class="ad ad-rectangle-upper" id="adRectangleUpper">
-			<div data-55gms-ad data-size="300x250"></div>
-		</div>
-		<div class="ad-largescreen">
-			<div class="ad ad-leaderboard-bottom"></div>
-		</div>
-	</div>
+  <canvas id="unity-canvas" tabindex="-1"></canvas>
+  <script>
+    (async () => {
+      const data = [
+        ["Build/WebGL.data.part1", 10000000], ["Build/WebGL.data.part2", 10000000], ["Build/WebGL.data.part3", 10000000],
+        ["Build/WebGL.data.part4", 10000000], ["Build/WebGL.data.part5", 10000000], ["Build/WebGL.data.part6", 10000000],
+        ["Build/WebGL.data.part7", 10000000], ["Build/WebGL.data.part8", 10000000], ["Build/WebGL.data.part9", 10000000],
+        ["Build/WebGL.data.part10", 10000000], ["Build/WebGL.data.part11", 10000000], ["Build/WebGL.data.part12", 10000000],
+        ["Build/WebGL.data.part13", 8452201],
+      ];
+      const wasm = [
+        ["Build/WebGL.wasm.part1", 10000000], ["Build/WebGL.wasm.part2", 10000000], ["Build/WebGL.wasm.part3", 10000000],
+        ["Build/WebGL.wasm.part4", 10000000], ["Build/WebGL.wasm.part5", 10000000], ["Build/WebGL.wasm.part6", 10000000],
+        ["Build/WebGL.wasm.part7", 2553153],
+      ];
+      const framework = [["Build/WebGL.framework.js", 480007]];
+      const loader = [["Build/WebGL.loader.js", 42645]];
+      // The Addressables bundle over the CDN's size limit, fetched when the game asks.
+      const skins = "StreamingAssets/aa/WebGL/skinpacks_assets_all_6670358e079b78e8167f7540cd8123f8.bundle";
+      GameParts.lazy({
+        [skins]: [1, 2, 3, 4, 5].map((n) => `${skins}.part${n}`),
+      });
+      GameLoader.prepare([...data, ...wasm, ...framework, ...loader]);
 
-	<!-- <div id="interAdsContainer" style="display: none;"></div> -->
-	<div id="gameContainer"></div>
-	<div id="loader">
-		<img class="logo" src="logo.png" />
-		<div class="spinner"></div>
-		<div class="progress">
-			<div class="full"></div>
-		</div>
-	</div>
+      const paths = (files) => files.map(([path]) => path);
+      const [dataUrl, codeUrl, frameworkUrl, loaderUrl] = await Promise.all([
+        GameLoader.merge(paths(data)),
+        GameLoader.merge(paths(wasm), "application/wasm"),
+        GameLoader.merge(paths(framework), "application/javascript"),
+        GameLoader.merge(paths(loader), "application/javascript"),
+      ]);
+      await GameLoader.script(loaderUrl);
 
-
-
-
-	<!-- Firebase App (the core Firebase SDK) is always required and must be listed first -->
-
-
-	<!-- Add Firebase products that you want to use -->
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-    <template id="unity-game-scripts">
-<script src="lib/jquery.min.js"></script>
-<script src="js/IronSourceRV.js"></script>
-<script src="js/mobileRedirect.js"></script>
-<script src="js/fullscreen.js"></script>
-<script>
-		var gameLoaded = false;
-		window.addEventListener("beforeunload", function (e) {
-			if (adsVisible || !gameLoaded || !lockedOccured) return null;
-			var confirmationMessage = "Are you sure you want to leave? ";
-			(e || window.event).returnValue = confirmationMessage; //Gecko + IE
-			return confirmationMessage; //Gecko + Webkit, Safari, Chrome etc.
-		});
-		window.alert = function (e) {
-			console.log(e);
-		};
-	</script>
-<script type="text/javascript" src="js/sdkloader/ima3.js"></script>
-<script>
-		Object.defineProperty(window.performance.__proto__, "measures", Object.getOwnPropertyDescriptor(window.performance.__proto__, "now")),
-			delete window.performance.__proto__.now,
-			(window.performance.__proto__.now = {}),
-			Object.defineProperty(window.performance.__proto__, "now", {
-				get: function () {
-					return this.measures;
-				},
-			}),
-			Object.defineProperty(window.performance.__proto__, "now", {
-				set: function () {
-					Object.defineProperty(window.performance.__proto__, "now", {
-						get: function () {
-							return function () {
-								return this.measures() / 2;
-							};
-						},
-					});
-				},
-			});
-	</script>
-<script id="unity-loader" src="UnityLoader.js"></script>
-<script>
-		// var gameJsonUrl = ;
-		var hostname = window.location.hostname;
-		if (hostname.indexOf("dev1v1") >= 0 || hostname.indexOf("dev.1v1") >= 0 || hostname.indexOf("test1v1") >= 0 || hostname.indexOf("test.1v1") >= 0) {
-			let urlParams = new URLSearchParams(window.location.search);
-			let queryParam = urlParams.get("version");
-
-			if (queryParam !== undefined && queryParam !== null) {
-				gameJsonUrl = gameJsonUrl.replace(/[0-9][0-9]+/i, queryParam);
-			}
-		}
-		// var gameInstance = UnityLoader.instantiate("gameContainer", gameJsonUrl, { onProgress: UnityProgress });
-		var gameInstance = UnityLoader.instantiate("gameContainer", "Build/WebGL.json", { onProgress: UnityProgress });
-
-		window.unityInstance = gameInstance;
-		var lockedOccured = false;
-
-		function UnityProgress(gameInstance, progress) {
-			if (!gameInstance.Module) {
-				return;
-			}
-			const loader = document.querySelector("#loader");
-			if (!gameInstance.progress) {
-				const progress = document.querySelector("#loader .progress");
-				progress.style.display = "block";
-				gameInstance.progress = progress.querySelector(".full");
-				loader.querySelector(".spinner").style.display = "none";
-			}
-			gameInstance.progress.style.transform = `scaleX(${progress})`;
-			if (progress === 1 && !gameInstance.removeTimeout) {
-				loader.style.display = "none";
-				gameLoaded = true;
-			}
-		}
-
-		document.onkeydown = function (e) {
-			if (e.altKey || e.ctrlKey || e.key == "F1" || e.key == "F2" || e.key == "F3" || e.key == "F4") {
-				e.preventDefault();
-			}
-		};
-
-		document.onmouseup = function (e) {
-			e.preventDefault();
-		};
-
-		document.addEventListener("pointerlockchange", lockChangeAlert, false);
-		document.addEventListener("mozpointerlockchange", lockChangeAlert, false);
-
-		function lockChangeAlert() {
-			if (!lockedOccured && document.pointerLockElement) lockedOccured = true;
-			if (!document.pointerLockElement && lockedOccured) {
-				lockedOccured = false;
-				gameInstance.SendMessage("Pause Menu", "OnCursorUnlocked");
-			}
-		}
-
-		window.addEventListener("resize", injectAdByWindowSize);
-
-		// 55GMS Ads: a 300x250 under the upper one on short windows, a 300x600
-		// on tall ones. Nothing when the visitor has banners off (script.js).
-		function bannersOn() {
-			try {
-				return typeof adChoices !== "function" || adChoices().banners;
-			} catch (e) {
-				return true;
-			}
-		}
-
-		function addSlot(el, id, size) {
-			if (!bannersOn() || document.getElementById(id) != null) return;
-			el.id = id;
-			var slot = document.createElement("div");
-			slot.setAttribute("data-55gms-ad", "");
-			slot.setAttribute("data-size", size);
-			el.appendChild(slot);
-		}
-
-		function injectAdByWindowSize() {
-			// Inject small ad if screen is small, or large ad if screen is large
-			if (window.innerHeight < 900) {
-				addSlot(document.getElementsByClassName("ad-rectangle-bottom")[0], "adRectangleBottom", "300x250");
-			} else {
-				addSlot(document.getElementsByClassName("ad-leaderboard-bottom")[0], "adLeaderboardBottom", "300x600");
-			}
-		}
-
-		injectAdByWindowSize();
-
-		var refreshNextTime = true;
-
-		function showAds() {
-			// Banners off: leave the column empty rather than show bare boxes.
-			if (!bannersOn()) return;
-			document.getElementsByClassName("ad-rectangle-bottom")[0].style.display = "block";
-			document.getElementsByClassName("ad-leaderboard-bottom")[0].style.display = "block";
-			document.getElementById("adRectangleUpper").style.display = "block";
-
-			if (typeof counter === "undefined") {
-				startCounter();
-				resumeCounter();
-			} else {
-				resumeCounter();
-				refresh();
-			}
-		}
-
-		function hideAds() {
-			document.getElementsByClassName("ad-rectangle-bottom")[0].style.display = "none";
-			document.getElementsByClassName("ad-leaderboard-bottom")[0].style.display = "none";
-			document.getElementById("adRectangleUpper").style.display = "none";
-
-			pauseCounter();
-		}
-
-		// hide ads
-		hideAds();
-
-		// 55GMS Ads keep their slots' ads; nothing to refresh.
-		function refresh() {}
-
-		window.onfocus = function () {
-			//console.log("onfocus");
-			resumeCounter();
-			refresh();
-		};
-
-		window.onblur = function () {
-			//console.log("onblur");
-			pauseCounter();
-		};
-
-		var timeSinceRefresh = 0;
-		var timeAdsVisible = 0;
-		var counter;
-		var adsVisible = false;
-
-		function startCounter() {
-			timeSinceRefresh++;
-			if (adsVisible) timeAdsVisible++;
-
-			counter = setTimeout(function () {
-				startCounter();
-			}, 1000);
-		}
-
-		function resumeCounter() {
-			adsVisible = true;
-		}
-
-		function pauseCounter() {
-			adsVisible = false;
-		}
-	</script>
-<script src="firebase/firebase-app.js"></script>
-<script src="firebase/firebase-analytics.js"></script>
-<script src="firebase/firebase-auth.js"></script>
-<script src="firebase/firebase-firestore.js"></script>
-<script src="firebase/firebase-remote-config.js"></script>
-<script src="js/firebase.js?v=147"></script>
-<script src="js/login.js?v=147"></script>
-<script src="js/firebase-config.js?v=147"></script>
-<script>
-		var hostname = window.location.hostname;
-		if (hostname.indexOf("dev1v1") >= 0 || hostname.indexOf("dev.1v1") >= 0 || hostname.indexOf("test1v1") >= 0 || hostname.indexOf("test.1v1") >= 0 || hostname.indexOf("localhost") >= 0) {
-			initializeFireBaseDev();
-		} else {
-			initializeFireBase();
-		}
-
-		// Firebase Remote Config refuses every domain but 1v1.lol, and
-		// sendConfig() waits for it forever, which left the game with only the
-		// practice modes. 55GMS serves the config (modes, shop, LOL Pass);
-		// sendConfig() waits while conf is undefined, so the game gets it.
-		// Without the server (accounts off), the defaults from
-		// js/firebase-config.js are used.
-		function defaultConf() {
-			const defaults = {};
-			setDefaultValues(defaults);
-			const out = {};
-			for (const [key, value] of Object.entries(defaults.defaultConfig)) out[key] = String(value);
-			// This build reads SettingsV6 (the defaults are from an older one) and
-			// a few sections the older settings lack.
-			const settings = JSON.parse(out.SettingsV5);
-			for (const section of ["emotes_data", "bp_boost_data", "rv_settings", "main_menu_settings"]) {
-				if (!(section in settings)) settings[section] = {};
-			}
-			out.SettingsV6 = JSON.stringify(settings);
-			return out;
-		}
-		conf = undefined;
-		fetch(`${location.origin}/api/1v1/config`)
-			.then((response) => (response.ok ? response.json() : Promise.reject(response.status)))
-			.then((served) => {
-				const out = {};
-				for (const [key, value] of Object.entries(served)) out[key] = typeof value === "string" ? value : JSON.stringify(value);
-				conf = out;
-			})
-			.catch(() => {
-				try {
-					conf = defaultConf();
-				} catch (e) {
-					console.warn("remote config defaults:", e);
-					initRemoteConfig();
-				}
-			});
-
-		// The game's login is Firebase (js/login.js); a 55GMS account takes its
-		// place. "anonymous" stays the guest login the game starts with. Any
-		// other provider is the menu's login button: signed in to 55GMS, the
-		// game gets the 55GMS game token and handle; signed out, the player is
-		// sent to sign in and comes back here after.
-		(() => {
-			const account = window.GMS1v1;
-			function signInPage() {
-				let here = "/";
-				try {
-					here = window.top.location.pathname + window.top.location.search;
-				} catch {}
-				// Absolute: this page's <base> is the game's CDN folder.
-				const target = `${location.origin}/login?next=${encodeURIComponent(here)}`;
-				try {
-					window.top.location.href = target;
-				} catch {
-					location.href = target;
-				}
-			}
-			window.firebaseLogin = (provider, ok, err) => {
-				if (provider === "anonymous") return ok({ token: "", displayName: "guest" });
-				account.ready.then(() => {
-					if (account.token) ok({ token: account.token, displayName: account.handle });
-					else {
-						err?.("Sign in to 55GMS");
-						signInPage();
-					}
-				});
-			};
-			window.retrieveIdToken = (ok, err) => {
-				account.ready.then(() => {
-					if (account.token) ok({ token: account.token, displayName: account.handle });
-					else err?.("User is null");
-				});
-			};
-			window.getCurrentUserDisplayName = () => account.handle || "";
-			// Logging out in the game leaves the 55GMS account signed in.
-			window.firebaseLogout = () => {};
-
-			// The game's interstitials (CPMStar's, from js/cpmstar.js) are
-			// 55GMS Ads' fullscreen video; the game waits for OnWebCallback.
-			window.requestNewAd = async () => {
-				const instance = window.gameInstance || window.unityInstance;
-				try {
-					if (window.GMSAds && bannersOn()) await window.GMSAds.showInterstitial({ placement: "break" });
-				} catch {}
-				try {
-					instance?.SendMessage("MainMenuManagers", "OnWebCallback");
-				} catch (error) {
-					console.log(error);
-				}
-			};
-
-			// Rewarded ads (js/IronSourceRV.js loads IronSource's) go through
-			// 55GMS Ads, whose grant 55GMS checks before counting the watch.
-			window.InitRV = () => {
-				const instance = window.gameInstance || window.unityInstance;
-				if (window.GMSAds) instance?.SendMessage("MainMenuManagers", "RvReady");
-			};
-			window.showRV = async () => {
-				const instance = window.gameInstance || window.unityInstance;
-				let granted = false;
-				try {
-					const result = await window.GMSAds.showRewardedAd({ placement: "rv", rewardId: "1v1-rv" });
-					if (result.rewardGranted && result.grant?.id) {
-						account.adGrant = result.grant;
-						granted = true;
-					}
-				} catch {}
-				instance?.SendMessage("MainMenuManagers", "RvWatchComplete", granted ? "true" : "false");
-			};
-		})();
-	</script>
-<script src="js/windowResize.js"></script>
-<script src="js/adblockManager.js"></script>
-<script src="js/macUserAgent.js"></script>
-<script src="js/visibilityChangeListener.js"></script>
-<script>
-		function onUnityReady() {
-			checkAdBlock();
-			sendConfig();
-		}
-
-		fixMacUserAgent();
-	</script>
-    </template>
+      const canvas = document.getElementById("unity-canvas");
+      window.unityInstance = await createUnityInstance(canvas, {
+        arguments: [],
+        dataUrl,
+        codeUrl,
+        frameworkUrl,
+        streamingAssetsUrl: new URL("StreamingAssets", document.baseURI).href,
+        companyName: "JustPlay.LOL",
+        productName: "1v1.LOL",
+        productVersion: "4.46",
+        showBanner(message, type) {
+          type === "error" ? GameLoader.fail(new Error(message)) : console.warn(message);
+        },
+      });
+      window.dispatchEvent(new Event("gms-unity-ready"));
+      GameLoader.finish();
+      canvas.focus();
+    })().catch(GameLoader.fail);
+  </script>
 </body>
-
 </html>
