@@ -231,14 +231,15 @@ try {
       app.use("/api", admin.default);
     }
     if (features.onev1) {
-      const [{ createOneV1Router }, game, coins] = await Promise.all([
+      const [{ createOneV1Router }, game, game446, coins] = await Promise.all([
         import("./routes/onev1.js"),
         import("./services/onev1.js"),
+        import("./services/onev1Game446.js"),
         import("./services/onev1Coins.js"),
       ]);
       app.use(
         "/api",
-        createOneV1Router({ game, coins, billing: features.billing }),
+        createOneV1Router({ game, game446, coins, billing: features.billing }),
       );
     }
     if (features.digdig) {

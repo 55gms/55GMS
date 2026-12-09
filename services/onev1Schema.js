@@ -56,6 +56,16 @@ export const ONEV1_SCHEMA = [
      created_at TIMESTAMPTZ NOT NULL DEFAULT now()
    )`,
   `CREATE INDEX IF NOT EXISTS onev1_matches_created_at ON onev1_matches (created_at)`,
+  // 4.46 daily challenges: progress per account, period (UTC day) and
+  // challenge; claimed_at is set once, when its reward is paid.
+  `CREATE TABLE IF NOT EXISTS onev1_challenges (
+     uuid VARCHAR(255) NOT NULL REFERENCES users(uuid) ON DELETE CASCADE,
+     period VARCHAR(16) NOT NULL,
+     challenge_id VARCHAR(128) NOT NULL,
+     progress INTEGER NOT NULL DEFAULT 0,
+     claimed_at TIMESTAMPTZ,
+     PRIMARY KEY (uuid, period, challenge_id)
+   )`,
 ];
 
 export async function ensureOneV1Schema(sequelize) {

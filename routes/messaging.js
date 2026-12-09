@@ -3,6 +3,12 @@ import { Op, QueryTypes } from "sequelize";
 import DOMPurify from "isomorphic-dompurify";
 import userCache from "../utils/userCache.js";
 import blockingCache from "../utils/blockingCache.js";
+import {
+  removeFriendship,
+  requestFriendship,
+  respondToFriendRequest,
+  withFriendPairLock,
+} from "../services/friendships.js";
 import { trimChatMessages } from "../services/messageRetention.js";
 import accounts from "../services/accounts.js";
 import { noteSeen } from "../utils/lastSeen.js";
@@ -611,32 +617,21 @@ router.post(
         return res.status(400).json({ error: "Cannot add yourself as friend" });
       }
 
-      // Check if friendship already exists
-      const existingFriendship = await Friend.findOne({
-        where: {
-          [Op.or]: [
-            { requesterUuid: req.userUuid, addresseeUuid: otherUserUuid },
-            { requesterUuid: otherUserUuid, addresseeUuid: req.userUuid },
-          ],
-        },
-      });
-
-      if (existingFriendship) {
-        if (existingFriendship.status === "accepted") {
+      switch (await requestFriendship(req.userUuid, otherUserUuid)) {
+        case "already-friends":
           return res.status(400).json({ error: "Already friends" });
-        } else if (existingFriendship.status === "pending") {
+        case "already-sent":
           return res.status(400).json({ error: "Friend request already sent" });
-        }
+        case "unavailable":
+          return res.status(400).json({ error: "Friend request unavailable" });
+        case "accepted":
+          return res.json({
+            message: "Friend request accepted",
+            accepted: true,
+          });
+        case "sent":
+          return res.status(201).json({ message: "Friend request sent" });
       }
-
-      // Create friend request
-      await Friend.create({
-        requesterUuid: req.userUuid,
-        addresseeUuid: otherUserUuid,
-        status: "pending",
-      });
-
-      res.status(201).json({ message: "Friend request sent" });
     } catch (error) {
       console.error("Error sending friend request:", error);
       res.status(500).json({ error: "Internal server error" });
@@ -658,27 +653,19 @@ router.put(
         return res.status(400).json({ error: "Invalid action" });
       }
 
-      const friendship = await Friend.findOne({
-        where: {
-          id: friendId,
-          addresseeUuid: req.userUuid,
-          status: "pending",
-        },
-      });
-
-      if (!friendship) {
+      const requesterUuid = await respondToFriendRequest(
+        req.userUuid,
+        friendId,
+        action,
+      );
+      if (!requesterUuid) {
         return res.status(404).json({ error: "Friend request not found" });
       }
 
       if (action === "accept") {
-        friendship.status = "accepted";
-        await friendship.save();
-
         let friendUsername = "Unknown User";
         try {
-          const userResponse = await getUsernameByUuid(
-            friendship.requesterUuid,
-          );
+          const userResponse = await getUsernameByUuid(requesterUuid);
           friendUsername = userResponse.username;
         } catch (error) {
           console.error("Error fetching friend username:", error);
@@ -689,7 +676,6 @@ router.put(
           friendUsername: friendUsername,
         });
       } else {
-        await friendship.destroy();
         res.json({ message: "Friend request rejected" });
       }
     } catch (error) {
@@ -751,45 +737,40 @@ router.post("/friends/block", authenticateUser, async (req, res) => {
       return res.status(400).json({ error: "Cannot block yourself" });
     }
 
-    // Check if there's an existing friendship
-    let friendship = await Friend.findOne({
-      where: {
-        [Op.or]: [
-          { requesterUuid: req.userUuid, addresseeUuid: otherUserUuid },
-          { requesterUuid: otherUserUuid, addresseeUuid: req.userUuid },
-        ],
+    const alreadyBlocked = await withFriendPairLock(
+      req.userUuid,
+      otherUserUuid,
+      async (transaction) => {
+        const friendship = await Friend.findOne({
+          where: {
+            [Op.or]: [
+              { requesterUuid: req.userUuid, addresseeUuid: otherUserUuid },
+              { requesterUuid: otherUserUuid, addresseeUuid: req.userUuid },
+            ],
+          },
+          transaction,
+        });
+
+        if (friendship?.requesterUuid === req.userUuid) {
+          if (friendship.status === "blocked") return true;
+          await friendship.update({ status: "blocked" }, { transaction });
+          return false;
+        }
+
+        await friendship?.destroy({ transaction });
+        await Friend.create(
+          {
+            requesterUuid: req.userUuid,
+            addresseeUuid: otherUserUuid,
+            status: "blocked",
+          },
+          { transaction },
+        );
+        return false;
       },
-    });
-
-    if (friendship) {
-      // If already blocked, just return success
-      if (
-        friendship.status === "blocked" &&
-        friendship.requesterUuid === req.userUuid
-      ) {
-        return res.status(200).json({ message: "User already blocked" });
-      }
-
-      // If there's an existing friendship, update it to blocked
-      // Only the requester can block
-      if (friendship.requesterUuid !== req.userUuid) {
-        // If current user is not the requester, delete the existing friendship
-        // and create a new one where current user is the requester
-        await friendship.destroy();
-        friendship = null;
-      } else {
-        friendship.status = "blocked";
-        await friendship.save();
-      }
-    }
-
-    // If no friendship exists or was deleted, create a new one
-    if (!friendship) {
-      await Friend.create({
-        requesterUuid: req.userUuid,
-        addresseeUuid: otherUserUuid,
-        status: "blocked",
-      });
+    );
+    if (alreadyBlocked) {
+      return res.status(200).json({ message: "User already blocked" });
     }
 
     // Invalidate the blocking cache for these users
@@ -927,28 +908,8 @@ router.get("/friends/requests", authenticateUser, async (req, res) => {
 
 // Helper functions
 
-// Deletes the accepted friendship between two users, whichever of them sent
-// the original request. Pending requests and blocks are left alone.
-export async function removeFriendship(
-  userUuid,
-  otherUserUuid,
-  FriendModel = Friend,
-) {
-  const friendship = await FriendModel.findOne({
-    where: {
-      status: "accepted",
-      [Op.or]: [
-        { requesterUuid: userUuid, addresseeUuid: otherUserUuid },
-        { requesterUuid: otherUserUuid, addresseeUuid: userUuid },
-      ],
-    },
-  });
-
-  if (!friendship) return false;
-
-  await friendship.destroy();
-  return true;
-}
+// Kept here for its existing importers.
+export { removeFriendship };
 
 function dedupe(values) {
   return [...new Set(values.filter(Boolean))];

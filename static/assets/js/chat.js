@@ -1847,6 +1847,10 @@ async function sendFriendRequest() {
     if (response.ok) {
       document.getElementById("friendUsername").value = "";
       showToast(data.message || "Friend request sent", "success");
+      if (data.accepted) {
+        await Promise.all([loadFriends(), loadFriendRequests()]);
+        renderChatMenuOptions();
+      }
     } else {
       throw new Error(data.error);
     }
@@ -2509,6 +2513,10 @@ async function handleAddFriend() {
 
     if (response.ok) {
       showToast(data.message || "Friend request sent", "success");
+      if (data.accepted) {
+        await Promise.all([loadFriends(), loadFriendRequests()]);
+        renderChatMenuOptions();
+      }
     } else {
       throw new Error(data.error);
     }

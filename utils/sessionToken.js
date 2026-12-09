@@ -115,11 +115,19 @@ export function renewSessionCookie(req, res, now = Date.now()) {
 // that account's cloud save notifications over Socket.IO, whose handshake
 // does not carry the /api session cookie. Null while ADMIN_TOKEN_SECRET is
 // unset.
-export function createScopedToken(uuid, scope, ttlMs, now = Date.now()) {
+// claims: extra fields for a client that reads the payload (1v1.lol 4.46
+// reads its login token as a JWT); they cannot replace uuid, scope or exp.
+export function createScopedToken(
+  uuid,
+  scope,
+  ttlMs,
+  now = Date.now(),
+  claims = {},
+) {
   const secret = process.env.ADMIN_TOKEN_SECRET;
   if (!secret) return null;
   const payload = Buffer.from(
-    JSON.stringify({ uuid, scope, exp: now + ttlMs }),
+    JSON.stringify({ ...claims, uuid, scope, exp: now + ttlMs }),
   ).toString("base64url");
   return `${payload}.${sign(payload, `${scope}:${secret}`)}`;
 }
