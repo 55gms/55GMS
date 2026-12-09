@@ -16,9 +16,9 @@ const DAY_MS = 24 * 60 * 60 * 1000;
 
 // What a decided match adds to each challenge type, from the referee's
 // result: the match itself, its outcome and kills, and the counters the
-// referee reports (capped per match).
+// referee reports (capped per match). Hits carry no damage, so DealDamage
+// is not offered.
 export const COUNTER_CAPS = {
-  DealDamage: 100000,
   Build: 5000,
   SpendSecondsInMatch: 3600,
 };
@@ -30,17 +30,17 @@ const POOLS = [
     { Type: "PlayMatch", PointsToComplete: 2 },
     { Type: "DefeatEnemies", PointsToComplete: 3 },
     { Type: "Build", PointsToComplete: 50 },
-    { Type: "DealDamage", PointsToComplete: 300 },
+    { Type: "SpendSecondsInMatch", PointsToComplete: 300 },
   ],
   [
     { Type: "PlayMatch", PointsToComplete: 5 },
     { Type: "DefeatEnemies", PointsToComplete: 8 },
+    { Type: "Build", PointsToComplete: 150 },
     { Type: "WinGame", PointsToComplete: 2 },
-    { Type: "DealDamage", PointsToComplete: 1000 },
   ],
   [
-    { Type: "WinGame", PointsToComplete: 5 },
     { Type: "DefeatEnemies", PointsToComplete: 15 },
+    { Type: "WinGame", PointsToComplete: 5 },
     { Type: "Build", PointsToComplete: 400 },
     { Type: "SpendSecondsInMatch", PointsToComplete: 900 },
   ],

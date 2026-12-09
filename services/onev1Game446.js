@@ -197,12 +197,11 @@ export async function loginReply446(uuid) {
     const profile = await lockProfile(uuid, transaction);
     const premium = Boolean(account.premium);
     await grantReachedRewards(uuid, premium, transaction);
-    const [coins, items, pass, challenges] = await Promise.all([
-      coinBalance(uuid, transaction),
-      ownedItems(uuid, transaction),
-      passRow446(uuid, transaction),
-      challengesReply(uuid, Date.now(), transaction),
-    ]);
+    // One connection, so one query at a time.
+    const coins = await coinBalance(uuid, transaction);
+    const items = await ownedItems(uuid, transaction);
+    const pass = await passRow446(uuid, transaction);
+    const challenges = await challengesReply(uuid, Date.now(), transaction);
     const equipped = profile.equipped || {};
     const elo = ratingOf(profile, COMPETITIVE_1V1);
     const placements = passPlacements(pass, premium);
