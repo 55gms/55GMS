@@ -5,7 +5,7 @@
 //
 // Serves this repo's static/ (so /misc/1v1-446/ is the hidden page) and
 // answers the page's /api/1v1/* calls: /token with a fake account (with
-// --signed-in), /config from STUB_CONFIG (a JSON file, default {}), /psf/*
+// --signed-in), /config from services/onev1Rc446.js (or STUB_CONFIG, a JSON file), /psf/*
 // with services/onev1Psf.js and /fn/* from REPLIES below, else {}. Every call
 // and its reply is appended to stub-log.jsonl. The game's files come from
 // the assets repo's CDN; point a browser's requests for
@@ -16,6 +16,7 @@ import express from "express";
 import { appendFileSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { psfAnswer } from "../services/onev1Psf.js";
+import { remoteConfig446 } from "../services/onev1Rc446.js";
 
 const args = process.argv.slice(2);
 const port = Number(args[args.indexOf("--port") + 1]) || 8446;
@@ -30,7 +31,11 @@ const idToken = `${b64({ alg: "HS256", typ: "JWT" })}.${token}`;
 
 // Replies by path; a function gets (params, req). Filled in as the game's
 // screens are worked through.
-const REPLIES = {};
+const REPLIES = {
+  "player/getRegionInfo": { Country: "US", Region: "us", IsBlocked: false, HasAgeGate: false, AgeGateLimit: 13 },
+  "player/guestLogin": { PsfToken: "" },
+  "challenges/getChallengesData": { DailyChallenges: {}, SeasonalChallenges: {}, SeasonalDropDays: [] },
+};
 
 function log(entry) {
   appendFileSync(LOG, `${JSON.stringify({ t: new Date().toISOString(), ...entry })}\n`);
@@ -47,7 +52,7 @@ app.post("/api/1v1/token", (req, res) => {
 });
 app.get("/api/1v1/config", (req, res) => {
   const file = process.env.STUB_CONFIG;
-  res.json(file ? JSON.parse(readFileSync(file, "utf8")) : {});
+  res.json(file ? JSON.parse(readFileSync(file, "utf8")) : remoteConfig446());
 });
 app.all("/api/1v1/psf/*", (req, res) => {
   const reply = psfAnswer(req.params[0]);
@@ -56,7 +61,8 @@ app.all("/api/1v1/psf/*", (req, res) => {
   res.json(reply);
 });
 app.all("/api/1v1/fn/*", (req, res) => {
-  const path = req.params[0];
+  // 4.46 names its functions v446_<group>/<call>.
+  const path = req.params[0].replace(/^v446_/, "");
   const params = { ...req.query, ...(typeof req.body === "object" ? req.body : {}) };
   const entry = REPLIES[path];
   const reply = typeof entry === "function" ? entry(params, req) : (entry ?? {});

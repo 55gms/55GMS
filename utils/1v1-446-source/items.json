@@ -1,0 +1,3318 @@
+[
+ {
+  "id": "lol.1v1.lootbox.RLB1",
+  "kind": "lootbox"
+ },
+ {
+  "id": "lol.1v1.lootbox.RLB2",
+  "kind": "lootbox"
+ },
+ {
+  "id": "lol.1v1.lootbox.RLB3",
+  "kind": "lootbox"
+ },
+ {
+  "id": "lol.1v1.lootbox.RLB4",
+  "kind": "lootbox"
+ },
+ {
+  "id": "lol.1v1.lootbox.GS1",
+  "kind": "lootbox"
+ },
+ {
+  "id": "lol.1v1.lootbox.GS2",
+  "kind": "lootbox"
+ },
+ {
+  "id": "lol.1v1.lootbox.GS3",
+  "kind": "lootbox"
+ },
+ {
+  "id": "lol.1v1.lootbox.GS5",
+  "kind": "lootbox"
+ },
+ {
+  "id": "lol.1v1.lootbox.DS",
+  "kind": "lootbox"
+ },
+ {
+  "id": "lol.1v1.weapons.melee.defaultpickaxe",
+  "kind": "weapon",
+  "name": "Pickaxe"
+ },
+ {
+  "id": "lol.1v1.weapons.melee.defaultpickaxe_loadout",
+  "kind": "weapon",
+  "name": "Pickaxe"
+ },
+ {
+  "id": "lol.1v1.weapons.9mmpistol",
+  "kind": "weapon",
+  "name": "9mm Pistol"
+ },
+ {
+  "id": "lol.1v1.weapons.9mmpistol_br_1",
+  "kind": "weapon",
+  "name": "9mm Pistol"
+ },
+ {
+  "id": "lol.1v1.weapons.9mmpistol_br_2",
+  "kind": "weapon",
+  "name": "9mm Pistol"
+ },
+ {
+  "id": "lol.1v1.weapons.9mmpistol_br_3",
+  "kind": "weapon",
+  "name": "9mm Pistol"
+ },
+ {
+  "id": "lol.1v1.weapons.9mmpistol_br_4",
+  "kind": "weapon",
+  "name": "9mm Pistol"
+ },
+ {
+  "id": "lol.1v1.weapons.9mmpistol_br_5",
+  "kind": "weapon",
+  "name": "9mm Pistol"
+ },
+ {
+  "id": "lol.1v1.weapons.autopistol",
+  "kind": "weapon",
+  "name": "Auto Pistol"
+ },
+ {
+  "id": "lol.1v1.weapons.autopistol_br_1",
+  "kind": "weapon",
+  "name": "Auto Pistol"
+ },
+ {
+  "id": "lol.1v1.weapons.autopistol_br_2",
+  "kind": "weapon",
+  "name": "Auto Pistol"
+ },
+ {
+  "id": "lol.1v1.weapons.autopistol_br_3",
+  "kind": "weapon",
+  "name": "Auto Pistol"
+ },
+ {
+  "id": "lol.1v1.weapons.autopistol_br_4",
+  "kind": "weapon",
+  "name": "Auto Pistol"
+ },
+ {
+  "id": "lol.1v1.weapons.autopistol_br_5",
+  "kind": "weapon",
+  "name": "Auto Pistol"
+ },
+ {
+  "id": "lol.1v1.weapons.deagle",
+  "kind": "weapon",
+  "name": "Desert Eagle"
+ },
+ {
+  "id": "lol.1v1.weapons.revolver_br_1",
+  "kind": "weapon",
+  "name": "Desert Eagle"
+ },
+ {
+  "id": "lol.1v1.weapons.revolver_br_2",
+  "kind": "weapon",
+  "name": "Desert Eagle"
+ },
+ {
+  "id": "lol.1v1.weapons.revolver_br_3",
+  "kind": "weapon",
+  "name": "Desert Eagle"
+ },
+ {
+  "id": "lol.1v1.weapons.revolver_br_4",
+  "kind": "weapon",
+  "name": "Desert Eagle"
+ },
+ {
+  "id": "lol.1v1.weapons.revolver_br_5",
+  "kind": "weapon",
+  "name": "Desert Eagle"
+ },
+ {
+  "id": "lol.1v1.weapons.ar.default",
+  "kind": "weapon",
+  "name": "Assault Rifle"
+ },
+ {
+  "id": "lol.1v1.weapons.ar.default.tutorial",
+  "kind": "weapon",
+  "name": "Assault Rifle"
+ },
+ {
+  "id": "lol.1v1.weapons.burstar",
+  "kind": "weapon",
+  "name": "Burst AR"
+ },
+ {
+  "id": "lol.1v1.weapons.burstar_br_1",
+  "kind": "weapon",
+  "name": "Burst AR"
+ },
+ {
+  "id": "lol.1v1.weapons.burstar_br_2",
+  "kind": "weapon",
+  "name": "Burst AR"
+ },
+ {
+  "id": "lol.1v1.weapons.burstar_br_3",
+  "kind": "weapon",
+  "name": "Burst AR"
+ },
+ {
+  "id": "lol.1v1.weapons.burstar_br_4",
+  "kind": "weapon",
+  "name": "Burst AR"
+ },
+ {
+  "id": "lol.1v1.weapons.burstar_br_5",
+  "kind": "weapon",
+  "name": "Burst AR"
+ },
+ {
+  "id": "lol.1v1.weapons.scar",
+  "kind": "weapon",
+  "name": "SCAR"
+ },
+ {
+  "id": "lol.1v1.weapons.flamethrower",
+  "kind": "weapon",
+  "name": "Flamethrower"
+ },
+ {
+  "id": "lol.1v1.weapons.ak_br_1",
+  "kind": "weapon",
+  "name": "SCAR"
+ },
+ {
+  "id": "lol.1v1.weapons.ak_br_2",
+  "kind": "weapon",
+  "name": "SCAR"
+ },
+ {
+  "id": "lol.1v1.weapons.ak_br_3",
+  "kind": "weapon",
+  "name": "SCAR"
+ },
+ {
+  "id": "lol.1v1.weapons.ak_br_4",
+  "kind": "weapon",
+  "name": "SCAR"
+ },
+ {
+  "id": "lol.1v1.weapons.ak_br_5",
+  "kind": "weapon",
+  "name": "SCAR"
+ },
+ {
+  "id": "lol.1v1.weapons.spec_ops_ar",
+  "kind": "weapon",
+  "name": "Spec Ops AR"
+ },
+ {
+  "id": "lol.1v1.weapons.microsmg",
+  "kind": "weapon",
+  "name": "Micro SMG"
+ },
+ {
+  "id": "lol.1v1.weapons.microsmg_br_1",
+  "kind": "weapon",
+  "name": "Micro SMG"
+ },
+ {
+  "id": "lol.1v1.weapons.microsmg_br_2",
+  "kind": "weapon",
+  "name": "Micro SMG"
+ },
+ {
+  "id": "lol.1v1.weapons.microsmg_br_3",
+  "kind": "weapon",
+  "name": "Micro SMG"
+ },
+ {
+  "id": "lol.1v1.weapons.microsmg_br_4",
+  "kind": "weapon",
+  "name": "Micro SMG"
+ },
+ {
+  "id": "lol.1v1.weapons.microsmg_br_5",
+  "kind": "weapon",
+  "name": "Micro SMG"
+ },
+ {
+  "id": "lol.1v1.weapons.predator",
+  "kind": "weapon",
+  "name": "The Predator"
+ },
+ {
+  "id": "lol.1v1.weapons.tacticalsmg",
+  "kind": "weapon",
+  "name": "Tactical SMG"
+ },
+ {
+  "id": "lol.1v1.weapons.tacticalsmg_br_1",
+  "kind": "weapon",
+  "name": "Tactical SMG"
+ },
+ {
+  "id": "lol.1v1.weapons.tacticalsmg_br_2",
+  "kind": "weapon",
+  "name": "Tactical SMG"
+ },
+ {
+  "id": "lol.1v1.weapons.tacticalsmg_br_3",
+  "kind": "weapon",
+  "name": "Tactical SMG"
+ },
+ {
+  "id": "lol.1v1.weapons.tacticalsmg_br_4",
+  "kind": "weapon",
+  "name": "Tactical SMG"
+ },
+ {
+  "id": "lol.1v1.weapons.tacticalsmg_br_5",
+  "kind": "weapon",
+  "name": "Tactical SMG"
+ },
+ {
+  "id": "lol.1v1.weapons.shotgun.default",
+  "kind": "weapon",
+  "name": "Shotgun"
+ },
+ {
+  "id": "lol.1v1.weapons.pump_shotgun",
+  "kind": "weapon",
+  "name": "Pump Shotgun"
+ },
+ {
+  "id": "lol.1v1.weapons.shotgun_br_1",
+  "kind": "weapon",
+  "name": "Pump Shotgun"
+ },
+ {
+  "id": "lol.1v1.weapons.shotgun_br_2",
+  "kind": "weapon",
+  "name": "Pump Shotgun"
+ },
+ {
+  "id": "lol.1v1.weapons.shotgun_br_3",
+  "kind": "weapon",
+  "name": "Pump Shotgun"
+ },
+ {
+  "id": "lol.1v1.weapons.shotgun_br_4",
+  "kind": "weapon",
+  "name": "Pump Shotgun"
+ },
+ {
+  "id": "lol.1v1.weapons.shotgun_br_5",
+  "kind": "weapon",
+  "name": "Pump Shotgun"
+ },
+ {
+  "id": "lol.1v1.weapons.shorty",
+  "kind": "weapon",
+  "name": "The Shorty"
+ },
+ {
+  "id": "lol.1v1.weapons.shorty_br_1",
+  "kind": "weapon",
+  "name": "The Shorty"
+ },
+ {
+  "id": "lol.1v1.weapons.shorty_br_2",
+  "kind": "weapon",
+  "name": "The Shorty"
+ },
+ {
+  "id": "lol.1v1.weapons.shorty_br_3",
+  "kind": "weapon",
+  "name": "The Shorty"
+ },
+ {
+  "id": "lol.1v1.weapons.shorty_br_4",
+  "kind": "weapon",
+  "name": "The Shorty"
+ },
+ {
+  "id": "lol.1v1.weapons.shorty_br_5",
+  "kind": "weapon",
+  "name": "The Shorty"
+ },
+ {
+  "id": "lol.1v1.weapons.doublebarrelshotgun_br_1",
+  "kind": "weapon",
+  "name": "Automatic Shotgun"
+ },
+ {
+  "id": "lol.1v1.weapons.doublebarrelshotgun_br_2",
+  "kind": "weapon",
+  "name": "Automatic Shotgun"
+ },
+ {
+  "id": "lol.1v1.weapons.doublebarrelshotgun_br_3",
+  "kind": "weapon",
+  "name": "Automatic Shotgun"
+ },
+ {
+  "id": "lol.1v1.weapons.doublebarrelshotgun_br_4",
+  "kind": "weapon",
+  "name": "Automatic Shotgun"
+ },
+ {
+  "id": "lol.1v1.weapons.doublebarrelshotgun_br_5",
+  "kind": "weapon",
+  "name": "Automatic Shotgun"
+ },
+ {
+  "id": "lol.1v1.weapons.autoshotgun",
+  "kind": "weapon",
+  "name": "Automatic Shotgun"
+ },
+ {
+  "id": "lol.1v1.weapons.sniper.default",
+  "kind": "weapon",
+  "name": "Sniper"
+ },
+ {
+  "id": "lol.1v1.weapons.military_sniper",
+  "kind": "weapon",
+  "name": "Military Sniper"
+ },
+ {
+  "id": "lol.1v1.weapons.sniper_br_1",
+  "kind": "weapon",
+  "name": "Sniper Rifle"
+ },
+ {
+  "id": "lol.1v1.weapons.sniper_br_2",
+  "kind": "weapon",
+  "name": "Sniper Rifle"
+ },
+ {
+  "id": "lol.1v1.weapons.sniper_br_3",
+  "kind": "weapon",
+  "name": "Sniper Rifle"
+ },
+ {
+  "id": "lol.1v1.weapons.sniper_br_4",
+  "kind": "weapon",
+  "name": "Sniper Rifle"
+ },
+ {
+  "id": "lol.1v1.weapons.sniper_br_5",
+  "kind": "weapon",
+  "name": "Sniper Rifle"
+ },
+ {
+  "id": "lol.1v1.weapons.autosniper",
+  "kind": "weapon",
+  "name": "Automatic Sniper"
+ },
+ {
+  "id": "lol.1v1.weapons.autosniper_br_1",
+  "kind": "weapon",
+  "name": "Automatic Sniper"
+ },
+ {
+  "id": "lol.1v1.weapons.autosniper_br_2",
+  "kind": "weapon",
+  "name": "Automatic Sniper"
+ },
+ {
+  "id": "lol.1v1.weapons.autosniper_br_3",
+  "kind": "weapon",
+  "name": "Automatic Sniper"
+ },
+ {
+  "id": "lol.1v1.weapons.autosniper_br_4",
+  "kind": "weapon",
+  "name": "Automatic Sniper"
+ },
+ {
+  "id": "lol.1v1.weapons.autosniper_br_5",
+  "kind": "weapon",
+  "name": "Automatic Sniper"
+ },
+ {
+  "id": "lol.1v1.weapons.healingitemmed",
+  "kind": "weapon",
+  "name": "Healing Potion"
+ },
+ {
+  "id": "lol.1v1.weapons.armoritemmed",
+  "kind": "weapon",
+  "name": "Shield Potion"
+ },
+ {
+  "id": "lol.1v1.buildsmaterial.default",
+  "kind": "buildsmaterial",
+  "name": "Brick"
+ },
+ {
+  "id": "lol.1v1.armors.body.basic",
+  "kind": "armor",
+  "name": "Basic Armor"
+ },
+ {
+  "id": "lol.1v1.armors.body.medic",
+  "kind": "armor",
+  "name": "Medic Armor"
+ },
+ {
+  "id": "lol.1v1.armors.body.construction",
+  "kind": "armor",
+  "name": "Construction Armor"
+ },
+ {
+  "id": "lol.1v1.armors.body.recovery",
+  "kind": "armor",
+  "name": "Recovery Armor"
+ },
+ {
+  "id": "lol.1v1.armors.body.duelist",
+  "kind": "armor",
+  "name": "Duelist Armor"
+ },
+ {
+  "id": "lol.1v1.armors.body.raider",
+  "kind": "armor",
+  "name": "Raider Armor"
+ },
+ {
+  "id": "lol.1v1.armors.body.marksman",
+  "kind": "armor",
+  "name": "Marksman Armor"
+ },
+ {
+  "id": "lol.1v1.armors.body.mercenary",
+  "kind": "armor",
+  "name": "Mercenary Armor"
+ },
+ {
+  "id": "lol.1v1.armors.body.buckshot",
+  "kind": "armor",
+  "name": "Buckshot Armor"
+ },
+ {
+  "id": "lol.1v1.armors.body.energy",
+  "kind": "armor",
+  "name": "Energy Armor"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.1",
+  "kind": "skin",
+  "model": "Character_Female_FBI",
+  "theme": "Heist",
+  "name": "FBI"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.2",
+  "kind": "skin",
+  "model": "Character_Male_SWAT_01",
+  "theme": "Heist",
+  "name": "SWAT"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.3",
+  "kind": "skin",
+  "model": "Character_CyborgNinja_01",
+  "theme": "SciFiCity",
+  "name": "CyborgNinja"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.4",
+  "kind": "skin",
+  "model": "SM_Chr_Teen_Male_01",
+  "theme": "Apocalypse",
+  "name": "Teen"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.5",
+  "kind": "skin",
+  "model": "Character_Cool_Female_01",
+  "theme": "Apocalypse",
+  "name": "Cool"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.6",
+  "kind": "skin",
+  "model": "Character_Ninja",
+  "theme": "Samurai",
+  "name": "Ninja"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.7",
+  "kind": "skin",
+  "model": "Teen_Female_01",
+  "theme": "Apocalypse",
+  "name": "Teen"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.8",
+  "kind": "skin",
+  "model": "SM_Chr_GangMember_Female_01",
+  "theme": "Gang",
+  "name": "GangMember"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.9",
+  "kind": "skin",
+  "model": "SM_Chr_GangMember_Male_02",
+  "theme": "Gang",
+  "name": "GangMember"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.10",
+  "kind": "skin",
+  "model": "Character_Village_Woman",
+  "theme": "Samurai",
+  "name": "Village Woman"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.11",
+  "kind": "skin",
+  "model": "Character_Jock",
+  "theme": "CityCharacters",
+  "name": "Jock"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.12",
+  "kind": "skin",
+  "model": "Character_Hotdog",
+  "theme": "CityCharacters",
+  "name": "Hotdog"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.13",
+  "kind": "skin",
+  "model": "Chr_Zombie_Female_01",
+  "theme": "Apocalypse",
+  "name": "Zombie"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.14",
+  "kind": "skin",
+  "model": "Chr_Zombie_Female_02",
+  "theme": "Apocalypse",
+  "name": "Zombie"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.15",
+  "kind": "skin",
+  "model": "Chr_Zombie_Male_01",
+  "theme": "Apocalypse",
+  "name": "Zombie"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.16",
+  "kind": "skin",
+  "model": "Chr_Zombie_Male_02",
+  "theme": "Apocalypse",
+  "name": "Zombie"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.17",
+  "kind": "skin",
+  "model": "Character_Male_Peasant_01",
+  "theme": "FantasyCharacters",
+  "name": "Peasant"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.18",
+  "kind": "skin",
+  "model": "Character_Female_Peasant_01",
+  "theme": "FantasyCharacters",
+  "name": "Peasant"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.19",
+  "kind": "skin",
+  "model": "SM_Chr_Jester_01",
+  "theme": "FantasyKingdom",
+  "name": "Jester"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.20",
+  "kind": "skin",
+  "model": "SM_Chr_Headsman_01",
+  "theme": "FantasyKingdom",
+  "name": "Headsman"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.21",
+  "kind": "skin",
+  "model": "Character_Shieldmadien",
+  "theme": "Vikings",
+  "name": "Shieldmadien"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.22",
+  "kind": "skin",
+  "model": "Character_Viking_Warrior_02",
+  "theme": "Vikings",
+  "name": "Viking Warrior"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.23",
+  "kind": "skin",
+  "model": "Character_Gangster",
+  "theme": "CityCharacters",
+  "name": "Gangster"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.24",
+  "kind": "skin",
+  "model": "Character_Paramedic",
+  "theme": "CityCharacters",
+  "name": "Paramedic"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.25",
+  "kind": "skin",
+  "model": "SM_Chr_Business_Female_04",
+  "theme": "Office",
+  "name": "Business"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.26",
+  "kind": "skin",
+  "model": "SM_Chr_Scarecrow_01",
+  "theme": "Farm",
+  "name": "Scarecrow"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.27",
+  "kind": "skin",
+  "model": "SM_Chr_FarmGirl_01",
+  "theme": "Farm",
+  "name": "FarmGirl"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.28",
+  "kind": "skin",
+  "model": "SM_Chr_Asian_Male_01",
+  "theme": "StreetRace",
+  "name": "Asian"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.29",
+  "kind": "skin",
+  "model": "SM_Chr_CoolChick_Female_01",
+  "theme": "StreetRace",
+  "name": "CoolChick"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.30",
+  "kind": "skin",
+  "model": "SM_Chr_Mechanic_Female_01",
+  "theme": "StreetRace",
+  "name": "Mechanic"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.31",
+  "kind": "skin",
+  "model": "SM_Chr_RaceSuit_01",
+  "theme": "StreetRace",
+  "name": "RaceSuit"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.32",
+  "kind": "skin",
+  "model": "SM_Chr_Mechanic_Male_01",
+  "theme": "StreetRace",
+  "name": "Mechanic"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.33",
+  "kind": "skin",
+  "model": "SM_Chr_Racer_Female_01",
+  "theme": "StreetRace",
+  "name": "Racer"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.34",
+  "kind": "skin",
+  "model": "SM_Chr_Hoodie_Male_01",
+  "theme": "StreetRace",
+  "name": "Hoodie"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.35",
+  "kind": "skin",
+  "model": "SM_Attachment_Helmet_Bike_01",
+  "theme": "DefaultSkin",
+  "name": "SM Attachment Helmet Bike"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.36",
+  "kind": "skin",
+  "model": "SM_Chr_Attach_Hat_Roadcone_01",
+  "theme": "DefaultSkin",
+  "name": "Attach Hat Roadcone"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.37",
+  "kind": "skin",
+  "model": "SM_Item_Mask_WeldersMask_01",
+  "theme": "DefaultSkin",
+  "name": "Mask WeldersMask"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.38",
+  "kind": "skin",
+  "model": "Character_Goblin_Shaman",
+  "theme": "Dungeons",
+  "name": "Goblin Shaman"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.39",
+  "kind": "skin",
+  "model": "Character_Pirate_blackbeard_01",
+  "theme": "Pirates",
+  "name": "Pirate blackbeard"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.40",
+  "kind": "skin",
+  "model": "Character_Female_Witch",
+  "theme": "FantasyCharacters",
+  "name": "Witch"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.41",
+  "kind": "skin",
+  "model": "Character_Skeleton_01",
+  "theme": "Pirates",
+  "name": "Skeleton"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.42",
+  "kind": "skin",
+  "model": "SM_Chr_Santa_01",
+  "theme": "Shop",
+  "name": "Santa"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.43",
+  "kind": "skin",
+  "model": "SM_Chr_Peasant_Male_01",
+  "theme": "FantasyKingdom",
+  "name": "Peasant"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.44",
+  "kind": "skin",
+  "model": "Character_Female_Coat",
+  "theme": "City",
+  "name": "Coat"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.45",
+  "kind": "skin",
+  "model": "SM_Santa_Hat_01",
+  "theme": "DefaultSkin",
+  "name": "SM Santa Hat"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.46",
+  "kind": "skin",
+  "model": "Character_Male_SuitVest_01",
+  "theme": "Heist",
+  "name": "SuitVest"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.47",
+  "kind": "skin",
+  "model": "Character_Male_Shirt_01",
+  "theme": "Heist",
+  "name": "Shirt"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.48",
+  "kind": "skin",
+  "model": "SM_Chr_ScifiWorlds_Strider_Male_01",
+  "theme": "SciFiWorlds",
+  "name": "ScifiWorlds Strider"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.49",
+  "kind": "skin",
+  "model": "Character_CyberPunk_Male_01",
+  "theme": "SciFiCity",
+  "name": "CyberPunk"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.50",
+  "kind": "skin",
+  "model": "Character_Junky_Female_01",
+  "theme": "SciFiCity",
+  "name": "Junky"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.51",
+  "kind": "skin",
+  "model": "Character_Alien_Male_02",
+  "theme": "SciFiCity",
+  "name": "Alien"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.52",
+  "kind": "skin",
+  "model": "Character_Cyber_Female_01",
+  "theme": "SciFiCity",
+  "name": "Cyber"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.53",
+  "kind": "skin",
+  "model": "SM_Chr_SpaceSoldier_Female_01",
+  "theme": "SciFiSpace",
+  "name": "SpaceSoldier"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.54",
+  "kind": "skin",
+  "model": "SM_Chr_Junker_Female_01_B",
+  "theme": "SciFiSpace",
+  "name": "Junker 01 B"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.55",
+  "kind": "skin",
+  "model": "SM_Chr_Psionic_01",
+  "theme": "SciFiSpace",
+  "name": "Psionic"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.56",
+  "kind": "skin",
+  "model": "SM_Chr_Attach_VR_01",
+  "theme": "DefaultSkin",
+  "name": "Attach VR"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.57",
+  "kind": "skin",
+  "model": "SM_Chr_Attach_Helmet_02",
+  "theme": "DefaultSkin",
+  "name": "Attach Helmet"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.58",
+  "kind": "skin",
+  "model": "SM_Chr_Attach_Helmet_03",
+  "theme": "DefaultSkin",
+  "name": "Attach Helmet"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.59",
+  "kind": "skin",
+  "model": "Character_CyborgNinja_Legendary_01",
+  "theme": "SciFiCity",
+  "name": "CyborgNinja Legendary"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.60",
+  "kind": "skin",
+  "model": "Character_Hacker_Female_01",
+  "theme": "SciFiCity",
+  "name": "Hacker"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.61",
+  "kind": "skin"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.62",
+  "kind": "skin"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.63",
+  "kind": "skin"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.64",
+  "kind": "skin"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.65",
+  "kind": "skin",
+  "model": "SM_Chr_Leader_Male_Mythic_01",
+  "theme": "AncientEmpire",
+  "name": "Leader Mythic"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.66",
+  "kind": "skin",
+  "model": "Character_CyborgNinja_Mythic_01",
+  "theme": "SciFiCity",
+  "name": "CyborgNinja Mythic"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.67",
+  "kind": "skin",
+  "model": "Character_Rock_Golem_Mythic",
+  "theme": "Dungeons",
+  "name": "Rock Golem Mythic"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.68",
+  "kind": "skin",
+  "model": "Character_Samurai_Warrior_Mythic",
+  "theme": "Samurai",
+  "name": "Samurai Warrior Mythic"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.69",
+  "kind": "skin",
+  "model": "Character_Ninja_Mythic",
+  "theme": "Samurai",
+  "name": "Ninja Mythic"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.70",
+  "kind": "skin",
+  "model": "Character_Tourist_B",
+  "theme": "CityCharacters",
+  "name": "Tourist B"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.71",
+  "kind": "skin",
+  "model": "Character_Tourist_C",
+  "theme": "CityCharacters",
+  "name": "Tourist C"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.72",
+  "kind": "skin",
+  "model": "Character_SummerGirl_B",
+  "theme": "CityCharacters",
+  "name": "SummerGirl B"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.73",
+  "kind": "skin",
+  "model": "Character_SummerGirl_C",
+  "theme": "CityCharacters",
+  "name": "SummerGirl C"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.74",
+  "kind": "skin",
+  "model": "Character_Female_Jacket",
+  "theme": "City",
+  "name": "Jacket"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.75",
+  "kind": "skin",
+  "model": "Character_Female_Jacket_B",
+  "theme": "City",
+  "name": "Jacket B"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.76",
+  "kind": "skin",
+  "model": "Character_Female_Jacket_C",
+  "theme": "City",
+  "name": "Jacket C"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.77",
+  "kind": "skin",
+  "model": "Character_BusinessWoman",
+  "theme": "City",
+  "name": "BusinessWoman"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.78",
+  "kind": "skin",
+  "model": "Character_BusinessWoman_B",
+  "theme": "City",
+  "name": "BusinessWoman B"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.79",
+  "kind": "skin",
+  "model": "Character_Male_Jacket",
+  "theme": "City",
+  "name": "Jacket"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.80",
+  "kind": "skin",
+  "model": "Character_Male_Jacket_B",
+  "theme": "City",
+  "name": "Jacket B"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.81",
+  "kind": "skin",
+  "model": "Character_Male_Jacket_C",
+  "theme": "City",
+  "name": "Jacket C"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.82",
+  "kind": "skin",
+  "model": "Character_Daughter_01",
+  "theme": "Town",
+  "name": "Daughter"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.83",
+  "kind": "skin",
+  "model": "Character_Daughter_01_B",
+  "theme": "Town",
+  "name": "Daughter 01 B"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.84",
+  "kind": "skin",
+  "model": "Character_SchoolGirl_01_B",
+  "theme": "Town",
+  "name": "SchoolGirl 01 B"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.85",
+  "kind": "skin",
+  "model": "Character_SchoolGirl_01_C",
+  "theme": "Town",
+  "name": "SchoolGirl 01 C"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.86",
+  "kind": "skin",
+  "model": "Character_Son_01",
+  "theme": "Town",
+  "name": "Son"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.87",
+  "kind": "skin",
+  "model": "Character_Son_01_B",
+  "theme": "Town",
+  "name": "Son 01 B"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.88",
+  "kind": "skin",
+  "model": "Character_Son_01_C",
+  "theme": "Town",
+  "name": "Son 01 C"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.89",
+  "kind": "skin",
+  "model": "Character_Male_Police",
+  "theme": "City",
+  "name": "Police"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.90",
+  "kind": "skin",
+  "model": "Character_Male_Police_B",
+  "theme": "City",
+  "name": "Police B"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.91",
+  "kind": "skin",
+  "model": "Character_Male_Police_C",
+  "theme": "City",
+  "name": "Police C"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.92",
+  "kind": "skin",
+  "model": "Character_Female_Police",
+  "theme": "City",
+  "name": "Police"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.93",
+  "kind": "skin",
+  "model": "Character_Female_Police_B",
+  "theme": "City",
+  "name": "Police B"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.94",
+  "kind": "skin",
+  "model": "Character_Female_Police_C",
+  "theme": "City",
+  "name": "Police C"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.95",
+  "kind": "skin",
+  "model": "SM_Chr_Builder_Singlet_01",
+  "theme": "Construction",
+  "name": "Builder Singlet"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.96",
+  "kind": "skin",
+  "model": "SM_Chr_Builder_Singlet_01_B",
+  "theme": "Construction",
+  "name": "Builder Singlet 01 B"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.97",
+  "kind": "skin",
+  "model": "SM_Chr_Builder_Female_01",
+  "theme": "Construction",
+  "name": "Builder"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.98",
+  "kind": "skin",
+  "model": "SM_Chr_Builder_Female_01_B",
+  "theme": "Construction",
+  "name": "Builder 01 B"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.99",
+  "kind": "skin",
+  "model": "Character_Resistance_Female_01",
+  "theme": "War",
+  "name": "Resistance"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.100",
+  "kind": "skin",
+  "model": "SM_Chr_Gym_Female_01",
+  "theme": "Shop",
+  "name": "Gym"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.101",
+  "kind": "skin",
+  "model": "SM_Chr_Gym_Female_01_B",
+  "theme": "Shop",
+  "name": "Gym 01 B"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.102",
+  "kind": "skin",
+  "model": "SM_Chr_Gym_Male_01",
+  "theme": "Shop",
+  "name": "Gym"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.103",
+  "kind": "skin",
+  "model": "SM_Chr_Gym_Male_01_B",
+  "theme": "Shop",
+  "name": "Gym 01 B"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.104",
+  "kind": "skin",
+  "model": "SM_Chr_Farmer_Female_01",
+  "theme": "Farm",
+  "name": "Farmer"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.105",
+  "kind": "skin",
+  "model": "SM_Chr_Farmer_Female_01_B",
+  "theme": "Farm",
+  "name": "Farmer 01 B"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.106",
+  "kind": "skin",
+  "model": "Character_FireFighter",
+  "theme": "CityCharacters",
+  "name": "FireFighter"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.107",
+  "kind": "skin",
+  "model": "Character_FireFighter_B",
+  "theme": "CityCharacters",
+  "name": "FireFighter B"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.108",
+  "kind": "skin",
+  "model": "SM_Chr_Hoodie_Male_01_B",
+  "theme": "StreetRace",
+  "name": "Hoodie 01 B"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.109",
+  "kind": "skin",
+  "model": "SM_Chr_Hoodie_Male_01_C",
+  "theme": "StreetRace",
+  "name": "Hoodie 01 C"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.110",
+  "kind": "skin",
+  "model": "SM_Chr_DEA_Plainclothes_Male_01",
+  "theme": "Gang",
+  "name": "DEA Plainclothes"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.111",
+  "kind": "skin",
+  "model": "SM_Chr_DEA_Plainclothes_Male_01_B",
+  "theme": "Gang",
+  "name": "DEA Plainclothes 01 B"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.112",
+  "kind": "skin",
+  "model": "Character_Village_Man_C",
+  "theme": "Samurai",
+  "name": "Village Man C"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.113",
+  "kind": "skin",
+  "model": "Character_Paramedic_B",
+  "theme": "CityCharacters",
+  "name": "Paramedic B"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.114",
+  "kind": "skin",
+  "model": "Character_Village_Woman_B",
+  "theme": "Samurai",
+  "name": "Village Woman B"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.115",
+  "kind": "skin",
+  "model": "Character_Village_Man",
+  "theme": "Samurai",
+  "name": "Village Man"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.116",
+  "kind": "skin",
+  "model": "Character_Village_Man_B",
+  "theme": "Samurai",
+  "name": "Village Man B"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.117",
+  "kind": "skin",
+  "model": "Character_Female_FBI_B",
+  "theme": "Heist",
+  "name": "FBI B"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.118",
+  "kind": "skin",
+  "model": "Character_Male_FBI",
+  "theme": "Heist",
+  "name": "FBI"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.119",
+  "kind": "skin",
+  "model": "Character_Male_FBI_B",
+  "theme": "Heist",
+  "name": "FBI B"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.120",
+  "kind": "skin",
+  "model": "SM_Chr_Soldier_Female_01",
+  "theme": "Apocalypse",
+  "name": "Soldier"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.121",
+  "kind": "skin",
+  "model": "SM_Chr_Soldier_Female_01_B",
+  "theme": "Apocalypse",
+  "name": "Soldier 01 B"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.122",
+  "kind": "skin",
+  "model": "SM_Chr_Punk_Female_01",
+  "theme": "Apocalypse",
+  "name": "Punk"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.123",
+  "kind": "skin",
+  "model": "Character_GothFemale_01",
+  "theme": "BattleRoyale",
+  "name": "GothFemale"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.124",
+  "kind": "skin",
+  "model": "Character_GothFemale_01_B",
+  "theme": "BattleRoyale",
+  "name": "GothFemale 01 B"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.125",
+  "kind": "skin",
+  "model": "SM_Chr_Teen_Male_01_B",
+  "theme": "Apocalypse",
+  "name": "Teen 01 B"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.126",
+  "kind": "skin",
+  "model": "SM_Chr_Teen_Male_01_C",
+  "theme": "Apocalypse",
+  "name": "Teen 01 C"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.127",
+  "kind": "skin",
+  "model": "SM_Chr_Miniskirt_Female_01",
+  "theme": "StreetRace",
+  "name": "Miniskirt"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.128",
+  "kind": "skin",
+  "model": "SM_Chr_Miniskirt_Female_01_B",
+  "theme": "StreetRace",
+  "name": "Miniskirt 01 B"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.129",
+  "kind": "skin",
+  "model": "SM_Chr_Mechanic_Female_01_B",
+  "theme": "StreetRace",
+  "name": "Mechanic 01 B"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.130",
+  "kind": "skin",
+  "model": "SM_Chr_Rider_01",
+  "theme": "FantasyKingdom",
+  "name": "Rider"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.131",
+  "kind": "skin",
+  "model": "SM_Chr_Rider_01_B",
+  "theme": "FantasyKingdom",
+  "name": "Rider 01 B"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.132",
+  "kind": "skin",
+  "model": "SM_Chr_Blacksmith_Female_01",
+  "theme": "FantasyKingdom",
+  "name": "Blacksmith"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.133",
+  "kind": "skin",
+  "model": "SM_Chr_Blacksmith_Female_01_B",
+  "theme": "FantasyKingdom",
+  "name": "Blacksmith 01 B"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.134",
+  "kind": "skin",
+  "model": "Character_PunkGuy_B",
+  "theme": "CityCharacters",
+  "name": "PunkGuy B"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.135",
+  "kind": "skin",
+  "model": "Character_PunkGuy_C",
+  "theme": "CityCharacters",
+  "name": "PunkGuy C"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.136",
+  "kind": "skin",
+  "model": "Character_Jock_C",
+  "theme": "CityCharacters",
+  "name": "Jock C"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.137",
+  "kind": "skin",
+  "model": "Character_Jock_B",
+  "theme": "CityCharacters",
+  "name": "Jock B"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.138",
+  "kind": "skin",
+  "model": "Character_Gangster_B",
+  "theme": "CityCharacters",
+  "name": "Gangster B"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.139",
+  "kind": "skin",
+  "model": "SM_Chr_Italian_Gangster_01",
+  "theme": "Gang",
+  "name": "Italian Gangster"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.140",
+  "kind": "skin",
+  "model": "SM_Chr_Italian_Gangster_01_B",
+  "theme": "Gang",
+  "name": "Italian Gangster 01 B"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.141",
+  "kind": "skin",
+  "model": "SM_Chr_GangMember_Female_01_B",
+  "theme": "Gang",
+  "name": "GangMember 01 B"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.142",
+  "kind": "skin",
+  "model": "SM_Chr_Chick_01_B",
+  "theme": "HorrorMansion",
+  "name": "Chick 01 B"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.143",
+  "kind": "skin",
+  "model": "SM_Chr_Chick_01_C",
+  "theme": "HorrorMansion",
+  "name": "Chick 01 C"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.144",
+  "kind": "skin",
+  "model": "Character_Pirate_Deckhand_01",
+  "theme": "Pirates",
+  "name": "Pirate Deckhand"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.145",
+  "kind": "skin",
+  "model": "Character_Pirate_Deckhand_01_B",
+  "theme": "Pirates",
+  "name": "Pirate Deckhand 01 B"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.146",
+  "kind": "skin",
+  "model": "SM_Chr_Mechanic_Male_01_B",
+  "theme": "StreetRace",
+  "name": "Mechanic 01 B"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.147",
+  "kind": "skin",
+  "model": "SM_Chr_Mechanic_Male_01_C",
+  "theme": "StreetRace",
+  "name": "Mechanic 01 C"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.148",
+  "kind": "skin",
+  "model": "Character_Cowgirl_01",
+  "theme": "Western",
+  "name": "Cowgirl"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.149",
+  "kind": "skin",
+  "model": "Character_Cowgirl_01_B",
+  "theme": "Western",
+  "name": "Cowgirl 01 B"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.150",
+  "kind": "skin",
+  "model": "Character_Cowboy_01",
+  "theme": "Western",
+  "name": "Cowboy"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.151",
+  "kind": "skin",
+  "model": "Character_Cowboy_01_B",
+  "theme": "Western",
+  "name": "Cowboy 01 B"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.152",
+  "kind": "skin",
+  "model": "Character_Tourist",
+  "theme": "CityCharacters",
+  "name": "Tourist"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.153",
+  "kind": "skin",
+  "model": "Character_SummerGirl",
+  "theme": "CityCharacters",
+  "name": "SummerGirl"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.154",
+  "kind": "skin",
+  "model": "Character_BusinessWoman_C",
+  "theme": "City",
+  "name": "BusinessWoman C"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.155",
+  "kind": "skin",
+  "model": "Character_SchoolGirl_01",
+  "theme": "Town",
+  "name": "SchoolGirl"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.156",
+  "kind": "skin",
+  "model": "Character_Resistance_Female_01_B",
+  "theme": "War",
+  "name": "Resistance 01 B"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.157",
+  "kind": "skin",
+  "model": "SM_Chr_Gym_Female_01_C",
+  "theme": "Shop",
+  "name": "Gym 01 C"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.158",
+  "kind": "skin",
+  "model": "SM_Chr_Gym_Male_01_C",
+  "theme": "Shop",
+  "name": "Gym 01 C"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.159",
+  "kind": "skin",
+  "model": "Character_FireFighter_C",
+  "theme": "CityCharacters",
+  "name": "FireFighter C"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.160",
+  "kind": "skin",
+  "model": "SM_Chr_Criminal_Male_01",
+  "theme": "Apocalypse",
+  "name": "Criminal"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.161",
+  "kind": "skin",
+  "model": "Character_Sensei",
+  "theme": "Samurai",
+  "name": "Sensei"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.162",
+  "kind": "skin",
+  "model": "Character_Geisha",
+  "theme": "Samurai",
+  "name": "Geisha"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.163",
+  "kind": "skin",
+  "model": "Character_Male_SWAT_01_B",
+  "theme": "Heist",
+  "name": "SWAT 01 B"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.164",
+  "kind": "skin",
+  "model": "Character_Samurai_Grunt_B",
+  "theme": "Samurai",
+  "name": "Samurai Grunt B"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.165",
+  "kind": "skin",
+  "model": "Character_Samurai_Grunt",
+  "theme": "Samurai",
+  "name": "Samurai Grunt"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.166",
+  "kind": "skin",
+  "model": "SM_Chr_Teen_Female_01_B",
+  "theme": "Apocalypse",
+  "name": "Teen 01 B"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.167",
+  "kind": "skin",
+  "model": "SM_Chr_Cool_Female_01_C",
+  "theme": "Apocalypse",
+  "name": "Cool 01 C"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.168",
+  "kind": "skin",
+  "model": "SM_Chr_Cool_Male_01",
+  "theme": "Apocalypse",
+  "name": "Cool"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.169",
+  "kind": "skin",
+  "model": "SM_Chr_Cool_Male_01_B",
+  "theme": "Apocalypse",
+  "name": "Cool 01 B"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.170",
+  "kind": "skin",
+  "model": "Character_Goblin_Male",
+  "theme": "Dungeons",
+  "name": "Goblin"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.171",
+  "kind": "skin",
+  "model": "Character_Goblin_Male_B",
+  "theme": "Dungeons",
+  "name": "Goblin B"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.172",
+  "kind": "skin",
+  "model": "Character_Cyber_Female_01_B",
+  "theme": "SciFiCity",
+  "name": "Cyber 01 B"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.173",
+  "kind": "skin",
+  "model": "Chr_Male_Spy_Bowtie",
+  "theme": "SpyKit",
+  "name": "Spy Bowtie"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.174",
+  "kind": "skin",
+  "model": "Chr_Female_Spy",
+  "theme": "SpyKit",
+  "name": "Spy"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.175",
+  "kind": "skin",
+  "model": "SM_Chr_Emo_Female_01",
+  "theme": "Apocalypse",
+  "name": "Emo"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.176",
+  "kind": "skin",
+  "model": "SM_Chr_Racer_Female_01_B",
+  "theme": "StreetRace",
+  "name": "Racer 01 B"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.177",
+  "kind": "skin",
+  "model": "Character_Female_Pirate_01",
+  "theme": "Pirates",
+  "name": "Pirate"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.178",
+  "kind": "skin",
+  "model": "Character_Female_Pirate_01_B",
+  "theme": "Pirates",
+  "name": "Pirate 01 B"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.179",
+  "kind": "skin",
+  "model": "SM_Chr_Upperclass_Female_01",
+  "theme": "AncientEmpire",
+  "name": "Upperclass"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.180",
+  "kind": "skin",
+  "model": "SM_Chr_Upperclass_Female_01_B",
+  "theme": "AncientEmpire",
+  "name": "Upperclass 01 B"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.181",
+  "kind": "skin",
+  "model": "SM_Chr_CoolChick_Female_01_B",
+  "theme": "StreetRace",
+  "name": "CoolChick 01 B"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.182",
+  "kind": "skin",
+  "model": "SM_Chr_CrewCaptain_Female_01",
+  "theme": "SciFiSpace",
+  "name": "CrewCaptain"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.183",
+  "kind": "skin",
+  "model": "SM_Chr_CrewCaptain_Female_01_B",
+  "theme": "SciFiSpace",
+  "name": "CrewCaptain 01 B"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.184",
+  "kind": "skin",
+  "model": "SM_Chr_CrewCaptain_Male_01",
+  "theme": "SciFiSpace",
+  "name": "CrewCaptain"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.185",
+  "kind": "skin",
+  "model": "SM_Chr_CrewCaptain_Male_01_B",
+  "theme": "SciFiSpace",
+  "name": "CrewCaptain 01 B"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.186",
+  "kind": "skin",
+  "model": "SM_Chr_Junker_Female_01",
+  "theme": "SciFiSpace",
+  "name": "Junker"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.187",
+  "kind": "skin",
+  "model": "SM_Chr_DEA_Agent_Female_01",
+  "theme": "Gang",
+  "name": "DEA Agent"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.188",
+  "kind": "skin",
+  "model": "SM_Chr_DEA_Agent_Female_01_B",
+  "theme": "Gang",
+  "name": "DEA Agent 01 B"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.189",
+  "kind": "skin",
+  "model": "SM_Chr_DEA_Agent_Male_01",
+  "theme": "Gang",
+  "name": "DEA Agent"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.190",
+  "kind": "skin",
+  "model": "SM_Chr_DEA_Agent_Male_01_B",
+  "theme": "Gang",
+  "name": "DEA Agent 01 B"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.191",
+  "kind": "skin",
+  "model": "Character_Female_FBI_C",
+  "theme": "Heist",
+  "name": "FBI C"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.192",
+  "kind": "skin",
+  "model": "Character_Male_FBI_C",
+  "theme": "Heist",
+  "name": "FBI C"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.193",
+  "kind": "skin",
+  "model": "SM_Chr_Criminal_Male_01_B",
+  "theme": "Apocalypse",
+  "name": "Criminal 01 B"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.194",
+  "kind": "skin",
+  "model": "SM_Chr_Punk_Female_01_B",
+  "theme": "Apocalypse",
+  "name": "Punk 01 B"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.195",
+  "kind": "skin",
+  "model": "SM_Chr_FarmGirl_01_B",
+  "theme": "Farm",
+  "name": "FarmGirl 01 B"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.196",
+  "kind": "skin",
+  "model": "SM_Chr_RaceSuit_01_B",
+  "theme": "StreetRace",
+  "name": "RaceSuit 01 B"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.197",
+  "kind": "skin",
+  "model": "SM_Chr_Rider_01_C",
+  "theme": "FantasyKingdom",
+  "name": "Rider 01 C"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.198",
+  "kind": "skin",
+  "model": "Character_PunkGuy",
+  "theme": "CityCharacters",
+  "name": "PunkGuy"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.199",
+  "kind": "skin",
+  "model": "SM_Chr_Chick_01",
+  "theme": "HorrorMansion",
+  "name": "Chick"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.200",
+  "kind": "skin",
+  "model": "Character_Rock_Golem",
+  "theme": "Dungeons",
+  "name": "Rock Golem"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.201",
+  "kind": "skin",
+  "model": "Character_Rock_Golem_B",
+  "theme": "Dungeons",
+  "name": "Rock Golem B"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.202",
+  "kind": "skin",
+  "model": "Character_Goblin_Warrior_Female_B",
+  "theme": "Dungeons",
+  "name": "Goblin Warrior B"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.203",
+  "kind": "skin",
+  "model": "Character_Goblin_Warrior_Female",
+  "theme": "Dungeons",
+  "name": "Goblin Warrior"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.204",
+  "kind": "skin",
+  "model": "Character_Hero_Knight_Male",
+  "theme": "Dungeons",
+  "name": "Hero Knight"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.205",
+  "kind": "skin",
+  "model": "Character_Hero_Knight_Male_B",
+  "theme": "Dungeons",
+  "name": "Hero Knight B"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.206",
+  "kind": "skin",
+  "model": "SM_Chr_Hazmat_Male_01",
+  "theme": "Apocalypse",
+  "name": "Hazmat"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.207",
+  "kind": "skin",
+  "model": "SM_Chr_Hazmat_Male_01_B",
+  "theme": "Apocalypse",
+  "name": "Hazmat 01 B"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.208",
+  "kind": "skin",
+  "model": "SM_Chr_Soldier_Male_01",
+  "theme": "Apocalypse",
+  "name": "Soldier"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.209",
+  "kind": "skin",
+  "model": "SM_Chr_Jester_01_B",
+  "theme": "FantasyKingdom",
+  "name": "Jester 01 B"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.210",
+  "kind": "skin",
+  "model": "SM_Chr_Mage_01",
+  "theme": "FantasyKingdom",
+  "name": "Mage"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.211",
+  "kind": "skin",
+  "model": "SM_Chr_Mage_01_B",
+  "theme": "FantasyKingdom",
+  "name": "Mage 01 B"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.212",
+  "kind": "skin",
+  "model": "SM_Chr_Princess_01",
+  "theme": "FantasyKingdom",
+  "name": "Princess"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.213",
+  "kind": "skin",
+  "model": "SM_Chr_Princess_01_B",
+  "theme": "FantasyKingdom",
+  "name": "Princess 01 B"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.214",
+  "kind": "skin",
+  "model": "SM_Chr_Prince_01",
+  "theme": "FantasyKingdom",
+  "name": "Prince"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.215",
+  "kind": "skin",
+  "model": "SM_Chr_Prince_01_B",
+  "theme": "FantasyKingdom",
+  "name": "Prince 01 B"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.216",
+  "kind": "skin",
+  "model": "Character_Female_Witch_B",
+  "theme": "FantasyCharacters",
+  "name": "Witch B"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.217",
+  "kind": "skin",
+  "model": "SM_Chr_GangMember_Male_02_B",
+  "theme": "Gang",
+  "name": "GangMember 02 B"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.218",
+  "kind": "skin",
+  "model": "Chr_Nomad_Female_02",
+  "theme": "DungeonRealms",
+  "name": "Nomad"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.219",
+  "kind": "skin",
+  "model": "Chr_Nomad_Female_02_B",
+  "theme": "DungeonRealms",
+  "name": "Nomad 02 B"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.220",
+  "kind": "skin",
+  "model": "Chr_Nomad_Male_02",
+  "theme": "DungeonRealms",
+  "name": "Nomad"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.221",
+  "kind": "skin",
+  "model": "Chr_Nomad_Male_02_B",
+  "theme": "DungeonRealms",
+  "name": "Nomad 02 B"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.222",
+  "kind": "skin",
+  "model": "Character_Ninja_B",
+  "theme": "Samurai",
+  "name": "Ninja B"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.223",
+  "kind": "skin",
+  "model": "SM_Chr_Captain_Male_01",
+  "theme": "AncientEmpire",
+  "name": "Captain"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.224",
+  "kind": "skin",
+  "model": "SM_Chr_Captain_Male_01_B",
+  "theme": "AncientEmpire",
+  "name": "Captain 01 B"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.225",
+  "kind": "skin",
+  "model": "SM_Chr_Soldier_Female_02",
+  "theme": "AncientEmpire",
+  "name": "Soldier"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.226",
+  "kind": "skin",
+  "model": "SM_Chr_Soldier_Female_02_B",
+  "theme": "AncientEmpire",
+  "name": "Soldier 02 B"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.227",
+  "kind": "skin",
+  "model": "SM_Chr_Soldier_Female_02_C",
+  "theme": "AncientEmpire",
+  "name": "Soldier 02 C"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.228",
+  "kind": "skin",
+  "model": "SM_Chr_KingdomSoldier_Female_01",
+  "theme": "FantasyKingdom",
+  "name": "KingdomSoldier"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.229",
+  "kind": "skin",
+  "model": "Character_Sensei_B",
+  "theme": "Samurai",
+  "name": "Sensei B"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.230",
+  "kind": "skin",
+  "model": "Chr_Male_Spy_Bowtie_B",
+  "theme": "SpyKit",
+  "name": "Spy Bowtie B"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.231",
+  "kind": "skin",
+  "model": "Chr_Female_Spy_B",
+  "theme": "SpyKit",
+  "name": "Spy B"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.232",
+  "kind": "skin",
+  "model": "SM_Chr_Cool_Female_01_B",
+  "theme": "Apocalypse",
+  "name": "Cool 01 B"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.233",
+  "kind": "skin",
+  "model": "Character_Samurai_Warrior_B",
+  "theme": "Samurai",
+  "name": "Samurai Warrior B"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.234",
+  "kind": "skin",
+  "model": "Character_Samurai_Warrior_C",
+  "theme": "Samurai",
+  "name": "Samurai Warrior C"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.235",
+  "kind": "skin",
+  "model": "Character_Goblin_Shaman_B",
+  "theme": "Dungeons",
+  "name": "Goblin Shaman B"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.236",
+  "kind": "skin",
+  "model": "SM_Chr_Asian_Male_01_B",
+  "theme": "StreetRace",
+  "name": "Asian 01 B"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.237",
+  "kind": "skin",
+  "model": "SM_Chr_Asian_Male_01_C",
+  "theme": "StreetRace",
+  "name": "Asian 01 C"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.238",
+  "kind": "skin",
+  "model": "SM_Chr_Hazmat_Suit_Male_01_B",
+  "theme": "Gang",
+  "name": "Hazmat Suit 01 B"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.239",
+  "kind": "skin",
+  "model": "Character_Male_Wizard",
+  "theme": "FantasyCharacters",
+  "name": "Wizard"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.240",
+  "kind": "skin",
+  "model": "Character_Male_Wizard_B",
+  "theme": "FantasyCharacters",
+  "name": "Wizard B"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.241",
+  "kind": "skin",
+  "model": "Character_Samurai_Warrior",
+  "theme": "Samurai",
+  "name": "Samurai Warrior"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.242",
+  "kind": "skin",
+  "model": "Character_Ninja_C",
+  "theme": "Samurai",
+  "name": "Ninja C"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.243",
+  "kind": "skin",
+  "model": "Character_Cop_01",
+  "theme": "SciFiCity",
+  "name": "Cop"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.244",
+  "kind": "skin",
+  "model": "SM_Chr_Mage_01_C",
+  "theme": "FantasyKingdom",
+  "name": "Mage 01 C"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.245",
+  "kind": "skin",
+  "model": "Character_Pirate_Captain_01",
+  "theme": "Pirates",
+  "name": "Pirate Captain"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.246",
+  "kind": "skin",
+  "model": "SM_Chr_King_01",
+  "theme": "FantasyKingdom",
+  "name": "King"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.247",
+  "kind": "skin",
+  "model": "SM_Chr_Queen_01",
+  "theme": "FantasyKingdom",
+  "name": "Queen"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.248",
+  "kind": "skin",
+  "model": "Character_Male_Wizard_C",
+  "theme": "FantasyCharacters",
+  "name": "Wizard C"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.249",
+  "kind": "skin",
+  "model": "SM_Chr_Leader_Male_01",
+  "theme": "AncientEmpire",
+  "name": "Leader"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.250",
+  "kind": "skin",
+  "model": "SM_Chr_Hazmat_Suit_Male_01",
+  "theme": "Gang",
+  "name": "Hazmat Suit"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.251",
+  "kind": "skin",
+  "model": "SM_Chr_Jester_01_C",
+  "theme": "FantasyKingdom",
+  "name": "Jester 01 C"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.252",
+  "kind": "skin",
+  "model": "SM_Chr_ScifiWorlds_SpaceSuit_Male_03",
+  "theme": "SciFiWorlds",
+  "name": "ScifiWorlds SpaceSuit"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.253",
+  "kind": "skin",
+  "model": "Character_Hologram_Female_02",
+  "theme": "SciFiCity",
+  "name": "Hologram"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.254",
+  "kind": "skin",
+  "model": "Character_Female_Unicorn_01",
+  "theme": "Heist",
+  "name": "Unicorn"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.255",
+  "kind": "skin",
+  "model": "Character_Male_Unicorn_01",
+  "theme": "Heist",
+  "name": "Unicorn"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.256",
+  "kind": "skin",
+  "model": "Character_Robot_02",
+  "theme": "SciFiCity",
+  "name": "Robot"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.257",
+  "kind": "skin",
+  "model": "SM_Chr_Bunny_Onesie_01",
+  "theme": "Shop",
+  "name": "Bunny Onesie"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.258",
+  "kind": "skin",
+  "model": "Character_Bunny_SchoolGirl_01",
+  "theme": "Town",
+  "name": "Bunny SchoolGirl"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.259",
+  "kind": "skin",
+  "model": "SM_Chr_Bunny_SpaceSoldier_Female_01",
+  "theme": "SciFiSpace",
+  "name": "Bunny SpaceSoldier"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.260",
+  "kind": "skin",
+  "model": "SM_Chr_DiscoBall_Male_01",
+  "theme": "Office",
+  "name": "DiscoBall"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.261",
+  "kind": "skin",
+  "model": "SM_Chr_Rock_Star_Male_01",
+  "theme": "Shop",
+  "name": "Rock Star"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.262",
+  "kind": "skin",
+  "model": "Character_Pop_Singer_Female_01",
+  "theme": "Popstar",
+  "name": "Pop Singer"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.263",
+  "kind": "skin",
+  "model": "SM_Chr_Zeus_01",
+  "theme": "AncientEmpire",
+  "name": "Zeus"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.264",
+  "kind": "skin",
+  "model": "Character_Hel_01",
+  "theme": "FantasyRivals",
+  "name": "Hel"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.265",
+  "kind": "skin",
+  "model": "Character_Anubis_01",
+  "theme": "FantasyRivals",
+  "name": "Anubis"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.266",
+  "kind": "skin",
+  "model": "Character_Ben_Keysar",
+  "theme": "CityCharacters",
+  "name": "Ben Keysar"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.267",
+  "kind": "skin",
+  "model": "Character_IndeGame",
+  "theme": "CityCharacters",
+  "name": "IndeGame"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.268",
+  "kind": "skin",
+  "model": "Chr_Male_Ohad_Master_Abitbul",
+  "theme": "SpyKit",
+  "name": "Ohad Master Abitbul"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.269",
+  "kind": "skin",
+  "model": "Character_Female_RainbowQueen",
+  "theme": "City",
+  "name": "RainbowQueen"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.270",
+  "kind": "skin",
+  "model": "SM_Chr_Cycnic_01",
+  "theme": "Gang",
+  "name": "Cycnic"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.271",
+  "kind": "skin",
+  "model": "SM_Chr_RonenGG_01",
+  "theme": "Gang",
+  "name": "RonenGG"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.272",
+  "kind": "skin",
+  "model": "Character_Golden_Ben_Keysar",
+  "theme": "CityCharacters",
+  "name": "Golden Ben Keysar"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.273",
+  "kind": "skin",
+  "model": "Character_Golden_IndeGame",
+  "theme": "CityCharacters",
+  "name": "Golden IndeGame"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.274",
+  "kind": "skin",
+  "model": "Chr_Male_Golden_Ohad_Master_Abitbul",
+  "theme": "SpyKit",
+  "name": "Golden Ohad Master Abitbul"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.275",
+  "kind": "skin",
+  "model": "Character_Female_Golden_RainbowQueen",
+  "theme": "City",
+  "name": "Golden RainbowQueen"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.276",
+  "kind": "skin",
+  "model": "SM_Chr_Golden_Cycnic_01",
+  "theme": "Gang",
+  "name": "Golden Cycnic"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.277",
+  "kind": "skin",
+  "model": "SM_Chr_Golden_RonenGG_002",
+  "theme": "Gang",
+  "name": "Golden RonenGG"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.278",
+  "kind": "skin",
+  "model": "SM_Chr_SnorkelMale_01",
+  "theme": "Shop",
+  "name": "SnorkelMale"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.279",
+  "kind": "skin",
+  "model": "Character_SummerBoy",
+  "theme": "CityCharacters",
+  "name": "SummerBoy"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.280",
+  "kind": "skin",
+  "model": "Character_SummerGirl_D",
+  "theme": "CityCharacters",
+  "name": "SummerGirl D"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.281",
+  "kind": "skin",
+  "model": "SM_Chr_Press_Male_Captain_01",
+  "theme": "Apocalypse",
+  "name": "Press Captain"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.282",
+  "kind": "skin",
+  "model": "Character_Cowgirl_02",
+  "theme": "Western",
+  "name": "Cowgirl"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.283",
+  "kind": "skin",
+  "model": "Character_Gunman_01",
+  "theme": "Western",
+  "name": "Gunman"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.284",
+  "kind": "skin",
+  "model": "Character_Sheriff_02",
+  "theme": "Western",
+  "name": "Sheriff"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.285",
+  "kind": "skin",
+  "model": "Character_Woman_02",
+  "theme": "Western",
+  "name": "Woman"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.tier.RV0",
+  "kind": "skin_tier",
+  "model": "Item_Mask_PaperBag",
+  "theme": "Props",
+  "name": "Mask PaperBag"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.tier.RV1",
+  "kind": "skin_tier",
+  "model": "Item_Mask_Hockey_01",
+  "theme": "Props",
+  "name": "Mask Hockey"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.tier.RV2",
+  "kind": "skin_tier",
+  "model": "Item_Mask_Luchador_01",
+  "theme": "Props",
+  "name": "Mask Luchador"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.tier.RV3",
+  "kind": "skin_tier",
+  "model": "Mask_Simple_Robber_01",
+  "theme": "Props",
+  "name": "Mask Simple Robber"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.tier.RV4",
+  "kind": "skin_tier",
+  "model": "4th_july_hat",
+  "theme": "Props",
+  "name": "4th july hat"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.tier.RV5",
+  "kind": "skin_tier",
+  "model": "Mask_Alien_01",
+  "theme": "Props",
+  "name": "Mask Alien"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.tier.RV6",
+  "kind": "skin_tier",
+  "model": "Mask_Glasses_01",
+  "theme": "Props",
+  "name": "Mask Glasses"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.tier.RV7",
+  "kind": "skin_tier",
+  "model": "Hat_Football_01",
+  "theme": "Props",
+  "name": "Hat Football"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.tier.RV8",
+  "kind": "skin_tier",
+  "model": "Hat_Party_01",
+  "theme": "Props",
+  "name": "Hat Party"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.tier.RV9",
+  "kind": "skin_tier",
+  "model": "Hat_Pot_01",
+  "theme": "Props",
+  "name": "Hat Pot"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.tier.RV10",
+  "kind": "skin_tier",
+  "model": "Facemask_02",
+  "theme": "Props",
+  "name": "Facemask"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.tier.RV11",
+  "kind": "skin_tier",
+  "model": "SM_Chr_Attach_Hat_Bandana_01",
+  "theme": "Props",
+  "name": "Attach Hat Bandana"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.tier.RV12",
+  "kind": "skin_tier",
+  "model": "SM_Chr_Attach_Hat_IceCream_01",
+  "theme": "Props",
+  "name": "Attach Hat IceCream"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.tier.RV13",
+  "kind": "skin_tier",
+  "model": "SM_Chr_Attach_Hat_Beer_01",
+  "theme": "Props",
+  "name": "Attach Hat Beer"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.tier.RV14",
+  "kind": "skin_tier",
+  "model": "SM_Chr_Attach_Hat_Shark_01",
+  "theme": "Props",
+  "name": "Attach Hat Shark"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.tier.RV15",
+  "kind": "skin_tier",
+  "model": "SM_Chr_Attach_Hat_Roman_01",
+  "theme": "Props",
+  "name": "Attach Hat Roman"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.tier.RV16",
+  "kind": "skin_tier",
+  "model": "SM_Char_Attach_Helmet_01",
+  "theme": "Props",
+  "name": "SM Char Attach Helmet"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.tier.RV17",
+  "kind": "skin_tier",
+  "model": "SM_Chr_Attach_Hat_Squid_01",
+  "theme": "Props",
+  "name": "Attach Hat Squid"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.tier.RV18",
+  "kind": "skin_tier",
+  "model": "SM_Chr_Attach_Hat_Cupcake_01",
+  "theme": "Props",
+  "name": "Attach Hat Cupcake"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.tier.RV19",
+  "kind": "skin_tier",
+  "model": "SM_Chr_Attach_GasMask_01",
+  "theme": "Props",
+  "name": "Attach GasMask"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.tier.RV20",
+  "kind": "skin_tier",
+  "model": "SM_Chr_Attach_Male_Hair_04",
+  "theme": "Props",
+  "name": "Attach Hair"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.tier.RV21",
+  "kind": "skin_tier",
+  "model": "SM_Chr_Attach_Female_01",
+  "theme": "Props",
+  "name": "Attach"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.tier.RV22",
+  "kind": "skin_tier",
+  "model": "SM_Chr_Attach_Hat_Knight_01",
+  "theme": "Props",
+  "name": "Attach Hat Knight"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.tier.RV23",
+  "kind": "skin_tier",
+  "model": "SM_Chr_Attach_Hat_Mexican_01",
+  "theme": "Props",
+  "name": "Attach Hat Mexican"
+ },
+ {
+  "id": "lol.1v1.playerskins.pack.286",
+  "kind": "skin",
+  "model": "Character_Cyber_Alien_01",
+  "theme": "SciFiCity",
+  "name": "Cyber Alien"
+ },
+ {
+  "id": "lol.1v1.playeremotes.pack.1",
+  "kind": "emote",
+  "anim": "w_Flair",
+  "name": "Flair"
+ },
+ {
+  "id": "lol.1v1.playeremotes.pack.2",
+  "kind": "emote",
+  "anim": "w_Angry",
+  "name": "Angry Chick"
+ },
+ {
+  "id": "lol.1v1.playeremotes.pack.3",
+  "kind": "emote",
+  "anim": "w_Silly",
+  "name": "Silly Dancing"
+ },
+ {
+  "id": "lol.1v1.playeremotes.pack.4",
+  "kind": "emote",
+  "anim": "w_HipHop",
+  "name": "Hip Hop Dance Wave"
+ },
+ {
+  "id": "lol.1v1.playeremotes.pack.5",
+  "kind": "emote",
+  "anim": "w_Waving",
+  "name": "Creepy Waving"
+ },
+ {
+  "id": "lol.1v1.playeremotes.pack.6",
+  "kind": "emote",
+  "anim": "w_Waving",
+  "name": "Pointing Forward"
+ },
+ {
+  "id": "lol.1v1.playeremotes.pack.7",
+  "kind": "emote",
+  "anim": "w_Waving",
+  "name": "Clapping"
+ },
+ {
+  "id": "lol.1v1.playeremotes.pack.8",
+  "kind": "emote",
+  "anim": "w_Waving",
+  "name": "Salute"
+ },
+ {
+  "id": "lol.1v1.playeremotes.pack.9",
+  "kind": "emote",
+  "anim": "BattlePass2_Emotes_victory_128x128",
+  "name": "Victory"
+ },
+ {
+  "id": "lol.1v1.playeremotes.pack.10",
+  "kind": "emote",
+  "anim": "BattlePass2_Emotes_defeat_128x128",
+  "name": "Defeated"
+ },
+ {
+  "id": "lol.1v1.playeremotes.pack.11",
+  "kind": "emote",
+  "anim": "BattlePass2_Emotes_robot_128x128",
+  "name": "Robot Hip Hop Dance"
+ },
+ {
+  "id": "lol.1v1.playeremotes.pack.12",
+  "kind": "emote",
+  "anim": "BattlePass2_Emotes_victory_128x128",
+  "name": "Victory"
+ },
+ {
+  "id": "lol.1v1.playeremotes.pack.13",
+  "kind": "emote",
+  "anim": "BattlePass2_hiphopdancing_128x128",
+  "name": "Hip Hop Dancing"
+ },
+ {
+  "id": "lol.1v1.playeremotes.pack.14",
+  "kind": "emote",
+  "anim": "BattlePass2_victory_idle_128x128",
+  "name": "Victory Idle"
+ },
+ {
+  "id": "lol.1v1.playeremotes.pack.15",
+  "kind": "emote",
+  "anim": "BattlePass1_Emotes_Kicking_128x128",
+  "name": "Kicking"
+ },
+ {
+  "id": "lol.1v1.playeremotes.pack.16",
+  "kind": "emote",
+  "anim": "BattlePass3_Emotes_Victory_512x512",
+  "name": "Win Victory"
+ },
+ {
+  "id": "lol.1v1.playeremotes.pack.17",
+  "kind": "emote",
+  "anim": "BattlePass3_Emotes_Breakdance_freeze_var_3_512x512",
+  "name": "Breakdance Freeze Var 3"
+ },
+ {
+  "id": "lol.1v1.playeremotes.pack.18",
+  "kind": "emote",
+  "anim": "BattlePass3_Emotes_Twist_Dance_512x512",
+  "name": "Twist Dance"
+ },
+ {
+  "id": "lol.1v1.playeremotes.pack.19",
+  "kind": "emote",
+  "anim": "BattlePass3_Emotes_Shooting_Arrow_512x512",
+  "name": "Shooting Arrow"
+ },
+ {
+  "id": "lol.1v1.playeremotes.pack.20",
+  "kind": "emote",
+  "anim": "BattlePass3_Emotes_Flying_Kick_512x512",
+  "name": "Flying Kick"
+ },
+ {
+  "id": "lol.1v1.playerstickers.pack.1",
+  "kind": "sticker",
+  "image": "race_wheel",
+  "name": "Race Wheel"
+ },
+ {
+  "id": "lol.1v1.playerstickers.pack.2",
+  "kind": "sticker",
+  "image": "speedometer",
+  "name": "Speedometer"
+ },
+ {
+  "id": "lol.1v1.playerstickers.pack.3",
+  "kind": "sticker",
+  "image": "race_car",
+  "name": "Race Car"
+ },
+ {
+  "id": "lol.1v1.playerstickers.pack.4",
+  "kind": "sticker",
+  "image": "race_flag",
+  "name": "Race Flag"
+ },
+ {
+  "id": "lol.1v1.playerstickers.pack.5",
+  "kind": "sticker",
+  "image": "glove",
+  "name": "Glove"
+ },
+ {
+  "id": "lol.1v1.playerstickers.pack.6",
+  "kind": "sticker",
+  "image": "heart",
+  "name": "Heart"
+ },
+ {
+  "id": "lol.1v1.playerstickers.pack.7",
+  "kind": "sticker",
+  "image": "race_cup",
+  "name": "Race Cup"
+ },
+ {
+  "id": "lol.1v1.playerstickers.pack.8",
+  "kind": "sticker",
+  "image": "Nitro_05",
+  "name": "Nitro 05"
+ },
+ {
+  "id": "lol.1v1.playerstickers.pack.9",
+  "kind": "sticker",
+  "image": "Takashi_02",
+  "name": "Takashi 02"
+ },
+ {
+  "id": "lol.1v1.playerstickers.pack.10",
+  "kind": "sticker",
+  "image": "Takashi_06",
+  "name": "Takashi 06"
+ },
+ {
+  "id": "lol.1v1.playerstickers.pack.11",
+  "kind": "sticker",
+  "image": "Skater_04",
+  "name": "Skater 04"
+ },
+ {
+  "id": "lol.1v1.playerstickers.pack.12",
+  "kind": "sticker",
+  "image": "Skater_05",
+  "name": "Skater 05"
+ },
+ {
+  "id": "lol.1v1.playerstickers.pack.13",
+  "kind": "sticker",
+  "image": "Skater_06",
+  "name": "Skater 06"
+ },
+ {
+  "id": "lol.1v1.playerstickers.pack.14",
+  "kind": "sticker",
+  "image": "broken_hearth_sticker",
+  "name": "Broken Hearth Sticker"
+ },
+ {
+  "id": "lol.1v1.playerstickers.pack.15",
+  "kind": "sticker",
+  "image": "cute_reptile_sticker",
+  "name": "Cute Reptile Sticker"
+ },
+ {
+  "id": "lol.1v1.playerstickers.pack.16",
+  "kind": "sticker",
+  "image": "gg_sticker",
+  "name": "Gg Sticker"
+ },
+ {
+  "id": "lol.1v1.playerstickers.pack.17",
+  "kind": "sticker",
+  "image": "like_sticker",
+  "name": "Like Sticker"
+ },
+ {
+  "id": "lol.1v1.playerstickers.pack.18",
+  "kind": "sticker",
+  "image": "lol_sticker",
+  "name": "Lol Sticker"
+ },
+ {
+  "id": "lol.1v1.playerstickers.pack.19",
+  "kind": "sticker",
+  "image": "oops_sticker",
+  "name": "Oops Sticker"
+ },
+ {
+  "id": "lol.1v1.playerstickers.pack.20",
+  "kind": "sticker",
+  "image": "space_flag_sticker",
+  "name": "Space Flag Sticker"
+ },
+ {
+  "id": "lol.1v1.playerstickers.pack.21",
+  "kind": "sticker",
+  "image": "suprised_mal_sticker",
+  "name": "Suprised Mal Sticker"
+ },
+ {
+  "id": "lol.1v1.playerstickers.pack.22",
+  "kind": "sticker",
+  "image": "unlike_sticker",
+  "name": "Unlike Sticker"
+ },
+ {
+  "id": "lol.1v1.playerstickers.pack.23",
+  "kind": "sticker",
+  "image": "zany_red_sticker",
+  "name": "Zany Red Sticker"
+ },
+ {
+  "id": "lol.1v1.playerstickers.pack.24",
+  "kind": "sticker",
+  "image": "200 IQ Brain sticker",
+  "name": "200 Iq Brain Sticker"
+ },
+ {
+  "id": "lol.1v1.playerstickers.pack.25",
+  "kind": "sticker",
+  "image": "Arrow sticker",
+  "name": "Arrow Sticker"
+ },
+ {
+  "id": "lol.1v1.playerstickers.pack.26",
+  "kind": "sticker",
+  "image": "burger sticker",
+  "name": "Burger Sticker"
+ },
+ {
+  "id": "lol.1v1.playerstickers.pack.27",
+  "kind": "sticker",
+  "image": "GG sticker",
+  "name": "Gg Sticker"
+ },
+ {
+  "id": "lol.1v1.playerstickers.pack.28",
+  "kind": "sticker",
+  "image": "hand muscles sticker",
+  "name": "Hand Muscles Sticker"
+ },
+ {
+  "id": "lol.1v1.playerstickers.pack.29",
+  "kind": "sticker",
+  "image": "handcuffs sticker",
+  "name": "Handcuffs Sticker"
+ },
+ {
+  "id": "lol.1v1.playerstickers.pack.30",
+  "kind": "sticker",
+  "image": "love hand gesture sticker",
+  "name": "Love Hand Gesture Sticker"
+ },
+ {
+  "id": "lol.1v1.playerstickers.pack.31",
+  "kind": "sticker",
+  "image": "alien head sticker",
+  "name": "Alien Head Sticker"
+ },
+ {
+  "id": "lol.1v1.playerstickers.pack.32",
+  "kind": "sticker",
+  "image": "flying ufo sticker",
+  "name": "Flying Ufo Sticker"
+ },
+ {
+  "id": "lol.1v1.playerstickers.pack.33",
+  "kind": "sticker",
+  "image": "helmet astronaut sticker",
+  "name": "Helmet Astronaut Sticker"
+ },
+ {
+  "id": "lol.1v1.playerstickers.pack.34",
+  "kind": "sticker",
+  "image": "planet sticker",
+  "name": "Planet Sticker"
+ },
+ {
+  "id": "lol.1v1.playerstickers.pack.35",
+  "kind": "sticker",
+  "image": "rocket sticker",
+  "name": "Rocket Sticker"
+ },
+ {
+  "id": "lol.1v1.playerstickers.pack.36",
+  "kind": "sticker",
+  "image": "stars sticker",
+  "name": "Stars Sticker"
+ },
+ {
+  "id": "lol.1v1.playerstickers.pack.37",
+  "kind": "sticker",
+  "image": "gears explosion sticker",
+  "name": "Gears Explosion Sticker"
+ },
+ {
+  "id": "lol.1v1.playerstickers.pack.38",
+  "kind": "sticker",
+  "image": "laughing unicorn sticker",
+  "name": "Laughing Unicorn Sticker"
+ },
+ {
+  "id": "lol.1v1.playerstickers.pack.39",
+  "kind": "sticker",
+  "image": "mad robot sticker",
+  "name": "Mad Robot Sticker"
+ },
+ {
+  "id": "lol.1v1.playerstickers.pack.40",
+  "kind": "sticker",
+  "image": "sad robot sticker",
+  "name": "Sad Robot Sticker"
+ },
+ {
+  "id": "lol.1v1.playerstickers.pack.41",
+  "kind": "sticker",
+  "image": "unicorn rainbow sticker",
+  "name": "Unicorn Rainbow Sticker"
+ },
+ {
+  "id": "lol.1v1.playerstickers.pack.42",
+  "kind": "sticker",
+  "image": "vomiting unicorn sticker",
+  "name": "Vomiting Unicorn Sticker"
+ },
+ {
+  "id": "lol.1v1.playerstickers.pack.43",
+  "kind": "sticker",
+  "image": "bunny girl sticker",
+  "name": "Bunny Girl Sticker"
+ },
+ {
+  "id": "lol.1v1.playerstickers.pack.44",
+  "kind": "sticker",
+  "image": "bunny onesie sticker",
+  "name": "Bunny Onesie Sticker"
+ },
+ {
+  "id": "lol.1v1.playerstickers.pack.45",
+  "kind": "sticker",
+  "image": "space bunny sticker",
+  "name": "Space Bunny Sticker"
+ },
+ {
+  "id": "lol.1v1.playerstickers.pack.46",
+  "kind": "sticker",
+  "image": "carrot sticker",
+  "name": "Carrot Sticker"
+ },
+ {
+  "id": "lol.1v1.playerstickers.pack.47",
+  "kind": "sticker",
+  "image": "easter egg sticker",
+  "name": "Easter Egg Sticker"
+ },
+ {
+  "id": "lol.1v1.playerstickers.pack.48",
+  "kind": "sticker",
+  "image": "disco ball",
+  "name": "Disco Ball"
+ },
+ {
+  "id": "lol.1v1.playerstickers.pack.49",
+  "kind": "sticker",
+  "image": "fire skull",
+  "name": "Fire Skull"
+ },
+ {
+  "id": "lol.1v1.playerstickers.pack.50",
+  "kind": "sticker",
+  "image": "loser hand",
+  "name": "Loser Hand"
+ },
+ {
+  "id": "lol.1v1.playerstickers.pack.51",
+  "kind": "sticker",
+  "image": "pop",
+  "name": "Pop"
+ },
+ {
+  "id": "lol.1v1.playerstickers.pack.52",
+  "kind": "sticker",
+  "image": "smallest violin",
+  "name": "Smallest Violin"
+ },
+ {
+  "id": "lol.1v1.playerstickers.pack.53",
+  "kind": "sticker",
+  "image": "u rock 2",
+  "name": "U Rock 2"
+ },
+ {
+  "id": "lol.1v1.playerstickers.pack.54",
+  "kind": "sticker",
+  "image": "anubis",
+  "name": "Anubis"
+ },
+ {
+  "id": "lol.1v1.playerstickers.pack.55",
+  "kind": "sticker",
+  "image": "hel",
+  "name": "Hel"
+ },
+ {
+  "id": "lol.1v1.playerstickers.pack.56",
+  "kind": "sticker",
+  "image": "lightning cloud",
+  "name": "Lightning Cloud"
+ },
+ {
+  "id": "lol.1v1.playerstickers.pack.57",
+  "kind": "sticker",
+  "image": "thank you hand",
+  "name": "Thank You Hand"
+ },
+ {
+  "id": "lol.1v1.playerstickers.pack.58",
+  "kind": "sticker",
+  "image": "zeus",
+  "name": "Zeus"
+ },
+ {
+  "id": "lol.1v1.playerstickers.pack.59",
+  "kind": "sticker",
+  "image": "Keysar",
+  "name": "Keysar"
+ },
+ {
+  "id": "lol.1v1.playerstickers.pack.60",
+  "kind": "sticker",
+  "image": "Inde",
+  "name": "Inde"
+ },
+ {
+  "id": "lol.1v1.playerstickers.pack.61",
+  "kind": "sticker",
+  "image": "MasterOhad",
+  "name": "Masterohad"
+ },
+ {
+  "id": "lol.1v1.playerstickers.pack.62",
+  "kind": "sticker",
+  "image": "RainbowQueen",
+  "name": "Rainbowqueen"
+ },
+ {
+  "id": "lol.1v1.playerstickers.pack.63",
+  "kind": "sticker",
+  "image": "Cycnic",
+  "name": "Cycnic"
+ },
+ {
+  "id": "lol.1v1.playerstickers.pack.64",
+  "kind": "sticker",
+  "image": "RonenGG",
+  "name": "Ronengg"
+ },
+ {
+  "id": "lol.1v1.playerstickers.pack.65",
+  "kind": "sticker",
+  "image": "diver cry",
+  "name": "Diver Cry"
+ },
+ {
+  "id": "lol.1v1.playerstickers.pack.66",
+  "kind": "sticker",
+  "image": "sun angry",
+  "name": "Sun Angry"
+ },
+ {
+  "id": "lol.1v1.playerstickers.pack.67",
+  "kind": "sticker",
+  "image": "sun sweat",
+  "name": "Sun Sweat"
+ },
+ {
+  "id": "lol.1v1.playerstickers.pack.68",
+  "kind": "sticker",
+  "image": "sun tongue",
+  "name": "Sun Tongue"
+ },
+ {
+  "id": "lol.1v1.playerstickers.pack.69",
+  "kind": "sticker",
+  "image": "surfer hand",
+  "name": "Surfer Hand"
+ },
+ {
+  "id": "lol.1v1.playerstickers.pack.70",
+  "kind": "sticker",
+  "image": "cactus angry",
+  "name": "Cactus Angry"
+ },
+ {
+  "id": "lol.1v1.playerstickers.pack.71",
+  "kind": "sticker",
+  "image": "cactus happy",
+  "name": "Cactus Happy"
+ },
+ {
+  "id": "lol.1v1.playerstickers.pack.72",
+  "kind": "sticker",
+  "image": "cowboy happy",
+  "name": "Cowboy Happy"
+ },
+ {
+  "id": "lol.1v1.playerstickers.pack.73",
+  "kind": "sticker",
+  "image": "cowboy sad",
+  "name": "Cowboy Sad"
+ },
+ {
+  "id": "lol.1v1.playerstickers.pack.74",
+  "kind": "sticker",
+  "image": "howdy partner",
+  "name": "Howdy Partner"
+ },
+ {
+  "id": "lol.1v1.playerstickers.pack.75",
+  "kind": "sticker",
+  "image": "yee haw",
+  "name": "Yee Haw"
+ },
+ {
+  "id": "lol.1v1.weaponskins.melee.pickaxe.default",
+  "kind": "weaponskin",
+  "name": "Pickaxe"
+ },
+ {
+  "id": "lol.1v1.weaponskins.melee.pickaxe.test",
+  "kind": "weaponskin"
+ },
+ {
+  "id": "lol.1v1.weaponskins.melee.pickaxe.scifihammer",
+  "kind": "weaponskin",
+  "name": "scifihammer_gameHud"
+ },
+ {
+  "id": "lol.1v1.bundlepacks.1",
+  "kind": "bundle"
+ },
+ {
+  "id": "lol.1v1.bundlepacks.starterpack",
+  "kind": "bundle"
+ },
+ {
+  "id": "lol.1v1.bundlepacks.starterpack.sale",
+  "kind": "bundle"
+ },
+ {
+  "id": "lol.1v1.bundlepacks.valuepack",
+  "kind": "bundle"
+ },
+ {
+  "id": "lol.1v1.bundlepacks.valuepack.sale",
+  "kind": "bundle"
+ },
+ {
+  "id": "lol.1v1.bundlepacks.megaoffer",
+  "kind": "bundle"
+ },
+ {
+  "id": "lol.1v1.bundlepacks.megaoffer.sale",
+  "kind": "bundle"
+ },
+ {
+  "id": "lol.1v1.bundlepacks.rareoffer",
+  "kind": "bundle"
+ },
+ {
+  "id": "lol.1v1.bundlepacks.epicoffer",
+  "kind": "bundle"
+ },
+ {
+  "id": "lol.1v1.coins.pack.1",
+  "kind": "coins"
+ },
+ {
+  "id": "lol.1v1.coins.pack.2",
+  "kind": "coins"
+ },
+ {
+  "id": "lol.1v1.coins.pack.3",
+  "kind": "coins"
+ },
+ {
+  "id": "lol.1v1.coins.pack.4",
+  "kind": "coins"
+ },
+ {
+  "id": "lol.1v1.coins.pack.5",
+  "kind": "coins"
+ },
+ {
+  "id": "lol.1v1.coins.pack.6",
+  "kind": "coins"
+ },
+ {
+  "id": "lol.1v1.coins.pack.newcomer",
+  "kind": "coins"
+ },
+ {
+  "id": "lol.1v1.battle.pass.premium",
+  "kind": "battlepass"
+ }
+]

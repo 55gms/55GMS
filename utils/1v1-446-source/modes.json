@@ -1,0 +1,480 @@
+{
+ "menu": [
+  {
+   "id": "1v1",
+   "name_key": "mode_name_1v1",
+   "name": "1v1"
+  },
+  {
+   "id": "2v2",
+   "name_key": "mode_name_2v2",
+   "name": "2v2"
+  },
+  {
+   "id": "3v3",
+   "name": "3v3"
+  },
+  {
+   "id": "4v4",
+   "name": "4v4"
+  },
+  {
+   "id": "1v1_Competitive",
+   "name_key": "mode_name_1v1",
+   "name": "1v1"
+  },
+  {
+   "id": "BoxFight_1v1",
+   "name_key": "mode_name_box_1v1",
+   "name": "Box 1v1"
+  },
+  {
+   "id": "BoxFight_1v1_Competitive",
+   "name_key": "mode_name_box_comp",
+   "name": "Box Comp"
+  },
+  {
+   "id": "Teams_2v2_Competitive",
+   "name_key": "mode_name_2v2_comp",
+   "name": "2v2 Comp"
+  },
+  {
+   "id": "BoxFight_Teams_2v2",
+   "name_key": "mode_name_box_2v2",
+   "name": "Box 2v2"
+  },
+  {
+   "id": "BoxFight_Big",
+   "name": "Big Box"
+  },
+  {
+   "id": "BoxFight_Big_Custom",
+   "name": "Big Box"
+  },
+  {
+   "id": "BattleRoyale_Teams_2v2",
+   "name_key": "mode_name_battle_royale_duos",
+   "name": "Battle-Royale Duos"
+  },
+  {
+   "id": "BattleRoyale",
+   "name": "Battle Royale"
+  },
+  {
+   "id": "BattleRoyale_Custom",
+   "name": "Battle Royale "
+  },
+  {
+   "id": "1v1_Clash",
+   "name": "1v1 Clash"
+  },
+  {
+   "id": "1v1_Clash_Custom",
+   "name": "1v1 Clash"
+  },
+  {
+   "id": "Showdown",
+   "name": "Showdown"
+  },
+  {
+   "id": "Showdown_Custom",
+   "name": "Showdown"
+  },
+  {
+   "id": "Showdown_Offline",
+   "name": "Showdown"
+  },
+  {
+   "id": "GrandBattleRoyale",
+   "name_key": "mode_name_battle_royale",
+   "name": "Battle Royale"
+  },
+  {
+   "id": "GrandBattleRoyaleZeroBuilds",
+   "name": "BR Zero Builds"
+  },
+  {
+   "id": "BattleRoyaleFirstMatch",
+   "name_key": "mode_name_battle_royale",
+   "name": "Battle Royale"
+  },
+  {
+   "id": "GrandBattleRoyale_Custom",
+   "name_key": "mode_name_battle_royale",
+   "name": "Battle Royale"
+  },
+  {
+   "id": "GrandBattleRoyale_Duos",
+   "name_key": "mode_name_battle_royale_duos_ver_2",
+   "name": "Battle Royale Duos"
+  },
+  {
+   "id": "MiniBattleRoyale",
+   "name_key": "mode_name_battle_royale",
+   "name": "Battle Royale"
+  },
+  {
+   "id": "MiniBattleRoyale_Custom",
+   "name": "Mini BR"
+  },
+  {
+   "id": "MiniBattleRoyale_Duos",
+   "name_key": "mode_name_battle_royale_duos_ver_2",
+   "name": "Battle Royale Duos"
+  },
+  {
+   "id": "FFA_Winter",
+   "name_key": "mode_name_snow_ffa",
+   "name": "Snow FFA"
+  },
+  {
+   "id": "FFA_Normal",
+   "name": "Normal FFA"
+  },
+  {
+   "id": "BattleRoyale_ZoneWars",
+   "name_key": "mode_name_zone",
+   "name": "Zone"
+  },
+  {
+   "id": "Snow_Zone",
+   "name": "Snow Zone"
+  },
+  {
+   "id": "Teams_City_ZoneWars",
+   "name_key": "mode_name_zone_duos",
+   "name": "Zone Duos"
+  },
+  {
+   "id": "City_ZoneWars_Custom",
+   "name": "City Zone"
+  },
+  {
+   "id": "1v1_Custom",
+   "name": "1v1 Arena"
+  },
+  {
+   "id": "Deathmatch_Custom",
+   "name": "Deathmatch"
+  },
+  {
+   "id": "MiniBoxFight_Custom",
+   "name": "Mini Box"
+  },
+  {
+   "id": "BoxFight_Custom",
+   "name": "Box"
+  },
+  {
+   "id": "Zone_Custom",
+   "name": "Zone"
+  },
+  {
+   "id": "Vikings_Teams_3v3",
+   "name_key": "mode_name_team_deathmatch",
+   "name": "Team Deathmatch"
+  },
+  {
+   "id": "Vikings_Custom",
+   "name": "Vikings Deathmatch"
+  },
+  {
+   "id": "PipeRun_Custom",
+   "name": "Race"
+  },
+  {
+   "id": "PipeRun_Race",
+   "name": "Race"
+  },
+  {
+   "id": "Gulag",
+   "name_key": "mode_name_gulag_1v1",
+   "name": "Gulag 1v1"
+  },
+  {
+   "id": "Gulag_Custom",
+   "name": "Gulag 1v1"
+  },
+  {
+   "id": "Gulag_2v2",
+   "name": "Gulag 2v2"
+  },
+  {
+   "id": "Farm",
+   "name_key": "mode_name_farm_1v1",
+   "name": "Farm 1v1"
+  },
+  {
+   "id": "Farm_Custom",
+   "name": "Farm"
+  },
+  {
+   "id": "Farm_2v2",
+   "name_key": "mode_name_farm_2v2",
+   "name": "Farm 2v2"
+  },
+  {
+   "id": "Arena",
+   "name_key": "mode_name_1v1_arena",
+   "name": "1v1 Arena"
+  },
+  {
+   "id": "Pumpkin_Ball",
+   "name": "Pumpkin Ball"
+  },
+  {
+   "id": "Zombies_Co-op",
+   "name": "Zombies"
+  },
+  {
+   "id": "Zombies_Custom",
+   "name": "Zombies"
+  },
+  {
+   "id": "PipeRun",
+   "name": "Pipe Run"
+  },
+  {
+   "id": "BotsPracticeMatchFTUE",
+   "name": "BR Practice"
+  },
+  {
+   "id": "Practice",
+   "name": "Free Build"
+  },
+  {
+   "id": "Zombies",
+   "name": "Zombies"
+  },
+  {
+   "id": "AimTrainer",
+   "name": "Aim Trainer"
+  },
+  {
+   "id": "BotsPracticeMatch",
+   "name": "BR Practice"
+  }
+ ],
+ "properties_strings": [
+  "ModesProperties",
+  "1v1",
+  "NormalMap",
+  "d",
+  "1v1_Competitive",
+  "NormalMap",
+  "1v1_Custom",
+  "Custom1v1Map",
+  "@",
+  "2v2",
+  "NormalMap",
+  "Z",
+  "3v3",
+  "NormalMap",
+  "Z",
+  "4v4",
+  "NormalMap",
+  "Z",
+  "AimTrainer",
+  "AimTrainerOffline",
+  "WeaponTest",
+  "WeaponTestOffline",
+  "Arena",
+  "Custom1v1Map",
+  "d",
+  "1v1_Clash",
+  "Zombies",
+  "CityClash_01",
+  "WesternClash_01",
+  "Z",
+  "1v1_Clash_Custom",
+  "Zombies",
+  "CityClash_01",
+  "WesternClash_01",
+  "Z",
+  "BattleRoyale",
+  "NormalMapZone",
+  ",",
+  "Showdown",
+  "WesternUFO_BR",
+  "Showdown",
+  "Showdown_Custom",
+  "WesternUFO_BR",
+  "Showdown",
+  "Showdown_Offline",
+  "WesternUFO_BR",
+  "Showdown",
+  "GrandBattleRoyale",
+  "WesternUFO_BR",
+  "GrandBattleRoyale",
+  "GrandBattleRoyale",
+  "GUID:02d65a152ae44e54483f85f51fd6ed8b",
+  "Solo",
+  "GrandBattleRoyale_Duos",
+  "GUID:02d65a152ae44e54483f85f51fd6ed8b",
+  "Duo",
+  "'",
+  "BattleRoyale",
+  "GrandBattleRoyaleZeroBuilds",
+  "GrandBattleRoyale",
+  "'",
+  "BattleRoyale",
+  "BattleRoyaleFirstMatch",
+  "GrandBattleRoyale",
+  "'",
+  "BattleRoyale",
+  "GrandBattleRoyale_Custom",
+  "WesternUFO_BR",
+  "GrandBattleRoyale",
+  "'",
+  "BattleRoyale",
+  "GrandBattleRoyale_Duos",
+  "WesternUFO_BR",
+  "GrandBattleRoyale",
+  "'",
+  "BattleRoyale",
+  "MiniBattleRoyale",
+  "MiniBattleRoyale",
+  "MiniBattleRoyale",
+  "GUID:02d65a152ae44e54483f85f51fd6ed8b",
+  "Solo",
+  "MiniBattleRoyale_Duos",
+  "GUID:02d65a152ae44e54483f85f51fd6ed8b",
+  "Duo",
+  "'",
+  "BattleRoyale",
+  "MiniBattleRoyaleBots",
+  "BotsPracticeMatch",
+  "'",
+  "BattleRoyale",
+  "MiniBattleRoyaleBotsTeams",
+  "BotsPracticeMatch",
+  "'",
+  "BattleRoyale",
+  "BotsPracticeMatch",
+  "WesternUFO_BR",
+  "GrandBattleRoyale",
+  "'",
+  "BotsPracticeMatchFTUE",
+  "BotsPracticeMatch",
+  "'",
+  "MiniBattleRoyale_Custom",
+  "MiniBattleRoyale",
+  "'",
+  "BattleRoyale",
+  "MiniBattleRoyale_Duos",
+  "MiniBattleRoyale",
+  "'",
+  "BattleRoyale",
+  "BattleRoyale_Custom",
+  "NormalMapZone",
+  ",",
+  "BattleRoyale_Teams_2v2",
+  "NormalMapZone",
+  ",",
+  "BattleRoyale_ZoneWars",
+  "Cubes",
+  ",",
+  "BoxFight_1v1",
+  "BoxFight",
+  "Z",
+  "BoxFight_Big",
+  "BoxFight_Big",
+  "BoxFight_Big_Custom",
+  "BoxFight_Big",
+  "BoxFight_1v1_Competitive",
+  "BoxFight",
+  "Z",
+  "BoxFight_Custom",
+  "BoxFight_Teams",
+  "Z",
+  "BoxFight_Teams_2v2",
+  "BoxFight_Teams",
+  "Z",
+  "City_ZoneWars_Custom",
+  "CityMap",
+  ",",
+  "Deathmatch_Custom",
+  "NormalMap",
+  "@",
+  "Farm",
+  "Farm",
+  "Z",
+  "Farm_2v2",
+  "Farm",
+  "Z",
+  "Farm_Custom",
+  "Farm",
+  "Z",
+  "FFA_Winter",
+  "FFA_Winter",
+  "x",
+  "FFA_Normal",
+  "NormalMap",
+  "x",
+  "FreeForAll",
+  "NormalMap",
+  "X",
+  "2",
+  "Gulag",
+  "Gulag",
+  "Z",
+  "Gulag_2v2",
+  "Gulag",
+  "Z",
+  "Gulag_Custom",
+  "Gulag",
+  "MiniBoxFight_Custom",
+  "BoxFight",
+  "Z",
+  "Party",
+  "NormalMap",
+  "@",
+  "PipeRun",
+  "Deathrun",
+  "PipeRun_Custom",
+  "Deathrun",
+  "PipeRun_Race",
+  "Deathrun",
+  "Practice",
+  "NormalMap",
+  "Pumpkin_Ball",
+  "PumpkinBallFarm",
+  "d",
+  "Snow_Zone",
+  "SnowZone",
+  ",",
+  "Teams_2v2",
+  "NormalMap",
+  "X",
+  "Teams_2v2_Competitive",
+  "NormalMapZone",
+  ",",
+  "Teams_City_ZoneWars",
+  "CityMap",
+  ",",
+  "Test",
+  "Test",
+  "@",
+  "ShortTutorial",
+  "ShortTutorial",
+  "$",
+  "LongTutorial",
+  "LongTutorial",
+  "$",
+  "Vikings_Custom",
+  "Vikings",
+  "x",
+  "Vikings_Teams_3v3",
+  "Vikings",
+  "x",
+  "Zombies",
+  "Zombies",
+  "Zombies_Co-op",
+  "Zombies",
+  "Zombies_Custom",
+  "Zombies",
+  "Zone_Custom",
+  "Cubes",
+  ","
+ ]
+}
