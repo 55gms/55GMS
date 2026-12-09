@@ -1,3 +1,4 @@
+import { readFileSync, statSync } from "fs";
 import path from "path";
 import compression from "compression";
 
@@ -25,6 +26,58 @@ export function setStaticCacheHeaders(res, filePath) {
 }
 
 export const staticOptions = { setHeaders: setStaticCacheHeaders };
+
+const ONE_YEAR = 365 * ONE_DAY;
+export const IMMUTABLE_CACHE_CONTROL = `public, max-age=${ONE_YEAR}, immutable`;
+const VERSIONED_ASSET = /^\/assets\/[^?]+\.(?:js|css)$/;
+
+// The asset token of the build on disk now. Read from the manifest beside the
+// served tree and re-read when that file changes, so a worker that booted
+// before a deploy swapped dist/current never vouches for the new files under
+// the old build's token.
+function currentAssetVersion(manifestPath, cache) {
+  let stat;
+  try {
+    stat = statSync(manifestPath);
+  } catch {
+    return null;
+  }
+  if (cache.ino !== stat.ino || cache.mtimeMs !== stat.mtimeMs) {
+    cache.ino = stat.ino;
+    cache.mtimeMs = stat.mtimeMs;
+    try {
+      cache.version = JSON.parse(readFileSync(manifestPath, "utf8")).assetVersion;
+    } catch {
+      cache.version = null;
+    }
+  }
+  return cache.version || null;
+}
+
+// A built tree rewrites every /assets/*.js|css reference to ?v=<assetVersion>
+// (scripts/build/asset-version.js), and each build has its own token, so a
+// request carrying exactly the current build's token can be cached for good.
+// Any other ?v= (game pages under misc/, which are never rebuilt, or an old
+// build's token) keeps the normal caching. Serving static/ (no manifest)
+// changes nothing.
+export function createStaticOptions(manifestPath) {
+  const cache = {};
+  return {
+    setHeaders(res, filePath) {
+      const req = res.req;
+      const token = req?.query?.v;
+      if (
+        typeof token === "string" &&
+        VERSIONED_ASSET.test(req.path) &&
+        token === currentAssetVersion(manifestPath, cache)
+      ) {
+        res.setHeader("Cache-Control", IMMUTABLE_CACHE_CONTROL);
+        return;
+      }
+      setStaticCacheHeaders(res, filePath);
+    },
+  };
+}
 
 // For answers that depend on who is asking (accounts, saves, chat, billing).
 // Browsers read Cache-Control; CDNs read CDN-Cache-Control or
