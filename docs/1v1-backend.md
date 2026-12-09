@@ -1,212 +1,215 @@
-# 1v1.lol backend
+# 1v1.lol backend (build 4.46)
 
-1v1.lol (build 3.800, `static/misc/nowgg/`) keeps a signed-in player's data on
+1v1.LOL 4.46 (`static/misc/1v1-446/`) keeps a signed-in player's data on
 its own backend, Firebase Cloud Functions at
-`https://us-central1-justbuild-cdb86.cloudfunctions.net/`, which no longer
-works for us. 55GMS answers those calls instead. This page records what the
-game sends and what it accepts, worked out from its IL2CPP metadata
-(`ApiUrls`, `FirebaseManager`, `ServerUser` and the string literals) and by
-running it against a stub that logged every request.
+`https://us-central1-justbuild-cdb86.cloudfunctions.net/`, its configuration
+in Firebase Remote Config and its login and telemetry on Playtika's PSF. None
+of these work for us. 55GMS answers them instead. This page records what the
+game sends and what it accepts. It was worked out from the IL2CPP metadata
+(Il2CppDumper 6.7.46 on the build's wasm and `global-metadata.dat`: request
+and reply classes, their `JsonProperty` names, the string literals), the
+build's data (`LocalProductsData`, `ModesMenuSettings`, `ModesProperties`,
+`PhotonServerSettings`, the Addressables catalog) and by driving the game
+headless against `scripts/1v1-446-stub.mjs`, which logs every call. Rows
+marked *unverified* are read from the classes and still have to be seen
+working; the task that builds the call checks them against the stub.
 
-## On 55GMS
+The 3.800 contract this replaces is in git history.
 
-A 55GMS account stands in for the game's Google login. Everything below is on
-when `utils/features.js` turns `onev1` on: the Postgres account backend,
-`ADMIN_TOKEN_SECRET` and `MP_SHARED_SECRET` (the same value as the
-multiplayer server's). Coin sales also need billing (`docs/billing.md`).
+## Build
 
-- **The page** (`static/misc/nowgg/index.html`, never rebuilt) fetches a game
-  token from `POST /api/1v1/token` for the signed-in account. Its stand-ins
-  for `firebaseLogin`, `retrieveIdToken`, `getCurrentUserDisplayName` and
-  `firebaseLogout` hand the game that token and the handle; a signed-out
-  player who presses Login goes to `/login?next=<the page>` and comes back
-  signed in. Calls to the game's backend go to `/api/1v1/fn/<path>`, the
-  remote config comes from `GET /api/1v1/config`, Photon connections carry
-  the token as `?gms=`, Xsolla's payment widget is replaced by a panel that
-  opens Stripe Checkout, and LOL Pass premium offers 55GMS Premium.
-- **The routes** are `routes/onev1.js`. Game calls are authorized by the
-  game token in `auth-token` (a scoped token, 12 hours) and the 55GMS
-  session it was made for (cookie or `X-GMS-Session`, which the page adds),
-  so signing out of the site signs the game out; the page also drops the
-  token when another tab signs out. `/api/1v1/internal/*`
-  answers only the multiplayer server: loopback, no `X-Forwarded-For`, and
-  `X-MP-Secret`.
-- **The data** (`services/onev1Schema.js`, added by `node scripts/add-1v1.js`)
-  is one profile per account (XP, stats, ratings, equipped skin), owned items,
-  battle pass progress, a coin ledger and decided matches. Coins are the sum
-  of the ledger; every change has a unique `source`, so nothing counts twice.
-- **Nothing the game reports changes a number.** Rating, wins, kills, XP and
-  battle pass XP come only from results the multiplayer server decides
-  (`/api/1v1/internal/match`, `services/onev1.js` `applyMatch`): Elo with
-  K 32 from 0 (the game shows it as the competitive rank, so it starts empty), a team's rating the mean of its members, rated matches
-  between the same two accounts worth 1, ½, ¼ and then nothing within 24
-  hours, at most 20 rated matches an hour, 50 XP for a win and 25 otherwise
-  (none for leaving). `rating/updateMMR` and `player/updateProgressAndStats`
-  answer `{}` and do nothing.
-- **Spending** happens on the server at its own prices
-  (`services/onev1Config.js`, from `utils/1v1-config.json`), under the
-  account's row lock.
-- **Coins for money** (`services/onev1Coins.js`): `product/xsollaToken`
-  makes a Stripe Checkout session (one-off payment, priced from the coin
-  pack) and returns its URL as the token; the page's panel opens it in a new
-  tab and polls `/api/1v1/fn/coins/status`, which credits a paid session if
-  the webhook has not yet. Refunds take back their share of the coins and
-  disputes all of them, even below zero; a negative balance cannot spend.
-- **LOL Pass**: season 1, 22 tiers 250 XP apart, a free reward (masks) and
-  a premium one (shop skins, coin packs) on each. Premium is
-  `users.premium` at claim time. The config's `end_date` is always a year
-  ahead: the game shows the pass only while it is in the future. The game
-  claims every reward listed as earned and not claimed by itself.
-- **Rewarded ads** are counted only with a 55GMS Ads grant the server redeems
-  (`/api/v1/rewards/redeem` on `ADS_SERVER_URL`, game id `nowgg`). This
-  build's screens never start one.
+- Unity 2021.3.28f1, WebGL, IL2CPP, Addressables 1.22.3. Company
+  `JustPlay.LOL`, product `1v1.LOL`, version `4.46`.
+- Files: `Build/WebGL.{data,wasm,framework.js,loader.js}` and
+  `StreamingAssets/aa/` (catalog and 16 bundles). The catalog's bundle ids are
+  `{UnityEngine.AddressableAssets.Addressables.RuntimePath}/WebGL/<name>`, so
+  bundles load from `<streamingAssetsUrl>/aa/WebGL/`.
+- Hosted on 55gms/assets under `misc/1v1-446/`, files over 20 MB in 10 MB
+  parts, loaded with `GameLoader`/`GameParts` like `misc/bike-bros`.
+- The build's catalog (`utils/1v1-446-source/`, from
+  `scripts/1v1-446-source.py`): 286 skins `lol.1v1.playerskins.pack.<n>`,
+  24 pass masks `lol.1v1.playerskins.pack.tier.RV<n>`, 20 emotes
+  `lol.1v1.playeremotes.pack.<n>`, 75 stickers, weapons, armors, loot boxes,
+  bundles, 7 coin packs, `lol.1v1.battle.pass.premium`; 58 modes. Skin names
+  are not in the build (the original served them in remote config): 3.800's
+  names are kept for the ids it had, the rest are named from the model.
+
+## The page's side (framework externs)
+
+The game calls these on `window`; the page defines them.
+
+| Function | What the page does |
+| --- | --- |
+| `initializeFireBase()` | Starts the remote-config send (below). |
+| `checkIfConnected()` | Answers the login state: `SendMessage("PersistantObjects", "OnGotWebResponse", json)`. |
+| `signInSilently()`, `signInAnonymously()` | Same answer. |
+| `signInWithGoogle()` | Refreshes the 55GMS token; signed out → `/login?next=<page>`. |
+| `signOut()` | Answers as a guest. |
+| `returnIdToken()` | The current id token, or `""`. |
+| `initWebRVAd`, `showWebRVAd`, `requestNewAd`, `showInter` | 55GMS Ads (below). |
+| `showAds`, `hideAds`, `impl`, `setCOPPAFlag`, `updateFullscreen`, `lockedOccured` | No-ops. |
+| `getFirestoreListener(id)`, `detachFirestoreListener(id)` | No-ops; the first returns its id. |
+| `xsollaPurchase(token, isSandbox, productId, done)` | Stripe panel, as 3.800's Xsolla stand-in. |
+
+The GameObject is spelt `PersistantObjects`.
+
+**Login answer.** `OnGotWebResponse` takes `{"Result": 0, "Response": "<id token>"}`
+when signed in and `{"Result": 1, "Response": "Not connected"}` for a guest.
+The game splits the id token on `.` and reads the payload of the second part,
+so it must look like a JWT: the page sends
+`base64url({"alg":"HS256","typ":"JWT"}) + "." + <game token>`, and the game
+token's payload carries `uuid`, `user_id`, `sub` and `name`. The game sends
+the same id token back in `auth-token`; 55GMS drops the first segment of a
+three-segment token before verifying it.
+
+**Remote config.** The game reads it from
+`SendMessage("PersistantObjects", "ActivateRemoteConfig", json)`, a JSON object
+of strings, once, after `initializeFireBase` has been called; the page sends
+it a second later. Sending it before boot reaches Firebase loses it; sending
+nothing stops boot at `KeyNotFoundException: 'BattlePassID'`.
+
+## Remote config
+
+`GET /api/1v1/config` (`services/onev1Rc446.js`). Each section is a string
+`{"Configs":{"default":<section>}}` beside an id key whose value, `"default"`,
+picks the entry. Enums are accepted as names (`"LC"`, `"Rare"`,
+`"LOLCoins"`). The sections are built by `scripts/build-1v1-446-config.mjs`
+into `utils/1v1-446-config.json`; `end_date` of the pass is set a year ahead
+at serve time.
+
+| Section | Id key | Class | What 55GMS serves |
+| --- | --- | --- | --- |
+| `BattlePassV3` | `BattlePassID` | `FirebaseBattlePassData` | season 2, 3.800's 22 tiers, `placement_xp` [win, loss] |
+| `GameModesV4` | `GameModesID` | `FirebaseGameModesData` | default `1v1`; competitive `1v1_Competitive`; casual, practice and custom lists |
+| `ProductsV7` | `ProductsID` | `FirebaseProductsData` | skins, emotes, pickaxe, coin packs, pass premium and tier |
+| `GeneralConfigV4` | `GeneralConfigID` | `FirebaseGeneralConfigData` | links, ads, rv price, no tutorial, no age-gate popups |
+| `StoreSettingsV9` | `StoreSettingsID` | `FirebaseStoreSettingsData` | groups `tab_skins` (3.800's daily skins) and `tab_currency` |
+| `GameEventsV4` | `GameEventsID` | `FirebaseGameEventsData` | none |
+| `DailyRewardsV2` | `DailyRewardsID` | `FirebaseDailyRewardsData` | none |
+| `XPBank` | `XPBankID` | `is_active`, `max_xp`, … | off |
+| `ChallengesV2` | `ChallengesID` | `FirebaseChallengesData` | on, no bonuses |
+| `DailySpinsConfig` | `DailySpinsId` | `is_enabled`, `product`, `hours_to_refresh` | off |
+| `FTUEConfigV1` | `FTUEConfigID` | `FirebaseFTUEConfigData` | none |
+| `GameplaySettings` | `GameplaySettingsID` | `FirebaseGameplaySettingsData` | LOL-style HUD |
+| `Leaderboards` | `LeaderboardsID` | `FirebaseLeaderboardsData` | none yet (Task 5) |
+| `LimitedLockerSpinsConfig` | `LimitedLockerSpinID` | as daily spins | off |
+| `LootBoxesDataV2`, `LootBoxesGacha` | `LootBoxesId` | `FirebaseLootBoxesData`, `FirebaseGachaLootBoxesData` | empty |
+| `RankRoad` | `RankRoadID` | `FirebaseRankRoadData` | account road: unranked + 3 ranks in each of BRONZE … ELITE, coin rewards |
+| `RankXPGainPerGameMode` | `RankXPGainPerGameModeId` | `default_xp_per_rank {rank_id: [win, loss]}`, `gamemode_xp_per_rank_overrides` | per rank |
+| `TrophyRoadV2` | `TrophyRoadID` | `FirebaseTrophyRoadData` | season 1, 30 coin tiers |
+| `EquipmentV1` | `EquipmentID` | `are_loadouts_enabled` | off |
+| `Subscriptions` | `SubscriptionsId` | `FirebaseSubscriptionsData` | none |
+
+Learned the hard way:
+
+- `sale_start_date`/`sale_end_date` are a **sale window**, not availability.
+  An open window with no `SalePrices` shows placeholder prices and throws
+  `Nullable object must have a value`; products carry a closed window.
+- Rank road needs `account_road_data.tiers`, else boot throws in
+  `SelectMany`.
+- Store group names are localization keys: `tab_skins`, `tab_currency`,
+  `tab_offers`, `tab_battlepass`.
 
 ## Calling convention
 
-- Every call goes to `<base><path>`; the page rewrites the base to
-  `/api/1v1/fn/`.
-- The player's token is in the request header `auth-token` (the `token` that
-  `firebaseLogin` handed the game). `analytics` is sent without it.
-- `Content-Type: application/x-www-form-urlencoded`. JSON values travel
-  URL-encoded inside a field (`settings=<json>`, `events=<json>`). GETs carry
-  their parameters in the query string.
-- A 2xx answer is parsed as JSON by Newtonsoft, which matches property names
-  case-insensitively; the game's own names are PascalCase. An error is any
-  non-2xx with `{"error": "<message>"}`; the game logs the message and carries
-  on.
+- Calls go to `<base>v446_<group>/<call>`. The page rewrites the base to
+  `/api/1v1/fn/`; 55GMS strips the `v446_` prefix.
+- `auth-token: <id token>` on every call once signed in.
+- POST bodies are `application/x-www-form-urlencoded`; JSON values travel
+  inside a field. GETs carry parameters in the query string.
+- A 2xx answer is parsed by Newtonsoft (property names case-insensitive);
+  an error is a non-2xx.
 
-## Signing in
+## Boot sequence
 
-1. On load the game calls `firebaseLogin("anonymous", ok, err)` (in
-   `js/login.js`), which answers `{token: "", displayName: "guest"}`. That is
-   guest play.
-2. The main menu's "Login with Google" button calls
-   `firebaseLogin("google", ok, err)`, then `retrieveIdToken`. A guest who
-   presses a competitive mode sees "Login to play" and nothing is called: the
-   game blocks it itself, so the menu button is the way in.
-3. With a token, the game calls `GET player/login?nickname=<displayName>` and
-   builds the logged-in menu from the reply (below). It then sends
-   `POST userSettings/group settings=<json>` and
-   `POST player/rvSkinLastTime`.
-4. The profile screen has a Logout button (`firebaseLogout`).
+Seen against the stub:
 
-The game sends nothing to Photon that identifies a signed-in player: name
-server `Authenticate` carries only the region, version and app id. The page
-adds the 55GMS game token to the Photon websocket URL itself.
-
-## `player/login` reply
-
-```json
-{
-  "ID": "<uuid>",
-  "Nickname": "<handle>",
-  "HardCurrency": 777,
-  "SoftCurrency": 0,
-  "XP": 3456,
-  "Elo": 0,
-  "DuosRating": 0,
-  "Rating": 0,
-  "BoxRating": 0,
-  "CustomRating": 0,
-  "Deviation": 350,
-  "Volatility": 0.06,
-  "Stats": {
-    "TotalKills": 42,
-    "TotalDeaths": 7,
-    "Victories": { "1v1": 5, "BattleRoyale": 0 },
-    "Defeats": { "1v1": 2, "BattleRoyale": 0 },
-    "TotalGamesPlayed": 9,
-    "ConsecutiveWins": 3
-  },
-  "Premium": { "AdsDisabled": false, "LTV": 0 },
-  "Skins": {
-    "CharacterSkins": ["lol.1v1.playerskins.pack.23"],
-    "EquippedCharacterSkins": ["lol.1v1.playerskins.pack.23"],
-    "WeaponSkins": [],
-    "EquippedWeaponSkins": []
-  },
-  "BattlePass": {
-    "Seasons": {
-      "1": {
-        "XP": 120,
-        "IsPremium": false,
-        "ClaimedRewards": [],
-        "EarnedRewards": ["lol.1v1.playerskins.pack.tier.RV0"]
-      }
-    }
-  },
-  "RVData": {
-    "Watched": 0,
-    "CurrentSkin": "",
-    "LastRvSkinDateTime": "2020-01-01T00:00:00Z"
-  }
-}
-```
-
-- `HardCurrency` is the coin balance shown in the menu and shop.
-- `XP` drives the level shown (3456 XP is level 7, 36/1800).
-- The mode picker shows `Elo` on 1v1 Comp and `DuosRating` on 2v2 Comp.
-- The profile screen shows `Victories["1v1"]`, its share of
-  `Victories + Defeats`, `Victories["BattleRoyale"]`, `TotalKills`, kills per
-  death, and `ID`.
-- `Skins.CharacterSkins` lists owned item ids; the locker shows them.
-- `BattlePass.Seasons` is keyed by the season number (a non-number key breaks
-  the whole login). An id in `EarnedRewards` and not in `ClaimedRewards` shows
-  a Claim button.
-- **`Settings` must be left out** unless it holds every key the game looks up:
-  `"Settings": {}` throws `KeyNotFoundException` after login.
+1. `GET challenges/getChallengesData` (no token, before login).
+2. Remote config, then ~90 s of locale loading on a software renderer.
+3. `GET player/getRegionInfo`.
+4. Signed in: `GET player/login?device=&nickname=&limitedLockerSkins=<json>&equippedSkin=`
+   → `ServerUser`. Then, signed in or not, `GET player/guestLogin?id=<install id>`.
+5. Photon: name server, then master (below). `GET dailySpins/getDailySpinData2`,
+   `GET userSettings/time`, `POST battlePass/refreshBattlePass battlePassId=default`,
+   `GET friends`, `POST analytics events=<json>` every 10 s.
+6. A legal-consent popup ("Welcome … Accept") the first time; local only.
 
 ## Calls
 
-| Call                                                                                                                                                 | Request                                                                                                | Reply that works                                                                |
-| ---------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------- |
-| `GET player/login`                                                                                                                                   | `?nickname=`                                                                                           | the reply above                                                                 |
-| `POST userSettings/group`                                                                                                                            | `settings=<json object of string values>`                                                              | `{}`                                                                            |
-| `POST player/rvSkinLastTime`                                                                                                                         | none                                                                                                   | a JSON date string, `"2020-01-01T00:00:00Z"`                                    |
-| `POST product/coinPurchase` (buy a shop skin)                                                                                                        | `id=<skin id>&cost=<price>`                                                                            | `{}`: the game shows "Purchase success" and takes the coins off locally         |
-| `POST product/rvCoinPurchase` (mystery skin)                                                                                                         | `id=<one of rv_skins, picked by the game>`; costs `rv_settings.PriceLC`                                | `{}`                                                                            |
-| `POST player/skins/character/equip/list`                                                                                                             | `skinId=<id>`                                                                                          | `{}`                                                                            |
-| `GET product/xsollaToken` (coin pack)                                                                                                                | `?userName&itemId=lol.1v1.coins.pack.N&amount=<coins>&isSandbox=False&transactionId=<16 random chars>` | `{"token": "<t>"}`, then the shop flow below                                    |
-| `POST battlePass/claimReward`                                                                                                                        | `rewardId=<item id>&seasonId=1`                                                                        | `{}`                                                                            |
-| `POST battlePass/buyTierUp`                                                                                                                          | `battlePassId=default`                                                                                 | `{}`                                                                            |
-| `POST battlePass/buyPremium`                                                                                                                         | the game checks coins against `premium_price` (0) itself, then asks when "Activate" is pressed         | `{}` for a 55GMS Premium account; 402 otherwise, and the page offers `/premium` |
-| `POST rating/updateMMR`                                                                                                                              | `strongerPlayer`, `weakerPlayer` (the game's own rating maths)                                         | ignored                                                                         |
-| `POST player/updateProgressAndStats`                                                                                                                 | `gameMode`, `killsCount`, `deathsCount`, `isVictory`, `isCompetitive`, `rankType`                      | ignored                                                                         |
-| `POST player/boostBattlePassRewards`                                                                                                                 | `isVictory`, `battlePassId`                                                                            | ignored                                                                         |
-| `POST player/nickname`                                                                                                                               | the new name                                                                                           | ignored: the name is the 55GMS handle                                           |
-| `POST analytics`                                                                                                                                     | `events=<json>`, no token                                                                              | `{}`                                                                            |
-| `leaderboards`, `leaderboards/info`, `player/rv`, `player/emotes*`, `player/skins*`, `battlePass/earnRewards`, `userSettings`, `userSettings/single` | not reached from any screen of this build                                                              |                                                                                 |
+| Call | Request | Reply | Seen working |
+| --- | --- | --- | --- |
+| `GET player/getRegionInfo` | none | `RegionInfo {Country, Region, IsBlocked, HasAgeGate, AgeGateLimit}` | yes |
+| `GET player/guestLogin` | `?id=<install id>` | `GuestLoginModel {PsfToken}` (`""`) | yes |
+| `GET player/login` | above | `ServerUser` (below) | yes |
+| `GET userSettings/time` | none | a JSON string, RFC 1123 date. `{}` makes the game retry every 5 s and keeps the shop disabled | yes |
+| `POST battlePass/refreshBattlePass` | `battlePassId=default` | `UserBattlePass {Seasons, XPBankData}`. `{}` wipes the pass shown | yes |
+| `GET friends` | none | `UserFriends {Friends, SentInvites, PendingInvites, RecentlyPlayed}` of `FriendEntry {UserId, Timestamp, Status}` | parses |
+| `GET dailySpins/getDailySpinData2` | none | `{SpinsLeft, RvsLeft, MaxRvs, MaxSpins, LastTimeUsed}` | parses |
+| `GET challenges/getChallengesData` | none | `RemoteChallengesData {DailyChallenges, SeasonalChallenges: {id: {ID, Type, ConditionType, ConditionObject, PointsToComplete, Rewards, IsPremium}}, SeasonalDropDays}` | empty lists parse |
+| `POST product/coinPurchase` (buy with coins) | `id=<product>&cost=<price>&currencyType=LC` | `{}`: "Purchase success", coins taken off locally. One tap buys, no confirm | yes |
+| `POST player/skins/character/equip/list` | `skinId=<id>` | `{}` | sent |
+| `POST analytics` | `events=<json array>` | `{}` | yes |
+| `POST player/emotes/character/update` | *unverified* | `{}` | |
+| `POST player/skins/character/equip/weapon` | *unverified* | `{}` | |
+| `POST battlePass/claimReward`, `buyTierUp`, `buyPremium`, `engageFirstTimeWithBpSeason` | *unverified* (Task 5) | | |
+| `POST challenges/claimChallenges` | `dailyChallengesClaimed`, `seasonalChallengesClaimed` (JSON arrays of ids) | `ClaimChallengesMessage {UserBattlePass, UserChallenges}` *unverified* (Task 6) | |
+| `GET challenges/getUserChallenges`, `POST challenges/updateChallengesProgress` | *unverified* (Task 6) | `UserChallenges` | |
+| `friends/add`, `accept`, `reject`, `remove`, `invite`, `token`, `friendData`, `recentPlayers` | *unverified* (Task 7) | `friendData` → `{uuid: FriendData {IsRandomGeneratedName, EquippedCharacterSkin, LastLogin}}` | |
+| `leaderboards/getLeaderboardsData`, `checkForClaimableRewards` | *unverified* (Task 5) | | |
+| `rankRoad/claimRoadReward`, `trophyRoad/claimTierRewards` | *unverified* | | |
+| `player/updateProgressAndStats`, `rating/updateMMR`, `player/boostBattlePassRewards` | game-side results | ignored: results come from the referee | |
+| `rating/guestMMR` | *unverified* | | |
+| `dailySpins/consumeSpin2`, `consumeRv2`, `lootBox/*`, `dailyReward/*`, `ageGate/*`, `product/{multiProductPurchase,rvCoinPurchase,xsollaToken,checkTransaction}`, Steam and receipt calls, `player/setAccountForDeletion`, `player/nickname`, `reports/reportUser`, `userSettings`, `userSettings/group` | | not supported, or `{}` (Tasks 4–5) | |
 
-## Coin packs (the web shop)
+## `ServerUser`
 
-After `product/xsollaToken` the game runs `_Purchase(token, isSandbox)` from
-its framework JS. That loads `https://cdn.xsolla.net/embed/paystation/1.2.3/widget.min.js`,
-then calls:
+`services/onev1User446.js` builds it. Every collection is present (an empty
+list or object), so the game never meets null. Main fields:
 
-```js
-XPayStationWidget.init({ access_token: token, sandbox });
-XPayStationWidget.on(XPayStationWidget.eventTypes.STATUS_DONE, …);     // → WebPurchaseComplete "true"
-XPayStationWidget.on(XPayStationWidget.eventTypes.STATUS_TROUBLED, …); // → "false"
-XPayStationWidget.on(XPayStationWidget.eventTypes.CLOSE, …);           // → "false"
-XPayStationWidget.open();
-```
+- `ID`, `Nickname`, `CreatedAt`, `HardCurrency` (coins), `SoftCurrency` 0,
+  `LoLTokens` 0, `XP`.
+- Ratings: `Elo`, `CustomRating` (the game matches ranked 1v1 around it),
+  `DuosRating`, `BoxRating`, `Rating`, `Deviation`, `Volatility`.
+- `Skins {CharacterSkins, WeaponSkins, EquippedCharacterSkin, EquippedWeaponSkins, OwnedEmotes, EquippedEmotes}`.
+  `EquippedCharacterSkin` is one id (3.800 had a list).
+- `BattlePass {Seasons: {<season>: {IsPremium, XP, BoostEndTime, IsFirstEngagement, ClaimedRewards, EarnedRewards}}, XPBankData}`;
+  rewards are placements `{Tier, IsRewardPremium, ProductId}`. The game reads
+  the season named by `BattlePassV3.current_season` (2): 600 XP shows tier 3,
+  100/250.
+- `RankRoad {Seasons, AccountRoad {XP, HighestXP, AvailableRewards, ClaimedRewards}}`,
+  `TrophyRoad {Seasons}`.
+- `Challenges {CurrentFetchTime, LastFetchTime, LastDailyBonusClaimTime, CurrentStreak, DidClaimStreakBonus, DidClaimDailyBonus, DailyChallengesData, SeasonalChallengesData: {id: {Points, DidClaim, IsNew}}, ClaimReceipts}`.
+- `Friends` as `GET friends`. `Premium {AdsDisabled, LTV}`.
+  `Stats {TotalKills, TotalDeaths, Victories, Defeats, TotalGamesPlayed, ConsecutiveWins}`.
+- Also present and empty: `AgeGate`, `Settings`, `PrivacySettings`,
+  `DailyRewards`, `EventsProgression`, `Equipment`, `Inventory`,
+  `Leaderboards`, `Logins`, `AccountDeletion`, `Offers`, `Subscriptions`.
 
-The handlers call `unityInstance.SendMessage("MainMenuManagers", "WebPurchaseComplete", "true"|"false")`.
-The page stands in its own `XPayStationWidget`, so the token it gets is ours.
+## Playtika (PSF)
 
-## Rewarded ads
+The game also talks to `onevone.psf.playtika.com`: registration, mobile
+login and refresh, `login-service/me`, event streams and a STOMP messaging
+socket. The page sends these to `/api/1v1/psf/*` (`services/onev1Psf.js`),
+which answers with stand-in tokens; the messaging match is refused (404).
+Event streams are accepted and dropped.
 
-The game expects `window.InitRV(userId)` and `window.showRV()`
-(`js/IronSourceRV.js`) and answers to
-`SendMessage("MainMenuManagers", "RvReady")` and
-`SendMessage("MainMenuManagers", "RvWatchComplete", "true"|"false")`. No
-screen of this build called them, and the page's 55GMS Ads SDK tag has an
-empty `data-compat`, so rewarded ads have never run here.
+## Photon
 
-## Battle pass
+- PUN AppId `748df142-c087-424c-b6ca-b57f4b0db24d`, AppVersion sent
+  `0.287_2.42`, region `eu` (fixed), libversion 4.1.6.24.
+- Photon Chat AppId `a91bc262-1acd-4909-9b09-03afb98ee202`, AppVersion
+  `0.287`, region `us`; name-server auth carries `UserId` (225) = the player's
+  `ID`. After that it sends chat op 5 (`UpdateStatus`, status 2).
+- The page rewrites `*.exitgames.com` and `*.photonengine.io` sockets to
+  `/api/mp/1v1/ns?name=&gms=<game token>`.
+- Casual 1v1 against the current (3.800) server: `JoinLobby` `Typed:2`
+  `1v1Lobby`, `JoinRandomGame` with SQL filter `C0 = '1v1'`, create, join the
+  game server with player props `{platform, inputType, rankXP, elo, openSkill, skin, isLoggedIn, …}`.
+  That works as is.
 
-The LOL Pass button, the season popup and the pass screen appear only when the
-`BattlePass` remote config has an `end_date` in the future. The pass screen
-shows each tier's free and premium rewards from `tiers`, the progress within
-the current tier, "Activate" (premium, priced `premium_price`, advertised as
-"30 tiers") and a tier-up button priced `tier_up_price`.
+## Ads
+
+`requestNewAd` (interstitial between matches) must end with
+`OnWebInterstitialEnded`; the game holds matchmaking until it does.
+`showWebRVAd` answers `OnWebRVStarted`, then `OnWebRVEnded` with `"true"`
+or `"false"`, then `OnWebRVReady`. A no-fill ends at once with `"false"`.
