@@ -154,7 +154,11 @@ Seen against the stub:
 | `POST battlePass/claimReward`, `buyTierUp`, `buyPremium`, `engageFirstTimeWithBpSeason` | *unverified* (Task 5) | | |
 | `POST challenges/claimChallenges` | `dailyChallengesClaimed`, `seasonalChallengesClaimed` (JSON arrays of ids) | `ClaimChallengesMessage {UserBattlePass, UserChallenges}` *unverified* (Task 6) | |
 | `GET challenges/getUserChallenges`, `POST challenges/updateChallengesProgress` | *unverified* (Task 6) | `UserChallenges` | |
-| `friends/add`, `accept`, `reject`, `remove`, `invite`, `token`, `friendData`, `recentPlayers` | *unverified* (Task 7) | `friendData` → `{uuid: FriendData {IsRandomGeneratedName, EquippedCharacterSkin, LastLogin}}` | |
+| `GET friends` | | `UserFriends {Friends, SentInvites, PendingInvites, RecentlyPlayed}` of `{UserId, Timestamp, Status}` | yes |
+| `POST friends/invite` (in-game Add Friend: a request) | `friendId` (typed IDs arrive without dashes) | `{}` | yes |
+| `POST friends/accept`, `reject`, `remove` | `friendId` | `{}` | accept yes; the game's Remove confirm never opens |
+| `friends/token`, `POST friends/add` (friend link) | `add`: `friendId`, `token` *(name unverified)* | `token` → `TokenModel {Token, Timestamp}`, a friend-link token, never the login token | |
+| `friends/friendData`, `recentPlayers` | ids as a GET form body (dropped by the browser) | `{uuid: FriendData {Nickname, IsRandomGeneratedName, EquippedCharacterSkin, LastLogin}}` | yes |
 | `leaderboards/getLeaderboardsData`, `checkForClaimableRewards` | *unverified* (Task 5) | | |
 | `rankRoad/claimRoadReward`, `trophyRoad/claimTierRewards` | *unverified* | | |
 | `player/updateProgressAndStats`, `rating/updateMMR`, `player/boostBattlePassRewards` | game-side results | ignored: results come from the referee | |
