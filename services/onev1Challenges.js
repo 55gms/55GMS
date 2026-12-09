@@ -1,4 +1,11 @@
-import { GameError, accountOf, addCoins, exec, lockProfile, query } from "./onev1.js";
+import {
+  GameError,
+  accountOf,
+  addCoins,
+  exec,
+  lockProfile,
+  query,
+} from "./onev1.js";
 import { SEASON_446, dailyBonus446 } from "./onev1Config446.js";
 import { grantReachedRewards, passRow446 } from "./onev1Game446.js";
 import { sequelize } from "../models/index.js";
@@ -91,7 +98,12 @@ export function challengesData(now = Date.now()) {
 
 // What one decided match adds per challenge type for one player.
 // `result` = { outcome, kills, left, counters }.
-export function matchProgress({ outcome, kills = 0, left = false, counters = {} }) {
+export function matchProgress({
+  outcome,
+  kills = 0,
+  left = false,
+  counters = {},
+}) {
   if (left) return {};
   const out = {
     PlayMatch: 1,
@@ -137,12 +149,19 @@ const BONUS = "bonus";
 // UserChallenges for the day. The daily bonus is kept as a row of its own.
 export async function challengesReply(uuid, now = Date.now(), transaction) {
   const rows = new Map(
-    (await progressRows(uuid, periodOf(now), transaction)).map((row) => [row.challenge_id, row]),
+    (await progressRows(uuid, periodOf(now), transaction)).map((row) => [
+      row.challenge_id,
+      row,
+    ]),
   );
   const daily = {};
   for (const id of Object.keys(challengeDefs(now))) {
     const row = rows.get(id);
-    daily[id] = { Points: row?.progress || 0, DidClaim: Boolean(row?.claimed_at), IsNew: false };
+    daily[id] = {
+      Points: row?.progress || 0,
+      DidClaim: Boolean(row?.claimed_at),
+      IsNew: false,
+    };
   }
   const bonus = rows.get(BONUS)?.claimed_at;
   return {
@@ -160,7 +179,9 @@ export async function challengesReply(uuid, now = Date.now(), transaction) {
 
 function parseIds(value) {
   try {
-    const list = Array.isArray(value) ? value : JSON.parse(String(value || "[]"));
+    const list = Array.isArray(value)
+      ? value
+      : JSON.parse(String(value || "[]"));
     return Array.isArray(list) ? list.map(String).slice(0, 10) : [];
   } catch {
     return [];
@@ -173,7 +194,13 @@ async function pay(uuid, rewards, source, transaction) {
   let passXp = 0;
   for (const reward of rewards) {
     if (reward.RewardType === "LOLCoins") {
-      const paid = await addCoins(uuid, reward.Amount, "challenge", source, transaction);
+      const paid = await addCoins(
+        uuid,
+        reward.Amount,
+        "challenge",
+        source,
+        transaction,
+      );
       if (!paid) throw new GameError("Already claimed");
     } else if (reward.RewardType === "BPExp") {
       passXp += reward.Amount;
@@ -196,16 +223,27 @@ export async function claimChallenges(uuid, params, now = Date.now()) {
     const account = await accountOf(uuid, transaction);
     await lockProfile(uuid, transaction);
     const rows = new Map(
-      (await progressRows(uuid, period, transaction, true)).map((row) => [row.challenge_id, row]),
+      (await progressRows(uuid, period, transaction, true)).map((row) => [
+        row.challenge_id,
+        row,
+      ]),
     );
     const claimed = new Set(
-      [...rows.values()].filter((row) => row.claimed_at).map((row) => row.challenge_id),
+      [...rows.values()]
+        .filter((row) => row.claimed_at)
+        .map((row) => row.challenge_id),
     );
     let passXp = 0;
     for (const id of new Set(wanted)) {
       const def = defs[id];
       const row = rows.get(id);
-      if (!def || !row || claimed.has(id) || row.progress < def.PointsToComplete) continue;
+      if (
+        !def ||
+        !row ||
+        claimed.has(id) ||
+        row.progress < def.PointsToComplete
+      )
+        continue;
       await exec(
         `UPDATE onev1_challenges SET claimed_at = now()
           WHERE uuid = :uuid AND period = :period AND challenge_id = :id`,
@@ -213,16 +251,30 @@ export async function claimChallenges(uuid, params, now = Date.now()) {
         transaction,
       );
       claimed.add(id);
-      passXp += await pay(uuid, def.Rewards, `challenge:${uuid}:${id}:${period}`, transaction);
+      passXp += await pay(
+        uuid,
+        def.Rewards,
+        `challenge:${uuid}:${id}:${period}`,
+        transaction,
+      );
     }
-    if (wantsBonus && !claimed.has(BONUS) && Object.keys(defs).every((id) => claimed.has(id))) {
+    if (
+      wantsBonus &&
+      !claimed.has(BONUS) &&
+      Object.keys(defs).every((id) => claimed.has(id))
+    ) {
       await exec(
         `INSERT INTO onev1_challenges (uuid, period, challenge_id, progress, claimed_at)
          VALUES (:uuid, :period, :id, 0, now())`,
         { uuid, period, id: BONUS },
         transaction,
       );
-      passXp += await pay(uuid, dailyBonus446(), `challenge:${uuid}:${BONUS}:${period}`, transaction);
+      passXp += await pay(
+        uuid,
+        dailyBonus446(),
+        `challenge:${uuid}:${BONUS}:${period}`,
+        transaction,
+      );
     }
     if (passXp) {
       await passRow446(uuid, transaction, true);

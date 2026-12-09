@@ -56,7 +56,10 @@ export function serverUser446({
       ShouldShowUpdatedPermissionsPopup: false,
     },
     NonconsumablePacks: [],
-    Settings: { Controls: settings.Controls || {}, SettingsVersion: settings.SettingsVersion || 0 },
+    Settings: {
+      Controls: settings.Controls || {},
+      SettingsVersion: settings.SettingsVersion || 0,
+    },
     Skins: {
       CharacterSkins: skins,
       WeaponSkins: weaponSkins,
@@ -78,7 +81,10 @@ export function serverUser446({
       },
       XPBankData: { LastXPRefreshTimestamp: now / 1000, XPLeft: 0 },
     },
-    PrivacySettings: { HasSeenTailoredAdsPopup: true, HasAcceptedTailoredAds: false },
+    PrivacySettings: {
+      HasSeenTailoredAdsPopup: true,
+      HasAcceptedTailoredAds: false,
+    },
     TrophyRoad: road(),
     RankRoad: {
       ...road(),
@@ -89,7 +95,11 @@ export function serverUser446({
         ClaimedRewards: rankRoad.claimed,
       },
     },
-    DailyRewards: { Version: "0", Rewards: [], InfluencerCampaign: { LastSkinClaimTimestamp: 0 } },
+    DailyRewards: {
+      Version: "0",
+      Rewards: [],
+      InfluencerCampaign: { LastSkinClaimTimestamp: 0 },
+    },
     EventsProgression: { Events: {} },
     Equipment: {
       PowerScore: 0,
@@ -116,7 +126,12 @@ export function serverUser446({
       ClaimReceipts: [],
     },
     Leaderboards: { Nickname: nickname, Leaderboards: {} },
-    Friends: friends || { Friends: [], SentInvites: [], PendingInvites: [], RecentlyPlayed: [] },
+    Friends: friends || {
+      Friends: [],
+      SentInvites: [],
+      PendingInvites: [],
+      RecentlyPlayed: [],
+    },
     Premium: { AdsDisabled: premium, LTV: 0 },
     Stats: {
       TotalKills: stats.TotalKills || 0,
@@ -132,7 +147,11 @@ export function serverUser446({
       TotalLogins: 1,
       DailyConsecutiveLogins: 1,
     },
-    AccountDeletion: { ID: "", AccountDeleteTimestamp: 0, YoungUserDeleteTimestamp: 0 },
+    AccountDeletion: {
+      ID: "",
+      AccountDeleteTimestamp: 0,
+      YoungUserDeleteTimestamp: 0,
+    },
     Offers: { Offers: {} },
     Subscriptions: { Subscriptions: {} },
   };

@@ -19,12 +19,17 @@ const RECENT = 20;
 // The game's friend ID field takes letters and digits only, so a typed ID
 // arrives without its dashes; they are put back.
 export function dashed(id) {
-  const m = /^([0-9a-f]{8})([0-9a-f]{4})([0-9a-f]{4})([0-9a-f]{4})([0-9a-f]{12})$/i.exec(id);
+  const m =
+    /^([0-9a-f]{8})([0-9a-f]{4})([0-9a-f]{4})([0-9a-f]{4})([0-9a-f]{12})$/i.exec(
+      id,
+    );
   return m ? m.slice(1).join("-") : id;
 }
 
 function otherOf(params) {
-  const id = dashed(String(params.friendId ?? params.userId ?? params.id ?? "").trim()).toLowerCase();
+  const id = dashed(
+    String(params.friendId ?? params.userId ?? params.id ?? "").trim(),
+  ).toLowerCase();
   if (!UUID.test(id)) throw new GameError("Unknown player");
   return id;
 }
@@ -40,7 +45,10 @@ function idsOf(value) {
     }
   }
   if (!Array.isArray(list)) return [];
-  return [...new Set(list.map(String).filter((id) => UUID.test(id)))].slice(0, MAX_IDS);
+  return [...new Set(list.map(String).filter((id) => UUID.test(id)))].slice(
+    0,
+    MAX_IDS,
+  );
 }
 
 const entry = (userId, at) => ({
@@ -67,13 +75,21 @@ export async function friendList(uuid) {
   const rows = await Friend.findAll({
     where: { [Op.or]: [{ requesterUuid: uuid }, { addresseeUuid: uuid }] },
   });
-  const out = { Friends: [], SentInvites: [], PendingInvites: [], RecentlyPlayed: [] };
+  const out = {
+    Friends: [],
+    SentInvites: [],
+    PendingInvites: [],
+    RecentlyPlayed: [],
+  };
   for (const row of rows) {
     const mine = row.requesterUuid === uuid;
     const other = mine ? row.addresseeUuid : row.requesterUuid;
-    if (row.status === "accepted") out.Friends.push(entry(other, row.updatedAt));
+    if (row.status === "accepted")
+      out.Friends.push(entry(other, row.updatedAt));
     else if (row.status === "pending") {
-      (mine ? out.SentInvites : out.PendingInvites).push(entry(other, row.createdAt));
+      (mine ? out.SentInvites : out.PendingInvites).push(
+        entry(other, row.createdAt),
+      );
     }
   }
   out.RecentlyPlayed = await recentPlayers(uuid);
@@ -89,7 +105,12 @@ export async function friendData(uuid, params) {
     const lists = await friendList(uuid);
     ids = [
       ...new Set(
-        [lists.Friends, lists.SentInvites, lists.PendingInvites, lists.RecentlyPlayed]
+        [
+          lists.Friends,
+          lists.SentInvites,
+          lists.PendingInvites,
+          lists.RecentlyPlayed,
+        ]
           .flat()
           .map((f) => f.UserId),
       ),
@@ -115,7 +136,9 @@ export async function friendData(uuid, params) {
 }
 
 async function exists(uuid) {
-  const [row] = await query(`SELECT 1 AS ok FROM users WHERE uuid = :uuid`, { uuid });
+  const [row] = await query(`SELECT 1 AS ok FROM users WHERE uuid = :uuid`, {
+    uuid,
+  });
   return Boolean(row);
 }
 
@@ -125,7 +148,8 @@ export async function addFriend(uuid, params) {
   if (other === uuid) throw new GameError("Cannot add yourself as friend");
   if (!(await exists(other))) throw new GameError("Unknown player");
   const result = await requestFriendship(uuid, other);
-  if (result === "unavailable") throw new GameError("Friend request unavailable");
+  if (result === "unavailable")
+    throw new GameError("Friend request unavailable");
   return {};
 }
 
@@ -139,9 +163,11 @@ export async function addFriendWithLink(uuid, params, owner) {
   if (!(await exists(other))) throw new GameError("Unknown player");
   // As if the link's owner asked and this player accepted.
   const asked = await requestFriendship(other, uuid);
-  if (asked === "unavailable") throw new GameError("Friend request unavailable");
+  if (asked === "unavailable")
+    throw new GameError("Friend request unavailable");
   if (asked !== "accepted" && asked !== "already-friends") {
-    if ((await requestFriendship(uuid, other)) === "unavailable") throw new GameError("Friend request unavailable");
+    if ((await requestFriendship(uuid, other)) === "unavailable")
+      throw new GameError("Friend request unavailable");
   }
   return {};
 }
@@ -187,7 +213,8 @@ export async function friendUuids(uuid) {
   });
   const out = { friends: [], pending: [] };
   for (const row of rows) {
-    const other = row.requesterUuid === uuid ? row.addresseeUuid : row.requesterUuid;
+    const other =
+      row.requesterUuid === uuid ? row.addresseeUuid : row.requesterUuid;
     (row.status === "accepted" ? out.friends : out.pending).push(other);
   }
   return out;

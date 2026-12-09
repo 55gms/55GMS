@@ -5,7 +5,10 @@ import { readFileSync } from "node:fs";
 // names the entry to use. Sections come from utils/1v1-446-config.json
 // (scripts/build-1v1-446-config.mjs); docs/1v1-backend.md lists the classes.
 const sections = JSON.parse(
-  readFileSync(new URL("../utils/1v1-446-config.json", import.meta.url), "utf8"),
+  readFileSync(
+    new URL("../utils/1v1-446-config.json", import.meta.url),
+    "utf8",
+  ),
 );
 
 const ID_KEYS = {

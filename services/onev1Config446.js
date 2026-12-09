@@ -4,7 +4,10 @@ import { readFileSync } from "node:fs";
 // serves it (utils/1v1-446-config.json, scripts/build-1v1-446-config.mjs), so
 // what the game shows and what the server charges cannot differ.
 const config = JSON.parse(
-  readFileSync(new URL("../utils/1v1-446-config.json", import.meta.url), "utf8"),
+  readFileSync(
+    new URL("../utils/1v1-446-config.json", import.meta.url),
+    "utf8",
+  ),
 );
 const products = config.ProductsV7;
 const pass = config.BattlePassV3;

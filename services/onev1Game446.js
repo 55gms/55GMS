@@ -21,7 +21,11 @@ import {
   tierUpPrice446,
 } from "./onev1Config446.js";
 import { serverUser446 } from "./onev1User446.js";
-import { challengesData, challengesReply, claimChallenges } from "./onev1Challenges.js";
+import {
+  challengesData,
+  challengesReply,
+  claimChallenges,
+} from "./onev1Challenges.js";
 import {
   acceptFriend,
   addFriend,
@@ -108,7 +112,10 @@ function passPlacements(pass, premium) {
 // and the ledger's unique source keep each reward to one payout.
 export async function grantReachedRewards(uuid, premium, transaction) {
   const pass = await passRow446(uuid, transaction, true);
-  const claimed = { free: [...pass.claimed_free], premium: [...pass.claimed_premium] };
+  const claimed = {
+    free: [...pass.claimed_free],
+    premium: [...pass.claimed_premium],
+  };
   let changed = false;
   for (const tier of passTiers446().slice(0, tierOf446(pass.xp) + 1)) {
     for (const [track, ids] of [
@@ -119,7 +126,13 @@ export async function grantReachedRewards(uuid, premium, transaction) {
         if (claimed[track].includes(id)) continue;
         const pack = coinPack446(id);
         if (pack) {
-          await addCoins(uuid, pack.amount, "battle_pass", `bp:${uuid}:${SEASON_446}:${track}:${id}`, transaction);
+          await addCoins(
+            uuid,
+            pack.amount,
+            "battle_pass",
+            `bp:${uuid}:${SEASON_446}:${track}:${id}`,
+            transaction,
+          );
         } else {
           await grantItem(uuid, id, "bp", transaction);
         }
@@ -244,7 +257,10 @@ async function setEquipped(uuid, change, transaction) {
 // Free skins (the game's starting outfits) have no coin price and no
 // remote-config entry; anything priced must be owned.
 function mayWear(itemId, owned) {
-  return owned.includes(itemId) || (coinPrice446(itemId) === null && !itemId.includes(".tier."));
+  return (
+    owned.includes(itemId) ||
+    (coinPrice446(itemId) === null && !itemId.includes(".tier."))
+  );
 }
 
 export async function equipSkin446(uuid, params) {
@@ -271,7 +287,9 @@ function parseList(value) {
 }
 
 export async function equipEmotes446(uuid, params) {
-  const wanted = parseList(params.emotes ?? params.emoteIds ?? params.equippedEmotes);
+  const wanted = parseList(
+    params.emotes ?? params.emoteIds ?? params.equippedEmotes,
+  );
   await sequelize.transaction(async (transaction) => {
     await lockProfile(uuid, transaction);
     const owned = await ownedItems(uuid, transaction);
@@ -307,13 +325,21 @@ export async function buyWithCoins446(uuid, params) {
 
 // updateTailoredAdsPref: kept with the settings, used for nothing else.
 export async function saveAdsPref446(uuid, params) {
-  const accepted = String(params.accepted ?? params.isAccepted ?? params.value ?? "") === "true";
+  const accepted =
+    String(params.accepted ?? params.isAccepted ?? params.value ?? "") ===
+    "true";
   await sequelize.transaction(async (transaction) => {
     const profile = await lockProfile(uuid, transaction);
     await exec(
       `UPDATE onev1_profiles SET settings = :settings, updated_at = now()
         WHERE uuid = :uuid`,
-      { uuid, settings: JSON.stringify({ ...profile.settings, tailoredAds: accepted }) },
+      {
+        uuid,
+        settings: JSON.stringify({
+          ...profile.settings,
+          tailoredAds: accepted,
+        }),
+      },
       transaction,
     );
   });
@@ -323,8 +349,16 @@ export async function saveAdsPref446(uuid, params) {
 // --- calls without an account ------------------------------------------------
 
 export function regionInfo(req) {
-  const country = String(req.headers["cf-ipcountry"] || "US").slice(0, 2).toUpperCase();
-  return { Country: country, Region: "us", IsBlocked: false, HasAgeGate: false, AgeGateLimit: 13 };
+  const country = String(req.headers["cf-ipcountry"] || "US")
+    .slice(0, 2)
+    .toUpperCase();
+  return {
+    Country: country,
+    Region: "us",
+    IsBlocked: false,
+    HasAgeGate: false,
+    AgeGateLimit: 13,
+  };
 }
 
 export const guestReply = () => ({ PsfToken: "" });
@@ -344,10 +378,16 @@ export function mountGuest(router, handle) {
   // the game's own MMR for them is not kept.
   router.all("/rating/guestMMR", (req, res) => res.json({}));
   // Asked before login: the day's challenges.
-  router.get("/challenges/getChallengesData", (req, res) => res.json(challengesData()));
+  router.get("/challenges/getChallengesData", (req, res) =>
+    res.json(challengesData()),
+  );
 }
 
-export function mount(router, handle, { friendLink = { create: () => "", owner: () => null } } = {}) {
+export function mount(
+  router,
+  handle,
+  { friendLink = { create: () => "", owner: () => null } } = {},
+) {
   router.get("/player/login", handle(loginReply446));
   router.all("/player", handle(loginReply446));
   router.post(
@@ -366,16 +406,25 @@ export function mount(router, handle, { friendLink = { create: () => "", owner: 
   router.all("/leaderboards/checkForClaimableRewards", (req, res) =>
     res.json({ Nickname: "", Leaderboards: {} }),
   );
-  router.all("/challenges/getUserChallenges", handle((uuid) => challengesReply(uuid)));
+  router.all(
+    "/challenges/getUserChallenges",
+    handle((uuid) => challengesReply(uuid)),
+  );
   // The game counts its own progress and reports it; only the referee's
   // results count, so this answers with progress as stored.
-  router.all("/challenges/updateChallengesProgress", handle((uuid) => challengesReply(uuid)));
+  router.all(
+    "/challenges/updateChallengesProgress",
+    handle((uuid) => challengesReply(uuid)),
+  );
   router.post(
     "/challenges/claimChallenges",
     handle(async (uuid, params) => {
       await claimChallenges(uuid, params);
       const user = await loginReply446(uuid);
-      return { UserBattlePass: user.BattlePass, UserChallenges: user.Challenges };
+      return {
+        UserBattlePass: user.BattlePass,
+        UserChallenges: user.Challenges,
+      };
     }),
   );
   // The game's own report of a match: the referee's result counts, so this
@@ -398,7 +447,12 @@ export function mount(router, handle, { friendLink = { create: () => "", owner: 
   router.get("/friends", handle(friendList));
   // In-game "Add Friend" asks; a friend link adds at once.
   router.post("/friends/invite", handle(addFriend));
-  router.post("/friends/add", handle((uuid, params) => addFriendWithLink(uuid, params, friendLink.owner(params.token))));
+  router.post(
+    "/friends/add",
+    handle((uuid, params) =>
+      addFriendWithLink(uuid, params, friendLink.owner(params.token)),
+    ),
+  );
   router.post("/friends/accept", handle(acceptFriend));
   router.post("/friends/reject", handle(rejectFriend));
   router.post("/friends/remove", handle(removeFriend));
@@ -409,10 +463,19 @@ export function mount(router, handle, { friendLink = { create: () => "", owner: 
   // link is shared).
   router.all(
     "/friends/token",
-    handle(async (uuid) => ({ Token: friendLink.create(uuid), Timestamp: new Date().toISOString() })),
+    handle(async (uuid) => ({
+      Token: friendLink.create(uuid),
+      Timestamp: new Date().toISOString(),
+    })),
   );
   // Daily spins are off.
   router.get("/dailySpins/getDailySpinData2", (req, res) =>
-    res.json({ SpinsLeft: 0, RvsLeft: 0, MaxRvs: 0, MaxSpins: 0, LastTimeUsed: 0 }),
+    res.json({
+      SpinsLeft: 0,
+      RvsLeft: 0,
+      MaxRvs: 0,
+      MaxSpins: 0,
+      LastTimeUsed: 0,
+    }),
   );
 }

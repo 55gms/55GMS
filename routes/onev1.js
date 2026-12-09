@@ -169,8 +169,12 @@ export function createOneV1Router({
     fn446.use(authenticate, perAccount);
     game446.mount(fn446, handle, {
       friendLink: {
-        create: (uuid) => createScopedToken(uuid, FRIEND_LINK_SCOPE, FRIEND_LINK_TTL_MS),
-        owner: (token) => (typeof token === "string" ? verifyScopedToken(token, FRIEND_LINK_SCOPE) : null),
+        create: (uuid) =>
+          createScopedToken(uuid, FRIEND_LINK_SCOPE, FRIEND_LINK_TTL_MS),
+        owner: (token) =>
+          typeof token === "string"
+            ? verifyScopedToken(token, FRIEND_LINK_SCOPE)
+            : null,
       },
     });
     if (coins) coins.mount(fn446, handle, { billing });
@@ -201,7 +205,8 @@ export function createOneV1Router({
   // Friends and pending requests of an account, for 4.46's chat (multiplayer server).
   router.post("/1v1/internal/friends", async (req, res) => {
     const uuid = String(req.body?.uuid || "");
-    if (!/^[0-9a-f-]{36}$/i.test(uuid)) return res.status(400).json({ error: "uuid" });
+    if (!/^[0-9a-f-]{36}$/i.test(uuid))
+      return res.status(400).json({ error: "uuid" });
     try {
       res.json(await friendUuids(uuid));
     } catch (error) {

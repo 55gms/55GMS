@@ -11,7 +11,11 @@ import {
   skinPrice,
 } from "./onev1Config.js";
 import { SEASON_446 } from "./onev1Config446.js";
-import { COUNTER_CAPS, addChallengeProgress, matchProgress } from "./onev1Challenges.js";
+import {
+  COUNTER_CAPS,
+  addChallengeProgress,
+  matchProgress,
+} from "./onev1Challenges.js";
 
 // 1v1.lol accounts on 55GMS (docs/1v1-backend.md): profiles, cosmetics,
 // the battle pass, leaderboards and match results. Mounted by
@@ -502,9 +506,11 @@ async function ratedLastHour(uuid, transaction) {
 // non-negative integers (each is capped where it is used).
 function validCounters(counters) {
   if (counters === undefined) return true;
-  if (!counters || typeof counters !== "object" || Array.isArray(counters)) return false;
+  if (!counters || typeof counters !== "object" || Array.isArray(counters))
+    return false;
   return Object.entries(counters).every(
-    ([name, value]) => name in COUNTER_CAPS && Number.isInteger(value) && value >= 0,
+    ([name, value]) =>
+      name in COUNTER_CAPS && Number.isInteger(value) && value >= 0,
   );
 }
 

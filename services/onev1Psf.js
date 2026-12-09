@@ -6,8 +6,7 @@
 
 const FAR_FUTURE = "2099-01-01T00:00:00Z";
 // JWT-shaped: the game splits PSF tokens on "." like its own login token.
-const TOKEN =
-  "eyJhbGciOiJub25lIiwidHlwIjoiSldUIn0.eyJzdWIiOiJnbXMifQ.gms";
+const TOKEN = "eyJhbGciOiJub25lIiwidHlwIjoiSldUIn0.eyJzdWIiOiJnbXMifQ.gms";
 
 export function psfAnswer(path) {
   // Registration and connect calls of every *-user-registration-service.

@@ -22,11 +22,20 @@ const { items: map, refunds } = JSON.parse(
   readFileSync(new URL("../utils/1v1-446-item-map.json", import.meta.url)),
 );
 
-const counts = { owned: 0, same: 0, inserted: 0, refunded: 0, coins: 0, unknown: 0 };
+const counts = {
+  owned: 0,
+  same: 0,
+  inserted: 0,
+  refunded: 0,
+  coins: 0,
+  unknown: 0,
+};
 const unknown = new Set();
 
 try {
-  const owned = await query(`SELECT uuid, item_id FROM onev1_items ORDER BY uuid, item_id`);
+  const owned = await query(
+    `SELECT uuid, item_id FROM onev1_items ORDER BY uuid, item_id`,
+  );
   counts.owned = owned.length;
   for (const { uuid, item_id: item } of owned) {
     if (!Object.hasOwn(map, item)) {
@@ -67,7 +76,10 @@ try {
     });
   }
   console.log(`${dryRun ? "[dry run] " : ""}${JSON.stringify(counts)}`);
-  if (unknown.size) console.log(`Not in the map (left alone): ${[...unknown].sort().join(", ")}`);
+  if (unknown.size)
+    console.log(
+      `Not in the map (left alone): ${[...unknown].sort().join(", ")}`,
+    );
   await sequelize.close();
 } catch (error) {
   console.error("Migrating 1v1.lol items failed:", error);
