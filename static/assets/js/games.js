@@ -75,7 +75,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   document
     .querySelector(".searchbar")
-    ?.addEventListener("input", applyGameFilters);
+    ?.addEventListener("input", scheduleGameFilters);
   window.addEventListener("storage", (event) => {
     if (event.key === FAVORITES_KEY || event.key === RECENT_KEY) {
       favoriteGameIds = new Set(readStoredIds(FAVORITES_KEY));
@@ -304,10 +304,29 @@ function createGameCard(game) {
 
   control.append(image, label);
   card.append(control, favoriteButton);
-  const entry = { id, game, card, image, imageUrl: game.image, favoriteButton };
+  const entry = {
+    id,
+    game,
+    card,
+    image,
+    imageUrl: game.image,
+    favoriteButton,
+    searchName: game.name.toLowerCase(),
+    shown: true,
+  };
   favoriteButton.addEventListener("click", () => toggleFavorite(entry));
   updateFavoriteButton(entry);
   return entry;
+}
+
+// Typing filters once per frame, not once per key event.
+let filterFrame = 0;
+function scheduleGameFilters() {
+  if (filterFrame) return;
+  filterFrame = requestAnimationFrame(() => {
+    filterFrame = 0;
+    applyGameFilters();
+  });
 }
 
 function applyGameFilters() {
@@ -333,22 +352,26 @@ function applyGameFilters() {
   }
 
   let visible = 0;
+  let favoritesCount = 0;
+  let recentCount = 0;
   gameCards.forEach((entry) => {
+    const favorite = favoriteGameIds.has(entry.id);
+    const recent = recentPositions.has(entry.id);
+    if (favorite) favoritesCount++;
+    if (recent) recentCount++;
     const matchesView =
       activeGameView === "all" ||
-      (activeGameView === "favorites" && favoriteGameIds.has(entry.id)) ||
-      (activeGameView === "recent" && recentPositions.has(entry.id));
-    const shows = matchesView && entry.game.name.toLowerCase().includes(query);
-    entry.card.style.display = shows ? "inline-block" : "none";
+      (activeGameView === "favorites" && favorite) ||
+      (activeGameView === "recent" && recent);
+    const shows = matchesView && entry.searchName.includes(query);
+    // Only touch cards whose visibility changed, so a keystroke does not
+    // restyle all 500.
+    if (shows !== entry.shown) {
+      entry.card.style.display = shows ? "inline-block" : "none";
+      entry.shown = shows;
+    }
     if (shows) visible++;
   });
-
-  const favoritesCount = gameCards.filter((entry) =>
-    favoriteGameIds.has(entry.id),
-  ).length;
-  const recentCount = gameCards.filter((entry) =>
-    recentPositions.has(entry.id),
-  ).length;
   const counts = {
     all: gameCards.length,
     favorites: favoritesCount,
