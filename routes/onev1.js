@@ -24,6 +24,9 @@ import { friendUuids } from "../services/onev1Friends.js";
 // - /api/1v1/internal/*: for the multiplayer server only (MP_SHARED_SECRET)
 export const GAME_TOKEN_SCOPE = "1v1";
 const GAME_TOKEN_TTL_MS = 12 * 60 * 60 * 1000;
+// 4.46 friend links (friends/token, friends/add).
+const FRIEND_LINK_SCOPE = "1v1-friend-link";
+const FRIEND_LINK_TTL_MS = 7 * 24 * 60 * 60 * 1000;
 
 async function accountOf(uuid) {
   const [rows] = await sequelize.query(
@@ -165,7 +168,10 @@ export function createOneV1Router({
     game446.mountGuest(fn446, handle);
     fn446.use(authenticate, perAccount);
     game446.mount(fn446, handle, {
-      gameToken: (uuid) => createScopedToken(uuid, GAME_TOKEN_SCOPE, GAME_TOKEN_TTL_MS),
+      friendLink: {
+        create: (uuid) => createScopedToken(uuid, FRIEND_LINK_SCOPE, FRIEND_LINK_TTL_MS),
+        owner: (token) => (typeof token === "string" ? verifyScopedToken(token, FRIEND_LINK_SCOPE) : null),
+      },
     });
     if (coins) coins.mount(fn446, handle, { billing });
   }
@@ -192,12 +198,12 @@ export function createOneV1Router({
       res.status(503).json({ error: "unavailable" });
     }
   });
-  // Accepted friends of an account, for 4.46's chat (multiplayer server).
+  // Friends and pending requests of an account, for 4.46's chat (multiplayer server).
   router.post("/1v1/internal/friends", async (req, res) => {
     const uuid = String(req.body?.uuid || "");
     if (!/^[0-9a-f-]{36}$/i.test(uuid)) return res.status(400).json({ error: "uuid" });
     try {
-      res.json({ friends: await friendUuids(uuid) });
+      res.json(await friendUuids(uuid));
     } catch (error) {
       console.error("[1v1] friends failed:", error);
       res.status(503).json({ error: "unavailable" });

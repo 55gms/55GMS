@@ -25,6 +25,7 @@ import { challengesData, challengesReply, claimChallenges } from "./onev1Challen
 import {
   acceptFriend,
   addFriend,
+  addFriendWithLink,
   friendData,
   friendList,
   rejectFriend,
@@ -346,7 +347,7 @@ export function mountGuest(router, handle) {
   router.get("/challenges/getChallengesData", (req, res) => res.json(challengesData()));
 }
 
-export function mount(router, handle, { gameToken = () => "" } = {}) {
+export function mount(router, handle, { friendLink = { create: () => "", owner: () => null } } = {}) {
   router.get("/player/login", handle(loginReply446));
   router.all("/player", handle(loginReply446));
   router.post(
@@ -395,19 +396,20 @@ export function mount(router, handle, { gameToken = () => "" } = {}) {
     router.post(path, (req, res) => res.json({}));
   }
   router.get("/friends", handle(friendList));
-  router.post("/friends/add", handle(addFriend));
+  // In-game "Add Friend" asks; a friend link adds at once.
+  router.post("/friends/invite", handle(addFriend));
+  router.post("/friends/add", handle((uuid, params) => addFriendWithLink(uuid, params, friendLink.owner(params.token))));
   router.post("/friends/accept", handle(acceptFriend));
   router.post("/friends/reject", handle(rejectFriend));
   router.post("/friends/remove", handle(removeFriend));
   router.all("/friends/friendData", handle(friendData));
   router.all("/friends/recentPlayers", handle(updateRecentPlayers));
-  // A party invite travels over Photon; the call is only noted.
-  router.post("/friends/invite", (req, res) => res.json({}));
-  // TokenModel: the game token, which the chat server checks with
-  // /api/1v1/internal/verify.
+  // TokenModel for the player's friend link: names the account for
+  // friends/add and nothing else (never the login or game token, since the
+  // link is shared).
   router.all(
     "/friends/token",
-    handle(async (uuid) => ({ Token: gameToken(uuid), Timestamp: new Date().toISOString() })),
+    handle(async (uuid) => ({ Token: friendLink.create(uuid), Timestamp: new Date().toISOString() })),
   );
   // Daily spins are off.
   router.get("/dailySpins/getDailySpinData2", (req, res) =>
