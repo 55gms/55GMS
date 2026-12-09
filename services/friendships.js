@@ -100,3 +100,26 @@ export async function respondToFriendRequest(userUuid, friendId, action) {
     return otherUuid;
   });
 }
+
+// Deletes the accepted friendship between two users, whichever of them sent
+// the original request. Pending requests and blocks are left alone.
+export async function removeFriendship(
+  userUuid,
+  otherUserUuid,
+  FriendModel = Friend,
+) {
+  const friendship = await FriendModel.findOne({
+    where: {
+      status: "accepted",
+      [Op.or]: [
+        { requesterUuid: userUuid, addresseeUuid: otherUserUuid },
+        { requesterUuid: otherUserUuid, addresseeUuid: userUuid },
+      ],
+    },
+  });
+
+  if (!friendship) return false;
+
+  await friendship.destroy();
+  return true;
+}

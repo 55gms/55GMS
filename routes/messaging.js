@@ -4,6 +4,7 @@ import DOMPurify from "isomorphic-dompurify";
 import userCache from "../utils/userCache.js";
 import blockingCache from "../utils/blockingCache.js";
 import {
+  removeFriendship,
   requestFriendship,
   respondToFriendRequest,
   withFriendPairLock,
@@ -907,28 +908,8 @@ router.get("/friends/requests", authenticateUser, async (req, res) => {
 
 // Helper functions
 
-// Deletes the accepted friendship between two users, whichever of them sent
-// the original request. Pending requests and blocks are left alone.
-export async function removeFriendship(
-  userUuid,
-  otherUserUuid,
-  FriendModel = Friend,
-) {
-  const friendship = await FriendModel.findOne({
-    where: {
-      status: "accepted",
-      [Op.or]: [
-        { requesterUuid: userUuid, addresseeUuid: otherUserUuid },
-        { requesterUuid: otherUserUuid, addresseeUuid: userUuid },
-      ],
-    },
-  });
-
-  if (!friendship) return false;
-
-  await friendship.destroy();
-  return true;
-}
+// Kept here for its existing importers.
+export { removeFriendship };
 
 function dedupe(values) {
   return [...new Set(values.filter(Boolean))];

@@ -10,6 +10,7 @@ import { requireMultiplayerServer } from "../utils/mpInternal.js";
 import { gameConfig } from "../services/onev1Config.js";
 import { remoteConfig446 } from "../services/onev1Rc446.js";
 import { mountPsf } from "../services/onev1Psf.js";
+import { friendUuids } from "../services/onev1Friends.js";
 
 // 1v1.lol on 55GMS accounts (docs/1v1-backend.md):
 // - POST /api/1v1/token: a game token for the signed-in account
@@ -163,7 +164,9 @@ export function createOneV1Router({
   if (game446) {
     game446.mountGuest(fn446, handle);
     fn446.use(authenticate, perAccount);
-    game446.mount(fn446, handle);
+    game446.mount(fn446, handle, {
+      gameToken: (uuid) => createScopedToken(uuid, GAME_TOKEN_SCOPE, GAME_TOKEN_TTL_MS),
+    });
     if (coins) coins.mount(fn446, handle, { billing });
   }
   fn446.use((req, res) => res.status(404).json({ error: "Not supported" }));
@@ -186,6 +189,17 @@ export function createOneV1Router({
       res.json({ uuid, handle: account.username, ratings });
     } catch (error) {
       console.error("[1v1] verify failed:", error);
+      res.status(503).json({ error: "unavailable" });
+    }
+  });
+  // Accepted friends of an account, for 4.46's chat (multiplayer server).
+  router.post("/1v1/internal/friends", async (req, res) => {
+    const uuid = String(req.body?.uuid || "");
+    if (!/^[0-9a-f-]{36}$/i.test(uuid)) return res.status(400).json({ error: "uuid" });
+    try {
+      res.json({ friends: await friendUuids(uuid) });
+    } catch (error) {
+      console.error("[1v1] friends failed:", error);
       res.status(503).json({ error: "unavailable" });
     }
   });

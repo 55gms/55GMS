@@ -22,6 +22,15 @@ import {
 } from "./onev1Config446.js";
 import { serverUser446 } from "./onev1User446.js";
 import { challengesData, challengesReply, claimChallenges } from "./onev1Challenges.js";
+import {
+  acceptFriend,
+  addFriend,
+  friendData,
+  friendList,
+  rejectFriend,
+  removeFriend,
+  updateRecentPlayers,
+} from "./onev1Friends.js";
 
 // The calls of build 4.46 (docs/1v1-backend.md), which it names
 // v446_<group>/<call>; routes/onev1.js strips the prefix and mounts these on
@@ -338,7 +347,7 @@ export function mountGuest(router, handle) {
   router.get("/challenges/getChallengesData", (req, res) => res.json(challengesData()));
 }
 
-export function mount(router, handle) {
+export function mount(router, handle, { gameToken = () => "" } = {}) {
   router.get("/player/login", handle(loginReply446));
   router.all("/player", handle(loginReply446));
   router.post(
@@ -386,10 +395,22 @@ export function mount(router, handle) {
   ]) {
     router.post(path, (req, res) => res.json({}));
   }
-  // Until Tasks 5-7 answer them: empty but well-formed.
-  router.get("/friends", (req, res) =>
-    res.json({ Friends: [], SentInvites: [], PendingInvites: [], RecentlyPlayed: [] }),
+  router.get("/friends", handle(friendList));
+  router.post("/friends/add", handle(addFriend));
+  router.post("/friends/accept", handle(acceptFriend));
+  router.post("/friends/reject", handle(rejectFriend));
+  router.post("/friends/remove", handle(removeFriend));
+  router.all("/friends/friendData", handle(friendData));
+  router.all("/friends/recentPlayers", handle(updateRecentPlayers));
+  // A party invite travels over Photon; the call is only noted.
+  router.post("/friends/invite", (req, res) => res.json({}));
+  // TokenModel: the game token, which the chat server checks with
+  // /api/1v1/internal/verify.
+  router.all(
+    "/friends/token",
+    handle(async (uuid) => ({ Token: gameToken(uuid), Timestamp: new Date().toISOString() })),
   );
+  // Daily spins are off.
   router.get("/dailySpins/getDailySpinData2", (req, res) =>
     res.json({ SpinsLeft: 0, RvsLeft: 0, MaxRvs: 0, MaxSpins: 0, LastTimeUsed: 0 }),
   );
