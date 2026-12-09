@@ -68,7 +68,7 @@ app.post("/api/1v1/token", (req, res) => {
   if (!signedIn) return res.status(401).json({ error: "sign_in" });
   res.json({ token, idToken, handle: "stub", uuid: UUID });
 });
-app.get("/api/1v1/config", (req, res) => {
+app.get("/api/1v1/config446", (req, res) => {
   const file = process.env.STUB_CONFIG;
   res.json(file ? JSON.parse(readFileSync(file, "utf8")) : remoteConfig446());
 });

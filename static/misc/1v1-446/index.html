@@ -21,7 +21,7 @@
     //   to /api/1v1/fn/, its Playtika services to /api/1v1/psf/;
     // - Photon (realtime and chat) goes to the 55GMS multiplayer server;
     // - its Google login is the 55GMS account, through POST /api/1v1/token;
-    // - its remote config comes from GET /api/1v1/config;
+    // - its remote config comes from GET /api/1v1/config446;
     // - its ads are 55GMS Ads and its coin shop is Stripe.
     // Locally: localStorage["gms-mp-base"] = "ws://localhost:8093/api/mp"
     (() => {
@@ -311,7 +311,7 @@
       let config = null;
       let firebaseStarted = false;
       let configSent = false;
-      fetch(`${location.origin}/api/1v1/config`)
+      fetch(`${location.origin}/api/1v1/config446`)
         .then((response) => (response.ok ? response.json() : Promise.reject(response.status)))
         .then((served) => {
           config = {};

@@ -10,6 +10,7 @@ import {
   rvSkinPrice,
   skinPrice,
 } from "./onev1Config.js";
+import { SEASON_446 } from "./onev1Config446.js";
 
 // 1v1.lol accounts on 55GMS (docs/1v1-backend.md): profiles, cosmetics,
 // the battle pass, leaderboards and match results. Mounted by
@@ -38,7 +39,7 @@ const RATED_PER_HOUR = 20;
 const SETTINGS_MAX_BYTES = 16 * 1024;
 const SETTINGS_MAX_KEYS = 200;
 
-async function query(sql, replacements, transaction) {
+export async function query(sql, replacements, transaction) {
   return sequelize.query(sql, {
     replacements,
     transaction,
@@ -46,13 +47,13 @@ async function query(sql, replacements, transaction) {
   });
 }
 
-async function exec(sql, replacements, transaction) {
+export async function exec(sql, replacements, transaction) {
   await sequelize.query(sql, { replacements, transaction });
 }
 
 // Creates the profile row if needed and locks it for the transaction, which
 // serialises every change to one account's coins, items and pass.
-async function lockProfile(uuid, transaction) {
+export async function lockProfile(uuid, transaction) {
   await exec(
     `INSERT INTO onev1_profiles (uuid) VALUES (:uuid) ON CONFLICT DO NOTHING`,
     { uuid },
@@ -88,7 +89,7 @@ export async function addCoins(uuid, delta, reason, source, transaction) {
   return rows.length > 0;
 }
 
-async function ownedItems(uuid, transaction) {
+export async function ownedItems(uuid, transaction) {
   const rows = await query(
     `SELECT item_id FROM onev1_items WHERE uuid = :uuid ORDER BY acquired_at`,
     { uuid },
@@ -97,7 +98,7 @@ async function ownedItems(uuid, transaction) {
   return rows.map((row) => row.item_id);
 }
 
-async function grantItem(uuid, itemId, source, transaction) {
+export async function grantItem(uuid, itemId, source, transaction) {
   const rows = await query(
     `INSERT INTO onev1_items (uuid, item_id, source) VALUES (:uuid, :itemId, :source)
      ON CONFLICT DO NOTHING RETURNING item_id`,
@@ -107,7 +108,7 @@ async function grantItem(uuid, itemId, source, transaction) {
   return rows.length > 0;
 }
 
-async function accountOf(uuid, transaction) {
+export async function accountOf(uuid, transaction) {
   const [row] = await query(
     `SELECT uuid, username, premium FROM users WHERE uuid = :uuid`,
     { uuid },
@@ -134,7 +135,7 @@ async function passRow(uuid, transaction, lock = false) {
 }
 
 // Index of the highest tier reached with this much pass XP.
-function tierOf(xp) {
+export function tierOf(xp) {
   const tiers = battlePassTiers();
   let reached = 0;
   tiers.forEach((tier, index) => {
@@ -151,7 +152,7 @@ function earnedRewards(xp, premium) {
   ]);
 }
 
-function ratingOf(profile, mode) {
+export function ratingOf(profile, mode) {
   return profile?.ratings?.[mode]?.rating ?? DEFAULT_RATING;
 }
 
@@ -664,10 +665,12 @@ export async function applyMatch(body) {
         transaction,
       );
       if (xp) {
+        // 3.800's season and, once the player has opened it, 4.46's.
         await passRow(p.uuid, transaction);
         await exec(
-          `UPDATE onev1_battle_pass SET xp = xp + :xp WHERE uuid = :uuid AND season = :season`,
-          { uuid: p.uuid, xp, season: SEASON },
+          `UPDATE onev1_battle_pass SET xp = xp + :xp
+            WHERE uuid = :uuid AND season IN (:seasons)`,
+          { uuid: p.uuid, xp, seasons: [SEASON, SEASON_446] },
           transaction,
         );
       }
