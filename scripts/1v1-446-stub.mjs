@@ -17,6 +17,7 @@ import { appendFileSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { psfAnswer } from "../services/onev1Psf.js";
 import { remoteConfig446 } from "../services/onev1Rc446.js";
+import { serverUser446 } from "../services/onev1User446.js";
 
 const args = process.argv.slice(2);
 const port = Number(args[args.indexOf("--port") + 1]) || 8446;
@@ -34,6 +35,17 @@ const idToken = `${b64({ alg: "HS256", typ: "JWT" })}.${token}`;
 const REPLIES = {
   "player/getRegionInfo": { Country: "US", Region: "us", IsBlocked: false, HasAgeGate: false, AgeGateLimit: 13 },
   "player/guestLogin": { PsfToken: "" },
+  "player/login": (params) =>
+    serverUser446({
+      uuid: UUID,
+      nickname: "stub",
+      coins: 1234,
+      xp: 3000,
+      skins: ["lol.1v1.playerskins.pack.1", "lol.1v1.playerskins.pack.2"],
+      equippedSkin: params.equippedSkin || "lol.1v1.playerskins.pack.1",
+      pass: { xp: 600, claimed: [], earned: [] },
+    }),
+  "dailySpins/getDailySpinData2": { SpinsLeft: 0, RvsLeft: 0, MaxRvs: 0, MaxSpins: 0, LastTimeUsed: 0 },
   "challenges/getChallengesData": { DailyChallenges: {}, SeasonalChallenges: {}, SeasonalDropDays: [] },
 };
 
