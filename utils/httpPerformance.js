@@ -46,7 +46,9 @@ function currentAssetVersion(manifestPath, cache) {
     cache.ino = stat.ino;
     cache.mtimeMs = stat.mtimeMs;
     try {
-      cache.version = JSON.parse(readFileSync(manifestPath, "utf8")).assetVersion;
+      cache.version = JSON.parse(
+        readFileSync(manifestPath, "utf8"),
+      ).assetVersion;
     } catch {
       cache.version = null;
     }

@@ -592,9 +592,7 @@ try {
   });
   // The old one-page-per-game play pages go to the shared play page.
   mountLegacyPlayRedirects(app);
-  app.use(
-    express.static(staticRoot, createStaticOptions(manifestPath)),
-  );
+  app.use(express.static(staticRoot, createStaticOptions(manifestPath)));
   // Game files that are not on disk are relayed from the 55gms/assets mirror.
   mountGameAssetFallback(app, staticRoot);
   app.use((req, res, next) => {
