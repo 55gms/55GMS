@@ -123,13 +123,7 @@ async function loadGames() {
     const cards = games.map(createGameCard).filter(Boolean);
     const fragment = document.createDocumentFragment();
     cards.forEach(({ card, image, imageUrl }, index) => {
-      // The first screen loads at once; the other ~500 covers wait until
-      // they are scrolled near, instead of all being fetched on page load.
-      if (index < PRIORITY_THUMBNAILS) {
-        image.fetchPriority = "high";
-      } else {
-        image.loading = "lazy";
-      }
+      if (index < PRIORITY_THUMBNAILS) image.fetchPriority = "high";
       image.addEventListener(
         "error",
         () => card.classList.add("game-image-error"),
@@ -296,7 +290,7 @@ function createGameCard(game) {
   image.alt = "";
   image.width = 175;
   image.height = 175;
-  image.decoding = "async";
+  image.loading = "eager";
 
   const label = document.createElement("p");
   label.className = "text";
