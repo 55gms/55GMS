@@ -14,7 +14,7 @@ import {
   createCompression,
   NO_STORE_HEADERS,
   setNoStoreHeaders,
-  staticOptions,
+  createStaticOptions,
 } from "./utils/httpPerformance.js";
 
 import { mountProxyAssets } from "./utils/proxyAssets.js";
@@ -66,8 +66,10 @@ try {
     throw new Error(`STATIC_ROOT ${staticRoot} does not exist`);
   }
 
-  // manifest.json sits beside the resolved root (built tree only). routes is
-  // empty for now and nothing consumes it yet; a bad manifest never stops boot.
+  // manifest.json sits beside the resolved root (built tree only). Its
+  // assetVersion lets the static handler cache this build's ?v= assets for a
+  // year (createStaticOptions re-reads it per deploy); a bad manifest never
+  // stops boot.
   let manifest = { routes: {} };
   const manifestPath = path.join(path.dirname(staticRoot), "manifest.json");
   if (existsSync(manifestPath)) {
@@ -591,7 +593,7 @@ try {
   });
   // The old one-page-per-game play pages go to the shared play page.
   mountLegacyPlayRedirects(app);
-  app.use(express.static(staticRoot, staticOptions));
+  app.use(express.static(staticRoot, createStaticOptions(manifestPath)));
   // Game files that are not on disk are relayed from the 55gms/assets mirror.
   mountGameAssetFallback(app, staticRoot);
   app.use((req, res, next) => {
