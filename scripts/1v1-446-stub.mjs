@@ -1,0 +1,76 @@
+// Development stub for working out what 1v1.LOL 4.46 sends and expects
+// (docs/1v1-backend.md). Not used in production.
+//
+//   node scripts/1v1-446-stub.mjs [--port 8446] [--signed-in]
+//
+// Serves this repo's static/ (so /misc/1v1-446/ is the hidden page) and
+// answers the page's /api/1v1/* calls: /token with a fake account (with
+// --signed-in), /config from STUB_CONFIG (a JSON file, default {}), /psf/*
+// with services/onev1Psf.js and /fn/* from REPLIES below, else {}. Every call
+// and its reply is appended to stub-log.jsonl. The game's files come from
+// the assets repo's CDN; point a browser's requests for
+// cdn.jsdelivr.net/gh/55gms/assets@*/misc/1v1-446/ at a local copy to work
+// offline. Photon is not stubbed: run the multiplayer server and set
+// localStorage["gms-mp-base"].
+import express from "express";
+import { appendFileSync, readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import { psfAnswer } from "../services/onev1Psf.js";
+
+const args = process.argv.slice(2);
+const port = Number(args[args.indexOf("--port") + 1]) || 8446;
+const signedIn = args.includes("--signed-in");
+const root = fileURLToPath(new URL("../static/", import.meta.url));
+const LOG = process.env.STUB_LOG || "stub-log.jsonl";
+
+const UUID = "00000000-0000-4000-8000-000000000446";
+const b64 = (value) => Buffer.from(JSON.stringify(value)).toString("base64url");
+const token = `${b64({ uuid: UUID, scope: "1v1", exp: Date.now() + 864e5, user_id: UUID, sub: UUID, name: "stub" })}.stub`;
+const idToken = `${b64({ alg: "HS256", typ: "JWT" })}.${token}`;
+
+// Replies by path; a function gets (params, req). Filled in as the game's
+// screens are worked through.
+const REPLIES = {};
+
+function log(entry) {
+  appendFileSync(LOG, `${JSON.stringify({ t: new Date().toISOString(), ...entry })}\n`);
+}
+
+const app = express();
+app.use(express.urlencoded({ extended: false, limit: "1mb" }));
+app.use(express.json({ limit: "1mb" }));
+app.use(express.text({ type: "*/*", limit: "1mb" }));
+
+app.post("/api/1v1/token", (req, res) => {
+  if (!signedIn) return res.status(401).json({ error: "sign_in" });
+  res.json({ token, idToken, handle: "stub", uuid: UUID });
+});
+app.get("/api/1v1/config", (req, res) => {
+  const file = process.env.STUB_CONFIG;
+  res.json(file ? JSON.parse(readFileSync(file, "utf8")) : {});
+});
+app.all("/api/1v1/psf/*", (req, res) => {
+  const reply = psfAnswer(req.params[0]);
+  log({ kind: "psf", method: req.method, path: req.params[0], body: req.body, reply });
+  if (reply === null) return res.status(404).json({});
+  res.json(reply);
+});
+app.all("/api/1v1/fn/*", (req, res) => {
+  const path = req.params[0];
+  const params = { ...req.query, ...(typeof req.body === "object" ? req.body : {}) };
+  const entry = REPLIES[path];
+  const reply = typeof entry === "function" ? entry(params, req) : (entry ?? {});
+  log({
+    kind: "fn",
+    method: req.method,
+    path,
+    query: req.query,
+    body: req.body,
+    auth: req.headers["auth-token"] ? "yes" : "no",
+    reply,
+  });
+  res.json(reply);
+});
+app.use(express.static(root));
+
+app.listen(port, () => console.log(`1v1 4.46 stub on http://localhost:${port}/misc/1v1-446/`));
