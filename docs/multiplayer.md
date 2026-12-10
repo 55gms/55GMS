@@ -173,6 +173,11 @@ demand (cosmetics, code pad, team buttons) are in the files under `s/`.
   socket.io server; images, sounds and fonts are local.
 - Ships 3D (`ships`): API and game sockets on `yp3d.com`; every webpack asset
   the bundles name is in the folder (`<hash>.png|glb`).
+- Slime Keyboard Escape (`slime-keyboard-escape`): Colyseus on
+  `ske-{eu,na,as}-blue.pangolinworks.dev`. Its HTTP routes (`/auth/anonymous`,
+  matchmaking) answer CORS only for Poki's origins, so only `data-fetch` is
+  set, with `data-origin="https://games.poki.com"`; the game sockets take a
+  token and any Origin, so they connect directly.
 
 Tried and left on the proxy for now: digdig.io (M28's game servers turn
 away the tunnelled client after its hello, for a reason not found), Deeeep.io
