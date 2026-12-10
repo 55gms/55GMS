@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script src="/assets/js/save-agent.js?v=4"></script>
+  <script
+    src="https://cdn.jsdelivr.net/gh/55gms/gms-ads@b995962daa60e71ea2ab3bdaf6e10f8c6853a7fe/embed/dist/sdk.min.js"
+    integrity="sha384-TshTwF2bDJgpoZFNenR6Wn1Ldh7BMyNG42LqxG2OTTuBEUk0+Nabn9pIPCWz5AIT"
+    crossorigin="anonymous"
+    data-game-id="ninja-slash"
+    data-compat="poki"
+  ></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ninja Slash</title>
+<link rel="stylesheet" href="/assets/css/game-loader.css?v=5gz9swuael">
+<script src="/assets/js/loader-ui.js?v=5gz9swuael"></script>
+<script src="/assets/js/game-loader.js?v=5gz9swuael" data-title="Ninja Slash"></script>
+<base href="https://cdn.jsdelivr.net/gh/55gms/assets@16d53b94c3df4550e502476f536b98da04d323ac/misc/ninja-slash/">
+<script src="scripts/v2/poki-sdk.js"></script>
+<script src="scripts/v2/poki-bridge.js"></script>
+<style>
+  html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: #231F20; }
+  #unity-canvas { display: block; width: 100%; height: 100%; }
+</style>
+</head>
+<body>
+<canvas id="unity-canvas" tabindex="0" aria-label="Ninja Slash"></canvas>
+<script>
+  (async () => {
+    const data = [
+      ["Build/57f6057dfb27c10e08b7979fc56c4349.data.part1", 10000000],
+      ["Build/57f6057dfb27c10e08b7979fc56c4349.data.part2", 10000000],
+      ["Build/57f6057dfb27c10e08b7979fc56c4349.data.part3", 965804],
+    ];
+    const wasm = [
+      ["Build/a0d03d1e02f11511e1758e6564f4c070.wasm.part1", 10000000],
+      ["Build/a0d03d1e02f11511e1758e6564f4c070.wasm.part2", 10000000],
+      ["Build/a0d03d1e02f11511e1758e6564f4c070.wasm.part3", 10000000],
+      ["Build/a0d03d1e02f11511e1758e6564f4c070.wasm.part4", 6214714],
+    ];
+    const framework = [["Build/982e557b69921f767fb9769ffac86a43.framework.js", 443752]];
+    const loader = [["Build/55f9950a7c16056faac242dc599b3fba.loader.js", 26983]];
+    GameLoader.prepare([...data, ...wasm, ...framework, ...loader]);
+
+    const paths = (files) => files.map(([path]) => path);
+    const [dataUrl, codeUrl, frameworkUrl, loaderUrl] = await Promise.all([
+      GameLoader.merge(paths(data)),
+      GameLoader.merge(paths(wasm), "application/wasm"),
+      GameLoader.merge(paths(framework), "application/javascript"),
+      GameLoader.merge(paths(loader), "application/javascript"),
+    ]);
+    await GameLoader.script(loaderUrl);
+
+    const canvas = document.getElementById("unity-canvas");
+    window.unityGame = await createUnityInstance(canvas, {
+      dataUrl,
+      codeUrl,
+      frameworkUrl,
+      streamingAssetsUrl: new URL("StreamingAssets", document.baseURI).href,
+      companyName: "OSA Studio",
+      productName: "Ninja Slash",
+      productVersion: "1.0.0",
+      devicePixelRatio: Math.min(window.devicePixelRatio || 1, 2),
+      showBanner(message, type) {
+        type === "error"
+          ? GameLoader.fail(new Error(message))
+          : console.warn(message);
+      },
+    });
+    GameLoader.finish();
+    canvas.focus();
+  })().catch(GameLoader.fail);
+</script>
+</body>
+</html>
