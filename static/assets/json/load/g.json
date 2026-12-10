@@ -3399,5 +3399,12 @@
     "author": "Unknown",
     "image": "https://cdn.jsdelivr.net/gh/55gms/assets@52946b8fa18cc45a4d3713a79e6976a7081528a5/misc/fartnership/img.webp",
     "usesProxy": false
+  },
+  {
+    "name": "Voxel Wreck",
+    "author": "SwiftRoll",
+    "image": "https://cdn.jsdelivr.net/gh/55gms/assets@7f715a3fe23b617d522c1345688527fb2d1c3241/misc/voxel-wreck/img.webp",
+    "preview": "/img/videos/preview/voxelwreck.mp4",
+    "usesProxy": false
   }
 ]
