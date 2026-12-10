@@ -127,7 +127,20 @@ const battlePass = {
   activate_button_action: { Actions: [] },
 };
 
-const custom = menuModes.filter((m) => m.endsWith("_Custom"));
+// Put the custom modes shared with Reloaded first, followed by the rest of
+// the modes already offered on 55GMS.
+const custom = [
+  "GrandBattleRoyale_Custom",
+  "1v1_Clash_Custom",
+  "1v1_Custom",
+  "MiniBattleRoyale_Custom",
+  "City_ZoneWars_Custom",
+  "Zone_Custom",
+  "BoxFight_Big_Custom",
+  "Deathmatch_Custom",
+];
+custom.push(...menuModes.filter((id) => id.endsWith("_Custom") && !custom.includes(id)));
+
 const modeInfo = (factor) => ({
   OverridenRangeIncreaseFactor: factor,
   OverridenBattlePassPlacementXP: [oldPass.win_xp, oldPass.lose_xp],
@@ -136,10 +149,39 @@ const modesInfo = {};
 for (const id of menuModes) {
   modesInfo[id] = modeInfo(/2v2|Teams/.test(id) ? 24000 : 12000);
 }
+
+// 55GMS tracks ranked results for classic 1v1. Battle Royale and Clash use
+// the casual Photon queue so guests can play these modes too.
+const battleRoyaleMaxPlayers = 16;
+const battleRoyaleScenes = { WesternUFO_BR: 50, GrandBattleRoyale: 50 };
+modesInfo.GrandBattleRoyale = {
+  OverridenRangeIncreaseFactor: 100000,
+  MatchmakingType: "Photon",
+  MinPlayers: 1,
+  MaxPlayers: battleRoyaleMaxPlayers,
+  OverridenScenePool: battleRoyaleScenes,
+  OverridenBattlePassPlacementXP: [
+    oldPass.win_xp,
+    ...Array(battleRoyaleMaxPlayers - 1).fill(oldPass.lose_xp),
+  ],
+};
+modesInfo.GrandBattleRoyale_Custom.OverridenScenePool = battleRoyaleScenes;
+modesInfo["1v1_Clash"].MatchmakingType = "Photon";
+
 const gameModes = {
-  default_mode: "1v1",
+  default_mode: "GrandBattleRoyale",
   competitive_modes: [["1v1_Competitive"]],
-  casual_modes: [["1v1", "BoxFight_1v1", "BoxFight_Teams_2v2", "1v1_Clash", "PipeRun_Race", "Teams_City_ZoneWars"]],
+  casual_modes: [
+    [
+      "GrandBattleRoyale",
+      "1v1_Clash",
+      "1v1",
+      "BoxFight_1v1",
+      "BoxFight_Teams_2v2",
+      "PipeRun_Race",
+      "Teams_City_ZoneWars",
+    ],
+  ],
   practice_modes: ["Practice", "BotsPracticeMatch", "AimTrainer", "Zombies", "PipeRun"],
   custom_modes: [custom],
   featured_modes: [],

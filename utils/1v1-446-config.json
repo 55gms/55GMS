@@ -226,7 +226,7 @@
   }
  },
  "GameModesV4": {
-  "default_mode": "1v1",
+  "default_mode": "GrandBattleRoyale",
   "competitive_modes": [
    [
     "1v1_Competitive"
@@ -234,10 +234,11 @@
   ],
   "casual_modes": [
    [
+    "GrandBattleRoyale",
+    "1v1_Clash",
     "1v1",
     "BoxFight_1v1",
     "BoxFight_Teams_2v2",
-    "1v1_Clash",
     "PipeRun_Race",
     "Teams_City_ZoneWars"
    ]
@@ -251,18 +252,18 @@
   ],
   "custom_modes": [
    [
-    "BoxFight_Big_Custom",
-    "BattleRoyale_Custom",
-    "1v1_Clash_Custom",
-    "Showdown_Custom",
     "GrandBattleRoyale_Custom",
+    "1v1_Clash_Custom",
+    "1v1_Custom",
     "MiniBattleRoyale_Custom",
     "City_ZoneWars_Custom",
-    "1v1_Custom",
+    "Zone_Custom",
+    "BoxFight_Big_Custom",
     "Deathmatch_Custom",
+    "BattleRoyale_Custom",
+    "Showdown_Custom",
     "MiniBoxFight_Custom",
     "BoxFight_Custom",
-    "Zone_Custom",
     "Vikings_Custom",
     "PipeRun_Custom",
     "Gulag_Custom",
@@ -379,7 +380,8 @@
     "OverridenBattlePassPlacementXP": [
      50,
      25
-    ]
+    ],
+    "MatchmakingType": "Photon"
    },
    "1v1_Clash_Custom": {
     "OverridenRangeIncreaseFactor": 12000,
@@ -410,9 +412,30 @@
     ]
    },
    "GrandBattleRoyale": {
-    "OverridenRangeIncreaseFactor": 12000,
+    "OverridenRangeIncreaseFactor": 100000,
+    "MatchmakingType": "Photon",
+    "MinPlayers": 1,
+    "MaxPlayers": 16,
+    "OverridenScenePool": {
+     "WesternUFO_BR": 50,
+     "GrandBattleRoyale": 50
+    },
     "OverridenBattlePassPlacementXP": [
      50,
+     25,
+     25,
+     25,
+     25,
+     25,
+     25,
+     25,
+     25,
+     25,
+     25,
+     25,
+     25,
+     25,
+     25,
      25
     ]
    },
@@ -435,7 +458,11 @@
     "OverridenBattlePassPlacementXP": [
      50,
      25
-    ]
+    ],
+    "OverridenScenePool": {
+     "WesternUFO_BR": 50,
+     "GrandBattleRoyale": 50
+    }
    },
    "GrandBattleRoyale_Duos": {
     "OverridenRangeIncreaseFactor": 12000,

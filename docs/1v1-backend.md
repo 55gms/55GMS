@@ -70,35 +70,35 @@ nothing stops boot at `KeyNotFoundException: 'BattlePassID'`.
 
 ## Remote config
 
-`GET /api/1v1/config` (`services/onev1Rc446.js`). Each section is a string
+`GET /api/1v1/config446` (`services/onev1Rc446.js`). Each section is a string
 `{"Configs":{"default":<section>}}` beside an id key whose value, `"default"`,
 picks the entry. Enums are accepted as names (`"LC"`, `"Rare"`,
 `"LOLCoins"`). The sections are built by `scripts/build-1v1-446-config.mjs`
 into `utils/1v1-446-config.json`; `end_date` of the pass is set a year ahead
 at serve time.
 
-| Section                             | Id key                    | Class                                                                          | What 55GMS serves                                                               |
-| ----------------------------------- | ------------------------- | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------- |
-| `BattlePassV3`                      | `BattlePassID`            | `FirebaseBattlePassData`                                                       | season 2, 3.800's 22 tiers, `placement_xp` [win, loss]                          |
-| `GameModesV4`                       | `GameModesID`             | `FirebaseGameModesData`                                                        | default `1v1`; competitive `1v1_Competitive`; casual, practice and custom lists |
-| `ProductsV7`                        | `ProductsID`              | `FirebaseProductsData`                                                         | skins, emotes, pickaxe, coin packs, pass premium and tier                       |
-| `GeneralConfigV4`                   | `GeneralConfigID`         | `FirebaseGeneralConfigData`                                                    | links, ads, rv price, no tutorial, no age-gate popups                           |
-| `StoreSettingsV9`                   | `StoreSettingsID`         | `FirebaseStoreSettingsData`                                                    | groups `tab_skins` (3.800's daily skins) and `tab_currency`                     |
-| `GameEventsV4`                      | `GameEventsID`            | `FirebaseGameEventsData`                                                       | none                                                                            |
-| `DailyRewardsV2`                    | `DailyRewardsID`          | `FirebaseDailyRewardsData`                                                     | none                                                                            |
-| `XPBank`                            | `XPBankID`                | `is_active`, `max_xp`, …                                                       | off                                                                             |
-| `ChallengesV2`                      | `ChallengesID`            | `FirebaseChallengesData`                                                       | on, no bonuses                                                                  |
-| `DailySpinsConfig`                  | `DailySpinsId`            | `is_enabled`, `product`, `hours_to_refresh`                                    | off                                                                             |
-| `FTUEConfigV1`                      | `FTUEConfigID`            | `FirebaseFTUEConfigData`                                                       | none                                                                            |
-| `GameplaySettings`                  | `GameplaySettingsID`      | `FirebaseGameplaySettingsData`                                                 | LOL-style HUD                                                                   |
-| `Leaderboards`                      | `LeaderboardsID`          | `FirebaseLeaderboardsData`                                                     | none yet (Task 5)                                                               |
-| `LimitedLockerSpinsConfig`          | `LimitedLockerSpinID`     | as daily spins                                                                 | off                                                                             |
-| `LootBoxesDataV2`, `LootBoxesGacha` | `LootBoxesId`             | `FirebaseLootBoxesData`, `FirebaseGachaLootBoxesData`                          | empty                                                                           |
-| `RankRoad`                          | `RankRoadID`              | `FirebaseRankRoadData`                                                         | account road: unranked + 3 ranks in each of BRONZE … ELITE, coin rewards        |
-| `RankXPGainPerGameMode`             | `RankXPGainPerGameModeId` | `default_xp_per_rank {rank_id: [win, loss]}`, `gamemode_xp_per_rank_overrides` | per rank                                                                        |
-| `TrophyRoadV2`                      | `TrophyRoadID`            | `FirebaseTrophyRoadData`                                                       | season 1, 30 coin tiers                                                         |
-| `EquipmentV1`                       | `EquipmentID`             | `are_loadouts_enabled`                                                         | off                                                                             |
-| `Subscriptions`                     | `SubscriptionsId`         | `FirebaseSubscriptionsData`                                                    | none                                                                            |
+| Section                             | Id key                    | Class                                                                          | What 55GMS serves                                                                |
+| ----------------------------------- | ------------------------- | ------------------------------------------------------------------------------ | -------------------------------------------------------------------------------- |
+| `BattlePassV3`                      | `BattlePassID`            | `FirebaseBattlePassData`                                                       | season 2, 3.800's 22 tiers, `placement_xp` [win, loss]                           |
+| `GameModesV4`                       | `GameModesID`             | `FirebaseGameModesData`                                                        | default Battle Royale, casual 1v1 Clash, ranked classic 1v1, practice and custom |
+| `ProductsV7`                        | `ProductsID`              | `FirebaseProductsData`                                                         | skins, emotes, pickaxe, coin packs, pass premium and tier                        |
+| `GeneralConfigV4`                   | `GeneralConfigID`         | `FirebaseGeneralConfigData`                                                    | links, ads, rv price, no tutorial, no age-gate popups                            |
+| `StoreSettingsV9`                   | `StoreSettingsID`         | `FirebaseStoreSettingsData`                                                    | groups `tab_skins` (3.800's daily skins) and `tab_currency`                      |
+| `GameEventsV4`                      | `GameEventsID`            | `FirebaseGameEventsData`                                                       | none                                                                             |
+| `DailyRewardsV2`                    | `DailyRewardsID`          | `FirebaseDailyRewardsData`                                                     | none                                                                             |
+| `XPBank`                            | `XPBankID`                | `is_active`, `max_xp`, …                                                       | off                                                                              |
+| `ChallengesV2`                      | `ChallengesID`            | `FirebaseChallengesData`                                                       | on, no bonuses                                                                   |
+| `DailySpinsConfig`                  | `DailySpinsId`            | `is_enabled`, `product`, `hours_to_refresh`                                    | off                                                                              |
+| `FTUEConfigV1`                      | `FTUEConfigID`            | `FirebaseFTUEConfigData`                                                       | none                                                                             |
+| `GameplaySettings`                  | `GameplaySettingsID`      | `FirebaseGameplaySettingsData`                                                 | LOL-style HUD                                                                    |
+| `Leaderboards`                      | `LeaderboardsID`          | `FirebaseLeaderboardsData`                                                     | none yet (Task 5)                                                                |
+| `LimitedLockerSpinsConfig`          | `LimitedLockerSpinID`     | as daily spins                                                                 | off                                                                              |
+| `LootBoxesDataV2`, `LootBoxesGacha` | `LootBoxesId`             | `FirebaseLootBoxesData`, `FirebaseGachaLootBoxesData`                          | empty                                                                            |
+| `RankRoad`                          | `RankRoadID`              | `FirebaseRankRoadData`                                                         | account road: unranked + 3 ranks in each of BRONZE … ELITE, coin rewards         |
+| `RankXPGainPerGameMode`             | `RankXPGainPerGameModeId` | `default_xp_per_rank {rank_id: [win, loss]}`, `gamemode_xp_per_rank_overrides` | per rank                                                                         |
+| `TrophyRoadV2`                      | `TrophyRoadID`            | `FirebaseTrophyRoadData`                                                       | season 1, 30 coin tiers                                                          |
+| `EquipmentV1`                       | `EquipmentID`             | `are_loadouts_enabled`                                                         | off                                                                              |
+| `Subscriptions`                     | `SubscriptionsId`         | `FirebaseSubscriptionsData`                                                    | none                                                                             |
 
 Learned the hard way:
 
