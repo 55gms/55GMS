@@ -70,7 +70,7 @@ nothing stops boot at `KeyNotFoundException: 'BattlePassID'`.
 
 ## Remote config
 
-`GET /api/1v1/config` (`services/onev1Rc446.js`). Each section is a string
+`GET /api/1v1/config446` (`services/onev1Rc446.js`). Each section is a string
 `{"Configs":{"default":<section>}}` beside an id key whose value, `"default"`,
 picks the entry. Enums are accepted as names (`"LC"`, `"Rare"`,
 `"LOLCoins"`). The sections are built by `scripts/build-1v1-446-config.mjs`
@@ -80,7 +80,7 @@ at serve time.
 | Section                             | Id key                    | Class                                                                          | What 55GMS serves                                                               |
 | ----------------------------------- | ------------------------- | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------- |
 | `BattlePassV3`                      | `BattlePassID`            | `FirebaseBattlePassData`                                                       | season 2, 3.800's 22 tiers, `placement_xp` [win, loss]                          |
-| `GameModesV4`                       | `GameModesID`             | `FirebaseGameModesData`                                                        | default `1v1`; competitive `1v1_Competitive`; casual, practice and custom lists |
+| `GameModesV4`                       | `GameModesID`             | `FirebaseGameModesData`                                                        | default Battle Royale, casual 1v1 Clash, ranked classic 1v1, practice and custom |
 | `ProductsV7`                        | `ProductsID`              | `FirebaseProductsData`                                                         | skins, emotes, pickaxe, coin packs, pass premium and tier                       |
 | `GeneralConfigV4`                   | `GeneralConfigID`         | `FirebaseGeneralConfigData`                                                    | links, ads, rv price, no tutorial, no age-gate popups                           |
 | `StoreSettingsV9`                   | `StoreSettingsID`         | `FirebaseStoreSettingsData`                                                    | groups `tab_skins` (3.800's daily skins) and `tab_currency`                     |
