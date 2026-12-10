@@ -3199,6 +3199,13 @@
    "frame": "/misc/speed-stars/index.html",
    "status": "observed"
   },
+  "speedway-racing": {
+   "id": "speedway-racing",
+   "name": "Speedway Racing",
+   "play": "/misc/play/?title=Speedway%20Racing&link=speedway-racing",
+   "frame": "/misc/speedway-racing/index.html",
+   "status": "observed"
+  },
   "spiralroll": {
    "id": "spiralroll",
    "name": "Spiral Roll",

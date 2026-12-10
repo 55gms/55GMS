@@ -3399,5 +3399,12 @@
     "author": "Unknown",
     "image": "https://cdn.jsdelivr.net/gh/55gms/assets@52946b8fa18cc45a4d3713a79e6976a7081528a5/misc/fartnership/img.webp",
     "usesProxy": false
+  },
+  {
+    "name": "Speedway Racing",
+    "author": "Rabbit Mountain",
+    "image": "https://cdn.jsdelivr.net/gh/55gms/assets@e870f51bd21edb615a1e6bd054e762f7cc1212d9/misc/speedway-racing/img.webp",
+    "preview": "/img/videos/preview/speedwayracing.mp4",
+    "usesProxy": false
   }
 ]
