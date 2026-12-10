@@ -12,6 +12,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { chromium } from "playwright-core";
+import { browserTarget } from "./lib/browser.js";
 
 const args = process.argv.slice(2);
 const option = (name, fallback) => {
@@ -89,7 +90,7 @@ fs.mkdirSync(path.join(outDir, "shots"), { recursive: true });
 const resultsFile = path.join(outDir, "results.jsonl");
 
 const browser = await chromium.launch({
-  channel: "chrome",
+  ...browserTarget(),
   headless: true,
   args: [
     "--use-angle=swiftshader",

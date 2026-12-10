@@ -16,6 +16,7 @@ import path from "node:path";
 import zlib from "node:zlib";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright-core";
+import { browserTarget } from "./lib/browser.js";
 import { assetsRepo, filesDir, requireAssetsRepo } from "./lib/gameFiles.js";
 
 const args = process.argv.slice(2);
@@ -104,7 +105,7 @@ await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
 const local = `http://127.0.0.1:${server.address().port}`;
 
 const browser = await chromium.launch({
-  channel: "chrome",
+  ...browserTarget(),
   headless: true,
   args: ["--autoplay-policy=no-user-gesture-required", "--mute-audio"],
 });

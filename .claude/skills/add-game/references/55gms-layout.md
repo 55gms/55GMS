@@ -25,7 +25,7 @@
 | `node scripts/build-save-registry.js && node scripts/add-save-agent.js`           | Regenerates the cloud saves game registry (`static/assets/json/saves.json`) and loads the save agent in every game page. Run after adding a game.                                                                                                                                                   |
 | `node scripts/add-ads-sdk.js [../assets]`                                         | Puts the pinned gms-ads `sdk.min.js` tag after the save agent in every game page, with `data-compat` read from the game's files (hand fixes in its `COMPAT` table). Routes the stand-ins' rewarded calls to real 55GMS Ads. Run after the two above.                                                |
 
-`rip-game.js` and `check-game.js` drive the installed Google Chrome through `playwright-core` (a devDependency). If the import fails, run `npm install`.
+`rip-game.js` and `check-game.js` drive the installed Google Chrome through `playwright-core` (a devDependency), or the Chromium build at `CHROME_PATH` when that is set (the game bot sets it on arm64, where Google Chrome isn't made). If the import fails, run `npm install`.
 
 ## Catalog contract
 
