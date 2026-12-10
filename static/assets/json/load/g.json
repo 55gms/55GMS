@@ -3434,5 +3434,11 @@
     "image": "https://cdn.jsdelivr.net/gh/55gms/assets@69068b067c9d1d6dd2941de63cb8f90a1bc3f08a/misc/blocky-blast-puzzle/img.webp",
     "preview": "/img/videos/preview/blockyblastpuzzle.mp4",
     "usesProxy": false
+  },
+  {
+    "name": "Fish Eat Getting Big",
+    "author": "RHM Interactive",
+    "image": "https://cdn.jsdelivr.net/gh/55gms/assets@a744acd0e884ac2671387cecb79d76ab2388409e/misc/fish-eat-getting-big/img.webp",
+    "usesProxy": false
   }
 ]
