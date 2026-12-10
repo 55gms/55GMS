@@ -3440,5 +3440,12 @@
     "author": "RHM Interactive",
     "image": "https://cdn.jsdelivr.net/gh/55gms/assets@a744acd0e884ac2671387cecb79d76ab2388409e/misc/fish-eat-getting-big/img.webp",
     "usesProxy": false
+  },
+  {
+    "name": "Slime Keyboard Escape",
+    "author": "Blasters",
+    "image": "https://cdn.jsdelivr.net/gh/55gms/assets@ec0e6eab7150f288035707e321d26c9498cfffd3/misc/slime-keyboard-escape/img.webp",
+    "preview": "/img/videos/preview/slimekeyboardescape.mp4",
+    "usesProxy": false
   }
 ]

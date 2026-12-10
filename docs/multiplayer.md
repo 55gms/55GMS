@@ -251,7 +251,7 @@ to pick a server. The servers only answer `Origin: http://slither.io`. The
 Twitter/Facebook box and analytics were removed; images the game loads on
 demand (cosmetics, code pad, team buttons) are in the files under `s/`.
 
-### Zorr.pro, MK48.io, Territorial.io, Skribbl.io, Ships 3D
+### Zorr.pro, MK48.io, Territorial.io, Skribbl.io, Ships 3D and Poki games
 
 - Zorr.pro (`zorr-pro`): sockets to `*.zorr.pro`. Its start function sends
   other hosts to zorr.pro; that check is off. The default fonts are local; a
@@ -272,6 +272,10 @@ demand (cosmetics, code pad, team buttons) are in the files under `s/`.
   (`netlib.poki.io`) and the remote config (`live.rabbitmountain.com`) go
   through Wisp with Poki's Origin; the races themselves are WebRTC between the
   players, which Wisp cannot carry.
+- Slime Keyboard Escape (`slime-keyboard-escape`): Colyseus on
+  `ske-{eu,na,as}-blue.pangolinworks.dev`. Its HTTP routes (`/auth/anonymous`,
+  matchmaking) answer CORS only for Poki's origins; HTTP and sockets go
+  through Wisp with `data-origin="https://games.poki.com"`.
 
 Tried and left on the proxy for now: digdig.io (M28's game servers turn
 away the tunnelled client after its hello, for a reason not found), Deeeep.io
