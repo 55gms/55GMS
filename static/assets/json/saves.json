@@ -3753,6 +3753,13 @@
    "frame": "/misc/volley-random/index.html",
    "status": "observed"
   },
+  "voxel-wreck": {
+   "id": "voxel-wreck",
+   "name": "Voxel Wreck",
+   "play": "/misc/play/?title=Voxel%20Wreck&link=voxel-wreck",
+   "frame": "/misc/voxel-wreck/index.html",
+   "status": "observed"
+  },
   "war-the-knights": {
    "id": "war-the-knights",
    "name": "War The Knights",

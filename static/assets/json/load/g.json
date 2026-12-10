@@ -3413,5 +3413,12 @@
     "image": "https://cdn.jsdelivr.net/gh/55gms/assets@16d53b94c3df4550e502476f536b98da04d323ac/misc/ninja-slash/img.webp",
     "preview": "/img/videos/preview/ninjaslash.mp4",
     "usesProxy": false
+  },
+  {
+    "name": "Voxel Wreck",
+    "author": "SwiftRoll",
+    "image": "https://cdn.jsdelivr.net/gh/55gms/assets@7f715a3fe23b617d522c1345688527fb2d1c3241/misc/voxel-wreck/img.webp",
+    "preview": "/img/videos/preview/voxelwreck.mp4",
+    "usesProxy": false
   }
 ]
