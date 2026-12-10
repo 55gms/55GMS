@@ -149,18 +149,35 @@ function authenticateSocket() {
   return attempt;
 }
 
+function isActiveChatSelection(chatId, selectionSeq) {
+  return (
+    selectionSeq === chatSelectionSeq && isSameChatId(chatId, currentChatId)
+  );
+}
+
 async function joinChatRoom(chatId, selectionSeq) {
   if (!socket || !socket.connected) return false;
   const authenticated = await authenticateSocket();
   if (
     !authenticated ||
     !socket.connected ||
-    selectionSeq !== chatSelectionSeq ||
-    !isSameChatId(chatId, currentChatId)
+    !isActiveChatSelection(chatId, selectionSeq)
   ) {
     return false;
   }
   return emitWithAck("join_chat", chatId);
+}
+
+async function joinChatRoomWithRetry(chatId, selectionSeq) {
+  let joined = await joinChatRoom(chatId, selectionSeq);
+  if (!isActiveChatSelection(chatId, selectionSeq)) return false;
+
+  if (!joined && socket?.connected) {
+    joined = await joinChatRoom(chatId, selectionSeq);
+    if (!isActiveChatSelection(chatId, selectionSeq)) return false;
+  }
+
+  return joined;
 }
 
 // Initialize Socket.IO connection
@@ -181,23 +198,20 @@ function initializeSocket() {
     const chatIdToRestore = currentChatId;
     const selectionSeq = chatSelectionSeq;
     if (chatIdToRestore) {
-      authPromise.then(async (authenticated) => {
-        if (
-          !authenticated ||
-          selectionSeq !== chatSelectionSeq ||
-          !isSameChatId(chatIdToRestore, currentChatId)
-        ) {
+      authPromise.then(async () => {
+        if (!isActiveChatSelection(chatIdToRestore, selectionSeq)) return;
+        const joined = await joinChatRoomWithRetry(
+          chatIdToRestore,
+          selectionSeq,
+        );
+        if (!isActiveChatSelection(chatIdToRestore, selectionSeq)) return;
+        if (!joined && socket?.connected) {
+          renderMessagesError();
           return;
         }
-        const joined = await joinChatRoom(chatIdToRestore, selectionSeq);
-        if (
-          !joined ||
-          selectionSeq !== chatSelectionSeq ||
-          !isSameChatId(chatIdToRestore, currentChatId)
-        ) {
-          return;
+        if (joined) {
+          socket.emit("viewing_chat", chatIdToRestore);
         }
-        socket.emit("viewing_chat", chatIdToRestore);
       });
     }
 
@@ -515,8 +529,9 @@ function handleActionClick(e) {
       break;
     case "retry-messages":
       if (currentChatId) {
+        const selectionSeq = ++chatSelectionSeq;
         renderMessagesLoading();
-        loadChatMessages(currentChatId);
+        admitAndLoadChat(currentChatId, selectionSeq);
       }
       break;
   }
@@ -1042,13 +1057,17 @@ async function selectChat(chatId, { updateHistory = true } = {}) {
     messageInput.focus();
   }
 
+  await admitAndLoadChat(chatId, selectionSeq);
+}
+
+async function admitAndLoadChat(chatId, selectionSeq) {
   // Wait for room admission before marking the chat viewed and loading
   // history, so messages sent right after history loads are not missed.
-  const joined = await joinChatRoom(chatId, selectionSeq);
-  if (
-    selectionSeq !== chatSelectionSeq ||
-    !isSameChatId(chatId, currentChatId)
-  ) {
+  const joined = await joinChatRoomWithRetry(chatId, selectionSeq);
+  if (!isActiveChatSelection(chatId, selectionSeq)) return;
+
+  if (!joined && socket?.connected) {
+    renderMessagesError();
     return;
   }
 
@@ -1058,12 +1077,7 @@ async function selectChat(chatId, { updateHistory = true } = {}) {
 
   // Load chat messages
   await loadChatMessages(chatId, selectionSeq);
-  if (
-    selectionSeq !== chatSelectionSeq ||
-    !isSameChatId(chatId, currentChatId)
-  ) {
-    return;
-  }
+  if (!isActiveChatSelection(chatId, selectionSeq)) return;
 
   // Mark messages as read
   if (joined) {
