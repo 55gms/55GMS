@@ -9,7 +9,8 @@ let typingTimeout = null;
 let isTyping = false;
 let typingChatId = null;
 let lastFocusedBeforeModal = null;
-let socketAuthPromise = Promise.resolve(false);
+let socketAuthPromise = null;
+let socketAuthenticated = false;
 let chatSelectionSeq = 0;
 
 // Matches the limit enforced by POST /api/chats/:chatId/messages
@@ -123,9 +124,34 @@ function emitWithAck(event, payload, timeoutMs = 5000) {
   });
 }
 
+function authenticateSocket() {
+  if (!socket || !socket.connected) {
+    socketAuthenticated = false;
+    socketAuthPromise = null;
+    return Promise.resolve(false);
+  }
+  if (socketAuthenticated) return Promise.resolve(true);
+  if (socketAuthPromise) return socketAuthPromise;
+
+  const attempt = emitWithAck("authenticate", {
+    uuid: currentUser.uuid,
+    joinChatRooms: true,
+  }).then((ok) => {
+    const authenticated = ok && Boolean(socket?.connected);
+    if (socketAuthPromise === attempt) {
+      socketAuthenticated = authenticated;
+      socketAuthPromise = null;
+    }
+    return authenticated;
+  });
+
+  socketAuthPromise = attempt;
+  return attempt;
+}
+
 async function joinChatRoom(chatId, selectionSeq) {
   if (!socket || !socket.connected) return false;
-  const authenticated = await socketAuthPromise;
+  const authenticated = await authenticateSocket();
   if (
     !authenticated ||
     !socket.connected ||
@@ -145,17 +171,17 @@ function initializeSocket() {
 
   socket.on("connect", () => {
     console.log("Connected to server");
+    socketAuthenticated = false;
+    socketAuthPromise = null;
+
     // Authenticate user and join chat rooms
-    socketAuthPromise = emitWithAck("authenticate", {
-      uuid: currentUser.uuid,
-      joinChatRooms: true,
-    });
+    const authPromise = authenticateSocket();
 
     // Restore the open conversation after a reconnect
     const chatIdToRestore = currentChatId;
     const selectionSeq = chatSelectionSeq;
     if (chatIdToRestore) {
-      socketAuthPromise.then(async (authenticated) => {
+      authPromise.then(async (authenticated) => {
         if (
           !authenticated ||
           selectionSeq !== chatSelectionSeq ||
@@ -180,7 +206,8 @@ function initializeSocket() {
 
   socket.on("disconnect", () => {
     console.log("Disconnected from server");
-    socketAuthPromise = Promise.resolve(false);
+    socketAuthenticated = false;
+    socketAuthPromise = null;
     setConnectionState(false);
   });
 
