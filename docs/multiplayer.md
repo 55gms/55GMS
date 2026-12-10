@@ -173,6 +173,8 @@ demand (cosmetics, code pad, team buttons) are in the files under `s/`.
   socket.io server; images, sounds and fonts are local.
 - Ships 3D (`ships`): API and game sockets on `yp3d.com`; every webpack asset
   the bundles name is in the folder (`<hash>.png|glb`).
+- Rainbow Obby (`rainbow-obby`): Colyseus on `rainbowobby{1,2}.emolingo.games`;
+  HTTP and sockets go through Wisp with Poki's Origin.
 
 Tried and left on the proxy for now: digdig.io (M28's game servers turn
 away the tunnelled client after its hello, for a reason not found), Deeeep.io
