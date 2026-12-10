@@ -375,8 +375,30 @@ try {
       }
     });
 
-    socket.on("join_chat", (chatId) => {
-      if (!socket.data.userUuid) return;
+    // Only members may join a chat's room: everything sent to the room
+    // (messages, typing, read receipts) would otherwise reach anyone who
+    // knows the chat's id.
+    async function isChatMember(chatId, userUuid) {
+      if (!chatId || !userUuid) return false;
+      try {
+        const membership = await ChatMember.findOne({
+          where: { chatId, userUuid },
+          attributes: ["id"],
+          raw: true,
+        });
+        return Boolean(membership);
+      } catch {
+        // A chat id that is not a UUID makes the query fail.
+        return false;
+      }
+    }
+
+    socket.on("join_chat", async (chatId) => {
+      const userUuid = socket.data.userUuid;
+      if (!userUuid) return;
+      if (!(await isChatMember(chatId, userUuid))) return;
+      // The socket may have signed in as someone else while we checked.
+      if (socket.data.userUuid !== userUuid) return;
       socket.join(`chat_${chatId}`);
     });
 
@@ -395,40 +417,54 @@ try {
 
     socket.on("send_message", async (data) => {
       try {
-        const { chatId, content, senderUuid, isSystem } = data;
+        const { chatId, content, senderUuid } = data ?? {};
 
+        // System notices are written by the server, never relayed for a
+        // client, so a socket always speaks for the account it signed in as.
         const authenticatedUuid = socket.data.userUuid;
-        if (authenticatedUuid !== senderUuid && !isSystem) {
+        if (!authenticatedUuid || authenticatedUuid !== senderUuid) {
           return socket.emit("error", "Authentication mismatch");
+        }
+
+        // lastActivity is already updated by the REST call that stored the message
+        let chatMembers;
+        try {
+          chatMembers = await ChatMember.findAll({
+            where: { chatId },
+            attributes: ["userUuid"],
+            raw: true,
+          });
+        } catch {
+          chatMembers = [];
+        }
+        if (!chatMembers.some((member) => member.userUuid === senderUuid)) {
+          return socket.emit("error", "Not a member of this chat");
         }
 
         // The name shown to the room comes from the account, never from the
         // client, so nobody can post under another handle.
-        let finalSenderUsername = "System";
+        let finalSenderUsername = "Unknown User";
         let senderAvatar = null;
         let senderPremium = false;
-        if (!isSystem) {
-          finalSenderUsername = "Unknown User";
-          try {
-            let sender = await userCache.getUserByUuid(senderUuid);
+        try {
+          let sender = await userCache.getUserByUuid(senderUuid);
+          if (sender.handlePending) {
+            // The cache can be minutes behind a handle chosen on another
+            // worker, so the account is read again before refusing.
+            userCache.invalidateUser(senderUuid);
+            sender = await userCache.getUserByUuid(senderUuid);
             if (sender.handlePending) {
-              // The cache can be minutes behind a handle chosen on another
-              // worker, so the account is read again before refusing.
-              userCache.invalidateUser(senderUuid);
-              sender = await userCache.getUserByUuid(senderUuid);
-              if (sender.handlePending) {
-                return socket.emit(
-                  "error",
-                  "Choose your handle to send messages",
-                );
-              }
+              return socket.emit(
+                "error",
+                "Choose your handle to send messages",
+              );
             }
-            finalSenderUsername = sender.username;
-            senderAvatar = sender.avatar || null;
-            senderPremium = Boolean(sender.premium);
-          } catch (error) {
-            // Unknown sender: the message is still relayed, unnamed.
           }
+          finalSenderUsername = sender.username;
+          senderAvatar = sender.avatar || null;
+          senderPremium = Boolean(sender.premium);
+        } catch (error) {
+          // Unknown sender: the message is still relayed, unnamed.
         }
 
         socket.to(`chat_${chatId}`).emit("new_message", {
@@ -439,14 +475,7 @@ try {
           senderAvatar,
           senderPremium,
           timestamp: new Date(),
-          isSystem: isSystem || false,
-        });
-
-        // lastActivity is already updated by the REST call that stored the message
-        const chatMembers = await ChatMember.findAll({
-          where: { chatId },
-          attributes: ["userUuid"],
-          raw: true,
+          isSystem: false,
         });
 
         const recipientRooms = chatMembers
@@ -475,7 +504,7 @@ try {
             senderUuid,
             senderUsername: finalSenderUsername,
             timestamp: new Date(),
-            isSystem: isSystem || false,
+            isSystem: false,
           });
         }
       } catch (error) {
@@ -484,23 +513,18 @@ try {
       }
     });
 
-    socket.on("typing_start", (data) => {
-      const { chatId, senderUuid } = data;
-      socket.to(`chat_${chatId}`).emit("user_typing", {
-        chatId,
-        userUuid: senderUuid,
-        isTyping: true,
-      });
-    });
+    // Typing is shown under the socket's own account, and only in a chat
+    // whose room it joined (join_chat checks membership).
+    function relayTyping(data, isTyping) {
+      const userUuid = socket.data.userUuid;
+      const chatId = data?.chatId;
+      const room = `chat_${chatId}`;
+      if (!userUuid || !socket.rooms.has(room)) return;
+      socket.to(room).emit("user_typing", { chatId, userUuid, isTyping });
+    }
 
-    socket.on("typing_stop", (data) => {
-      const { chatId, senderUuid } = data;
-      socket.to(`chat_${chatId}`).emit("user_typing", {
-        chatId,
-        userUuid: senderUuid,
-        isTyping: false,
-      });
-    });
+    socket.on("typing_start", (data) => relayTyping(data, true));
+    socket.on("typing_stop", (data) => relayTyping(data, false));
 
     socket.on("mark_read", async (data) => {
       try {
@@ -597,8 +621,10 @@ try {
   // Game files that are not on disk are relayed from the 55gms/assets mirror.
   mountGameAssetFallback(app, staticRoot);
   app.use((req, res, next) => {
-    if (req.method === "GET" && !path.extname(req.url)) {
-      const filePath = path.join(staticRoot, req.url + ".html");
+    // req.path, not req.url: the query string is not part of the file name,
+    // so /choose-handle?next=/chat still finds choose-handle.html.
+    if (req.method === "GET" && !path.extname(req.path)) {
+      const filePath = path.join(staticRoot, req.path + ".html");
       res.sendFile(filePath, (err) => {
         if (err) {
           next();
