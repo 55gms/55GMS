@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+  <script src="/assets/js/save-agent.js?v=4"></script>
+  <script
+    src="https://cdn.jsdelivr.net/gh/55gms/gms-ads@b995962daa60e71ea2ab3bdaf6e10f8c6853a7fe/embed/dist/sdk.min.js"
+    integrity="sha384-TshTwF2bDJgpoZFNenR6Wn1Ldh7BMyNG42LqxG2OTTuBEUk0+Nabn9pIPCWz5AIT"
+    crossorigin="anonymous"
+    data-game-id="speedway-racing"
+    data-compat="poki"
+  ></script>
+    <meta charset="UTF-8" />
+  <script
+    src="/assets/js/game-net.js?v=1"
+    data-sockets="netlib.poki.io"
+    data-fetch="netlib.poki.io live.rabbitmountain.com"
+    data-origin="https://games.poki.com"
+  ></script>
+    <base href="https://cdn.jsdelivr.net/gh/55gms/assets@e870f51bd21edb615a1e6bd054e762f7cc1212d9/misc/speedway-racing/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+    <title>Speedway Racing</title>
+    <!--
+      Poki SDK. The one external script the platform allows (and requires) —
+      everything else, down to the Draco decoder, has to be self-hosted.
+
+      Not `async`/`defer` on purpose: it defines window.PokiSDK, and
+      src/platform/poki.ts reads that global at boot. Every call there no-ops
+      when the global is absent, so local dev, an ad-blocker and an offline load
+      all behave identically.
+    -->
+    <script src="poki-sdk.js"></script>
+    <!--
+      THE LOADING SCREEN (src/boot.ts): up from the first paint, before the
+      bundle has downloaded, so its style is inline here and not in the app's
+      CSS. Comes down when every car is loaded.
+    -->
+    <style>
+      #boot {
+        position: fixed;
+        inset: 0;
+        z-index: 100;
+        display: grid;
+        place-content: center;
+        justify-items: center;
+        gap: 22px;
+        background: #202834;
+        transition: opacity 0.4s ease;
+      }
+      #boot.gone {
+        opacity: 0;
+        pointer-events: none;
+      }
+      #boot img {
+        width: min(46vmin, 220px);
+        aspect-ratio: 1;
+        border-radius: 12%;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.45);
+      }
+      #boot .bar {
+        width: min(36vmin, 170px);
+        height: 4px;
+        border-radius: 2px;
+        background: rgba(255, 255, 255, 0.12);
+        overflow: hidden;
+      }
+      #boot .bar::after {
+        content: '';
+        display: block;
+        width: 40%;
+        height: 100%;
+        border-radius: 2px;
+        background: #fa6e45;
+        animation: boot-run 1.1s ease-in-out infinite;
+      }
+      @keyframes boot-run {
+        from { transform: translateX(-100%); }
+        to { transform: translateX(250%); }
+      }
+    </style>
+    <script type="module" crossorigin src="./assets/index-Dcmm9zdG.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/vendor-CrhfhHwb.js">
+    <link rel="modulepreload" crossorigin href="./assets/app-AzmgfwCL.js">
+    <link rel="modulepreload" crossorigin href="./assets/sim-CRinHd-J.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-YNdvCZXX.css">
+  </head>
+  <body>
+    <div id="boot"><img src="./assets/loading-icon-BiE435ar.jpg" alt="Speedway Racing" /><div class="bar"></div></div>
+    <div id="root"></div>
+  </body>
+</html>

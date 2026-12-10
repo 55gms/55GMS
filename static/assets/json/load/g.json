@@ -3420,5 +3420,12 @@
     "image": "https://cdn.jsdelivr.net/gh/55gms/assets@7f715a3fe23b617d522c1345688527fb2d1c3241/misc/voxel-wreck/img.webp",
     "preview": "/img/videos/preview/voxelwreck.mp4",
     "usesProxy": false
+  },
+  {
+    "name": "Speedway Racing",
+    "author": "Rabbit Mountain",
+    "image": "https://cdn.jsdelivr.net/gh/55gms/assets@e870f51bd21edb615a1e6bd054e762f7cc1212d9/misc/speedway-racing/img.webp",
+    "preview": "/img/videos/preview/speedwayracing.mp4",
+    "usesProxy": false
   }
 ]
