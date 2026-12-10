@@ -77,6 +77,8 @@ const COMPAT = {
   "idle-ants": ["poki"],
   "nsr-street-car-racing": ["poki"],
   swingo: ["poki"],
+  // Obfuscated bundle: reads PokiSDK["rewardedBreak"] under computed names.
+  "speedway-racing": ["poki"],
   "escape-road-3": ["crazygames"],
   "turbo-moto-racer": ["poki"],
   // pk-sdk.js defines PokiSDK under obfuscated names.
