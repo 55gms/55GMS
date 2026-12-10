@@ -3406,5 +3406,12 @@
     "image": "https://cdn.jsdelivr.net/gh/55gms/assets@29f9ee7fd1269744dd6485759d95cd106c3d5996/misc/dont-drop-em/img.webp",
     "preview": "/img/videos/preview/dontdropem.mp4",
     "usesProxy": false
+  },
+  {
+    "name": "Blocky Blast Puzzle",
+    "author": "OPlay Games",
+    "image": "https://cdn.jsdelivr.net/gh/55gms/assets@69068b067c9d1d6dd2941de63cb8f90a1bc3f08a/misc/blocky-blast-puzzle/img.webp",
+    "preview": "/img/videos/preview/blockyblastpuzzle.mp4",
+    "usesProxy": false
   }
 ]
