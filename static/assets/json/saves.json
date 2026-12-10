@@ -362,6 +362,13 @@
    "frame": "/misc/block-blast/index.html",
    "status": "observed"
   },
+  "blocky-blast-puzzle": {
+   "id": "blocky-blast-puzzle",
+   "name": "Blocky Blast Puzzle",
+   "play": "/misc/play/?title=Blocky%20Blast%20Puzzle&link=blocky-blast-puzzle",
+   "frame": "/misc/blocky-blast-puzzle/index.html",
+   "status": "observed"
+  },
   "bloxrz": {
    "id": "bloxrz",
    "name": "Bloxrz",
