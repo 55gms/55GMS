@@ -3406,5 +3406,12 @@
     "image": "https://cdn.jsdelivr.net/gh/55gms/assets@29f9ee7fd1269744dd6485759d95cd106c3d5996/misc/dont-drop-em/img.webp",
     "preview": "/img/videos/preview/dontdropem.mp4",
     "usesProxy": false
+  },
+  {
+    "name": "Ninja Slash",
+    "author": "OSA Studio",
+    "image": "https://cdn.jsdelivr.net/gh/55gms/assets@16d53b94c3df4550e502476f536b98da04d323ac/misc/ninja-slash/img.webp",
+    "preview": "/img/videos/preview/ninjaslash.mp4",
+    "usesProxy": false
   }
 ]
