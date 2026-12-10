@@ -22,6 +22,7 @@ import { mountAds } from "./utils/ads.js";
 import { mountGameAssetFallback } from "./utils/gameAssets.js";
 import { mountLegacyPlayRedirects } from "./utils/legacyPlayPages.js";
 import { renewSessionCookie, verifyScopedToken } from "./utils/sessionToken.js";
+import { createChatRoomAdmission } from "./utils/chatRooms.js";
 
 // Production runs the Rust Wisp server (epoxy-server) beside this one, and
 // Caddy sends /api/live/ and /wisp/ to it (docs/proxy-stack.md). Everywhere
@@ -327,11 +328,33 @@ try {
     // Every handler below is chat or presence, and all of them use the database.
     if (!features.chat) return;
 
-    socket.on("authenticate", async (data) => {
+    // Only members may join a chat's room: everything sent to the room
+    // (messages, typing, read receipts) would otherwise reach anyone who
+    // knows the chat's id.
+    async function isChatMember(chatId, userUuid) {
+      if (!chatId || !userUuid) return false;
       try {
-        const { uuid, joinChatRooms = false } = data;
-        if (!uuid) return;
+        const membership = await ChatMember.findOne({
+          where: { chatId, userUuid },
+          attributes: ["id"],
+          raw: true,
+        });
+        return Boolean(membership);
+      } catch {
+        // A chat id that is not a UUID makes the query fail.
+        return false;
+      }
+    }
 
+    const roomAdmission = createChatRoomAdmission(socket, isChatMember);
+
+    socket.on("authenticate", async (data, ack) => {
+      const reply = typeof ack === "function" ? ack : () => {};
+      try {
+        const { uuid, joinChatRooms = false } = data ?? {};
+        if (!uuid) return reply({ ok: false });
+
+        const authGen = roomAdmission.invalidateAll();
         const previousUuid = socket.data.userUuid;
         if (previousUuid && previousUuid !== uuid) {
           socket.data.userUuid = null;
@@ -350,38 +373,60 @@ try {
           socketId: socket.id,
         });
 
+        if (
+          !socket.connected ||
+          roomAdmission.getSessionGeneration() !== authGen
+        ) {
+          return reply({ ok: false });
+        }
+
         socket.data.userUuid = uuid;
         socket.data.activeChat = null;
-        socket.join(`user_${uuid}`);
+        await socket.join(`user_${uuid}`);
+        if (
+          !socket.connected ||
+          roomAdmission.getSessionGeneration() !== authGen
+        ) {
+          await socket.leave(`user_${uuid}`);
+          return reply({ ok: false });
+        }
 
         if (joinChatRooms) {
-          const userChats = await ChatMember.findAll({
-            where: { userUuid: uuid },
-            attributes: ["chatId"],
-            raw: true,
+          const joinedAll = await roomAdmission.joinAllChats(uuid, async () => {
+            const userChats = await ChatMember.findAll({
+              where: { userUuid: uuid },
+              attributes: ["chatId"],
+              raw: true,
+            });
+            return userChats.map((chatMember) => chatMember.chatId);
           });
-
-          userChats.forEach((chatMember) => {
-            socket.join(`chat_${chatMember.chatId}`);
-          });
+          if (!joinedAll) return reply({ ok: false });
         }
 
         socket.broadcast.emit("user_status_change", {
           userUuid: uuid,
           isOnline: true,
         });
+        reply({ ok: true });
       } catch (error) {
         console.error("Error during authentication:", error);
+        reply({ ok: false });
       }
     });
 
-    socket.on("join_chat", (chatId) => {
-      if (!socket.data.userUuid) return;
-      socket.join(`chat_${chatId}`);
+    socket.on("join_chat", async (chatId, ack) => {
+      const reply = typeof ack === "function" ? ack : () => {};
+      try {
+        const joined = await roomAdmission.joinChat(chatId);
+        reply({ ok: joined });
+      } catch (error) {
+        console.error("Error joining chat room:", error);
+        reply({ ok: false });
+      }
     });
 
     socket.on("leave_chat", (chatId) => {
-      socket.leave(`chat_${chatId}`);
+      roomAdmission.leaveChat(chatId);
     });
 
     socket.on("viewing_chat", (chatId) => {
@@ -395,40 +440,54 @@ try {
 
     socket.on("send_message", async (data) => {
       try {
-        const { chatId, content, senderUuid, isSystem } = data;
+        const { chatId, content, senderUuid } = data ?? {};
 
+        // System notices are written by the server, never relayed for a
+        // client, so a socket always speaks for the account it signed in as.
         const authenticatedUuid = socket.data.userUuid;
-        if (authenticatedUuid !== senderUuid && !isSystem) {
+        if (!authenticatedUuid || authenticatedUuid !== senderUuid) {
           return socket.emit("error", "Authentication mismatch");
+        }
+
+        // lastActivity is already updated by the REST call that stored the message
+        let chatMembers;
+        try {
+          chatMembers = await ChatMember.findAll({
+            where: { chatId },
+            attributes: ["userUuid"],
+            raw: true,
+          });
+        } catch {
+          chatMembers = [];
+        }
+        if (!chatMembers.some((member) => member.userUuid === senderUuid)) {
+          return socket.emit("error", "Not a member of this chat");
         }
 
         // The name shown to the room comes from the account, never from the
         // client, so nobody can post under another handle.
-        let finalSenderUsername = "System";
+        let finalSenderUsername = "Unknown User";
         let senderAvatar = null;
         let senderPremium = false;
-        if (!isSystem) {
-          finalSenderUsername = "Unknown User";
-          try {
-            let sender = await userCache.getUserByUuid(senderUuid);
+        try {
+          let sender = await userCache.getUserByUuid(senderUuid);
+          if (sender.handlePending) {
+            // The cache can be minutes behind a handle chosen on another
+            // worker, so the account is read again before refusing.
+            userCache.invalidateUser(senderUuid);
+            sender = await userCache.getUserByUuid(senderUuid);
             if (sender.handlePending) {
-              // The cache can be minutes behind a handle chosen on another
-              // worker, so the account is read again before refusing.
-              userCache.invalidateUser(senderUuid);
-              sender = await userCache.getUserByUuid(senderUuid);
-              if (sender.handlePending) {
-                return socket.emit(
-                  "error",
-                  "Choose your handle to send messages",
-                );
-              }
+              return socket.emit(
+                "error",
+                "Choose your handle to send messages",
+              );
             }
-            finalSenderUsername = sender.username;
-            senderAvatar = sender.avatar || null;
-            senderPremium = Boolean(sender.premium);
-          } catch (error) {
-            // Unknown sender: the message is still relayed, unnamed.
           }
+          finalSenderUsername = sender.username;
+          senderAvatar = sender.avatar || null;
+          senderPremium = Boolean(sender.premium);
+        } catch (error) {
+          // Unknown sender: the message is still relayed, unnamed.
         }
 
         socket.to(`chat_${chatId}`).emit("new_message", {
@@ -439,14 +498,7 @@ try {
           senderAvatar,
           senderPremium,
           timestamp: new Date(),
-          isSystem: isSystem || false,
-        });
-
-        // lastActivity is already updated by the REST call that stored the message
-        const chatMembers = await ChatMember.findAll({
-          where: { chatId },
-          attributes: ["userUuid"],
-          raw: true,
+          isSystem: false,
         });
 
         const recipientRooms = chatMembers
@@ -475,7 +527,7 @@ try {
             senderUuid,
             senderUsername: finalSenderUsername,
             timestamp: new Date(),
-            isSystem: isSystem || false,
+            isSystem: false,
           });
         }
       } catch (error) {
@@ -484,23 +536,18 @@ try {
       }
     });
 
-    socket.on("typing_start", (data) => {
-      const { chatId, senderUuid } = data;
-      socket.to(`chat_${chatId}`).emit("user_typing", {
-        chatId,
-        userUuid: senderUuid,
-        isTyping: true,
-      });
-    });
+    // Typing is shown under the socket's own account, and only in a chat
+    // whose room it joined (join_chat checks membership).
+    function relayTyping(data, isTyping) {
+      const userUuid = socket.data.userUuid;
+      const chatId = data?.chatId;
+      const room = `chat_${chatId}`;
+      if (!userUuid || !socket.rooms.has(room)) return;
+      socket.to(room).emit("user_typing", { chatId, userUuid, isTyping });
+    }
 
-    socket.on("typing_stop", (data) => {
-      const { chatId, senderUuid } = data;
-      socket.to(`chat_${chatId}`).emit("user_typing", {
-        chatId,
-        userUuid: senderUuid,
-        isTyping: false,
-      });
-    });
+    socket.on("typing_start", (data) => relayTyping(data, true));
+    socket.on("typing_stop", (data) => relayTyping(data, false));
 
     socket.on("mark_read", async (data) => {
       try {
@@ -542,6 +589,7 @@ try {
     });
 
     socket.on("disconnecting", async () => {
+      roomAdmission.invalidateAll();
       const userUuid = socket.data.userUuid;
       socket.data.activeChat = null;
 
@@ -597,8 +645,10 @@ try {
   // Game files that are not on disk are relayed from the 55gms/assets mirror.
   mountGameAssetFallback(app, staticRoot);
   app.use((req, res, next) => {
-    if (req.method === "GET" && !path.extname(req.url)) {
-      const filePath = path.join(staticRoot, req.url + ".html");
+    // req.path, not req.url: the query string is not part of the file name,
+    // so /choose-handle?next=/chat still finds choose-handle.html.
+    if (req.method === "GET" && !path.extname(req.path)) {
+      const filePath = path.join(staticRoot, req.path + ".html");
       res.sendFile(filePath, (err) => {
         if (err) {
           next();

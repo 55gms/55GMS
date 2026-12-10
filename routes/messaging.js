@@ -22,6 +22,7 @@ import {
 } from "../models/index.js";
 const router = express.Router();
 const UNKNOWN_USER = { username: "Unknown User", avatar: null };
+const MAX_MESSAGES_PAGE = 200;
 
 // Middleware to authenticate user via UUID
 const authenticateUser = async (req, res, next) => {
@@ -176,7 +177,13 @@ router.get("/user-chats", authenticateUser, async (req, res) => {
 router.get("/chats/:chatId/messages", authenticateUser, async (req, res) => {
   try {
     const { chatId } = req.params;
-    const { page = 1, limit = 50 } = req.query;
+    // Bad or missing values fall back to the defaults: a page below 1 made a
+    // negative OFFSET, which Postgres rejects, and the limit had no ceiling.
+    const page = Math.max(1, Number.parseInt(req.query.page, 10) || 1);
+    const limit = Math.min(
+      MAX_MESSAGES_PAGE,
+      Math.max(1, Number.parseInt(req.query.limit, 10) || 50),
+    );
     const offset = (page - 1) * limit;
 
     // Check if user is member of the chat
@@ -195,8 +202,8 @@ router.get("/chats/:chatId/messages", authenticateUser, async (req, res) => {
     const messages = await Message.findAll({
       where: { chatId },
       order: [["createdAt", "DESC"]],
-      limit: parseInt(limit),
-      offset: offset,
+      limit,
+      offset,
       raw: true,
     });
 
@@ -228,9 +235,9 @@ router.post(
   async (req, res) => {
     try {
       const { chatId } = req.params;
-      const { content, isSystem } = req.body;
+      const { content } = req.body;
 
-      if (!content || content.trim().length === 0) {
+      if (typeof content !== "string" || content.trim().length === 0) {
         return res.status(400).json({ error: "Message content is required" });
       }
 
@@ -310,7 +317,9 @@ router.post(
           senderUuid: req.userUuid,
           senderUsername,
           content: sanitizedContent,
-          isSystem: isSystem || false,
+          // System notices ("… has left this group") are written by the
+          // server; a client must not be able to post one.
+          isSystem: false,
         }),
         Chat.update({ lastActivity: new Date() }, { where: { id: chatId } }),
       ]);
@@ -741,7 +750,8 @@ router.post("/friends/block", authenticateUser, async (req, res) => {
       req.userUuid,
       otherUserUuid,
       async (transaction) => {
-        const friendship = await Friend.findOne({
+        // Both directions can have a row: each user's own block is theirs.
+        const rows = await Friend.findAll({
           where: {
             [Op.or]: [
               { requesterUuid: req.userUuid, addresseeUuid: otherUserUuid },
@@ -750,14 +760,21 @@ router.post("/friends/block", authenticateUser, async (req, res) => {
           },
           transaction,
         });
+        const mine = rows.find((row) => row.requesterUuid === req.userUuid);
+        const theirs = rows.find((row) => row.requesterUuid === otherUserUuid);
 
-        if (friendship?.requesterUuid === req.userUuid) {
-          if (friendship.status === "blocked") return true;
-          await friendship.update({ status: "blocked" }, { transaction });
+        if (mine?.status === "blocked") return true;
+
+        // Blocking ends a friendship or request sent by the other user, but
+        // a block they placed stays: deleting it would let us message them
+        // again as soon as we unblock.
+        if (theirs && theirs.status !== "blocked") {
+          await theirs.destroy({ transaction });
+        }
+        if (mine) {
+          await mine.update({ status: "blocked" }, { transaction });
           return false;
         }
-
-        await friendship?.destroy({ transaction });
         await Friend.create(
           {
             requesterUuid: req.userUuid,
