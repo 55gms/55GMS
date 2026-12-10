@@ -276,6 +276,8 @@ demand (cosmetics, code pad, team buttons) are in the files under `s/`.
   `ske-{eu,na,as}-blue.pangolinworks.dev`. Its HTTP routes (`/auth/anonymous`,
   matchmaking) answer CORS only for Poki's origins; HTTP and sockets go
   through Wisp with `data-origin="https://games.poki.com"`.
+- Rainbow Obby (`rainbow-obby`): Colyseus on `rainbowobby{1,2}.emolingo.games`;
+  HTTP and sockets go through Wisp with Poki's Origin.
 
 Tried and left on the proxy for now: digdig.io (M28's game servers turn
 away the tunnelled client after its hello, for a reason not found), Deeeep.io

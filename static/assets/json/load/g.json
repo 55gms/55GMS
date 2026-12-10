@@ -3447,5 +3447,12 @@
     "image": "https://cdn.jsdelivr.net/gh/55gms/assets@ec0e6eab7150f288035707e321d26c9498cfffd3/misc/slime-keyboard-escape/img.webp",
     "preview": "/img/videos/preview/slimekeyboardescape.mp4",
     "usesProxy": false
+  },
+  {
+    "name": "Rainbow Obby",
+    "author": "Emolingo Games",
+    "image": "https://cdn.jsdelivr.net/gh/55gms/assets@f351428df8c3097b99077412ae23383964c2e9d6/misc/rainbow-obby/img.webp",
+    "preview": "/img/videos/preview/rainbowobby.mp4",
+    "usesProxy": false
   }
 ]
