@@ -2330,6 +2330,13 @@
    "frame": "/misc/neon-swing/index.html",
    "status": "observed"
   },
+  "ninja-slash": {
+   "id": "ninja-slash",
+   "name": "Ninja Slash",
+   "play": "/misc/play/?title=Ninja%20Slash&link=ninja-slash",
+   "frame": "/misc/ninja-slash/index.html",
+   "status": "observed"
+  },
   "no-pain-no-gain": {
    "id": "no-pain-no-gain",
    "name": "No Pain No Gain",
