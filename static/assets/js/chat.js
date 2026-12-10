@@ -9,6 +9,8 @@ let typingTimeout = null;
 let isTyping = false;
 let typingChatId = null;
 let lastFocusedBeforeModal = null;
+let socketAuthPromise = Promise.resolve(false);
+let chatSelectionSeq = 0;
 
 // Matches the limit enforced by POST /api/chats/:chatId/messages
 const MESSAGE_MAX_LENGTH = 2000;
@@ -103,6 +105,38 @@ async function initializeChat() {
   }, 30000);
 }
 
+function emitWithAck(event, payload, timeoutMs = 5000) {
+  if (!socket || !socket.connected) return Promise.resolve(false);
+  return new Promise((resolve) => {
+    let settled = false;
+    const finish = (ok) => {
+      if (settled) return;
+      settled = true;
+      socket.off("disconnect", onDisconnect);
+      resolve(ok);
+    };
+    const onDisconnect = () => finish(false);
+    socket.once("disconnect", onDisconnect);
+    socket.timeout(timeoutMs).emit(event, payload, (err, response) => {
+      finish(!err && Boolean(response?.ok));
+    });
+  });
+}
+
+async function joinChatRoom(chatId, selectionSeq) {
+  if (!socket || !socket.connected) return false;
+  const authenticated = await socketAuthPromise;
+  if (
+    !authenticated ||
+    !socket.connected ||
+    selectionSeq !== chatSelectionSeq ||
+    !isSameChatId(chatId, currentChatId)
+  ) {
+    return false;
+  }
+  return emitWithAck("join_chat", chatId);
+}
+
 // Initialize Socket.IO connection
 function initializeSocket() {
   socket = io({
@@ -112,15 +146,33 @@ function initializeSocket() {
   socket.on("connect", () => {
     console.log("Connected to server");
     // Authenticate user and join chat rooms
-    socket.emit("authenticate", {
+    socketAuthPromise = emitWithAck("authenticate", {
       uuid: currentUser.uuid,
       joinChatRooms: true,
     });
 
     // Restore the open conversation after a reconnect
-    if (currentChatId) {
-      socket.emit("join_chat", currentChatId);
-      socket.emit("viewing_chat", currentChatId);
+    const chatIdToRestore = currentChatId;
+    const selectionSeq = chatSelectionSeq;
+    if (chatIdToRestore) {
+      socketAuthPromise.then(async (authenticated) => {
+        if (
+          !authenticated ||
+          selectionSeq !== chatSelectionSeq ||
+          !isSameChatId(chatIdToRestore, currentChatId)
+        ) {
+          return;
+        }
+        const joined = await joinChatRoom(chatIdToRestore, selectionSeq);
+        if (
+          !joined ||
+          selectionSeq !== chatSelectionSeq ||
+          !isSameChatId(chatIdToRestore, currentChatId)
+        ) {
+          return;
+        }
+        socket.emit("viewing_chat", chatIdToRestore);
+      });
     }
 
     setConnectionState(true);
@@ -128,6 +180,7 @@ function initializeSocket() {
 
   socket.on("disconnect", () => {
     console.log("Disconnected from server");
+    socketAuthPromise = Promise.resolve(false);
     setConnectionState(false);
   });
 
@@ -606,6 +659,7 @@ function showChatWelcome({ updateHistory = true } = {}) {
     socket.emit("stop_viewing_chat");
   }
 
+  chatSelectionSeq += 1;
   currentChatId = null;
   document.body.classList.remove("chat-view-active");
   document.querySelectorAll(".chat-item").forEach((item) => {
@@ -920,12 +974,9 @@ async function selectChat(chatId, { updateHistory = true } = {}) {
     socket.emit("stop_viewing_chat");
   }
 
+  const selectionSeq = ++chatSelectionSeq;
   currentChatId = chatId;
   document.body.classList.add("chat-view-active");
-
-  // Join new chat room and start viewing it
-  socket.emit("join_chat", chatId);
-  socket.emit("viewing_chat", chatId);
 
   // Update URL
   const chatPath = `/chat/${encodeURIComponent(chatId)}`;
@@ -964,16 +1015,37 @@ async function selectChat(chatId, { updateHistory = true } = {}) {
     messageInput.focus();
   }
 
+  // Wait for room admission before marking the chat viewed and loading
+  // history, so messages sent right after history loads are not missed.
+  const joined = await joinChatRoom(chatId, selectionSeq);
+  if (
+    selectionSeq !== chatSelectionSeq ||
+    !isSameChatId(chatId, currentChatId)
+  ) {
+    return;
+  }
+
+  if (joined) {
+    socket.emit("viewing_chat", chatId);
+  }
+
   // Load chat messages
-  await loadChatMessages(chatId);
-  if (!isSameChatId(chatId, currentChatId)) return;
+  await loadChatMessages(chatId, selectionSeq);
+  if (
+    selectionSeq !== chatSelectionSeq ||
+    !isSameChatId(chatId, currentChatId)
+  ) {
+    return;
+  }
 
   // Mark messages as read
-  socket.emit("mark_read", { chatId });
+  if (joined) {
+    socket.emit("mark_read", { chatId });
+  }
 }
 
 // Load messages for a chat
-async function loadChatMessages(chatId) {
+async function loadChatMessages(chatId, selectionSeq = chatSelectionSeq) {
   try {
     const response = await fetch(`/api/chats/${chatId}/messages`, {
       headers: {
@@ -982,18 +1054,33 @@ async function loadChatMessages(chatId) {
     });
 
     // The user may have switched conversations while this was loading
-    if (!isSameChatId(chatId, currentChatId)) return;
+    if (
+      selectionSeq !== chatSelectionSeq ||
+      !isSameChatId(chatId, currentChatId)
+    ) {
+      return;
+    }
 
     if (response.ok) {
       const messages = await response.json();
-      if (!isSameChatId(chatId, currentChatId)) return;
+      if (
+        selectionSeq !== chatSelectionSeq ||
+        !isSameChatId(chatId, currentChatId)
+      ) {
+        return;
+      }
       renderMessages(messages);
       return;
     }
     console.error("Failed to load messages");
   } catch (error) {
     console.error("Error loading messages:", error);
-    if (!isSameChatId(chatId, currentChatId)) return;
+    if (
+      selectionSeq !== chatSelectionSeq ||
+      !isSameChatId(chatId, currentChatId)
+    ) {
+      return;
+    }
   }
 
   renderMessagesError();

@@ -22,6 +22,7 @@ import { mountAds } from "./utils/ads.js";
 import { mountGameAssetFallback } from "./utils/gameAssets.js";
 import { mountLegacyPlayRedirects } from "./utils/legacyPlayPages.js";
 import { renewSessionCookie, verifyScopedToken } from "./utils/sessionToken.js";
+import { createChatRoomAdmission } from "./utils/chatRooms.js";
 
 // Production runs the Rust Wisp server (epoxy-server) beside this one, and
 // Caddy sends /api/live/ and /wisp/ to it (docs/proxy-stack.md). Everywhere
@@ -327,54 +328,6 @@ try {
     // Every handler below is chat or presence, and all of them use the database.
     if (!features.chat) return;
 
-    socket.on("authenticate", async (data) => {
-      try {
-        const { uuid, joinChatRooms = false } = data;
-        if (!uuid) return;
-
-        const previousUuid = socket.data.userUuid;
-        if (previousUuid && previousUuid !== uuid) {
-          socket.data.userUuid = null;
-          socket.data.activeChat = null;
-          leaveAuthenticatedRooms(socket);
-
-          if (!(await hasOtherUserSocket(previousUuid, socket.id))) {
-            await markUserOffline(previousUuid, new Date());
-          }
-        }
-
-        await UserStatus.upsert({
-          userUuid: uuid,
-          isOnline: true,
-          lastSeen: new Date(),
-          socketId: socket.id,
-        });
-
-        socket.data.userUuid = uuid;
-        socket.data.activeChat = null;
-        socket.join(`user_${uuid}`);
-
-        if (joinChatRooms) {
-          const userChats = await ChatMember.findAll({
-            where: { userUuid: uuid },
-            attributes: ["chatId"],
-            raw: true,
-          });
-
-          userChats.forEach((chatMember) => {
-            socket.join(`chat_${chatMember.chatId}`);
-          });
-        }
-
-        socket.broadcast.emit("user_status_change", {
-          userUuid: uuid,
-          isOnline: true,
-        });
-      } catch (error) {
-        console.error("Error during authentication:", error);
-      }
-    });
-
     // Only members may join a chat's room: everything sent to the room
     // (messages, typing, read receipts) would otherwise reach anyone who
     // knows the chat's id.
@@ -393,17 +346,87 @@ try {
       }
     }
 
-    socket.on("join_chat", async (chatId) => {
-      const userUuid = socket.data.userUuid;
-      if (!userUuid) return;
-      if (!(await isChatMember(chatId, userUuid))) return;
-      // The socket may have signed in as someone else while we checked.
-      if (socket.data.userUuid !== userUuid) return;
-      socket.join(`chat_${chatId}`);
+    const roomAdmission = createChatRoomAdmission(socket, isChatMember);
+
+    socket.on("authenticate", async (data, ack) => {
+      const reply = typeof ack === "function" ? ack : () => {};
+      try {
+        const { uuid, joinChatRooms = false } = data ?? {};
+        if (!uuid) return reply({ ok: false });
+
+        const authGen = roomAdmission.invalidateAll();
+        const previousUuid = socket.data.userUuid;
+        if (previousUuid && previousUuid !== uuid) {
+          socket.data.userUuid = null;
+          socket.data.activeChat = null;
+          leaveAuthenticatedRooms(socket);
+
+          if (!(await hasOtherUserSocket(previousUuid, socket.id))) {
+            await markUserOffline(previousUuid, new Date());
+          }
+        }
+
+        await UserStatus.upsert({
+          userUuid: uuid,
+          isOnline: true,
+          lastSeen: new Date(),
+          socketId: socket.id,
+        });
+
+        if (
+          !socket.connected ||
+          roomAdmission.getSessionGeneration() !== authGen
+        ) {
+          return reply({ ok: false });
+        }
+
+        socket.data.userUuid = uuid;
+        socket.data.activeChat = null;
+        await socket.join(`user_${uuid}`);
+        if (
+          !socket.connected ||
+          roomAdmission.getSessionGeneration() !== authGen
+        ) {
+          await socket.leave(`user_${uuid}`);
+          return reply({ ok: false });
+        }
+
+        if (joinChatRooms) {
+          const joinedAll = await roomAdmission.joinAllChats(uuid, async () => {
+            const userChats = await ChatMember.findAll({
+              where: { userUuid: uuid },
+              attributes: ["chatId"],
+              raw: true,
+            });
+            return userChats.map((chatMember) => chatMember.chatId);
+          });
+          if (!joinedAll) return reply({ ok: false });
+        }
+
+        socket.broadcast.emit("user_status_change", {
+          userUuid: uuid,
+          isOnline: true,
+        });
+        reply({ ok: true });
+      } catch (error) {
+        console.error("Error during authentication:", error);
+        reply({ ok: false });
+      }
+    });
+
+    socket.on("join_chat", async (chatId, ack) => {
+      const reply = typeof ack === "function" ? ack : () => {};
+      try {
+        const joined = await roomAdmission.joinChat(chatId);
+        reply({ ok: joined });
+      } catch (error) {
+        console.error("Error joining chat room:", error);
+        reply({ ok: false });
+      }
     });
 
     socket.on("leave_chat", (chatId) => {
-      socket.leave(`chat_${chatId}`);
+      roomAdmission.leaveChat(chatId);
     });
 
     socket.on("viewing_chat", (chatId) => {
@@ -566,6 +589,7 @@ try {
     });
 
     socket.on("disconnecting", async () => {
+      roomAdmission.invalidateAll();
       const userUuid = socket.data.userUuid;
       socket.data.activeChat = null;
 
