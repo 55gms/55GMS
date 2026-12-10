@@ -23,6 +23,7 @@ import os from "node:os";
 import path from "node:path";
 import zlib from "node:zlib";
 import { chromium } from "playwright-core";
+import { browserTarget } from "./lib/browser.js";
 import {
   filesDir,
   isPage,
@@ -322,7 +323,7 @@ function serve() {
 }
 
 const browser = await chromium.launch({
-  channel: "chrome",
+  ...browserTarget(),
   headless: Boolean(options.headless),
   args: ["--autoplay-policy=no-user-gesture-required", "--mute-audio"],
 });
