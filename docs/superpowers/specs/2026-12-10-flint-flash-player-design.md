@@ -220,6 +220,45 @@ Flint ships when every game passes 3–5.
 - the bench's screenshot tolerance for each game, chosen so the old player
   passes against itself
 
+### Census results
+
+`flint-census run` over the 62 SWFs the site hosts (2026-12-11; full tables in
+`census/CENSUS.md` in the flint repo): 47 AVM1 games and 15 AVM2, SWF versions 6
+to 35. Every tag parses except five DefineShape tags in Stickmin: Stealing the
+Diamond with an undefined fill type; 22 tags in 7 games carry extra bytes the
+SWF itself wrote (DefineFont3 layout without its flag, zero padding).
+`flint-census check` passes on 62/62.
+
+- **Video:** none. No DefineVideoStream, and no AS3 `Video` or `NetStream`.
+  Video moves out of stage 5 unless a new game needs it.
+- **Stage3D:** none. No `flash.display3D` class in any ABC.
+- **External SWFs:** no game needs another hosted SWF to play. AS3 games load
+  portal APIs by URL (Kongregate `API_AS3_Local.swf` in 9, Mochi
+  `MochiLC.swf`/`services.swf`/`linkping.swf` in 11, Armor Games `AGI.swf` in
+  6); Gunblood names `gunblood.com/gbads4-6.swf`. `loadMovie` appears in 8 AVM1
+  games (Duck Life 1-4, two Stickmins, Impossible Quiz 2, Papa's Pizzeria) and
+  `MovieClipLoader` in 4; these should load nothing from other hosts, so a
+  failed load must fail quietly. No DefineBinaryData holds a plain SWF.
+- **Sound:** event sounds are MP3 (56 games), ADPCM (15) and Nellymoser (3:
+  Learn to Fly, Learn to Fly 2, Riddle Transfer 2), plus one uncompressed
+  sound (Learn to Fly); stream sounds are MP3 (26), ADPCM (7) and Nellymoser
+  (1). No Speex.
+- **Device fonts:** mostly Arial (22 games), Arial Black (20), Arial Bold,
+  Verdana, Times New Roman, `_sans`, plus about 50 names used by one or two
+  games (full list in the census); the shell needs a fallback mapping, not
+  the fonts.
+- **Most-used AS3 classes** (all 15 AS3 games, by references): `EventDispatcher`,
+  `DisplayObject`, `InteractiveObject`, `DisplayObjectContainer`, `Sprite`;
+  then `MouseEvent`, `Event`, `URLRequest`, `Bitmap`, `getTimer`. Every AS3
+  game also uses `Loader` and 13 use `SharedObject`.
+- **Most-used AS2 built-ins** (by games): `_root` (43), `gotoAndStop` (42),
+  `stop` (40), `gotoAndPlay` (39), `getBytesLoaded`/`getBytesTotal` (38);
+  then `_parent`, `play`, `Math`, `hitTest`, `Key.isDown`. `SharedObject.getLocal`
+  is used by 17 AVM1 games.
+- **Obfuscation:** Learn to Fly 2's AVM1 hides junk behind constant-condition
+  branches and With blocks that run past their function; the interpreter must
+  follow control flow and not validate whole blocks up front.
+
 ## Separate work
 
 Fixing the two broken Stickmin SWFs (403, 404) is a 55GMS asset fix, not part
