@@ -48,10 +48,11 @@ crates/flint-avm1/src/
   object.rs                   Object, property flags, prototypes, __proto__, watch, addProperty getters
   globals.rs                  global object, _global, _root/_level/_parent resolution, target paths
   builtins/{object,function,array,string,number,boolean,math,date,error}.rs
-  builtins/{movieclip,button,textfield,textformat,key,mouse,stage,sound,color,transform,shared_object,load_vars,xml,xml_node,system,timers,as_broadcaster,selection,context_menu,externals}.rs
-  builtins/geom/*.rs          flash.geom.* (Point, Rectangle, Matrix, ColorTransform, Transform)
-  builtins/filters/*.rs       flash.filters.* (as the census lists them)
-  builtins/bitmap_data.rs     flash.display.BitmapData (only the methods the census lists)
+  builtins/globals.rs         escape unescape parseInt parseFloat isNaN isFinite ASSetPropFlags getVersion updateAfterEvent getURL loadMovie unloadMovie NaN Infinity
+  builtins/{movieclip,button,textfield,textformat,key,mouse,stage,sound,color,shared_object,load_vars,xml,system,timers,as_broadcaster,selection,context_menu,movie_clip_loader,local_connection}.rs
+  builtins/geom.rs            flash.geom.Rectangle and flash.geom.Matrix (murder, riddletransfer2)
+  builtins/filters.rs         flash.filters.BlurFilter (flash-cubefield)
+  builtins/bitmap_data.rs     flash.display.BitmapData: new, width, height, transparent, getPixel, setPixel, getPixel32, setPixel32, draw, dispose, loadBitmap (+ MovieClip.attachBitmap)
 crates/flint-core/src/
   text.rs                     layout, HTML subset, fonts, input editing, selection
   drawing.rs                  Drawing API → dynamic ShapeDef
@@ -68,6 +69,17 @@ tools/bench/                  record.mjs, play.mjs, scripts/<id>.json
 ---
 
 ### Task 1: Check against the census
+
+**Census check (Task 1, 2026-12-11).** `avm1_names` over the 47 AVM1 games, read for built-in classes, members and global functions (a name counts when it appears as a constant in any game's actions).
+
+- Before: `builtins/{object,function,array,string,number,boolean,math,date,error}.rs`, `builtins/{movieclip,button,textfield,textformat,key,mouse,stage,sound,color,transform,shared_object,load_vars,xml,xml_node,system,timers,as_broadcaster,selection,context_menu,externals}.rs`, `geom/*` (Point, Rectangle, Matrix, ColorTransform, Transform), `filters/*`, `bitmap_data.rs`.
+- After: the list in File Structure above.
+  - Added: `movie_clip_loader.rs` (MovieClipLoader in 4 games: loadClip, unloadClip, getProgress, addListener, onLoadComplete), `local_connection.rs` (6 games: connect, send, close, allowDomain; portal and site-lock code, which must fail quietly), `globals.rs` for the global functions (escape 8, unescape 7, parseInt 8, parseFloat 2, isNaN 10, isFinite 3, ASSetPropFlags 11, getVersion 3, updateAfterEvent 6, getURL 4, loadMovie 8, unloadMovie 2).
+  - `xml_node.rs` folds into `xml.rs` (XMLNode is never named; the games use firstChild, childNodes, nodeName, nodeValue, attributes, appendChild, hasChildNodes, createElement, load, sendAndLoad, status, loaded).
+  - Dropped: `transform.rs` (flash.geom.Transform, ColorTransform and Point are never named; Color's setTransform/getTransform stay in `color.rs`) and `externals.rs` (ExternalInterface is never named).
+  - geom is Rectangle (murder) and Matrix (murder, riddletransfer2) only; filters is BlurFilter only (flash-cubefield); BitmapData (stickmin-stealing-the-diamond, murder, riddletransfer2) needs only the methods listed.
+  - Members the games name, per class: Key (isDown 27, getCode 6, getAscii 4, addListener), Mouse (hide 12, show 5, addListener), Stage (scaleMode 5, align, width, height, onResize 2, addListener), Sound (attachSound 15, start 18, stop, setVolume 22, getVolume, setTransform, getTransform, position 3, duration 1), Color (setRGB 5, setTransform 9, getTransform 5), SharedObject (getLocal 17, flush 13, data 19, clear), System (security.allowDomain 10, allowInsecureDomain 8, sandboxType 6, capabilities.version/os/language/screenResolutionX, setClipboard), ContextMenu (hideBuiltInItems 13, customItems 10) and ContextMenuItem, Selection (setFocus 5, getFocus, setSelection 4, getBeginIndex 3, getEndIndex), TextField (createTextField 3, setTextFormat 3, setNewTextFormat 3, getTextFormat, embedFonts, htmlText, restrict, maxChars, password, type, selectable, background, textColor, maxscroll, maxhscroll, bottomScroll, onKillFocus, onSetFocus), TextFormat (font, size, color, bold, italic, underline, url, align, leftMargin, rightMargin, indent, bullet).
+  - Everything in Task 3's core list stays: Object (registerClass 9, addProperty 8, watch 3, unwatch, hasOwnProperty), Function (apply 7, call 5), Array (sortOn 5, sort 4 and the rest), String, Number, Boolean, Math, Date, Error.
 
 - [ ] **Step 1:** Rewrite the `builtins/` list above to match `census/CENSUS.md`'s `avm1_names`. Every built-in class or global function that any AVM1 game uses gets its own file or a line under an existing one. Names no game uses are dropped from the list. Record the before/after in the plan. Commit as `docs: fit plan 3 to the census`.
 
