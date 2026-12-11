@@ -2358,6 +2358,13 @@
    "frame": "/misc/ninja-slash/index.html",
    "status": "observed"
   },
+  "nitro-car-game": {
+   "id": "nitro-car-game",
+   "name": "nitro.car",
+   "play": "/misc/play/?title=nitro.car&link=nitro-car-game",
+   "frame": "/misc/nitro-car-game/index.html",
+   "status": "observed"
+  },
   "no-pain-no-gain": {
    "id": "no-pain-no-gain",
    "name": "No Pain No Gain",
