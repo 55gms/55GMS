@@ -70,6 +70,8 @@ tools/bench/
 
   Commit the plan change as `docs: fit plan 2 to the census`.
 
+**Census check (Task 1, 2026-12-11).** Every fill (solid; linear, radial and focal gradients with pad, reflect and repeat; clipped and repeating bitmaps, smoothed or not), filter (all eight) and blend mode the census lists is named below, and the lossless formats are 3 and 5 only. Added as named steps: gradient-filled strokes and DefineShape4 stroke/winding flags (Task 3 Step 1), DefineMorphShape2 strokes and morph bitmap fills (Task 2 Step 3a), the undefined fill type in Stickmin: Stealing the Diamond (Task 2 Step 3b), and edge bounds (Task 2 Step 3c). Not in this plan's categories and left for plan 5: DefineScalingGrid (13 games), drawn unsliced until then.
+
 ### Task 2: Library, display tree and timeline
 
 **Files:** Create `crates/flint-core/src/{lib,library,timeline,display,bitmap,morph,bounds}.rs`
@@ -111,6 +113,9 @@ tools/bench/
   - JPEG: strip a leading `FF D9 FF D8`. For DefineBits, splice JPEGTables in front of the image data, removing the tables' trailing EOI and the image's leading SOI. Hand the result to `ImageDecoder`.
   - JPEG3/4 alpha: inflate it, then multiply RGB by alpha after decoding (premultiplied storage).
 - [ ] **Step 3:** Implement `morph.rs`. `morph_at(def, ratio: u16) -> Rc<ShapeDef>` linearly blends the start and end records, styles and gradients, and caches 64 ratios in an LRU per morph.
+- [ ] **Step 3a (census):** DefineMorphShape2 strokes (24 games) blend LINESTYLE2 widths and their fills (solid, gradient or bitmap), keeping caps, joins, miter and flags from the pair. Morph bitmap fills (Learn to Fly 2) blend the bitmap matrix.
+- [ ] **Step 3b (census):** A DefineShape that fails to parse is left undefined, as Ruffle does (its reader rejects an unknown fill style type, so the character never enters the library). Placing it draws nothing and the rest of the movie plays. This covers Stickmin: Stealing the Diamond, ids 616–620, fill type 0x08.
+- [ ] **Step 3c (census):** `bounds.rs` keeps DefineShape4's and DefineMorphShape2's edge bounds (43 and 24 games) next to the stroked bounds. Rendering and layer sizes use the stroked bounds; the edge bounds are for hit tests in plan 3.
 - [ ] **Step 4:** Run `cargo build -p flint-core` and `cargo build -p flint-core --target wasm32-unknown-unknown`. Both must succeed.
 - [ ] **Step 5:** Commit: `feat(core): add library, display tree and precomputed timelines`
 
@@ -136,6 +141,8 @@ tools/bench/
   - Per fill style, collect the edges where it is fill0 (reversed) or fill1, chain them into closed contours and fill even-odd with lyon. Curves are flattened at tolerance `0.25 / scale` px, where `scale = 2^bucket`.
   - Lines are stroked per line style with lyon's stroker, using the style's caps, joins and miter limit. A width under 1 device px becomes a 1 px hairline, matching Flash.
   - The output is a vertex buffer `(x, y)` in twips, an index buffer, and a draw range per style.
+  - (census) A LINESTYLE2 with a fill (gradient strokes: linear in 4 games, radial in 3, reflect in 1) is stroked the same way and its range is drawn with that fill's shader, not a solid colour.
+  - (census) DefineShape4 flags: a style with NoHScale/NoVScale keeps its width in device pixels whatever the scale (non-scaling strokes), and `SHAPE_FLAG_FILL_WINDING_RULE` fills non-zero instead of even-odd.
 - [ ] **Step 2:** Implement the shaders.
   - Fill types: solid, gradient (linear, radial and focal, through a 256×1 ramp texture per gradient, with pad, reflect and repeat in the shader and linear-RGB interpolation when `interpolation == 1`), and bitmap (with repeat or clamp, and smoothed or nearest).
   - Every fill shader applies the colour transform. Draw in premultiplied alpha.
