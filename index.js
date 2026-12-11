@@ -231,6 +231,21 @@ try {
     } else {
       app.use("/api", admin.default);
     }
+    // "Sign in to 55GMS Ads" (routes/adsSignin.js): its page /ads/authorize
+    // and /api/ads/authorize, which needs the /api session cookie. Mounted
+    // here, ahead of the /api feature switches and the static pages.
+    if (process.env.ADS_SIGNIN_PRIVATE_KEY) {
+      if (process.env.ADMIN_TOKEN_SECRET) {
+        const { createAdsSigninRouter } = await import(
+          "./routes/adsSignin.js"
+        );
+        app.use(createAdsSigninRouter());
+      } else {
+        console.warn(
+          "ADS_SIGNIN_PRIVATE_KEY is set but ADMIN_TOKEN_SECRET is not; sign in to 55GMS Ads is off.",
+        );
+      }
+    }
     if (features.onev1) {
       const [{ createOneV1Router }, game, game446, coins] = await Promise.all([
         import("./routes/onev1.js"),
