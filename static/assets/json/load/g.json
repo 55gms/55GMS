@@ -1846,12 +1846,6 @@
     "usesProxy": false
   },
   {
-    "name": "Whack Your Ex",
-    "url": "/misc/play/?title=Whack%20Your%20Ex&author=Doodieman&link=flash/index.html%3Fswf%3Dwhack-your-ex.swf",
-    "image": "https://cdn.jsdelivr.net/gh/55gms/assets@28f2cc395f1ef1e4b81711e0e99ceab58ce29bb1/misc/flash/img/wyx.webp",
-    "usesProxy": false
-  },
-  {
     "name": "Wordle",
     "url": "/misc/wordle/index.html",
     "image": "https://cdn.jsdelivr.net/gh/55gms/assets@e6dafba78d77deea9bf03d88e4d94efec394ef58/misc/wordle/img/logo_512x512.webp",

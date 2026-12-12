@@ -1395,14 +1395,6 @@
    "status": "observed",
    "renamed": {}
   },
-  "flash-whack-your-ex": {
-   "id": "flash-whack-your-ex",
-   "name": "Whack Your Ex",
-   "play": "/misc/play/?title=Whack%20Your%20Ex&author=Doodieman&link=flash/index.html%3Fswf%3Dwhack-your-ex.swf",
-   "frame": "/misc/flash/index.html?swf=whack-your-ex.swf",
-   "status": "observed",
-   "renamed": {}
-  },
   "flash-worlds-hardest-game-2": {
    "id": "flash-worlds-hardest-game-2",
    "name": "Worlds Hardest Game 2",

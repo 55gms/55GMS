@@ -135,7 +135,6 @@
     "flash-thebindingofisaac": {},
     "flash-whack-your-boss-24": {},
     "flash-whack-your-computer-12-ways": {},
-    "flash-whack-your-ex": {},
     "flash-worlds-hardest-game-2": {},
     gobble: { idb: ["/sandbox"] },
     golforbit: { unityFolder: true },
