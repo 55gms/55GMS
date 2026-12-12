@@ -120,6 +120,7 @@ flint repo:
 
 - [ ] **Step 1:** Implement it and run `tools/release.sh 1.0.0`. It must pass the size gate.
 - [ ] **Step 2:** Hand playthroughs: on a local 55GMS (Task 4, before it's committed), a person plays each game through Flint for at least 10 minutes or to its end, including a save and reload. Results go in `PLAYTHROUGH.md`, and any problem found goes back to Task 2 Step 3. Ask the owner who plays which games.
+  - Owner decision, 2026-12-12: the owner's hand playtest passed the AS1/2 games that have no bench recording, so the replay in this step must cover every one of them on the release build.
 - [ ] **Step 3:** Run `report.mjs`. It must exit 0, and the owner reviews `bench/REPORT.md`.
 - [ ] **Step 4:** Commit (flint): `chore: release 1.0.0 and record playthroughs`. With the owner's OK, push 55gms/flint and commit plus push `lib/flint/1.0.0/` to 55gms/assets. Note the assets commit.
 

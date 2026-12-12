@@ -102,6 +102,7 @@ census/COVERAGE.md        every census item → where it's implemented
     - A small "Click to play" overlay appears only when the AudioContext needs a gesture and the game has started sound.
   - **Menu:** right-click opens the menu when the game doesn't take the event (Review Focus 5). Items: Quality (Low, Medium, High), Mute, Fullscreen (only when `document.fullscreenEnabled`), About Flint. Shift+right-click always opens the browser's menu.
   - **Error screen:** the game id, a short message for each `kind` (`network`, `unsupported-swf`, `webgl2`, `script-timeout` → "This game's script stopped responding"), and a "Report" link to `/?report=flint&game=<id>`.
+  - **Link replacements (owner, 2026-12-12):** `mount` also takes `links`, a map from a URL a game opens to the page to open instead. In Fancy Pants 2 the Play World 1 door opens `http://armorgames.com/play/301/fancy-pants-adventures`; its page must map that to 55GMS's own Fancy Pants 1 play page. URLs not in the map follow plan 3's rules. Plan 6's launch commit passes the map from the game's page.
 - [ ] **Step 3:** Run `node loader/build.mjs`, which uses esbuild to minify and prints the sizes. `flint.js` plus `shell.css` must be under 15 KB brotli.
 - [ ] **Step 4:** Update `tools/bench/harness/flint.html` to mount through `flint.js` with `?bench=1`, so the bench measures the real loading path. Rerun `play.mjs --game all --player flint` and `compare.mjs --checkpoints`. Every row must still pass.
 - [ ] **Step 5:** Commit: `feat(loader): add flint.js loader and 55GMS shell`
