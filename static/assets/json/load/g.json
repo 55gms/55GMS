@@ -3336,7 +3336,7 @@
   {
     "name": "Krillion",
     "author": "kp",
-    "image": "https://cdn.jsdelivr.net/gh/55gms/assets@3cd36f5bffe92f805b115d1dc6a5890cda3b78ee/misc/krillion/img.webp",
+    "image": "https://cdn.jsdelivr.net/gh/55gms/assets@90142cc74f604cbc28a256dc7bd78daabfb0e5f5/misc/krillion/img.webp",
     "usesProxy": false
   },
   {
@@ -3458,7 +3458,7 @@
   {
     "name": "nitro.car",
     "author": "Thinking Games",
-    "image": "https://cdn.jsdelivr.net/gh/55gms/assets@20efa1cd3fbd38051d916c5735762d77f890aca1/misc/nitro-car-game/img.webp",
+    "image": "https://cdn.jsdelivr.net/gh/55gms/assets@0cdd584b64bd74efcb5dc395dac7b016d2800d9f/misc/nitro-car-game/img.webp",
     "usesProxy": false
   }
 ]

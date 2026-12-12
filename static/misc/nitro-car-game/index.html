@@ -7,11 +7,23 @@
     data-game-id="nitro-car-game"
     data-compat=""
   ></script>
-    <script>(()=>{let e=false;try{e=WebAssembly.validate(new Uint8Array([0,97,115,109,1,0,0,0,1,5,1,96,0,1,123,3,2,1,0,10,10,1,8,0,65,0,253,15,253,98,11]))}catch{}const s=document.createElement("link");Object.assign(s,{rel:"preload",as:"fetch",crossOrigin:"anonymous",href:e?"./assets/mt9sAKpN.wasm":"./assets/5ZzLvcXp.wasm"});document.head.append(s)})();</script>
-
+  <script src="/assets/js/cdn-compat.js"></script>
+  <script>
+    window.__gmsNitroNative = {
+      fetch: window.fetch.bind(window),
+      WebSocket: window.WebSocket,
+    };
+  </script>
+  <script
+    src="/assets/js/game-net.js?v=1"
+    data-sockets="*"
+    data-fetch="api.nitro.car"
+    data-origin="https://nitro.car"
+  ></script>
+  <script src="/assets/js/nitro-mp.js?v=1"></script>
     <meta charset="UTF-8">
-    <script src="/assets/js/game-net.js?v=1" data-sockets="*" data-fetch="api.nitro.car" data-origin="https://nitro.car"></script>
-    <base href="https://cdn.jsdelivr.net/gh/55gms/assets@20efa1cd3fbd38051d916c5735762d77f890aca1/misc/nitro-car-game/" />
+    <base href="https://cdn.jsdelivr.net/gh/55gms/assets@0cdd584b64bd74efcb5dc395dac7b016d2800d9f/misc/nitro-car-game/" />
+    <script>(()=>{let e=false;try{e=WebAssembly.validate(new Uint8Array([0,97,115,109,1,0,0,0,1,5,1,96,0,1,123,3,2,1,0,10,10,1,8,0,65,0,253,15,253,98,11]))}catch{}const s=document.createElement("link");Object.assign(s,{rel:"preload",as:"fetch",crossOrigin:"anonymous",href:e?"./assets/mt9sAKpN.wasm":"./assets/5ZzLvcXp.wasm"});document.head.append(s)})();</script>
     <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
     <meta name="theme-color" content="#101d2f">
     

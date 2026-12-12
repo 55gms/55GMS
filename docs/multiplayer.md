@@ -279,6 +279,26 @@ demand (cosmetics, code pad, team buttons) are in the files under `s/`.
 - Rainbow Obby (`rainbow-obby`): Colyseus on `rainbowobby{1,2}.emolingo.games`;
   HTTP and sockets go through Wisp with Poki's Origin.
 
+## nitro.car (`static/misc/nitro-car-game/`)
+
+nitro.car's page loads `cdn-compat.js`, `game-net.js` (`data-sockets="*"`,
+`data-fetch="api.nitro.car"`, `data-origin="https://nitro.car"`), and
+`static/assets/js/nitro-mp.js` ahead of the `<base>`. By default, `nitro-mp.js`
+sends `api.nitro.car` HTTP and WebSocket calls to `/api/mp/nitro/` on the
+page's own host (`localStorage["gms-mp-base"]` overrides it for local work), so
+55GMS players match each other directly on the multiplayer server and can host
+private parties (`#code`) and party-vs-bots matches locally.
+
+When a public matchmaking ticket stays in the 55GMS local queue for more than
+10 seconds with no local match, the multiplayer server marks it
+`fallback: "official"` and removes it from the local queue. `nitro-mp.js` then
+hands the search off transparently to official `api.nitro.car` through Wisp
+(`/api/live/`), translates the returned match assignment back to the player's
+local ID, and routes that official match socket and its post-match result/leave
+calls through Wisp with the official credential. On-demand chunks and car-body
+assets (`C6462qav.js`, `rHZxNOhV.js`, `B7JpRe0B.js`, `BlZhR6DU.js`,
+`CwwCU11Z.js`, `5ZzLvcXp.wasm`, fonts, and `.bin` packs) live in `55gms/assets`.
+
 Tried and left on the proxy for now: digdig.io (M28's game servers turn
 away the tunnelled client after its hello, for a reason not found), Deeeep.io
 (menus work, but playing needs an account and its Google sign-in is bound to
