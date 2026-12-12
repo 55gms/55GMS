@@ -46,7 +46,9 @@
   let activePartyProxy = null;
   let localAccount = (() => {
     try {
-      const saved = JSON.parse(localStorage.getItem(LOCAL_ACCOUNT_KEY) || "null");
+      const saved = JSON.parse(
+        localStorage.getItem(LOCAL_ACCOUNT_KEY) || "null",
+      );
       if (saved?.id && saved?.token) return saved;
     } catch {}
     return null;
@@ -82,7 +84,9 @@
 
   function readSavedOfficialAccount() {
     try {
-      const saved = JSON.parse(localStorage.getItem(OFFICIAL_ACCOUNT_KEY) || "null");
+      const saved = JSON.parse(
+        localStorage.getItem(OFFICIAL_ACCOUNT_KEY) || "null",
+      );
       if (saved?.id && saved?.token) return saved;
     } catch {}
     return null;
@@ -90,7 +94,10 @@
 
   function saveOfficialAccount(acct) {
     try {
-      localStorage.setItem(OFFICIAL_ACCOUNT_KEY, JSON.stringify({ id: acct.id, token: acct.token }));
+      localStorage.setItem(
+        OFFICIAL_ACCOUNT_KEY,
+        JSON.stringify({ id: acct.id, token: acct.token }),
+      );
     } catch {}
   }
 
@@ -105,7 +112,10 @@
           });
           if (check.ok) {
             const me = await check.json();
-            const out = { id: me.id || saved.id, token: typeof me.token === "string" ? me.token : saved.token };
+            const out = {
+              id: me.id || saved.id,
+              token: typeof me.token === "string" ? me.token : saved.token,
+            };
             saveOfficialAccount(out);
             return out;
           }
@@ -118,7 +128,8 @@
       });
       if (!res.ok) throw new Error(`Official account failed (${res.status})`);
       const acct = await res.json();
-      if (!acct?.id || !acct?.token) throw new Error("Invalid official account reply");
+      if (!acct?.id || !acct?.token)
+        throw new Error("Invalid official account reply");
       saveOfficialAccount(acct);
       return acct;
     })().catch((err) => {
@@ -131,22 +142,31 @@
   async function ensureOfficialRegion() {
     if (officialRegionPromise) return officialRegionPromise;
     officialRegionPromise = (async () => {
-      const res = await wispFetch(`${OFFICIAL_ORIGIN}/regions`, { cache: "no-store" });
+      const res = await wispFetch(`${OFFICIAL_ORIGIN}/regions`, {
+        cache: "no-store",
+      });
       if (!res.ok) throw new Error(`Official regions failed (${res.status})`);
       const data = await res.json();
       const region = data.region || "use";
       const regions = data.regions || { [region]: `/r/${region}` };
       const rel = regions[region] || `/r/${region}`;
-      const regionBase = rel.startsWith("/") ? OFFICIAL_ORIGIN + rel : rel.replace(/\/+$/, "");
+      const regionBase = rel.startsWith("/")
+        ? OFFICIAL_ORIGIN + rel
+        : rel.replace(/\/+$/, "");
 
       let pingMs = 55;
       try {
         // Warm Wisp TLS once, then measure a clean health RTT.
         await wispFetch(`${regionBase}/health`, { cache: "no-store" });
         const t0 = performance.now();
-        const probe = await wispFetch(`${regionBase}/health`, { cache: "no-store" });
+        const probe = await wispFetch(`${regionBase}/health`, {
+          cache: "no-store",
+        });
         if (probe.ok) {
-          pingMs = Math.max(15, Math.min(180, Math.round(performance.now() - t0)));
+          pingMs = Math.max(
+            15,
+            Math.min(180, Math.round(performance.now() - t0)),
+          );
         }
       } catch {}
       return { region, regions, regionBase, pingMs };
@@ -192,7 +212,9 @@
           settled = true;
           clearTimeout(timer);
           ws.removeEventListener("message", onFirst);
-          reject(new Error(msg.message || `Official party rejected (${msg.code})`));
+          reject(
+            new Error(msg.message || `Official party rejected (${msg.code})`),
+          );
         }
       };
       ws.addEventListener("message", onFirst);
@@ -235,7 +257,13 @@
         }
       };
       ws.addEventListener("message", onMsg);
-      ws.send(JSON.stringify({ t: "t", type: "e", data: { id: reqId, type, ...extra } }));
+      ws.send(
+        JSON.stringify({
+          t: "t",
+          type: "e",
+          data: { id: reqId, type, ...extra },
+        }),
+      );
     });
   }
 
@@ -254,7 +282,11 @@
         } catch {
           return;
         }
-        if (msg.t === "t" && msg.type === "u" && Array.isArray(msg.data?.members)) {
+        if (
+          msg.t === "t" &&
+          msg.type === "u" &&
+          Array.isArray(msg.data?.members)
+        ) {
           latest = msg.data.members.filter((m) => m.connected).map((m) => m.id);
           if (latest.length >= expectedCount) {
             clearTimeout(timer);
@@ -274,25 +306,31 @@
     const translated = {
       ...officialTicket,
       id: state.localId,
-      members: state.reqBody?.members || (localId ? [localId] : officialTicket.members),
+      members:
+        state.reqBody?.members ||
+        (localId ? [localId] : officialTicket.members),
       elapsedMs: Math.max(10_000, Date.now() - state.startedAt),
       priorityDelayMs: 12_000,
     };
 
     if (officialTicket.assignment?.id) {
-      const mapId = (id) => (officialId && id === officialId && localId ? localId : id);
+      const mapId = (id) =>
+        officialId && id === officialId && localId ? localId : id;
       const assignment = {
         ...officialTicket.assignment,
         roster: Array.isArray(officialTicket.assignment.roster)
           ? officialTicket.assignment.roster.map(mapId)
           : officialTicket.assignment.roster,
         teams: Array.isArray(officialTicket.assignment.teams)
-          ? officialTicket.assignment.teams.map((t) => (Array.isArray(t) ? t.map(mapId) : t))
+          ? officialTicket.assignment.teams.map((t) =>
+              Array.isArray(t) ? t.map(mapId) : t,
+            )
           : officialTicket.assignment.teams,
       };
       translated.assignment = assignment;
       if (state.official) state.official.matched = true;
-      const officialRegion = officialTicket.assignment.region || state.official?.region || "use";
+      const officialRegion =
+        officialTicket.assignment.region || state.official?.region || "use";
       if (!officialMatches.has(assignment.id)) {
         officialMatches.set(assignment.id, {
           region: officialRegion,
@@ -333,10 +371,13 @@
       const ticketId = off.ticketId;
       const token = off.acct.token;
       off.ticketId = null;
-      wispFetch(`${OFFICIAL_ORIGIN}/matchmaking/tickets/${encodeURIComponent(ticketId)}`, {
-        method: "DELETE",
-        headers: { Authorization: `Bearer ${token}` },
-      }).catch(() => {});
+      wispFetch(
+        `${OFFICIAL_ORIGIN}/matchmaking/tickets/${encodeURIComponent(ticketId)}`,
+        {
+          method: "DELETE",
+          headers: { Authorization: `Bearer ${token}` },
+        },
+      ).catch(() => {});
     }
     closeOfficialParty(state);
   }
@@ -344,7 +385,11 @@
   function deliverOfficialTicket(state, officialTicket) {
     if (state.cancelled || !officialTicket) return;
     const translated = translateOfficialTicket(state, officialTicket);
-    if (["joining", "playing", "settled", "cancelled", "expired"].includes(officialTicket.status)) {
+    if (
+      ["joining", "playing", "settled", "cancelled", "expired"].includes(
+        officialTicket.status,
+      )
+    ) {
       if (state.official) {
         clearInterval(state.official.pollTimer);
         state.official.pollTimer = null;
@@ -363,7 +408,11 @@
       } catch {
         return;
       }
-      if (msg.t === "t" && msg.type === "o" && msg.data?.id === officialTicketId) {
+      if (
+        msg.t === "t" &&
+        msg.type === "o" &&
+        msg.data?.id === officialTicketId
+      ) {
         deliverOfficialTicket(state, msg.data);
       }
     };
@@ -396,7 +445,10 @@
     if (state.isLeader === false) return;
 
     try {
-      const [acct, reg] = await Promise.all([ensureOfficialAccount(), ensureOfficialRegion()]);
+      const [acct, reg] = await Promise.all([
+        ensureOfficialAccount(),
+        ensureOfficialRegion(),
+      ]);
       if (state.cancelled) return;
 
       const { ws } = await openOfficialPartyWs(reg.regionBase, "create", {
@@ -413,9 +465,18 @@
         return;
       }
 
-      state.official = { acct, region: reg.region, regionBase: reg.regionBase, ws, ticketId: null, pollTimer: null };
+      state.official = {
+        acct,
+        region: reg.region,
+        regionBase: reg.regionBase,
+        ws,
+        ticketId: null,
+        pollTimer: null,
+      };
 
-      const localMembers = Array.isArray(state.reqBody?.members) ? state.reqBody.members : [];
+      const localMembers = Array.isArray(state.reqBody?.members)
+        ? state.reqBody.members
+        : [];
       let officialMembers = [acct.id];
 
       if (localMembers.length > 1 && state.partyProxy) {
@@ -432,7 +493,11 @@
             regionBase: reg.regionBase,
           },
         });
-        const joined = await waitForOfficialPartyMembers(ws, localMembers.length, 8_000);
+        const joined = await waitForOfficialPartyMembers(
+          ws,
+          localMembers.length,
+          8_000,
+        );
         if (state.cancelled) return cancelOfficialFallback(state);
         if (joined.length >= localMembers.length) {
           officialMembers = joined;
@@ -444,7 +509,9 @@
 
       const mode = state.reqBody?.mode || "1v1";
       const modes =
-        Array.isArray(state.reqBody?.modes) && state.reqBody.modes.length ? state.reqBody.modes : [mode];
+        Array.isArray(state.reqBody?.modes) && state.reqBody.modes.length
+          ? state.reqBody.modes
+          : [mode];
       const ticketPayload = {
         playlist: state.reqBody?.playlist || "casual",
         modes,
@@ -477,7 +544,9 @@
 
       state.official.ticketId = officialTicket.id;
       attachOfficialTicketWatcher(state, ws, acct, officialTicket.id);
-      officialPartyRequest(ws, 2, "Z", { ticketId: officialTicket.id }).catch(() => {});
+      officialPartyRequest(ws, 2, "Z", { ticketId: officialTicket.id }).catch(
+        () => {},
+      );
       deliverOfficialTicket(state, officialTicket);
     } catch (err) {
       console.warn("[nitro-mp] official Wisp fallback unavailable:", err);
@@ -486,13 +555,17 @@
   }
 
   async function handleMemberOfficialFallback(msg, partyProxy) {
-    if (!msg || msg.kind !== "join_party" || !msg.code || !msg.localTicketId) return;
+    if (!msg || msg.kind !== "join_party" || !msg.code || !msg.localTicketId)
+      return;
     const state = activeTickets.get(msg.localTicketId);
     if (!state || state.cancelled) return;
     state.partyProxy = partyProxy;
 
     try {
-      const [acct, reg] = await Promise.all([ensureOfficialAccount(), ensureOfficialRegion()]);
+      const [acct, reg] = await Promise.all([
+        ensureOfficialAccount(),
+        ensureOfficialRegion(),
+      ]);
       if (state.cancelled) return;
       const regionBase = msg.regionBase || reg.regionBase;
       const region = msg.region || reg.region;
@@ -509,7 +582,14 @@
         } catch {}
         return;
       }
-      state.official = { acct, region, regionBase, ws, ticketId: null, pollTimer: null };
+      state.official = {
+        acct,
+        region,
+        regionBase,
+        ws,
+        ticketId: null,
+        pollTimer: null,
+      };
 
       ws.addEventListener("message", async (ev) => {
         if (state.cancelled || typeof ev.data !== "string") return;
@@ -519,7 +599,12 @@
         } catch {
           return;
         }
-        if (parsed.t === "t" && parsed.type === "j" && parsed.data?.type === "Z" && parsed.data.ticketId) {
+        if (
+          parsed.t === "t" &&
+          parsed.type === "j" &&
+          parsed.data?.type === "Z" &&
+          parsed.data.ticketId
+        ) {
           const offTicketId = parsed.data.ticketId;
           state.official.ticketId = offTicketId;
           attachOfficialTicketWatcher(state, ws, acct, offTicketId);
@@ -563,7 +648,10 @@
     }
 
     const path = url.pathname;
-    const method = String((init && init.method) || (input instanceof Request ? input.method : "GET")).toUpperCase();
+    const method = String(
+      (init && init.method) ||
+        (input instanceof Request ? input.method : "GET"),
+    ).toUpperCase();
 
     // Online training drills/ratings can use official servers via Wisp with the official account.
     if (/^\/(?:r\/[a-z]{2,8}\/)?matchmaking\/training\//.test(path)) {
@@ -572,13 +660,24 @@
         const req = new Request(input, init);
         const headers = new Headers(req.headers);
         headers.set("Authorization", `Bearer ${acct.token}`);
-        const body = method === "GET" || method === "HEAD" ? undefined : await req.arrayBuffer();
-        return wispFetch(url.href, { method, headers, body, signal: req.signal });
+        const body =
+          method === "GET" || method === "HEAD"
+            ? undefined
+            : await req.arrayBuffer();
+        return wispFetch(url.href, {
+          method,
+          headers,
+          body,
+          signal: req.signal,
+        });
       })();
     }
 
     // Post-match result / leave: route to official via Wisp if it was an official match.
-    const matchApi = /^\/(?:r\/[a-z]{2,8}\/)?matchmaking\/matches\/([^/]+)\/(result|leave)$/.exec(path);
+    const matchApi =
+      /^\/(?:r\/[a-z]{2,8}\/)?matchmaking\/matches\/([^/]+)\/(result|leave)$/.exec(
+        path,
+      );
     if (matchApi) {
       const matchId = decodeURIComponent(matchApi[1]);
       const action = matchApi[2];
@@ -588,13 +687,19 @@
           const req = new Request(input, init);
           const headers = new Headers(req.headers);
           headers.set("Authorization", `Bearer ${official.token}`);
-          const body = method === "GET" || method === "HEAD" ? undefined : await req.arrayBuffer();
-          const res = await wispFetch(`${OFFICIAL_ORIGIN}/matchmaking/matches/${encodeURIComponent(matchId)}/${action}`, {
-            method,
-            headers,
-            body,
-            signal: req.signal,
-          });
+          const body =
+            method === "GET" || method === "HEAD"
+              ? undefined
+              : await req.arrayBuffer();
+          const res = await wispFetch(
+            `${OFFICIAL_ORIGIN}/matchmaking/matches/${encodeURIComponent(matchId)}/${action}`,
+            {
+              method,
+              headers,
+              body,
+              signal: req.signal,
+            },
+          );
           if (action === "leave") {
             official.cleanup?.();
             officialMatches.delete(matchId);
@@ -605,7 +710,10 @@
     }
 
     // POST /matchmaking/tickets -> submit to 55GMS local queue and track for 10s fallback.
-    if (method === "POST" && /^\/(?:r\/[a-z]{2,8}\/)?matchmaking\/tickets$/.test(path)) {
+    if (
+      method === "POST" &&
+      /^\/(?:r\/[a-z]{2,8}\/)?matchmaking\/tickets$/.test(path)
+    ) {
       return (async () => {
         const req = new Request(input, init);
         const rawBody = await req.text();
@@ -640,13 +748,19 @@
         return new Response(text, {
           status: res.status,
           statusText: res.statusText,
-          headers: { "content-type": res.headers.get("content-type") || "application/json" },
+          headers: {
+            "content-type":
+              res.headers.get("content-type") || "application/json",
+          },
         });
       })();
     }
 
     // POST /matchmaking/tickets/:id/accept -> track for non-leader party members.
-    const acceptMatch = /^\/(?:r\/[a-z]{2,8}\/)?matchmaking\/tickets\/([^/]+)\/accept$/.exec(path);
+    const acceptMatch =
+      /^\/(?:r\/[a-z]{2,8}\/)?matchmaking\/tickets\/([^/]+)\/accept$/.exec(
+        path,
+      );
     if (method === "POST" && acceptMatch) {
       const localId = decodeURIComponent(acceptMatch[1]);
       return (async () => {
@@ -676,7 +790,8 @@
     }
 
     // GET / DELETE /matchmaking/tickets/:id
-    const ticketMatch = /^\/(?:r\/[a-z]{2,8}\/)?matchmaking\/tickets\/([^/]+)$/.exec(path);
+    const ticketMatch =
+      /^\/(?:r\/[a-z]{2,8}\/)?matchmaking\/tickets\/([^/]+)$/.exec(path);
     if (ticketMatch) {
       const localId = decodeURIComponent(ticketMatch[1]);
       const state = activeTickets.get(localId);
@@ -701,7 +816,11 @@
           if (state?.official?.ticketId && state.official.acct?.token) {
             const r = await wispFetch(
               `${OFFICIAL_ORIGIN}/matchmaking/tickets/${encodeURIComponent(state.official.ticketId)}`,
-              { headers: { Authorization: `Bearer ${state.official.acct.token}` } },
+              {
+                headers: {
+                  Authorization: `Bearer ${state.official.acct.token}`,
+                },
+              },
             );
             if (!r.ok) return r;
             const data = await r.json();
@@ -730,7 +849,10 @@
     // Default: route api.nitro.car HTTP calls to 55GMS local server (/api/mp/nitro/*).
     return (async () => {
       const req = new Request(input, init);
-      const body = method === "GET" || method === "HEAD" ? undefined : await req.arrayBuffer();
+      const body =
+        method === "GET" || method === "HEAD"
+          ? undefined
+          : await req.arrayBuffer();
       const res = await nativeFetch(`${mpBaseHttp}${path}${url.search}`, {
         method,
         headers: req.headers,
@@ -758,7 +880,10 @@
         return new Response(text, {
           status: res.status,
           statusText: res.statusText,
-          headers: { "content-type": res.headers.get("content-type") || "application/json" },
+          headers: {
+            "content-type":
+              res.headers.get("content-type") || "application/json",
+          },
         });
       }
       return res;
@@ -779,11 +904,21 @@
           if (typeof fn === "function") fn.call(this, e);
         });
       }
-      inner.addEventListener("open", () => this.dispatchEvent(new Event("open")));
-      inner.addEventListener("error", () => this.dispatchEvent(new Event("error")));
+      inner.addEventListener("open", () =>
+        this.dispatchEvent(new Event("open")),
+      );
+      inner.addEventListener("error", () =>
+        this.dispatchEvent(new Event("error")),
+      );
       inner.addEventListener("close", (ev) => {
         this.onInnerClose(ev);
-        this.dispatchEvent(new CloseEvent("close", { code: ev.code, reason: ev.reason, wasClean: ev.wasClean }));
+        this.dispatchEvent(
+          new CloseEvent("close", {
+            code: ev.code,
+            reason: ev.reason,
+            wasClean: ev.wasClean,
+          }),
+        );
       });
       inner.addEventListener("message", (ev) => this.onInnerMessage(ev));
     }
@@ -838,7 +973,9 @@
     }
 
     onInnerMessage(ev) {
-      this.dispatchEvent(new MessageEvent("message", { data: ev.data, origin: ev.origin }));
+      this.dispatchEvent(
+        new MessageEvent("message", { data: ev.data, origin: ev.origin }),
+      );
     }
     onInnerClose() {}
 
@@ -878,12 +1015,15 @@
           const msg = JSON.parse(data);
           if (msg.t === "a" && msg.options) {
             if (msg.options.name) playerInfo.name = msg.options.name;
-            if (msg.options.appearance) playerInfo.appearance = msg.options.appearance;
+            if (msg.options.appearance)
+              playerInfo.appearance = msg.options.appearance;
             if (msg.options.build) playerInfo.build = msg.options.build;
             if (msg.options.region) playerInfo.region = msg.options.region;
           } else if (msg.t === "t" && msg.type === "e" && msg.data) {
-            if (msg.data.type === "b" && msg.data.name) playerInfo.name = msg.data.name;
-            if (msg.data.type === "U" && msg.data.appearance) playerInfo.appearance = msg.data.appearance;
+            if (msg.data.type === "b" && msg.data.name)
+              playerInfo.name = msg.data.name;
+            if (msg.data.type === "U" && msg.data.appearance)
+              playerInfo.appearance = msg.data.appearance;
             if (msg.data.type === "7") {
               for (const state of [...activeTickets.values()]) {
                 cancelOfficialFallback(state);
@@ -903,7 +1043,11 @@
             handleMemberOfficialFallback(msg.data, this);
             return;
           }
-          if (msg.t === "t" && msg.type === "o" && msg.data?.fallback === "official") {
+          if (
+            msg.t === "t" &&
+            msg.type === "o" &&
+            msg.data?.fallback === "official"
+          ) {
             const ticket = msg.data;
             let state = activeTickets.get(ticket.id);
             if (!state) {
@@ -984,41 +1128,60 @@
 
   function NitroWebSocket(url, protocols) {
     if (!new.target) {
-      throw new TypeError("Failed to construct 'WebSocket': Please use the 'new' operator.");
+      throw new TypeError(
+        "Failed to construct 'WebSocket': Please use the 'new' operator.",
+      );
     }
     const parsed = parseUrl(url);
     if (!isApiHost(parsed)) {
-      return protocols === undefined ? new WispWebSocket(url) : new WispWebSocket(url, protocols);
+      return protocols === undefined
+        ? new WispWebSocket(url)
+        : new WispWebSocket(url, protocols);
     }
 
-    const matchRoom = /^\/(?:r\/[a-z]{2,8}\/)?rooms\/match\/([^/]+)$/.exec(parsed.pathname);
+    const matchRoom = /^\/(?:r\/[a-z]{2,8}\/)?rooms\/match\/([^/]+)$/.exec(
+      parsed.pathname,
+    );
     if (matchRoom) {
       const matchId = decodeURIComponent(matchRoom[1]);
       const official = officialMatches.get(matchId);
       if (official) {
         const officialWsUrl = `wss://${API_HOST}/r/${official.region}/rooms/match/${encodeURIComponent(matchId)}`;
         const inner =
-          protocols === undefined ? new WispWebSocket(officialWsUrl) : new WispWebSocket(officialWsUrl, protocols);
+          protocols === undefined
+            ? new WispWebSocket(officialWsUrl)
+            : new WispWebSocket(officialWsUrl, protocols);
         return new OfficialMatchProxySocket(inner, official);
       }
       const localUrl = `${mpBaseWs}${parsed.pathname}${parsed.search}`;
-      return protocols === undefined ? new NativeWebSocket(localUrl) : new NativeWebSocket(localUrl, protocols);
+      return protocols === undefined
+        ? new NativeWebSocket(localUrl)
+        : new NativeWebSocket(localUrl, protocols);
     }
 
-    const partyRoom = /^\/(?:r\/[a-z]{2,8}\/)?rooms\/party\/([^/]+)$/.exec(parsed.pathname);
+    const partyRoom = /^\/(?:r\/[a-z]{2,8}\/)?rooms\/party\/([^/]+)$/.exec(
+      parsed.pathname,
+    );
     if (partyRoom) {
       const localUrl = `${mpBaseWs}${parsed.pathname}${parsed.search}`;
       const inner =
-        protocols === undefined ? new NativeWebSocket(localUrl) : new NativeWebSocket(localUrl, protocols);
+        protocols === undefined
+          ? new NativeWebSocket(localUrl)
+          : new NativeWebSocket(localUrl, protocols);
       return new PartyProxySocket(inner);
     }
 
     const localUrl = `${mpBaseWs}${parsed.pathname}${parsed.search}`;
-    return protocols === undefined ? new NativeWebSocket(localUrl) : new NativeWebSocket(localUrl, protocols);
+    return protocols === undefined
+      ? new NativeWebSocket(localUrl)
+      : new NativeWebSocket(localUrl, protocols);
   }
   NitroWebSocket.prototype = NativeWebSocket.prototype;
   for (const k of ["CONNECTING", "OPEN", "CLOSING", "CLOSED"]) {
-    Object.defineProperty(NitroWebSocket, k, { value: NativeWebSocket[k], enumerable: true });
+    Object.defineProperty(NitroWebSocket, k, {
+      value: NativeWebSocket[k],
+      enumerable: true,
+    });
   }
   window.WebSocket = NitroWebSocket;
 })();
