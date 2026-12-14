@@ -19,44 +19,25 @@
       ]);
     </script>
     <script>
-      // The game asks AZ Games' server whether this site may run it, and that
-      // list does not have 55GMS. We have permission to host the game, so the
-      // page answers the question itself, with their reply for an allowed site.
+      // The engine loads AZ Games' SDK from games.azgame.io, for their ads and
+      // a list of allowed sites that does not have 55GMS. We have permission to
+      // host the game and it runs without the SDK, so it gets the empty
+      // gmsoftsdk_v5.js in its own folder instead.
       (function () {
-        var reply =
-          "data:application/json," +
-          encodeURIComponent(
-            JSON.stringify({
-              allow_embed: "yes",
-              allow_host: "yes",
-              enable_ads: "no",
-              debug_mode: "no",
-              pub_id: "",
-              unlock_timer: -1,
-              timeShowInter: 60,
-              timeShowReward: 60,
-              sdkType: "h5",
-              hostindex: 1,
-              promotion: { enable: "no", size: 200, call_to_action: 0 },
-              game: {
-                name: "Escape Road City 2",
-                description: "",
-                image: "",
-                redirect_url: "",
-                promotion: "",
-                logo_url: "",
-                moregames_url: "",
-              },
-            }),
-          );
-        var open = XMLHttpRequest.prototype.open;
-        XMLHttpRequest.prototype.open = function (method, url, ...rest) {
-          if (/\/ajax\/infov3\b/.test(String(url))) url = reply;
-          return open.call(this, method, url, ...rest);
-        };
+        var src = Object.getOwnPropertyDescriptor(
+          HTMLScriptElement.prototype,
+          "src",
+        );
+        Object.defineProperty(HTMLScriptElement.prototype, "src", {
+          ...src,
+          set(value) {
+            var sdk = /\/gmsoftsdk_v5\.js$/.test(String(value));
+            src.set.call(this, sdk ? "gmsoftsdk_v5.js" : value);
+          },
+        });
       })();
     </script>
-    <base href="https://cdn.jsdelivr.net/gh/bubbls/UGS-Assets@main/escaperoad2city/">
+    <base href="https://cdn.jsdelivr.net/gh/55gms/assets@93660fe9a425afe4366f71a24c2b92b1c37f832d/misc/escaperoadcity2/">
     <meta charset="utf-8" />
     <title>Escape Road</title>
     <style>
@@ -102,17 +83,6 @@
         }
     </script>
 
-    <script>
-        window.fileMergerConfig = {
-            files: [
-                { name: 'escape-road-city-2-v25022604.data.unityweb', parts: 2 },
-            ],
-            basePath: 'Build/',
-            debug: true
-        };
-    </script>
-
-    <!--cript src="https://cdn.jsdelivr.net/gh/bubbls/UGS-Assets@main/merge.js"></script-->
     <script>
         var canvas = document.getElementById("unity-canvas");
         var container = document.getElementById("gameContainer");
