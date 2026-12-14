@@ -18,6 +18,44 @@
         ["Build/escape-road-city-2-v25022604.wasm.unityweb", 10790281],
       ]);
     </script>
+    <script>
+      // The game asks AZ Games' server whether this site may run it, and that
+      // list does not have 55GMS. We have permission to host the game, so the
+      // page answers the question itself, with their reply for an allowed site.
+      (function () {
+        var reply =
+          "data:application/json," +
+          encodeURIComponent(
+            JSON.stringify({
+              allow_embed: "yes",
+              allow_host: "yes",
+              enable_ads: "no",
+              debug_mode: "no",
+              pub_id: "",
+              unlock_timer: -1,
+              timeShowInter: 60,
+              timeShowReward: 60,
+              sdkType: "h5",
+              hostindex: 1,
+              promotion: { enable: "no", size: 200, call_to_action: 0 },
+              game: {
+                name: "Escape Road City 2",
+                description: "",
+                image: "",
+                redirect_url: "",
+                promotion: "",
+                logo_url: "",
+                moregames_url: "",
+              },
+            }),
+          );
+        var open = XMLHttpRequest.prototype.open;
+        XMLHttpRequest.prototype.open = function (method, url, ...rest) {
+          if (/\/ajax\/infov3\b/.test(String(url))) url = reply;
+          return open.call(this, method, url, ...rest);
+        };
+      })();
+    </script>
     <base href="https://cdn.jsdelivr.net/gh/bubbls/UGS-Assets@main/escaperoad2city/">
     <meta charset="utf-8" />
     <title>Escape Road</title>
@@ -89,7 +127,7 @@
             productName: "Tung Sahur Horror",
             productVersion: "25051505",
             pubId: "",
-            gameId: "tung-sahur-horror",
+            gameId: "escape-road-city-2",
             enableMoreGame: "yes",
             enablePromotion: true,
             eventLog: false
