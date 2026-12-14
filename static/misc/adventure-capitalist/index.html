@@ -38,17 +38,24 @@
             margin: 0;
         }
     </style>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/55gms/assets@e6dafba78d77deea9bf03d88e4d94efec394ef58/misc/adventure-capitalist/TemplateData/style.css">
-    <script src="https://cdn.jsdelivr.net/gh/55gms/assets@e6dafba78d77deea9bf03d88e4d94efec394ef58/misc/adventure-capitalist/TemplateData/UnityProgress.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/55gms/assets@4bcefd9ea69f3b41c0225747f3ef5394ef5439b4/misc/adventure-capitalist/TemplateData/style.css">
+    <script src="https://cdn.jsdelivr.net/gh/55gms/assets@4bcefd9ea69f3b41c0225747f3ef5394ef5439b4/misc/adventure-capitalist/TemplateData/UnityProgress.js"></script>
     <script src="/assets/js/loader-ui.js?v=5ihzga0k8a"></script>
     <script src="/assets/js/game-loader.js?v=5ihzga0k8a" data-title="Adventure Capitalist"></script>
     <script>
       GameLoader.unity([
-        ["https://rawcdn.githack.com/EmulatorOS/gfile/a353d35ac44f2c72439d6d765636765f0fd9b0f0/adcap/Release/webgl.data", 94384055],
-        ["https://rawcdn.githack.com/EmulatorOS/gfile/a353d35ac44f2c72439d6d765636765f0fd9b0f0/adcap/Release/webgl.html.mem", 2801656],
+        ["Release/webgl.html.mem", 2801656],
       ]);
+      // The data file and the script are in parts, as jsDelivr refuses files over 20 MB.
+      GameLoader.expect(94384055 + 32338867 + 2801656);
     </script>
-    <base href="https://cdn.jsdelivr.net/gh/55gms/assets@e6dafba78d77deea9bf03d88e4d94efec394ef58/misc/adventure-capitalist/">
+    <script src="/assets/js/game-parts.js?v=3"></script>
+    <base href="https://cdn.jsdelivr.net/gh/55gms/assets@4bcefd9ea69f3b41c0225747f3ef5394ef5439b4/misc/adventure-capitalist/">
+    <script>
+      GameParts.serve({
+        "Release/webgl.data": [1, 2, 3, 4, 5].map((i) => `Release/webgl.data.part${i}`),
+      });
+    </script>
 </head>
 
 <body class="template">
@@ -62,8 +69,8 @@
         // connect to canvas
         var Module = {
             TOTAL_MEMORY: 201326592,
-            filePackagePrefixURL: "https://rawcdn.githack.com/EmulatorOS/gfile/a353d35ac44f2c72439d6d765636765f0fd9b0f0/adcap/Release/",
-            memoryInitializerPrefixURL: "https://rawcdn.githack.com/EmulatorOS/gfile/a353d35ac44f2c72439d6d765636765f0fd9b0f0/adcap/Release/",
+            filePackagePrefixURL: new URL("Release/", document.baseURI).href,
+            memoryInitializerPrefixURL: new URL("Release/", document.baseURI).href,
             preRun: [],
             postRun: [],
             print: (function () {
@@ -105,51 +112,9 @@
     <script src="Release/UnityConfig.js"></script>
     <script src="Release/fileloader.js"></script>
     <script>
-        if (!(!Math.fround)) {
-            var script = document.createElement('script');
-            script.src = "https://rawcdn.githack.com/EmulatorOS/gfile/a353d35ac44f2c72439d6d765636765f0fd9b0f0/adcap/Release/webgl.js";
-            document.body.appendChild(script);
-        } else {
-            var codeXHR = new XMLHttpRequest();
-            codeXHR.open('GET', 'https://rawcdn.githack.com/EmulatorOS/gfile/a353d35ac44f2c72439d6d765636765f0fd9b0f0/adcap/Release/webgl.js', true);
-            codeXHR.onload = function () {
-                var code = codeXHR.responseText;
-                if (!Math.fround) {
-                    try {
-                        console.log('optimizing out Math.fround calls');
-                        var m = /var ([^=]+)=global\.Math\.fround;/.exec(code);
-                        var minified = m[1];
-                        if (!minified) throw 'fail';
-                        var startAsm = code.indexOf('// EMSCRIPTEN_START_FUNCS');
-                        var endAsm = code.indexOf('// EMSCRIPTEN_END_FUNCS');
-                        var asm = code.substring(startAsm, endAsm);
-                        do {
-                            var moar = false; // we need to re-do, as x(x( will not be fixed
-                            asm = asm.replace(new RegExp('[^a-zA-Z0-9\\$\\_]' + minified + '\\(', 'g'), function (s) {
-                                moar = true;
-                                return s[0] + '('
-                            });
-                        } while (moar);
-                        code = code.substring(0, startAsm) + asm + code.substring(endAsm);
-                        code = code.replace("'use asm'", "'almost asm'");
-                    } catch (e) {
-                        console.log('failed to optimize out Math.fround calls ' + e)
-                    }
-                }
-                var blob = new Blob([code], {
-                    type: 'text/javascript'
-                });
-                codeXHR = null;
-                var src = URL.createObjectURL(blob);
-                var script = document.createElement('script');
-                script.src = URL.createObjectURL(blob);
-                script.onload = function () {
-                    URL.revokeObjectURL(script.src);
-                };
-                document.body.appendChild(script);
-            };
-            codeXHR.send(null);
-        }
+        GameLoader.merge(["Release/webgl.js.part1", "Release/webgl.js.part2"], "text/javascript")
+            .then((url) => GameLoader.script(url))
+            .catch(GameLoader.fail);
     </script>
 </body>
 

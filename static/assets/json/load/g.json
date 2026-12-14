@@ -65,7 +65,7 @@
   {
     "name": "Adventure Capitalist",
     "url": "/misc/play/?title=Adventure%20Capitalist&author=Hyper%20Hippo&link=adventure-capitalist",
-    "image": "https://cdn.jsdelivr.net/gh/55gms/assets@e6dafba78d77deea9bf03d88e4d94efec394ef58/misc/adventure-capitalist/img.webp",
+    "image": "https://cdn.jsdelivr.net/gh/55gms/assets@4bcefd9ea69f3b41c0225747f3ef5394ef5439b4/misc/adventure-capitalist/img.webp",
     "usesProxy": false
   },
   {
@@ -208,7 +208,7 @@
   {
     "name": "Bloxrz",
     "url": "/misc/play/?title=Bloxrz&author=Damien%20Clarke&link=bloxrz",
-    "image": "https://cdn.jsdelivr.net/gh/55gms/assets@ebf9186ef591082d1704bdb3a8a834263b164368/misc/bloxrz/img.webp",
+    "image": "https://cdn.jsdelivr.net/gh/55gms/assets@4bcefd9ea69f3b41c0225747f3ef5394ef5439b4/misc/bloxrz/img.webp",
     "usesProxy": false
   },
   {
@@ -569,7 +569,7 @@
   {
     "name": "Escape Road",
     "url": "/misc/play/?title=Escape Road&author=AZ Games&link=escaperoad",
-    "image": "https://cdn.jsdelivr.net/gh/55gms/assets@e6dafba78d77deea9bf03d88e4d94efec394ef58/misc/escaperoad/img.webp",
+    "image": "https://cdn.jsdelivr.net/gh/55gms/assets@4bcefd9ea69f3b41c0225747f3ef5394ef5439b4/misc/escaperoad/img.webp",
     "usesProxy": false
   },
   {
@@ -657,7 +657,7 @@
   {
     "name": "Five Nights at Epstien's",
     "author": "Evan Productions",
-    "image": "https://cdn.jsdelivr.net/gh/55gms/assets@e6dafba78d77deea9bf03d88e4d94efec394ef58/misc/fnae/img.webp",
+    "image": "https://cdn.jsdelivr.net/gh/55gms/assets@4bcefd9ea69f3b41c0225747f3ef5394ef5439b4/misc/fnae/img.webp",
     "usesProxy": false
   },
   {
@@ -1067,91 +1067,91 @@
   {
     "name": "Papas Burgeria",
     "url": "/misc/play/?title=Papas%20Burgeria&author=Flipline%20Studios&link=papas/papas-burgeria",
-    "image": "https://cdn.jsdelivr.net/gh/55gms/assets@613e64206592aeed6abb31dac727edbc99fd263e/misc/papas/papas-burgeria/img.webp",
+    "image": "https://cdn.jsdelivr.net/gh/55gms/assets@4bcefd9ea69f3b41c0225747f3ef5394ef5439b4/misc/papas/papas-burgeria/img.webp",
     "preview": "/img/videos/preview/papasburgeria.mp4",
     "usesProxy": false
   },
   {
     "name": "Papas Cupcakeria",
     "url": "/misc/play/?title=Papas%20Cupcakeria&author=Flipline%20Studios&link=papas/papas-cupcakeria",
-    "image": "https://cdn.jsdelivr.net/gh/55gms/assets@613e64206592aeed6abb31dac727edbc99fd263e/misc/papas/papas-cupcakeria/img.webp",
+    "image": "https://cdn.jsdelivr.net/gh/55gms/assets@4bcefd9ea69f3b41c0225747f3ef5394ef5439b4/misc/papas/papas-cupcakeria/img.webp",
     "preview": "/img/videos/preview/papascupcakeria.mp4",
     "usesProxy": false
   },
   {
     "name": "Papas Donuteria",
     "url": "/misc/play/?title=Papas%20Donuteria&author=Flipline%20Studios&link=papas/papas-donuteria",
-    "image": "https://cdn.jsdelivr.net/gh/55gms/assets@613e64206592aeed6abb31dac727edbc99fd263e/misc/papas/papas-donuteria/img.webp",
+    "image": "https://cdn.jsdelivr.net/gh/55gms/assets@4bcefd9ea69f3b41c0225747f3ef5394ef5439b4/misc/papas/papas-donuteria/img.webp",
     "preview": "/img/videos/preview/papasdonuteria.mp4",
     "usesProxy": false
   },
   {
     "name": "Papas Freezeria",
     "url": "/misc/play/?title=Papas%20Freezeria&author=Flipline%20Studios&link=papas/papas-freezeria",
-    "image": "https://cdn.jsdelivr.net/gh/55gms/assets@613e64206592aeed6abb31dac727edbc99fd263e/misc/papas/papas-freezeria/img.webp?v=1",
+    "image": "https://cdn.jsdelivr.net/gh/55gms/assets@4bcefd9ea69f3b41c0225747f3ef5394ef5439b4/misc/papas/papas-freezeria/img.webp?v=1",
     "preview": "/img/videos/preview/papasfreezeria.mp4",
     "usesProxy": false
   },
   {
     "name": "Papas Hot Doggeria",
     "url": "/misc/play/?title=Papas%20Hot%20Doggeria&author=Flipline%20Studios&link=papas/papas-hot-doggeria",
-    "image": "https://cdn.jsdelivr.net/gh/55gms/assets@613e64206592aeed6abb31dac727edbc99fd263e/misc/papas/papas-hot-doggeria/img.webp",
+    "image": "https://cdn.jsdelivr.net/gh/55gms/assets@4bcefd9ea69f3b41c0225747f3ef5394ef5439b4/misc/papas/papas-hot-doggeria/img.webp",
     "preview": "/img/videos/preview/papashotdoggeria.mp4",
     "usesProxy": false
   },
   {
     "name": "Papas Pancakeria",
     "url": "/misc/play/?title=Papas%20Pancakeria&author=Flipline%20Studios&link=papas/papas-pancakeria",
-    "image": "https://cdn.jsdelivr.net/gh/55gms/assets@613e64206592aeed6abb31dac727edbc99fd263e/misc/papas/papas-pancakeria/img.webp",
+    "image": "https://cdn.jsdelivr.net/gh/55gms/assets@4bcefd9ea69f3b41c0225747f3ef5394ef5439b4/misc/papas/papas-pancakeria/img.webp",
     "preview": "/img/videos/preview/papaspancakeria.mp4",
     "usesProxy": false
   },
   {
     "name": "Papas Pasteria",
     "url": "/misc/play/?title=Papas%20Pasteria&author=Flipline%20Studios&link=papas/papas-pastaria",
-    "image": "https://cdn.jsdelivr.net/gh/55gms/assets@613e64206592aeed6abb31dac727edbc99fd263e/misc/papas/papas-pastaria/img.webp",
+    "image": "https://cdn.jsdelivr.net/gh/55gms/assets@4bcefd9ea69f3b41c0225747f3ef5394ef5439b4/misc/papas/papas-pastaria/img.webp",
     "preview": "/img/videos/preview/papaspastaria.mp4",
     "usesProxy": false
   },
   {
     "name": "Papas Pizzaria",
     "url": "/misc/play/?title=Papas%20Pizzaria&author=Flipline%20Studios&link=papas/papas-pizzaria",
-    "image": "https://cdn.jsdelivr.net/gh/55gms/assets@613e64206592aeed6abb31dac727edbc99fd263e/misc/papas/papas-pizzaria/img.webp",
+    "image": "https://cdn.jsdelivr.net/gh/55gms/assets@4bcefd9ea69f3b41c0225747f3ef5394ef5439b4/misc/papas/papas-pizzaria/img.webp",
     "preview": "/img/videos/preview/papaspizzeria.mp4",
     "usesProxy": false
   },
   {
     "name": "Papas Scooperia",
     "url": "/misc/play/?title=Papas%20Scooperia&author=Flipline%20Studios&link=papas/papas-scooperia",
-    "image": "https://cdn.jsdelivr.net/gh/55gms/assets@613e64206592aeed6abb31dac727edbc99fd263e/misc/papas/papas-scooperia/img.webp?v=1",
+    "image": "https://cdn.jsdelivr.net/gh/55gms/assets@4bcefd9ea69f3b41c0225747f3ef5394ef5439b4/misc/papas/papas-scooperia/img.webp?v=1",
     "preview": "/img/videos/preview/papasscooperia.mp4",
     "usesProxy": false
   },
   {
     "name": "Papas Sushiria",
     "url": "/misc/play/?title=Papas%20Sushiria&author=Flipline%20Studios&link=papas/papas-sushiria",
-    "image": "https://cdn.jsdelivr.net/gh/55gms/assets@613e64206592aeed6abb31dac727edbc99fd263e/misc/papas/papas-sushiria/img.webp",
+    "image": "https://cdn.jsdelivr.net/gh/55gms/assets@4bcefd9ea69f3b41c0225747f3ef5394ef5439b4/misc/papas/papas-sushiria/img.webp",
     "preview": "/img/videos/preview/papassushiria.mp4",
     "usesProxy": false
   },
   {
     "name": "Papas Taco Mia",
     "url": "/misc/play/?title=Papas%20Taco%20Mia&author=Flipline%20Studios&link=papas/papas-taco-mia",
-    "image": "https://cdn.jsdelivr.net/gh/55gms/assets@613e64206592aeed6abb31dac727edbc99fd263e/misc/papas/papas-taco-mia/img.webp",
+    "image": "https://cdn.jsdelivr.net/gh/55gms/assets@4bcefd9ea69f3b41c0225747f3ef5394ef5439b4/misc/papas/papas-taco-mia/img.webp",
     "preview": "/img/videos/preview/papastacomia.mp4",
     "usesProxy": false
   },
   {
     "name": "Papas Wingeria",
     "url": "/misc/play/?title=Papas%20Wingeria&author=Flipline%20Studios&link=papas/papas-wingeria",
-    "image": "https://cdn.jsdelivr.net/gh/55gms/assets@613e64206592aeed6abb31dac727edbc99fd263e/misc/papas/papas-wingeria/img.webp",
+    "image": "https://cdn.jsdelivr.net/gh/55gms/assets@4bcefd9ea69f3b41c0225747f3ef5394ef5439b4/misc/papas/papas-wingeria/img.webp",
     "preview": "/img/videos/preview/papaswingeria.mp4",
     "usesProxy": false
   },
   {
     "name": "Papas Cheeseria",
     "url": "/misc/play/?title=Papas%20Cheeseria&author=Flipline%20Studios&link=papas/papas-cheeseria",
-    "image": "https://cdn.jsdelivr.net/gh/55gms/assets@613e64206592aeed6abb31dac727edbc99fd263e/misc/papas/papas-cheeseria/img.webp",
+    "image": "https://cdn.jsdelivr.net/gh/55gms/assets@4bcefd9ea69f3b41c0225747f3ef5394ef5439b4/misc/papas/papas-cheeseria/img.webp",
     "preview": "/img/videos/preview/papascheeseria.mp4",
     "usesProxy": false
   },
@@ -1317,7 +1317,7 @@
   {
     "name": "Bank Robbery 2",
     "url": "/misc/play/?title=Bank Robbery 2&link=bankrob2&author=justaliendev",
-    "image": "https://cdn.jsdelivr.net/gh/55gms/assets@e6dafba78d77deea9bf03d88e4d94efec394ef58/misc/bankrob2/img.webp",
+    "image": "https://cdn.jsdelivr.net/gh/55gms/assets@4bcefd9ea69f3b41c0225747f3ef5394ef5439b4/misc/bankrob2/img.webp",
     "usesProxy": false
   },
   {
@@ -1492,7 +1492,7 @@
   {
     "name": "Run 3",
     "url": "/misc/play/?title=Run 3&author=Joseph Cloutier&link=run3",
-    "image": "https://cdn.jsdelivr.net/gh/55gms/assets@e6dafba78d77deea9bf03d88e4d94efec394ef58/misc/run3/img.webp",
+    "image": "https://cdn.jsdelivr.net/gh/55gms/assets@4bcefd9ea69f3b41c0225747f3ef5394ef5439b4/misc/run3/img.webp",
     "preview": "/img/videos/preview/run3.mp4",
     "usesProxy": false
   },
@@ -2014,7 +2014,7 @@
   {
     "name": "War The Knights",
     "author": "BANZAI",
-    "image": "https://cdn.jsdelivr.net/gh/55gms/assets@82c086bd017fffe6f25feed81af64954a45db8b4/misc/war-the-knights/img.webp",
+    "image": "https://cdn.jsdelivr.net/gh/55gms/assets@4bcefd9ea69f3b41c0225747f3ef5394ef5439b4/misc/war-the-knights/img.webp",
     "usesProxy": false
   },
   {
@@ -2027,7 +2027,7 @@
   {
     "name": "Spaceflight Simulator",
     "author": "Team Curiosity",
-    "image": "https://cdn.jsdelivr.net/gh/55gms/assets@e6dafba78d77deea9bf03d88e4d94efec394ef58/misc/spaceflight-simulator/img.webp",
+    "image": "https://cdn.jsdelivr.net/gh/55gms/assets@4bcefd9ea69f3b41c0225747f3ef5394ef5439b4/misc/spaceflight-simulator/img.webp",
     "usesProxy": false
   },
   {
