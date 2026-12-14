@@ -4,7 +4,8 @@
 //
 // Static .js/.css/images are cached for a day while game pages are not, so a
 // page must name a new URL whenever a loader asset changes. The tag is a hash
-// of those assets: run this after editing any of them and commit the result.
+// of those assets and of the build step that rewrites them: run this after
+// editing any of them and commit the result.
 import { createHash } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
@@ -21,6 +22,7 @@ const ASSETS = [
   "static/assets/css/game-loader.css",
   "static/assets/css/unity-cdn-loader.css",
   "static/img/55gms.png",
+  "scripts/build/javascript.js",
 ];
 const TAGGED =
   /(\/assets\/(?:js|css)\/(?:loader-ui|game-loader|unity-cdn-loader)\.(?:js|css))(?:\?v=\w+)?(?=["'])/g;

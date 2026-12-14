@@ -2,8 +2,7 @@ import { readdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { minify as minifyHtml } from "html-minifier-terser";
 import { minify as terserMinify } from "terser";
-import JavaScriptObfuscator from "javascript-obfuscator";
-import { obfuscatorOptions } from "./javascript.js";
+import { obfuscate, obfuscatorOptions } from "./javascript.js";
 import { configuredFeatures } from "../../utils/features.js";
 import { BUILT_MISC } from "./prepare.js";
 import { walkFiles } from "./util.js";
@@ -106,10 +105,7 @@ async function obfuscateInline(html) {
     if (!hasSrc && isJs && body.trim()) {
       const min = await terserMinify(body, { compress: true, mangle: true });
       const code = min.error ? body : min.code;
-      const obf = JavaScriptObfuscator.obfuscate(
-        code,
-        obfuscatorOptions(`_h${i++}_`),
-      ).getObfuscatedCode();
+      const obf = obfuscate(code, obfuscatorOptions(`_h${i++}_`));
       parts.push(`<script${attrs}>${obf}</script>`);
     } else {
       parts.push(m[0]);

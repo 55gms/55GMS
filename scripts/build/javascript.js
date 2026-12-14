@@ -2,6 +2,7 @@ import { readdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { minify } from "terser";
 import JavaScriptObfuscator from "javascript-obfuscator";
+import { parse } from "acorn";
 import { existsSync } from "node:fs";
 import { JS_SKIP, SERIALIZED_FN_SCRIPTS, walkFiles } from "./util.js";
 import { BUILT_MISC } from "./prepare.js";
@@ -57,6 +58,52 @@ function serializedFnObfuscatorOptions(prefix) {
 
 export { obfuscatorOptions, serializedFnObfuscatorOptions };
 
+// Rewrites `fn?.(a)` as the equivalent `fn?.call(void 0,a)`. Control-flow
+// flattening moves calls into helpers it shares between calls with the same
+// number of arguments, without looking at `?.`: a helper first made for a plain
+// call loses the check, and calling a missing callback throws. Which calls
+// share a helper is random, so it breaks in some builds and not in others.
+// Method calls (`a.b?.()`, `a?.b()`) are never moved and stay as they are.
+function lowerOptionalCalls(code) {
+  const edits = [];
+  const visit = (node) => {
+    if (Array.isArray(node)) return node.forEach(visit);
+    if (typeof node?.type !== "string") return;
+    if (
+      node.type === "CallExpression" &&
+      node.optional &&
+      node.callee.type !== "MemberExpression"
+    ) {
+      const start = code.indexOf("?.", node.callee.end);
+      const end = code.indexOf("(", start) + 1;
+      const call = node.arguments.length ? "?.call(void 0," : "?.call(void 0";
+      edits.push({ start, end, call });
+    }
+    Object.values(node).forEach(visit);
+  };
+  visit(
+    parse(code, {
+      ecmaVersion: "latest",
+      allowAwaitOutsideFunction: true,
+      allowImportExportEverywhere: true,
+      allowReturnOutsideFunction: true,
+    }),
+  );
+  // Last first, so the earlier offsets stay valid.
+  edits.sort((a, b) => b.start - a.start);
+  for (const { start, end, call } of edits)
+    code = code.slice(0, start) + call + code.slice(end);
+  return code;
+}
+
+// Every script the build obfuscates, inline ones included, goes through here.
+export function obfuscate(code, options) {
+  return JavaScriptObfuscator.obfuscate(
+    lowerOptionalCalls(code),
+    options,
+  ).getObfuscatedCode();
+}
+
 // Most app scripts are classic scripts, but a few (unity-cdn-loader.js and
 // unity-cdn-assets.js, loaded with type="module" by game pages) are ES
 // modules. A file is parsed as a classic script first, so its top-level names
@@ -101,7 +148,7 @@ async function obfuscateFile(file) {
   const options = SERIALIZED_FN_SCRIPTS.has(name)
     ? serializedFnObfuscatorOptions(prefix)
     : obfuscatorOptions(prefix);
-  const out = JavaScriptObfuscator.obfuscate(code, options).getObfuscatedCode();
+  const out = obfuscate(code, options);
   // A module's import/export statements and top-level await must survive,
   // or the pages that load it with type="module" would break.
   if (isModule) assertModuleSyntax(out, name);
