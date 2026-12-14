@@ -4,7 +4,7 @@
 window.LoaderUI = (() => {
   // .js/.css/images are cached for a day. After changing any loader asset run
   // `node scripts/bump-loader-version.js` to refresh this and every ?v= tag.
-  const VERSION = "5gz9swuael";
+  const VERSION = "5ihzga0k8a";
   const asset = (path) => new URL(`${path}?v=${VERSION}`, location.origin).href;
   const CATALOG = "/assets/json/load/g.json";
   // Catalogue covers under /misc/ are served from the 55gms/assets repo, on

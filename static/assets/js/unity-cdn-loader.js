@@ -22,7 +22,7 @@ function loadUI() {
   return new Promise((resolve) => {
     const script = document.createElement("script");
     script.src = new URL(
-      "/assets/js/loader-ui.js?v=5gz9swuael",
+      "/assets/js/loader-ui.js?v=5ihzga0k8a",
       location.origin,
     ).href;
     script.onload = () => resolve(window.LoaderUI.mount(overlay));
