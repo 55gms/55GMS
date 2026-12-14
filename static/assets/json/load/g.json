@@ -292,7 +292,7 @@
   },
   {
     "name": "Getting Over It",
-    "image": "https://cdn.jsdelivr.net/gh/55gms/assets@e6dafba78d77deea9bf03d88e4d94efec394ef58/misc/gettingoverit/img.webp",
+    "image": "https://cdn.jsdelivr.net/gh/55gms/assets@a7f85bca72abc7c82cfbe40a19b3ed9fba4419dd/misc/gettingoverit/img.webp",
     "author": "Bennett Foddy",
     "usesProxy": false
   },
@@ -323,7 +323,7 @@
   },
   {
     "name": "Jelly Drift",
-    "image": "https://cdn.jsdelivr.net/gh/55gms/assets@86dba3822eb145dd1780438a918249e111dc9cae/misc/jellydrift/img.webp",
+    "image": "https://cdn.jsdelivr.net/gh/55gms/assets@a7f85bca72abc7c82cfbe40a19b3ed9fba4419dd/misc/jellydrift/img.webp",
     "author": "Dani",
     "usesProxy": false
   },
@@ -575,7 +575,7 @@
   {
     "name": "Escape Road 2",
     "author": "AZ Games",
-    "image": "https://cdn.jsdelivr.net/gh/55gms/assets@e6dafba78d77deea9bf03d88e4d94efec394ef58/misc/escaperoad2/img.webp",
+    "image": "https://cdn.jsdelivr.net/gh/55gms/assets@a7f85bca72abc7c82cfbe40a19b3ed9fba4419dd/misc/escaperoad2/img.webp",
     "usesProxy": false
   },
   {
@@ -1245,7 +1245,7 @@
   {
     "name": "Brawl Simulator 3D",
     "author": "Supercell",
-    "image": "https://cdn.jsdelivr.net/gh/55gms/assets@e6dafba78d77deea9bf03d88e4d94efec394ef58/misc/brawl/img.webp",
+    "image": "https://cdn.jsdelivr.net/gh/55gms/assets@a814b93ade232a69efe625e3adc2b18e22087f81/misc/brawl/img.webp",
     "usesProxy": false
   },
   {

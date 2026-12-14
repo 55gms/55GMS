@@ -11,9 +11,7 @@
   ></script>
     <script src="/assets/js/loader-ui.js?v=5ihzga0k8a"></script>
     <script src="/assets/js/game-loader.js?v=5ihzga0k8a" data-title="Brawl Simulator 3D"></script>
-    <!-- jsDelivr blocks this repo; GitHub serves it, but only as plain text,
-         so scripts are fetched and run from blobs and the styles are inline. -->
-    <base href="https://raw.githubusercontent.com/genizy/google-class/main/brawl-3d/">
+    <base href="https://cdn.jsdelivr.net/gh/55gms/assets@a814b93ade232a69efe625e3adc2b18e22087f81/misc/brawl/">
     <meta charset="utf-8" />
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
@@ -85,11 +83,10 @@
     </div>
     <!-- Additional body modules -->
     <script>
-        const chunkBaseUrl = "https://raw.githubusercontent.com/genizy/google-class/main/brawl-3d/";
         function getParts(file, start, end) {
             let parts = [];
             for (let i = start; i <= end; i++) {
-                parts.push(chunkBaseUrl + file + ".part" + i);
+                parts.push(file + ".part" + i);
             }
             return parts;
         }

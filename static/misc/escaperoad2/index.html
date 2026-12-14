@@ -14,8 +14,8 @@
     <script src="/assets/js/game-loader.js?v=5ihzga0k8a" data-title="Escape Road 2"></script>
     <script>
       GameLoader.unity([
-        ["https://cdn.jsdelivr.net/gh/lonya-k/aws@8e4931429a9c08b542c8def752b11a412dfef6b2/eks_cicd/csrd.js", 13299047],
-        ["https://cdn.jsdelivr.net/gh/lonya-k/aws@8e4931429a9c08b542c8def752b11a412dfef6b2/eks_cicd/csrw.js", 10754831],
+        ["https://cdn.jsdelivr.net/gh/55gms/assets@a7f85bca72abc7c82cfbe40a19b3ed9fba4419dd/misc/escaperoad2/Build/data.js", 13299047],
+        ["https://cdn.jsdelivr.net/gh/55gms/assets@a7f85bca72abc7c82cfbe40a19b3ed9fba4419dd/misc/escaperoad2/Build/wasm.js", 10754831],
       ]);
     </script>
     <meta charset="utf-8">
@@ -214,18 +214,11 @@
         function unityShowBanner(msg, type) {
         }
 
-        // jsDelivr blocks this repo. GitHub serves it, but only as plain text,
-        // so the two scripts are fetched and run from blobs.
-        var repoUrl = "https://raw.githubusercontent.com/genizy/google-class/";
-        async function scriptBlob(path) {
-            const response = await fetch(repoUrl + path);
-            if (!response.ok) throw new Error(`Failed to load ${path}: ${response.status}`);
-            return URL.createObjectURL(new Blob([await response.blob()], { type: "text/javascript" }));
-        }
         const config = {
-            dataUrl: "https://cdn.jsdelivr.net/gh/lonya-k/aws@8e4931429a9c08b542c8def752b11a412dfef6b2/eks_cicd/csrd.js",
-            codeUrl: "https://cdn.jsdelivr.net/gh/lonya-k/aws@8e4931429a9c08b542c8def752b11a412dfef6b2/eks_cicd/csrw.js",
-            streamingAssetsUrl: "https://cdn.jsdelivr.net/gh/lonya-k/aws@193add90970804b994d7c2cb1159bf825810a8be/eks_cicd",
+            dataUrl: "https://cdn.jsdelivr.net/gh/55gms/assets@a7f85bca72abc7c82cfbe40a19b3ed9fba4419dd/misc/escaperoad2/Build/data.js",
+            codeUrl: "https://cdn.jsdelivr.net/gh/55gms/assets@a7f85bca72abc7c82cfbe40a19b3ed9fba4419dd/misc/escaperoad2/Build/wasm.js",
+            frameworkUrl: "https://cdn.jsdelivr.net/gh/55gms/assets@a7f85bca72abc7c82cfbe40a19b3ed9fba4419dd/misc/escaperoad2/Build/framework.js",
+            streamingAssetsUrl: "https://cdn.jsdelivr.net/gh/55gms/assets@a7f85bca72abc7c82cfbe40a19b3ed9fba4419dd/misc/escaperoad2/StreamingAssets",
             companyName: "1games.io",
             productName: "Escape Road",
             productVersion: "2.0",
@@ -247,18 +240,12 @@
         }
 
 
-        Promise.all([
-            scriptBlob("main/escaperoad2/random3.js"),
-            scriptBlob("3b96af8847aa44f44774e663a9e99b9ca235da7f/escaperoad2/random1.js"),
-        ]).then(([loaderUrl, frameworkUrl]) => {
-            config.frameworkUrl = frameworkUrl;
-            var script = document.createElement("script");
-            script.src = loaderUrl;
-            script.onload = () => {
-                createUnityInstance(canvas, config).catch(console.error);
-            };
-            document.body.appendChild(script);
-        }).catch(console.error);
+        var script = document.createElement("script");
+        script.src = "https://cdn.jsdelivr.net/gh/55gms/assets@a7f85bca72abc7c82cfbe40a19b3ed9fba4419dd/misc/escaperoad2/Build/loader.js";
+        script.onload = () => {
+            createUnityInstance(canvas, config).catch(console.error);
+        };
+        document.body.appendChild(script);
     </script>
 </body>
 
