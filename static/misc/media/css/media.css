@@ -252,8 +252,56 @@ img {
   font-size: 20px;
 }
 
-/* The rows are full width: no padding, except the room the gutter rails take
-   (style.css) once one of them has an ad. */
 main {
   padding: 0;
+}
+#game-container,
+#search-results {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(145px, 100%), 1fr));
+  gap: 28px;
+  padding: 16px 22px;
+  box-sizing: border-box;
+}
+
+#game-container .card,
+#search-results .card {
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  float: none;
+}
+
+#game-container .card img,
+#search-results .card img {
+  display: block;
+  width: 100%;
+  max-width: none;
+  max-height: none;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+}
+
+#game-container .image-container,
+#search-results .image-container,
+#game-container .image-container a,
+#search-results .image-container a {
+  width: 100%;
+}
+
+#game-container .item-name,
+#search-results .item-name {
+  left: 0;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+#game-container .card:hover,
+#search-results .card:hover {
+  z-index: 2;
+}
+
+#game-container > p,
+#search-results > p {
+  grid-column: 1 / -1;
 }
