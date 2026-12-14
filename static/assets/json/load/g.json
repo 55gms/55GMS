@@ -1682,7 +1682,7 @@
   },
   {
     "name": "Solar Smash",
-    "image": "https://cdn.jsdelivr.net/gh/55gms/assets@e6dafba78d77deea9bf03d88e4d94efec394ef58/misc/solar-smash/img.webp",
+    "image": "https://cdn.jsdelivr.net/gh/55gms/assets@75a6a6a802459468adf6340e09f96f89f16f0622/misc/solar-smash/img.webp",
     "author": "Paradyme",
     "usesProxy": false
   },
@@ -2008,7 +2008,7 @@
   {
     "name": "Stick War: Legacy",
     "author": "Max Games Studios",
-    "image": "https://cdn.jsdelivr.net/gh/55gms/assets@e6dafba78d77deea9bf03d88e4d94efec394ef58/misc/stick-war-legacy/img.webp",
+    "image": "https://cdn.jsdelivr.net/gh/55gms/assets@75a6a6a802459468adf6340e09f96f89f16f0622/misc/stick-war-legacy/img.webp",
     "usesProxy": false
   },
   {
@@ -2020,7 +2020,7 @@
   {
     "name": "Bouncemasters",
     "author": "Azur Games, Playgendary",
-    "image": "https://cdn.jsdelivr.net/gh/55gms/assets@e6dafba78d77deea9bf03d88e4d94efec394ef58/misc/bouncemasters/img.webp",
+    "image": "https://cdn.jsdelivr.net/gh/55gms/assets@75a6a6a802459468adf6340e09f96f89f16f0622/misc/bouncemasters/img.webp",
     "preview": "/img/videos/preview/bouncemasters.mp4",
     "usesProxy": false
   },

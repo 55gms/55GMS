@@ -10,7 +10,7 @@
     data-compat=""
   ></script>
     <base
-      href="https://cdn.jsdelivr.net/gh/bubbls/youtube-playables@main/bouncemasters/"
+      href="https://cdn.jsdelivr.net/gh/55gms/assets@75a6a6a802459468adf6340e09f96f89f16f0622/misc/bouncemasters/"
     />
     <title>Bouncemasters</title>
 
@@ -39,7 +39,7 @@
     <script>
       window.addEventListener("load", () => {
         const gameScript = document.createElement("script");
-        gameScript.src = window.location.origin + "/misc/bouncemasters/game.js";
+        gameScript.src = "game.js";
         gameScript.onload = () => window.runGame();
         document.head.appendChild(gameScript);
       });
