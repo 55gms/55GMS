@@ -398,6 +398,27 @@ document.addEventListener("keydown", function (e) {
   }
 });
 
+// Leave warning (off unless turned on in settings): the browser asks before
+// the tab is closed or sent elsewhere without the visitor doing it, such as
+// by an extension. Leaving right after a click or key press in the page (a
+// link, a game card, the panic key) never asks.
+var leaveGuardLastInput = 0;
+["pointerdown", "keydown", "submit"].forEach(function (type) {
+  window.addEventListener(
+    type,
+    function () {
+      leaveGuardLastInput = Date.now();
+    },
+    true,
+  );
+});
+window.addEventListener("beforeunload", function (e) {
+  if (localStorage.getItem("gms-leave-guard") !== "true") return;
+  if (Date.now() - leaveGuardLastInput < 1500) return;
+  e.preventDefault();
+  e.returnValue = "";
+});
+
 var blankerCheck = localStorage.getItem("aboutBlank");
 if (blankerCheck === "true") {
   let inFrame;
