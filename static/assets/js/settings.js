@@ -8,6 +8,12 @@ var siteThemes = {
   forest: "Forest",
   sunset: "Sunset",
   contrast: "High Contrast",
+  amoled: "AMOLED",
+  crimson: "Crimson",
+  amethyst: "Amethyst",
+  ocean: "Ocean",
+  gold: "Gold",
+  rose: "Rose",
 };
 
 function getSafeTheme(theme) {
