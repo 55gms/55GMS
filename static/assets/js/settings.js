@@ -192,6 +192,11 @@ document.addEventListener("DOMContentLoaded", function () {
   panicToggle.addEventListener("change", function () {
     localStorage.setItem("gms-panic-enabled", String(panicToggle.checked));
   });
+  var leaveGuardToggle = document.getElementById("leaveGuard");
+  leaveGuardToggle.checked = localStorage.getItem("gms-leave-guard") === "true";
+  leaveGuardToggle.addEventListener("change", function () {
+    localStorage.setItem("gms-leave-guard", String(leaveGuardToggle.checked));
+  });
   harryPotterElement = document.getElementById("harry-potter-presets");
   var themeSelect = document.getElementById("siteTheme");
   if (themeSelect) {
