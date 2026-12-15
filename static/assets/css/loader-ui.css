@@ -494,3 +494,44 @@ html:has(.loader-ui:not([hidden])) body {
     animation: none;
   }
 }
+.loader-ui[data-theme="amoled"] {
+  --loader-bg: #000000;
+  --loader-text: #ffffff;
+  --loader-muted: #b8b8b8;
+  --loader-surface: #151515;
+}
+
+.loader-ui[data-theme="crimson"] {
+  --loader-bg: #19090d;
+  --loader-text: #fff2f4;
+  --loader-muted: #e4a9b1;
+  --loader-surface: #301219;
+}
+
+.loader-ui[data-theme="amethyst"] {
+  --loader-bg: #150e24;
+  --loader-text: #f7f0ff;
+  --loader-muted: #c3b0e4;
+  --loader-surface: #25183c;
+}
+
+.loader-ui[data-theme="ocean"] {
+  --loader-bg: #071b23;
+  --loader-text: #edfdfd;
+  --loader-muted: #9ecbcf;
+  --loader-surface: #102d38;
+}
+
+.loader-ui[data-theme="gold"] {
+  --loader-bg: #19150c;
+  --loader-text: #fff8e7;
+  --loader-muted: #d5c4a0;
+  --loader-surface: #2b2416;
+}
+
+.loader-ui[data-theme="rose"] {
+  --loader-bg: #211019;
+  --loader-text: #fff1f8;
+  --loader-muted: #e2b2cb;
+  --loader-surface: #361b2b;
+}
