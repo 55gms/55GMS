@@ -141,16 +141,16 @@ A Flash game (a `.swf`) plays in Flint, 55GMS's own Flash player, never Ruffle o
 <body>
   <div id="flint" style="position: fixed; inset: 0"></div>
   <script type="module">
-    import { mount } from "https://cdn.jsdelivr.net/gh/55gms/assets@<flint commit>/lib/flint/1.0.0/flint.js";
+    import { mount } from "https://cdn.jsdelivr.net/gh/55gms/assets@<flint commit>/lib/flint/1.0.1/flint.js";
     mount(document.getElementById("flint"), {
       swf: "<file>.swf",
-      gameId: "<folder>",
+      gameId: "<game id>",
     });
   </script>
 </body>
 ```
 
-Copy the Flint URL, with its commit, from an existing Flash page (`static/misc/riddleschool/index.html`), so every page loads the same release. `swf` is resolved against the `<base>`; `gameId` is the cloud-saves id, which for a folder game is the folder name. Set the page's `html, body` to `margin: 0; height: 100%; background: #000`. A lone SWF with nothing else can instead go on the shared page, `flash/index.html?swf=<file>.swf`, with the SWF in assets under `misc/flash/swf/`.
+Copy the Flint URL, with its commit, from an existing Flash page (`static/misc/riddleschool/index.html`), so every page loads the same release. `swf` is resolved against the `<base>`; `gameId` is the cloud-saves id, as `gameIdFromLocation` (`utils/saveRegistry.js`) makes it from the page's path: the folder name for a top-level folder (`riddleschool`), and the nested folders joined with `-` otherwise (`papas/papas-cheeseria` is `papas-papas-cheeseria`). Set the page's `html, body` to `margin: 0; height: 100%; background: #000`. A lone SWF with nothing else can instead go on the shared page, `flash/index.html?swf=<file>.swf`, with the SWF in assets under `misc/flash/swf/`.
 
 ## 5. Unity games: the shared loading screen
 

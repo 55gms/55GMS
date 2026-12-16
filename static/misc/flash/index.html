@@ -105,7 +105,7 @@
       <div>Or Drag and Drop file here</div>
     </div>
     <script type="module">
-      import { mount } from "https://cdn.jsdelivr.net/gh/55gms/assets@c56e882ad1c9487a66aa9e65564ec126f98b2e2c/lib/flint/1.0.0/flint.js";
+      import { mount } from "https://cdn.jsdelivr.net/gh/55gms/assets@d1816784167bc31348c94ed2315a20403d580130/lib/flint/1.0.1/flint.js";
 
       const cdn = "https://cdn.jsdelivr.net/gh/55gms/assets@28f2cc395f1ef1e4b81711e0e99ceab58ce29bb1/misc/flash/swf/";
       // Where Ruffle said these movies came from, so their saves keep their keys.
@@ -120,14 +120,38 @@
       const ffd = document.getElementById("ffd");
       const upload = document.getElementById("upload");
 
+      let handle = null;
+
+      // A movie that cannot start (one that will not download, or not a
+      // SWF) gives the file picker back, as the Ruffle page did.
       function start(swf, name, gameId) {
         ffd.style.display = "none";
-        mount(container, { swf, movieUrl, gameId, links: LINKS[name] });
+        ffd.classList.remove("filehover");
+        if (handle) handle.destroy();
+        const mine = mount(container, { swf, movieUrl, gameId, links: LINKS[name] });
+        handle = mine;
+        mine.ready.catch(() => {
+          if (handle !== mine) return;
+          mine.destroy();
+          handle = null;
+          ffd.style.display = "block";
+        });
       }
 
       function startFile(file) {
         if (file) start(URL.createObjectURL(file), file.name, "");
       }
+
+      upload.onchange = () => startFile(upload.files[0]);
+      document.ondragenter = (e) => {
+        if (e.dataTransfer.types.includes("Files")) ffd.classList.add("filehover");
+      };
+      ffd.ondragover = (e) => e.preventDefault();
+      ffd.ondrop = (e) => {
+        if (!e.dataTransfer.types.includes("Files")) return;
+        e.preventDefault();
+        startFile(e.dataTransfer.files[0]);
+      };
 
       const name = new URLSearchParams(location.search).get("swf");
       if (name) {
@@ -136,16 +160,6 @@
         start(swf, name, gameId);
       } else {
         ffd.style.display = "block";
-        upload.onchange = () => startFile(upload.files[0]);
-        document.ondragenter = (e) => {
-          if (e.dataTransfer.types.includes("Files")) ffd.classList.add("filehover");
-        };
-        ffd.ondragover = (e) => e.preventDefault();
-        ffd.ondrop = (e) => {
-          if (!e.dataTransfer.types.includes("Files")) return;
-          e.preventDefault();
-          startFile(e.dataTransfer.files[0]);
-        };
       }
     </script>
   </body>

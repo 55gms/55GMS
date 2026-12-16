@@ -22,7 +22,7 @@ import { gameIdFromLocation } from "../utils/saveRegistry.js";
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const MISC = path.join(root, "static/misc");
-const VERSION = "1.0.0";
+const VERSION = "1.0.1";
 
 const [commit, flag] = process.argv.slice(2);
 if (!/^[0-9a-f]{40}$/.test(commit || "") || (flag && flag !== "--check")) {
@@ -347,14 +347,38 @@ function sharedPage() {
       const ffd = document.getElementById("ffd");
       const upload = document.getElementById("upload");
 
+      let handle = null;
+
+      // A movie that cannot start (one that will not download, or not a
+      // SWF) gives the file picker back, as the Ruffle page did.
       function start(swf, name, gameId) {
         ffd.style.display = "none";
-        mount(container, { swf, movieUrl, gameId, links: LINKS[name] });
+        ffd.classList.remove("filehover");
+        if (handle) handle.destroy();
+        const mine = mount(container, { swf, movieUrl, gameId, links: LINKS[name] });
+        handle = mine;
+        mine.ready.catch(() => {
+          if (handle !== mine) return;
+          mine.destroy();
+          handle = null;
+          ffd.style.display = "block";
+        });
       }
 
       function startFile(file) {
         if (file) start(URL.createObjectURL(file), file.name, "");
       }
+
+      upload.onchange = () => startFile(upload.files[0]);
+      document.ondragenter = (e) => {
+        if (e.dataTransfer.types.includes("Files")) ffd.classList.add("filehover");
+      };
+      ffd.ondragover = (e) => e.preventDefault();
+      ffd.ondrop = (e) => {
+        if (!e.dataTransfer.types.includes("Files")) return;
+        e.preventDefault();
+        startFile(e.dataTransfer.files[0]);
+      };
 
       const name = new URLSearchParams(location.search).get("swf");
       if (name) {
@@ -363,16 +387,6 @@ function sharedPage() {
         start(swf, name, gameId);
       } else {
         ffd.style.display = "block";
-        upload.onchange = () => startFile(upload.files[0]);
-        document.ondragenter = (e) => {
-          if (e.dataTransfer.types.includes("Files")) ffd.classList.add("filehover");
-        };
-        ffd.ondragover = (e) => e.preventDefault();
-        ffd.ondrop = (e) => {
-          if (!e.dataTransfer.types.includes("Files")) return;
-          e.preventDefault();
-          startFile(e.dataTransfer.files[0]);
-        };
       }
     </script>
   </body>
