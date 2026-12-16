@@ -69,7 +69,7 @@ function script(text) {
 })();
 
 (function applySavedTheme() {
-     const allowedThemes = new Set([
+  const allowedThemes = new Set([
     "blue",
     "legacy",
     "midnight",
