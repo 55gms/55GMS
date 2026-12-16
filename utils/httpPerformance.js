@@ -97,7 +97,16 @@ export const NO_STORE_HEADERS = {
 // Music proxy streams upstream bytes untouched (including range responses),
 // so it must not be re-encoded.
 export function shouldCompress(req, res) {
-  if (/^\/api\/music(?:[/?]|$)/i.test(req.url ?? req.path)) return false;
+  let pathname = req.url ?? req.path;
+  // Fastify decodes path characters before matching the music route.
+  if (pathname.includes("%")) {
+    try {
+      pathname = decodeURI(pathname.split("?", 1)[0]);
+    } catch {
+      return false;
+    }
+  }
+  if (/^\/api\/music(?:[/?]|$)/i.test(pathname)) return false;
   return compression.filter(req, res);
 }
 

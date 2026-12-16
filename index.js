@@ -108,6 +108,12 @@ try {
     { parseAs: "string" },
     (req, body, done) => {
       if (!body.length) return done(null, {});
+      // Preserve the previous JSON parser's object/array-only contract.
+      if (!/^\s*[{\[]/.test(body)) {
+        const error = new Error("Expected a JSON object or array");
+        error.statusCode = 400;
+        return done(error);
+      }
       parseJson(req, body, done);
     },
   );

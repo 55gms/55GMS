@@ -88,10 +88,15 @@ export default async function usersRoutes(
         error: "Cloud saves now sync per game. Reload the page to use them.",
       });
     }
-    let saveData = withoutProxyKeys(req.body);
+    const saveData = withoutProxyKeys(req.body);
     let uuid = req.headers["uuid"];
 
-    if (!saveData || !uuid) {
+    if (
+      !saveData ||
+      typeof saveData !== "object" ||
+      Array.isArray(saveData) ||
+      !uuid
+    ) {
       return res.status(400).send({ error: "Not enough arguments" });
     }
     uuid = legacySaveOwner(req, uuid);

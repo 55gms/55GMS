@@ -63,7 +63,7 @@ export function createGameAssetFallback(staticRoot) {
 
   return async (req, res) => {
     if (req.method !== "GET" && req.method !== "HEAD") return false;
-    if (!req.url.startsWith("/misc/")) return false;
+    if (!/^\/misc\//i.test(req.url)) return false;
     const file = req.url.slice("/misc/".length).split("?", 1)[0];
     if (!path.extname(file) || PAGE.test(file)) return false;
 
