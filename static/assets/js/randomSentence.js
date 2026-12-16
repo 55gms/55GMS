@@ -2,12 +2,20 @@ document.addEventListener("DOMContentLoaded", function () {
   fetch("/assets/json/quotes.json")
     .then((response) => response.json())
     .then((data) => {
+      const sub = document.getElementById("sub");
       const randomQuote = data[Math.floor(Math.random() * data.length)];
-      document.getElementById("sub").innerHTML = randomQuote;
+      sub.innerHTML = randomQuote;
 
-      document.getElementById("sub").addEventListener("click", function () {
+      sub.addEventListener("click", function () {
         const randomQuote = data[Math.floor(Math.random() * data.length)];
-        document.getElementById("sub").innerHTML = randomQuote;
+        sub.innerHTML = randomQuote;
+        sub.classList.remove("pop");
+        void sub.offsetWidth;
+        sub.classList.add("pop");
+      });
+
+      sub.addEventListener("animationend", function () {
+        sub.classList.remove("pop");
       });
     })
     .catch((error) => {
