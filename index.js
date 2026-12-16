@@ -19,6 +19,7 @@ import {
   createStaticOptions,
 } from "./utils/httpPerformance.js";
 
+import { createPublicFileSender } from "./utils/publicFiles.js";
 import { mountProxyAssets } from "./utils/proxyAssets.js";
 import { mountAds } from "./utils/ads.js";
 import { createGameAssetFallback } from "./utils/gameAssets.js";
@@ -115,12 +116,14 @@ try {
     done();
   });
 
+  const staticOptions = createStaticOptions(manifestPath);
+  const sendPublicFile = createPublicFileSender(staticOptions.setHeaders);
   app.register(fastifyStatic, {
     root: staticRoot,
     dotfiles: "ignore",
     extensions: ["html"],
     redirect: true,
-    ...createStaticOptions(manifestPath),
+    ...staticOptions,
   });
   // Both trees are entirely public. Give sendFile a fixed root for each
   // so serving a single file doesn't enumerate every game or asset in
@@ -131,6 +134,7 @@ try {
       // The router strips a trailing slash, but directory indexes need it.
       const directory = req.url.split("?", 1)[0].endsWith("/");
       const file = req.params["*"] + (directory ? "/" : "");
+      if (tree === "assets") return sendPublicFile(req, res, file, root);
       return res.sendFile(file, root);
     });
   }
@@ -714,10 +718,12 @@ try {
   app.get("/!", (req, res) => res.redirect("/b"));
 
   for (const { path, file } of routes) {
-    app.get(path, (req, res) => res.sendFile(file));
+    app.get(path, (req, res) => sendPublicFile(req, res, file, staticRoot));
   }
 
-  app.get("/chat/:chatId", (req, res) => res.sendFile("chat.html"));
+  app.get("/chat/:chatId", (req, res) =>
+    sendPublicFile(req, res, "chat.html", staticRoot),
+  );
   app.get("/misc/krillion/party/:code(^[A-Za-z]{4}$)", (req, res) =>
     res.sendFile("misc/krillion/party/room.html"),
   );
