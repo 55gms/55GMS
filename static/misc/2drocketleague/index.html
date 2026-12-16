@@ -48,6 +48,7 @@
             margin: 0px;
             padding: 0px;
             border: 0px;
+            outline: none;
             display: block;
             /* Fit the 1024x384 (8:3) game inside the frame without distorting it */
             width: min(100vw, calc(100vh * 8 / 3));
@@ -99,7 +100,7 @@
 <body>
     <div class="gm4html5_div_class" id="gm4html5_div_id">
         <!-- Create the canvas element the game draws to -->
-        <canvas id="canvas" width="1024" height="384">
+        <canvas id="canvas" width="1024" height="384" tabindex="0">
             <p>Your browser doesn't support HTML5 canvas.</p>
         </canvas>
     </div>
@@ -144,10 +145,19 @@
             }, wait);
           }, true);
         }
+        function focusGame() {
+          try {
+            window.focus();
+            var c = document.getElementById("canvas");
+            if (c && c.focus) c.focus({ preventScroll: true });
+          } catch (err) {}
+        }
         window.addEventListener("pointerdown", function (e) {
+          focusGame();
           if (e.isTrusted && (e.button === undefined || e.button === 0)) bumpHold();
         }, true);
         window.addEventListener("mousedown", function (e) {
+          focusGame();
           if (e.isTrusted && e.button === 0) bumpHold();
         }, true);
         holdRelease("pointerup", typeof PointerEvent === "function" ? PointerEvent : MouseEvent);
