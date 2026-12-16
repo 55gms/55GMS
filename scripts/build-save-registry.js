@@ -176,7 +176,7 @@ const RENAMED = [
     ],
     unityFolder: true,
   },
-  // Every Flash game runs in one Ruffle page, whose SharedObjects are
+  // Every flash-* game runs in one Flint page, whose SharedObjects are
   // localStorage keys named by the SWF; sequels reuse names.
   { games: ["flash-*"] },
 ];

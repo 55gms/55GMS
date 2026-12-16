@@ -156,7 +156,7 @@ old ones until a play page launches it.
 | `startup-time` and the `/sandbox` database (Defold)                                           | dino-bros, drive-mad, gobble, longcat, monster-match, monster-track, recoil, roller, roper, snake-pivot, stacktris                                                                                         |
 | `localforage` (Construct 2 LocalStorage plugin) and `_C2SaveStates` (Construct 2 System save) | asmallworldcup, big-tower-tiny-square, eggy-car, idle-cowshed, knifehit, ovo, ovo3, paper-plane, stickman-boost                                                                                            |
 | `_C2SaveStates`; mrbullet's WebStorage keys are plain localStorage                            | bad-time-simulator, choppyorc, mrbullet, penalty-shooters-2, thereisnogame                                                                                                                                 |
-| One Ruffle page for every Flash game; its SharedObjects are localStorage keys the SWF names   | every `flash-*` game                                                                                                                                                                                       |
+| One Flint page for every Flash game; its SharedObjects are localStorage keys the SWF names    | every `flash-*` game                                                                                                                                                                                       |
 
 Shared names left as they are, as they hold no progress: storage checks that
 are removed at once (`test`, `testingLocalStorage`, `__missing`, `laya`,

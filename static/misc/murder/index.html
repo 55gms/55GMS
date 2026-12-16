@@ -1,28 +1,36 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <script src="/assets/js/save-agent.js?v=4"></script>
-  <script
-    src="https://cdn.jsdelivr.net/gh/55gms/gms-ads@b995962daa60e71ea2ab3bdaf6e10f8c6853a7fe/embed/dist/sdk.min.js"
-    integrity="sha384-TshTwF2bDJgpoZFNenR6Wn1Ldh7BMyNG42LqxG2OTTuBEUk0+Nabn9pIPCWz5AIT"
-    crossorigin="anonymous"
-    data-game-id="murder"
-    data-compat=""
-  ></script>
-<meta charset="UTF-8">
-<base href="https://cdn.jsdelivr.net/gh/55gms/assets@e6dafba78d77deea9bf03d88e4d94efec394ef58/misc/murder/">
-
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>learn-to-fly-3</title>
-<style>
-    ruffle-embed {
-      min-height: 98vh;
-      width: 100%;
-    }
-  </style>
-<script src="lib/ruffle/ruffle.js"></script>
-</head>
-<body>
-<embed src="murder.swf"></embed>
-</body>
+<!doctype html>
+<html>
+  <head>
+    <script src="/assets/js/save-agent.js?v=4"></script>
+    <script
+      src="https://cdn.jsdelivr.net/gh/55gms/gms-ads@b995962daa60e71ea2ab3bdaf6e10f8c6853a7fe/embed/dist/sdk.min.js"
+      integrity="sha384-TshTwF2bDJgpoZFNenR6Wn1Ldh7BMyNG42LqxG2OTTuBEUk0+Nabn9pIPCWz5AIT"
+      crossorigin="anonymous"
+      data-game-id="murder"
+      data-compat=""
+    ></script>
+    <meta charset="UTF-8">
+    <base href="https://cdn.jsdelivr.net/gh/55gms/assets@e6dafba78d77deea9bf03d88e4d94efec394ef58/misc/murder/">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>learn-to-fly-3</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        background: #000;
+        overflow: hidden;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="flint" style="position: fixed; inset: 0"></div>
+    <script type="module">
+      import { mount } from "https://cdn.jsdelivr.net/gh/55gms/assets@c56e882ad1c9487a66aa9e65564ec126f98b2e2c/lib/flint/1.0.0/flint.js";
+      mount(document.getElementById("flint"), {
+        swf: "murder.swf",
+        gameId: "murder",
+      });
+    </script>
+  </body>
 </html>
