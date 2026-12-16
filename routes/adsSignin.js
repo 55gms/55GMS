@@ -35,7 +35,9 @@ function parseCallbacks(value = process.env.ADS_ADVERTISER_CALLBACKS) {
       url = null;
     }
     if (!url || (url.protocol !== "https:" && url.protocol !== "http:")) {
-      console.warn(`[ads-signin] ignoring callback that is not an http(s) URL: ${callback}`);
+      console.warn(
+        `[ads-signin] ignoring callback that is not an http(s) URL: ${callback}`,
+      );
       continue;
     }
     callbacks.add(callback);
@@ -77,7 +79,14 @@ function createConfirmToken(uuid, state, callback, secret, now = Date.now()) {
   return `${expMinute}.${confirmSignature(uuid, state, callback, expMinute, secret)}`;
 }
 
-function verifyConfirmToken(token, uuid, state, callback, secret, now = Date.now()) {
+function verifyConfirmToken(
+  token,
+  uuid,
+  state,
+  callback,
+  secret,
+  now = Date.now(),
+) {
   if (typeof token !== "string" || token.length > 128) return false;
   const match = /^(\d{1,12})\.([A-Za-z0-9_-]{43})$/.exec(token);
   if (!match) return false;
@@ -113,10 +122,7 @@ function setPageHeaders(res, nonce) {
 }
 
 function page(res, status, nonce, title, body) {
-  res
-    .status(status)
-    .type("html")
-    .send(`<!DOCTYPE html>
+  res.status(status).type("html").send(`<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8" />
@@ -189,7 +195,11 @@ export function createAdsSigninRouter({ accounts = defaultAccounts } = {}) {
       return null;
     }
     if (typeof state !== "string" || !STATE_PATTERN.test(state)) {
-      errorPage(res, 400, "This sign-in link is broken. Start again from 55GMS Ads.");
+      errorPage(
+        res,
+        400,
+        "This sign-in link is broken. Start again from 55GMS Ads.",
+      );
       return null;
     }
     return { state, callback };

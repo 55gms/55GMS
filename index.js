@@ -236,9 +236,7 @@ try {
     // here, ahead of the /api feature switches and the static pages.
     if (process.env.ADS_SIGNIN_PRIVATE_KEY) {
       if (process.env.ADMIN_TOKEN_SECRET) {
-        const { createAdsSigninRouter } = await import(
-          "./routes/adsSignin.js"
-        );
+        const { createAdsSigninRouter } = await import("./routes/adsSignin.js");
         app.use(createAdsSigninRouter());
       } else {
         console.warn(
