@@ -22,7 +22,7 @@ import { gameIdFromLocation } from "../utils/saveRegistry.js";
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const MISC = path.join(root, "static/misc");
-const VERSION = "1.0.1";
+const VERSION = "1.0.2";
 
 const [commit, flag] = process.argv.slice(2);
 if (!/^[0-9a-f]{40}$/.test(commit || "") || (flag && flag !== "--check")) {
