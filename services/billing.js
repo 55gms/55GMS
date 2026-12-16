@@ -254,6 +254,10 @@ export async function handleWebhook(rawBody, signature) {
     throw new BillingSignatureError(error.message);
   }
 
+  // 55GMS Ads (gms-ads) shares this Stripe account and handles its own
+  // events; every object it creates carries metadata.app = "gms-ads".
+  if (event.data.object?.metadata?.app === "gms-ads") return;
+
   // 1v1.lol coin payments, refunds and disputes (services/onev1Coins.js).
   if (process.env.MP_SHARED_SECRET) {
     const { handleCoinEvent } = await import("./onev1Coins.js");
