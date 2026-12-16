@@ -20,12 +20,35 @@
     data-fetch="mk48.io *.mk48.io"
     data-origin="https://mk48.io"
     data-root="https://mk48.io"
-    data-local="/data/ /translation/"
+    data-local="/data/ /translation/en/"
     data-disable="WebTransport"
     data-block="*.adinplay.com *.vntsm.com *.venatusmedia.com *.inmobi.com *.affec.tv *.googlesyndication.com *.doubleclick.net"
   ></script>
   <base href="https://cdn.jsdelivr.net/gh/55gms/assets@a6189fcbc3f79635cd33b76383ed51f634c800f8/misc/mk48/" />
   <script>
+    // Relative URLs passed to history.pushState/replaceState resolve against
+    // <base href> (jsDelivr), throwing a cross-origin SecurityError when the
+    // game switches routes (e.g. "Play with friends" or locale paths).
+    (function () {
+      function resolveSameOriginUrl(url) {
+        if (url === undefined || url === null || url === "") return url;
+        try {
+          const base = location.origin + "/";
+          const resolved = new URL(String(url), location.href.startsWith(base) ? location.href : base);
+          return resolved.origin === location.origin ? resolved.href : url;
+        } catch {
+          return url;
+        }
+      }
+      const origPush = history.pushState.bind(history);
+      const origReplace = history.replaceState.bind(history);
+      history.pushState = function (state, title, url) {
+        return origPush(state, title, resolveSameOriginUrl(url));
+      };
+      history.replaceState = function (state, title, url) {
+        return origReplace(state, title, resolveSameOriginUrl(url));
+      };
+    })();
     // The game reads its arena from the page's path; at /misc/mk48/ it would
     // join a private arena named "misc" instead of the public one.
     history.replaceState(history.state, "", location.origin + "/" + location.search);
