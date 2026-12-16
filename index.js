@@ -122,6 +122,18 @@ try {
     redirect: true,
     ...createStaticOptions(manifestPath),
   });
+  // Both trees are entirely public. Give sendFile a fixed root for each
+  // so serving a single file doesn't enumerate every game or asset in
+  // its parent directories. More specific routes still take precedence.
+  for (const tree of ["assets", "misc"]) {
+    const root = path.join(staticRoot, tree);
+    app.get(`/${tree}/*`, (req, res) => {
+      // The router strips a trailing slash, but directory indexes need it.
+      const directory = req.url.split("?", 1)[0].endsWith("/");
+      const file = req.params["*"] + (directory ? "/" : "");
+      return res.sendFile(file, root);
+    });
+  }
   mountProxyAssets(app);
   mountAds(app, { accounts: features.accounts });
 
