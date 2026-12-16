@@ -106,7 +106,59 @@
 
     <!-- Run the game code -->
     <script type="text/javascript" src="html5game/RocketLeague2D.js"></script>
-    <script>window.onload = GameMaker_Init;</script>
+    <script>
+      (function () {
+        // GameMaker:Studio clears the pressed flag immediately in pointerup
+        // and window.onmouseup, so fast clicks and tap-to-click within one
+        // game step (30-60 fps) never register on "Play!". Hold trusted
+        // release events for 65ms after press so at least one step reads it.
+        var holdUntil = 0;
+        function bumpHold() {
+          holdUntil = performance.now() + 65;
+        }
+        function holdRelease(type, EventCtor) {
+          window.addEventListener(type, function (e) {
+            if (!e.isTrusted) return;
+            if (e.button !== undefined && e.button !== 0) return;
+            var wait = holdUntil - performance.now();
+            if (wait <= 0) return;
+            e.stopImmediatePropagation();
+            var target = e.target || document.getElementById("canvas") || window;
+            var init = {
+              bubbles: true,
+              cancelable: true,
+              clientX: e.clientX,
+              clientY: e.clientY,
+              screenX: e.screenX,
+              screenY: e.screenY,
+              button: e.button || 0,
+              buttons: 0
+            };
+            if (EventCtor === PointerEvent) {
+              init.pointerId = e.pointerId;
+              init.pointerType = e.pointerType;
+              init.isPrimary = e.isPrimary;
+            }
+            setTimeout(function () {
+              target.dispatchEvent(new EventCtor(type, init));
+            }, wait);
+          }, true);
+        }
+        window.addEventListener("pointerdown", function (e) {
+          if (e.isTrusted && (e.button === undefined || e.button === 0)) bumpHold();
+        }, true);
+        window.addEventListener("mousedown", function (e) {
+          if (e.isTrusted && e.button === 0) bumpHold();
+        }, true);
+        holdRelease("pointerup", typeof PointerEvent === "function" ? PointerEvent : MouseEvent);
+        holdRelease("mouseup", MouseEvent);
+      })();
+      if (document.readyState === "complete") {
+        GameMaker_Init();
+      } else {
+        window.addEventListener("load", GameMaker_Init);
+      }
+    </script>
 </body>
 
 </html>
