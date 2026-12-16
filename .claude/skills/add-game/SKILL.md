@@ -141,7 +141,7 @@ A Flash game (a `.swf`) plays in Flint, 55GMS's own Flash player, never Ruffle o
 <body>
   <div id="flint" style="position: fixed; inset: 0"></div>
   <script type="module">
-    import { mount } from "https://cdn.jsdelivr.net/gh/55gms/assets@<flint commit>/lib/flint/1.0.1/flint.js";
+    import { mount } from "https://cdn.jsdelivr.net/gh/55gms/assets@<flint commit>/lib/flint/1.0.2/flint.js";
     mount(document.getElementById("flint"), {
       swf: "<file>.swf",
       gameId: "<game id>",
