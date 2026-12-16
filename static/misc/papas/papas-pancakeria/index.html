@@ -1,30 +1,34 @@
 <!doctype html>
 <html>
-
-<head>
-  <script src="/assets/js/save-agent.js?v=4"></script>
-  <script
-    src="https://cdn.jsdelivr.net/gh/55gms/gms-ads@b995962daa60e71ea2ab3bdaf6e10f8c6853a7fe/embed/dist/sdk.min.js"
-    integrity="sha384-TshTwF2bDJgpoZFNenR6Wn1Ldh7BMyNG42LqxG2OTTuBEUk0+Nabn9pIPCWz5AIT"
-    crossorigin="anonymous"
-    data-game-id="papas-papas-pancakeria"
-    data-compat="poki"
-  ></script>
+  <head>
+    <script src="/assets/js/save-agent.js?v=4"></script>
+    <script
+      src="https://cdn.jsdelivr.net/gh/55gms/gms-ads@b995962daa60e71ea2ab3bdaf6e10f8c6853a7fe/embed/dist/sdk.min.js"
+      integrity="sha384-TshTwF2bDJgpoZFNenR6Wn1Ldh7BMyNG42LqxG2OTTuBEUk0+Nabn9pIPCWz5AIT"
+      crossorigin="anonymous"
+      data-game-id="papas-papas-pancakeria"
+      data-compat="poki"
+    ></script>
     <title>Google</title>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/55gms/assets@28f2cc395f1ef1e4b81711e0e99ceab58ce29bb1/misc/flash/waflash/waflash-style.css" type="text/css">
-    <script>
-        var gameConfig = { swfUrl: "https://cdn.jsdelivr.net/gh/55gms/assets@4bcefd9ea69f3b41c0225747f3ef5394ef5439b4/misc/papas/papas-pancakeria/papas-pancakeria.swf" };
-    </script>
     <script src="/assets/js/script.js?v=28"></script>
-</head>
-
-<body>
-    <div id="waflashContainer"> <canvas class="waflashCanvas" id="canvas" tabindex="1"></canvas>
-        <div id="waflashStatus" style="display: none;">Playing...</div>
-        <script> var ua = navigator.userAgent.toLowerCase(); if ((navigator.appName == 'Netscape' && ua.indexOf('trident') != -1) || (ua.indexOf("msie") != -1)) { var waf = document.getElementById('waflashStatus'); waf.style.display = 'block'; waf.innerText = '??? ?????(IE) ??? ??? ???? ???? !\n??, ???? ?? ????? ??????.'; gtag('event', 'connect_from_ie', { 'event_category': 'error', 'event_label': ua }); }; </script>
-        <script type="module"
-            crossorigin="anonymous"> let is_mobile = /Mobi/i.test(window.navigator.userAgent); if (is_mobile) { function scrollToSubject() { try { window.scrollTo({ top: 100, left: 0, behavior: 'smooth' }); } catch (e) { } } scrollToSubject(); window.addEventListener("orientationchange", function () { setTimeout(scrollToSubject, 100); }); } else { document.getElementById('canvas').focus(); } document.getElementById('canvas').addEventListener("keydown", function (ev) { ev.preventDefault(); ev.stopPropagation(); }); document.getElementById('canvas').addEventListener("click", function () { document.getElementById('canvas').focus(); }); document.addEventListener("mousedown", (function () { const canvasElement = document.getElementById('canvas'); let focused = false; return function (ev) { if (ev.target == canvasElement) { if (!focused) { canvasElement.focus(); focused = true; } } else { if (focused) { focused = false; } } return true; } })()); import { createWaflash } from 'https://cdn.jsdelivr.net/gh/55gms/assets@28f2cc395f1ef1e4b81711e0e99ceab58ce29bb1/misc/flash/waflash/waflash-player.min.js'; createWaflash(gameConfig.swfUrl, window.wafOptions || {}); </script>
-    </div>
-</body>
-
+    <style>
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        background: #000;
+        overflow: hidden;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="flint" style="position: fixed; inset: 0"></div>
+    <script type="module">
+      import { mount } from "https://cdn.jsdelivr.net/gh/55gms/assets@d1816784167bc31348c94ed2315a20403d580130/lib/flint/1.0.1/flint.js";
+      mount(document.getElementById("flint"), {
+        swf: "https://cdn.jsdelivr.net/gh/55gms/assets@4bcefd9ea69f3b41c0225747f3ef5394ef5439b4/misc/papas/papas-pancakeria/papas-pancakeria.swf",
+        gameId: "papas-papas-pancakeria",
+      });
+    </script>
+  </body>
 </html>

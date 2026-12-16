@@ -133,6 +133,25 @@ Append one object to `static/assets/json/load/g.json`, matching the file's exist
 
 `preview` only when `poki-preview.js` saved a clip. No `url` field. An entry with `author` and no `url` is routed through the generic launcher, which derives the folder from the image path. Use the game's public name without decoration (`Slime Dunk`, not `Slime Dunk!` or `Unity WebGL Player | Slime Dunk`). Do not reorder or reformat the rest of the file; the frontend sorts at runtime.
 
+### Flash games
+
+A Flash game (a `.swf`) plays in Flint, 55GMS's own Flash player, never Ruffle or WAFlash. Put the SWF in the game's folder in assets like any other file, and make the page's body one Flint mount; keep the `<base>` and the head tags as for any page:
+
+```html
+<body>
+  <div id="flint" style="position: fixed; inset: 0"></div>
+  <script type="module">
+    import { mount } from "https://cdn.jsdelivr.net/gh/55gms/assets@<flint commit>/lib/flint/1.0.1/flint.js";
+    mount(document.getElementById("flint"), {
+      swf: "<file>.swf",
+      gameId: "<game id>",
+    });
+  </script>
+</body>
+```
+
+Copy the Flint URL, with its commit, from an existing Flash page (`static/misc/riddleschool/index.html`), so every page loads the same release. `swf` is resolved against the `<base>`; `gameId` is the cloud-saves id, as `gameIdFromLocation` (`utils/saveRegistry.js`) makes it from the page's path: the folder name for a top-level folder (`riddleschool`), and the nested folders joined with `-` otherwise (`papas/papas-cheeseria` is `papas-papas-cheeseria`). Set the page's `html, body` to `margin: 0; height: 100%; background: #000`. A lone SWF with nothing else can instead go on the shared page, `flash/index.html?swf=<file>.swf`, with the SWF in assets under `misc/flash/swf/`.
+
 ## 5. Unity games: the shared loading screen
 
 Skip this for anything that is not Unity (Construct, Godot, PlayCanvas, plain HTML5); the loader only understands Unity.

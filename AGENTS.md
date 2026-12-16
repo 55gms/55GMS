@@ -96,6 +96,8 @@ jsDelivr serves the [55gms/assets](https://github.com/55gms/assets) repo. This r
 
 Load `/assets/js/cdn-compat.js` before the `<base>` when a game starts Workers or draws images into WebGL or a canvas: it starts cross-origin Workers through a same-origin blob and requests CDN images and media with CORS so they do not taint the canvas.
 
+Flash games play in Flint, 55GMS's own Flash player, not Ruffle or WAFlash: a Flash page loads `flint.js` from `https://cdn.jsdelivr.net/gh/55gms/assets@<commit>/lib/flint/<version>/` and calls `mount(<div>, { swf, gameId })`. Copy the import from an existing Flash page such as `static/misc/riddleschool/index.html`.
+
 Before relying on jsDelivr, verify the actual game assets work there. jsDelivr/GitHub has practical file-size limits; individual files around 25 MB or larger may fail, be blocked, or behave inconsistently. Check large assets with `curl -I` or range requests before assuming they will load.
 
 If a required game asset is too large for jsDelivr, split it into chunk files in the same game folder, for example:

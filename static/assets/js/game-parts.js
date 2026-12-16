@@ -79,9 +79,10 @@ window.GameParts = (() => {
       let promise;
       const whole = () =>
         (promise ??= join(parts, type, lazy).catch((error) => {
-          // A lazy file is asked for again when the game retries.
-          if (lazy) promise = undefined;
-          else window.GameLoader?.fail(error);
+          // Downloaded again when the game (or its player's Try again) asks
+          // for the file once more.
+          promise = undefined;
+          if (!lazy) window.GameLoader?.fail(error);
           throw error;
         }));
       if (!lazy) whole().catch(() => {});
