@@ -348,28 +348,47 @@ function sharedPage() {
       const upload = document.getElementById("upload");
 
       let handle = null;
+      let fileUrl = null; // the blob: URL of an opened file, while it plays
 
-      // A movie that cannot start (one that will not download, or not a
-      // SWF) gives the file picker back, as the Ruffle page did.
+      function stop() {
+        if (handle) handle.destroy();
+        handle = null;
+        if (fileUrl) URL.revokeObjectURL(fileUrl);
+        fileUrl = null;
+      }
+
+      // A movie that cannot start (a bad address, one that will not download,
+      // or not a SWF) gives the file picker back, as the Ruffle page did.
       function start(swf, name, gameId) {
         ffd.style.display = "none";
         ffd.classList.remove("filehover");
-        if (handle) handle.destroy();
-        const mine = mount(container, { swf, movieUrl, gameId, links: LINKS[name] });
-        handle = mine;
-        mine.ready.catch(() => {
-          if (handle !== mine) return;
-          mine.destroy();
-          handle = null;
+        try {
+          const mine = mount(container, { swf, movieUrl, gameId, links: LINKS[name] });
+          handle = mine;
+          mine.ready.catch(() => {
+            if (handle !== mine) return;
+            stop();
+            ffd.style.display = "block";
+          });
+        } catch {
+          stop();
           ffd.style.display = "block";
-        });
+        }
       }
 
       function startFile(file) {
-        if (file) start(URL.createObjectURL(file), file.name, "");
+        if (!file) return;
+        stop();
+        fileUrl = URL.createObjectURL(file);
+        start(fileUrl, file.name, "");
       }
 
-      upload.onchange = () => startFile(upload.files[0]);
+      upload.onchange = () => {
+        const file = upload.files[0];
+        // Cleared, so choosing the same file again after a failure starts it.
+        upload.value = "";
+        startFile(file);
+      };
       document.ondragenter = (e) => {
         if (e.dataTransfer.types.includes("Files")) ffd.classList.add("filehover");
       };
