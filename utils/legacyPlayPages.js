@@ -8,9 +8,9 @@ const TARGETS = JSON.parse(
 );
 
 export function mountLegacyPlayRedirects(app) {
-  app.get(/^\/misc\/play\/([^/]+?)(?:\.html)?$/i, (req, res, next) => {
-    const name = req.params[0].toLowerCase();
-    if (!Object.hasOwn(TARGETS, name)) return next();
-    res.redirect(301, TARGETS[name]);
+  app.get("/misc/play/:name", (req, res) => {
+    const name = req.params.name.toLowerCase().replace(/\.html$/, "");
+    if (Object.hasOwn(TARGETS, name)) return res.redirect(TARGETS[name], 301);
+    return res.sendFile("misc/play/" + req.params.name);
   });
 }

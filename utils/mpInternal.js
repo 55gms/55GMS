@@ -16,6 +16,6 @@ export function requireMultiplayerServer(req, res, next) {
     !req.headers["x-forwarded-for"] &&
     given.length === secret.length &&
     timingSafeEqual(Buffer.from(given), Buffer.from(secret));
-  if (!ok) return res.status(403).json({ error: "forbidden" });
+  if (!ok) return res.status(403).send({ error: "forbidden" });
   next();
 }

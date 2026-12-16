@@ -1,4 +1,3 @@
-import express from "express";
 import {
   createScopedToken,
   readSession,
@@ -17,16 +16,14 @@ import * as digdig from "../services/digdig.js";
 export const GAME_TOKEN_SCOPE = "digdig";
 const GAME_TOKEN_TTL_MS = 12 * 60 * 60 * 1000;
 
-export function createDigdigRouter() {
-  const router = express.Router();
-
+export default async function digdigRoutes(router) {
   router.post("/digdig/token", async (req, res) => {
     const session = readSession(req);
-    if (!session?.uuid) return res.status(401).json({ error: "sign_in" });
+    if (!session?.uuid) return res.status(401).send({ error: "sign_in" });
     try {
       const account = await digdig.accountOf(String(session.uuid));
-      if (!account) return res.status(409).json({ error: "handle_pending" });
-      res.json({
+      if (!account) return res.status(409).send({ error: "handle_pending" });
+      res.send({
         token: createScopedToken(
           account.uuid,
           GAME_TOKEN_SCOPE,
@@ -38,77 +35,78 @@ export function createDigdigRouter() {
       });
     } catch (error) {
       console.error("[digdig] token failed:", error);
-      res.status(503).json({ error: "unavailable" });
+      res.status(503).send({ error: "unavailable" });
     }
   });
 
-  const internal = express.Router();
-  internal.use(requireMultiplayerServer);
-  const handle = (run) => async (req, res) => {
-    try {
-      res.json(await run(req.body || {}));
-    } catch (error) {
-      if (error instanceof digdig.DigdigError) {
-        return res.status(error.status).json({ error: error.message });
-      }
-      console.error(`[digdig] ${req.path} failed:`, error);
-      res.status(500).json({ error: "Server error" });
-    }
-  };
+  router.register(
+    async function internalRoutes(internal) {
+      internal.addHook("preHandler", requireMultiplayerServer);
+      const handle = (run) => async (req, res) => {
+        try {
+          res.send(await run(req.body || {}));
+        } catch (error) {
+          if (error instanceof digdig.DigdigError) {
+            return res.status(error.status).send({ error: error.message });
+          }
+          console.error(`[digdig] ${req.routeOptions.url} failed:`, error);
+          res.status(500).send({ error: "Server error" });
+        }
+      };
 
-  internal.post(
-    "/verify",
-    handle(async (body) => {
-      const uuid = verifyScopedToken(
-        String(body.token || ""),
-        GAME_TOKEN_SCOPE,
+      internal.post(
+        "/verify",
+        handle(async (body) => {
+          const uuid = verifyScopedToken(
+            String(body.token || ""),
+            GAME_TOKEN_SCOPE,
+          );
+          const account = uuid ? await digdig.accountOf(uuid) : null;
+          if (!account) throw new digdig.DigdigError("unknown_token", 404);
+          return account;
+        }),
       );
-      const account = uuid ? await digdig.accountOf(uuid) : null;
-      if (!account) throw new digdig.DigdigError("unknown_token", 404);
-      return account;
-    }),
-  );
-  internal.post(
-    "/buy",
-    handle(async (body) => {
-      const account = await digdig.buySkin(
-        String(body.uuid || ""),
-        String(body.item || ""),
+      internal.post(
+        "/buy",
+        handle(async (body) => {
+          const account = await digdig.buySkin(
+            String(body.uuid || ""),
+            String(body.item || ""),
+          );
+          if (!account) throw new digdig.DigdigError("unknown account", 404);
+          return account;
+        }),
       );
-      if (!account) throw new digdig.DigdigError("unknown account", 404);
-      return account;
-    }),
+      internal.post(
+        "/gold",
+        handle(async (body) => ({
+          gold: await digdig.grantGold(
+            String(body.uuid || ""),
+            body.amount,
+            String(body.source || ""),
+          ),
+        })),
+      );
+      internal.post(
+        "/achievement",
+        handle(async (body) =>
+          digdig.unlockAchievement(
+            String(body.uuid || ""),
+            String(body.achievement || ""),
+          ),
+        ),
+      );
+      internal.post(
+        "/stats",
+        handle(async (body) => ({
+          stats: await digdig.addStats(
+            String(body.uuid || ""),
+            body.stats,
+            String(body.source || ""),
+          ),
+        })),
+      );
+    },
+    { prefix: "/digdig/internal" },
   );
-  internal.post(
-    "/gold",
-    handle(async (body) => ({
-      gold: await digdig.grantGold(
-        String(body.uuid || ""),
-        body.amount,
-        String(body.source || ""),
-      ),
-    })),
-  );
-  internal.post(
-    "/achievement",
-    handle(async (body) =>
-      digdig.unlockAchievement(
-        String(body.uuid || ""),
-        String(body.achievement || ""),
-      ),
-    ),
-  );
-  internal.post(
-    "/stats",
-    handle(async (body) => ({
-      stats: await digdig.addStats(
-        String(body.uuid || ""),
-        body.stats,
-        String(body.source || ""),
-      ),
-    })),
-  );
-  router.use("/digdig/internal", internal);
-
-  return router;
 }

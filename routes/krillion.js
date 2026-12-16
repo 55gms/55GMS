@@ -1,4 +1,4 @@
-import express from "express";
+import accepts from "accepts";
 import zlib from "node:zlib";
 import { rateLimit } from "../utils/rateLimit.js";
 import {
@@ -36,9 +36,7 @@ export function enableKrillionParty(service) {
   party = service;
 }
 
-export function createKrillionRouter() {
-  const router = express.Router();
-
+export default async function krillionRoutes(router) {
   const submitLimit = rateLimit({
     windowMs: 60_000,
     max: 90,
@@ -52,48 +50,47 @@ export function createKrillionRouter() {
   });
 
   // A day that cannot be loaded at all (first boot with krillion.io down).
-  const withDay = async (req, res, next) => {
+  const withDay = async (req, res) => {
     try {
       req.krillionDay = await getDay();
-      next();
     } catch {
-      res.status(503).json({ error: "Today's prompts are not available yet" });
+      res.status(503).send({ error: "Today's prompts are not available yet" });
     }
   };
 
-  router.get("/today", withDay, (req, res) => {
-    res.set("Cache-Control", "public, max-age=30");
-    res.type("json").send(req.krillionDay.todayText);
+  router.get("/today", { preHandler: withDay }, (req, res) => {
+    res.header("Cache-Control", "public, max-age=30");
+    res.type("application/json").send(req.krillionDay.todayText);
   });
 
-  router.get("/reveal", withDay, async (req, res) => {
+  router.get("/reveal", { preHandler: withDay }, async (req, res) => {
     const date =
       req.query.date === undefined ? req.krillionDay.date : req.query.date;
-    if (!isDate(date)) return res.status(400).json({ error: "Bad date" });
+    if (!isDate(date)) return res.status(400).send({ error: "Bad date" });
     try {
       const gz = await getReveal(date);
-      if (!gz) return res.status(404).json({ error: "That day is not cached" });
+      if (!gz) return res.status(404).send({ error: "That day is not cached" });
       // Today's answers grow while the day lasts.
       const maxAge = date === req.krillionDay.date ? 60 : 600;
-      res.set({
+      res.headers({
         "Cache-Control": `public, max-age=${maxAge}`,
         Vary: "Accept-Encoding",
       });
-      res.type("json");
-      if (req.acceptsEncodings("gzip")) {
-        res.set("Content-Encoding", "gzip");
+      res.type("application/json");
+      if (accepts(req.raw).encodings("gzip")) {
+        res.header("Content-Encoding", "gzip");
         return res.send(gz);
       }
       res.send(zlib.gunzipSync(gz));
     } catch {
-      res.status(500).json({ error: "Could not read that day" });
+      res.status(500).send({ error: "Could not read that day" });
     }
   });
 
   // Scores what the player typed against the day's answer table. There is no
   // leaderboard here, so no receipt comes back.
   // A game started before the reset is scored against its own day.
-  router.post("/submit", submitLimit, async (req, res) => {
+  router.post("/submit", { preHandler: submitLimit }, async (req, res) => {
     const { date, promptId, answer } = req.body ?? {};
     let day;
     try {
@@ -101,20 +98,20 @@ export function createKrillionRouter() {
     } catch {
       return res
         .status(503)
-        .json({ error: "Today's prompts are not available yet" });
+        .send({ error: "Today's prompts are not available yet" });
     }
     if (!day) {
-      return res.status(409).json({ error: "That day is over" });
+      return res.status(409).send({ error: "That day is over" });
     }
     if (typeof promptId !== "string" || !day.prompts.has(promptId)) {
-      return res.status(400).json({ error: "Unknown prompt" });
+      return res.status(400).send({ error: "Unknown prompt" });
     }
     if (typeof answer !== "string" || answer.length > MAX_ANSWER_LENGTH) {
-      return res.json({ accepted: false });
+      return res.send({ accepted: false });
     }
     const found = findAnswer(day, promptId, answer);
-    if (!found) return res.json({ accepted: false });
-    res.json({
+    if (!found) return res.send({ accepted: false });
+    res.send({
       accepted: true,
       tier: found.tier,
       score: found.score,
@@ -127,7 +124,7 @@ export function createKrillionRouter() {
   // Never an announcement. Every Krillion page asks, so the answer must not
   // wait on (or fail with) the daily fetch; it holds for an hour.
   router.get("/announcements/current", (req, res) => {
-    res.json({
+    res.send({
       announcement: null,
       expiresAt: new Date(Date.now() + 60 * 60 * 1000).toISOString(),
     });
@@ -141,22 +138,26 @@ export function createKrillionRouter() {
 
   // A finished day: counted among today's scores (services/krillionScores.js)
   // for the results screen's percentile and distribution chart.
-  router.post("/today/complete", completeLimit, withDay, async (req, res) => {
-    const { date, playerId, score } = req.body ?? {};
-    if (date !== req.krillionDay.date || !Number.isFinite(score)) {
-      return res.json({ ok: true });
-    }
-    try {
-      const { betterThan, dist } = await recordScore(
-        date,
-        String(playerId ?? ""),
-        score,
-      );
-      res.json({ ok: true, betterThan, dist });
-    } catch {
-      res.json({ ok: true });
-    }
-  });
+  router.post(
+    "/today/complete",
+    { preHandler: [completeLimit, withDay] },
+    async (req, res) => {
+      const { date, playerId, score } = req.body ?? {};
+      if (date !== req.krillionDay.date || !Number.isFinite(score)) {
+        return res.send({ ok: true });
+      }
+      try {
+        const { betterThan, dist } = await recordScore(
+          date,
+          String(playerId ?? ""),
+          score,
+        );
+        res.send({ ok: true, betterThan, dist });
+      } catch {
+        res.send({ ok: true });
+      }
+    },
+  );
 
   // How many players gave each answer, as of the day's last fetch. A 403
   // tells the page to stop asking (a 404 would be retried every 45 seconds).
@@ -165,34 +166,33 @@ export function createKrillionRouter() {
     if (!text) {
       return res
         .status(403)
-        .json({ error: "Popularity is not available for this day" });
+        .send({ error: "Popularity is not available for this day" });
     }
-    res.set("Cache-Control", "public, max-age=60");
-    res.type("json").send(text);
+    res.header("Cache-Control", "public, max-age=60");
+    res.type("application/json").send(text);
   });
 
   // --- Unlimited --------------------------------------------------------
 
-  const unlimitedGame = async (req, res, next) => {
+  const unlimitedGame = async (req, res) => {
     try {
       const game = await getGame(Number(req.params.game));
       if (!game || game.tooFar) {
-        return res.status(404).json({
+        return res.status(404).send({
           error: "No such dive",
           ...(game ? { lastGame: game.lastGame } : {}),
         });
       }
       req.unlimited = game;
-      next();
     } catch (error) {
       console.error("[krillion] unlimited:", error.message);
-      res.status(503).json({ error: "Unlimited is not available yet" });
+      res.status(503).send({ error: "Unlimited is not available yet" });
     }
   };
 
-  router.get("/unlimited/:game", unlimitedGame, (req, res) => {
+  router.get("/unlimited/:game", { preHandler: unlimitedGame }, (req, res) => {
     const { game, version, lastGame, rounds } = req.unlimited;
-    res.json({
+    res.send({
       game,
       version,
       lastGame,
@@ -200,36 +200,39 @@ export function createKrillionRouter() {
     });
   });
 
-  router.get("/unlimited/:game/reveal", unlimitedGame, (req, res) => {
-    res.set("Cache-Control", "public, max-age=600");
-    res.json({
-      rounds: req.unlimited.rounds.map((r) => ({
-        round: r.round,
-        text: r.prompt.text,
-        answers: r.prompt.answers.map(({ answer, tier, score, quip }) =>
-          quip ? { answer, tier, score, quip } : { answer, tier, score },
-        ),
-      })),
-    });
-  });
+  router.get(
+    "/unlimited/:game/reveal",
+    { preHandler: unlimitedGame },
+    (req, res) => {
+      res.header("Cache-Control", "public, max-age=600");
+      res.send({
+        rounds: req.unlimited.rounds.map((r) => ({
+          round: r.round,
+          text: r.prompt.text,
+          answers: r.prompt.answers.map(({ answer, tier, score, quip }) =>
+            quip ? { answer, tier, score, quip } : { answer, tier, score },
+          ),
+        })),
+      });
+    },
+  );
 
   router.post(
     "/unlimited/:game/submit",
-    unlimitedSubmitLimit,
-    unlimitedGame,
+    { preHandler: [unlimitedSubmitLimit, unlimitedGame] },
     (req, res) => {
       const { round, answer, version } = req.body ?? {};
       if (version !== req.unlimited.version) {
-        return res.status(409).json({ error: "This dive changed" });
+        return res.status(409).send({ error: "This dive changed" });
       }
       const entry = req.unlimited.rounds.find((r) => r.round === round);
-      if (!entry) return res.status(400).json({ error: "Unknown round" });
+      if (!entry) return res.status(400).send({ error: "Unknown round" });
       if (typeof answer !== "string" || answer.length > MAX_ANSWER_LENGTH) {
-        return res.json({ accepted: false });
+        return res.send({ accepted: false });
       }
       const found = findInPrompt(entry.prompt, answer);
-      if (!found) return res.json({ accepted: false });
-      res.json({
+      if (!found) return res.send({ accepted: false });
+      res.send({
         accepted: true,
         tier: found.tier,
         score: found.score,
@@ -241,7 +244,7 @@ export function createKrillionRouter() {
 
   // There is no leaderboard for Unlimited here.
   router.post("/unlimited/:game/complete", (req, res) => {
-    res.json({ ok: true });
+    res.send({ ok: true });
   });
 
   // --- Puffer Party ------------------------------------------------------
@@ -262,76 +265,81 @@ export function createKrillionRouter() {
             party.PARTY_TOKEN_SCOPE,
             PARTY_TOKEN_TTL_MS,
           );
-        if (token) return res.json({ token, exp, handle: account.handle });
+        if (token) return res.send({ token, exp, handle: account.handle });
       } catch (error) {
         console.error("[krillion] party token failed:", error);
       }
     }
-    res.json({ token: "guest", exp });
+    res.send({ token: "guest", exp });
   });
 
   // --- the multiplayer server --------------------------------------------
 
-  const internal = express.Router();
-  internal.use(requireMultiplayerServer);
-  internal.get("/pool", async (req, res) => {
-    try {
-      const pool = await poolForParty();
-      if (!pool.prompts.length) {
-        return res.status(503).json({ error: "The pool is empty" });
-      }
-      if (req.query.version === pool.version) {
-        return res.json({ version: pool.version });
-      }
-      res.set({
-        "Content-Encoding": "gzip",
-        "Content-Type": "application/json",
+  router.register(
+    async function internalRoutes(internal) {
+      internal.addHook("preHandler", requireMultiplayerServer);
+      internal.get("/pool", async (req, res) => {
+        try {
+          const pool = await poolForParty();
+          if (!pool.prompts.length) {
+            return res.status(503).send({ error: "The pool is empty" });
+          }
+          if (req.query.version === pool.version) {
+            return res.send({ version: pool.version });
+          }
+          res.headers({
+            "Content-Encoding": "gzip",
+            "Content-Type": "application/json",
+          });
+          res.send(pool.json);
+        } catch (error) {
+          console.error("[krillion] pool failed:", error);
+          res.status(500).send({ error: "Server error" });
+        }
       });
-      res.send(pool.json);
-    } catch (error) {
-      console.error("[krillion] pool failed:", error);
-      res.status(500).json({ error: "Server error" });
-    }
-  });
-  const accountCall = (run) => async (req, res) => {
-    if (!party) return res.status(503).json({ error: "Accounts are off" });
-    try {
-      res.json(await run(req.body || {}));
-    } catch (error) {
-      if (error instanceof party.PartyError) {
-        return res.status(error.status).json({ error: error.message });
-      }
-      console.error(`[krillion] ${req.path} failed:`, error);
-      res.status(500).json({ error: "Server error" });
-    }
+      const accountCall = (run) => async (req, res) => {
+        if (!party) return res.status(503).send({ error: "Accounts are off" });
+        try {
+          res.send(await run(req.body || {}));
+        } catch (error) {
+          if (error instanceof party.PartyError) {
+            return res.status(error.status).send({ error: error.message });
+          }
+          console.error(`[krillion] ${req.routeOptions.url} failed:`, error);
+          res.status(500).send({ error: "Server error" });
+        }
+      };
+      internal.post("/verify", async (req, res) => {
+        if (!party) return res.status(503).send({ error: "Accounts are off" });
+        try {
+          const account = await party.verify(req.body?.token);
+          if (!account) return res.status(404).send({ error: "unknown_token" });
+          res.send(account);
+        } catch (error) {
+          console.error("[krillion] verify failed:", error);
+          res.status(503).send({ error: "unavailable" });
+        }
+      });
+      internal.post(
+        "/rating",
+        accountCall((body) => party.ratingOf(String(body.uuid || ""))),
+      );
+      internal.post(
+        "/game",
+        accountCall((body) => party.applyGame(body)),
+      );
+    },
+    { prefix: "/internal" },
+  );
+
+  const accountOff = (req, res) => {
+    res.status(401).send({ error: "Accounts are on krillion.io" });
   };
-  internal.post("/verify", async (req, res) => {
-    if (!party) return res.status(503).json({ error: "Accounts are off" });
-    try {
-      const account = await party.verify(req.body?.token);
-      if (!account) return res.status(404).json({ error: "unknown_token" });
-      res.json(account);
-    } catch (error) {
-      console.error("[krillion] verify failed:", error);
-      res.status(503).json({ error: "unavailable" });
-    }
-  });
-  internal.post(
-    "/rating",
-    accountCall((body) => party.ratingOf(String(body.uuid || ""))),
-  );
-  internal.post(
-    "/game",
-    accountCall((body) => party.applyGame(body)),
-  );
-  router.use("/internal", internal);
-
-  router.use("/account", (req, res) => {
-    res.status(401).json({ error: "Accounts are on krillion.io" });
-  });
-  router.use((req, res) => {
-    res.status(404).json({ error: "Not part of the cached daily game" });
-  });
-
-  return router;
+  router.all("/account", accountOff);
+  router.all("/account/*", accountOff);
+  const missing = (req, res) => {
+    res.status(404).send({ error: "Not part of the cached daily game" });
+  };
+  router.all("/", missing);
+  router.all("/*", missing);
 }

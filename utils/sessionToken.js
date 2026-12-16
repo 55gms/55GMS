@@ -53,7 +53,8 @@ function cookieOptions(req) {
   return {
     httpOnly: true,
     sameSite: "strict",
-    secure: req.secure || req.headers["x-forwarded-proto"] === "https",
+    secure:
+      req.protocol === "https" || req.headers["x-forwarded-proto"] === "https",
     path: "/api",
   };
 }
@@ -66,9 +67,9 @@ export function setSessionCookie(req, res, uuid) {
   if (!secret) return null;
 
   const token = createSessionToken(uuid, secret);
-  res.cookie(SESSION_COOKIE, token, {
+  res.setCookie(SESSION_COOKIE, token, {
     ...cookieOptions(req),
-    maxAge: SESSION_TTL_MS,
+    maxAge: SESSION_TTL_MS / 1000,
   });
   return token;
 }
@@ -108,7 +109,7 @@ export function renewSessionCookie(req, res, now = Date.now()) {
   if (!session?.uuid) return;
   if (session.exp - now > SESSION_TTL_MS - SESSION_RENEW_AFTER_MS) return;
   const token = setSessionCookie(req, res, session.uuid);
-  if (token) res.set(SESSION_HEADER, token);
+  if (token) res.header(SESSION_HEADER, token);
 }
 
 // A short-lived token naming an account for one purpose, such as joining

@@ -23,7 +23,7 @@ async function stripe() {
 function originOf(req) {
   const forwarded = req.headers["x-forwarded-proto"];
   const protocol = forwarded ? forwarded.split(",")[0].trim() : req.protocol;
-  return `${protocol === "https" ? "https" : "http"}://${req.get("host")}`;
+  return `${protocol === "https" ? "https" : "http"}://${req.headers.host}`;
 }
 
 // --- buying ----------------------------------------------------------------
@@ -251,7 +251,8 @@ export function mount(router, handle, { billing = false } = {}) {
 // game, which notices the payment itself.
 export function coinsDonePage(req, res) {
   const cancelled = req.query.cancelled === "1";
-  res.type("html").send(`<!doctype html><meta charset="utf-8">
+  res.type("text/html; charset=utf-8")
+    .send(`<!doctype html><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${cancelled ? "Payment cancelled" : "Payment received"}</title>
 <body style="font-family:system-ui,sans-serif;background:#1d2733;color:#fff;display:grid;place-items:center;min-height:100vh;margin:0;text-align:center">

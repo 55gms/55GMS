@@ -104,13 +104,18 @@ export function disabledPageRedirect(features) {
   ];
 
   return (req, res, next) => {
-    const page = req.path.replace(/\.html$/, "").replace(/(.)\/+$/, "$1");
+    if (req.method !== "GET") return next();
+    const page = req.url
+      .split("?", 1)[0]
+      .toLowerCase()
+      .replace(/\.html$/, "")
+      .replace(/(.)\/+$/, "$1");
     const off = disabled.some(
       (prefix) => page === prefix || page.startsWith(prefix + "/"),
     );
-    if (off && req.method === "GET") {
+    if (off) {
       // Not cached, so the page comes back once its feature is turned on.
-      res.setHeader("Cache-Control", "no-store");
+      res.header("Cache-Control", "no-store");
       return res.redirect("/");
     }
     next();

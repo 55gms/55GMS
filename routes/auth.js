@@ -1,4 +1,3 @@
-import express from "express";
 import defaultAccounts, {
   ACCOUNT_WRITES_FROZEN_ERROR,
   areAccountWritesFrozen,
@@ -33,7 +32,7 @@ const HANDLE_ERROR_RESPONSES = {
 function sendHandleError(res, error) {
   if (!(error instanceof HandleError)) return false;
   const [status, message] = HANDLE_ERROR_RESPONSES[error.code] || [400, ""];
-  res.status(status).json({ error: message || HANDLE_RULE_MESSAGE });
+  res.status(status).send({ error: message || HANDLE_RULE_MESSAGE });
   return true;
 }
 
@@ -42,12 +41,10 @@ function handlesSupported() {
   return process.env.ACCOUNT_BACKEND === "postgres";
 }
 
-export function createAuthRouter({
-  accounts = defaultAccounts,
-  verifyCaptcha = verifySolution,
-} = {}) {
-  const router = express.Router();
-
+export default async function authRoutes(
+  router,
+  { accounts = defaultAccounts, verifyCaptcha = verifySolution },
+) {
   const checkLimit = rateLimit({
     windowMs: 60 * 1000,
     max: 120,
@@ -57,10 +54,10 @@ export function createAuthRouter({
   // What the signup form asks as a handle is typed: whether it is free, and
   // the captcha challenge to solve for it, in one round trip. `available` is
   // null when the lookup failed, which signup itself then settles.
-  router.get("/signup-check", checkLimit, async (req, res) => {
+  router.get("/signup-check", { preHandler: checkLimit }, async (req, res) => {
     const handle = normalizeHandle(req.query.handle);
     if (!isValidHandle(handle)) {
-      return res.status(400).json({ error: HANDLE_RULE_MESSAGE });
+      return res.status(400).send({ error: HANDLE_RULE_MESSAGE });
     }
 
     let available = null;
@@ -70,8 +67,8 @@ export function createAuthRouter({
       console.log(error);
     }
 
-    res.set("Cache-Control", "no-store");
-    res.status(200).json({
+    res.header("Cache-Control", "no-store");
+    res.status(200).send({
       handle,
       available,
       challenge: available === false ? null : createChallenge(handle),
@@ -85,43 +82,43 @@ export function createAuthRouter({
     message: "Too many signups from this network. Try again in a few minutes.",
   });
 
-  router.post("/signUp", signUpLimit, async (req, res) => {
+  router.post("/signUp", { preHandler: signUpLimit }, async (req, res) => {
     // premium is never taken from the client
     let { password, username, captchaResponse, website } = req.body;
 
     if (!password || !username || !captchaResponse) {
-      return res.status(400).json({ error: "Not enough arguments" });
+      return res.status(400).send({ error: "Not enough arguments" });
     }
     if (typeof password !== "string" || password.length < 6) {
-      return res.status(400).json({ error: "Password too short" });
+      return res.status(400).send({ error: "Password too short" });
     }
     const handle = normalizeHandle(username);
     if (!isValidHandle(handle)) {
-      return res.status(400).json({ error: HANDLE_RULE_MESSAGE });
+      return res.status(400).send({ error: HANDLE_RULE_MESSAGE });
     }
     if (areAccountWritesFrozen()) {
-      return res.status(503).json({ error: ACCOUNT_WRITES_FROZEN_ERROR });
+      return res.status(503).send({ error: ACCOUNT_WRITES_FROZEN_ERROR });
     }
     // A field no person sees or fills in; only a form-filling script does.
     if (website) {
-      return res.status(400).json({ error: "Invalid CAPTCHA" });
+      return res.status(400).send({ error: "Invalid CAPTCHA" });
     }
 
     try {
       if (!(await verifyCaptcha(captchaResponse, handle))) {
-        return res.status(400).json({ error: "Invalid CAPTCHA" });
+        return res.status(400).send({ error: "Invalid CAPTCHA" });
       }
 
       const user = await accounts.createUser({ username: handle, password });
 
       const session = setSessionCookie(req, res, user.uuid);
       noteSeen(user.uuid, accounts);
-      res.status(200).json({ ...user, session });
+      res.status(200).send({ ...user, session });
     } catch (error) {
       if (sendHandleError(res, error)) return;
       res
         .status(500)
-        .json({ error: "An error occurred while processing your request." });
+        .send({ error: "An error occurred while processing your request." });
       console.log(error);
     }
   });
@@ -130,26 +127,26 @@ export function createAuthRouter({
     let { username, password } = req.body;
 
     if (!username || !password) {
-      return res.status(400).json({ error: "Not enough arguments" });
+      return res.status(400).send({ error: "Not enough arguments" });
     }
 
     try {
       const user = await accounts.verifyLogin({ username, password });
       if (!user) {
-        return res.status(500).json({ error: "Invalid Email or password" });
+        return res.status(500).send({ error: "Invalid Email or password" });
       }
 
       const session = setSessionCookie(req, res, user.uuid);
       noteSeen(user.uuid, accounts);
-      res.status(200).json({ ...user, session });
+      res.status(200).send({ ...user, session });
     } catch (error) {
-      res.status(500).json({ error: "Invalid Email or password" });
+      res.status(500).send({ error: "Invalid Email or password" });
     }
   });
 
   router.post("/logout", (req, res) => {
     clearSessionCookie(req, res);
-    res.status(200).json({ success: true });
+    res.status(200).send({ success: true });
   });
 
   // The account this browser says it is. Pages call it on load to refresh
@@ -158,15 +155,15 @@ export function createAuthRouter({
   router.get("/me", async (req, res) => {
     const uuid = readSession(req)?.uuid || req.headers["x-user-uuid"];
     if (!uuid || typeof uuid !== "string") {
-      return res.status(401).json({ error: "Authentication required" });
+      return res.status(401).send({ error: "Authentication required" });
     }
 
     try {
       const user = await accounts.getUserByUuid(uuid);
-      if (!user) return res.status(404).json({ error: "Account not found" });
+      if (!user) return res.status(404).send({ error: "Account not found" });
 
       noteSeen(user.uuid, accounts);
-      res.status(200).json({
+      res.status(200).send({
         uuid: user.uuid,
         username: user.username,
         premium: user.premium,
@@ -176,12 +173,12 @@ export function createAuthRouter({
       });
     } catch (error) {
       console.log(error);
-      res.status(500).json({ error: "Couldn't load the account" });
+      res.status(500).send({ error: "Couldn't load the account" });
     }
   });
 
   router.get("/handle-config", (req, res) => {
-    res.status(200).json({
+    res.status(200).send({
       deadline: handleDeadline()?.toISOString() ?? null,
       open: isHandleChoiceOpen(),
     });
@@ -192,36 +189,36 @@ export function createAuthRouter({
   // is known to everyone the account has chatted with.
   router.post("/handle", async (req, res) => {
     if (!handlesSupported()) {
-      return res.status(503).json({ error: "Handles are off on this server" });
+      return res.status(503).send({ error: "Handles are off on this server" });
     }
 
     const uuid = process.env.ADMIN_TOKEN_SECRET
       ? readSession(req)?.uuid
       : req.headers["x-user-uuid"];
     if (!uuid || typeof uuid !== "string") {
-      return res.status(401).json({ error: "sign_in_again" });
+      return res.status(401).send({ error: "sign_in_again" });
     }
     if (areAccountWritesFrozen()) {
-      return res.status(503).json({ error: ACCOUNT_WRITES_FROZEN_ERROR });
+      return res.status(503).send({ error: ACCOUNT_WRITES_FROZEN_ERROR });
     }
 
     try {
       const user = await accounts.setHandle(uuid, req.body?.handle);
-      if (!user) return res.status(404).json({ error: "Account not found" });
+      if (!user) return res.status(404).send({ error: "Account not found" });
 
       userCache.invalidateUser(user.uuid);
-      res.status(200).json(user);
+      res.status(200).send(user);
     } catch (error) {
       if (sendHandleError(res, error)) return;
       console.log(error);
-      res.status(500).json({ error: "Couldn't save the handle" });
+      res.status(500).send({ error: "Couldn't save the handle" });
     }
   });
 
   // The presets the profile page offers. Like handles, avatars exist only
   // where accounts live in the local database.
   router.get("/avatar-config", (req, res) => {
-    res.status(200).json({
+    res.status(200).send({
       supported: handlesSupported(),
       avatars: handlesSupported() ? AVATAR_IDS : [],
     });
@@ -236,33 +233,33 @@ export function createAuthRouter({
   // A picture everyone in chat sees, so like a handle it needs the session
   // cookie wherever sessions are configured. `avatar: null` goes back to the
   // account's default.
-  router.post("/avatar", avatarLimit, async (req, res) => {
+  router.post("/avatar", { preHandler: avatarLimit }, async (req, res) => {
     if (!handlesSupported()) {
-      return res.status(503).json({ error: "Avatars are off on this server" });
+      return res.status(503).send({ error: "Avatars are off on this server" });
     }
 
     const uuid = process.env.ADMIN_TOKEN_SECRET
       ? readSession(req)?.uuid
       : req.headers["x-user-uuid"];
     if (!uuid || typeof uuid !== "string") {
-      return res.status(401).json({ error: "sign_in_again" });
+      return res.status(401).send({ error: "sign_in_again" });
     }
     if (areAccountWritesFrozen()) {
-      return res.status(503).json({ error: ACCOUNT_WRITES_FROZEN_ERROR });
+      return res.status(503).send({ error: ACCOUNT_WRITES_FROZEN_ERROR });
     }
 
     try {
       const user = await accounts.setAvatar(uuid, req.body?.avatar ?? null);
       if (user === false) {
-        return res.status(400).json({ error: "That avatar doesn't exist" });
+        return res.status(400).send({ error: "That avatar doesn't exist" });
       }
-      if (!user) return res.status(404).json({ error: "Account not found" });
+      if (!user) return res.status(404).send({ error: "Account not found" });
 
       userCache.invalidateUser(user.uuid);
-      res.status(200).json({ avatar: user.avatar });
+      res.status(200).send({ avatar: user.avatar });
     } catch (error) {
       console.log(error);
-      res.status(500).json({ error: "Couldn't save the avatar" });
+      res.status(500).send({ error: "Couldn't save the avatar" });
     }
   });
 
@@ -272,26 +269,28 @@ export function createAuthRouter({
     message: "Too many lookups. Try again in a minute.",
   });
 
-  router.post("/handle-lookup", lookupLimit, async (req, res) => {
-    if (!handlesSupported()) {
-      return res.status(503).json({ error: "Handles are off on this server" });
-    }
+  router.post(
+    "/handle-lookup",
+    { preHandler: lookupLimit },
+    async (req, res) => {
+      if (!handlesSupported()) {
+        return res
+          .status(503)
+          .send({ error: "Handles are off on this server" });
+      }
 
-    const username = req.body?.username;
-    if (typeof username !== "string" || !username.trim()) {
-      return res.status(400).json({ error: "Enter your old username" });
-    }
-    if (username.length > 64) return res.status(200).json({ status: "none" });
+      const username = req.body?.username;
+      if (typeof username !== "string" || !username.trim()) {
+        return res.status(400).send({ error: "Enter your old username" });
+      }
+      if (username.length > 64) return res.status(200).send({ status: "none" });
 
-    try {
-      res.status(200).json(await accounts.lookupLegacyUsername(username));
-    } catch (error) {
-      console.log(error);
-      res.status(500).json({ error: "Couldn't look that up" });
-    }
-  });
-
-  return router;
+      try {
+        res.status(200).send(await accounts.lookupLegacyUsername(username));
+      } catch (error) {
+        console.log(error);
+        res.status(500).send({ error: "Couldn't look that up" });
+      }
+    },
+  );
 }
-
-export default createAuthRouter();

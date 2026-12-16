@@ -38,8 +38,8 @@ export function psfAnswer(path) {
 
 export function mountPsf(router) {
   router.all("/1v1/psf/*", (req, res) => {
-    const answer = psfAnswer(String(req.params[0] || ""));
-    if (answer === null) return res.status(404).json({});
-    res.json(answer);
+    const answer = psfAnswer(String(req.params["*"] || ""));
+    if (answer === null) return res.status(404).send({});
+    res.send(answer);
   });
 }

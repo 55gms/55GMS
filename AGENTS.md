@@ -29,13 +29,13 @@ A running PostgreSQL instance is required. Run `node setup-db.js` after configur
 
 ## Architecture
 
-**55GMS** is an unblocked-games/proxy site with a real-time chat system. The server is a single Express + Socket.IO app (`index.js`).
+**55GMS** is an unblocked-games/proxy site with a real-time chat system. The server is a single Fastify + Socket.IO app (`index.js`).
 
 ### Backend layout
 
 | Path                     | Purpose                                                                                           |
 | ------------------------ | ------------------------------------------------------------------------------------------------- |
-| `index.js`               | Server entry point — Express routes, Socket.IO events, static file serving                        |
+| `index.js`               | Server entry point — Fastify routes, Socket.IO events, static file serving                        |
 | `config/database.js`     | Sequelize PostgreSQL connection (pool: max 10)                                                    |
 | `models/`                | Sequelize ORM models: `Chat`, `Message`, `ChatMember`, `Friend`, `UserStatus`, `User`, `UserSave` |
 | `routes/auth.js`         | Login/signup, the handle check and the signup captcha challenge                                   |
