@@ -69,13 +69,19 @@ function script(text) {
 })();
 
 (function applySavedTheme() {
-  const allowedThemes = new Set([
+     const allowedThemes = new Set([
     "blue",
     "legacy",
     "midnight",
     "forest",
     "sunset",
     "contrast",
+    "amoled",
+    "crimson",
+    "amethyst",
+    "ocean",
+    "gold",
+    "rose",
   ]);
   const savedTheme = localStorage.getItem("siteTheme") || "legacy";
   const theme =
