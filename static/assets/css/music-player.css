@@ -404,7 +404,7 @@
   height: 16px;
 }
 
-.gms-bar .bar-buttons button:hover,
+.gms-bar .bar-buttons button:not(.play):hover,
 .gms-bar .bar-right button:hover {
   color: var(--site-text);
   transform: scale(1.1);
@@ -434,7 +434,9 @@
   color: var(--music-panel);
 }
 
-.gms-bar .bar-buttons .play:hover {
+.gms-bar .bar-buttons .play:hover,
+.gms-bar .bar-buttons .play:focus-visible {
+  background: var(--site-text);
   color: var(--music-panel);
   transform: scale(1.1);
 }
