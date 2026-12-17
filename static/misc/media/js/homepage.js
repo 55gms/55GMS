@@ -1,3 +1,5 @@
+// Wrapped so it can run again when swap.js brings the media page back.
+(function () {
 let tmdbAccessible = null;
 const CACHE_KEY = "tmdb_accessibility";
 const CACHE_DURATION = 30 * 24 * 60 * 60 * 1000; // 30 days
@@ -267,3 +269,5 @@ function startAutoScroll() {
     startScrolling();
   });
 }
+
+})();

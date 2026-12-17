@@ -1,3 +1,5 @@
+// Wrapped so it can run again when swap.js brings the page back.
+(function () {
 "use strict";
 
 let episodeRequest = 0;
@@ -104,3 +106,5 @@ window.addEventListener("popstate", () => {
 });
 
 document.addEventListener("DOMContentLoaded", getTVShowData);
+
+})();
