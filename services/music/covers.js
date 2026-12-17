@@ -16,6 +16,7 @@ const KINDS = {
   album: /^MPREb_[\w-]{6,40}$/,
   track: /^[A-Za-z0-9_-]{11}$/,
   artist: /^UC[\w-]{22}$/,
+  playlist: /^(PL|RD|OLAK|UU)[\w-]{8,64}$/,
 };
 const IMAGE_HOST =
   /(^|\.)(googleusercontent\.com|ytimg\.com|ggpht\.com|dzcdn\.net|coverartarchive\.org|archive\.org)$/;
