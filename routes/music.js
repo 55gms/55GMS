@@ -206,17 +206,20 @@ export default async function musicRoutes(router) {
     cacheFor(res, 0);
     return res.send(access.issueKey(req.uuid));
   });
+  // Bunny pull zones cache by path alone and ignore the query string, so
+  // every input a cacheable answer depends on is in the path: /search/<type>/<q>
+  // and friends. The query forms stay for old players on other hostnames.
   router.get("/search", data, (req, res) =>
-    answer(res, 30 * 60, () => {
-      const q = String(req.query.q ?? "")
-        .trim()
-        .slice(0, 200);
-      if (!q) throw badRequest("q is required");
-      return ytmusic.search(q, String(req.query.type ?? "songs"));
-    }),
+    searchAnswer(res, req.query.q, req.query.type),
+  );
+  router.get("/search/:type/:q", data, (req, res) =>
+    searchAnswer(res, fromBase64Url(req.params.q), req.params.type),
   );
   router.get("/chart", data, (req, res) =>
     answer(res, 60 * 60, () => ytmusic.chart(String(req.query.region ?? "us"))),
+  );
+  router.get("/chart/:region", data, (req, res) =>
+    answer(res, 60 * 60, () => ytmusic.chart(String(req.params.region))),
   );
   router.get("/tracks/:id", data, (req, res) =>
     answer(res, 6 * 60 * 60, () => ytmusic.track(videoId(req.params.id))),
@@ -242,8 +245,16 @@ export default async function musicRoutes(router) {
       ytmusic.recommendations(videoId(req.query.seed)),
     ),
   );
+  router.get("/recommendations/:seed", data, (req, res) =>
+    answer(res, 60 * 60, () =>
+      ytmusic.recommendations(videoId(req.params.seed)),
+    ),
+  );
   router.get("/lyrics", data, (req, res) =>
     answer(res, 24 * 60 * 60, () => ytmusic.lyrics(videoId(req.query.id))),
+  );
+  router.get("/lyrics/:id", data, (req, res) =>
+    answer(res, 24 * 60 * 60, () => ytmusic.lyrics(videoId(req.params.id))),
   );
   // A source is a ticket for this account that runs out in minutes, so it is
   // never cached.
@@ -291,7 +302,10 @@ export default async function musicRoutes(router) {
     });
   });
   router.get("/stream/:ticket", streamAudio);
-  router.get("/artwork", relayArtwork);
+  router.get("/artwork", (req, res) => relayArtwork(req, res, req.query.url));
+  router.get("/artwork/:cover", (req, res) =>
+    relayArtwork(req, res, fromBase64Url(req.params.cover)),
+  );
   // Old unsigned audio URLs: gone, so a player still holding one asks /source
   // again.
   router.get("/media/:token", gone);
@@ -307,6 +321,24 @@ function gone(req, res) {
 }
 
 // --- the player API --------------------------------------------------------
+
+function searchAnswer(res, query, type) {
+  return answer(res, 30 * 60, () => {
+    const q = String(query ?? "")
+      .trim()
+      .slice(0, 200);
+    if (!q) throw badRequest("q is required");
+    return ytmusic.search(q, String(type ?? "songs"));
+  });
+}
+
+// Search terms and cover URLs in a path segment: base64url, so no cache or
+// proxy rewrites a slash or question mark in them.
+function fromBase64Url(value) {
+  const text = String(value ?? "");
+  if (!/^[A-Za-z0-9_-]{1,2048}$/.test(text)) return "";
+  return Buffer.from(text, "base64url").toString("utf8");
+}
 
 function badRequest(message) {
   return Object.assign(new Error(message), { status: 400 });
@@ -498,7 +530,7 @@ const ARTWORK_HOST = /(^|\.)(googleusercontent\.com|ytimg\.com|ggpht\.com)$/;
 const MAX_ART_BYTES = 2_000_000;
 const RASTER = /^image\/(jpeg|png|webp|gif|avif)$/i;
 
-async function relayArtwork(req, res) {
+async function relayArtwork(req, res, coverUrl) {
   res.header("X-Content-Type-Options", "nosniff");
   cacheFor(res, 0);
   if (access.crossSite(req)) {
@@ -531,7 +563,7 @@ async function relayArtwork(req, res) {
   const cacheControl = `public, max-age=${YEAR}, immutable`;
   let url;
   try {
-    url = new URL(String(req.query.url ?? ""));
+    url = new URL(String(coverUrl ?? ""));
   } catch {
     return res.status(400).send({ error: "bad url" });
   }

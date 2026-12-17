@@ -115,7 +115,10 @@ function artwork(item, size) {
   if (/googleusercontent\.com|ggpht\.com/.test(url)) {
     url = url.replace(/=w\d+-h\d+[^/?#]*$/, `=w${size}-h${size}-l90-rj`);
   }
-  return url ? `/api/music/artwork?url=${encodeURIComponent(url)}` : "";
+  // The cover is in the path, not the query: Bunny caches by path alone.
+  return url
+    ? `/api/music/artwork/${Buffer.from(url).toString("base64url")}`
+    : "";
 }
 
 function artistList(item) {

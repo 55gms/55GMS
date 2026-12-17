@@ -29,22 +29,22 @@ yt-dlp is looked up at `YTDLP_PATH`, else `bin/yt-dlp`, else `yt-dlp` on `PATH`.
 
 Every id is YouTube's: tracks are 11-character video ids, albums `MPREb_…`, artists `UC…`.
 
-| Route                                       | Answer                                                                                  |
-| ------------------------------------------- | --------------------------------------------------------------------------------------- |
-| `GET search?q=&type=songs\|albums\|artists` | `{tracks}`, `{albums}` or `{artists}`                                                   |
-| `GET chart?region=us\|global`               | `{tracks}` from YouTube Music's "Top 100 Songs" playlist (US by default)                |
-| `GET tracks/:id`                            | a track                                                                                 |
-| `GET albums/:id`                            | `{album, tracks}`                                                                       |
-| `GET artists/:id`                           | `{artist, popular, albums, similar}`; `/popular` and `/albums` give one part            |
-| `GET recommendations?seed=<track id>`       | `{tracks}`: YouTube Music's up-next radio for the seed                                  |
-| `GET lyrics?id=<track id>`                  | `{lyrics, source}` (plain text) or `{lyrics: null}`                                     |
-| `GET key`                                   | `{key, expires}`: the cover art key for this account (1 hour)                           |
-| `GET source/:id[?quality=saver][&fresh=1]`  | `{protocol: "progressive", url: "/api/music/stream/<ticket>", mime, duration, expires}` |
-| `GET alternate/:id[?quality=saver]`         | `{id, track, source}`: another upload of the same song (duration within 8 s), or 404    |
-| `GET stream/:ticket`                        | the audio, from disk or relayed, with Range support                                     |
-| `GET artwork?url=&k=<key>`                  | an image from `googleusercontent.com`, `ytimg.com` or `ggpht.com` only                  |
+| Route                                                             | Answer                                                                                  |
+| ----------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
+| `GET search/<type>/<base64url q>` (`type` songs\|albums\|artists) | `{tracks}`, `{albums}` or `{artists}`                                                   |
+| `GET chart[/<region>]` (us\|global)                               | `{tracks}` from YouTube Music's "Top 100 Songs" playlist (US by default)                |
+| `GET tracks/:id`                                                  | a track                                                                                 |
+| `GET albums/:id`                                                  | `{album, tracks}`                                                                       |
+| `GET artists/:id`                                                 | `{artist, popular, albums, similar}`; `/popular` and `/albums` give one part            |
+| `GET recommendations/<track id>`                                  | `{tracks}`: YouTube Music's up-next radio for the seed                                  |
+| `GET lyrics/<track id>`                                           | `{lyrics, source}` (plain text) or `{lyrics: null}`                                     |
+| `GET key`                                                         | `{key, expires}`: the cover art key for this account (1 hour)                           |
+| `GET source/:id[?quality=saver][&fresh=1]`                        | `{protocol: "progressive", url: "/api/music/stream/<ticket>", mime, duration, expires}` |
+| `GET alternate/:id[?quality=saver]`                               | `{id, track, source}`: another upload of the same song (duration within 8 s), or 404    |
+| `GET stream/:ticket`                                              | the audio, from disk or relayed, with Range support                                     |
+| `GET artwork/<base64url cover URL>?k=<key>`                       | an image from `googleusercontent.com`, `ytimg.com` or `ggpht.com` only                  |
 
-A track is `{id, title, artist, artistId, artists: [{id, name}], album, albumId, duration, cover, art, explicit, stream}`. `cover` is 300 px and `art` 544 px, both `/api/music/artwork?url=` URLs without a key: they are stable, so saved playlists keep them, and the player adds `&k=` when it shows them. Albums are `{id, title, artist, artistId, year, type: "album"|"single", cover, art}` and artists `{id, name, cover}`.
+A track is `{id, title, artist, artistId, artists: [{id, name}], album, albumId, duration, cover, art, explicit, stream}`. `cover` is 300 px and `art` 544 px, both `/api/music/artwork/<base64url of the image URL>` URLs without a key: they are stable, so saved playlists keep them, and the player adds `?k=` when it shows them. It also rewrites the older `artwork?url=` form that saved playlists and kept data still hold. Albums are `{id, title, artist, artistId, year, type: "album"|"single", cover, art}` and artists `{id, name, cover}`.
 
 Errors use `{error}`. No session (or a deleted account) returns 401 `{error: "sign_in"}`, and a limit 429 with `Retry-After`. A bad id or query returns 400. An unavailable video returns 403, a missing result returns 404, and an upstream failure returns 502. A YouTube bot check that the server cannot resolve returns 503, and so does a `source` or `alternate` call when this worker's yt-dlp queue is full or has kept it waiting 15 seconds. Lyrics answer `{lyrics: null}` only when YouTube Music says a song has none; a failed lookup is a 502 and is not cached.
 
@@ -73,7 +73,7 @@ A request with no Range header is sent upstream as `bytes=0-` and answered 200: 
 
 ## Caching
 
-The account check keeps direct traffic without credentials off this server; it does not hide what a cache already holds. Metadata and covers are the same for everyone, so these routes replace the `/api` no-store headers with `public, max-age`, and Bunny may cache them (30 min for search, 1 h for chart and recommendations, 6 h for tracks, albums and artists, 24 h for lyrics, 1 year for artwork). A cover URL carries its account's key, so Bunny keeps one copy per key. Errors, `key`, `source`, `alternate` and `stream` are `private, no-store` and keep `CDN-Cache-Control: no-store`: tickets belong to one account. Each worker also keeps its own in-memory cache (`TtlCache`), shared by all accounts.
+The account check keeps direct traffic without credentials off this server; it does not hide what a cache already holds. Metadata and covers are the same for everyone, so these routes replace the `/api` no-store headers with `public, max-age`, and Bunny may cache them (30 min for search, 1 h for chart and recommendations, 6 h for tracks, albums and artists, 24 h for lyrics, 1 year for artwork). Bunny pull zones cache by path and ignore the query string, so everything a cacheable answer depends on is in the path (`search/<type>/<q>`, `lyrics/<id>`, `artwork/<cover>`): with it in the query, every search or cover on a Bunny hostname got the first one cached. The query forms (`search?q=`, `lyrics?id=`, `recommendations?seed=`, `chart?region=`, `artwork?url=`) still answer, for old players on hostnames without such a cache. The `?k=` on a cover is not part of Bunny's cache key, so a cover Bunny holds is served without checking it. Errors, `key`, `source`, `alternate` and `stream` are `private, no-store` and keep `CDN-Cache-Control: no-store`: tickets belong to one account. Each worker also keeps its own in-memory cache (`TtlCache`), shared by all accounts.
 
 ## Keeping played music
 
