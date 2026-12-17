@@ -308,17 +308,27 @@ function browseId(value) {
   return id;
 }
 
-// Music data needs an account, so only the browser may cache it: a shared
-// cache (Bunny, a school proxy) would hand it to anyone. The onRequest hook
-// marks all of /api no-store.
+// Metadata and covers are the same for everyone, so Bunny may cache them:
+// the account check is there to keep direct, credential-less traffic off this
+// server, not to hide what a cache already holds. Errors, keys, sources and
+// streams stay no-store (the onRequest hook marks all of /api no-store).
 function cacheFor(res, seconds) {
-  // CDN-Cache-Control and Surrogate-Control stay no-store: no shared cache
-  // may keep anything here.
-  for (const name of ["Pragma", "Expires"]) res.removeHeader(name);
-  res.header(
-    "Cache-Control",
-    seconds > 0 ? `private, max-age=${seconds}` : "private, no-store",
-  );
+  if (seconds > 0) {
+    for (const name of [
+      "CDN-Cache-Control",
+      "Surrogate-Control",
+      "Pragma",
+      "Expires",
+    ]) {
+      res.removeHeader(name);
+    }
+    res.header(
+      "Cache-Control",
+      `public, max-age=${seconds}, stale-while-revalidate=${seconds}`,
+    );
+  } else {
+    res.header("Cache-Control", "private, no-store");
+  }
 }
 
 async function answer(res, seconds, load) {
@@ -443,6 +453,8 @@ async function streamAudio(req, res) {
   return res.send(Readable.fromWeb(upstream.body));
 }
 
+const YEAR = 365 * 24 * 60 * 60;
+
 const ARTWORK_HOST = /(^|\.)(googleusercontent\.com|ytimg\.com|ggpht\.com)$/;
 
 // Cover art, for a signed-in account: ?k= from /key, or the session itself.
@@ -466,9 +478,8 @@ async function relayArtwork(req, res) {
     req.log.warn({ uuid, limit: "art" }, "music limit hit");
     return tooMany(res, wait);
   }
-  // A key only lasts an hour, so the browser may keep an image that long;
-  // the next key is a new URL anyway.
-  const cacheControl = `private, max-age=${60 * 60}`;
+  // A cover URL always shows the same image.
+  const cacheControl = `public, max-age=${YEAR}, immutable`;
   let url;
   try {
     url = new URL(String(req.query.url ?? ""));
@@ -480,7 +491,10 @@ async function relayArtwork(req, res) {
   }
   const name = createHash("sha1").update(url.href).digest("hex");
   const kept = await store.findFile("art", name);
-  if (kept) return store.sendFile(req, res, kept, cacheControl);
+  if (kept) {
+    cacheFor(res, YEAR);
+    return store.sendFile(req, res, kept, cacheControl);
+  }
   const popular = store.hit(`art:${url.href}`);
 
   let upstream;
@@ -503,6 +517,7 @@ async function relayArtwork(req, res) {
   if (body.length && body.length <= 2_000_000 && (await popular)) {
     store.writeFile("art", name, body, { type, url: url.href });
   }
+  cacheFor(res, YEAR);
   res.header("Cache-Control", cacheControl);
   res.header("Content-Type", type);
   return res.send(body);

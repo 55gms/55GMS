@@ -73,7 +73,7 @@ A request with no Range header is sent upstream as `bytes=0-` and answered 200: 
 
 ## Caching
 
-Everything needs an account, so nothing may sit in a shared cache: responses keep `CDN-Cache-Control: no-store` and the browser alone may cache metadata (`private, max-age`: 30 min for search, 1 h for chart and recommendations, 6 h for tracks, albums and artists, 24 h for lyrics, 1 h for artwork, whose URL changes with the key anyway). `key`, `source`, `alternate` and `stream` are `private, no-store`. Each worker also keeps its own in-memory cache (`TtlCache`), shared by all accounts.
+The account check keeps direct traffic without credentials off this server; it does not hide what a cache already holds. Metadata and covers are the same for everyone, so these routes replace the `/api` no-store headers with `public, max-age`, and Bunny may cache them (30 min for search, 1 h for chart and recommendations, 6 h for tracks, albums and artists, 24 h for lyrics, 1 year for artwork). A cover URL carries its account's key, so Bunny keeps one copy per key. Errors, `key`, `source`, `alternate` and `stream` are `private, no-store` and keep `CDN-Cache-Control: no-store`: tickets belong to one account. Each worker also keeps its own in-memory cache (`TtlCache`), shared by all accounts.
 
 ## Keeping popular music
 
