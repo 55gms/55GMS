@@ -182,7 +182,7 @@ The account check keeps direct traffic without credentials off this server; it d
 
 Everything the player plays is kept on the server's disk (`services/music/store.js`), shared by every pm2 worker:
 
-- **Songs**: every `source` call for a song not yet on disk starts a background download of the whole file. From then on its tickets are served from disk without yt-dlp or YouTube.
+- **Songs**: every `source` call for a song not yet on disk starts a background download of the whole file. From then on its tickets are served from disk without yt-dlp or YouTube. googlevideo refuses some requests at random (403), so a refused download is tried again with the same URL after 2 s, then once with a fresh lookup when one of the worker's yt-dlp slots is free.
 - **Covers**: every `artwork` image is saved and served from disk after that. Covers are kept by host and path, so a different query string is the same cover.
 - **Data**: tracks, albums, artists and lyrics are written to disk on their first request and read from there first, so they survive restarts and YouTube outages. Kept data older than a week is refreshed in the background.
 

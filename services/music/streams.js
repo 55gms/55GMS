@@ -291,20 +291,46 @@ export function keptAudio(id, quality) {
   return store.findFile("audio", keptName(id, quality));
 }
 
+const refused = (error) => /^upstream (?:403|410)$/.test(error.message);
+const pause = (ms) => new Promise((resolve) => setTimeout(resolve, ms).unref());
+
 // Downloads a song that was just played, in the background. Whole-file
 // requests are fast as an open range (see relayMedia in routes/music.js).
-function keep(id, quality, payload) {
-  store
-    .download(
+// googlevideo refuses some requests at random, so a refusal is tried again
+// with the same URL, then once with a fresh one.
+async function keep(id, quality, payload) {
+  const fetchInto = (url) =>
+    store.download(
       "audio",
       keptName(id, quality),
-      payload.u,
+      url,
       { "User-Agent": "Mozilla/5.0", Range: "bytes=0-" },
       { id, type: payload.t, duration: payload.d, played: true },
-    )
-    .catch((error) =>
-      console.warn(`music: keeping ${id} failed: ${error.message}`),
     );
+  try {
+    try {
+      await fetchInto(payload.u);
+      return;
+    } catch (error) {
+      if (!refused(error)) throw error;
+    }
+    await pause(2000);
+    try {
+      await fetchInto(payload.u);
+      return;
+    } catch (error) {
+      if (!refused(error)) throw error;
+    }
+    // A fresh lookup only uses a free slot; listeners come first.
+    if (running >= MAX_RESOLVING || waiting.length) {
+      throw new Error("upstream 403, no free lookup for a retry");
+    }
+    const fresh = await resolveFresh(id, quality);
+    if (fresh.kept) return;
+    await fetchInto(fresh.u);
+  } catch (error) {
+    console.warn(`music: keeping ${id} failed: ${error.message}`);
+  }
 }
 
 function awaitEntry(entry, signal) {
