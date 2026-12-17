@@ -259,7 +259,8 @@ try {
         route !== "/api/logout" &&
         route !== "/api/stripe/webhook" &&
         !route.startsWith("/api/krillion/") &&
-        !(route.startsWith("/api/music/") && bunnyMusicRequest(req))
+        !(route.startsWith("/api/music/") && bunnyMusicRequest(req)) &&
+        !route.startsWith("/api/music/cover/")
       ) {
         renewSessionCookie(req, res);
       }

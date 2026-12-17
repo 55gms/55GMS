@@ -22,7 +22,7 @@ function script(text) {
   // The same for every visitor, so caching them is fine: the player's
   // metadata and covers, and the media pages' TMDB pass-through (url=).
   const shared =
-    /^\/api\/(?:autocomplete(?:\/|$)|music\/(?:url=|(?:search|chart|tracks|albums|artists|recommendations|lyrics|artwork)(?:\/|$)))/;
+    /^\/api\/(?:autocomplete(?:\/|$)|music\/(?:url=|(?:search|chart|tracks|albums|artists|recommendations|lyrics|artwork|cover)(?:\/|$)))/;
   const bunny = /\.b-cdn\.net\.?$/i.test(location.hostname);
   const nonce = crypto.getRandomValues(new Uint32Array(2)).join("-");
   let count = 0;
