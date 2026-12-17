@@ -189,7 +189,9 @@ export default async function musicRoutes(router) {
       return {
         id: other.id,
         track: other,
-        source: await resolveSource(other.id),
+        source: await resolveSource(other.id, {
+          quality: req.query.quality === "saver" ? "saver" : "normal",
+        }),
       };
     }),
   );

@@ -4,6 +4,12 @@ The music player's API is at `/api/music/*` (`routes/music.js`), on YouTube Musi
 
 The old TIDAL "hifi" community instances that `misc/musicplayer` used are gone (all down as of 2026-12). The path-style pass-through proxy (`/api/music/url=<url>`, `/api/music/<host>/<path>`) still serves the movie pages' TMDB calls; the named routes below win over it.
 
+## Player
+
+The Music card in Apps opens `/misc/musicplayer/index.html`. The page pins its module entry point and styles to the `55gms/assets` commit. Relative imports follow that pin while hash navigation and API requests stay on the site origin. Update the player under `misc/musicplayer/js` in the assets repo, push it to main and run `node scripts/pin-game-assets.js` here after changes.
+
+The player keeps existing browser playlists. For a saved TIDAL track it searches by title and artist, checks the duration within eight seconds when available, and reports a missing match without changing the saved entry. Older recent album and artist links open a search. Lyrics are plain text.
+
 ## Pieces
 
 | File                        | What it does                                                                                     |
@@ -32,7 +38,7 @@ Every id is YouTube's: tracks are 11-character video ids, albums `MPREb_…`, ar
 | `GET recommendations?seed=<track id>`       | `{tracks}`: YouTube Music's up-next radio for the seed                               |
 | `GET lyrics?id=<track id>`                  | `{lyrics, source}` (plain text) or `{lyrics: null}`                                  |
 | `GET source/:id[?quality=saver][&fresh=1]`  | `{protocol: "progressive", url: "/api/music/media/<token>", mime, duration}`         |
-| `GET alternate/:id`                         | `{id, track, source}`: another upload of the same song (duration within 8 s), or 404 |
+| `GET alternate/:id[?quality=saver]`         | `{id, track, source}`: another upload of the same song (duration within 8 s), or 404 |
 | `GET media/:token`                          | the audio, with Range support                                                        |
 | `GET audio/:id/:quality`                    | a kept song from disk, with Range support; 404 once the cache drops it               |
 | `GET artwork?url=`                          | an image from `googleusercontent.com`, `ytimg.com` or `ggpht.com` only               |
@@ -57,7 +63,7 @@ A request with no Range header is sent upstream as `bytes=0-` and answered 200: 
 
 ## Caching
 
-Metadata is the same for everyone, so these routes replace the `/api` no-store headers with `public, max-age` (30 min for search, 1 h for chart and recommendations, 6 h for tracks, albums and artists, 24 h for lyrics, 7 days for artwork). `source` and `alternate` are `private, no-store`; media is `private, max-age=3600`. Each worker also keeps its own in-memory cache (`TtlCache`).
+Metadata is the same for everyone, so these routes replace the `/api` no-store headers with `public, max-age` (30 min for search, 1 h for chart and recommendations, 6 h for tracks, albums and artists, 24 h for lyrics, 1 year for artwork). `source` and `alternate` are `private, no-store`; media is `private, max-age=3600`. Each worker also keeps its own in-memory cache (`TtlCache`).
 
 ## Keeping popular music
 

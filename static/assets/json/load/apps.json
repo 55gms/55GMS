@@ -119,6 +119,12 @@
     "image": "assets/apps/mathway.webp"
   },
   {
+    "name": "Music",
+    "url": "/misc/musicplayer/index.html",
+    "image": "https://cdn.jsdelivr.net/gh/55gms/assets@aca46d4fd0716bd9918758951eb5e9d9866fdb0e/misc/musicplayer/assets/256.png",
+    "direct": true
+  },
+  {
     "name": "Netflix",
     "url": "https://www.netflix.com/",
     "image": "assets/apps/netflix.png"
