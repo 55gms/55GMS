@@ -627,7 +627,7 @@ function createApp(main) {
         });
       } catch (e) {
         ok = false;
-        if (e?.status === 401 || e?.status === 503) break;
+        if ([401, 429, 503].includes(e?.status)) break;
       }
     }
     if (!stopped && ok && (albums.length || artists.length)) {

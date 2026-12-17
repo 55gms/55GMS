@@ -126,6 +126,7 @@ export function installEditing(app) {
         too_many_playlists: "You can have up to 200 playlists",
         too_many_tracks: "A playlist can hold up to 5,000 songs",
         too_many_likes: "You've reached the limit of liked songs",
+        playlist_changed: "The playlist changed elsewhere. It's up to date now",
       };
       return app.toast(
         limits[e.error] || `Couldn't ${what}: a limit was reached`,
@@ -285,9 +286,20 @@ export function installEditing(app) {
     const id = entry.ctx.id;
     const view = app.view();
     const row = view?.querySelector(`.mu-tr[data-i="${i}"]`);
+    const table = row?.parentElement;
+    const track = entry.tracks[i];
+    // Off the page and renumbered now, so a second remove or a drag before
+    // the reload names the right position. The id lets the server refuse
+    // (409) if the playlist changed elsewhere.
     row?.remove();
+    entry.tracks.splice(i, 1);
+    entry.ctx.missing?.splice(i, 1);
+    if (table) renumber(table);
     try {
-      await api(`library/playlists/${id}/tracks/${i}`, { method: "DELETE" });
+      const q = track?.id ? `?track=${encodeURIComponent(track.id)}` : "";
+      await api(`library/playlists/${id}/tracks/${i}${q}`, {
+        method: "DELETE",
+      });
       const p = app.lib?.playlists.find((x) => x.id === id);
       if (p) p.count = Math.max(0, p.count - 1);
       app.toast("Removed from the playlist");
@@ -588,7 +600,7 @@ export function installEditing(app) {
     try {
       await api(`library/playlists/${entry.ctx.id}/order`, {
         method: "PATCH",
-        body: { from, to },
+        body: { from, to, track: moved?.id },
       });
     } catch (err) {
       failed(err, "move the song");

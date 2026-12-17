@@ -166,16 +166,28 @@ const fileName = (kind, id, size) => `cover-${kind}-${id}-${size}.jpg`;
 
 const building = new Map();
 const missing = new TtlCache(20_000);
-// Lookups (covers on no disk) per address, per minute, per worker.
+// Lookups (covers on no disk) per minute, per worker. Through a Bunny pull
+// zone every visitor on an edge shares one address, so the per-address cap
+// leaves room for a few cold pages at once (one Explore page is up to ~225
+// covers), and an overall cap bounds what all addresses together can ask
+// upstream for.
 const lookups = new TtlCache(20_000);
-const LOOKUPS_PER_MINUTE = 60;
+const LOOKUPS_PER_MINUTE = 300;
+const ALL_LOOKUPS_PER_MINUTE = 1200;
+const all = { count: 0, resetAt: 0 };
 
 function overLimit(req) {
+  const now = Date.now();
+  if (all.resetAt <= now)
+    Object.assign(all, { count: 0, resetAt: now + 60_000 });
+  if (all.count >= ALL_LOOKUPS_PER_MINUTE) return true;
   const key = clientKey(req);
   const entry = lookups.get(key) ?? { count: 0 };
   entry.count++;
   if (entry.count === 1) lookups.set(key, entry, 60_000);
-  return entry.count > LOOKUPS_PER_MINUTE;
+  if (entry.count > LOOKUPS_PER_MINUTE) return true;
+  all.count++;
+  return false;
 }
 
 export async function sendCover(req, res, kind, id, size) {

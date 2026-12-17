@@ -10,6 +10,14 @@ const limit = access.accountLimit({
   max: 600,
 });
 
+// Each new imported playlist searches for every one of its songs (up to
+// 5,000): a budget of its own, far below the general one.
+const importLimit = access.accountLimit({
+  name: "import",
+  windowMs: 24 * 60 * 60 * 1000,
+  max: 40,
+});
+
 async function signedIn(req, res) {
   res.header("Cache-Control", "private, no-store");
   try {
@@ -71,11 +79,11 @@ export default async function musicLibraryRoutes(router) {
   r("post", "/playlists/:id/tracks", (uuid, p, body) =>
     library.addTracks(uuid, p.id, body.tracks),
   );
-  r("delete", "/playlists/:id/tracks/:position", (uuid, p) =>
-    library.removeTrack(uuid, p.id, p.position),
+  r("delete", "/playlists/:id/tracks/:position", (uuid, p, body, q) =>
+    library.removeTrack(uuid, p.id, p.position, q.track),
   );
   r("patch", "/playlists/:id/order", (uuid, p, body) =>
-    library.moveTrack(uuid, p.id, body.from, body.to),
+    library.moveTrack(uuid, p.id, body.from, body.to, body.track),
   );
 
   r("get", "/liked", (uuid, p, body, q) =>
@@ -98,7 +106,16 @@ export default async function musicLibraryRoutes(router) {
   r("delete", "/artists/:id", (uuid, p) => library.unfollowArtist(uuid, p.id));
 
   r("post", "/import/playlist", (uuid, p, body) =>
-    library.importPlaylist(uuid, body),
+    library.importPlaylist(uuid, body, {
+      charge: async () => {
+        if (await importLimit(uuid)) {
+          throw Object.assign(new Error("rate_limited"), {
+            status: 429,
+            code: "rate_limited",
+          });
+        }
+      },
+    }),
   );
   r("post", "/import/recent", (uuid, p, body) =>
     library.importRecent(uuid, body),
