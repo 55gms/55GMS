@@ -232,9 +232,9 @@ function header({ kind, title, artHtml, meta, desc, round }) {
 }
 
 function actions(list, extra = "") {
-  return `<div class="mu-actions"><button type="button" class="mu-play" data-act="play-all" data-list="${list}" aria-label="Play">${icon(
+  return `<div class="mu-actions"><button type="button" class="mu-play" data-act="play-all" data-list="${list}">${icon(
     "play",
-  )}</button><button type="button" class="mu-btn" data-act="shuffle-all" data-list="${list}">${icon(
+  )}Play</button><button type="button" class="mu-btn" data-act="shuffle-all" data-list="${list}">${icon(
     "shuffle",
   )}Shuffle</button>${extra}</div>`;
 }

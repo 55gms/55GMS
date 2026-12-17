@@ -284,6 +284,7 @@ function createApp(main) {
     }
     if (seq !== routeSeq) return;
     markPlaying();
+    allRowEdges();
     if (restoreScroll != null) viewHost.scrollTop = restoreScroll;
   }
 
@@ -324,6 +325,26 @@ function createApp(main) {
     for (const row of viewHost.querySelectorAll(".mu-tr")) {
       row.classList.toggle("is-playing", Boolean(id) && row.dataset.id === id);
     }
+  }
+
+  // A card row knows whether it can scroll further each way: its edges fade
+  // and its arrows dim to match.
+  function rowEdges(row) {
+    const start = row.scrollLeft <= 1;
+    const end = row.scrollLeft + row.clientWidth >= row.scrollWidth - 1;
+    row.classList.toggle("at-start", start);
+    row.classList.toggle("at-end", end);
+    const arrows = row
+      .closest(".mu-sec")
+      ?.querySelectorAll(".mu-arrows button");
+    if (arrows?.length === 2) {
+      arrows[0].disabled = start;
+      arrows[1].disabled = end;
+    }
+  }
+
+  function allRowEdges() {
+    for (const row of viewHost.querySelectorAll(".mu-cards.row")) rowEdges(row);
   }
 
   function onState(s) {
@@ -617,6 +638,15 @@ function createApp(main) {
       },
       true,
     );
+    main.addEventListener(
+      "scroll",
+      (e) => {
+        if (e.target.classList?.contains("row")) rowEdges(e.target);
+      },
+      true,
+    );
+    listen(window, "resize", allRowEdges);
+    offs.push(() => unlisten(window, "resize", allRowEdges));
     main.addEventListener("click", onClick);
     main.addEventListener("keydown", onKey);
     searchInput.addEventListener("input", onSearchInput);
