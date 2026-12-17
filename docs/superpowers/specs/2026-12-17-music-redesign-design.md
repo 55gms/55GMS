@@ -121,7 +121,7 @@ Each swapped-in page runs inside a **page scope** that `swap.js` sets up and tea
 
 ## Player core
 
-`static/assets/js/music/player.js` (plain ES module, loaded once by `script.js` on every page, lazily: it does nothing until a song is played or a saved session exists).
+`static/assets/js/music-player.js` (plain ES module, imported once per tab by `swap.js` through `GMSSwap.music()`: at boot when a saved session exists, otherwise when the Music page or a play button first asks for it).
 
 - One `<audio>` element appended to `<body>` (outside `<main>`, so swaps never touch it).
 - Queue with shuffle and repeat (off/all/one), up-next from `recommendations` when the queue runs out.
@@ -129,12 +129,12 @@ Each swapped-in page runs inside a **page scope** that `swap.js` sets up and tea
 - Media Session API (lock screen and media keys: title, artist, artwork, play/pause/next/previous/seek).
 - State (queue, index, position, volume, shuffle, repeat) is saved to `sessionStorage` every few seconds and on `pagehide`. After a real reload or an excluded page, the floating player comes back paused at the saved position. Autoplay rules mean it never restarts by itself.
 - Global `GMSMusic` with `play(tracks, index)`, `toggle()`, `next()`, `prev()`, `seek()`, `queue`, `on(event, fn)`. The Music page and the floating player use only this.
-- The floating player and lyrics view are built by `music/mini.js` and `music/lyrics.js` (same rules), and appended to `<body>`. The full bar on `/music` is part of the Music page and also uses `GMSMusic`.
+- The floating player and lyrics view are built by `music-mini.js` and `music-lyrics.js` (same rules), and appended to `<body>`. The full bar on `/music` is part of the Music page and also uses `GMSMusic`.
 - Requires sign-in like the API does. Signed-out visitors see the Music page with a sign-in prompt, and the floating player never appears for them.
 
 ## Music page
 
-`static/music.html` served at `/music` and `/music/*` (new entries in `index.js` page routes; `/m` stays Media). Its own small router handles `/music`, `/music/explore`, `/music/search?q=` (client-side only; the API call uses the path form), `/music/collection`, `/music/liked`, `/music/playlist/<id>`, `/music/album/<id>` and `/music/artist/<id>`. It uses `history.pushState` like the swap does, so Back works across both. Scripts are plain ES modules under `static/assets/js/music/`. Styles are in `static/assets/css/music.css`.
+`static/music.html` served at `/music` and `/music/*` (new entries in `index.js` page routes; `/m` stays Media). Its own small router handles `/music`, `/music/explore`, `/music/search?q=` (client-side only; the API call uses the path form), `/music/collection`, `/music/liked`, `/music/playlist/<id>`, `/music/album/<id>` and `/music/artist/<id>`. It uses `history.pushState` like the swap does, so Back works across both. Scripts are plain ES modules directly in `static/assets/js/` named `music-*.js` (the build's `javascript` stage reads only that folder, not subfolders); they import each other with a literal `?v=N` that is bumped on change. Styles are in `static/assets/css/music.css`.
 
 The navbar gets a Music link on every page (`static/*.html`, `misc/play/index.html`, `misc/media/*.html`). The build's `html` stage drops it, like `/chat`, when music is not available (no accounts or no `ADMIN_TOKEN_SECRET`; add a `music` entry to `utils/features.js`). The Apps card for the old player points to `/music`, and `/misc/musicplayer/` redirects to `/music` once the import has shipped.
 
