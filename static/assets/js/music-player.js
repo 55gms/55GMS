@@ -1,0 +1,694 @@
+// The site-wide music player: one <audio> on <body> (marked data-gms-keep, so
+// page swaps never touch it), a queue with shuffle and repeat, and the ticket
+// rules in docs/music.md "Playing a track". Imported once per tab through
+// GMSSwap.music(); the Music page, the floating player and the lyrics view
+// use only the GMSMusic object it exports.
+
+import { api, signedIn as isSignedIn } from "/assets/js/music-api.js?v=1";
+
+const SESSION_KEY = "gms-music-session";
+const QUEUE_CAP = 500;
+const HISTORY_AFTER = 30; // seconds played before a play is recorded
+const RENEW_BEFORE = 60_000; // ms before a ticket expires
+
+const swap = window.GMSSwap;
+const native = swap?.native ?? {
+  setTimeout: (...a) => window.setTimeout(...a),
+  setInterval: (...a) => window.setInterval(...a),
+  clearTimeout: (id) => window.clearTimeout(id),
+  clearInterval: (id) => window.clearInterval(id),
+  addEventListener: (t, type, fn, o) => t.addEventListener(type, fn, o),
+};
+
+const SNAPSHOT_FIELDS = [
+  "id",
+  "title",
+  "artist",
+  "artistId",
+  "artists",
+  "album",
+  "albumId",
+  "duration",
+  "cover",
+  "art",
+  "explicit",
+  "videoType",
+];
+
+function snapshot(track) {
+  const out = {};
+  for (const k of SNAPSHOT_FIELDS)
+    if (track?.[k] !== undefined) out[k] = track[k];
+  return out;
+}
+
+function validTrack(t) {
+  return t && typeof t.id === "string" && /^[\w-]{11}$/.test(t.id);
+}
+
+function shuffled(list) {
+  const a = list.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+// --- state -------------------------------------------------------------------------
+
+const audio = document.createElement("audio");
+audio.preload = "auto";
+audio.setAttribute("data-gms-keep", "");
+audio.id = "gms-music-audio";
+document.body.appendChild(audio);
+
+let queue = []; // play order
+let original = []; // the order given, for turning shuffle off
+let index = -1;
+let shuffle = false;
+let repeat = "off";
+let context = null;
+let buffering = false;
+let ticket = null; // {id, url, expires} for the loaded track
+let prepared = null; // a renewed ticket waiting to be used
+let loadSeq = 0;
+let resumeAt = 0; // position to start from on the next load (restored session)
+let wantPlaying = false; // what the listener asked for last
+let loaded = false; // the current track's source is on the audio element
+let retries = 0;
+let played = 0; // seconds of the current track actually heard
+let lastTick = 0;
+let historyPosted = false;
+let filling = null;
+
+const listeners = new Map();
+function emit(event, value) {
+  for (const fn of listeners.get(event) ?? []) {
+    try {
+      fn(value);
+    } catch (e) {
+      console.error("[music]", e);
+    }
+  }
+}
+function on(event, fn) {
+  if (!listeners.has(event)) listeners.set(event, new Set());
+  listeners.get(event).add(fn);
+  return () => listeners.get(event)?.delete(fn);
+}
+
+function current() {
+  return queue[index] ?? null;
+}
+
+function getState() {
+  const track = current();
+  return {
+    track,
+    queue,
+    index,
+    position: loaded ? audio.currentTime : resumeAt,
+    duration:
+      (loaded && Number.isFinite(audio.duration) && audio.duration) ||
+      track?.duration ||
+      0,
+    playing: loaded && !audio.paused && !audio.ended,
+    buffering,
+    shuffle,
+    repeat,
+    volume: audio.volume,
+    context,
+  };
+}
+
+let stateQueued = false;
+function changed() {
+  if (stateQueued) return;
+  stateQueued = true;
+  queueMicrotask(() => {
+    stateQueued = false;
+    emit("state", getState());
+    updateSession();
+  });
+}
+
+function fail(error, extra) {
+  emit("error", { error, track: current(), ...extra });
+}
+
+// --- loading a track ---------------------------------------------------------------
+
+async function getSource(id, fresh) {
+  return api(`source/${id}${fresh ? "?fresh=1" : ""}`);
+}
+
+function setSrc(url, at, autoplay) {
+  loaded = true;
+  audio.src = url;
+  if (at > 0) {
+    const seekTo = () => {
+      try {
+        audio.currentTime = at;
+      } catch {}
+    };
+    audio.addEventListener("loadedmetadata", seekTo, { once: true });
+  }
+  if (autoplay) {
+    audio.play().catch((e) => {
+      if (e?.name === "NotAllowedError") changed();
+    });
+  }
+}
+
+// Loads the track at `index` and plays it from `at` seconds.
+async function load(at = 0, autoplay = true, { fresh = false } = {}) {
+  const seq = ++loadSeq;
+  const track = current();
+  if (!track) return;
+  prepared = null;
+  ticket = null;
+  buffering = true;
+  wantPlaying = autoplay;
+  loaded = false;
+  resumeAt = at;
+  audio.pause();
+  if (!fresh) {
+    retries = 0;
+    played = 0;
+    historyPosted = false;
+  }
+  changed();
+  emit("track", track);
+  setMediaSession(track);
+  let src;
+  try {
+    src = await getSource(track.id, fresh);
+  } catch (e) {
+    if (seq !== loadSeq) return;
+    if (e?.status === 403) {
+      // Not playable: another upload of the same song stands in for it.
+      try {
+        const alt = await api(`alternate/${track.id}`);
+        if (seq !== loadSeq) return;
+        if (alt?.track && alt?.source) {
+          const replaced = { ...track, ...alt.track };
+          queue[index] = replaced;
+          const o = original.indexOf(track);
+          if (o >= 0) original[o] = replaced;
+          src = alt.source;
+          emit("queue", queue);
+          emit("track", replaced);
+          setMediaSession(replaced);
+        }
+      } catch {}
+    }
+    if (!src) {
+      if (seq !== loadSeq) return;
+      buffering = false;
+      fail(e?.error || "source", { status: e?.status });
+      changed();
+      if (e?.status === 403 || e?.status === 404) skipBroken();
+      return;
+    }
+  }
+  if (seq !== loadSeq) return;
+  ticket = { id: current().id, url: src.url, expires: src.expires || 0 };
+  setSrc(src.url, at, autoplay);
+  changed();
+}
+
+let skips = 0;
+function skipBroken() {
+  // An unplayable song moves on, but a queue of nothing but broken songs stops.
+  if (++skips > 3 || index >= queue.length - 1) {
+    skips = 0;
+    return;
+  }
+  index++;
+  load(0, true);
+}
+
+// After expiry a new request for the stream gets 410; before it, a 403 or 404
+// means YouTube refused the URL or a kept song was dropped (fresh=1).
+async function recover() {
+  const track = current();
+  if (!track || retries >= 3) {
+    if (track) {
+      fail("stream", { status: 0 });
+      skipBroken();
+    }
+    return;
+  }
+  retries++;
+  const at = audio.currentTime || resumeAt;
+  const wasPlaying = wantPlaying;
+  if (prepared && prepared.id === track.id && prepared.expires > Date.now()) {
+    ticket = prepared;
+    prepared = null;
+    setSrc(ticket.url, at, wasPlaying);
+    return;
+  }
+  const expired = !ticket || ticket.expires <= Date.now() + 5000;
+  if (expired && retries === 1) {
+    const seq = loadSeq;
+    try {
+      const src = await getSource(track.id, false);
+      if (seq !== loadSeq) return;
+      ticket = { id: track.id, url: src.url, expires: src.expires || 0 };
+      setSrc(src.url, at, wasPlaying);
+      return;
+    } catch {}
+  }
+  load(at, wasPlaying, { fresh: true });
+}
+
+// A minute before the ticket expires, a new one is fetched. A song already
+// fully buffered never asks for the stream again, so it keeps it for a seek
+// or a replay; one still loading moves to it at the same time.
+async function renewSoon() {
+  if (!ticket || !loaded || prepared) return;
+  if (ticket.expires - Date.now() > RENEW_BEFORE) return;
+  const id = ticket.id;
+  prepared = { id, url: null, expires: 0, pending: true };
+  try {
+    const src = await getSource(id, false);
+    if (current()?.id !== id) return void (prepared = null);
+    prepared = { id, url: src.url, expires: src.expires || 0 };
+  } catch {
+    prepared = null;
+    return;
+  }
+  if (fullyBuffered()) return;
+  const switchNow = () => {
+    if (!prepared?.url || current()?.id !== id) return;
+    ticket = prepared;
+    prepared = null;
+    const at = audio.currentTime;
+    setSrc(ticket.url, at, wantPlaying);
+  };
+  if (audio.paused || !wantPlaying) switchNow();
+  else audio.addEventListener("timeupdate", switchNow, { once: true });
+}
+
+function fullyBuffered() {
+  const d = audio.duration;
+  if (!Number.isFinite(d) || !audio.buffered.length) return false;
+  for (let i = 0; i < audio.buffered.length; i++) {
+    if (audio.buffered.start(i) <= 0.5 && audio.buffered.end(i) >= d - 0.5)
+      return true;
+  }
+  return false;
+}
+
+// --- audio events ------------------------------------------------------------------
+
+audio.addEventListener("playing", () => {
+  buffering = false;
+  skips = 0;
+  lastTick = audio.currentTime;
+  changed();
+});
+audio.addEventListener("pause", changed);
+audio.addEventListener("play", changed);
+audio.addEventListener("waiting", () => {
+  buffering = true;
+  changed();
+});
+audio.addEventListener("canplay", () => {
+  if (buffering) {
+    buffering = false;
+    changed();
+  }
+});
+audio.addEventListener("loadedmetadata", changed);
+audio.addEventListener("volumechange", changed);
+audio.addEventListener("ended", () => {
+  if (repeat === "one") {
+    audio.currentTime = 0;
+    played = 0;
+    historyPosted = false;
+    audio.play().catch(() => {});
+    return;
+  }
+  next(true);
+});
+audio.addEventListener("error", () => {
+  if (!loaded || !audio.src) return;
+  recover();
+});
+audio.addEventListener("timeupdate", () => {
+  const t = audio.currentTime;
+  const step = t - lastTick;
+  lastTick = t;
+  if (!audio.paused && step > 0 && step < 2) played += step;
+  if (!historyPosted && played >= HISTORY_AFTER) {
+    historyPosted = true;
+    const track = current();
+    if (track && isSignedIn())
+      api("library/history", { method: "POST", body: snapshot(track) }).catch(
+        () => {},
+      );
+  }
+  renewSoon();
+});
+
+// Smooth time for the lyrics view and progress lines (timeupdate is ~4 Hz).
+let ticker = 0;
+function tick() {
+  emit("time", { position: audio.currentTime, duration: getState().duration });
+  positionState();
+}
+function startTicker() {
+  if (!ticker) ticker = native.setInterval(tick, 200);
+}
+function stopTicker() {
+  if (ticker) native.clearInterval(ticker);
+  ticker = 0;
+  tick();
+}
+audio.addEventListener("playing", startTicker);
+audio.addEventListener("pause", stopTicker);
+audio.addEventListener("seeked", tick);
+
+// --- controls ----------------------------------------------------------------------
+
+function play(tracks, start = 0, ctx = null) {
+  if (!isSignedIn()) return void fail("sign_in", { status: 401 });
+  const list = (tracks || []).filter(validTrack).map(snapshot);
+  if (!list.length) return;
+  const at = Math.min(Math.max(0, start | 0), list.length - 1);
+  original = list;
+  context = ctx || null;
+  if (shuffle) {
+    const first = list[at];
+    queue = [first, ...shuffled(list.filter((_, i) => i !== at))];
+    index = 0;
+  } else {
+    queue = list.slice();
+    index = at;
+  }
+  emit("queue", queue);
+  load(0, true);
+}
+
+function resume() {
+  if (!current()) return;
+  wantPlaying = true;
+  if (!loaded) return void load(resumeAt, true);
+  audio.play().catch(() => {});
+}
+
+function pause() {
+  wantPlaying = false;
+  audio.pause();
+}
+
+function toggle() {
+  if (!current()) return;
+  if (!loaded || audio.paused || audio.ended) resume();
+  else pause();
+}
+
+async function fillFromRecommendations() {
+  const last = queue[queue.length - 1];
+  if (!last) return false;
+  filling ??= api(`recommendations/${last.id}`)
+    .then((r) => {
+      const have = new Set(queue.map((t) => t.id));
+      const more = (r?.tracks || [])
+        .filter((t) => validTrack(t) && !have.has(t.id))
+        .map(snapshot);
+      queue.push(...more);
+      original.push(...more);
+      if (more.length) emit("queue", queue);
+      return more.length > 0;
+    })
+    .catch(() => false)
+    .finally(() => {
+      filling = null;
+    });
+  return filling;
+}
+
+async function next(auto = false) {
+  if (!queue.length) return;
+  if (index < queue.length - 1) {
+    index++;
+  } else if (repeat === "all") {
+    index = 0;
+  } else {
+    const seq = loadSeq;
+    const more = await fillFromRecommendations();
+    if (seq !== loadSeq) return;
+    if (!more) {
+      if (auto) {
+        audio.pause();
+        changed();
+      }
+      return;
+    }
+    index++;
+  }
+  load(0, true);
+}
+
+function prev() {
+  if (!queue.length) return;
+  if ((loaded ? audio.currentTime : resumeAt) > 3 || index === 0) {
+    if (index === 0 && repeat === "all" && audio.currentTime <= 3) {
+      index = queue.length - 1;
+      return void load(0, true);
+    }
+    return seek(0);
+  }
+  index--;
+  load(0, true);
+}
+
+function seek(seconds) {
+  const t = Math.max(0, Number(seconds) || 0);
+  if (!loaded) {
+    resumeAt = t;
+    changed();
+    tick();
+    return;
+  }
+  try {
+    audio.currentTime = t;
+  } catch {}
+  lastTick = t;
+}
+
+function setVolume(v) {
+  audio.volume = Math.min(1, Math.max(0, Number(v) || 0));
+}
+
+function setShuffle(onOff) {
+  onOff = Boolean(onOff);
+  if (onOff === shuffle) return;
+  shuffle = onOff;
+  const track = current();
+  if (shuffle) {
+    original = queue.slice();
+    queue = track
+      ? [track, ...shuffled(queue.filter((t) => t !== track))]
+      : shuffled(queue);
+    index = track ? 0 : -1;
+  } else {
+    queue = original.slice();
+    index = track ? queue.indexOf(track) : -1;
+  }
+  emit("queue", queue);
+  changed();
+}
+
+function setRepeat(mode) {
+  if (!["off", "all", "one"].includes(mode)) return;
+  repeat = mode;
+  changed();
+}
+
+function playNext(track) {
+  if (!validTrack(track)) return;
+  const t = snapshot(track);
+  if (!current()) return play([t]);
+  queue.splice(index + 1, 0, t);
+  const o = original.indexOf(current());
+  original.splice(o + 1, 0, t);
+  emit("queue", queue);
+  changed();
+}
+
+function enqueue(tracks) {
+  const list = (tracks || []).filter(validTrack).map(snapshot);
+  if (!list.length) return;
+  if (!current()) return play(list);
+  queue.push(...list);
+  original.push(...list);
+  emit("queue", queue);
+  changed();
+}
+
+// Plays queue[i] (the Up next list).
+function jump(i) {
+  if (i < 0 || i >= queue.length) return;
+  index = i;
+  load(0, true);
+}
+
+// --- Media Session -----------------------------------------------------------------
+
+function absolute(url) {
+  try {
+    return new URL(url, location.origin).href;
+  } catch {
+    return null;
+  }
+}
+
+function setMediaSession(track) {
+  if (!("mediaSession" in navigator) || !track) return;
+  const artwork = [];
+  if (track.cover)
+    artwork.push({
+      src: absolute(track.cover),
+      sizes: "300x300",
+      type: "image/jpeg",
+    });
+  if (track.art)
+    artwork.push({
+      src: absolute(track.art),
+      sizes: "544x544",
+      type: "image/jpeg",
+    });
+  try {
+    navigator.mediaSession.metadata = new MediaMetadata({
+      title: track.title || "",
+      artist: track.artist || "",
+      album: track.album || "",
+      artwork,
+    });
+  } catch {}
+}
+
+let lastPositionState = 0;
+function positionState() {
+  if (!("mediaSession" in navigator) || !loaded) return;
+  const now = Date.now();
+  if (now - lastPositionState < 1000) return;
+  lastPositionState = now;
+  const d = audio.duration;
+  if (!Number.isFinite(d) || d <= 0) return;
+  try {
+    navigator.mediaSession.setPositionState({
+      duration: d,
+      playbackRate: audio.playbackRate || 1,
+      position: Math.min(audio.currentTime, d),
+    });
+  } catch {}
+}
+
+if ("mediaSession" in navigator) {
+  const handlers = {
+    play: resume,
+    pause,
+    previoustrack: prev,
+    nexttrack: () => next(),
+    seekto: (d) => seek(d.seekTime),
+    seekbackward: (d) => seek(audio.currentTime - (d.seekOffset || 10)),
+    seekforward: (d) => seek(audio.currentTime + (d.seekOffset || 10)),
+  };
+  for (const [action, fn] of Object.entries(handlers)) {
+    try {
+      navigator.mediaSession.setActionHandler(action, fn);
+    } catch {}
+  }
+}
+
+// --- the saved session -------------------------------------------------------------
+
+let sessionDirty = false;
+function updateSession() {
+  sessionDirty = true;
+}
+
+function saveSession() {
+  if (!current()) {
+    try {
+      sessionStorage.removeItem(SESSION_KEY);
+    } catch {}
+    return;
+  }
+  // At most QUEUE_CAP entries, starting a little before the current song.
+  let from = 0;
+  if (queue.length > QUEUE_CAP)
+    from = Math.min(Math.max(0, index - 50), queue.length - QUEUE_CAP);
+  const saved = {
+    queue: queue.slice(from, from + QUEUE_CAP),
+    index: index - from,
+    position: loaded ? audio.currentTime : resumeAt,
+    volume: audio.volume,
+    shuffle,
+    repeat,
+    context,
+  };
+  try {
+    sessionStorage.setItem(SESSION_KEY, JSON.stringify(saved));
+    sessionDirty = false;
+  } catch {}
+}
+
+function restoreSession() {
+  let saved;
+  try {
+    saved = JSON.parse(sessionStorage.getItem(SESSION_KEY) || "null");
+  } catch {}
+  if (!saved || !Array.isArray(saved.queue)) return;
+  const list = saved.queue.filter(validTrack).map(snapshot);
+  if (!list.length) return;
+  queue = list;
+  original = list.slice();
+  index = Math.min(Math.max(0, saved.index | 0), list.length - 1);
+  resumeAt = Math.max(0, Number(saved.position) || 0);
+  if (Number.isFinite(saved.volume)) setVolume(saved.volume);
+  shuffle = Boolean(saved.shuffle);
+  repeat = ["off", "all", "one"].includes(saved.repeat) ? saved.repeat : "off";
+  context = saved.context ?? null;
+  setMediaSession(current());
+}
+
+if (isSignedIn()) restoreSession();
+native.setInterval(() => {
+  if (sessionDirty || (loaded && !audio.paused)) saveSession();
+}, 5000);
+native.addEventListener(window, "pagehide", saveSession);
+
+// --- the public object -------------------------------------------------------------
+
+const GMSMusic = {
+  play,
+  toggle,
+  pause,
+  resume,
+  next: () => next(),
+  prev,
+  seek,
+  setVolume,
+  setShuffle,
+  setRepeat,
+  playNext,
+  enqueue,
+  jump,
+  on,
+  get state() {
+    return getState();
+  },
+  get signedIn() {
+    return isSignedIn();
+  },
+  audio,
+};
+
+window.GMSMusic = GMSMusic;
+export default GMSMusic;
