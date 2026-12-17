@@ -19,11 +19,12 @@
     <meta name="apple-mobile-web-app-title" content="55GMS Music">
     <link rel="icon" type="image/x-icon" href="/img/favicon.ico" />
     <link rel="manifest" href="manifest.json">
-    <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+    <link rel="icon" href="https://cdn.jsdelivr.net/gh/55gms/assets@aca46d4fd0716bd9918758951eb5e9d9866fdb0e/misc/musicplayer/assets/logo.svg" type="image/svg+xml">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css?v=1">
+    <!-- Keep hash navigation and /api/music on this origin. Only static assets use the CDN. -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/55gms/assets@aca46d4fd0716bd9918758951eb5e9d9866fdb0e/misc/musicplayer/styles.css">
     <script src="/assets/js/script.js?v=28"></script>
     <title>Google</title>
 </head>
@@ -170,6 +171,10 @@
                 <section class="content-section">
                     <h2 class="section-title">Recent Artists</h2>
                     <div class="card-grid" id="home-recent-artists"></div>
+                </section>
+                <section class="content-section">
+                    <h2 class="section-title">Top songs in the US</h2>
+                    <div class="track-list" id="home-chart"></div>
                 </section>
             </div>
 
@@ -388,9 +393,8 @@
                             <span class="description">Quality for streaming and downloads</span>
                         </div>
                         <select id="quality-setting">
-                            <option value="LOW">AAC 96kbps (Recommended)</option>
-                            <option value="LOSSLESS">FLAC (Lossless)</option>
-                            <option value="HIGH">AAC 320kbps</option>
+                            <option value="normal">Standard</option>
+                            <option value="saver">Data saver</option>
                         </select>
                     </div>
                     <div class="setting-item">
@@ -401,26 +405,15 @@
                         <select id="now-playing-mode">
                             <option value="cover">Album Cover</option>
                             <option value="lyrics">Lyrics Panel</option>
-                            <option value="karaoke">Karaoke Mode</option>
                         </select>
                     </div>
                     <div class="setting-item">
                         <div class="info">
                             <span class="label">Download Lyrics</span>
-                            <span class="description">Include .lrc files when downloading tracks/albums</span>
+                            <span class="description">Include lyrics as text files with downloads</span>
                         </div>
                         <label class="toggle-switch">
                             <input type="checkbox" id="download-lyrics-toggle">
-                            <span class="slider"></span>
-                        </label>
-                    </div>
-                    <div class="setting-item">
-                        <div class="info">
-                            <span class="label">Gapless Playback</span>
-                            <span class="description">Play audio without interruption between tracks</span>
-                        </div>
-                        <label class="toggle-switch">
-                            <input type="checkbox" checked>
                             <span class="slider"></span>
                         </label>
                     </div>
@@ -442,24 +435,6 @@
                         <input type="text" id="zip-folder-template" class="template-input"
                             placeholder="{albumTitle} - {albumArtist} - 55gms.com">
                     </div>
-                    <div class="setting-item">
-                        <div class="info">
-                            <span class="label">Cache</span>
-                            <span class="description" id="cache-info">Stores API responses to reduce requests</span>
-                        </div>
-                        <button id="clear-cache-btn" class="btn-secondary">Clear Cache</button>
-                    </div>
-                    <div id="api-instance-manager">
-                        <div class="setting-item" style="padding-bottom: 1rem; border: none;">
-                            <div class="info">
-                                <span class="label">API Instances</span>
-                                <span class="description">Manage and prioritize API instances. Automatically sorted by
-                                    speed.</span>
-                            </div>
-                            <button id="refresh-speed-test-btn" class="btn-secondary">Refresh Speed Test</button>
-                        </div>
-                        <ul id="api-instance-list"></ul>
-                    </div>
                 </div>
             </div>
 
@@ -467,30 +442,9 @@
                 <h2 class="section-title">About Monochrome</h2>
                 <div class="about-content">
                     <p class="about-description">
-                        Monochrome is a lightweight, privacy-focused music streaming client designed for high-fidelity
-                        audio playback.
-                        Built with modern web technologies, it provides a clean, distraction-free listening experience.
+                        55GMS Music uses Monochrome to play music from YouTube Music.
+                        Playlists and listening preferences are saved in this browser.
                     </p>
-                    <div class="about-features">
-                        <h4>Features</h4>
-                        <ul>
-                            <li>High-quality lossless audio streaming</li>
-                            <li>Lyrics support with karaoke mode</li>
-                            <li>Intelligent API caching for improved performance</li>
-                            <li>Offline-capable Progressive Web App (PWA)</li>
-                            <li>Media Session API integration for system controls</li>
-                            <li>Queue management with shuffle and repeat modes</li>
-                            <li>Track downloads with automatic metadata embedding</li>
-                            <li>Multiple API instance support with failover</li>
-                            <li>Dark, minimalist interface optimized for focus</li>
-                            <li>Customizable themes</li>
-                            <li>Keyboard shortcuts for power users</li>
-                        </ul>
-                    </div>
-                    <div class="about-tech">
-                        <h4>Technology Stack</h4>
-                        <p>Vanilla JavaScript • ES6 Modules • IndexedDB • Service Workers • Media Session API</p>
-                    </div>
                     <div class="about-links">
                         <a href="https://github.com/eduardprigoana/monochrome" target="_blank" rel="noopener noreferrer"
                             class="github-link">
@@ -507,7 +461,7 @@
                     <div class="about-footer">
                         <p class="version">Version 1.2.0</p>
                         <p class="disclaimer">This is an independent client and is not affiliated with or endorsed by
-                            TIDAL or any music streaming service.</p>
+                            YouTube or any music streaming service.</p>
                     </div>
                 </div>
             </div>
@@ -515,7 +469,7 @@
 
         <footer class="now-playing-bar">
             <div class="track-info">
-                <img src="./assets/appicon.png" alt="Current Track Cover" class="cover">
+                <img src="https://cdn.jsdelivr.net/gh/55gms/assets@aca46d4fd0716bd9918758951eb5e9d9866fdb0e/misc/musicplayer/assets/appicon.png" alt="Current Track Cover" class="cover">
                 <div class="details">
                     <div class="title">Select a song</div>
                     <div class="artist"></div>
@@ -610,7 +564,7 @@
         </footer>
     </div>
 
-    <script type="module" src="js/app.js?v=1"></script>
+    <script type="module" src="https://cdn.jsdelivr.net/gh/55gms/assets@aca46d4fd0716bd9918758951eb5e9d9866fdb0e/misc/musicplayer/js/app.js"></script>
 </body>
 
 </html>
