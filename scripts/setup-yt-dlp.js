@@ -15,13 +15,51 @@ const ASSETS = {
   "darwin-arm64": "yt-dlp_macos",
 };
 
-if (fs.existsSync(BUNDLED_YTDLP)) {
-  const result = spawnSync(BUNDLED_YTDLP, ["-U"], {
-    stdio: "inherit",
-    timeout: 120_000,
+function checkVersion(binPath) {
+  const result = spawnSync(binPath, ["--version"], {
+    encoding: "utf8",
+    timeout: 15_000,
     killSignal: "SIGKILL",
   });
-  process.exit(result.status ?? 1);
+  if (result.error || result.status !== 0) return null;
+  return result.stdout.trim() || "unknown";
+}
+
+if (fs.existsSync(BUNDLED_YTDLP)) {
+  if (checkVersion(BUNDLED_YTDLP)) {
+    const stageDir = fs.mkdtempSync(
+      path.join(path.dirname(BUNDLED_YTDLP), ".yt-dlp-update-"),
+    );
+    const staged = path.join(stageDir, "yt-dlp");
+    try {
+      fs.copyFileSync(BUNDLED_YTDLP, staged);
+      fs.chmodSync(staged, 0o755);
+      const result = spawnSync(staged, ["-U"], {
+        stdio: "inherit",
+        timeout: 120_000,
+        killSignal: "SIGKILL",
+      });
+      if (result.error || result.status !== 0) {
+        console.error(
+          "yt-dlp update failed or timed out; keeping existing copy",
+        );
+        process.exitCode = result.status ?? 1;
+      } else if (!checkVersion(staged)) {
+        console.error(
+          "yt-dlp update produced a binary that does not run; keeping existing copy",
+        );
+        process.exitCode = 1;
+      } else {
+        fs.chmodSync(staged, 0o755);
+        fs.renameSync(staged, BUNDLED_YTDLP);
+        process.exitCode = 0;
+      }
+    } finally {
+      fs.rmSync(stageDir, { recursive: true, force: true });
+    }
+    process.exit(process.exitCode ?? 1);
+  }
+  console.warn("existing yt-dlp does not run; reinstalling");
 }
 
 const asset = ASSETS[`${process.platform}-${process.arch}`];
@@ -39,19 +77,21 @@ if (!response.ok) {
   process.exit(1);
 }
 fs.mkdirSync(path.dirname(BUNDLED_YTDLP), { recursive: true });
-const temp = `${BUNDLED_YTDLP}.download`;
-fs.writeFileSync(temp, Buffer.from(await response.arrayBuffer()), {
-  mode: 0o755,
-});
-fs.renameSync(temp, BUNDLED_YTDLP);
-
-const version = spawnSync(BUNDLED_YTDLP, ["--version"], {
-  encoding: "utf8",
-  timeout: 15_000,
-  killSignal: "SIGKILL",
-});
-if (version.status !== 0) {
-  console.error("yt-dlp was downloaded but does not run");
-  process.exit(1);
+const temp = `${BUNDLED_YTDLP}.download.${process.pid}`;
+try {
+  fs.writeFileSync(temp, Buffer.from(await response.arrayBuffer()), {
+    mode: 0o755,
+  });
+  fs.chmodSync(temp, 0o755);
+  const version = checkVersion(temp);
+  if (!version) {
+    console.error("yt-dlp was downloaded but does not run");
+    fs.rmSync(temp, { force: true });
+    process.exit(1);
+  }
+  fs.renameSync(temp, BUNDLED_YTDLP);
+  console.log(`yt-dlp ${version} installed at ${BUNDLED_YTDLP}`);
+} catch (error) {
+  fs.rmSync(temp, { force: true });
+  throw error;
 }
-console.log(`yt-dlp ${version.stdout.trim()} installed at ${BUNDLED_YTDLP}`);

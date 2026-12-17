@@ -247,33 +247,47 @@ export default async function musicRoutes(router) {
   );
   // A source is a ticket for this account that runs out in minutes, so it is
   // never cached.
-  router.get("/source/:id", sources, (req, res) =>
-    answer(res, 0, async () => {
-      const id = videoId(req.params.id);
-      const quality = req.query.quality === "saver" ? "saver" : "normal";
-      const source = await resolveSource(id, {
-        quality,
-        fresh: req.query.fresh === "1",
-      });
-      return access.ticketFor(req.uuid, id, quality, source);
-    }),
-  );
-  router.get("/alternate/:id", sources, (req, res) =>
-    answer(res, 0, async () => {
-      const other = await ytmusic.alternate(videoId(req.params.id));
-      if (!other)
-        throw Object.assign(new Error("no other version found"), {
-          status: 404,
+  router.get("/source/:id", sources, (req, res) => {
+    const abort = requestAbort(res);
+    return answer(res, 0, async () => {
+      try {
+        const id = videoId(req.params.id);
+        const quality = req.query.quality === "saver" ? "saver" : "normal";
+        const source = await resolveSource(id, {
+          quality,
+          fresh: req.query.fresh === "1",
+          signal: abort.signal,
         });
-      const quality = req.query.quality === "saver" ? "saver" : "normal";
-      const source = await resolveSource(other.id, { quality });
-      return {
-        id: other.id,
-        track: other,
-        source: access.ticketFor(req.uuid, other.id, quality, source),
-      };
-    }),
-  );
+        return access.ticketFor(req.uuid, id, quality, source);
+      } finally {
+        abort.cleanup();
+      }
+    });
+  });
+  router.get("/alternate/:id", sources, (req, res) => {
+    const abort = requestAbort(res);
+    return answer(res, 0, async () => {
+      try {
+        const other = await ytmusic.alternate(videoId(req.params.id));
+        if (!other)
+          throw Object.assign(new Error("no other version found"), {
+            status: 404,
+          });
+        const quality = req.query.quality === "saver" ? "saver" : "normal";
+        const source = await resolveSource(other.id, {
+          quality,
+          signal: abort.signal,
+        });
+        return {
+          id: other.id,
+          track: other,
+          source: access.ticketFor(req.uuid, other.id, quality, source),
+        };
+      } finally {
+        abort.cleanup();
+      }
+    });
+  });
   router.get("/stream/:ticket", streamAudio);
   router.get("/artwork", relayArtwork);
   // Old unsigned audio URLs: gone, so a player still holding one asks /source
@@ -331,6 +345,18 @@ function cacheFor(res, seconds) {
   }
 }
 
+function requestAbort(res) {
+  const controller = new AbortController();
+  const onClose = () => {
+    if (!res.raw.writableEnded) controller.abort();
+  };
+  res.raw.on("close", onClose);
+  return {
+    signal: controller.signal,
+    cleanup: () => res.raw.off("close", onClose),
+  };
+}
+
 async function answer(res, seconds, load) {
   try {
     const body = await load();
@@ -338,6 +364,7 @@ async function answer(res, seconds, load) {
     return res.send(body);
   } catch (error) {
     const status = error.status ?? 502;
+    if (status === 499) return res.status(499).send();
     if (status === 503) {
       return res
         .status(503)
@@ -384,7 +411,13 @@ async function streamAudio(req, res) {
     req.log.warn({ uuid: ticket.a, limit: "stream" }, "music limit hit");
     return tooMany(res, wait);
   }
-  const release = await access.openStream(ticket.a);
+  const controller = new AbortController();
+  const release = await access.openStream(ticket.a, {
+    onLost() {
+      controller.abort();
+      if (!res.raw.destroyed) res.raw.destroy();
+    },
+  });
   if (!release) {
     res.header("Retry-After", "5");
     return res.status(429).send({ error: "too many streams" });
@@ -406,7 +439,6 @@ async function streamAudio(req, res) {
     return store.sendFile(req, res, kept, cacheControl);
   }
 
-  const controller = new AbortController();
   // The response closes when it finishes or the listener goes away.
   res.raw.on("close", () => controller.abort());
   const headers = {
@@ -497,7 +529,6 @@ async function relayArtwork(req, res) {
   const name = createHash("sha1").update(url.href).digest("hex");
   const kept = await store.findFile("art", name);
   if (kept && kept.size <= MAX_ART_BYTES && RASTER.test(kept.type)) {
-    cacheFor(res, YEAR);
     return store.sendFile(req, res, kept, cacheControl);
   }
   const popular = store.hit(`art:${url.href}`);

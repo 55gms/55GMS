@@ -114,7 +114,10 @@ export async function writeJson(key, value) {
       file("meta", `${hash(key)}.json`),
       JSON.stringify({ key, savedAt: Date.now(), value }),
     );
-  } catch {}
+    return true;
+  } catch {
+    return false;
+  }
 }
 
 async function writeAtomic(p, data) {
@@ -125,27 +128,62 @@ async function writeAtomic(p, data) {
 
 // --- files (audio, artwork) --------------------------------------------------
 
-// A kept file: its path, size and the details saved beside it.
+function generationName(name) {
+  const gen = `${Date.now().toString(36)}-${process.pid}-${crypto.randomBytes(4).toString("hex")}`;
+  return `${name}.${gen}.blob`;
+}
+
+function isGenerationFor(name, blob) {
+  return (
+    typeof blob === "string" &&
+    !blob.includes("/") &&
+    !blob.includes("\\") &&
+    blob.startsWith(`${name}.`) &&
+    blob.endsWith(".blob")
+  );
+}
+
+function manifestBlobName(logicalName, info) {
+  if (!info || typeof info !== "object") return null;
+  if (info.blob !== undefined) {
+    return isGenerationFor(logicalName, info.blob) ? info.blob : null;
+  }
+  return logicalName;
+}
+
+// A kept file: its generation path, manifest path, size and saved details.
 export async function findFile(dir, name) {
   const p = file(dir, name);
-  const [stat, info] = await Promise.all([
-    exists(p),
-    fsp
-      .readFile(`${p}.json`, "utf8")
-      .then(JSON.parse)
-      .catch(() => null),
-  ]);
-  if (!stat || !info) return null;
-  return { ...info, path: p, size: stat.size };
+  const manifestPath = `${p}.json`;
+  const info = await fsp
+    .readFile(manifestPath, "utf8")
+    .then(JSON.parse)
+    .catch(() => null);
+  const blobName = manifestBlobName(name, info);
+  if (!blobName) return null;
+  const blobPath = file(dir, blobName);
+  const stat = await exists(blobPath);
+  if (!stat) return null;
+  return { ...info, path: blobPath, manifestPath, size: stat.size };
 }
 
 export async function writeFile(dir, name, data, info) {
+  let blobPath;
   try {
     await ensureDirs();
     const p = file(dir, name);
-    await writeAtomic(p, data);
-    await writeAtomic(`${p}.json`, JSON.stringify(info));
-  } catch {}
+    const blob = generationName(name);
+    blobPath = file(dir, blob);
+    await writeAtomic(blobPath, data);
+    await writeAtomic(
+      `${p}.json`,
+      JSON.stringify({ ...info, size: data.length, blob }),
+    );
+    return true;
+  } catch {
+    if (blobPath) await fsp.rm(blobPath, { force: true }).catch(() => {});
+    return false;
+  }
 }
 
 // A private working directory inside the cache, on the same filesystem as the
@@ -155,14 +193,22 @@ export async function tempDir() {
   return fsp.mkdtemp(path.join(CACHE_DIR, "tmp", "w-"));
 }
 
-// Moves a finished file (from tempDir) into dir/name with its details.
+// Moves a finished file (from tempDir) into a unique generation blob and
+// publishes the pair atomically through its manifest rename.
 export async function adopt(dir, name, source, info) {
   await ensureDirs();
   const p = file(dir, name);
   const { size } = await fsp.stat(source);
   if (!size || size > MAX_AUDIO_BYTES) throw new Error("invalid audio size");
-  await writeAtomic(`${p}.json`, JSON.stringify({ ...info, size }));
-  await fsp.rename(source, p);
+  const blob = generationName(name);
+  const blobPath = file(dir, blob);
+  await fsp.rename(source, blobPath);
+  try {
+    await writeAtomic(`${p}.json`, JSON.stringify({ ...info, size, blob }));
+  } catch (error) {
+    await fsp.rm(blobPath, { force: true }).catch(() => {});
+    throw error;
+  }
 }
 
 // Downloads `url` to dir/name unless another worker already is. The response
@@ -181,9 +227,10 @@ export async function download(dir, name, url, headers, info) {
 async function downloadFile(dir, name, url, headers, info) {
   await ensureDirs();
   const p = file(dir, name);
-  if (await exists(p)) return false;
+  if (await findFile(dir, name)) return false;
   const part = `${p}.part`;
   let handle;
+  let blobPath;
   try {
     handle = await fsp.open(part, "wx");
   } catch {
@@ -226,12 +273,15 @@ async function downloadFile(dir, name, url, headers, info) {
     if (!size || (expected && size !== expected)) {
       throw new Error(`short download ${size}/${expected}`);
     }
-    await writeAtomic(`${p}.json`, JSON.stringify({ ...info, size }));
-    await fsp.rename(part, p);
+    const blob = generationName(name);
+    blobPath = file(dir, blob);
+    await fsp.rename(part, blobPath);
+    await writeAtomic(`${p}.json`, JSON.stringify({ ...info, size, blob }));
     return true;
   } catch (error) {
     await handle?.close().catch(() => {});
     await fsp.rm(part, { force: true });
+    if (blobPath) await fsp.rm(blobPath, { force: true }).catch(() => {});
     throw error;
   }
 }
@@ -250,6 +300,7 @@ export function sendFile(req, res, kept, cacheControl) {
       start = Math.max(0, total - Number(match[2]));
     }
     if (start > end || start >= total) {
+      res.header("Cache-Control", "private, no-store");
       return res.status(416).header("Content-Range", `bytes */${total}`).send();
     }
     res.status(206).header("Content-Range", `bytes ${start}-${end}/${total}`);
@@ -257,6 +308,17 @@ export function sendFile(req, res, kept, cacheControl) {
     res.status(200);
   }
   touch(kept.path);
+  if (kept.manifestPath) touch(kept.manifestPath);
+  if (cacheControl.startsWith("public")) {
+    for (const name of [
+      "CDN-Cache-Control",
+      "Surrogate-Control",
+      "Pragma",
+      "Expires",
+    ]) {
+      res.removeHeader(name);
+    }
+  }
   res.header("Content-Type", kept.type);
   res.header("Content-Length", String(end - start + 1));
   res.header("Accept-Ranges", "bytes");
@@ -268,15 +330,75 @@ export function sendFile(req, res, kept, cacheControl) {
 // --- upkeep --------------------------------------------------------------------
 
 // Once an hour one worker drops hit logs that have gone quiet, dead .part
-// files, and, when the cache is over its cap, the least recently used kept
-// files until it is back under 90% of it.
+// files, superseded generation blobs, and, when the cache is over its cap,
+// the least recently used kept files until it is back under 90% of it.
 export async function sweep(log = console) {
   await ensureDirs();
   const now = Date.now();
   const entries = [];
   for (const dir of DIRS) {
     const base = path.join(CACHE_DIR, dir);
-    for (const name of await fsp.readdir(base)) {
+    const names = await fsp.readdir(base);
+    if (dir === "audio" || dir === "art") {
+      const manifests = [];
+      const dataFiles = [];
+      for (const name of names) {
+        const p = path.join(base, name);
+        const stat = await exists(p);
+        if (!stat) continue;
+        if (name.endsWith(".part") || name.endsWith(".tmp")) {
+          if (now - stat.mtimeMs > STALE_PART) await fsp.rm(p, { force: true });
+          continue;
+        }
+        if (name.endsWith(".json")) {
+          manifests.push({ name, p, stat });
+        } else {
+          dataFiles.push({ name, p, stat });
+        }
+      }
+      const referenced = new Set();
+      for (const m of manifests) {
+        const logicalName = m.name.slice(0, -5);
+        const info = await fsp
+          .readFile(m.p, "utf8")
+          .then(JSON.parse)
+          .catch(() => null);
+        const blobName = manifestBlobName(logicalName, info);
+        if (!blobName) {
+          if (now - m.stat.mtimeMs > STALE_PART) {
+            await fsp.rm(m.p, { force: true });
+          }
+          continue;
+        }
+        const blobPath = path.join(base, blobName);
+        const blobStat = await exists(blobPath);
+        if (!blobStat) {
+          if (now - m.stat.mtimeMs > STALE_PART) {
+            await fsp.rm(m.p, { force: true });
+          }
+          continue;
+        }
+        referenced.add(blobName);
+        entries.push({
+          p: blobPath,
+          logicalName,
+          blobName,
+          manifestPath: m.p,
+          size: blobStat.size,
+          used: Math.max(blobStat.mtimeMs, m.stat.mtimeMs),
+          dir,
+        });
+      }
+      for (const f of dataFiles) {
+        if (referenced.has(f.name)) continue;
+        if (now - f.stat.mtimeMs > STALE_PART) {
+          await fsp.rm(f.p, { force: true });
+        }
+      }
+      continue;
+    }
+
+    for (const name of names) {
       const p = path.join(base, name);
       const stat = await exists(p);
       if (!stat) continue;
@@ -295,8 +417,6 @@ export async function sweep(log = console) {
         if (now - stat.mtimeMs > STALE_PART) await fsp.rm(p, { force: true });
         continue;
       }
-      // A sidecar goes with its file.
-      if (dir !== "meta" && name.endsWith(".json")) continue;
       entries.push({ p, size: stat.size, used: stat.mtimeMs, dir });
     }
   }
@@ -306,8 +426,17 @@ export async function sweep(log = console) {
   let removed = 0;
   for (const e of entries) {
     if (total <= MAX_BYTES * 0.9) break;
-    await fsp.rm(e.p, { force: true });
-    if (e.dir !== "meta") await fsp.rm(`${e.p}.json`, { force: true });
+    if (e.dir === "meta") {
+      await fsp.rm(e.p, { force: true });
+    } else {
+      const current = await fsp
+        .readFile(e.manifestPath, "utf8")
+        .then(JSON.parse)
+        .catch(() => null);
+      if (manifestBlobName(e.logicalName, current) !== e.blobName) continue;
+      await fsp.rm(e.manifestPath, { force: true });
+      await fsp.rm(e.p, { force: true });
+    }
     total -= e.size;
     removed++;
   }

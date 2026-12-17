@@ -99,6 +99,7 @@ export function checkKey(key) {
 // --- audio tickets ---------------------------------------------------------
 
 export function sealTicket(payload) {
+  if (!enabled()) throw fail(503, "unavailable", "music is unavailable");
   const iv = crypto.randomBytes(12);
   const cipher = crypto.createCipheriv("aes-256-gcm", KEY, iv);
   const body = Buffer.concat([
@@ -286,6 +287,91 @@ redis.call("ZADD", KEYS[1], ARGV[2], ARGV[4])
 redis.call("PEXPIRE", KEYS[1], ARGV[5])
 return 1`;
 
+const RENEW = `
+redis.call("ZREMRANGEBYSCORE", KEYS[1], "-inf", ARGV[1])
+if redis.call("ZSCORE", KEYS[1], ARGV[4]) then
+  redis.call("ZADD", KEYS[1], ARGV[2], ARGV[4])
+  redis.call("PEXPIRE", KEYS[1], ARGV[5])
+  return 1
+end
+if redis.call("ZCARD", KEYS[1]) >= tonumber(ARGV[3]) then return 0 end
+redis.call("ZADD", KEYS[1], ARGV[2], ARGV[4])
+redis.call("PEXPIRE", KEYS[1], ARGV[5])
+return 1`;
+
+const MAX_PENDING_REMOVALS = 10_000;
+const pendingRemovals = new Map();
+let removalTimer = null;
+
+function queueRemoval(key, id, expiresAt) {
+  if (expiresAt <= Date.now()) return;
+  const token = `${key}\0${id}`;
+  if (
+    !pendingRemovals.has(token) &&
+    pendingRemovals.size >= MAX_PENDING_REMOVALS
+  ) {
+    const oldest = pendingRemovals.keys().next().value;
+    if (oldest !== undefined) pendingRemovals.delete(oldest);
+  }
+  pendingRemovals.set(token, { key, id, expiresAt });
+  scheduleRemovalFlush();
+}
+
+function scheduleRemovalFlush() {
+  if (removalTimer || pendingRemovals.size === 0) return;
+  const delay = Math.max(1000, redisDownUntil - Date.now() + 50);
+  removalTimer = setTimeout(() => {
+    removalTimer = null;
+    flushPendingRemovals().catch(() => {});
+  }, delay);
+  removalTimer.unref?.();
+}
+
+async function flushPendingRemovals(onlyKey = null) {
+  const now = Date.now();
+  for (const [token, entry] of pendingRemovals) {
+    if (entry.expiresAt <= now) pendingRemovals.delete(token);
+  }
+  if (pendingRemovals.size === 0) return;
+  if (!process.env.REDIS_URL || Date.now() < redisDownUntil) {
+    scheduleRemovalFlush();
+    return;
+  }
+  for (const [token, entry] of [...pendingRemovals]) {
+    if (onlyKey && entry.key !== onlyKey) continue;
+    if (entry.expiresAt <= Date.now()) {
+      pendingRemovals.delete(token);
+      continue;
+    }
+    try {
+      const answer = await redis(["ZREM", entry.key, entry.id]);
+      if (answer === null || answer === undefined) break;
+      pendingRemovals.delete(token);
+    } catch {
+      break;
+    }
+  }
+  if (pendingRemovals.size > 0) scheduleRemovalFlush();
+}
+
+function releaseLease(key, id, expiresAt) {
+  if (!process.env.REDIS_URL) return;
+  if (Date.now() < redisDownUntil) {
+    queueRemoval(key, id, expiresAt);
+    return;
+  }
+  redis(["ZREM", key, id]).then(
+    (answer) => {
+      if (answer === null || answer === undefined) {
+        queueRemoval(key, id, expiresAt);
+      }
+    },
+    () => {
+      queueRemoval(key, id, expiresAt);
+    },
+  );
+}
+
 function openLocally(uuid) {
   const count = open.get(uuid) ?? 0;
   if (count >= MAX_OPEN_STREAMS) return null;
@@ -299,10 +385,12 @@ function openLocally(uuid) {
 
 // Resolves to a function that closes the stream, or null when the account
 // already has MAX_OPEN_STREAMS open.
-export async function openStream(uuid) {
+export async function openStream(uuid, { onLost } = {}) {
   const key = `music:streams:${uuid}`;
   const id = crypto.randomUUID();
+  await flushPendingRemovals(key);
   const now = Date.now();
+  let leaseEndsAt = now + STREAM_LEASE_MS;
   let allowed;
   try {
     allowed = await redis([
@@ -311,7 +399,7 @@ export async function openStream(uuid) {
       "1",
       key,
       String(now),
-      String(now + STREAM_LEASE_MS),
+      String(leaseEndsAt),
       String(MAX_OPEN_STREAMS),
       id,
       String(STREAM_LEASE_MS),
@@ -320,6 +408,7 @@ export async function openStream(uuid) {
     allowed = null;
   }
 
+  let closed = false;
   let close;
   if (allowed === null || allowed === undefined) {
     close = openLocally(uuid);
@@ -328,25 +417,42 @@ export async function openStream(uuid) {
     return null;
   } else {
     const renew = setInterval(() => {
+      if (closed) return;
+      const renewNow = Date.now();
+      const nextEndsAt = renewNow + STREAM_LEASE_MS;
       redis([
         "EVAL",
-        `redis.call("ZADD", KEYS[1], "XX", ARGV[1], ARGV[2])
-         return redis.call("PEXPIRE", KEYS[1], ARGV[3])`,
+        RENEW,
         "1",
         key,
-        String(Date.now() + STREAM_LEASE_MS),
+        String(renewNow),
+        String(nextEndsAt),
+        String(MAX_OPEN_STREAMS),
         id,
         String(STREAM_LEASE_MS),
-      ]).catch(() => {});
+      ])
+        .then((kept) => {
+          if (kept === null || kept === undefined) return;
+          if (Number(kept) === 1) {
+            leaseEndsAt = nextEndsAt;
+            if (closed) releaseLease(key, id, leaseEndsAt);
+            return;
+          }
+          if (!closed) {
+            clearInterval(renew);
+            closed = true;
+            onLost?.();
+          }
+        })
+        .catch(() => {});
     }, STREAM_LEASE_MS / 2);
     renew.unref?.();
     close = () => {
       clearInterval(renew);
-      redis(["ZREM", key, id]).catch(() => {});
+      releaseLease(key, id, leaseEndsAt);
     };
   }
 
-  let closed = false;
   return () => {
     if (closed) return;
     closed = true;

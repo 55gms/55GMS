@@ -56,12 +56,17 @@ async function cached(key, ttl, load) {
 // worker, and still answers when YouTube does not. Kept data older than a week
 // is refreshed in the background.
 const onDisk = new Set();
+const writing = new Set();
 
 async function kept(key, ttl, load) {
   const popular = store.hit(`meta:${key}`);
   const value = await cached(key, ttl, async () => {
     const disk = await store.readJson(key);
-    if (!disk) return load();
+    if (!disk) {
+      onDisk.delete(key);
+      return load();
+    }
+    if (onDisk.size > 50_000) onDisk.clear();
     onDisk.add(key);
     if (disk.age > store.META_REFRESH_AFTER) {
       Promise.resolve()
@@ -71,10 +76,16 @@ async function kept(key, ttl, load) {
     }
     return disk.value;
   });
-  if (!onDisk.has(key) && (await popular)) {
-    if (onDisk.size > 50_000) onDisk.clear();
-    onDisk.add(key);
-    store.writeJson(key, value);
+  if (!onDisk.has(key) && !writing.has(key) && (await popular)) {
+    writing.add(key);
+    store
+      .writeJson(key, value)
+      .then((ok) => {
+        if (!ok) return;
+        if (onDisk.size > 50_000) onDisk.clear();
+        onDisk.add(key);
+      })
+      .finally(() => writing.delete(key));
   }
   return value;
 }
@@ -241,8 +252,12 @@ export function album(id) {
     const info = {
       id,
       title: text(header.title),
-      artist: text(strap) || "",
-      artistId: artistRun?.endpoint?.payload?.browseId || null,
+      artist: text(strap) || text(header.author?.name ?? header.author) || "",
+      artistId:
+        artistRun?.endpoint?.payload?.browseId ||
+        header.author?.channel_id ||
+        header.author?.endpoint?.payload?.browseId ||
+        null,
       year: text(header.subtitle).match(/\b(19|20)\d{2}\b/)?.[0] || "",
       description: text(header.description?.description ?? header.description),
       cover: artwork(header, 300),
