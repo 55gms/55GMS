@@ -8,6 +8,15 @@ import { escapeHtml as h, icon, time } from "/assets/js/music-icons.js?v=1";
 // --- small pieces ------------------------------------------------------------------
 
 const MUSIC_ICON = icon("music");
+// Shown in place of the number while a row's song plays.
+const EQ = `<span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>`;
+
+// The round play button a card shows on hover: plays without opening the page.
+function cardPlay(kind, id, title) {
+  return `<button type="button" class="mu-card-play" data-act="play-card" data-kind="${kind}" data-id="${h(
+    id,
+  )}" aria-label="Play ${h(title)}">${icon("play")}</button>`;
+}
 
 export function art(src, { round = false, liked = false, cls = "" } = {}) {
   if (liked) return `<div class="art liked ${cls}">${icon("heart")}</div>`;
@@ -73,7 +82,7 @@ export function trackRow(t, i, list, opts = {}) {
   if (compact) return `<div ${attrs}>${main}${moreBtn}</div>`;
   return `<div ${attrs}><span class="num"><span>${number}</span>${icon(
     "play",
-  )}</span>${main}${album}${likeBtn}<time>${t.duration ? time(t.duration) : ""}</time>${moreBtn}</div>`;
+  )}${EQ}</span>${main}${album}${likeBtn}<time>${t.duration ? time(t.duration) : ""}</time>${moreBtn}</div>`;
 }
 
 export function trackTable(tracks, list, opts = {}) {
@@ -87,7 +96,9 @@ export function trackTable(tracks, list, opts = {}) {
 
 export function card(item, kind) {
   if (kind === "album")
-    return `<a class="mu-card" href="/music/album/${h(item.id)}">${art(item.cover)}<b>${h(
+    return `<a class="mu-card" href="/music/album/${h(item.id)}"><div class="cov">${art(
+      item.cover,
+    )}${cardPlay("album", item.id, item.title)}</div><b>${h(
       item.title,
     )}</b><small>${[
       item.type === "single" ? "Single" : "",
@@ -98,26 +109,34 @@ export function card(item, kind) {
       .map(h)
       .join(" · ")}</small></a>`;
   if (kind === "artist")
-    return `<a class="mu-card round" href="/music/artist/${h(item.id)}">${art(
+    return `<a class="mu-card round" href="/music/artist/${h(item.id)}"><div class="cov">${art(
       item.cover,
       {
         round: true,
       },
-    )}<b>${h(item.name)}</b><small>Artist</small></a>`;
+    )}${cardPlay("artist", item.id, item.name)}</div><b>${h(item.name)}</b><small>Artist</small></a>`;
   if (kind === "yt")
-    return `<a class="mu-card" href="/music/yt/${h(item.id)}">${art(item.cover)}<b>${h(
+    return `<a class="mu-card" href="/music/yt/${h(item.id)}"><div class="cov">${art(
+      item.cover,
+    )}${cardPlay("yt", item.id, item.title)}</div><b>${h(
       item.title,
     )}</b><small>${h(item.subtitle || "")}</small></a>`;
   if (kind === "mix")
-    return `<a class="mu-card" href="/music/mix/${h(item.id)}"><div class="art">${
+    return `<a class="mu-card" href="/music/mix/${h(item.id)}"><div class="cov"><div class="art">${
       item.cover
         ? `<img src="${h(item.cover)}" alt="" loading="lazy">`
         : MUSIC_ICON
-    }<span class="label">${h(item.title)}</span></div><b>${h(item.title)}</b><small>${h(
+    }<span class="label">${h(item.title)}</span></div>${cardPlay(
+      "mix",
+      item.id,
+      item.title,
+    )}</div><b>${h(item.title)}</b><small>${h(
       (item.artists || []).join(", "),
     )}</small></a>`;
   if (kind === "playlist")
-    return `<a class="mu-card" href="/music/playlist/${h(item.id)}">${mosaic(item.covers)}<b>${h(
+    return `<a class="mu-card" href="/music/playlist/${h(item.id)}"><div class="cov">${mosaic(
+      item.covers,
+    )}${cardPlay("playlist", item.id, item.name)}</div><b>${h(
       item.name,
     )}</b><small>${item.count} ${item.count === 1 ? "song" : "songs"}</small></a>`;
   return "";
@@ -152,8 +171,17 @@ export function moreCards(btn, items) {
 }
 
 export function section(title, viewAllHref, body) {
+  // A row of cards scrolls sideways with arrows in the heading.
+  const arrows = body.startsWith('<div class="mu-cards row">')
+    ? `<span class="mu-arrows"><button type="button" class="icon-btn" data-act="scroll-row" data-dir="-1" aria-label="Scroll back">${icon(
+        "left",
+      )}</button><button type="button" class="icon-btn" data-act="scroll-row" data-dir="1" aria-label="Scroll on">${icon(
+        "right",
+      )}</button></span>`
+    : "";
+  const all = viewAllHref ? `<a href="${h(viewAllHref)}">View all</a>` : "";
   return `<section class="mu-sec"><div class="mu-sec-head"><h2>${h(title)}</h2>${
-    viewAllHref ? `<a href="${h(viewAllHref)}">View all</a>` : ""
+    all || arrows ? `<span class="mu-sec-tools">${all}${arrows}</span>` : ""
   }</div>${body}</section>`;
 }
 
@@ -163,11 +191,12 @@ function quickTile(href, artHtml, title, sub) {
   }</span></a>`;
 }
 
+// A placeholder shaped like the page it stands for: a header, then rows.
 function skeleton(rows = 6) {
-  return `<div class="mu-skel" style="height:220px;margin-bottom:24px"></div>${Array.from(
-    { length: rows },
-    () => `<div class="mu-skel" style="height:48px;margin-bottom:8px"></div>`,
-  ).join("")}`;
+  const row = `<div class="mu-skel-row"><i class="mu-skel sq"></i><span><i class="mu-skel ln"></i><i class="mu-skel ln short"></i></span></div>`;
+  return `<div class="mu-skel-page" aria-busy="true" aria-label="Loading"><div class="mu-skel-head"><i class="mu-skel cover"></i><span><i class="mu-skel ln tiny"></i><i class="mu-skel ln title"></i><i class="mu-skel ln short"></i></span></div>${row.repeat(
+    rows,
+  )}</div>`;
 }
 
 function failure(e) {
@@ -189,8 +218,13 @@ function totalTime(tracks) {
   return hrs ? `${hrs} hr ${mins} min` : `${mins} min`;
 }
 
+// Page header. The first cover in artHtml, blurred, washes the top of the page.
 function header({ kind, title, artHtml, meta, desc, round }) {
-  return `<div class="mu-head${round ? " round" : ""}">${artHtml}<div><div class="kind">${h(
+  const cover = artHtml.match(/<img src="([^"]+)"/)?.[1];
+  const wash = cover
+    ? `<div class="mu-wash" aria-hidden="true"><img src="${cover}" alt=""></div>`
+    : "";
+  return `${wash}<div class="mu-head${round ? " round" : ""}">${artHtml}<div class="mu-head-text"><div class="kind">${h(
     kind,
   )}</div><h1>${h(title)}</h1>${meta ? `<div class="meta">${meta}</div>` : ""}${
     desc ? `<p class="desc">${h(desc)}</p>` : ""
