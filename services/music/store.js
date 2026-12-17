@@ -32,7 +32,7 @@ export const META_REFRESH_AFTER = 7 * 24 * 60 * 60 * 1000;
 const STALE_PART = 10 * 60 * 1000;
 const SWEEP_EVERY = 60 * 60 * 1000;
 
-const DIRS = ["hits", "audio", "art", "meta"];
+const DIRS = ["hits", "audio", "art", "meta", "tmp"];
 let ready = null;
 
 function ensureDirs() {
@@ -146,6 +146,23 @@ export async function writeFile(dir, name, data, info) {
   } catch {}
 }
 
+// A private working directory inside the cache, on the same filesystem as the
+// kept files. The caller removes it; the sweep removes any left behind.
+export async function tempDir() {
+  await ensureDirs();
+  return fsp.mkdtemp(path.join(CACHE_DIR, "tmp", "w-"));
+}
+
+// Moves a finished file (from tempDir) into dir/name with its details.
+export async function adopt(dir, name, source, info) {
+  await ensureDirs();
+  const p = file(dir, name);
+  const { size } = await fsp.stat(source);
+  if (!size) throw new Error("empty file");
+  await writeAtomic(`${p}.json`, JSON.stringify({ ...info, size }));
+  await fsp.rename(source, p);
+}
+
 // Downloads `url` to dir/name unless another worker already is. The response
 // must be whole: a short read leaves nothing behind.
 export async function download(dir, name, url, headers, info) {
@@ -235,6 +252,13 @@ export async function sweep(log = console) {
       const p = path.join(base, name);
       const stat = await exists(p);
       if (!stat) continue;
+      if (dir === "tmp") {
+        // Working directories left by a lookup that died.
+        if (now - stat.mtimeMs > STALE_PART) {
+          await fsp.rm(p, { recursive: true, force: true });
+        }
+        continue;
+      }
       if (dir === "hits") {
         if (now - stat.mtimeMs > HIT_WINDOW) await fsp.rm(p, { force: true });
         continue;

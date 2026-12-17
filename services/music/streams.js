@@ -151,6 +151,10 @@ const BOT_CHECK = /not a bot|sign in to confirm you.re not/i;
 const COOKIE_WINDOW = 30 * 60 * 1000;
 let cookiesUntil = 0;
 
+// Signed-in lookups get URLs that refuse any client but yt-dlp itself (a
+// TVHTML5 link answers 403 to the same request from fetch or curl), so in
+// that mode yt-dlp downloads the song and it is kept on disk like a popular
+// one. Only the anonymous mode hands out relayable URLs.
 async function lookup(id, quality, cookieFile) {
   const args = [
     "--ignore-config",
@@ -159,27 +163,49 @@ async function lookup(id, quality, cookieFile) {
     "--no-progress",
     "-f",
     FORMATS[quality],
-    "--print",
-    "%(.{url,ext,acodec,filesize,duration})j",
   ];
   let directory;
   try {
     if (cookieFile) {
       // yt-dlp rewrites its jar. Give every process a private, writable
-      // copy, including when the configured export is mounted read-only.
-      directory = await fsp.mkdtemp(path.join(os.tmpdir(), "gms-ytdlp-"));
+      // copy, including when the configured export is mounted read-only. The
+      // directory is inside the cache, so the song can be renamed into place.
+      directory = await store.tempDir();
       const copy = path.join(directory, "cookies.txt");
       await fsp.copyFile(cookieFile, copy);
       await fsp.chmod(copy, 0o600);
-      args.push("--cookies", copy, "--js-runtimes", `node:${process.execPath}`);
+      args.push(
+        "--cookies",
+        copy,
+        "--js-runtimes",
+        `node:${process.execPath}`,
+        "--no-simulate",
+        "--no-mtime",
+        "-o",
+        path.join(directory, "song.%(ext)s"),
+        "--print",
+        "after_move:%(.{filepath,ext,duration})j",
+      );
+    } else {
+      args.push("--print", "%(.{url,ext,acodec,filesize,duration})j");
     }
     const out = await runYtdlp([...args, "--", id]);
     const info = JSON.parse(out.trim().split("\n").pop());
+    const type = info.ext === "webm" ? "audio/webm" : "audio/mp4";
+    if (cookieFile) {
+      if (!info.filepath) throw new Error("yt-dlp saved no file");
+      await store.adopt("audio", keptName(id, quality), info.filepath, {
+        id,
+        type,
+        duration: info.duration || null,
+      });
+      return { kept: true, t: type, d: info.duration || null, e: Infinity };
+    }
     if (!info.url) throw new Error("yt-dlp returned no URL");
     const expire = Number(new URL(info.url).searchParams.get("expire")) * 1000;
     return {
       u: info.url,
-      t: info.ext === "webm" ? "audio/webm" : "audio/mp4",
+      t: type,
       l: info.filesize || null,
       d: info.duration || null,
       e: expire || Date.now() + 5 * 60 * 60 * 1000,
@@ -298,6 +324,14 @@ export async function resolveSource(
     );
   }
   const payload = await pending;
+  if (payload.kept) {
+    return {
+      protocol: "progressive",
+      url: `/api/music/audio/${id}/${quality}`,
+      mime: payload.t,
+      duration: payload.d,
+    };
+  }
   if (await popular) keep(id, quality, payload);
   return {
     protocol: "progressive",
