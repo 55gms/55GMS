@@ -110,6 +110,7 @@ export function sealTicket(payload) {
 
 // The ticket's payload, or null when it is forged, damaged or expired.
 export function openTicket(token, now = Date.now()) {
+  if (!enabled()) return null;
   if (typeof token !== "string" || token.length > 4096) return null;
   try {
     const raw = Buffer.from(token, "base64url");
@@ -125,7 +126,13 @@ export function openTicket(token, now = Date.now()) {
       decipher.final(),
     ]);
     const payload = JSON.parse(zlib.inflateRawSync(plain).toString());
-    if (typeof payload.a !== "string" || typeof payload.x !== "number") {
+    if (
+      typeof payload.a !== "string" ||
+      typeof payload.x !== "number" ||
+      typeof payload.i !== "string" ||
+      !/^[A-Za-z0-9_-]{11}$/.test(payload.i) ||
+      !["normal", "saver"].includes(payload.q)
+    ) {
       return null;
     }
     if (payload.x <= now) return { expired: true };
@@ -322,11 +329,14 @@ export async function openStream(uuid) {
   } else {
     const renew = setInterval(() => {
       redis([
-        "ZADD",
+        "EVAL",
+        `redis.call("ZADD", KEYS[1], "XX", ARGV[1], ARGV[2])
+         return redis.call("PEXPIRE", KEYS[1], ARGV[3])`,
+        "1",
         key,
-        "XX",
         String(Date.now() + STREAM_LEASE_MS),
         id,
+        String(STREAM_LEASE_MS),
       ]).catch(() => {});
     }, STREAM_LEASE_MS / 2);
     renew.unref?.();

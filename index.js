@@ -242,7 +242,8 @@ try {
         features.accounts &&
         route !== "/api/logout" &&
         route !== "/api/stripe/webhook" &&
-        !route.startsWith("/api/krillion/")
+        !route.startsWith("/api/krillion/") &&
+        !route.startsWith("/api/music/")
       ) {
         renewSessionCookie(req, res);
       }

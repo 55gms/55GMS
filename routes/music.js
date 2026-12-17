@@ -364,6 +364,7 @@ const RELAY_HEADERS = [
 // this server's disk, or relayed from googlevideo.
 async function streamAudio(req, res) {
   cacheFor(res, 0);
+  if (!access.enabled()) return res.status(503).send({ error: "unavailable" });
   if (access.crossSite(req)) {
     return res.status(403).send({ error: "not allowed" });
   }
@@ -460,7 +461,11 @@ const ARTWORK_HOST = /(^|\.)(googleusercontent\.com|ytimg\.com|ggpht\.com)$/;
 // Cover art, for a signed-in account: ?k= from /key, or the session itself.
 // Images asked for often enough are kept on disk and served from there; the
 // rest are relayed.
+const MAX_ART_BYTES = 2_000_000;
+const RASTER = /^image\/(jpeg|png|webp|gif|avif)$/i;
+
 async function relayArtwork(req, res) {
+  res.header("X-Content-Type-Options", "nosniff");
   cacheFor(res, 0);
   if (access.crossSite(req)) {
     return res.status(403).send({ error: "not allowed" });
@@ -491,7 +496,7 @@ async function relayArtwork(req, res) {
   }
   const name = createHash("sha1").update(url.href).digest("hex");
   const kept = await store.findFile("art", name);
-  if (kept) {
+  if (kept && kept.size <= MAX_ART_BYTES && RASTER.test(kept.type)) {
     cacheFor(res, YEAR);
     return store.sendFile(req, res, kept, cacheControl);
   }
@@ -507,14 +512,29 @@ async function relayArtwork(req, res) {
   } catch {
     return res.status(502).send();
   }
-  const type = upstream.headers.get("content-type") || "";
-  if (!upstream.ok || !type.startsWith("image/")) {
+  const type = upstream.headers.get("content-type")?.split(";")[0].trim();
+  if (
+    !upstream.ok ||
+    !RASTER.test(type) ||
+    Number(upstream.headers.get("content-length")) > MAX_ART_BYTES
+  ) {
     upstream.body?.cancel();
     return res.status(upstream.ok ? 502 : upstream.status).send();
   }
-  // Covers are small, so they are read whole and can be kept as they pass.
-  const body = Buffer.from(await upstream.arrayBuffer());
-  if (body.length && body.length <= 2_000_000 && (await popular)) {
+  const chunks = [];
+  let size = 0;
+  try {
+    for await (const chunk of upstream.body) {
+      size += chunk.length;
+      if (size > MAX_ART_BYTES) return res.status(502).send();
+      chunks.push(chunk);
+    }
+  } catch {
+    return res.status(502).send();
+  }
+  if (!size) return res.status(502).send();
+  const body = Buffer.concat(chunks, size);
+  if (await popular) {
     store.writeFile("art", name, body, { type, url: url.href });
   }
   cacheFor(res, YEAR);
