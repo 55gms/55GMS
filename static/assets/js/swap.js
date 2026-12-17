@@ -333,6 +333,11 @@
     return u ? u.host + u.pathname : src;
   }
 
+  // The <style> elements in <head> when this script runs: only the page's
+  // markup has run by then. Styles scripts add later (Font Awesome's kit,
+  // SweetAlert, the ads embed) are not the page's and must outlive it.
+  const markupStyles = new Set(document.head.querySelectorAll("style"));
+
   // On the first swap: the styles of the page that loaded normally, the ones
   // in its markup that are not shared. Styles scripts added (data-gms-keep,
   // or from other sites) stay.
@@ -343,7 +348,7 @@
         el.tagName === "LINK"
           ? !isShared(SHARED_STYLES, el.href) &&
             urlPath(el.href)?.origin === location.origin
-          : true,
+          : markupStyles.has(el),
       );
   }
 
@@ -554,10 +559,17 @@
         apply();
       }
 
-      scope.ready = [];
-      for (const s of scripts) await runScript(s);
-      const ready = scope.ready;
-      scope.ready = null;
+      // A later click may start its own swap while these scripts load: stop
+      // here then, so this page's code never runs on the next page.
+      const myScope = scope;
+      myScope.ready = [];
+      for (const s of scripts) {
+        if (mine !== navigation) return;
+        await runScript(s);
+      }
+      if (mine !== navigation) return;
+      const ready = myScope.ready;
+      myScope.ready = null;
       runReady(ready);
       if (pop) window.scrollTo(0, scroll);
       if (typeof window.gmsPageReady === "function") window.gmsPageReady();
@@ -566,7 +578,10 @@
       );
     } catch (error) {
       console.error("[swap]", error);
-      location.assign(target);
+      // A newer swap owns the page now; this one has nothing left to save.
+      if (mine !== navigation) return;
+      if (pop) location.replace(target);
+      else location.assign(target);
     }
   }
 

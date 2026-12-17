@@ -20,12 +20,12 @@
     <meta name="author" content="Rednotsus" />
     <meta http-equiv="Cache-control" content="public">
     <meta charset="utf-8">
-    <script src="/assets/js/swap.js?v=3"></script>
+    <script src="/assets/js/swap.js?v=4"></script>
 
     <link rel="stylesheet" href="/assets/css/gameframe.css?v=15" />
     <script src="/assets/js/script.js?v=38"></script>
 
-    <script src="/assets/js/cloud-saves.js?v=10"></script>
+    <script src="/assets/js/cloud-saves.js?v=11"></script>
 </head>
 
 <body>
@@ -113,6 +113,9 @@
             if (gameId) iframeElement.dataset.gmsGame = gameId;
             if (window.GMSSaves) GMSSaves.launch(iframeElement);
             else iframeElement.src = iframeElement.dataset.src;
+            // Swapped away (swap.js): stop watching this game's save.
+            if (window.GMSPage && window.GMSSaves && GMSSaves.detach)
+                GMSPage.onLeave(() => GMSSaves.detach());
         })();
     </script>
     </div>
