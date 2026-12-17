@@ -155,6 +155,7 @@ function disabledNavLinks() {
   if (!features.chat) hrefs.push("/chat");
   if (!features.accounts) hrefs.push("/profile");
   if (!features.billing) hrefs.push("/premium");
+  if (!features.music) hrefs.push("/music");
   if (!hrefs.length) return null;
   console.log(`[build] leaving out links: ${hrefs.join(", ")}`);
   return new RegExp(

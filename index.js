@@ -409,7 +409,12 @@ try {
   };
   app.all("/api", missingApi);
   app.all("/api/*", missingApi);
-  if (!features.accounts || !features.chat || !features.billing) {
+  if (
+    !features.accounts ||
+    !features.chat ||
+    !features.billing ||
+    !features.music
+  ) {
     app.addHook("onRequest", disabledPageRedirect(features));
   }
 
@@ -766,6 +771,7 @@ try {
     { path: "/l", file: "assets/404/loading.html" },
     { path: "/c", file: "chat.html" },
     { path: "/chat", file: "chat.html" },
+    { path: "/music", file: "music.html" },
   ];
 
   // Old address of the browser page; keep existing bookmarks working.
@@ -777,6 +783,10 @@ try {
 
   app.get("/chat/:chatId", (req, res) =>
     sendPublicFile(req, res, "chat.html", staticRoot),
+  );
+  // The Music page's views are client-side routes (docs/music.md).
+  app.get("/music/*", (req, res) =>
+    sendPublicFile(req, res, "music.html", staticRoot),
   );
   app.get("/misc/krillion/party/:code(^[A-Za-z]{4}$)", (req, res) =>
     res.sendFile("misc/krillion/party/room.html"),

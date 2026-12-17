@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <script src="/assets/js/swap.js?v=1"></script>
+    <meta
+      name="description"
+      content="55GMS - Reds Exploit Corner - Join the discord for links! Listen to music on 55GMS: search songs, albums and artists, make playlists, and read synced lyrics while you play."
+    />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="canonical" href="https://55gms.com/music" />
+    <meta name="application-name" content="55GMS" />
+    <meta name="theme-color" content="#000000" />
+    <meta property="og:site_name" content="55GMS - Reds Exploit Corner" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://55gms.com/music" />
+    <meta property="og:title" content="Music - 55GMS - Reds Exploit Corner" />
+    <meta
+      property="og:description"
+      content="55GMS - Reds Exploit Corner - Join the discord for links! Listen to music on 55GMS: search songs, albums and artists, make playlists, and read synced lyrics while you play."
+    />
+    <meta property="og:image" content="https://55gms.com/img/55gms.png" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Music - 55GMS - Reds Exploit Corner" />
+    <meta
+      name="twitter:description"
+      content="55GMS - Reds Exploit Corner - Join the discord for links! Listen to music on 55GMS: search songs, albums and artists, make playlists, and read synced lyrics while you play."
+    />
+    <meta name="twitter:image" content="https://55gms.com/img/55gms.png" />
+    <title>Google</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <link href="/assets/css/style.css?v=7" rel="stylesheet" />
+    <link rel="stylesheet" href="/assets/css/nav.css?v=7" />
+    <link rel="stylesheet" href="/assets/css/music-player.css?v=1" />
+    <script src="/assets/sj/hiring.js?v=2"></script>
+    <script src="/assets/js/script.js?v=28"></script>
+
+    <link href="/img/favicon.ico" rel="icon" type="image/x-icon" />
+    <script src="/assets/js/font.js" defer></script>
+    <script src="/assets/js/easteregg.min.js" async></script>
+    <meta http-equiv="Cache-Control" content="public, max-age=31536000" />
+  </head>
+
+  <body>
+    <nav>
+      <div class="navbar">
+        <a id="nav-title" href="/">Reds Exploit Corner</a>
+        <a href="/g"><i class="fa-solid fa-gamepad">&nbsp;</i>Games</a>
+        <a href="/a"><i class="fa-solid fa-box-archive">&nbsp;</i>Apps</a>
+        <a href="/music" aria-current="page"
+          ><i class="fa-solid fa-music">&nbsp;</i>Music</a
+        >
+        <a href="/-"><i class="fa-solid fa-tv">&nbsp;</i>Media</a>
+        <a href="/s"><i class="fa-solid fa-gears">&nbsp;</i>Settings</a>
+        <a href="/chat"><i class="fa-solid fa-comments">&nbsp;</i></a>
+        <a href="/profile"><i class="fa-solid fa-user"></i></a>
+      </div>
+    </nav>
+    <main id="music" class="gms-music">
+      <link rel="stylesheet" href="/assets/css/music.css?v=1" />
+      <div class="mu-app">
+        <aside class="mu-side" aria-label="Library"></aside>
+        <section class="mu-main">
+          <header class="mu-top">
+            <nav class="mu-tabs" aria-label="Music">
+              <a href="/music" data-tab="home">For you</a>
+              <a href="/music/explore" data-tab="explore">Explore</a>
+            </nav>
+            <label class="mu-search">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="11" cy="11" r="8" />
+                <path d="m21 21-4.3-4.3" />
+              </svg>
+              <input
+                type="search"
+                placeholder="Search songs, albums, artists"
+                aria-label="Search music"
+                autocomplete="off"
+                spellcheck="false"
+              />
+            </label>
+          </header>
+          <div class="mu-view" role="region" aria-live="polite"></div>
+        </section>
+      </div>
+      <div class="mu-bar"></div>
+      <div class="mu-toast" role="status" aria-live="polite" hidden></div>
+    </main>
+    <script type="module" src="/assets/js/music-app.js?v=1"></script>
+    <script>
+      // A later visit in the same tab: the module ran already, so start again.
+      if (window.GMSMusicApp) window.GMSMusicApp.start();
+    </script>
+  </body>
+</html>

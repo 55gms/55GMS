@@ -102,6 +102,7 @@ const ACCOUNT_PAGES = [
 ];
 const CHAT_PAGES = ["/c", "/chat"];
 const BILLING_PAGES = ["/premium"];
+const MUSIC_PAGES = ["/music"];
 
 // Sends visitors home from the pages of a feature that is turned off.
 export function disabledPageRedirect(features) {
@@ -109,6 +110,7 @@ export function disabledPageRedirect(features) {
     ...(features.accounts ? [] : ACCOUNT_PAGES),
     ...(features.chat ? [] : CHAT_PAGES),
     ...(features.billing ? [] : BILLING_PAGES),
+    ...(features.music ? [] : MUSIC_PAGES),
   ];
 
   return (req, res, next) => {
