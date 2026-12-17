@@ -63,3 +63,61 @@ export function signedIn() {
     return false;
   }
 }
+
+// Liked songs, shared by every player and view in the tab. Changes are
+// optimistic: the set changes at once and goes back if the server refuses.
+let likedSet = null;
+let likedLoad = null;
+const likedEvent = "gms:music-liked";
+
+export function likedIds() {
+  if (likedSet) return Promise.resolve(likedSet);
+  likedLoad ??= api("library/liked/ids")
+    .then((r) => (likedSet = new Set(r?.ids || [])))
+    .catch(() => {
+      likedLoad = null;
+      return new Set();
+    });
+  return likedLoad;
+}
+
+export function isLiked(id) {
+  return Boolean(likedSet?.has(id));
+}
+
+export async function setLiked(track, liked) {
+  const ids = await likedIds();
+  const was = ids.has(track.id);
+  if (was === liked) return;
+  const announce = () =>
+    window.dispatchEvent(
+      new CustomEvent(likedEvent, {
+        detail: { id: track.id, liked: ids.has(track.id) },
+      }),
+    );
+  liked ? ids.add(track.id) : ids.delete(track.id);
+  announce();
+  try {
+    await api(
+      `library/liked/${track.id}`,
+      liked ? { method: "PUT", body: track } : { method: "DELETE" },
+    );
+  } catch (e) {
+    was ? ids.add(track.id) : ids.delete(track.id);
+    announce();
+    throw e;
+  }
+}
+
+export function onLiked(fn) {
+  const handler = (e) => fn(e.detail);
+  const add = window.GMSSwap?.native?.addEventListener;
+  const remove = window.GMSSwap?.native?.removeEventListener;
+  add
+    ? add(window, likedEvent, handler)
+    : window.addEventListener(likedEvent, handler);
+  return () =>
+    remove
+      ? remove(window, likedEvent, handler)
+      : window.removeEventListener(likedEvent, handler);
+}

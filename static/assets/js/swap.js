@@ -689,9 +689,19 @@
 
   let musicModule = null;
   function music() {
-    musicModule ??= import("/assets/js/music-player.js?v=1").then(
-      (m) => m.default ?? window.GMSMusic,
-    );
+    musicModule ??= import("/assets/js/music-player.js?v=1").then(async (m) => {
+      const player = m.default ?? window.GMSMusic;
+      // The floating player, for signed-in listeners only.
+      if (player.signedIn) {
+        try {
+          const mini = await import("/assets/js/music-mini.js?v=1");
+          mini.mountMini(player);
+        } catch (error) {
+          console.error("[swap] music player:", error);
+        }
+      }
+      return player;
+    });
     musicModule.catch(() => {
       musicModule = null;
     });
