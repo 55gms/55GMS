@@ -156,6 +156,14 @@
   color: var(--site-text);
 }
 
+#gms-mini .like.is-on {
+  color: var(--site-accent);
+}
+
+#gms-mini .like.is-on svg {
+  fill: currentColor;
+}
+
 #gms-mini .mini-ctl .skip svg {
   width: 18px;
   height: 18px;

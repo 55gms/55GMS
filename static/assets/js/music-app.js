@@ -15,6 +15,7 @@ import { mountBar } from "/assets/js/music-bar.js?v=1";
 import { escapeHtml as h, icon } from "/assets/js/music-icons.js?v=1";
 import { openLyrics, lyricsOpen } from "/assets/js/music-lyrics.js?v=1";
 import * as views from "/assets/js/music-views.js?v=1";
+import { installEditing } from "/assets/js/music-edit.js?v=1";
 
 const ROUTES = [
   [/^\/music\/?$/, "home"],
@@ -81,6 +82,7 @@ function createApp(main) {
   let libLoad = null;
   let coll = null;
   let stopped = false;
+  let editing = null;
 
   // --- data ------------------------------------------------------------------------
 
@@ -246,6 +248,7 @@ function createApp(main) {
 
   async function route({ restoreScroll = null } = {}) {
     const seq = ++routeSeq;
+    editing?.closeMenu({ focus: false });
     const path = location.pathname.replace(/\/+$/, "") || "/";
     const found = match(path) || { name: "missing", params: {} };
     const q = new URLSearchParams(location.search).get("q") || "";
@@ -347,21 +350,19 @@ function createApp(main) {
       btn.setAttribute("aria-pressed", String(liked));
       btn.setAttribute("aria-label", liked ? "Unlike" : "Like");
     }
+    // Every change (from a row, a menu, the bar or the floating player) and
+    // every rollback comes through here once.
+    if (lib) {
+      lib.liked.count = Math.max(0, lib.liked.count + (liked ? 1 : -1));
+      renderSide();
+    }
   }
 
   async function toggleLike(track, btn) {
     const want = !isLiked(track.id);
-    if (lib) {
-      lib.liked.count += want ? 1 : -1;
-      renderSide();
-    }
     try {
       await setLiked(track, want);
     } catch (e) {
-      if (lib) {
-        lib.liked.count += want ? -1 : 1;
-        renderSide();
-      }
       toast(
         e?.status === 409
           ? "You've reached the limit of liked songs"
@@ -539,6 +540,7 @@ function createApp(main) {
     offs.push(() => unlisten(window, "popstate", onPop));
     offs.push(onLiked(onLike));
     window.GMSPage?.onLeave?.(stop);
+    editing = installEditing(api_);
 
     try {
       music = await (window.GMSSwap?.music?.() ??
@@ -580,6 +582,7 @@ function createApp(main) {
       } catch {}
     });
     bar?.destroy();
+    editing?.closeMenu({ focus: false });
     clearTimer(searchTimer);
     clearTimer(toastTimer);
     if (app === api_) app = null;
@@ -606,6 +609,8 @@ function createApp(main) {
     },
     renderSide,
     actions,
+    toggleLike,
+    view: () => currentEl,
     lists: () => lists,
     rowTrack,
     playFrom,
