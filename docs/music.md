@@ -19,6 +19,7 @@ The player keeps existing browser playlists. For a saved TIDAL track it searches
 | `services/music/access.js`  | Accounts, audio tickets, cover art keys and per-account limits (see "Access")                  |
 | `services/music/catalog.js` | The catalogue check: real titles, albums, years and covers from Deezer, then MusicBrainz       |
 | `services/music/covers.js`  | Covers by album, track or artist id: found once, saved in three sizes, served publicly         |
+| `services/music/search.js`  | The Music page's search: YouTube Music and Deezer merged and ranked, with a top result         |
 | `services/music/cache.js`   | The per-worker TTL cache both use                                                              |
 | `services/music/store.js`   | The disk cache: played songs, covers and data kept on this server (see "Keeping played music") |
 | `scripts/setup-yt-dlp.js`   | Installs (or updates) the standalone yt-dlp build at `bin/yt-dlp`                              |
@@ -33,6 +34,7 @@ Every id is YouTube's: tracks are 11-character video ids, albums `MPREb_…`, ar
 
 | Route                                                             | Answer                                                                                  |
 | ----------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
+| `GET search/<base64url q>`                                        | `{top: {type, item}, tracks, albums, artists}`, see "Search"                            |
 | `GET search/<type>/<base64url q>` (`type` songs\|albums\|artists) | `{tracks}`, `{albums}` or `{artists}`                                                   |
 | `GET chart[/<region>]` (us\|global)                               | `{tracks}` from YouTube Music's "Top 100 Songs" playlist (US by default)                |
 | `GET tracks/:id`                                                  | a track                                                                                 |
@@ -59,6 +61,14 @@ YouTube Music finds a song's audio, but its titles, albums and thumbnails are of
 - **Catalogue check** (`services/music/catalog.js`). `tracks/:id` looks the song up on Deezer's public API (`artist:"…" track:"…"`) and takes the entry with the same ISRC, else the same title, a shared artist and a duration within 3 s, else asks MusicBrainz. From the match come the title, album, year, explicit flag and ISRC. The YouTube id and artist links stay. Search, charts and lists are not checked one by one.
 
 Requests to Deezer (at most 40 per 5 s per worker), MusicBrainz and the Cover Art Archive (1 per second) send `User-Agent: 55GMS-music/1.0 (+https://55gms.com)` and nothing about the account. Answers are kept in memory and on disk as unplayed data: Deezer searches for a day, matches and album covers for 30 days.
+
+## Search
+
+`GET search/<q>` is the Music page's search. `<q>` is the base64url of the normalised query: accents dropped, lowercased, spaces collapsed, at most 200 characters (`normaliseQuery`), so "São Paulo" and "SAO PAULO" share one cached copy; a query that is not normalised answers 301 to the one that is. The old `search/<type>/<q>` and `search?q=&type=` forms stay for the old player.
+
+It runs three searches together: YouTube Music unfiltered (its top result card and every song, video, album and artist), YouTube Music songs only, and Deezer. Videos become their song upload (see "Catalogue"). Deezer's best hits that YouTube did not return are looked up as songs (by title and artist, then title and album), else as an upload titled "<artist> - <title>"; one found that way shows the song's real title and artists. Other people's remixes, slowed, sped-up, live, karaoke, cover, reprise and "type beat" uploads are dropped unless the query names them, and so is an upload of a title Deezer knows only by other artists. One of each song is kept (the song upload over its video).
+
+Tracks are ranked by: the query naming both the title and an artist; being a song upload; the query naming the title; Deezer's popularity; YouTube's order. The top result is an artist whose name is the query (when YouTube Music's top card is that artist, or no song has that title), else an album named by the query with its artist, else the first track.
 
 ## Covers
 

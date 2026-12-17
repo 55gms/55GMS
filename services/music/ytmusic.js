@@ -188,7 +188,7 @@ function videoType(item) {
   return "song";
 }
 
-function normaliseAlbum(item) {
+export function normaliseAlbum(item) {
   if (!item?.id) return null;
   const artists = artistList(item);
   const subtitle = text(item.subtitle);
@@ -203,7 +203,7 @@ function normaliseAlbum(item) {
   };
 }
 
-function normaliseArtist(item) {
+export function normaliseArtist(item) {
   if (!item?.id) return null;
   return {
     id: item.id,
@@ -343,6 +343,65 @@ export function search(query, type = "songs") {
       };
     },
   );
+}
+
+// One unfiltered YouTube Music search: its top result card, and every song,
+// video, album and artist it lists, in its order. Not cached here
+// (services/music/search.js caches the merged answer).
+export async function searchEverything(query) {
+  const client = await yt();
+  const result = await client.music.search(query);
+  const out = { top: null, tracks: [], albums: [], artists: [] };
+  const add = (item) => {
+    if (!item) return;
+    if (item.item_type === "song" || item.item_type === "video") {
+      const t = normaliseTrack(item);
+      if (t) out.tracks.push(t);
+    } else if (item.item_type === "album") {
+      const a = normaliseAlbum(item);
+      if (a) out.albums.push(a);
+    } else if (item.item_type === "artist") {
+      const a = normaliseArtist(item);
+      if (a) out.artists.push(a);
+    }
+  };
+  for (const shelf of result.contents ?? []) {
+    if (shelf.type === "MusicCardShelf") {
+      const payload = shelf.on_tap?.payload ?? shelf.title?.endpoint?.payload;
+      if (/^UC/.test(payload?.browseId ?? "")) {
+        const artist = normaliseArtist({
+          id: payload.browseId,
+          name: text(shelf.title),
+          thumbnails: thumbnailList(shelf),
+        });
+        if (artist) {
+          out.top = { type: "artist", item: artist };
+          out.artists.push(artist);
+        }
+      } else if (/^MPREb_/.test(payload?.browseId ?? "")) {
+        const album = normaliseAlbum({
+          id: payload.browseId,
+          title: shelf.title,
+          subtitle: shelf.subtitle,
+          thumbnails: thumbnailList(shelf),
+        });
+        if (album) out.top = { type: "album", item: album };
+      } else if (payload?.videoId) {
+        const t = normaliseTrack({
+          id: payload.videoId,
+          title: shelf.title,
+          subtitle: shelf.subtitle,
+          thumbnails: thumbnailList(shelf),
+          music_video_type:
+            payload.watchEndpointMusicSupportedConfigs?.watchEndpointMusicConfig
+              ?.musicVideoType,
+        });
+        if (t) out.top = { type: "track", item: t };
+      }
+    }
+    for (const item of shelf.contents ?? []) add(item);
+  }
+  return out;
 }
 
 export function track(id) {

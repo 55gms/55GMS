@@ -12,6 +12,7 @@ import {
 import * as store from "../services/music/store.js";
 import * as access from "../services/music/access.js";
 import { sendCover } from "../services/music/covers.js";
+import { searchAll, normaliseQuery } from "../services/music/search.js";
 
 const allowedHosts = [
   "wolf.qqdl.site",
@@ -213,6 +214,24 @@ export default async function musicRoutes(router) {
   router.get("/search", data, (req, res) =>
     searchAnswer(res, req.query.q, req.query.type),
   );
+  // The Music page's search: one answer with a top result. The query is in
+  // the path, normalised, so every spelling of it shares one cached copy.
+  router.get("/search/:q", data, (req, res) => {
+    const raw = fromBase64Url(req.params.q);
+    const q = normaliseQuery(raw);
+    if (!q) {
+      cacheFor(res, 0);
+      return res.status(400).send({ error: "q is required" });
+    }
+    if (q !== raw) {
+      cacheFor(res, 30 * 60);
+      return res.redirect(
+        `/api/music/search/${Buffer.from(q).toString("base64url")}`,
+        301,
+      );
+    }
+    return answer(res, 30 * 60, () => searchAll(q));
+  });
   router.get("/search/:type/:q", data, (req, res) =>
     searchAnswer(res, fromBase64Url(req.params.q), req.params.type),
   );

@@ -78,7 +78,7 @@ export function loose(value) {
     .replace(/[\u0300-\u036f]/g, "")
     .toLowerCase()
     .replace(/\(.*?\)|\[.*?\]/g, " ")
-    .replace(/\s-\s.*$/, " ")
+    .replace(/\s-\s(?:.*\b(?:remaster|version|edit|mix|live|from)\b.*)$/i, " ")
     .replace(/\bf(?:ea)?t\..*$/, " ")
     .replace(/[^\p{L}\p{N} ]/gu, " ")
     .replace(/\s+/g, " ")
