@@ -5,6 +5,12 @@
 
 import { openLyrics } from "/assets/js/music-lyrics.js?v=1";
 import { ensureStyles, icon } from "/assets/js/music-icons.js?v=1";
+import {
+  isLiked,
+  likedIds,
+  onLiked,
+  setLiked,
+} from "/assets/js/music-api.js?v=1";
 
 const FOLD_KEY = "gms-mini-collapsed";
 
@@ -29,6 +35,7 @@ export function mountMini(music) {
     <button type="button" class="mini-cover" aria-label="Open lyrics"><img alt=""></button>
     <button type="button" class="mini-text" aria-label="Open Music"><b></b><small></small></button>
     <div class="mini-ctl">
+      <button type="button" class="like" aria-label="Like" aria-pressed="false">${icon("heart")}</button>
       <button type="button" class="skip prev" aria-label="Previous">${icon("prev")}</button>
       <button type="button" class="play is-paused" aria-label="Play">${icon("play")}</button>
       <button type="button" class="skip next" aria-label="Next">${icon("next")}</button>
@@ -45,6 +52,13 @@ export function mountMini(music) {
   const title = $(".mini-text b");
   const artist = $(".mini-text small");
   const playBtn = $(".play");
+  const like = $(".like");
+  const showLike = () => {
+    const on = Boolean(trackId && isLiked(trackId));
+    like.classList.toggle("is-on", on);
+    like.setAttribute("aria-pressed", String(on));
+    like.setAttribute("aria-label", on ? "Unlike" : "Like");
+  };
   const fold = $(".mini-fold");
   const line = $(".mini-line i");
   let trackId = null;
@@ -85,6 +99,7 @@ export function mountMini(music) {
     const t = s.track;
     if (t && t.id !== trackId) {
       trackId = t.id;
+      showLike();
       if (t.cover) img.src = t.cover;
       img.hidden = !t.cover;
       title.textContent = t.title || "";
@@ -114,6 +129,12 @@ export function mountMini(music) {
   playBtn.addEventListener("click", () => music.toggle());
   $(".prev").addEventListener("click", () => music.prev());
   $(".next").addEventListener("click", () => music.next());
+  like.addEventListener("click", () => {
+    const t = music.state.track;
+    if (t) setLiked(t, !isLiked(t.id)).catch(() => {});
+  });
+  onLiked(({ id }) => id === trackId && showLike());
+  likedIds().then(showLike);
   fold.addEventListener("click", () => {
     try {
       localStorage.setItem(FOLD_KEY, folded() ? "0" : "1");

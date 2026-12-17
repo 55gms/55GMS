@@ -1,0 +1,618 @@
+// Editing on the Music page: the ⋯ menus, new/rename/delete playlist, add to
+// playlist, drag to reorder, save album, follow artist, save a YouTube Music
+// playlist. Every change shows at once and goes back, with a toast, if the
+// server refuses it.
+
+import { api, isLiked } from "/assets/js/music-api.js?v=1";
+import { escapeHtml as h, icon } from "/assets/js/music-icons.js?v=1";
+
+const MAX_ADD = 500;
+
+export function installEditing(app) {
+  const { actions, main } = app;
+
+  // --- menu ------------------------------------------------------------------------
+
+  let menu = null;
+  let menuAnchor = null;
+
+  function closeMenu({ focus = true } = {}) {
+    if (!menu) return;
+    menu.remove();
+    menu = null;
+    document.removeEventListener("pointerdown", outside, true);
+    document.removeEventListener("keydown", menuKey, true);
+    window.removeEventListener("blur", closeMenu);
+    main.querySelector(".mu-view")?.removeEventListener("scroll", onScroll);
+    if (focus && menuAnchor?.isConnected) menuAnchor.focus();
+    menuAnchor = null;
+  }
+
+  function onScroll() {
+    closeMenu({ focus: false });
+  }
+
+  function outside(e) {
+    if (menu && !menu.contains(e.target) && !menuAnchor?.contains(e.target))
+      closeMenu({ focus: false });
+  }
+
+  function menuKey(e) {
+    if (!menu) return;
+    const items = [...menu.querySelectorAll("button:not([disabled])")];
+    const i = items.indexOf(document.activeElement);
+    if (e.key === "Escape") {
+      e.preventDefault();
+      e.stopPropagation();
+      closeMenu();
+    } else if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+      e.preventDefault();
+      const n = items.length;
+      items[(i + (e.key === "ArrowDown" ? 1 : n - 1) + n) % n]?.focus();
+    } else if (e.key === "Tab") closeMenu({ focus: false });
+  }
+
+  // items: [{label, icon, run, disabled, sub: () => items}] or "-"
+  function openMenu(anchor, items, { x, y } = {}) {
+    closeMenu({ focus: false });
+    menuAnchor = anchor;
+    menu = document.createElement("div");
+    menu.className = "mu-menu";
+    menu.setAttribute("role", "menu");
+    document.body.appendChild(menu);
+    fill(items);
+    place(x, y);
+    document.addEventListener("pointerdown", outside, true);
+    document.addEventListener("keydown", menuKey, true);
+    window.addEventListener("blur", closeMenu);
+    main
+      .querySelector(".mu-view")
+      ?.addEventListener("scroll", onScroll, { passive: true });
+  }
+
+  function fill(items, back) {
+    menu.innerHTML = "";
+    if (back)
+      items = [
+        { label: "Back", icon: "left", run: back, keep: true },
+        "-",
+        ...items,
+      ];
+    for (const item of items) {
+      if (item === "-") {
+        menu.appendChild(document.createElement("hr"));
+        continue;
+      }
+      const b = document.createElement("button");
+      b.type = "button";
+      b.setAttribute("role", "menuitem");
+      b.disabled = Boolean(item.disabled);
+      b.innerHTML = `${item.icon ? icon(item.icon) : ""}<span>${h(item.label)}</span>${
+        item.sub ? `<span class="sub">${icon("right")}</span>` : ""
+      }`;
+      b.addEventListener("click", async () => {
+        if (item.sub) {
+          const subItems = await item.sub();
+          if (!menu) return;
+          fill(subItems, () => fill(items));
+          menu.querySelector("button")?.focus();
+          return;
+        }
+        if (!item.keep) closeMenu();
+        item.run?.();
+      });
+      menu.appendChild(b);
+    }
+    menu.querySelector("button:not([disabled])")?.focus();
+  }
+
+  function place(x, y) {
+    const r = menuAnchor.getBoundingClientRect();
+    const mw = menu.offsetWidth;
+    const mh = menu.offsetHeight;
+    let left = x ?? r.right - mw;
+    let top = y ?? r.bottom + 4;
+    if (top + mh > innerHeight - 8) top = Math.max(8, (y ?? r.top) - mh - 4);
+    left = Math.min(Math.max(8, left), innerWidth - mw - 8);
+    menu.style.left = `${left}px`;
+    menu.style.top = `${top}px`;
+  }
+
+  // --- helpers -----------------------------------------------------------------------
+
+  function failed(e, what) {
+    if (e?.status === 409) {
+      const limits = {
+        too_many_playlists: "You can have up to 200 playlists",
+        too_many_tracks: "A playlist can hold up to 5,000 songs",
+        too_many_likes: "You've reached the limit of liked songs",
+      };
+      return app.toast(
+        limits[e.error] || `Couldn't ${what}: a limit was reached`,
+      );
+    }
+    if (e?.status === 401)
+      return app.toast("Sign in again to change your library");
+    app.toast(`Couldn't ${what}. Try again.`);
+  }
+
+  function songs(n) {
+    return `${n} ${n === 1 ? "song" : "songs"}`;
+  }
+
+  async function playlistsForAdd() {
+    const lib = await app.library();
+    return lib.playlists;
+  }
+
+  async function addToPlaylist(p, tracks) {
+    const list = tracks.slice(0, MAX_ADD);
+    const entry = app.lib?.playlists.find((x) => x.id === p.id);
+    if (entry) {
+      entry.count += list.length;
+      if (entry.covers.length < 4)
+        for (const t of list)
+          if (
+            t.cover &&
+            !entry.covers.includes(t.cover) &&
+            entry.covers.length < 4
+          )
+            entry.covers.push(t.cover);
+      app.renderSide();
+    }
+    try {
+      await api(`library/playlists/${p.id}/tracks`, {
+        method: "POST",
+        body: { tracks: list },
+      });
+      app.toast(
+        `Added ${list.length === 1 ? `“${list[0].title}”` : songs(list.length)} to ${p.name}`,
+      );
+      if (location.pathname === `/music/playlist/${p.id}`) app.reload();
+    } catch (e) {
+      if (entry) entry.count -= list.length;
+      app.renderSide();
+      failed(e, "add to the playlist");
+    }
+  }
+
+  async function createPlaylist(name, tracks = []) {
+    const lib = await app.library().catch(() => null);
+    const temp = {
+      id: `new-${Date.now()}`,
+      name,
+      count: tracks.length,
+      covers: tracks
+        .map((t) => t.cover)
+        .filter(Boolean)
+        .slice(0, 4),
+      sourceId: null,
+    };
+    lib?.playlists.unshift(temp);
+    app.renderSide();
+    try {
+      const { id } = await api("library/playlists", {
+        method: "POST",
+        body: { name, tracks: tracks.slice(0, 5000) },
+      });
+      temp.id = id;
+      app.renderSide();
+      return id;
+    } catch (e) {
+      if (lib) lib.playlists = lib.playlists.filter((p) => p !== temp);
+      app.renderSide();
+      failed(e, "make the playlist");
+      return null;
+    }
+  }
+
+  function addToItems(tracks) {
+    return async () => {
+      const lists = await playlistsForAdd();
+      return [
+        {
+          label: "New playlist",
+          icon: "plus",
+          run: () => newPlaylistField(tracks),
+        },
+        ...(lists.length ? ["-"] : []),
+        ...lists.map((p) => ({
+          label: p.name,
+          icon: "music",
+          run: () => addToPlaylist(p, tracks),
+        })),
+      ];
+    };
+  }
+
+  // --- song menu ---------------------------------------------------------------------
+
+  function songMenu(anchor, track, { entry, i } = {}, at) {
+    const music = app.music;
+    const own = entry?.ctx?.own;
+    const missing = entry?.ctx?.missing?.[i];
+    const liked = isLiked(track.id);
+    const items = [
+      {
+        label: "Play next",
+        icon: "listStart",
+        disabled: missing,
+        run: () => (music.playNext(track), app.toast("Plays next")),
+      },
+      {
+        label: "Add to queue",
+        icon: "listPlus",
+        disabled: missing,
+        run: () => (music.enqueue([track]), app.toast("Added to the queue")),
+      },
+      {
+        label: "Add to playlist",
+        icon: "plus",
+        disabled: missing,
+        sub: addToItems([track]),
+      },
+      "-",
+      {
+        label: "Go to album",
+        icon: "album",
+        disabled: !track.albumId,
+        run: () => app.navigate(`/music/album/${track.albumId}`),
+      },
+      {
+        label: "Go to artist",
+        icon: "user",
+        disabled: !track.artistId,
+        run: () => app.navigate(`/music/artist/${track.artistId}`),
+      },
+      "-",
+      {
+        label: liked ? "Remove from Liked songs" : "Add to Liked songs",
+        icon: "heart",
+        disabled: missing,
+        run: () => app.toggleLike(track),
+      },
+    ];
+    if (own)
+      items.push({
+        label: "Remove from this playlist",
+        icon: "trash",
+        run: () => removeFromPlaylist(entry, i),
+      });
+    openMenu(anchor, items, at);
+  }
+
+  async function removeFromPlaylist(entry, i) {
+    const id = entry.ctx.id;
+    const view = app.view();
+    const row = view?.querySelector(`.mu-tr[data-i="${i}"]`);
+    row?.remove();
+    try {
+      await api(`library/playlists/${id}/tracks/${i}`, { method: "DELETE" });
+      const p = app.lib?.playlists.find((x) => x.id === id);
+      if (p) p.count = Math.max(0, p.count - 1);
+      app.toast("Removed from the playlist");
+    } catch (e) {
+      failed(e, "remove the song");
+    }
+    // Positions moved up: show the playlist as the server has it now.
+    app.library(true).catch(() => {});
+    app.reload();
+  }
+
+  actions.more = (el, e) => {
+    const row = el.closest(".mu-tr");
+    const r = row && app.rowTrack(row);
+    if (r?.track) songMenu(el, r.track, r);
+  };
+
+  // Right-click on a song opens the same menu.
+  main.addEventListener("contextmenu", (e) => {
+    const row = e.target.closest(".mu-tr");
+    if (!row || e.target.closest("a")) return;
+    const r = app.rowTrack(row);
+    if (!r?.track) return;
+    e.preventDefault();
+    songMenu(row, r.track, r, { x: e.clientX, y: e.clientY });
+  });
+
+  // --- new playlist ----------------------------------------------------------------
+
+  function newPlaylistField(tracks = []) {
+    const box = main.querySelector(".mu-new");
+    if (!box) return;
+    if (innerWidth <= 860) {
+      // The sidebar is a row of tabs there: ask in a prompt instead.
+      const name = prompt("Playlist name");
+      if (name?.trim())
+        createPlaylist(name.trim(), tracks).then(
+          (id) => id && !tracks.length && app.navigate(`/music/playlist/${id}`),
+        );
+      return;
+    }
+    box.hidden = false;
+    const input = box.querySelector("input");
+    input.value = "";
+    input.focus();
+    const done = async (save) => {
+      input.removeEventListener("keydown", onKey);
+      input.removeEventListener("blur", onBlur);
+      box.hidden = true;
+      const name = input.value.replace(/\s+/g, " ").trim();
+      if (!save || !name) return;
+      const id = await createPlaylist(name, tracks);
+      if (!id) return;
+      if (tracks.length) app.toast(`Added ${songs(tracks.length)} to ${name}`);
+      else app.navigate(`/music/playlist/${id}`);
+    };
+    const onKey = (e) => {
+      if (e.key === "Enter") done(true);
+      else if (e.key === "Escape") done(false);
+    };
+    const onBlur = () => done(Boolean(input.value.trim()));
+    input.addEventListener("keydown", onKey);
+    input.addEventListener("blur", onBlur);
+  }
+
+  actions["new-playlist"] = () => newPlaylistField();
+
+  // --- playlist menu: rename, delete -----------------------------------------------
+
+  actions["playlist-menu"] = (el) => {
+    const view = app.view();
+    const p = view?._playlist;
+    if (!p) return;
+    const entry = [...app.lists().values()].find(
+      (x) => x.ctx.own && x.ctx.id === p.id,
+    );
+    const playable = entry
+      ? entry.tracks.filter((_, k) => !entry.ctx.missing?.[k])
+      : [];
+    openMenu(el, [
+      {
+        label: "Play next",
+        icon: "listStart",
+        disabled: !playable.length,
+        run: () => {
+          [...playable].reverse().forEach((t) => app.music.playNext(t));
+          app.toast("Plays next");
+        },
+      },
+      {
+        label: "Add to queue",
+        icon: "listPlus",
+        disabled: !playable.length,
+        run: () => (
+          app.music.enqueue(playable),
+          app.toast("Added to the queue")
+        ),
+      },
+      "-",
+      { label: "Rename", icon: "pencil", run: () => rename(p) },
+      {
+        label: "Delete playlist",
+        icon: "trash",
+        run: () => confirmDelete(el, p),
+      },
+    ]);
+  };
+
+  function rename(p) {
+    const view = app.view();
+    const title = view?.querySelector(".mu-head h1");
+    if (!title) return;
+    const input = document.createElement("input");
+    input.className = "mu-input";
+    input.maxLength = 100;
+    input.value = p.name;
+    input.setAttribute("aria-label", "Playlist name");
+    input.style.fontSize = "28px";
+    input.style.height = "52px";
+    input.style.margin = "6px 0 10px";
+    title.replaceWith(input);
+    input.focus();
+    input.select();
+    let finished = false;
+    const done = async (save) => {
+      if (finished) return;
+      finished = true;
+      const name = input.value.replace(/\s+/g, " ").trim();
+      const before = p.name;
+      if (save && name && name !== before) p.name = name;
+      title.textContent = p.name;
+      input.replaceWith(title);
+      if (p.name === before) return;
+      const entry = app.lib?.playlists.find((x) => x.id === p.id);
+      if (entry) entry.name = p.name;
+      app.renderSide();
+      try {
+        await api(`library/playlists/${p.id}`, {
+          method: "PATCH",
+          body: { name: p.name },
+        });
+      } catch (e) {
+        p.name = before;
+        if (entry) entry.name = before;
+        title.textContent = before;
+        app.renderSide();
+        failed(e, "rename the playlist");
+      }
+    };
+    input.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") done(true);
+      else if (e.key === "Escape") done(false);
+    });
+    input.addEventListener("blur", () => done(true));
+  }
+
+  function confirmDelete(anchor, p) {
+    openMenu(anchor, [
+      {
+        label: `Delete “${p.name}”? This can't be undone.`,
+        icon: "trash",
+        run: () => remove(p),
+      },
+      { label: "Keep it", icon: "left", run: () => {} },
+    ]);
+  }
+
+  async function remove(p) {
+    const lib = app.lib;
+    const before = lib ? [...lib.playlists] : null;
+    if (lib) lib.playlists = lib.playlists.filter((x) => x.id !== p.id);
+    app.navigate("/music/collection", { replace: true });
+    try {
+      await api(`library/playlists/${p.id}`, { method: "DELETE" });
+      app.toast(`Deleted ${p.name}`);
+    } catch (e) {
+      if (lib && before) lib.playlists = before;
+      app.renderSide();
+      failed(e, "delete the playlist");
+    }
+  }
+
+  // --- save album, follow artist, save a YouTube Music playlist -----------------------
+
+  function toggleButton(btn, on, onLabel, offLabel, withIcon) {
+    btn.classList.toggle("is-on", on);
+    btn.setAttribute("aria-pressed", String(on));
+    btn.innerHTML = `${withIcon ? icon(on ? "check" : "plus") : ""}${on ? onLabel : offLabel}`;
+  }
+
+  actions["save-album"] = async (btn) => {
+    const a = app.view()?._album;
+    if (!a) return;
+    const coll = await app.collection();
+    const on = !coll.albums.some((x) => x.id === a.id);
+    toggleButton(btn, on, "Saved", "Save album", true);
+    const before = coll.albums;
+    coll.albums = on
+      ? [a, ...coll.albums]
+      : coll.albums.filter((x) => x.id !== a.id);
+    try {
+      await api(
+        `library/albums/${a.id}`,
+        on ? { method: "PUT", body: a } : { method: "DELETE" },
+      );
+      app.toast(
+        on ? "Saved to your collection" : "Removed from your collection",
+      );
+    } catch (e) {
+      coll.albums = before;
+      toggleButton(btn, !on, "Saved", "Save album", true);
+      failed(e, on ? "save the album" : "remove the album");
+    }
+  };
+
+  actions.follow = async (btn) => {
+    const a = app.view()?._artist;
+    if (!a) return;
+    const coll = await app.collection();
+    const on = !coll.artists.some((x) => x.id === a.id);
+    toggleButton(btn, on, "Following", "Follow", false);
+    const before = coll.artists;
+    coll.artists = on
+      ? [a, ...coll.artists]
+      : coll.artists.filter((x) => x.id !== a.id);
+    try {
+      await api(
+        `library/artists/${a.id}`,
+        on ? { method: "PUT", body: a } : { method: "DELETE" },
+      );
+    } catch (e) {
+      coll.artists = before;
+      toggleButton(btn, !on, "Following", "Follow", false);
+      failed(e, on ? "follow the artist" : "unfollow the artist");
+    }
+  };
+
+  actions["save-yt"] = async (btn) => {
+    const entry = app.lists().get(btn.dataset.list);
+    if (!entry?.tracks.length) return;
+    btn.disabled = true;
+    const id = await createPlaylist(
+      entry.ctx.title || "Playlist",
+      entry.tracks,
+    );
+    btn.disabled = false;
+    if (id) app.toast(`Saved to your playlists as ${entry.ctx.title}`);
+  };
+
+  // --- drag to reorder your own playlists ------------------------------------------
+
+  let drag = null;
+  main.addEventListener("dragstart", (e) => {
+    const row = e.target.closest?.(".mu-tr[draggable]");
+    if (!row) return;
+    drag = { row, from: Number(row.dataset.i) };
+    row.classList.add("is-dragging");
+    e.dataTransfer.effectAllowed = "move";
+    e.dataTransfer.setData("text/plain", row.dataset.id);
+  });
+  main.addEventListener("dragover", (e) => {
+    if (!drag) return;
+    const row = e.target.closest(".mu-tr[draggable]");
+    clearDrop();
+    if (!row || row === drag.row) return;
+    e.preventDefault();
+    const r = row.getBoundingClientRect();
+    row.classList.add(
+      e.clientY < r.top + r.height / 2 ? "is-drop-before" : "is-drop-after",
+    );
+  });
+  main.addEventListener("dragleave", (e) => {
+    if (!e.relatedTarget || !main.contains(e.relatedTarget)) clearDrop();
+  });
+  main.addEventListener("drop", async (e) => {
+    if (!drag) return;
+    const row = e.target.closest(".mu-tr[draggable]");
+    const before = row?.classList.contains("is-drop-before");
+    clearDrop();
+    if (!row || row === drag.row) return;
+    e.preventDefault();
+    const entry = app.lists().get(drag.row.dataset.list);
+    if (!entry?.ctx.own) return;
+    const from = drag.from;
+    let to = Number(row.dataset.i) + (before ? 0 : 1);
+    if (to > from) to--;
+    if (to === from) return;
+    // Move it on the page first, renumbered.
+    const tracks = entry.tracks;
+    const [moved] = tracks.splice(from, 1);
+    tracks.splice(to, 0, moved);
+    if (entry.ctx.missing) {
+      const [m] = entry.ctx.missing.splice(from, 1);
+      entry.ctx.missing.splice(to, 0, m);
+    }
+    before ? row.before(drag.row) : row.after(drag.row);
+    renumber(drag.row.parentElement);
+    try {
+      await api(`library/playlists/${entry.ctx.id}/order`, {
+        method: "PATCH",
+        body: { from, to },
+      });
+    } catch (err) {
+      failed(err, "move the song");
+      app.reload();
+    }
+  });
+  main.addEventListener("dragend", () => {
+    drag?.row.classList.remove("is-dragging");
+    drag = null;
+    clearDrop();
+  });
+
+  function clearDrop() {
+    for (const el of main.querySelectorAll(".is-drop-before, .is-drop-after"))
+      el.classList.remove("is-drop-before", "is-drop-after");
+  }
+
+  function renumber(table) {
+    [...table.querySelectorAll(".mu-tr")].forEach((r, k) => {
+      r.dataset.i = String(k);
+      const n = r.querySelector(".num > span");
+      if (n) n.textContent = String(k + 1);
+    });
+  }
+
+  return { closeMenu, openMenu };
+}

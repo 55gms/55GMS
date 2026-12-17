@@ -77,7 +77,7 @@ export function ensureStyles() {
   const link = document.createElement("link");
   link.id = "gms-music-css";
   link.rel = "stylesheet";
-  link.href = "/assets/css/music-player.css?v=1";
+  link.href = "/assets/css/music-player.css?v=2";
   link.setAttribute("data-gms-keep", "");
   document.head.appendChild(link);
 }
