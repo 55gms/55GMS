@@ -61,7 +61,15 @@ const audio = document.createElement("audio");
 audio.preload = "auto";
 audio.setAttribute("data-gms-keep", "");
 audio.id = "gms-music-audio";
-document.body.appendChild(audio);
+// swap.js may import this from <head> (a restored session), before <body>.
+if (document.body) document.body.appendChild(audio);
+else
+  native.addEventListener(
+    document,
+    "DOMContentLoaded",
+    () => document.body.appendChild(audio),
+    { once: true },
+  );
 
 let queue = []; // play order
 let original = []; // the order given, for turning shuffle off
@@ -356,7 +364,8 @@ audio.addEventListener("timeupdate", () => {
 // Smooth time for the lyrics view and progress lines (timeupdate is ~4 Hz).
 let ticker = 0;
 function tick() {
-  emit("time", { position: audio.currentTime, duration: getState().duration });
+  const { position, duration } = getState();
+  emit("time", { position, duration });
   positionState();
 }
 function startTicker() {

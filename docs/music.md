@@ -6,6 +6,30 @@ The old TIDAL "hifi" community instances that `misc/musicplayer` used are gone (
 
 ## Player
 
+### The site-wide player
+
+`static/assets/js/music-player.js` plays music on every page that swaps (`docs/page-swap.md`): `GMSSwap.music()` imports it once per tab, at boot when the tab has a saved session (`sessionStorage["gms-music-session"]`), else when something first asks to play. It puts one `<audio data-gms-keep>` on `<body>`, so swaps never touch it, and sets `window.GMSMusic`:
+
+- `play(tracks, index, context)`, `toggle()`, `pause()`, `resume()`, `next()`, `prev()` (restarts the song past 3 s), `seek(s)`, `setVolume(0..1)`, `setShuffle(bool)`, `setRepeat("off"|"all"|"one")`, `playNext(track)`, `enqueue(tracks)`, `jump(i)`
+- `state` (`{track, queue, index, position, duration, playing, buffering, shuffle, repeat, volume, context}`) and `on("state"|"time"|"track"|"queue"|"error", fn)`, which returns its `off()`. `time` comes five times a second while playing.
+
+It follows "Playing a track" below. A minute before a ticket expires it asks `source` again: a song already fully buffered keeps the new ticket for a seek or a replay, and one still loading moves to it at the same time (a gap of about 0.2 s). When the queue ends with repeat off it adds `recommendations/<last id>`. After 30 s of a song it posts `library/history`. Every 5 s and on `pagehide` it saves the queue (up to 500 songs, as snapshots), position, volume, shuffle, repeat and context; after a reload or a page that does not swap, the player comes back paused there. It uses `GMSSwap.native` timers and listeners, so no page owns them. Signed-out visitors (no `localStorage.uuid`) get an `error` of `sign_in` and no player.
+
+| File              | What it does                                                                                                                                                                                                                                    |
+| ----------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `music-api.js`    | `api(path, opts)` (throws `{status, error}`), `searchPath(q)` with the server's query rule, liked songs (`likedIds`, `setLiked`, `onLiked`)                                                                                                     |
+| `music-player.js` | The player above                                                                                                                                                                                                                                |
+| `music-mini.js`   | The floating card (`#gms-mini`), bottom left; hidden on `/music`, while anything is fullscreen and when signed out. It folds to its cover (`localStorage["gms-mini-collapsed"]`) and moves above a partner's outstream video in the same corner |
+| `music-lyrics.js` | The lyrics view (`#gms-lyrics`): Up next, Similar (`recommendations`) and Lyrics, synced lines followed and clickable; Escape closes it                                                                                                         |
+| `music-bar.js`    | `mountBar(el, music, opts)`, the full player bar, in the lyrics view and on the Music page                                                                                                                                                      |
+| `music-icons.js`  | Lucide icons, `time()`, `escapeHtml()`, and `ensureStyles()` for `assets/css/music-player.css`                                                                                                                                                  |
+
+All colours come from the theme: `music-player.css` defines `--music-panel`, `--music-side`, `--music-raise`, `--music-raise-2` and `--music-dim` on `:root` from the `--site-*` values, with a 1px edge on the black themes.
+
+The modules import each other with a literal `?v=N`, which the build replaces with its own version. The URLs inside strings are not replaced: `swap.js`'s `import()` of `music-player.js` and `music-mini.js`, and the stylesheet in `ensureStyles()`. Bump those by hand when the file changes.
+
+### The old player
+
 The Music card in Apps opens `/misc/musicplayer/index.html`. The page pins its module entry point and styles to the `55gms/assets` commit. Relative imports follow that pin while hash navigation and API requests stay on the site origin. Update the player under `misc/musicplayer/js` in the assets repo, push it to main and run `node scripts/pin-game-assets.js` here after changes.
 
 The player keeps existing browser playlists. For a saved TIDAL track it searches by title and artist, checks the duration within eight seconds when available, and reports a missing match without changing the saved entry. Older recent album and artist links open a search. It shows lyrics as plain text (the `lyrics` field).
