@@ -242,6 +242,17 @@ export default async function musicRoutes(router) {
   router.get("/chart/:region", data, (req, res) =>
     answer(res, 60 * 60, () => ytmusic.chart(String(req.params.region))),
   );
+  router.get("/explore", data, (req, res) =>
+    answer(res, 6 * 60 * 60, () => ytmusic.explore()),
+  );
+  router.get("/explore/:params", data, (req, res) =>
+    answer(res, 6 * 60 * 60, () =>
+      ytmusic.exploreCategory(exploreParams(req.params.params)),
+    ),
+  );
+  router.get("/playlists/:id", data, (req, res) =>
+    answer(res, 6 * 60 * 60, () => ytmusic.playlist(playlistId(req.params.id))),
+  );
   router.get("/tracks/:id", data, (req, res) =>
     answer(res, 6 * 60 * 60, () => ytmusic.track(videoId(req.params.id))),
   );
@@ -374,6 +385,21 @@ function videoId(value) {
   const id = String(value ?? "");
   if (!/^[A-Za-z0-9_-]{11}$/.test(id)) throw badRequest("bad track id");
   return id;
+}
+
+// YouTube Music playlist ids (PL…, RDCLAK…, OLAK…), without the VL prefix.
+function playlistId(value) {
+  const id = String(value ?? "").replace(/^VL/, "");
+  if (!/^(PL|RD|OLAK|UU|LM)[A-Za-z0-9_-]{8,64}$/.test(id)) {
+    throw badRequest("bad playlist id");
+  }
+  return id;
+}
+
+function exploreParams(value) {
+  const params = decodeURIComponent(String(value ?? ""));
+  if (!/^[A-Za-z0-9_%=-]{4,200}$/.test(params)) throw badRequest("bad params");
+  return params;
 }
 
 function browseId(value) {

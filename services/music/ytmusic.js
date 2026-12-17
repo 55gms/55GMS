@@ -181,11 +181,15 @@ export function normaliseTrack(item, extra = {}) {
 // "song" for the audio-only upload of a release (YouTube's ATV type), "video"
 // for a music video, a fan upload or any other video.
 function videoType(item) {
-  if (item?.item_type === "video") return "video";
-  if (/OMV|UGC|OFFICIAL_SOURCE_MUSIC/.test(item?.music_video_type ?? "")) {
-    return "video";
-  }
-  return "song";
+  const type =
+    item?.music_video_type ??
+    item?.overlay?.content?.endpoint?.payload
+      ?.watchEndpointMusicSupportedConfigs?.watchEndpointMusicConfig
+      ?.musicVideoType ??
+    "";
+  if (/ATV/.test(type)) return "song";
+  if (/OMV|UGC|OFFICIAL_SOURCE_MUSIC/.test(type)) return "video";
+  return item?.item_type === "video" ? "video" : "song";
 }
 
 export function normaliseAlbum(item) {
@@ -588,6 +592,117 @@ function noLyrics(error, id) {
   );
 }
 
+// --- explore -----------------------------------------------------------------
+
+const ARGB = (n) =>
+  typeof n === "number"
+    ? `#${(n & 0xffffff).toString(16).padStart(6, "0")}`
+    : null;
+
+function runsText(value) {
+  return (value?.runs ?? []).map((r) => r.text).join("");
+}
+
+function browseSections(data) {
+  return (
+    data?.contents?.singleColumnBrowseResultsRenderer?.tabs?.[0]?.tabRenderer
+      ?.content?.sectionListRenderer?.contents ?? []
+  );
+}
+
+// YouTube Music's moods and genres: {categories: [{title, params, color}]}.
+export function explore() {
+  return cached("explore", 6 * HOUR, async () => {
+    const client = await yt();
+    const response = await client.actions.execute("/browse", {
+      browseId: "FEmusic_moods_and_genres",
+      client: "YTMUSIC",
+    });
+    const categories = [];
+    for (const section of browseSections(response.data)) {
+      const grid = section.gridRenderer;
+      const group = runsText(grid?.header?.gridHeaderRenderer?.title);
+      for (const item of grid?.items ?? []) {
+        const button = item.musicNavigationButtonRenderer;
+        const params = button?.clickCommand?.browseEndpoint?.params;
+        if (!params) continue;
+        categories.push({
+          title: runsText(button.buttonText),
+          group,
+          params,
+          color: ARGB(button.solid?.leftStripeColor),
+        });
+      }
+    }
+    return { categories };
+  });
+}
+
+// The playlists of one mood or genre.
+export function exploreCategory(params) {
+  return cached(`explore:${params}`, 6 * HOUR, async () => {
+    const client = await yt();
+    const response = await client.actions.execute("/browse", {
+      browseId: "FEmusic_moods_and_genres_category",
+      params,
+      client: "YTMUSIC",
+    });
+    const header = response.data?.header?.musicHeaderRenderer;
+    const playlists = [];
+    const seen = new Set();
+    for (const section of browseSections(response.data)) {
+      const shelf =
+        section.musicCarouselShelfRenderer ?? section.gridRenderer ?? {};
+      for (const entry of shelf.contents ?? shelf.items ?? []) {
+        const item = entry.musicTwoRowItemRenderer;
+        const id = item?.navigationEndpoint?.browseEndpoint?.browseId;
+        if (!id || !/^VL/.test(id) || seen.has(id)) continue;
+        seen.add(id);
+        const thumbs =
+          item.thumbnailRenderer?.musicThumbnailRenderer?.thumbnail
+            ?.thumbnails ?? [];
+        playlists.push({
+          id: id.slice(2),
+          title: runsText(item.title),
+          subtitle: runsText(item.subtitle),
+          ...coverFor("playlist", id.slice(2), { thumbnails: thumbs }),
+        });
+      }
+    }
+    if (!playlists.length && !header) {
+      throw Object.assign(new Error("no such category"), { status: 404 });
+    }
+    return { title: runsText(header?.title), playlists };
+  });
+}
+
+// A YouTube Music playlist (charts, moods, mixes): its songs, videos swapped
+// for their song uploads.
+export function playlist(id) {
+  return cached(`playlist:${id}`, 6 * HOUR, async () => {
+    const client = await yt();
+    const page = await client.music.getPlaylist(id);
+    const header = page.header ?? {};
+    const tracks = await preferSongs(
+      compact(
+        (page.contents ?? []).filter(isTrack).map((t) => normaliseTrack(t)),
+      ),
+    );
+    return {
+      playlist: {
+        id,
+        title: text(header.title),
+        subtitle: text(header.subtitle),
+        description: text(
+          header.description?.description ?? header.description,
+        ),
+        ...coverFor("playlist", id, header),
+      },
+      tracks,
+    };
+  });
+}
+
 // Where a cover's image is on YouTube Music, looked up fresh: the album's or
 // artist's header, or the track's own thumbnail.
 export async function coverSource(kind, id) {
@@ -597,6 +712,9 @@ export async function coverSource(kind, id) {
   }
   if (kind === "artist") {
     return bestImage((await client.music.getArtist(id)).header) || null;
+  }
+  if (kind === "playlist") {
+    return bestImage((await client.music.getPlaylist(id)).header) || null;
   }
   const next = await client.music.getUpNext(id, false);
   const first = next?.contents?.find((c) => c.video_id === id);
