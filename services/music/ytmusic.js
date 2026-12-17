@@ -160,8 +160,19 @@ export function normaliseTrack(item, extra = {}) {
     explicit: (item.badges || []).some((b) =>
       /explicit/i.test(b?.icon_type || b?.label || ""),
     ),
+    videoType: videoType(item),
     stream: `/api/music/source/${id}`,
   };
+}
+
+// "song" for the audio-only upload of a release (YouTube's ATV type), "video"
+// for a music video, a fan upload or any other video.
+function videoType(item) {
+  if (item?.item_type === "video") return "video";
+  if (/OMV|UGC|OFFICIAL_SOURCE_MUSIC/.test(item?.music_video_type ?? "")) {
+    return "video";
+  }
+  return "song";
 }
 
 function normaliseAlbum(item) {
@@ -198,10 +209,105 @@ const isTrack = (item) =>
     item.type === "PlaylistPanelVideo" ||
     !item.item_type);
 
+// --- song versions -----------------------------------------------------------
+
+// Titles and names compared loosely: no accents, case, brackets or punctuation.
+export function looseText(value) {
+  return String(value ?? "")
+    .normalize("NFKD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/\(.*?\)|\[.*?\]/g, " ")
+    .replace(/\bf(?:ea)?t\..*$/, " ")
+    .replace(/[^\p{L}\p{N} ]/gu, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+// Versions nobody means unless they ask for them.
+export const JUNK =
+  /\b(remix|slowed|sped ?up|nightcore|karaoke|instrumental|cover|8d|reverb|type beat|acapella|piano version|originally performed)\b/i;
+
+function artistNames(t) {
+  const list = t.artists?.length ? t.artists.map((a) => a.name) : [t.artist];
+  return list
+    .flatMap((n) => String(n ?? "").split(/,|&| x | and /i))
+    .map(looseText)
+    .filter(Boolean);
+}
+
+export function sameArtist(a, b) {
+  const names = new Set(artistNames(a));
+  return artistNames(b).some((n) => names.has(n));
+}
+
+// The song (ATV) upload of a track that came back as a video: from YouTube
+// Music's song/video switch when it offers one, else the first song from a
+// songs search with the same title and a shared artist. Music videos run
+// longer than the song (intros, skits), so durations are not compared.
+async function songCounterpart(track) {
+  const found = await kept(`counterpart:${track.id}`, 30 * DAY, async () => {
+    const client = await yt();
+    const next = await client.music
+      .getUpNext(track.id, false)
+      .catch(() => null);
+    const first = next?.contents?.[0];
+    const other = first?.counterpart;
+    if (
+      first?.type === "PlaylistPanelVideoWrapper" &&
+      /ATV/.test(other?.music_video_type ?? "")
+    ) {
+      return normaliseTrack(other);
+    }
+    if (!track.title) return null;
+    const result = await client.music.search(`${track.title} ${track.artist}`, {
+      type: "song",
+    });
+    const shelf =
+      result.songs?.contents ?? result.contents?.[0]?.contents ?? [];
+    const title = looseText(track.title);
+    const wantsJunk = JUNK.test(track.title);
+    for (const item of shelf.slice(0, 5)) {
+      const song = normaliseTrack(item);
+      if (!song || song.videoType !== "song") continue;
+      if (!wantsJunk && JUNK.test(song.title)) continue;
+      const songTitle = looseText(song.title);
+      const titled =
+        songTitle === title ||
+        songTitle.startsWith(`${title} `) ||
+        title.startsWith(`${songTitle} `);
+      if (titled && sameArtist(song, track)) return song;
+    }
+    return null;
+  });
+  return found ?? null;
+}
+
+// Swaps every video in a list for its song version where there is one, in
+// order, without repeating a song.
+export async function preferSongs(tracks) {
+  const out = new Array(tracks.length);
+  let next = 0;
+  async function worker() {
+    while (next < tracks.length) {
+      const i = next++;
+      const t = tracks[i];
+      out[i] =
+        t.videoType === "video"
+          ? ((await songCounterpart(t).catch(() => null)) ?? t)
+          : t;
+    }
+  }
+  await Promise.all(Array.from({ length: 6 }, worker));
+  const seen = new Set();
+  return out.filter((t) => t && !seen.has(t.id) && seen.add(t.id));
+}
+
 // --- API -------------------------------------------------------------------
 
 const MINUTE = 60 * 1000;
 const HOUR = 60 * MINUTE;
+const DAY = 24 * HOUR;
 
 export function search(query, type = "songs") {
   const kind = { songs: "song", albums: "album", artists: "artist" }[type];
@@ -219,7 +325,9 @@ export function search(query, type = "songs") {
       if (type === "artists")
         return { artists: compact(shelf.map(normaliseArtist)) };
       return {
-        tracks: compact(shelf.filter(isTrack).map((s) => normaliseTrack(s))),
+        tracks: await preferSongs(
+          compact(shelf.filter(isTrack).map((s) => normaliseTrack(s))),
+        ),
       };
     },
   );
@@ -301,7 +409,9 @@ export function artist(id) {
         description: text(header.description),
         cover: artwork(header, 544),
       },
-      popular: compact((songs?.contents ?? []).map((t) => normaliseTrack(t))),
+      popular: await preferSongs(
+        compact((songs?.contents ?? []).map((t) => normaliseTrack(t))),
+      ),
       albums: compact([
         ...(albums?.contents ?? []).map(normaliseAlbum),
         ...(singles?.contents ?? []).map((a) => {
@@ -324,7 +434,7 @@ export function recommendations(seed) {
         .filter((c) => c.video_id && c.video_id !== seed)
         .map((c) => normaliseTrack(c)),
     );
-    return { tracks };
+    return { tracks: await preferSongs(tracks) };
   });
 }
 
@@ -336,7 +446,7 @@ export function chart(region = "us") {
     const tracks = compact(
       (playlist.contents ?? []).filter(isTrack).map((t) => normaliseTrack(t)),
     );
-    return { tracks };
+    return { tracks: await preferSongs(tracks) };
   });
 }
 
