@@ -3,19 +3,22 @@ document.addEventListener("DOMContentLoaded", function () {
     .then((response) => response.json())
     .then((data) => {
       const sub = document.getElementById("sub");
+      const text = document.createElement("span");
+      text.className = "sub-text";
+      sub.replaceChildren(text);
       const randomQuote = data[Math.floor(Math.random() * data.length)];
-      sub.innerHTML = randomQuote;
+      text.innerHTML = randomQuote;
 
       sub.addEventListener("click", function () {
         const randomQuote = data[Math.floor(Math.random() * data.length)];
-        sub.innerHTML = randomQuote;
-        sub.classList.remove("pop");
-        void sub.offsetWidth;
-        sub.classList.add("pop");
+        text.innerHTML = randomQuote;
+        text.classList.remove("pop");
+        void text.offsetWidth;
+        text.classList.add("pop");
       });
 
-      sub.addEventListener("animationend", function () {
-        sub.classList.remove("pop");
+      text.addEventListener("animationend", function () {
+        text.classList.remove("pop");
       });
     })
     .catch((error) => {
