@@ -1,4 +1,3 @@
-import express from "express";
 import { sequelize } from "../models/index.js";
 import {
   createScopedToken,
@@ -47,22 +46,24 @@ function tokenUuid(raw) {
 const b64 = (value) => Buffer.from(JSON.stringify(value)).toString("base64url");
 const JWT_HEADER = b64({ alg: "HS256", typ: "JWT" });
 
-export function createOneV1Router({
-  game,
-  game446,
-  coins,
-  billing = false,
-} = {}) {
-  const router = express.Router();
+export default async function onev1Routes(
+  router,
+  { game, game446, coins, billing = false },
+) {
+  // Unity also sends opaque telemetry. Only the JSON and form payloads
+  // contribute arguments to game calls, as before.
+  router.addContentTypeParser("*", { parseAs: "buffer" }, (req, body, done) =>
+    done(null, {}),
+  );
 
   router.post("/1v1/token", async (req, res) => {
     const session = readSession(req);
-    if (!session?.uuid) return res.status(401).json({ error: "sign_in" });
+    if (!session?.uuid) return res.status(401).send({ error: "sign_in" });
     try {
       const account = await accountOf(String(session.uuid));
-      if (!account) return res.status(401).json({ error: "sign_in" });
+      if (!account) return res.status(401).send({ error: "sign_in" });
       if (account.handle_pending) {
-        return res.status(409).json({ error: "handle_pending" });
+        return res.status(409).send({ error: "handle_pending" });
       }
       // 4.46 reads the payload of its login token as a JWT's.
       const token = createScopedToken(
@@ -72,7 +73,7 @@ export function createOneV1Router({
         Date.now(),
         { user_id: account.uuid, sub: account.uuid, name: account.username },
       );
-      res.json({
+      res.send({
         token,
         idToken: token && `${JWT_HEADER}.${token}`,
         handle: account.username,
@@ -80,33 +81,26 @@ export function createOneV1Router({
       });
     } catch (error) {
       console.error("[1v1] token failed:", error);
-      res.status(503).json({ error: "unavailable" });
+      res.status(503).send({ error: "unavailable" });
     }
   });
 
   if (coins) router.get("/1v1/coins/done", coins.coinsDonePage);
 
   router.get("/1v1/config", (req, res) => {
-    res.set("Cache-Control", "public, max-age=300");
-    res.json(gameConfig());
+    res.header("Cache-Control", "public, max-age=300");
+    res.send(gameConfig());
   });
 
   router.get("/1v1/config446", (req, res) => {
-    res.set("Cache-Control", "public, max-age=300");
-    res.json(remoteConfig446());
+    res.header("Cache-Control", "public, max-age=300");
+    res.send(remoteConfig446());
   });
 
   mountPsf(router);
 
   // --- the game's backend calls ----------------------------------------
 
-  const fn = express.Router();
-  const fn446 = express.Router();
-  fn.use((req, res, next) => {
-    if (!req.url.startsWith("/v446_")) return next();
-    req.url = `/${req.url.slice("/v446_".length)}`;
-    fn446(req, res, next);
-  });
   const perAccount = rateLimit({
     windowMs: 60 * 1000,
     max: 120,
@@ -115,118 +109,139 @@ export function createOneV1Router({
   });
 
   // analytics is sent without a token and dropped.
-  fn.post("/analytics", (req, res) => res.json({}));
+  router.post("/1v1/fn/analytics", (req, res) => res.send({}));
 
   const authenticate = (req, res, next) => {
     const uuid = tokenUuid(req.headers["auth-token"]);
-    if (!uuid) return res.status(401).json({ error: "User not logged in" });
+    if (!uuid) return res.status(401).send({ error: "User not logged in" });
     // The token alone is not enough: the 55GMS session it was made for must
     // still be signed in, so signing out of the site signs the game out too.
     const session = readSession(req);
     if (!session?.uuid || String(session.uuid) !== uuid) {
-      return res.status(401).json({ error: "User not logged in" });
+      return res.status(401).send({ error: "User not logged in" });
     }
     req.uuid = uuid;
     next();
   };
-  fn.use(authenticate, perAccount);
 
   // Each handler returns the reply body, or throws a GameError for the
   // game's {"error": message} with a 4xx.
   const handle = (run) => async (req, res) => {
     try {
-      const params = { ...req.query, ...(req.body || {}) };
+      const params = {
+        ...req.query,
+        ...(typeof req.body === "object" ? req.body : {}),
+      };
       const out = await run(req.uuid, params, req);
-      res.json(out ?? {});
+      res.send(out ?? {});
     } catch (error) {
       if (error?.status) {
-        return res.status(error.status).json({ error: error.message });
+        return res.status(error.status).send({ error: error.message });
       }
-      console.error(`[1v1] ${req.path} failed:`, error);
-      res.status(500).json({ error: "Server error" });
+      console.error(`[1v1] ${req.routeOptions.url} failed:`, error);
+      res.status(500).send({ error: "Server error" });
     }
   };
-  if (game) game.mount(fn, handle);
-  if (coins) coins.mount(fn, handle, { billing });
-  // Calls this build makes that change nothing here: the game's own
-  // reports of results (the multiplayer server decides those), renames (the
-  // name is the 55GMS handle) and the rest of docs/1v1-backend.md.
-  for (const path of [
-    "/rating/updateMMR",
-    "/player/updateProgressAndStats",
-    "/player/boostBattlePassRewards",
-    "/player/nickname",
-    "/battlePass/earnRewards",
-  ]) {
-    fn.post(path, (req, res) => res.json({}));
-  }
-  fn.use((req, res) => res.status(404).json({ error: "Not supported" }));
-  router.use("/1v1/fn", fn);
+  const unsupported = (req, res) =>
+    res.status(404).send({ error: "Not supported" });
+  router.register(
+    async function gameRoutes(fn) {
+      fn.addHook("preHandler", authenticate);
+      fn.addHook("preHandler", perAccount);
+      if (game) game.mount(fn, handle);
+      if (coins) coins.mount(fn, handle, { billing });
+      // Calls this build makes that change nothing here: the game's own
+      // reports of results (the multiplayer server decides those), renames (the
+      // name is the 55GMS handle) and the rest of docs/1v1-backend.md.
+      for (const path of [
+        "/rating/updateMMR",
+        "/player/updateProgressAndStats",
+        "/player/boostBattlePassRewards",
+        "/player/nickname",
+        "/battlePass/earnRewards",
+      ]) {
+        fn.post(path, (req, res) => res.send({}));
+      }
+      fn.all("/*", unsupported);
+    },
+    { prefix: "/1v1/fn" },
+  );
 
   // Build 4.46: guest calls, then the account's.
-  if (game446) {
-    game446.mountGuest(fn446, handle);
-    fn446.use(authenticate, perAccount);
-    game446.mount(fn446, handle, {
-      friendLink: {
-        create: (uuid) =>
-          createScopedToken(uuid, FRIEND_LINK_SCOPE, FRIEND_LINK_TTL_MS),
-        owner: (token) =>
-          typeof token === "string"
-            ? verifyScopedToken(token, FRIEND_LINK_SCOPE)
-            : null,
-      },
-    });
-    if (coins) coins.mount(fn446, handle, { billing });
-  }
-  fn446.use((req, res) => res.status(404).json({ error: "Not supported" }));
+  router.register(
+    async function build446(guest) {
+      if (game446) game446.mountGuest(guest, handle);
+      guest.register(async function signedIn(fn446) {
+        fn446.addHook("preHandler", authenticate);
+        fn446.addHook("preHandler", perAccount);
+        if (game446) {
+          game446.mount(fn446, handle, {
+            friendLink: {
+              create: (uuid) =>
+                createScopedToken(uuid, FRIEND_LINK_SCOPE, FRIEND_LINK_TTL_MS),
+              owner: (token) =>
+                typeof token === "string"
+                  ? verifyScopedToken(token, FRIEND_LINK_SCOPE)
+                  : null,
+            },
+          });
+          if (coins) coins.mount(fn446, handle, { billing });
+        }
+        fn446.all("/*", unsupported);
+      });
+    },
+    { prefix: "/1v1/fn/v446" },
+  );
 
   // --- the multiplayer server -------------------------------------------
 
-  router.use("/1v1/internal", requireMultiplayerServer);
-  router.post("/1v1/internal/verify", async (req, res) => {
-    const uuid = verifyScopedToken(
-      String(req.body?.token || ""),
-      GAME_TOKEN_SCOPE,
-    );
-    if (!uuid) return res.status(404).json({ error: "unknown_token" });
-    try {
-      const account = await accountOf(uuid);
-      if (!account || account.handle_pending) {
-        return res.status(404).json({ error: "unknown_token" });
-      }
-      const ratings = game ? await game.ratingsOf(uuid) : {};
-      res.json({ uuid, handle: account.username, ratings });
-    } catch (error) {
-      console.error("[1v1] verify failed:", error);
-      res.status(503).json({ error: "unavailable" });
-    }
-  });
-  // Friends and pending requests of an account, for 4.46's chat (multiplayer server).
-  router.post("/1v1/internal/friends", async (req, res) => {
-    const uuid = String(req.body?.uuid || "");
-    if (!/^[0-9a-f-]{36}$/i.test(uuid))
-      return res.status(400).json({ error: "uuid" });
-    try {
-      res.json(await friendUuids(uuid));
-    } catch (error) {
-      console.error("[1v1] friends failed:", error);
-      res.status(503).json({ error: "unavailable" });
-    }
-  });
-  if (game) {
-    router.post("/1v1/internal/match", async (req, res) => {
-      try {
-        res.json(await game.applyMatch(req.body || {}));
-      } catch (error) {
-        if (error?.status) {
-          return res.status(error.status).json({ error: error.message });
+  router.register(
+    async function internalRoutes(internal) {
+      internal.addHook("preHandler", requireMultiplayerServer);
+      internal.post("/verify", async (req, res) => {
+        const uuid = verifyScopedToken(
+          String(req.body?.token || ""),
+          GAME_TOKEN_SCOPE,
+        );
+        if (!uuid) return res.status(404).send({ error: "unknown_token" });
+        try {
+          const account = await accountOf(uuid);
+          if (!account || account.handle_pending) {
+            return res.status(404).send({ error: "unknown_token" });
+          }
+          const ratings = game ? await game.ratingsOf(uuid) : {};
+          res.send({ uuid, handle: account.username, ratings });
+        } catch (error) {
+          console.error("[1v1] verify failed:", error);
+          res.status(503).send({ error: "unavailable" });
         }
-        console.error("[1v1] match failed:", error);
-        res.status(500).json({ error: "Server error" });
+      });
+      // Friends and pending requests of an account, for 4.46's chat (multiplayer server).
+      internal.post("/friends", async (req, res) => {
+        const uuid = String(req.body?.uuid || "");
+        if (!/^[0-9a-f-]{36}$/i.test(uuid))
+          return res.status(400).send({ error: "uuid" });
+        try {
+          res.send(await friendUuids(uuid));
+        } catch (error) {
+          console.error("[1v1] friends failed:", error);
+          res.status(503).send({ error: "unavailable" });
+        }
+      });
+      if (game) {
+        internal.post("/match", async (req, res) => {
+          try {
+            res.send(await game.applyMatch(req.body || {}));
+          } catch (error) {
+            if (error?.status) {
+              return res.status(error.status).send({ error: error.message });
+            }
+            console.error("[1v1] match failed:", error);
+            res.status(500).send({ error: "Server error" });
+          }
+        });
       }
-    });
-  }
-
-  return router;
+    },
+    { prefix: "/1v1/internal" },
+  );
 }

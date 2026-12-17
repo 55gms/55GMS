@@ -34,8 +34,11 @@ export function rateLimit({ windowMs, max, message, key = clientKey }) {
 
     entry.count += 1;
     if (entry.count > (typeof max === "function" ? max(req) : max)) {
-      res.set("Retry-After", String(Math.ceil((entry.resetAt - now) / 1000)));
-      return res.status(429).json({ error: message });
+      res.header(
+        "Retry-After",
+        String(Math.ceil((entry.resetAt - now) / 1000)),
+      );
+      return res.status(429).send({ error: message });
     }
     next();
   };

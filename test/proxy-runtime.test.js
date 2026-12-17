@@ -4,7 +4,8 @@ import { createRequire } from "node:module";
 import { dirname, join } from "node:path";
 import vm from "node:vm";
 import test from "node:test";
-import express from "express";
+import Fastify from "fastify";
+import fastifyStatic from "@fastify/static";
 import { mountProxyAssets, proxyAssetFiles } from "../utils/proxyAssets.js";
 
 const require = createRequire(import.meta.url);
@@ -873,10 +874,11 @@ test("restarted worker tells the uncontrolled embed pages to reconnect", async (
 });
 
 test("server exposes every new core/controller/transport asset used by the browser", async () => {
-  const app = express();
+  const app = Fastify();
+  app.register(fastifyStatic, { root: process.cwd(), serve: false });
   mountProxyAssets(app);
-  const server = app.listen(0, "127.0.0.1");
-  await new Promise((resolve) => server.once("listening", resolve));
+  await app.listen({ port: 0, host: "127.0.0.1" });
+  const server = app.server;
   try {
     for (const file of Object.keys(proxyAssetFiles)) {
       const response = await fetch(
@@ -906,8 +908,7 @@ test("server exposes every new core/controller/transport asset used by the brows
       assert.equal(old.status, 404, file);
     }
   } finally {
-    server.closeAllConnections();
-    await new Promise((resolve) => server.close(resolve));
+    await app.close();
   }
   const pkg = JSON.parse(
     await readFile(new URL("../package.json", import.meta.url), "utf8"),

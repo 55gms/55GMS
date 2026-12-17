@@ -14,7 +14,7 @@ let cachedKey = null;
 
 // Reads ADS_SIGNIN_PRIVATE_KEY (a PKCS8 PEM; "\n" escapes are allowed so it
 // fits on one line of .env) once, and throws if it is not an Ed25519 key.
-// index.js calls this at startup through createAdsSigninRouter, so a bad key
+// index.js calls this at startup through adsSigninRoutes, so a bad key
 // stops the boot instead of failing the first sign-in.
 export function loadAdsSigninKey(pem = process.env.ADS_SIGNIN_PRIVATE_KEY) {
   if (cachedKey) return cachedKey;

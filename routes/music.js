@@ -1,9 +1,6 @@
-import express from "express";
 import axios from "axios";
 import http from "http";
 import https from "https";
-
-const router = express.Router();
 
 const allowedHosts = [
   "wolf.qqdl.site",
@@ -118,7 +115,12 @@ function getStreamingHeaders(responseHeaders) {
   return headers;
 }
 
-router.all("/*", async (req, res) => {
+export default async function musicRoutes(router) {
+  router.all("/", streamMusic);
+  router.all("/*", streamMusic);
+}
+
+async function streamMusic(req, res) {
   // Set CORS headers immediately
   res.header("Access-Control-Allow-Origin", "*");
   res.header("Access-Control-Allow-Methods", "GET, OPTIONS, HEAD");
@@ -133,17 +135,17 @@ router.all("/*", async (req, res) => {
 
   // Handle preflight OPTIONS request
   if (req.method === "OPTIONS") {
-    return res.status(200).end();
+    return res.status(200).send();
   }
 
-  let targetUrl = req.params[0];
+  let targetUrl = req.params["*"];
   if (req.query.url) {
     targetUrl = req.query.url;
   } else if (targetUrl && targetUrl.startsWith("url=")) {
     targetUrl = targetUrl.substring(4);
   }
 
-  if (!targetUrl) {
+  if (typeof targetUrl !== "string" || !targetUrl) {
     return res.status(400).send("Target URL is required.");
   }
 
@@ -175,16 +177,14 @@ router.all("/*", async (req, res) => {
       });
 
       const headers = getStreamingHeaders(headResponse.headers);
-      res.status(headResponse.status).set(headers).end();
+      res.status(headResponse.status).headers(headers).send();
     } catch (error) {
-      res.status(error.response?.status || 500).end();
+      res.status(error.response?.status || 500).send();
     }
     return;
   }
 
   try {
-    const isRangeRequest = !!req.headers.range;
-
     const requestHeaders = getRequestHeaders(req);
 
     const response = await axiosInstance.get(targetUrl, {
@@ -202,7 +202,7 @@ router.all("/*", async (req, res) => {
 
     res.status(response.status);
     // Media is the same for everyone, so it may be cached, unlike the rest
-    // of /api (see setNoStoreHeaders).
+    // of /api (see NO_STORE_HEADERS).
     for (const name of [
       "CDN-Cache-Control",
       "Surrogate-Control",
@@ -211,30 +211,14 @@ router.all("/*", async (req, res) => {
     ]) {
       res.removeHeader(name);
     }
-    res.set(streamingHeaders);
+    res.headers(streamingHeaders);
 
-    response.data.on("error", (error) => {
-      if (!res.headersSent) {
-        res.status(500).send("Stream error");
-      }
-    });
-
-    req.on("close", () => {
-      if (response.data && typeof response.data.destroy === "function") {
-        response.data.destroy();
-      }
-    });
-
-    response.data.pipe(res, { end: true });
+    return res.send(response.data);
   } catch (error) {
-    if (!res.headersSent) {
-      res.status(error.response?.status || 500).json({
-        error: error.message,
-        status: error.response?.status || "unknown",
-        code: error.code,
-      });
-    }
+    return res.status(error.response?.status || 500).send({
+      error: error.message,
+      status: error.response?.status || "unknown",
+      code: error.code,
+    });
   }
-});
-
-export default router;
+}

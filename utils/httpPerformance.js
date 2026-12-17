@@ -22,7 +22,7 @@ export function getStaticCacheControl(filePath) {
 }
 
 export function setStaticCacheHeaders(res, filePath) {
-  res.setHeader("Cache-Control", getStaticCacheControl(filePath));
+  res.header("Cache-Control", getStaticCacheControl(filePath));
 }
 
 export const staticOptions = { setHeaders: setStaticCacheHeaders };
@@ -66,14 +66,14 @@ export function createStaticOptions(manifestPath) {
   const cache = {};
   return {
     setHeaders(res, filePath) {
-      const req = res.req;
+      const req = res.request;
       const token = req?.query?.v;
       if (
         typeof token === "string" &&
-        VERSIONED_ASSET.test(req.path) &&
+        VERSIONED_ASSET.test(req.url.split("?", 1)[0]) &&
         token === currentAssetVersion(manifestPath, cache)
       ) {
-        res.setHeader("Cache-Control", IMMUTABLE_CACHE_CONTROL);
+        res.header("Cache-Control", IMMUTABLE_CACHE_CONTROL);
         return;
       }
       setStaticCacheHeaders(res, filePath);
@@ -94,16 +94,19 @@ export const NO_STORE_HEADERS = {
   Expires: "0",
 };
 
-export function setNoStoreHeaders(res) {
-  for (const [name, value] of Object.entries(NO_STORE_HEADERS)) {
-    res.setHeader(name, value);
-  }
-}
-
 // Music proxy streams upstream bytes untouched (including range responses),
 // so it must not be re-encoded.
 export function shouldCompress(req, res) {
-  if (req.path.startsWith("/api/music")) return false;
+  let pathname = req.url ?? req.path;
+  // Fastify decodes path characters before matching the music route.
+  if (pathname.includes("%")) {
+    try {
+      pathname = decodeURI(pathname.split("?", 1)[0]);
+    } catch {
+      return false;
+    }
+  }
+  if (/^\/api\/music(?:[/?]|$)/i.test(pathname)) return false;
   return compression.filter(req, res);
 }
 

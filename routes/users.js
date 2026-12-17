@@ -1,5 +1,4 @@
 import crypto from "node:crypto";
-import express from "express";
 import defaultAccounts, {
   ACCOUNT_WRITES_FROZEN_ERROR,
   areAccountWritesFrozen,
@@ -56,11 +55,10 @@ function legacySaveOwner(req, claimed) {
 // perGameSaves: per-game cloud saves are on (routes/saves.js). The legacy
 // full-browser backup is then read-only, so nothing replaces what existing
 // accounts already have in it before it has been split into games.
-export function createUsersRouter({
-  accounts = defaultAccounts,
-  perGameSaves = false,
-} = {}) {
-  const router = express.Router();
+export default async function usersRoutes(
+  router,
+  { accounts = defaultAccounts, perGameSaves = false },
+) {
   // uuid -> { hash, keys }, so repeat checks skip re-parsing large saves.
   const saveHashCache = new Map();
 
@@ -68,47 +66,52 @@ export function createUsersRouter({
     let { uuid } = req.body;
 
     if (!uuid) {
-      return res.status(400).json({ error: "Not enough arguments" });
+      return res.status(400).send({ error: "Not enough arguments" });
     }
 
     try {
       const result = await accounts.isPremium(uuid);
       if (!result) {
-        return res.status(500).json({ error: "User not found" });
+        return res.status(500).send({ error: "User not found" });
       }
 
       noteSeen(uuid, accounts);
-      res.status(200).json(result);
+      res.status(200).send(result);
     } catch (error) {
-      res.status(500).json({ error: error });
+      res.status(500).send({ error: error });
     }
   });
 
   router.post("/uploadSave", async (req, res) => {
     if (perGameSaves) {
-      return res.status(410).json({
+      return res.status(410).send({
         error: "Cloud saves now sync per game. Reload the page to use them.",
       });
     }
-    let saveData = withoutProxyKeys(req.body);
+    const saveData = withoutProxyKeys(req.body);
     let uuid = req.headers["uuid"];
 
-    if (!saveData || !uuid) {
-      return res.status(400).json({ error: "Not enough arguments" });
+    if (
+      !saveData ||
+      typeof saveData !== "object" ||
+      Array.isArray(saveData) ||
+      !uuid
+    ) {
+      return res.status(400).send({ error: "Not enough arguments" });
     }
     uuid = legacySaveOwner(req, uuid);
-    if (!uuid) return res.status(401).json({ error: "sign_in_again" });
+    if (!uuid) return res.status(401).send({ error: "sign_in_again" });
     if (areAccountWritesFrozen()) {
-      return res.status(503).json({ error: ACCOUNT_WRITES_FROZEN_ERROR });
+      return res.status(503).send({ error: ACCOUNT_WRITES_FROZEN_ERROR });
     }
 
     try {
       const result = await accounts.writeSave(uuid, saveData);
       saveHashCache.delete(String(uuid));
 
-      res.status(200).json(result);
+      res.status(200).send(result);
     } catch (error) {
-      res.status(500).json({ error: error });
+      res.status(500).send({ error: error });
     }
   });
 
@@ -116,26 +119,26 @@ export function createUsersRouter({
     let { uuid } = req.body;
 
     if (!uuid) {
-      return res.status(400).json({ error: "Not enough arguments" });
+      return res.status(400).send({ error: "Not enough arguments" });
     }
     uuid = legacySaveOwner(req, uuid);
-    if (!uuid) return res.status(401).json({ error: "sign_in_again" });
+    if (!uuid) return res.status(401).send({ error: "sign_in_again" });
 
     try {
       let fingerprint = saveHashCache.get(uuid);
       if (!fingerprint) {
         const saveJson = await accounts.readSave(uuid);
         if (saveJson === null || saveJson === undefined) {
-          return res.status(200).json({ exists: false });
+          return res.status(200).send({ exists: false });
         }
         fingerprint = fingerprintSave(saveJson);
         if (saveHashCache.size >= SAVE_HASH_CACHE_MAX) saveHashCache.clear();
         saveHashCache.set(uuid, fingerprint);
       }
 
-      res.status(200).json({ exists: true, ...fingerprint });
+      res.status(200).send({ exists: true, ...fingerprint });
     } catch (error) {
-      res.status(500).json({ error: "Could not check save status" });
+      res.status(500).send({ error: "Could not check save status" });
     }
   });
 
@@ -143,27 +146,23 @@ export function createUsersRouter({
     let { uuid } = req.body;
 
     if (!uuid) {
-      return res.status(400).json({ error: "Not enough arguments" });
+      return res.status(400).send({ error: "Not enough arguments" });
     }
     uuid = legacySaveOwner(req, uuid);
-    if (!uuid) return res.status(401).json({ error: "sign_in_again" });
+    if (!uuid) return res.status(401).send({ error: "sign_in_again" });
 
     try {
       const saveJson = await accounts.readSave(uuid);
       if (saveJson === null || saveJson === undefined) {
         return res
           .status(500)
-          .json({ error: "No data found for the provided UUID" });
+          .send({ error: "No data found for the provided UUID" });
       }
 
       // Already a JSON string; send it without parsing (saves can be 25 MB).
       res.status(200).type("application/json").send(saveJson);
     } catch (error) {
-      res.status(500).json({ error: error });
+      res.status(500).send({ error: error });
     }
   });
-
-  return router;
 }
-
-export default createUsersRouter();

@@ -35,7 +35,25 @@ export function mountAds(app, { accounts = false } = {}) {
     ),
     resolveViewer: accounts ? resolveViewer : null,
   });
-  app.use(["/_ads", "/api/_ads"], serveLocalhost, skipGoogle, router);
+  // Keep the stream untouched for the bundled edge, which reads JSON itself.
+  app.register(async function adsRoutes(ads) {
+    ads.removeAllContentTypeParsers();
+    ads.addContentTypeParser("*", (req, stream, done) => done(null, stream));
+    for (const prefix of ["/_ads", "/api/_ads"]) {
+      ads.all(prefix + "/*", { config: { cors: false } }, (req, res) => {
+        const raw = req.raw;
+        raw.url = raw.url.slice(prefix.length);
+        res.hijack();
+        const pathname = raw.url.split("?", 1)[0];
+        if (isLocalhost(raw)) {
+          if (pathname === "/i") return res.raw.writeHead(204).end();
+          if (pathname === "/serve") raw.headers.host = LOCAL_AD_DOMAIN;
+        }
+        if (skipGoogle(raw, res.raw)) return;
+        router(raw, res.raw);
+      });
+    }
+  });
   return router;
 }
 
@@ -79,14 +97,11 @@ const LOCAL_HOSTS = new Set(["localhost", "127.0.0.1", "[::1]"]);
 // so local testing never reaches the ad server's stats or budgets.
 const LOCAL_AD_DOMAIN = "dev.localhost";
 
-function serveLocalhost(req, res, next) {
+function isLocalhost(req) {
   const host = String(req.headers.host || "")
     .toLowerCase()
     .replace(/:\d+$/, "");
-  if (!LOCAL_HOSTS.has(host)) return next();
-  if (req.path === "/i") return res.status(204).end();
-  if (req.path === "/serve") req.headers.host = LOCAL_AD_DOMAIN;
-  next();
+  return LOCAL_HOSTS.has(host);
 }
 
 // Bunny pull zones (*.b-cdn.net) reach this server with Host: 55gms.com, so
@@ -96,16 +111,20 @@ function serveLocalhost(req, res, next) {
 // the edge fills with campaigns only.
 const NO_GOOGLE = "/no-google";
 
-function skipGoogle(req, res, next) {
+function skipGoogle(req, res) {
   if (req.url !== NO_GOOGLE && !req.url.startsWith(`${NO_GOOGLE}/`)) {
-    return next();
+    return false;
   }
   req.url = req.url.slice(NO_GOOGLE.length) || "/";
   const url = new URL(req.url, "http://edge.local");
-  if (url.pathname === "/site") return res.json({ google: false });
+  if (url.pathname === "/site") {
+    res.setHeader("Content-Type", "application/json");
+    res.end(JSON.stringify({ google: false }));
+    return true;
+  }
   if (url.pathname === "/serve") {
     url.searchParams.set("fallback", "1");
     req.url = url.pathname + url.search;
   }
-  next();
+  return false;
 }

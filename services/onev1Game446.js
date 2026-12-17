@@ -370,16 +370,18 @@ export const serverTime = () => new Date().toUTCString();
 
 // Calls a guest makes: answered before the account check.
 export function mountGuest(router, handle) {
-  router.all("/analytics", (req, res) => res.json({}));
-  router.get("/player/getRegionInfo", (req, res) => res.json(regionInfo(req)));
-  router.get("/player/guestLogin", (req, res) => res.json(guestReply()));
-  router.all("/userSettings/time", (req, res) => res.json(serverTime()));
+  router.all("/analytics", (req, res) => res.send({}));
+  router.get("/player/getRegionInfo", (req, res) => res.send(regionInfo(req)));
+  router.get("/player/guestLogin", (req, res) => res.send(guestReply()));
+  router.all("/userSettings/time", (req, res) =>
+    res.type("application/json").send(JSON.stringify(serverTime())),
+  );
   // Guests are refused for ranked by the multiplayer server's verify path;
   // the game's own MMR for them is not kept.
-  router.all("/rating/guestMMR", (req, res) => res.json({}));
+  router.all("/rating/guestMMR", (req, res) => res.send({}));
   // Asked before login: the day's challenges.
   router.get("/challenges/getChallengesData", (req, res) =>
-    res.json(challengesData()),
+    res.send(challengesData()),
   );
 }
 
@@ -402,9 +404,9 @@ export function mount(
     handle(async (uuid) => (await loginReply446(uuid)).BattlePass),
   );
   // Leaderboards are off in the remote config; these answer if asked anyway.
-  router.all("/leaderboards/getLeaderboardsData", (req, res) => res.json({}));
+  router.all("/leaderboards/getLeaderboardsData", (req, res) => res.send({}));
   router.all("/leaderboards/checkForClaimableRewards", (req, res) =>
-    res.json({ Nickname: "", Leaderboards: {} }),
+    res.send({ Nickname: "", Leaderboards: {} }),
   );
   router.all(
     "/challenges/getUserChallenges",
@@ -435,14 +437,14 @@ export function mount(
   router.post("/player/updateTailoredAdsPref", handle(saveAdsPref446));
   router.post("/product/coinPurchase", handle(buyWithCoins446));
   // Account deletion is the site's; the game is told it was noted.
-  router.post("/player/setAccountForDeletion", (req, res) => res.json({}));
+  router.post("/player/setAccountForDeletion", (req, res) => res.send({}));
   for (const path of [
     "/rating/updateMMR",
     "/player/boostBattlePassRewards",
     "/player/nickname",
     "/userSettings/group",
   ]) {
-    router.post(path, (req, res) => res.json({}));
+    router.post(path, (req, res) => res.send({}));
   }
   router.get("/friends", handle(friendList));
   // In-game "Add Friend" asks; a friend link adds at once.
@@ -470,7 +472,7 @@ export function mount(
   );
   // Daily spins are off.
   router.get("/dailySpins/getDailySpinData2", (req, res) =>
-    res.json({
+    res.send({
       SpinsLeft: 0,
       RvsLeft: 0,
       MaxRvs: 0,

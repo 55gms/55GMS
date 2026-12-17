@@ -1,4 +1,3 @@
-import express from "express";
 import { createHmac, randomBytes, timingSafeEqual } from "node:crypto";
 import defaultAccounts from "../services/accounts.js";
 import { loadAdsSigninKey, signAdsAssertion } from "../utils/adsAssertion.js";
@@ -110,19 +109,19 @@ function verifyConfirmToken(
 // player's own), never cached, no scripts but our own nonce, and no referrer
 // carrying the state elsewhere.
 function setPageHeaders(res, nonce) {
-  res.setHeader("X-Frame-Options", "DENY");
-  res.setHeader("Cache-Control", "no-store");
-  res.setHeader("Pragma", "no-cache");
-  res.setHeader("Referrer-Policy", "no-referrer");
-  res.setHeader("X-Content-Type-Options", "nosniff");
-  res.setHeader(
+  res.header("X-Frame-Options", "DENY");
+  res.header("Cache-Control", "no-store");
+  res.header("Pragma", "no-cache");
+  res.header("Referrer-Policy", "no-referrer");
+  res.header("X-Content-Type-Options", "nosniff");
+  res.header(
     "Content-Security-Policy",
     `default-src 'none'; script-src 'nonce-${nonce}'; style-src 'nonce-${nonce}'; img-src 'self'; frame-ancestors 'none'; base-uri 'none'`,
   );
 }
 
 function page(res, status, nonce, title, body) {
-  res.status(status).type("html").send(`<!DOCTYPE html>
+  res.status(status).type("text/html; charset=utf-8").send(`<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8" />
@@ -159,7 +158,7 @@ function errorPage(res, status, message) {
   page(
     res,
     status,
-    res.locals.adsNonce,
+    res.adsNonce,
     "Sign in to 55GMS Ads",
     `<h1>Can't sign in to 55GMS Ads</h1>
 <p>${escapeHtml(message)}</p>
@@ -167,7 +166,10 @@ function errorPage(res, status, message) {
   );
 }
 
-export function createAdsSigninRouter({ accounts = defaultAccounts } = {}) {
+export default async function adsSigninRoutes(
+  router,
+  { accounts = defaultAccounts },
+) {
   // Parsed once, at startup: a bad key fails the boot.
   loadAdsSigninKey();
   const callbacks = parseCallbacks();
@@ -177,11 +179,10 @@ export function createAdsSigninRouter({ accounts = defaultAccounts } = {}) {
     );
   }
 
-  const router = express.Router();
-
-  router.use([ENTRY_PATH, API_PATH], (req, res, next) => {
-    res.locals.adsNonce = randomBytes(16).toString("base64");
-    setPageHeaders(res, res.locals.adsNonce);
+  router.decorateReply("adsNonce", null);
+  router.addHook("onRequest", (req, res, next) => {
+    res.adsNonce = randomBytes(16).toString("base64");
+    setPageHeaders(res, res.adsNonce);
     next();
   });
 
@@ -219,15 +220,11 @@ export function createAdsSigninRouter({ accounts = defaultAccounts } = {}) {
         ? await accounts.getUserByUuid(session.uuid)
         : null;
     if (!user) {
-      res.redirect(
-        302,
-        `/login?next=${encodeURIComponent(apiPathFor(request))}`,
-      );
+      res.redirect(`/login?next=${encodeURIComponent(apiPathFor(request))}`);
       return null;
     }
     if (user.handlePending) {
       res.redirect(
-        302,
         `/choose-handle?next=${encodeURIComponent(apiPathFor(request))}`,
       );
       return null;
@@ -242,7 +239,7 @@ export function createAdsSigninRouter({ accounts = defaultAccounts } = {}) {
     const request = readRequest(req, res, req.query);
     if (!request) return;
 
-    const nonce = res.locals.adsNonce;
+    const nonce = res.adsNonce;
     const target = apiPathFor(request);
     page(
       res,
@@ -276,7 +273,7 @@ export function createAdsSigninRouter({ accounts = defaultAccounts } = {}) {
         state: request.state,
       });
 
-      const nonce = res.locals.adsNonce;
+      const nonce = res.adsNonce;
       page(
         res,
         200,
@@ -335,7 +332,6 @@ export function createAdsSigninRouter({ accounts = defaultAccounts } = {}) {
         state: request.state,
       });
       res.redirect(
-        302,
         callbackUrl(request.callback, { code, state: request.state }),
       );
     } catch (error) {
@@ -343,6 +339,4 @@ export function createAdsSigninRouter({ accounts = defaultAccounts } = {}) {
       errorPage(res, 500, "Something went wrong. Try again in a moment.");
     }
   });
-
-  return router;
 }

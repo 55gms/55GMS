@@ -1,21 +1,20 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import express from "express";
-import { createAuthRouter } from "../routes/auth.js";
-import { createUsersRouter } from "../routes/users.js";
+import Fastify from "fastify";
+import cookie from "@fastify/cookie";
+import authRoutes from "../routes/auth.js";
+import usersRoutes from "../routes/users.js";
 
 async function withServer(accounts, run, { captchaPasses = true } = {}) {
-  const app = express();
-  app.use(express.json());
-  app.use(
-    "/api",
-    createAuthRouter({ accounts, verifyCaptcha: async () => captchaPasses }),
-  );
-  app.use("/api", createUsersRouter({ accounts }));
-
-  const server = app.listen(0);
-  await new Promise((resolve) => server.once("listening", resolve));
-  const baseUrl = `http://127.0.0.1:${server.address().port}`;
+  const app = Fastify({ routerOptions: { caseSensitive: false } });
+  app.register(cookie);
+  app.register(authRoutes, {
+    prefix: "/api",
+    accounts,
+    verifyCaptcha: async () => captchaPasses,
+  });
+  app.register(usersRoutes, { prefix: "/api", accounts });
+  const baseUrl = await app.listen({ port: 0, host: "127.0.0.1" });
 
   const post = async (path, body, headers = {}) => {
     const response = await fetch(`${baseUrl}${path}`, {
@@ -30,7 +29,7 @@ async function withServer(accounts, run, { captchaPasses = true } = {}) {
     await run(post);
   } finally {
     delete process.env.ACCOUNT_WRITES_FROZEN;
-    await new Promise((resolve) => server.close(resolve));
+    await app.close();
   }
 }
 
