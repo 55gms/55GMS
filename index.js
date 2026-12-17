@@ -349,6 +349,19 @@ try {
       );
       app.register(digdigRoutes, api);
     }
+    if (features.music) {
+      const [{ default: musicLibraryRoutes }, { ensureMusicLibrarySchema }] =
+        await Promise.all([
+          import("./routes/musicLibrary.js"),
+          import("./services/music/librarySchema.js"),
+        ]);
+      // Its tables come with the deploy; a failure leaves the library
+      // unusable but the site and the player up.
+      await ensureMusicLibrarySchema(features.models.sequelize).catch((error) =>
+        console.error("[music] creating the library tables failed:", error),
+      );
+      app.register(musicLibraryRoutes, { prefix: "/api/music/library" });
+    }
     // Puffer Party's ratings on 55GMS accounts: the same needs as 1v1.lol.
     if (features.onev1) {
       const [party, { ensureKrillionPartySchema }] = await Promise.all([
@@ -367,6 +380,12 @@ try {
     app.register(messaging.default, api);
   }
   app.register(searchRoutes, api);
+  if (!features.music) {
+    // Answered in JSON rather than by the pass-through proxy below.
+    app.all("/api/music/library/*", (req, res) =>
+      res.status(503).send({ error: "unavailable" }),
+    );
+  }
   app.register(proxyRoutes, { prefix: "/api/music" });
 
   // Calls to a feature that is off are answered in JSON, which is what its
@@ -808,6 +827,7 @@ try {
     console.log(`💬 Chat: ${features.chat ? "on" : "off"}`);
     console.log(`🎯 1v1.lol accounts: ${features.onev1 ? "on" : "off"}`);
     console.log(`⛏️  digdig.io accounts: ${features.digdig ? "on" : "off"}`);
+    console.log(`🎵 Music library: ${features.music ? "on" : "off"}`);
     console.log(`💾 Cloud saves: ${features.saves ? "per game" : "legacy"}`);
     console.log(`🔌 Wisp: ${wisp ? "built in" : "external"}`);
     console.log(`------------------------------------\n`);
