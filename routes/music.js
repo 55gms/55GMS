@@ -493,8 +493,8 @@ const YEAR = 365 * 24 * 60 * 60;
 const ARTWORK_HOST = /(^|\.)(googleusercontent\.com|ytimg\.com|ggpht\.com)$/;
 
 // Cover art, for a signed-in account: ?k= from /key, or the session itself.
-// Images asked for often enough are kept on disk and served from there; the
-// rest are relayed.
+// Every image asked for is kept on disk and served from there after that
+// (services/music/store.js decides how long).
 const MAX_ART_BYTES = 2_000_000;
 const RASTER = /^image\/(jpeg|png|webp|gif|avif)$/i;
 
@@ -542,12 +542,11 @@ async function relayArtwork(req, res) {
   // one cover into many kept files. Covers are told apart by their path.
   const canonical = `${url.origin}${url.pathname}`;
   const name = createHash("sha1").update(canonical).digest("hex");
+  store.play("art", name, uuid);
   const kept = await store.findFile("art", name);
   if (kept && kept.size <= MAX_ART_BYTES && RASTER.test(kept.type)) {
     return store.sendFile(req, res, kept, cacheControl);
   }
-  // Popular means asked for by several accounts, not several times by one.
-  const popular = store.hit(`art:${canonical}`, uuid);
 
   let upstream;
   try {
@@ -581,9 +580,7 @@ async function relayArtwork(req, res) {
   }
   if (!size) return res.status(502).send();
   const body = Buffer.concat(chunks, size);
-  if (await popular) {
-    store.writeFile("art", name, body, { type, url: canonical });
-  }
+  store.writeFile("art", name, body, { type, url: canonical, played: true });
   cacheFor(res, YEAR);
   res.header("Cache-Control", cacheControl);
   res.header("Content-Type", type);

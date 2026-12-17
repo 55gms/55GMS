@@ -1,11 +1,15 @@
-// The music player's disk cache. Anything asked for often enough (by default
-// 3 times in 24 hours) is kept on this server's disk: a song's audio, cover
-// art, and its track, album, artist and lyrics data. Kept items are served from
-// disk from then on, so they keep playing without YouTube or yt-dlp, until the
-// cache outgrows its cap and the least recently used go first.
+// The music player's disk cache. Everything the player plays is kept on this
+// server's disk: a song's audio, its cover art, and its track, album, artist
+// and lyrics data. Kept items are served from disk from then on, so they keep
+// playing without YouTube or yt-dlp.
 //
-// Plain files, so every pm2 worker shares them: hits are lines appended to a
-// per-key log, downloads take an exclusive .part file as their lock, and a
+// An item not played for 2 weeks is deleted (2 months for items preloaded by
+// hand rather than played). An item played on 10 days or by 10 accounts (each
+// account counts once a day) becomes permanent and never expires. Over the
+// size cap, the least recently played go first, permanent items last.
+//
+// Plain files, so every pm2 worker shares them: plays are lines appended to a
+// per-item log, downloads take an exclusive .part file as their lock, and a
 // finished file is renamed into place so nobody reads half of one.
 import crypto from "node:crypto";
 import fs from "node:fs";
@@ -21,13 +25,17 @@ const ROOT = path.resolve(
 
 export const CACHE_DIR =
   process.env.MUSIC_CACHE_DIR || path.join(ROOT, ".music-cache");
-const HITS_TO_KEEP = Number(process.env.MUSIC_CACHE_HITS) || 3;
-const HIT_WINDOW =
-  (Number(process.env.MUSIC_CACHE_WINDOW_HOURS) || 24) * 60 * 60 * 1000;
+const DAY = 24 * 60 * 60 * 1000;
+// Kept items expire after this long without a play.
+const PLAYED_TTL = (Number(process.env.MUSIC_CACHE_PLAYED_DAYS) || 14) * DAY;
+const PRELOADED_TTL =
+  (Number(process.env.MUSIC_CACHE_PRELOADED_DAYS) || 60) * DAY;
+// Plays (one per account per day) that make an item permanent.
+const PERMANENT_PLAYS = Number(process.env.MUSIC_CACHE_PERMANENT_PLAYS) || 10;
 export const MAX_AUDIO_BYTES = 64 * 1024 * 1024;
 const MAX_DOWNLOADS = 2;
 let downloading = 0;
-const MAX_BYTES = (Number(process.env.MUSIC_CACHE_MAX_GB) || 50) * 1e9;
+const MAX_BYTES = (Number(process.env.MUSIC_CACHE_MAX_GB) || 200) * 1e9;
 // Kept data is refreshed in the background once it is this old.
 export const META_REFRESH_AFTER = 7 * 24 * 60 * 60 * 1000;
 // A .part file this old belongs to a download that died.
@@ -40,7 +48,7 @@ const SWEEP_AFTER_BYTES = MAX_BYTES * 0.02;
 const MIN_FREE = (Number(process.env.MUSIC_CACHE_MIN_FREE_GB) || 2) * 1024 ** 3;
 const SWEEP_LOCK_STALE = 15 * 60 * 1000;
 
-const DIRS = ["hits", "audio", "art", "meta", "tmp"];
+const DIRS = ["plays", "permanent", "audio", "art", "meta", "tmp"];
 let ready = null;
 
 function ensureDirs() {
@@ -73,41 +81,57 @@ export function touch(p) {
   fsp.utimes(p, now, now).catch(() => {});
 }
 
-// Counts one request for `key` and answers whether it has now been asked for
-// often enough to keep. With `who` (an account), each account counts once, so
-// one account cannot make anything popular on its own.
-export async function hit(key, who) {
+// --- plays -------------------------------------------------------------------
+
+// The id an item's play log and permanent marker go by: audio by video id
+// (both qualities together), art by its file name, data by its key.
+export function playId(kind, name) {
+  return hash(`${kind}:${kind === "meta" ? hash(name) : name}`);
+}
+
+// Per worker: plays already counted today, and items already permanent, so a
+// replay costs no disk access.
+const counted = new Set();
+let countedDay = "";
+const permanent = new Set();
+
+// Counts a play of an item. Each account counts once a day; plays with no
+// account (data requests) count once a day between them. At PERMANENT_PLAYS
+// the item is marked permanent.
+export async function play(kind, name, who) {
+  const id = playId(kind, name);
+  if (permanent.has(id)) return;
+  const day = new Date().toISOString().slice(0, 10);
+  if (day !== countedDay || counted.size > 100_000) {
+    counted.clear();
+    countedDay = day;
+  }
+  const line = `${day} ${who ? String(who).replace(/\s/g, "") : "-"}`;
+  if (counted.has(`${id} ${line}`)) return;
+  counted.add(`${id} ${line}`);
   try {
     await ensureDirs();
-    const log = file("hits", hash(key));
-    const now = Date.now();
-    const tag = who ? String(who).replace(/\s/g, "") : "";
-    await fsp.appendFile(log, tag ? `${now} ${tag}\n` : `${now}\n`);
-    const since = now - HIT_WINDOW;
-    const recent = (await fsp.readFile(log, "utf8"))
-      .split("\n")
-      .map((line) => {
-        const [t, w] = line.split(" ");
-        return { t: Number(t), w };
-      })
-      .filter((e) => e.t > since);
-    // The latest line per account; lines without one each count.
-    const latest = new Map();
-    recent.forEach((e, i) => latest.set(e.w ? `@${e.w}` : i, e));
-    // Keep the log short; a lost line from a race only undercounts by one.
-    if (recent.length > HITS_TO_KEEP * 4) {
-      const keep = [...latest.values()]
-        .sort((a, b) => a.t - b.t)
-        .slice(-HITS_TO_KEEP * 2);
-      await fsp.writeFile(
-        log,
-        keep.map((e) => (e.w ? `${e.t} ${e.w}` : `${e.t}`)).join("\n") + "\n",
-      );
+    const marker = file("permanent", id);
+    if (await exists(marker)) return remember(id);
+    const log = file("plays", id);
+    const lines = new Set(
+      (await fsp.readFile(log, "utf8").catch(() => ""))
+        .split("\n")
+        .filter(Boolean),
+    );
+    if (lines.has(line)) return;
+    await fsp.appendFile(log, `${line}\n`);
+    if (lines.size + 1 >= PERMANENT_PLAYS) {
+      await fsp.writeFile(marker, `${kind} ${name}\n`);
+      await fsp.rm(log, { force: true });
+      remember(id);
     }
-    return latest.size >= HITS_TO_KEEP;
-  } catch {
-    return false;
-  }
+  } catch {}
+}
+
+function remember(id) {
+  if (permanent.size > 200_000) permanent.clear();
+  permanent.add(id);
 }
 
 // --- the size cap ------------------------------------------------------------
@@ -177,18 +201,24 @@ export async function readJson(key) {
       fsp.readFile(p, "utf8"),
       fsp.stat(p),
     ]);
-    const { savedAt, value } = JSON.parse(raw);
+    const { savedAt, value, played } = JSON.parse(raw);
     touch(p);
-    return { value, age: Date.now() - (savedAt || stat.mtimeMs) };
+    return {
+      value,
+      played: Boolean(played),
+      age: Date.now() - (savedAt || stat.mtimeMs),
+    };
   } catch {
     return null;
   }
 }
 
-export async function writeJson(key, value) {
+// `played`: saved because the player asked for it, so it expires after 2
+// weeks unplayed rather than the 2 months preloaded data gets.
+export async function writeJson(key, value, { played = true } = {}) {
   try {
     await ensureDirs();
-    const data = JSON.stringify({ key, savedAt: Date.now(), value });
+    const data = JSON.stringify({ key, savedAt: Date.now(), value, played });
     if (!(await room(data.length))) return false;
     await writeAtomic(file("meta", `${hash(key)}.json`), data);
     wrote(data.length);
@@ -413,10 +443,10 @@ export function sendFile(req, res, kept, cacheControl) {
 
 // --- upkeep --------------------------------------------------------------------
 
-// Once an hour (or sooner, after a lot was kept) one worker drops hit logs
-// that have gone quiet, dead .part files and working directories, superseded
-// generation blobs, and, when the cache is over its cap, the least recently
-// used kept files until it is back under 90% of it. Everything in the cache
+// Once an hour (or sooner, after a lot was kept) one worker drops items not
+// played for long enough, old play logs, dead .part files and working
+// directories, superseded generation blobs, and, when the cache is over its
+// cap, the least recently played until it is back under 90% of it. Everything in the cache
 // counts towards the cap; only kept files are removed for it. The total is
 // saved for every worker to read.
 let lastSoon = 0;
@@ -469,6 +499,11 @@ async function sweepLocked(log) {
   const entries = [];
   // Bytes that count towards the cap but are never evicted for it.
   let other = 0;
+  // The hit logs of the old 3-plays rule.
+  await fsp.rm(path.join(CACHE_DIR, "hits"), { recursive: true, force: true });
+  const marked = new Set(
+    await fsp.readdir(path.join(CACHE_DIR, "permanent")).catch(() => []),
+  );
   for (const dir of DIRS) {
     const base = path.join(CACHE_DIR, dir);
     const names = await fsp.readdir(base);
@@ -514,6 +549,11 @@ async function sweepLocked(log) {
           continue;
         }
         referenced.add(blobName);
+        // audio/<video id>.<quality>; art/<sha1 of the cover URL>.
+        const id =
+          dir === "audio"
+            ? playId("audio", logicalName.replace(/\.[^.]+$/, ""))
+            : playId("art", logicalName);
         entries.push({
           p: blobPath,
           logicalName,
@@ -522,6 +562,8 @@ async function sweepLocked(log) {
           size: blobStat.size,
           used: Math.max(blobStat.mtimeMs, m.stat.mtimeMs),
           dir,
+          permanent: marked.has(id),
+          played: Boolean(info.played),
         });
       }
       for (const f of dataFiles) {
@@ -548,9 +590,17 @@ async function sweepLocked(log) {
         }
         continue;
       }
-      if (dir === "hits") {
-        if (now - stat.mtimeMs > HIT_WINDOW) await fsp.rm(p, { force: true });
-        else other += stat.size;
+      if (dir === "plays") {
+        // Its item has expired too by now, unless it is still being played.
+        if (now - stat.mtimeMs > PRELOADED_TTL) {
+          await fsp.rm(p, { force: true });
+        } else {
+          other += stat.size;
+        }
+        continue;
+      }
+      if (dir === "permanent") {
+        other += stat.size;
         continue;
       }
       if (name.endsWith(".part") || name.endsWith(".tmp")) {
@@ -558,11 +608,46 @@ async function sweepLocked(log) {
         else other += stat.size;
         continue;
       }
-      entries.push({ p, size: stat.size, used: stat.mtimeMs, dir });
+      // meta/<sha1 of the key>.json; whether it was played is read only if
+      // it is old enough to matter.
+      entries.push({
+        p,
+        size: stat.size,
+        used: stat.mtimeMs,
+        dir,
+        permanent: marked.has(hash(`meta:${name.slice(0, -5)}`)),
+      });
     }
   }
   let total = other + entries.reduce((sum, e) => sum + e.size, 0);
-  if (total > MAX_BYTES) total = await evict(entries, total, log);
+
+  // Items not played for long enough.
+  let expired = 0;
+  const kept = [];
+  for (const e of entries) {
+    const idle = now - e.used;
+    if (e.permanent || idle <= PLAYED_TTL) {
+      kept.push(e);
+      continue;
+    }
+    if (e.dir === "meta") {
+      e.played = await fsp
+        .readFile(e.p, "utf8")
+        .then((raw) => Boolean(JSON.parse(raw).played))
+        .catch(() => false);
+    }
+    if (idle <= (e.played ? PLAYED_TTL : PRELOADED_TTL)) {
+      kept.push(e);
+      continue;
+    }
+    if (await remove(e)) {
+      total -= e.size;
+      expired++;
+    }
+  }
+  if (expired) log.info?.(`music cache: removed ${expired} unplayed items`);
+
+  if (total > MAX_BYTES) total = await evict(kept, total, log);
   const record = { bytes: total, at: Date.now() };
   await writeAtomic(path.join(CACHE_DIR, "usage.json"), JSON.stringify(record));
   usage = record;
@@ -570,28 +655,36 @@ async function sweepLocked(log) {
   added = 0;
 }
 
-// Removes the least recently used kept files until the cache is under 90% of
-// its cap, and answers the new total.
+// Deletes a kept item, unless a newer copy has replaced it since the sweep
+// read it.
+async function remove(e) {
+  if (e.dir === "meta") {
+    await fsp.rm(e.p, { force: true });
+    return true;
+  }
+  const current = await fsp
+    .readFile(e.manifestPath, "utf8")
+    .then(JSON.parse)
+    .catch(() => null);
+  if (manifestBlobName(e.logicalName, current) !== e.blobName) return false;
+  await fsp.rm(e.manifestPath, { force: true });
+  await fsp.rm(e.p, { force: true });
+  return true;
+}
+
+// Over the cap: removes the least recently played until the cache is under
+// 90% of it, permanent items only once nothing else is left, and answers the
+// new total.
 async function evict(entries, total, log) {
-  entries.sort((a, b) => a.used - b.used);
+  entries.sort((a, b) => a.permanent - b.permanent || a.used - b.used);
   let removed = 0;
   for (const e of entries) {
     if (total <= MAX_BYTES * 0.9) break;
-    if (e.dir === "meta") {
-      await fsp.rm(e.p, { force: true });
-    } else {
-      const current = await fsp
-        .readFile(e.manifestPath, "utf8")
-        .then(JSON.parse)
-        .catch(() => null);
-      if (manifestBlobName(e.logicalName, current) !== e.blobName) continue;
-      await fsp.rm(e.manifestPath, { force: true });
-      await fsp.rm(e.p, { force: true });
-    }
+    if (!(await remove(e))) continue;
     total -= e.size;
     removed++;
   }
-  log.info?.(`music cache: removed ${removed} least used files`);
+  log.info?.(`music cache: over the cap, removed ${removed} least played`);
   return total;
 }
 

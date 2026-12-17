@@ -12,14 +12,14 @@ The player keeps existing browser playlists. For a saved TIDAL track it searches
 
 ## Pieces
 
-| File                        | What it does                                                                                     |
-| --------------------------- | ------------------------------------------------------------------------------------------------ |
-| `services/music/ytmusic.js` | Search, tracks, albums, artists, up-next, charts and lyrics through `youtubei.js`, normalised    |
-| `services/music/streams.js` | Resolves a track's audio with yt-dlp, seals the URL into a token, keeps yt-dlp updated           |
-| `services/music/access.js`  | Accounts, audio tickets, cover art keys and per-account limits (see "Access")                    |
-| `services/music/cache.js`   | The per-worker TTL cache both use                                                                |
-| `services/music/store.js`   | The disk cache: popular songs, covers and data kept on this server (see "Keeping popular music") |
-| `scripts/setup-yt-dlp.js`   | Installs (or updates) the standalone yt-dlp build at `bin/yt-dlp`                                |
+| File                        | What it does                                                                                   |
+| --------------------------- | ---------------------------------------------------------------------------------------------- |
+| `services/music/ytmusic.js` | Search, tracks, albums, artists, up-next, charts and lyrics through `youtubei.js`, normalised  |
+| `services/music/streams.js` | Resolves a track's audio with yt-dlp, seals the URL into a token, keeps yt-dlp updated         |
+| `services/music/access.js`  | Accounts, audio tickets, cover art keys and per-account limits (see "Access")                  |
+| `services/music/cache.js`   | The per-worker TTL cache both use                                                              |
+| `services/music/store.js`   | The disk cache: played songs, covers and data kept on this server (see "Keeping played music") |
+| `scripts/setup-yt-dlp.js`   | Installs (or updates) the standalone yt-dlp build at `bin/yt-dlp`                              |
 
 Why two libraries: `youtubei.js` is fast and in-process for metadata, but the googlevideo URLs its clients get stop after the first 1 MB without a proof-of-origin token. yt-dlp's clients (VISIONOS at the time of writing) get URLs that serve the whole file, and yt-dlp follows YouTube's changes within days. A resolve takes about 2 s and is cached until an hour before the URL expires (~6 h).
 
@@ -75,31 +75,40 @@ A request with no Range header is sent upstream as `bytes=0-` and answered 200: 
 
 The account check keeps direct traffic without credentials off this server; it does not hide what a cache already holds. Metadata and covers are the same for everyone, so these routes replace the `/api` no-store headers with `public, max-age`, and Bunny may cache them (30 min for search, 1 h for chart and recommendations, 6 h for tracks, albums and artists, 24 h for lyrics, 1 year for artwork). A cover URL carries its account's key, so Bunny keeps one copy per key. Errors, `key`, `source`, `alternate` and `stream` are `private, no-store` and keep `CDN-Cache-Control: no-store`: tickets belong to one account. Each worker also keeps its own in-memory cache (`TtlCache`), shared by all accounts.
 
-## Keeping popular music
+## Keeping played music
 
-Anything asked for 3 times within 24 hours is kept on the server's disk (`services/music/store.js`), shared by every pm2 worker:
+Everything the player plays is kept on the server's disk (`services/music/store.js`), shared by every pm2 worker:
 
-- **Songs**: the 3rd account to ask `source` for a track starts a background download of the whole file. From then on its tickets are served from disk without yt-dlp or YouTube.
-- **Covers**: the 3rd account to ask for an `artwork` URL saves the image; it is served from disk after that. Covers are kept and counted by host and path, so a different query string is the same cover.
-- **Data**: tracks, albums, artists and lyrics are written to disk on their 3rd request and read from there first, so they survive restarts and YouTube outages. Kept data older than a week is refreshed in the background.
+- **Songs**: every `source` call for a song not yet on disk starts a background download of the whole file. From then on its tickets are served from disk without yt-dlp or YouTube.
+- **Covers**: every `artwork` image is saved and served from disk after that. Covers are kept by host and path, so a different query string is the same cover.
+- **Data**: tracks, albums, artists and lyrics are written to disk on their first request and read from there first, so they survive restarts and YouTube outages. Kept data older than a week is refreshed in the background.
 
 Search, charts and recommendations are never kept: they change.
 
-Songs and covers count each account once, so one account cannot make anything popular by asking again. Hits are lines appended to `hits/<sha1 of key>` (with the account for songs and covers); a download holds `<file>.part` (opened exclusively) as its lock and is renamed into place only when complete. Once an hour pm2 worker 0 sweeps the cache: it removes quiet hit logs, dead `.part` files and working directories and, when the cache is over its cap, deletes the least recently used files (every serve touches a file's mtime) until it is under 90% of the cap. Everything under the cache directory counts towards the cap. The sweep holds `sweep.lock` and saves the total to `usage.json`. Each worker adds what it keeps to that total and keeps nothing new past the cap or with less than `MUSIC_CACHE_MIN_FREE_GB` free on the disk. A worker that has kept 2% of the cap since the last sweep, or reached the cap, starts a sweep early. Audio a cookie lookup has downloaded is always kept, as it is the only copy that plays.
+How long an item stays:
 
-| Env                        | Default                          |
-| -------------------------- | -------------------------------- |
-| `MUSIC_CACHE_DIR`          | `.music-cache/` in the repo      |
-| `MUSIC_CACHE_HITS`         | 3                                |
-| `MUSIC_CACHE_WINDOW_HOURS` | 24                               |
-| `MUSIC_CACHE_MAX_GB`       | 50 (about 10,000 songs at ~5 MB) |
-| `MUSIC_CACHE_MIN_FREE_GB`  | 2                                |
+- **Played items** are deleted after 2 weeks without a play.
+- **Preloaded items** (anything saved without the `played` flag, such as the songs preloaded by hand on production) are deleted after 2 months without a play.
+- **Permanent items** never expire. An item becomes permanent at 10 plays. Each account counts once a day per item, so one account playing a song on 10 days makes it permanent; data requests carry no account and count once a day. A song's plays are counted across both qualities. Plays are lines in `plays/<id>`; a permanent item has an empty marker in `permanent/<id>`, and its play log is dropped.
+
+"Without a play" is measured by the file's mtime, which every serve from disk updates.
+
+A download holds `<file>.part` (opened exclusively) as its lock and is renamed into place only when complete. Once an hour pm2 worker 0 sweeps the cache: it deletes expired items, play logs idle for 2 months, dead `.part` files and working directories and, when the cache is over its cap, the least recently played items until it is under 90% of the cap, permanent ones only when nothing else is left. Everything under the cache directory counts towards the cap. The sweep holds `sweep.lock` and saves the total to `usage.json`. Each worker adds what it keeps to that total and keeps nothing new past the cap or with less than `MUSIC_CACHE_MIN_FREE_GB` free on the disk. A worker that has kept 2% of the cap since the last sweep, or reached the cap, starts a sweep early. Audio a cookie lookup has downloaded is always kept, as it is the only copy that plays.
+
+| Env                           | Default                             |
+| ----------------------------- | ----------------------------------- |
+| `MUSIC_CACHE_DIR`             | `.music-cache/` in the repo         |
+| `MUSIC_CACHE_MAX_GB`          | 200 (about 55,000 songs at ~3.5 MB) |
+| `MUSIC_CACHE_MIN_FREE_GB`     | 2                                   |
+| `MUSIC_CACHE_PLAYED_DAYS`     | 14                                  |
+| `MUSIC_CACHE_PRELOADED_DAYS`  | 60                                  |
+| `MUSIC_CACHE_PERMANENT_PLAYS` | 10                                  |
 
 ## Bot checks
 
 Each worker starts with anonymous yt-dlp lookups. If YouTube asks it to sign in to confirm it is human, the worker logs `music: YouTube bot check`. With `YTDLP_COOKIES` configured, it retries the lookup once with cookies. A successful retry starts a 30-minute window in which that worker uses cookies first. After the window expires, it tries anonymous lookups again.
 
-A signed-in lookup does not hand out a relayable URL. yt-dlp then uses YouTube's TV client, which needs a JavaScript runtime to solve YouTube's challenges (yt-dlp is given this Node), and its googlevideo URLs answer 403 to any client but yt-dlp itself, even with the same headers and IP. So in that mode yt-dlp downloads the whole song (about 9 s on production) into a working directory under the cache's `tmp/`, and it is kept on disk like a popular song.
+A signed-in lookup does not hand out a relayable URL. yt-dlp then uses YouTube's TV client, which needs a JavaScript runtime to solve YouTube's challenges (yt-dlp is given this Node), and its googlevideo URLs answer 403 to any client but yt-dlp itself, even with the same headers and IP. So in that mode yt-dlp downloads the whole song (about 9 s on production) into a working directory under the cache's `tmp/`, and it is kept on disk like any played song.
 
 Set `YTDLP_COOKIES` to the absolute path of a Netscape-format YouTube cookie export outside the checkout, readable only by the service account. Each lookup uses a private temporary copy because yt-dlp writes back to its cookie file. The server reads the export again for each signed-in lookup, so replacing the file takes effect on the next one.
 
