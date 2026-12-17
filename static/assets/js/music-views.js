@@ -89,7 +89,16 @@ export function trackTable(tracks, list, opts = {}) {
   if (!tracks.length)
     return `<div class="mu-empty">${h(opts.empty || "No songs here yet")}</div>`;
   const offset = opts.offset || 0;
-  return `<div class="mu-tracks${opts.cls ? " " + opts.cls : ""}">${tracks
+  // No Album column on an album's own page, or when no song names one.
+  const noAlbum = opts.noAlbum || !tracks.some((t) => t.album);
+  const cls = [opts.cls, noAlbum && "no-album"].filter(Boolean).join(" ");
+  // Column names over a full table; they stick under the header on scroll.
+  const head = opts.compact
+    ? ""
+    : `<div class="mu-th" aria-hidden="true"><span class="num">#</span><span>Title</span><span class="album">Album</span><span></span><span class="dur">${icon(
+        "clock",
+      )}</span><span></span></div>`;
+  return `<div class="mu-tracks${cls ? " " + cls : ""}">${head}${tracks
     .map((t, i) => trackRow(t, i + offset, list, opts))
     .join("")}</div>`;
 }
@@ -297,7 +306,16 @@ export async function home(el, params, app) {
     ),
   ];
   const top = (chart.tracks || []).slice(0, 10);
-  el.innerHTML = `<div class="mu-quick">${tiles.join("")}</div>${
+  const hour = new Date().getHours();
+  const greeting =
+    hour < 5
+      ? "Good night"
+      : hour < 12
+        ? "Good morning"
+        : hour < 18
+          ? "Good afternoon"
+          : "Good evening";
+  el.innerHTML = `<h1 class="mu-greet">${greeting}</h1><div class="mu-quick">${tiles.join("")}</div>${
     recent.length
       ? section(
           "Recently played",
@@ -461,7 +479,7 @@ export async function album(el, { id }, app) {
         saved ? "check" : "plus",
       )}${saved ? "Saved" : "Save album"}</button>`,
     ) +
-    trackTable(tracks, list, { cover: false });
+    trackTable(tracks, list, { cover: false, noAlbum: true });
   el._album = a;
 }
 
@@ -474,13 +492,14 @@ export async function artist(el, { id }, app) {
   const popular = data.popular || [];
   const following = coll.artists.some((x) => x.id === a.id);
   const list = app.list(popular, { type: "artist", id, title: a.name });
+  // A wide banner of the artist's photo with the name over it.
+  const photo = a.art || a.cover;
   el.innerHTML =
-    header({
-      kind: "Artist",
-      title: a.name || "Artist",
-      artHtml: art(a.cover, { round: true }),
-      round: true,
-    }) +
+    `<div class="mu-hero">${
+      photo ? `<img src="${h(photo)}" alt="">` : ""
+    }<div class="mu-hero-text"><div class="kind">Artist</div><h1>${h(
+      a.name || "Artist",
+    )}</h1></div></div>` +
     actions(
       list,
       `<button type="button" class="mu-btn${following ? " is-on" : ""}" data-act="follow" aria-pressed="${following}">${

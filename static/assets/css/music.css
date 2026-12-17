@@ -69,10 +69,14 @@
   opacity: 1;
 }
 
+/* One card: sidebar and page side by side, the player bar across the bottom. */
 #music .mu-app {
+  --mu-line: color-mix(in srgb, var(--site-text) 8%, transparent);
+  --mu-head-h: 64px;
   display: grid;
   flex: 1;
-  grid-template-columns: 236px minmax(0, 1fr);
+  grid-template-columns: 240px minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr) auto;
   min-height: 0;
   overflow: hidden;
   border: 1px solid var(--music-edge);
@@ -82,13 +86,11 @@
 }
 
 #music .mu-bar {
-  flex: none;
-  border: 1px solid var(--music-edge);
-  border-radius: 14px;
+  grid-column: 1 / -1;
+  border-top: 1px solid var(--mu-line);
   background: color-mix(in srgb, var(--music-side) 80%, transparent);
   backdrop-filter: blur(20px) saturate(180%);
   -webkit-backdrop-filter: blur(20px) saturate(180%);
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.2);
 }
 
 #music .mu-bar:empty {
@@ -103,6 +105,7 @@
   min-height: 0;
   padding: 14px 10px;
   overflow-y: auto;
+  border-right: 1px solid var(--mu-line);
   background: var(--music-side);
   scrollbar-width: thin;
 }
@@ -296,60 +299,127 @@
 /* --- top bar --------------------------------------------------------------------- */
 
 #music .mu-main {
+  position: relative;
   display: flex;
   flex-direction: column;
   min-width: 0;
   min-height: 0;
 }
 
+/* The header floats over the page, clear at the top so the cover's wash
+   shows through, glass once the page moves under it. */
 #music .mu-top {
+  position: absolute;
+  z-index: 6;
+  inset: 0 0 auto;
   display: flex;
   align-items: center;
-  justify-content: space-between;
   gap: 16px;
-  padding: 18px 32px 0;
+  height: var(--mu-head-h);
+  padding: 0 24px;
+  border-bottom: 1px solid transparent;
+  transition:
+    background-color 0.3s var(--mu-ease),
+    border-color 0.3s var(--mu-ease),
+    backdrop-filter 0.3s var(--mu-ease);
 }
 
-#music .mu-tabs {
+#music.is-scrolled .mu-top {
+  border-color: var(--mu-line);
+  background: color-mix(in srgb, var(--music-panel) 72%, transparent);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+}
+
+#music .mu-hist {
   display: flex;
-  gap: 22px;
-  font-size: 15px;
+  gap: 8px;
 }
 
-#music .mu-tabs a {
-  position: relative;
-  padding-bottom: 8px;
-  color: var(--music-dim);
-  font-weight: 500;
+#music .mu-round {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--music-panel) 60%, transparent);
+  color: var(--site-text);
 }
 
-#music .mu-tabs a::after {
-  content: "";
-  position: absolute;
-  inset: auto 0 0;
-  height: 2px;
+#music .mu-round:hover {
+  background: var(--music-raise-2);
+}
+
+#music .mu-round svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* The compact header: the page's cover, Play and title, once scrolled. */
+#music .mu-top-now {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  opacity: 0;
+  transform: translateY(8px);
+  transition:
+    opacity 0.2s ease-out,
+    transform 0.2s ease-out;
+  pointer-events: none;
+}
+
+#music.is-compact .mu-top-now {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+
+#music .mu-top-now img {
+  width: 36px;
+  height: 36px;
+  flex: none;
   border-radius: 2px;
+  object-fit: cover;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+}
+
+#music .mu-top-now img.round {
+  border-radius: 50%;
+}
+
+#music .mu-top-now .play {
+  flex: none;
   background: var(--site-text);
-  transform: scaleX(0);
-  transition: transform var(--mu-slow) var(--mu-glide);
+  color: var(--music-panel);
 }
 
-#music .mu-tabs a:hover {
-  color: var(--site-text);
+#music .mu-top-now .play:hover {
+  background: color-mix(in srgb, var(--site-text) 85%, transparent);
 }
 
-#music .mu-tabs a[aria-current="page"] {
-  color: var(--site-text);
+#music .mu-top-now .play svg {
+  width: 14px;
+  height: 14px;
+  margin-left: 2px;
+  fill: currentColor;
+  stroke: none;
 }
 
-#music .mu-tabs a[aria-current="page"]::after {
-  transform: scaleX(1);
+#music .mu-top-now b {
+  overflow: hidden;
+  color: var(--mu-tint, var(--site-text));
+  font-size: 16px;
+  font-weight: 700;
+  white-space: nowrap;
+  text-overflow: ellipsis;
 }
 
 #music .mu-search {
   display: flex;
+  flex: none;
   align-items: center;
   gap: 8px;
+  margin-left: auto;
   width: 280px;
   height: 36px;
   padding: 0 14px;
@@ -398,7 +468,7 @@
 #music .mu-view {
   flex: 1;
   min-height: 0;
-  padding: 18px 32px 32px;
+  padding: calc(var(--mu-head-h) + 8px) 32px 48px;
   overflow-y: auto;
   scrollbar-width: thin;
   scrollbar-color: transparent transparent;
@@ -415,8 +485,11 @@
   isolation: isolate;
 }
 
+/* Fill backwards only: an animation that lingers after it ends would keep
+   isolating its block, and the stuck column names' glass inside it would
+   stop blurring the rows under it. */
 #music .mu-page > * {
-  animation: mu-rise 0.5s var(--mu-glide) both;
+  animation: mu-rise 0.5s var(--mu-glide) backwards;
 }
 
 #music .mu-page > :nth-child(2) {
@@ -437,7 +510,7 @@
 
 #music .mu-page > .mu-wash,
 #music .mu-page > .mu-skel-page {
-  animation: mu-fade 0.6s var(--mu-ease) both;
+  animation: mu-fade 0.6s var(--mu-ease) backwards;
 }
 
 @keyframes mu-rise {
@@ -1067,8 +1140,8 @@
 #music .mu-wash {
   position: absolute;
   z-index: -1;
-  inset: -18px -32px auto;
-  height: 450px;
+  inset: calc(-8px - var(--mu-head-h)) -32px auto;
+  height: 520px;
   overflow: hidden;
   pointer-events: none;
   -webkit-mask: linear-gradient(#000 0 40%, transparent);
@@ -1120,6 +1193,8 @@
 }
 
 #music .mu-head h1 {
+  color: var(--mu-tint, var(--site-text));
+  transition: color 0.6s var(--mu-ease);
   margin: 8px 0 12px;
   font-size: clamp(28px, 3.4vw, 40px);
   font-weight: 700;
@@ -1238,6 +1313,108 @@
 #music .mu-btn svg {
   width: 16px;
   height: 16px;
+}
+
+/* Column names over a table, stuck under the header while the list scrolls. */
+#music .mu-th {
+  position: sticky;
+  z-index: 3;
+  /* Sticky offsets count from inside the view's padding, which is the
+     header's height plus 8px: -8px puts the row right under the header. */
+  top: -8px;
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1.6fr) minmax(0, 1fr) 36px 52px 36px;
+  gap: 12px;
+  align-items: center;
+  height: 36px;
+  padding: 0 8px;
+  margin-bottom: 6px;
+  border-bottom: 1px solid var(--mu-line);
+  color: var(--music-dim);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  transition: background-color 0.2s var(--mu-ease);
+}
+
+#music .mu-th.is-stuck {
+  background: color-mix(in srgb, var(--music-panel) 92%, transparent);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+}
+
+#music .mu-th .num,
+#music .mu-th .dur {
+  justify-self: end;
+}
+
+#music .mu-th svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* Album pages: every song is from this album, so no Album column. */
+#music .no-album :is(.mu-tr, .mu-th) {
+  grid-template-columns: 32px minmax(0, 1fr) 36px 52px 36px;
+}
+
+#music .no-album .album {
+  display: none;
+}
+
+/* The artist page: a wide photo with the name over it, reaching the view's
+   edges and running under the header. */
+#music .mu-hero {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  height: clamp(300px, 46vh, 440px);
+  margin: calc(-8px - var(--mu-head-h)) -32px 28px;
+  padding: 0 32px 28px;
+  overflow: hidden;
+}
+
+#music .mu-hero img {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-position: center 22%;
+  -webkit-mask: linear-gradient(#000 45%, transparent);
+  mask: linear-gradient(#000 45%, transparent);
+}
+
+#music .mu-view .mu-hero img.is-in {
+  opacity: 0.9;
+}
+
+#music .mu-hero-text .kind {
+  color: var(--site-text);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  opacity: 0.8;
+}
+
+#music .mu-hero h1 {
+  margin-top: 6px;
+  color: #fff;
+  font-size: clamp(40px, 6vw, 76px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  text-shadow: 0 4px 30px rgba(0, 0, 0, 0.45);
+  text-wrap: balance;
+}
+
+#music .mu-greet {
+  margin: 12px 0 24px;
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
 }
 
 /* --- search ---------------------------------------------------------------------- */
@@ -1542,21 +1719,33 @@
   #music .mu-nav .chev {
     display: none;
   }
+  #music .mu-app {
+    --mu-head-h: 0px;
+  }
   #music .mu-top {
-    flex-direction: column;
-    align-items: stretch;
+    position: static;
+    height: auto;
     padding: 14px 16px 0;
   }
+  #music .mu-top-now,
+  #music .mu-th {
+    display: none;
+  }
   #music .mu-search {
-    width: 100%;
+    flex: 1;
+    width: auto;
   }
   #music .mu-view {
     overflow: visible;
     padding: 16px;
   }
+  #music .mu-hero {
+    margin: -16px -16px 24px;
+    padding: 0 16px 20px;
+  }
   #music .mu-bar {
     position: sticky;
-    bottom: 8px;
+    bottom: 0;
     z-index: 5;
   }
   #music .mu-quick,

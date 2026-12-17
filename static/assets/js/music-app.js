@@ -263,15 +263,10 @@ function createApp(main) {
     viewHost.replaceChildren(el);
     currentEl = el;
     viewHost.scrollTop = 0;
-    for (const a of main.querySelectorAll(".mu-tabs a")) {
-      const on =
-        a.dataset.tab === "home"
-          ? found.name === "home"
-          : /^(explore|exploreCategory|chart)$/.test(found.name);
-      on
-        ? a.setAttribute("aria-current", "page")
-        : a.removeAttribute("aria-current");
-    }
+    topNow.innerHTML = "";
+    topNow.setAttribute("aria-hidden", "true");
+    main.classList.remove("is-compact", "is-scrolled");
+    main.style.removeProperty("--mu-tint");
     renderSide();
     if (found.name === "missing") {
       el.innerHTML = `<div class="mu-empty"><h2>Not found</h2><p>This page doesn't exist.</p><a class="mu-btn" href="/music">Go to Music</a></div>`;
@@ -285,6 +280,7 @@ function createApp(main) {
     if (seq !== routeSeq) return;
     markPlaying();
     allRowEdges();
+    onViewScroll();
     if (restoreScroll != null) viewHost.scrollTop = restoreScroll;
   }
 
@@ -325,6 +321,110 @@ function createApp(main) {
     for (const row of viewHost.querySelectorAll(".mu-tr")) {
       row.classList.toggle("is-playing", Boolean(id) && row.dataset.id === id);
     }
+  }
+
+  // --- header ------------------------------------------------------------------------
+
+  // The header floats over the page: glass once the page scrolls, and once the
+  // page's own header has gone it shows that header's cover, title and Play.
+  const topEl = main.querySelector(".mu-top");
+  const topNow = main.querySelector(".mu-top-now");
+  function onViewScroll() {
+    main.classList.toggle("is-scrolled", viewHost.scrollTop > 4);
+    const head = currentEl?.querySelector(".mu-head, .mu-hero");
+    let compact = false;
+    if (head) {
+      const bottom = head.getBoundingClientRect().bottom;
+      compact = bottom < topEl.getBoundingClientRect().bottom + 8;
+    }
+    if (compact && !topNow.childElementCount) fillTopNow(head);
+    // A table's column names turn to glass only while stuck under the header.
+    const line = topEl.getBoundingClientRect().bottom + 1;
+    for (const th of currentEl?.querySelectorAll(".mu-th") ?? [])
+      th.classList.toggle("is-stuck", th.getBoundingClientRect().top <= line);
+    main.classList.toggle("is-compact", compact);
+  }
+
+  function fillTopNow(head) {
+    const img = head.querySelector("img")?.getAttribute("src");
+    const title = head.querySelector("h1")?.textContent || "";
+    const play = currentEl.querySelector('[data-act="play-all"]');
+    topNow.innerHTML = `${
+      img
+        ? `<img src="${h(img)}" alt=""${head.classList.contains("mu-hero") ? ' class="round"' : ""}>`
+        : ""
+    }${
+      play
+        ? `<button type="button" class="mu-round play" data-act="play-all" data-list="${h(
+            play.dataset.list,
+          )}" aria-label="Play">${icon("play")}</button>`
+        : ""
+    }<b>${h(title)}</b>`;
+    topNow.removeAttribute("aria-hidden");
+  }
+
+  // --- colour from the cover ------------------------------------------------------
+
+  // TIDAL colours a page's title with a vivid colour from its artwork. This
+  // finds the strongest hue in a small copy of the cover and lifts it to a
+  // lightness that reads on the dark page.
+  const tints = new Map(); // src → "hsl(...)" or ""
+  function tintFrom(img) {
+    const src = img.currentSrc || img.src;
+    if (tints.has(src)) return tints.get(src);
+    let tint = "";
+    try {
+      const n = 40;
+      const c = document.createElement("canvas");
+      c.width = c.height = n;
+      const g = c.getContext("2d", { willReadFrequently: true });
+      g.drawImage(img, 0, 0, n, n);
+      const px = g.getImageData(0, 0, n, n).data;
+      const bins = Array.from({ length: 24 }, () => ({ w: 0, h: 0, s: 0 }));
+      for (let i = 0; i < px.length; i += 4) {
+        const r = px[i] / 255;
+        const gr = px[i + 1] / 255;
+        const b = px[i + 2] / 255;
+        const max = Math.max(r, gr, b);
+        const min = Math.min(r, gr, b);
+        const l = (max + min) / 2;
+        const d = max - min;
+        if (d < 0.08 || l < 0.12 || l > 0.92) continue;
+        const sat = d / (1 - Math.abs(2 * l - 1));
+        if (sat < 0.3) continue;
+        let hue =
+          max === r
+            ? ((gr - b) / d) % 6
+            : max === gr
+              ? (b - r) / d + 2
+              : (r - gr) / d + 4;
+        hue = (hue * 60 + 360) % 360;
+        const w = sat * (1 - Math.abs(l - 0.5));
+        const bin = bins[Math.floor(hue / 15)];
+        bin.w += w;
+        bin.h += hue * w;
+        bin.s += sat * w;
+      }
+      const best = bins.reduce((a, b) => (b.w > a.w ? b : a));
+      // At least 3% of the cover must carry the colour, or the cover is
+      // essentially grey and the title stays white.
+      if (best.w > n * n * 0.03 * 0.4) {
+        const hue = Math.round(best.h / best.w);
+        const sat = Math.round(
+          Math.min(100, Math.max(60, (best.s / best.w) * 100)),
+        );
+        tint = `hsl(${hue} ${sat}% 72%)`;
+      }
+    } catch {}
+    tints.set(src, tint);
+    return tint;
+  }
+
+  function applyTint(img) {
+    const page = img.closest(".mu-page");
+    if (page !== currentEl || !img.closest(".mu-head .art, .mu-hero")) return;
+    const tint = tintFrom(img);
+    if (tint) main.style.setProperty("--mu-tint", tint);
   }
 
   // A card row knows whether it can scroll further each way: its edges fade
@@ -471,6 +571,12 @@ function createApp(main) {
         el.disabled = false;
         el.classList.remove("is-loading");
       }
+    },
+    back() {
+      history.back();
+    },
+    forward() {
+      history.forward();
     },
     "scroll-row"(el) {
       const row = el.closest(".mu-sec")?.querySelector(".mu-cards.row");
@@ -633,8 +739,10 @@ function createApp(main) {
     main.addEventListener(
       "load",
       (e) => {
-        if (e.target instanceof HTMLImageElement)
+        if (e.target instanceof HTMLImageElement) {
           e.target.classList.add("is-in");
+          applyTint(e.target);
+        }
       },
       true,
     );
@@ -645,6 +753,7 @@ function createApp(main) {
       },
       true,
     );
+    viewHost.addEventListener("scroll", onViewScroll, { passive: true });
     listen(window, "resize", allRowEdges);
     offs.push(() => unlisten(window, "resize", allRowEdges));
     main.addEventListener("click", onClick);
