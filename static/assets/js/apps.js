@@ -50,7 +50,9 @@ function createAppCard(app) {
     if (app.alert) window.alert(app.alert);
 
     if (app.direct) {
-      window.location.href = app.url;
+      // An in-site page swaps in (swap.js); anything else loads.
+      if (window.GMSSwap && GMSSwap.isSwapPage(app.url)) GMSSwap.go(app.url);
+      else window.location.href = app.url;
     } else {
       hire(app.url);
     }
