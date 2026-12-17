@@ -24,7 +24,11 @@ import { mountProxyAssets } from "./utils/proxyAssets.js";
 import { mountAds } from "./utils/ads.js";
 import { createGameAssetFallback } from "./utils/gameAssets.js";
 import { mountLegacyPlayRedirects } from "./utils/legacyPlayPages.js";
-import { renewSessionCookie, verifyScopedToken } from "./utils/sessionToken.js";
+import {
+  renewSessionCookie,
+  SESSION_HEADER,
+  verifyScopedToken,
+} from "./utils/sessionToken.js";
 import { createChatRoomAdmission } from "./utils/chatRooms.js";
 
 // Production runs the Rust Wisp server (epoxy-server) beside this one, and
@@ -232,6 +236,18 @@ try {
     });
   }
 
+  // Bunny can replace Host with the origin host. The player also marks
+  // those requests explicitly. This flag can only suppress renewal.
+  function bunnyMusicRequest(req) {
+    return (
+      req.headers["x-gms-bunny"] === "1" ||
+      /\.b-cdn\.net\.?(?::\d+)?$/i.test(req.hostname) ||
+      /^https?:\/\/[^/]+\.b-cdn\.net\.?(?::\d+)?(?:\/|$)/i.test(
+        req.headers.origin || req.headers.referer,
+      )
+    );
+  }
+
   // The CDN must never share accounts, saves or chats between visitors.
   // Public routes such as music can override these defaults.
   app.addHook("onRequest", (req, res, done) => {
@@ -243,12 +259,23 @@ try {
         route !== "/api/logout" &&
         route !== "/api/stripe/webhook" &&
         !route.startsWith("/api/krillion/") &&
-        !route.startsWith("/api/music/")
+        !(route.startsWith("/api/music/") && bunnyMusicRequest(req))
       ) {
         renewSessionCookie(req, res);
       }
     }
     done();
+  });
+
+  // Music handlers may opt into public caching after the renewal hook.
+  app.addHook("onSend", async (req, res, payload) => {
+    if (
+      req.routeOptions.url?.startsWith("/api/music/") &&
+      (res.hasHeader(SESSION_HEADER) || res.hasHeader("set-cookie"))
+    ) {
+      res.headers(NO_STORE_HEADERS);
+    }
+    return payload;
   });
 
   const api = { prefix: "/api" };

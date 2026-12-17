@@ -22,17 +22,18 @@ function script(text) {
   // The same for every visitor, so caching them is fine.
   const shared =
     /^\/api\/(autocomplete|music\/(search|chart|tracks|albums|artists|recommendations|lyrics|artwork))(\/|$)/;
+  const bunny = /\.b-cdn\.net\.?$/i.test(location.hostname);
   const nonce = crypto.getRandomValues(new Uint32Array(2)).join("-");
   let count = 0;
 
   window.fetch = function (input, init) {
     let ours = false;
-    let music = false;
+    let bunnyMusic = false;
     try {
       const method = String((init && init.method) || "GET").toUpperCase();
       if (typeof input === "string" || input instanceof URL) {
         const url = new URL(input, location.href);
-        music = url.pathname.startsWith("/api/music/");
+        bunnyMusic = bunny && url.pathname.startsWith("/api/music/");
         ours =
           url.origin === location.origin && url.pathname.startsWith("/api/");
         if (
@@ -47,9 +48,10 @@ function script(text) {
           init = Object.assign({}, init, { cache: "no-store" });
         }
         const session = ours && localStorage.getItem("gms-session");
-        if (session) {
+        if (session || (ours && bunnyMusic)) {
           const headers = new Headers((init && init.headers) || undefined);
-          if (!headers.has("X-GMS-Session"))
+          if (bunnyMusic) headers.set("X-GMS-Bunny", "1");
+          if (session && !headers.has("X-GMS-Session"))
             headers.set("X-GMS-Session", session);
           init = Object.assign({}, init, { headers });
         }
@@ -58,7 +60,7 @@ function script(text) {
       // Anything unexpected goes through untouched.
     }
     const request = nativeFetch.call(window, input, init);
-    if (!ours || music) return request;
+    if (!ours || bunnyMusic) return request;
     return request.then((response) => {
       try {
         const renewed = response.headers.get("X-GMS-Session");
