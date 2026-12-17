@@ -74,6 +74,32 @@ It runs three searches together: YouTube Music unfiltered (its top result card a
 
 Tracks are ranked by: the query naming both the title and an artist; being a song upload; the query naming the title; Deezer's popularity; YouTube's order. The top result is an artist whose name is the query (when YouTube Music's top card is that artist, or no song has that title), else an album named by the query with its artist, else the first track.
 
+## Library
+
+The Music page's library lives on the 55GMS account (tables in `services/music/librarySchema.js`, storage in `services/music/library.js`, routes in `routes/musicLibrary.js` under `/api/music/library`). It needs the `music` feature (the Postgres account backend and `ADMIN_TOKEN_SECRET`); without it every library route answers 503. Every route needs the session, is `private, no-store`, and counts against 600 requests per 5 minutes per account. Errors are `{error}`: 401 `sign_in`, 400 for a bad body, 404 `not_found`, 409 at a limit.
+
+| Route                                     | Does                                                                                                       |
+| ----------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| `GET /`                                   | `{playlists: [{id, name, count, covers (up to 4), sourceId, updatedAt}], liked: {count}, albums, artists}` |
+| `GET /playlists/:id`                      | `{playlist, tracks: [{position, track, addedAt, missing}]}`                                                |
+| `POST /playlists` `{name, tracks?}`       | `{id}`; a new playlist goes to the top                                                                     |
+| `PATCH /playlists/:id` `{name}`           | renames                                                                                                    |
+| `DELETE /playlists/:id`                   | deletes it and its songs                                                                                   |
+| `POST /playlists/:id/tracks` `{tracks}`   | appends up to 500 songs, `{count}`                                                                         |
+| `DELETE /playlists/:id/tracks/:position`  | removes one; the positions after it move up                                                                |
+| `PATCH /playlists/:id/order` `{from, to}` | moves one song                                                                                             |
+| `GET /liked[?before=&limit=]`             | `{tracks: [{track, likedAt}], next}`, newest first, 100 a page                                             |
+| `GET /liked/ids`                          | `{ids}`, to mark liked songs                                                                               |
+| `PUT /liked/:trackId` (body: the track)   | likes it, and makes its audio and data permanent on disk (`store.markPermanent`)                           |
+| `DELETE /liked/:trackId`                  | unlikes it                                                                                                 |
+| `GET /collection`                         | `{albums, artists}` saved and followed                                                                     |
+| `PUT\|DELETE /albums/:id`                 | saves (body: the album) or unsaves an album                                                                |
+| `PUT\|DELETE /artists/:id`                | follows (body: the artist) or unfollows an artist                                                          |
+| `POST /history` (body: the track)         | records a play (the player posts after 30 s); the last 200 are kept                                        |
+| `GET /history[?limit=]`                   | the most recent plays, one per song                                                                        |
+
+Rows hold a snapshot of the track, album or artist (id, title, artist, artists, album, albumId, duration, cover, art, explicit), so lists render with no lookups. Snapshots are checked: a track id must be a video id, strings are cut at 300 characters, and covers must be `/api/music/cover/…` paths. Limits: 200 playlists, 5,000 songs in each, 10,000 likes, 2,000 saved albums and followed artists, names 1 to 100 characters. Positions in a playlist are dense from 0, and removing or moving renumbers them in one transaction.
+
 ## Covers
 
 `GET cover/<kind>/<id>/<size>.jpg` serves a cover by id: `album` (`MPREb_…`), `track` (a video id, for a song with no album), `artist` (`UC…`) or `playlist` (a YouTube Music playlist id), at 300, 544 or 1000 px. It needs no account and has no query string, so it is `public, max-age=31536000, immutable` and Bunny keeps one copy for everyone; the session hook leaves it alone so no renewed cookie makes it private. It still refuses `Sec-Fetch-Site: cross-site` (403).
