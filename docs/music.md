@@ -2,7 +2,7 @@
 
 The music player's API is at `/api/music/*` (`routes/music.js`), on YouTube Music. It needs a signed-in 55GMS account (see "Access") and so `ADMIN_TOKEN_SECRET`; without it every player route answers 503. The browser only talks to this server: metadata comes as flat JSON, and audio and cover art are relayed under short-lived URLs tied to the account.
 
-The old TIDAL "hifi" community instances that `misc/musicplayer` used are gone (all down as of 2026-12). The path-style pass-through proxy (`/api/music/url=<url>`, `/api/music/<host>/<path>`) still serves the movie pages' TMDB calls; the named routes below win over it.
+The old TIDAL "hifi" community instances that the old player (`misc/musicplayer`) used are gone (all down as of 2026-12), and the player itself now redirects to `/music`. The path-style pass-through proxy (`/api/music/url=<url>`, `/api/music/<host>/<path>`) still serves the movie pages' TMDB calls; the named routes below win over it.
 
 ## Player
 
@@ -46,9 +46,7 @@ The modules import each other with a literal `?v=N`, which the build replaces wi
 
 ### The old player
 
-The Music card in Apps opens `/misc/musicplayer/index.html`. The page pins its module entry point and styles to the `55gms/assets` commit. Relative imports follow that pin while hash navigation and API requests stay on the site origin. Update the player under `misc/musicplayer/js` in the assets repo, push it to main and run `node scripts/pin-game-assets.js` here after changes.
-
-The player keeps existing browser playlists. For a saved TIDAL track it searches by title and artist, checks the duration within eight seconds when available, and reports a missing match without changing the saved entry. Older recent album and artist links open a search. It shows lyrics as plain text (the `lyrics` field).
+The old player (`misc/musicplayer`, files in the `55gms/assets` repo) is retired: `static/misc/musicplayer/index.html` now sends visitors to `/music`, and the Music card in Apps opens `/music`. Its playlists stay in that browser's `localStorage["monochrome-playlists"]` (`[{id, name, createdAt, updatedAt, tracks}]`) and its recent albums and artists in `monochrome-recent-activity` (`{albums, artists}`). The first time a signed-in visitor opens `/music` in that browser, `music-app.js` posts each playlist to `library/import/playlist` (its `id` is the `sourceId`, so a repeat is harmless), then the recent albums and artists to `library/import/recent`, with progress in the sidebar. It then sets `localStorage["gms-music-imported"]` to the date; an import cut short by an error is left unset and runs again on the next visit. The old keys are never changed or removed.
 
 ## Pieces
 
