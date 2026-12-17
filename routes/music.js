@@ -5,12 +5,12 @@ import { createHash } from "node:crypto";
 import { Readable } from "node:stream";
 import * as ytmusic from "../services/music/ytmusic.js";
 import {
-  openToken,
   resolveSource,
   keptAudio,
   startSelfUpdate,
 } from "../services/music/streams.js";
 import * as store from "../services/music/store.js";
+import * as access from "../services/music/access.js";
 
 const allowedHosts = [
   "wolf.qqdl.site",
@@ -125,13 +125,67 @@ function getStreamingHeaders(responseHeaders) {
   return headers;
 }
 
+// Per-account limits (docs/music.md, "Access"). Per pm2 worker.
+const limits = {
+  data: access.accountLimit({ windowMs: 5 * 60 * 1000, max: 300 }),
+  source: access.accountLimit({ windowMs: 10 * 60 * 1000, max: 60 }),
+  sourceDay: access.accountLimit({ windowMs: 24 * 60 * 60 * 1000, max: 800 }),
+  stream: access.accountLimit({ windowMs: 10 * 60 * 1000, max: 400 }),
+  art: access.accountLimit({ windowMs: 10 * 60 * 1000, max: 1500 }),
+  key: access.accountLimit({ windowMs: 10 * 60 * 1000, max: 30 }),
+};
+
+function tooMany(res, wait) {
+  cacheFor(res, 0);
+  res.header("Retry-After", String(wait));
+  return res
+    .status(429)
+    .send({ error: "rate_limited", message: "Too many requests, slow down" });
+}
+
+function refuse(res, error) {
+  cacheFor(res, 0);
+  const status = error.status ?? 503;
+  return res
+    .status(status)
+    .send({ error: error.code || "unavailable", message: error.message });
+}
+
+// A preHandler for the player's JSON routes: a signed-in account under its
+// limits. Sets req.uuid.
+function player(...names) {
+  return async (req, res) => {
+    try {
+      req.uuid = await access.sessionAccount(req);
+    } catch (error) {
+      return refuse(res, error);
+    }
+    for (const name of names) {
+      const wait = limits[name](req.uuid);
+      if (wait) {
+        if (name !== "data")
+          req.log.warn({ uuid: req.uuid, limit: name }, "music limit hit");
+        return tooMany(res, wait);
+      }
+    }
+  };
+}
+
 export default async function musicRoutes(router) {
   startSelfUpdate(router.log);
   store.startUpkeep(router.log);
 
-  // The music player's API, on YouTube Music (docs/music.md). These named
-  // routes win over the pass-through proxy below.
-  router.get("/search", (req, res) =>
+  const data = { preHandler: player("data") };
+  const sources = { preHandler: player("source", "sourceDay") };
+
+  // The player's API, on YouTube Music (docs/music.md). Every route needs a
+  // signed-in 55GMS account. These named routes win over the pass-through
+  // proxy below.
+  router.get("/key", { preHandler: player("key") }, (req, res) => {
+    cacheFor(res, 0);
+    return res.send(access.issueKey(req.uuid));
+  });
+  router.get("/search", data, (req, res) =>
     answer(res, 30 * 60, () => {
       const q = String(req.query.q ?? "")
         .trim()
@@ -140,67 +194,79 @@ export default async function musicRoutes(router) {
       return ytmusic.search(q, String(req.query.type ?? "songs"));
     }),
   );
-  router.get("/chart", (req, res) =>
+  router.get("/chart", data, (req, res) =>
     answer(res, 60 * 60, () => ytmusic.chart(String(req.query.region ?? "us"))),
   );
-  router.get("/tracks/:id", (req, res) =>
+  router.get("/tracks/:id", data, (req, res) =>
     answer(res, 6 * 60 * 60, () => ytmusic.track(videoId(req.params.id))),
   );
-  router.get("/albums/:id", (req, res) =>
+  router.get("/albums/:id", data, (req, res) =>
     answer(res, 6 * 60 * 60, () => ytmusic.album(browseId(req.params.id))),
   );
-  router.get("/artists/:id", (req, res) =>
+  router.get("/artists/:id", data, (req, res) =>
     answer(res, 6 * 60 * 60, () => ytmusic.artist(browseId(req.params.id))),
   );
-  router.get("/artists/:id/popular", (req, res) =>
+  router.get("/artists/:id/popular", data, (req, res) =>
     answer(res, 6 * 60 * 60, async () => ({
       tracks: (await ytmusic.artist(browseId(req.params.id))).popular,
     })),
   );
-  router.get("/artists/:id/albums", (req, res) =>
+  router.get("/artists/:id/albums", data, (req, res) =>
     answer(res, 6 * 60 * 60, async () => ({
       albums: (await ytmusic.artist(browseId(req.params.id))).albums,
     })),
   );
-  router.get("/recommendations", (req, res) =>
+  router.get("/recommendations", data, (req, res) =>
     answer(res, 60 * 60, () =>
       ytmusic.recommendations(videoId(req.query.seed)),
     ),
   );
-  router.get("/lyrics", (req, res) =>
+  router.get("/lyrics", data, (req, res) =>
     answer(res, 24 * 60 * 60, () => ytmusic.lyrics(videoId(req.query.id))),
   );
-  // Sources expire with their googlevideo URL, so they are never cached.
-  router.get("/source/:id", (req, res) =>
-    answer(res, 0, () =>
-      resolveSource(videoId(req.params.id), {
-        quality: req.query.quality === "saver" ? "saver" : "normal",
+  // A source is a ticket for this account that runs out in minutes, so it is
+  // never cached.
+  router.get("/source/:id", sources, (req, res) =>
+    answer(res, 0, async () => {
+      const id = videoId(req.params.id);
+      const quality = req.query.quality === "saver" ? "saver" : "normal";
+      const source = await resolveSource(id, {
+        quality,
         fresh: req.query.fresh === "1",
-      }),
-    ),
+      });
+      return access.ticketFor(req.uuid, id, quality, source);
+    }),
   );
-  router.get("/alternate/:id", (req, res) =>
+  router.get("/alternate/:id", sources, (req, res) =>
     answer(res, 0, async () => {
       const other = await ytmusic.alternate(videoId(req.params.id));
       if (!other)
         throw Object.assign(new Error("no other version found"), {
           status: 404,
         });
+      const quality = req.query.quality === "saver" ? "saver" : "normal";
+      const source = await resolveSource(other.id, { quality });
       return {
         id: other.id,
         track: other,
-        source: await resolveSource(other.id, {
-          quality: req.query.quality === "saver" ? "saver" : "normal",
-        }),
+        source: access.ticketFor(req.uuid, other.id, quality, source),
       };
     }),
   );
-  router.get("/media/:token", relayMedia);
-  router.get("/audio/:id/:quality", sendKeptAudio);
+  router.get("/stream/:ticket", streamAudio);
   router.get("/artwork", relayArtwork);
+  // Old unsigned audio URLs: gone, so a player still holding one asks /source
+  // again.
+  router.get("/media/:token", gone);
+  router.get("/audio/:id/:quality", gone);
 
   router.all("/", streamMusic);
   router.all("/*", streamMusic);
+}
+
+function gone(req, res) {
+  cacheFor(res, 0);
+  return res.status(410).send({ error: "stream expired" });
 }
 
 // --- the player API --------------------------------------------------------
@@ -221,22 +287,16 @@ function browseId(value) {
   return id;
 }
 
-// Music data is the same for every visitor, so it may be cached (the onRequest
-// hook marks all of /api no-store).
+// Music data needs an account, so only the browser may cache it: a shared
+// cache (Bunny, a school proxy) would hand it to anyone. The onRequest hook
+// marks all of /api no-store.
 function cacheFor(res, seconds) {
-  for (const name of [
-    "CDN-Cache-Control",
-    "Surrogate-Control",
-    "Pragma",
-    "Expires",
-  ]) {
-    res.removeHeader(name);
-  }
+  // CDN-Cache-Control and Surrogate-Control stay no-store: no shared cache
+  // may keep anything here.
+  for (const name of ["Pragma", "Expires"]) res.removeHeader(name);
   res.header(
     "Cache-Control",
-    seconds > 0
-      ? `public, max-age=${seconds}, stale-while-revalidate=${seconds}`
-      : "private, no-store",
+    seconds > 0 ? `private, max-age=${seconds}` : "private, no-store",
   );
 }
 
@@ -269,11 +329,44 @@ const RELAY_HEADERS = [
   "last-modified",
 ];
 
-async function relayMedia(req, res) {
-  const payload = openToken(req.params.token);
-  if (!payload) return res.status(404).send({ error: "unknown stream" });
-  if (payload.e && payload.e < Date.now()) {
-    return res.status(410).send({ error: "stream expired" });
+// Audio, for a ticket from /source (services/music/access.js): a song kept on
+// this server's disk, or relayed from googlevideo.
+async function streamAudio(req, res) {
+  cacheFor(res, 0);
+  if (access.crossSite(req)) {
+    return res.status(403).send({ error: "not allowed" });
+  }
+  const ticket = access.openTicket(req.params.ticket);
+  if (!ticket) return res.status(404).send({ error: "unknown stream" });
+  // The client asks /source again and resumes where it was.
+  if (ticket.expired) return res.status(410).send({ error: "stream expired" });
+  try {
+    if (!(await access.accountExists(ticket.a))) {
+      return res.status(401).send({ error: "sign_in" });
+    }
+  } catch {
+    return res.status(503).send({ error: "unavailable" });
+  }
+  const wait = limits.stream(ticket.a);
+  if (wait) {
+    req.log.warn({ uuid: ticket.a, limit: "stream" }, "music limit hit");
+    return tooMany(res, wait);
+  }
+  const release = access.openStream(ticket.a);
+  if (!release) {
+    res.header("Retry-After", "5");
+    return res.status(429).send({ error: "too many streams" });
+  }
+  res.raw.on("close", release);
+  // Tickets run out in minutes and are per account, so nothing may keep the
+  // response for anyone else.
+  const cacheControl = "private, no-store";
+
+  if (!ticket.u) {
+    const kept = await keptAudio(ticket.i, ticket.q);
+    // The cache dropped it: the client asks /source again.
+    if (!kept) return res.status(404).send({ error: "not kept" });
+    return store.sendFile(req, res, kept, cacheControl);
   }
 
   const controller = new AbortController();
@@ -292,7 +385,7 @@ async function relayMedia(req, res) {
 
   let upstream;
   try {
-    upstream = await fetch(payload.u, { headers, signal: controller.signal });
+    upstream = await fetch(ticket.u, { headers, signal: controller.signal });
   } catch (error) {
     if (controller.signal.aborted) return res.status(499).send();
     return res.status(502).send({ error: "stream unavailable" });
@@ -317,34 +410,39 @@ async function relayMedia(req, res) {
   }
   res.header(
     "Content-Type",
-    payload.t || upstream.headers.get("content-type") || "audio/mp4",
+    ticket.t || upstream.headers.get("content-type") || "audio/mp4",
   );
   res.header("Accept-Ranges", "bytes");
-  cacheFor(res, 0);
-  res.header("Cache-Control", "private, max-age=3600");
+  res.header("Cache-Control", cacheControl);
   return res.send(Readable.fromWeb(upstream.body));
 }
 
 const ARTWORK_HOST = /(^|\.)(googleusercontent\.com|ytimg\.com|ggpht\.com)$/;
 
-const YEAR = 365 * 24 * 60 * 60;
-
-// A popular song kept on this server's disk (services/music/store.js). Its URL
-// never changes, so it may be cached anywhere. After the cache drops it, it
-// answers 404 and the client asks /source again.
-async function sendKeptAudio(req, res) {
-  let kept = null;
-  if (/^[A-Za-z0-9_-]{11}$/.test(req.params.id)) {
-    kept = await keptAudio(req.params.id, req.params.quality);
-  }
-  cacheFor(res, 0);
-  if (!kept) return res.status(404).send({ error: "not kept" });
-  return store.sendFile(req, res, kept, `public, max-age=${30 * 24 * 60 * 60}`);
-}
-
-// Cover art. Images asked for often enough are kept on disk and served from
-// there; the rest are relayed.
+// Cover art, for a signed-in account: ?k= from /key, or the session itself.
+// Images asked for often enough are kept on disk and served from there; the
+// rest are relayed.
 async function relayArtwork(req, res) {
+  cacheFor(res, 0);
+  if (access.crossSite(req)) {
+    return res.status(403).send({ error: "not allowed" });
+  }
+  let uuid = access.checkKey(req.query.k);
+  if (!uuid) {
+    try {
+      uuid = await access.sessionAccount(req);
+    } catch (error) {
+      return refuse(res, error);
+    }
+  }
+  const wait = limits.art(uuid);
+  if (wait) {
+    req.log.warn({ uuid, limit: "art" }, "music limit hit");
+    return tooMany(res, wait);
+  }
+  // A key only lasts an hour, so the browser may keep an image that long;
+  // the next key is a new URL anyway.
+  const cacheControl = `private, max-age=${60 * 60}`;
   let url;
   try {
     url = new URL(String(req.query.url ?? ""));
@@ -356,10 +454,7 @@ async function relayArtwork(req, res) {
   }
   const name = createHash("sha1").update(url.href).digest("hex");
   const kept = await store.findFile("art", name);
-  if (kept) {
-    cacheFor(res, YEAR);
-    return store.sendFile(req, res, kept, `public, max-age=${YEAR}, immutable`);
-  }
+  if (kept) return store.sendFile(req, res, kept, cacheControl);
   const popular = store.hit(`art:${url.href}`);
 
   let upstream;
@@ -382,9 +477,7 @@ async function relayArtwork(req, res) {
   if (body.length && body.length <= 2_000_000 && (await popular)) {
     store.writeFile("art", name, body, { type, url: url.href });
   }
-  // A cover URL always shows the same image.
-  cacheFor(res, YEAR);
-  res.header("Cache-Control", `public, max-age=${YEAR}, immutable`);
+  res.header("Cache-Control", cacheControl);
   res.header("Content-Type", type);
   return res.send(body);
 }

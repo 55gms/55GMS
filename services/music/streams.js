@@ -3,17 +3,15 @@
 // origin token, which youtubei.js's do not), and the server relays that URL:
 // googlevideo URLs only work from the IP that asked for them.
 //
-// The browser never sees the URL. It gets /api/music/media/<token>, where the
-// token is the URL encrypted with a key only the server has, so every pm2
-// worker can stream it without asking yt-dlp again, and nobody can turn the
-// relay at an address of their own choosing.
+// The browser never sees the URL. resolveSource answers it to the route, which
+// seals it into a short-lived ticket for the account that asked
+// (services/music/access.js), so every pm2 worker can stream it without asking
+// yt-dlp again, and nobody can turn the relay at an address of their choosing.
 import { spawn } from "node:child_process";
-import crypto from "node:crypto";
 import fs from "node:fs";
 import fsp from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
-import zlib from "node:zlib";
 import { fileURLToPath } from "node:url";
 import { TtlCache } from "./cache.js";
 import * as store from "./store.js";
@@ -39,56 +37,6 @@ export function ytdlpPath() {
   if (process.env.YTDLP_PATH) return process.env.YTDLP_PATH;
   if (fs.existsSync(BUNDLED_YTDLP)) return BUNDLED_YTDLP;
   return "yt-dlp";
-}
-
-// --- tokens ----------------------------------------------------------------
-
-const KEY = crypto
-  .createHash("sha256")
-  .update(
-    "gms-music-stream:" +
-      (process.env.MUSIC_SECRET || process.env.ADMIN_TOKEN_SECRET || "55gms"),
-  )
-  .digest();
-
-function seal(payload) {
-  const iv = crypto.randomBytes(12);
-  const cipher = crypto.createCipheriv("aes-256-gcm", KEY, iv);
-  const body = Buffer.concat([
-    cipher.update(zlib.deflateRawSync(JSON.stringify(payload))),
-    cipher.final(),
-  ]);
-  return Buffer.concat([iv, cipher.getAuthTag(), body]).toString("base64url");
-}
-
-export function openToken(token) {
-  try {
-    const raw = Buffer.from(token, "base64url");
-    if (raw.length < 29) return null;
-    const decipher = crypto.createDecipheriv(
-      "aes-256-gcm",
-      KEY,
-      raw.subarray(0, 12),
-    );
-    decipher.setAuthTag(raw.subarray(12, 28));
-    const plain = Buffer.concat([
-      decipher.update(raw.subarray(28)),
-      decipher.final(),
-    ]);
-    const payload = JSON.parse(zlib.inflateRawSync(plain).toString());
-    const url = new URL(payload.u);
-    // Belt and braces: even a token sealed with a leaked key only reaches
-    // YouTube's media hosts.
-    if (
-      url.protocol !== "https:" ||
-      !/(^|\.)googlevideo\.com$/.test(url.hostname)
-    ) {
-      return null;
-    }
-    return payload;
-  } catch {
-    return null;
-  }
 }
 
 // --- resolving -------------------------------------------------------------
@@ -288,6 +236,9 @@ function keep(id, quality, payload) {
     );
 }
 
+// Where a song's audio is: kept on this server's disk ({kept: true}), or a
+// googlevideo URL ({kept: false, url, expires}). Never sent to the browser as
+// is; routes/music.js turns it into a ticket.
 export async function resolveSource(
   id,
   { quality = "normal", fresh = false } = {},
@@ -295,12 +246,7 @@ export async function resolveSource(
   if (!FORMATS[quality]) quality = "normal";
   const kept = await keptAudio(id, quality);
   if (kept) {
-    return {
-      protocol: "progressive",
-      url: `/api/music/audio/${id}/${quality}`,
-      mime: kept.type,
-      duration: kept.duration ?? null,
-    };
+    return { kept: true, mime: kept.type, duration: kept.duration ?? null };
   }
   const popular = store.hit(`audio:${quality}:${id}`);
   const key = `${quality}:${id}`;
@@ -310,7 +256,7 @@ export async function resolveSource(
     // Queue time and a cookie retry can span more than one process timeout.
     // Only the latest lookup may update the entry after a fresh request.
     resolved.set(key, pending, Infinity);
-    // A token stays valid until its URL expires; stop handing it out a while
+    // A URL stays valid until it expires; stop handing it out a while
     // before, so a song started late does not die halfway.
     pending.then(
       (p) => {
@@ -325,19 +271,15 @@ export async function resolveSource(
   }
   const payload = await pending;
   if (payload.kept) {
-    return {
-      protocol: "progressive",
-      url: `/api/music/audio/${id}/${quality}`,
-      mime: payload.t,
-      duration: payload.d,
-    };
+    return { kept: true, mime: payload.t, duration: payload.d };
   }
   if (await popular) keep(id, quality, payload);
   return {
-    protocol: "progressive",
-    url: `/api/music/media/${seal(payload)}`,
+    kept: false,
+    url: payload.u,
     mime: payload.t,
     duration: payload.d,
+    expires: payload.e,
   };
 }
 
