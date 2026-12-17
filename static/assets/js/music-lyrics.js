@@ -73,6 +73,14 @@ function build() {
     </div>
     <div class="ly-note" hidden></div>`;
   document.body.appendChild(root);
+  // A cover that fails leaves the empty square, not a broken image.
+  root.addEventListener(
+    "error",
+    (e) => {
+      if (e.target instanceof HTMLImageElement) e.target.hidden = true;
+    },
+    true,
+  );
   root.querySelector(".ly-close").addEventListener("click", closeLyrics);
   for (const tab of root.querySelectorAll("[data-tab]"))
     tab.addEventListener("click", () => showTab(tab.dataset.tab));

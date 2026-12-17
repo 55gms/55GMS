@@ -6,6 +6,22 @@ The old TIDAL "hifi" community instances that `misc/musicplayer` used are gone (
 
 ## Player
 
+### The Music page
+
+`/music` (`static/music.html`, sent for `/music` and every `/music/*` path; with the `music` feature off they redirect home and the build drops the navbar link) is one document whose views are client-side routes in `assets/js/music-app.js`:
+
+| Path                                                     | View                                                                     |
+| -------------------------------------------------------- | ------------------------------------------------------------------------ |
+| `/music`                                                 | For you: quick tiles, Recently played, Your mixes, Top 100 · US          |
+| `/music/explore[/<params>]`                              | Charts and YouTube Music's moods and genres, then a category's playlists |
+| `/music/search?q=`                                       | Top result, songs, albums, artists (`q` stays in the browser)            |
+| `/music/collection`, `/liked`                            | Your playlists, saved albums and followed artists; liked songs           |
+| `/music/playlist/<id>`                                   | One of your playlists                                                    |
+| `/music/yt/<id>`, `/mix/<id>`                            | A YouTube Music playlist; a mix from `recommendations/<id>`              |
+| `/music/album/<id>`, `/artist/<id>`, `/chart/us\|global` | An album, an artist, a chart                                             |
+
+Links inside the page push history entries itself; `GMSSwap.pageKey` is `music` for all of them, so `swap.js` leaves Back and Forward between them to the page and swaps only when leaving or coming back. The views are in `music-views.js`, the look in `assets/css/music.css`, and the full bar is `music-bar.js`. Catalogue answers are kept in memory for 5 minutes per tab; library answers are fetched each time. Grids show 48 cards and a Show more button, and a cover that fails is tried once more after 20 to 40 s (a page of new covers can meet the server's lookup limit). `music.html` loads `music-app.js` as a module, which runs once per document, so an inline script calls `GMSMusicApp.start()` again on later visits.
+
 ### The site-wide player
 
 `static/assets/js/music-player.js` plays music on every page that swaps (`docs/page-swap.md`): `GMSSwap.music()` imports it once per tab, at boot when the tab has a saved session (`sessionStorage["gms-music-session"]`), else when something first asks to play. It puts one `<audio data-gms-keep>` on `<body>`, so swaps never touch it, and sets `window.GMSMusic`:

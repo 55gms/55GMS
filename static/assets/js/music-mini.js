@@ -41,6 +41,7 @@ export function mountMini(music) {
 
   const $ = (s) => el.querySelector(s);
   const img = $(".mini-cover img");
+  img.addEventListener("error", () => (img.hidden = true));
   const title = $(".mini-text b");
   const artist = $(".mini-text small");
   const playBtn = $(".play");

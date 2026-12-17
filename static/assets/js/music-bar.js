@@ -38,6 +38,7 @@ export function mountBar(el, music, opts = {}) {
 
   const $ = (s) => el.querySelector(s);
   const img = $(".bar-now img");
+  img.addEventListener("error", () => (img.hidden = true));
   const title = $(".bar-text b");
   const artist = $(".bar-text small");
   const like = $(".like");

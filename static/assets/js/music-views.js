@@ -1,0 +1,675 @@
+// The Music page's views. Each is (el, params, app) → Promise<void> and
+// renders into el. Lists of songs are registered with app.list() so the
+// page's delegated click handler can play them, like them and open menus.
+
+import { api, searchPath, isLiked } from "/assets/js/music-api.js?v=1";
+import { escapeHtml as h, icon, time } from "/assets/js/music-icons.js?v=1";
+
+// --- small pieces ------------------------------------------------------------------
+
+const MUSIC_ICON = icon("music");
+
+export function art(src, { round = false, liked = false, cls = "" } = {}) {
+  if (liked) return `<div class="art liked ${cls}">${icon("heart")}</div>`;
+  const img = src
+    ? `<img src="${h(src)}" alt="" loading="lazy" decoding="async">`
+    : MUSIC_ICON;
+  return `<div class="art${round ? " round" : ""} ${cls}">${img}</div>`;
+}
+
+export function mosaic(covers = [], cls = "") {
+  const list = covers.filter(Boolean);
+  if (list.length < 4) return art(list[0], { cls });
+  return `<div class="art mosaic ${cls}">${list
+    .slice(0, 4)
+    .map((c) => `<img src="${h(c)}" alt="" loading="lazy">`)
+    .join("")}</div>`;
+}
+
+function explicit(t) {
+  return t.explicit ? `<span class="e" title="Explicit">E</span>` : "";
+}
+
+function artistLinks(t) {
+  const list = Array.isArray(t.artists) && t.artists.length ? t.artists : null;
+  if (!list) {
+    return t.artistId
+      ? `<a href="/music/artist/${h(t.artistId)}">${h(t.artist)}</a>`
+      : h(t.artist);
+  }
+  return list
+    .map((a) =>
+      a.id ? `<a href="/music/artist/${h(a.id)}">${h(a.name)}</a>` : h(a.name),
+    )
+    .join(", ");
+}
+
+// One song in a table. list: the id from app.list(); i: its index there.
+export function trackRow(t, i, list, opts = {}) {
+  const missing = Boolean(opts.missing?.(i));
+  const liked = isLiked(t.id);
+  const compact = Boolean(opts.compact);
+  const number = opts.number ?? i + 1;
+  const album =
+    t.album && t.albumId
+      ? `<a class="album" href="/music/album/${h(t.albumId)}">${h(t.album)}</a>`
+      : `<span class="album">${h(t.album || "")}</span>`;
+  const likeBtn = `<button type="button" class="icon-btn like${liked ? " is-on" : ""}" data-act="like" aria-label="${
+    liked ? "Unlike" : "Like"
+  }" aria-pressed="${liked}" ${missing ? "disabled" : ""}>${icon("heart")}</button>`;
+  const moreBtn = `<button type="button" class="icon-btn more" data-act="more" aria-label="More for ${h(
+    t.title,
+  )}">${icon("more")}</button>`;
+  const main = `<div class="main">${
+    opts.cover === false ? "" : art(t.cover)
+  }<span><b>${h(t.title)}${explicit(t)}${
+    missing ? `<span class="missing">Not found</span>` : ""
+  }</b><small>${artistLinks(t)}</small></span></div>`;
+  const attrs = `class="mu-tr${compact ? " compact" : ""}${
+    missing ? " is-missing" : ""
+  }" data-list="${list}" data-i="${i}" data-id="${h(t.id)}" tabindex="0" role="button" aria-label="Play ${h(
+    t.title,
+  )} by ${h(t.artist)}"${opts.draggable ? ` draggable="true"` : ""}`;
+  if (compact) return `<div ${attrs}>${main}${moreBtn}</div>`;
+  return `<div ${attrs}><span class="num"><span>${number}</span>${icon(
+    "play",
+  )}</span>${main}${album}${likeBtn}<time>${t.duration ? time(t.duration) : ""}</time>${moreBtn}</div>`;
+}
+
+export function trackTable(tracks, list, opts = {}) {
+  if (!tracks.length)
+    return `<div class="mu-empty">${h(opts.empty || "No songs here yet")}</div>`;
+  const offset = opts.offset || 0;
+  return `<div class="mu-tracks${opts.cls ? " " + opts.cls : ""}">${tracks
+    .map((t, i) => trackRow(t, i + offset, list, opts))
+    .join("")}</div>`;
+}
+
+export function card(item, kind) {
+  if (kind === "album")
+    return `<a class="mu-card" href="/music/album/${h(item.id)}">${art(item.cover)}<b>${h(
+      item.title,
+    )}</b><small>${[
+      item.type === "single" ? "Single" : "",
+      item.year,
+      item.artist,
+    ]
+      .filter(Boolean)
+      .map(h)
+      .join(" · ")}</small></a>`;
+  if (kind === "artist")
+    return `<a class="mu-card round" href="/music/artist/${h(item.id)}">${art(
+      item.cover,
+      {
+        round: true,
+      },
+    )}<b>${h(item.name)}</b><small>Artist</small></a>`;
+  if (kind === "yt")
+    return `<a class="mu-card" href="/music/yt/${h(item.id)}">${art(item.cover)}<b>${h(
+      item.title,
+    )}</b><small>${h(item.subtitle || "")}</small></a>`;
+  if (kind === "mix")
+    return `<a class="mu-card" href="/music/mix/${h(item.id)}"><div class="art">${
+      item.cover
+        ? `<img src="${h(item.cover)}" alt="" loading="lazy">`
+        : MUSIC_ICON
+    }<span class="label">${h(item.title)}</span></div><b>${h(item.title)}</b><small>${h(
+      (item.artists || []).join(", "),
+    )}</small></a>`;
+  if (kind === "playlist")
+    return `<a class="mu-card" href="/music/playlist/${h(item.id)}">${mosaic(item.covers)}<b>${h(
+      item.name,
+    )}</b><small>${item.count} ${item.count === 1 ? "song" : "songs"}</small></a>`;
+  return "";
+}
+
+// A grid of cards that shows the first `first` and a Show more button.
+const GRID_FIRST = 48;
+// The page keeps the full lists on el._cards[key] for the button.
+export function cardGrid(items, kind, key, first = GRID_FIRST) {
+  const shown = items
+    .slice(0, first)
+    .map((x) => card(x, kind))
+    .join("");
+  const rest = items.length - first;
+  return `<div class="mu-cards">${shown}</div>${
+    rest > 0
+      ? `<button type="button" class="mu-btn mu-more-btn" data-act="more-cards" data-kind="${kind}" data-key="${key}">Show ${rest} more</button>`
+      : ""
+  }`;
+}
+
+export function moreCards(btn, items) {
+  const grid = btn.previousElementSibling;
+  grid.insertAdjacentHTML(
+    "beforeend",
+    items
+      .slice(grid.children.length)
+      .map((x) => card(x, btn.dataset.kind))
+      .join(""),
+  );
+  btn.remove();
+}
+
+export function section(title, viewAllHref, body) {
+  return `<section class="mu-sec"><div class="mu-sec-head"><h2>${h(title)}</h2>${
+    viewAllHref ? `<a href="${h(viewAllHref)}">View all</a>` : ""
+  }</div>${body}</section>`;
+}
+
+function quickTile(href, artHtml, title, sub) {
+  return `<a href="${h(href)}">${artHtml}<span><b>${h(title)}</b>${
+    sub ? `<small>${h(sub)}</small>` : ""
+  }</span></a>`;
+}
+
+function skeleton(rows = 6) {
+  return `<div class="mu-skel" style="height:220px;margin-bottom:24px"></div>${Array.from(
+    { length: rows },
+    () => `<div class="mu-skel" style="height:48px;margin-bottom:8px"></div>`,
+  ).join("")}`;
+}
+
+function failure(e) {
+  if (e?.status === 404)
+    return `<div class="mu-empty"><h2>Not found</h2><p>This page doesn't exist, or it was removed.</p><a class="mu-btn" href="/music">Go to Music</a></div>`;
+  if (e?.status === 429)
+    return `<div class="mu-empty"><h2>Slow down a little</h2><p>Too many requests. Try again in a minute.</p></div>`;
+  return `<div class="mu-empty"><h2>Couldn't load this</h2><p>Check your connection and try again.</p><button type="button" class="mu-btn" data-act="retry">Try again</button></div>`;
+}
+
+function count(n, one, many) {
+  return `${n} ${n === 1 ? one : many}`;
+}
+
+function totalTime(tracks) {
+  const s = tracks.reduce((sum, t) => sum + (Number(t.duration) || 0), 0);
+  const hrs = Math.floor(s / 3600);
+  const mins = Math.round((s % 3600) / 60);
+  return hrs ? `${hrs} hr ${mins} min` : `${mins} min`;
+}
+
+function header({ kind, title, artHtml, meta, desc, round }) {
+  return `<div class="mu-head${round ? " round" : ""}">${artHtml}<div><div class="kind">${h(
+    kind,
+  )}</div><h1>${h(title)}</h1>${meta ? `<div class="meta">${meta}</div>` : ""}${
+    desc ? `<p class="desc">${h(desc)}</p>` : ""
+  }</div></div>`;
+}
+
+function actions(list, extra = "") {
+  return `<div class="mu-actions"><button type="button" class="mu-play" data-act="play-all" data-list="${list}" aria-label="Play">${icon(
+    "play",
+  )}</button><button type="button" class="mu-btn" data-act="shuffle-all" data-list="${list}">${icon(
+    "shuffle",
+  )}Shuffle</button>${extra}</div>`;
+}
+
+// Loads with a skeleton, and a retry button on failure.
+async function load(el, app, fn, rows) {
+  el.innerHTML = skeleton(rows);
+  try {
+    return await fn();
+  } catch (e) {
+    if (e?.name === "AbortError") throw e;
+    if (!app.current(el)) throw e;
+    el.innerHTML = failure(e);
+    el.querySelector('[data-act="retry"]')?.addEventListener("click", () =>
+      app.reload(),
+    );
+    throw Object.assign(new Error("shown"), { shown: true });
+  }
+}
+
+// --- views -------------------------------------------------------------------------
+
+export async function home(el, params, app) {
+  const [lib, hist, mixes, chart] = await load(el, app, () =>
+    Promise.all([
+      app.library(),
+      api("library/history?limit=12").catch(() => ({ tracks: [] })),
+      api("library/mixes").catch(() => ({ mixes: [] })),
+      app.cached("chart/us"),
+    ]),
+  );
+  if (!app.current(el)) return;
+  const recent = (hist.tracks || []).map((r) => r.track).slice(0, 9);
+  const recentList = app.list(recent, {
+    type: "history",
+    title: "Recently played",
+  });
+  const tiles = [
+    quickTile(
+      "/music/liked",
+      art(null, { liked: true }),
+      "Liked songs",
+      count(lib.liked.count, "song", "songs"),
+    ),
+    ...lib.playlists
+      .slice(0, 4)
+      .map((p) =>
+        quickTile(
+          `/music/playlist/${p.id}`,
+          mosaic(p.covers),
+          p.name,
+          count(p.count, "song", "songs"),
+        ),
+      ),
+    quickTile(
+      "/music/chart/us",
+      art(chart.tracks?.[0]?.cover),
+      "Top 100 · US",
+      "Chart",
+    ),
+  ];
+  const top = (chart.tracks || []).slice(0, 10);
+  el.innerHTML = `<div class="mu-quick">${tiles.join("")}</div>${
+    recent.length
+      ? section(
+          "Recently played",
+          null,
+          `<div class="mu-recent mu-tracks">${recent
+            .map((t, i) => trackRow(t, i, recentList, { compact: true }))
+            .join("")}</div>`,
+        )
+      : ""
+  }${
+    mixes.mixes?.length
+      ? section(
+          "Your mixes",
+          null,
+          `<div class="mu-cards row">${mixes.mixes.map((m) => card(m, "mix")).join("")}</div>`,
+        )
+      : ""
+  }${section("Top 100 · US", "/music/chart/us", trackTable(top, app.list(chart.tracks || [], { type: "chart", id: "us", title: "Top 100 · US" })))}`;
+}
+
+export async function chart(el, { region }, app) {
+  const data = await load(el, app, () => app.cached(`chart/${region}`));
+  if (!app.current(el)) return;
+  const title = region === "global" ? "Top 100 · Global" : "Top 100 · US";
+  const tracks = data.tracks || [];
+  const list = app.list(tracks, { type: "chart", id: region, title });
+  el.innerHTML =
+    header({
+      kind: "Chart",
+      title,
+      artHtml: mosaic(tracks.slice(0, 4).map((t) => t.cover)),
+      meta: `YouTube Music · ${count(tracks.length, "song", "songs")}`,
+    }) +
+    actions(list) +
+    trackTable(tracks, list);
+}
+
+export async function explore(el, params, app) {
+  const data = await load(el, app, () => app.cached("explore"));
+  if (!app.current(el)) return;
+  const groups = new Map();
+  for (const c of data.categories || []) {
+    const g = c.group || "More";
+    if (!groups.has(g)) groups.set(g, []);
+    groups.get(g).push(c);
+  }
+  const charts = `<div class="mu-genres"><a href="/music/chart/us">Top 100 · US</a><a href="/music/chart/global">Top 100 · Global</a></div>`;
+  el.innerHTML =
+    section("Charts", null, charts) +
+    [...groups]
+      .map(([g, list]) =>
+        section(
+          g,
+          null,
+          `<div class="mu-genres">${list
+            .map(
+              (c) =>
+                `<a href="/music/explore/${h(c.params)}">${h(c.title)}</a>`,
+            )
+            .join("")}</div>`,
+        ),
+      )
+      .join("");
+}
+
+export async function exploreCategory(el, { params }, app) {
+  const data = await load(el, app, () => app.cached(`explore/${params}`));
+  if (!app.current(el)) return;
+  el.innerHTML = section(
+    data.title || "Playlists",
+    null,
+    (data.playlists || []).length
+      ? cardGrid(data.playlists, "yt", "playlists")
+      : `<div class="mu-empty">No playlists here</div>`,
+  );
+  el._cards = { playlists: data.playlists || [] };
+}
+
+export async function ytPlaylist(el, { id }, app) {
+  const data = await load(el, app, () => app.cached(`playlists/${id}`));
+  if (!app.current(el)) return;
+  const p = data.playlist || {};
+  const tracks = data.tracks || [];
+  const list = app.list(tracks, {
+    type: "playlist",
+    id,
+    title: p.title,
+    source: "yt",
+  });
+  el.innerHTML =
+    header({
+      kind: "Playlist",
+      title: p.title || "Playlist",
+      artHtml: art(p.art || p.cover),
+      meta: [
+        h(p.subtitle || ""),
+        count(tracks.length, "song", "songs"),
+        totalTime(tracks),
+      ]
+        .filter(Boolean)
+        .join(" · "),
+      desc: p.description,
+    }) +
+    actions(
+      list,
+      `<button type="button" class="mu-btn" data-act="save-yt" data-list="${list}">${icon("plus")}Save to your playlists</button>`,
+    ) +
+    trackTable(tracks, list);
+}
+
+export async function mix(el, { id }, app) {
+  const [recs, seed] = await load(el, app, () =>
+    Promise.all([
+      app.cached(`recommendations/${id}`),
+      app.cached(`tracks/${id}`).catch(() => null),
+    ]),
+  );
+  if (!app.current(el)) return;
+  const tracks = recs.tracks || [];
+  const title = seed?.artist ? `${seed.artist} Mix` : "Mix";
+  const list = app.list(tracks, { type: "mix", id, title });
+  el.innerHTML =
+    header({
+      kind: "Mix",
+      title,
+      artHtml: art(seed?.art || seed?.cover || tracks[0]?.cover),
+      meta: `Songs like ${h(seed?.title || "this one")} · ${count(tracks.length, "song", "songs")}`,
+    }) +
+    actions(list) +
+    trackTable(tracks, list);
+}
+
+export async function album(el, { id }, app) {
+  const [data, coll] = await load(el, app, () =>
+    Promise.all([app.cached(`albums/${id}`), app.collection()]),
+  );
+  if (!app.current(el)) return;
+  const a = data.album || {};
+  const tracks = data.tracks || [];
+  const saved = coll.albums.some((x) => x.id === a.id);
+  const list = app.list(tracks, { type: "album", id, title: a.title });
+  el.innerHTML =
+    header({
+      kind: a.type === "single" ? "Single" : "Album",
+      title: a.title || "Album",
+      artHtml: art(a.art || a.cover),
+      meta: [
+        a.artistId
+          ? `<a href="/music/artist/${h(a.artistId)}">${h(a.artist)}</a>`
+          : h(a.artist || ""),
+        h(a.year || ""),
+        count(tracks.length, "song", "songs"),
+        totalTime(tracks),
+      ]
+        .filter(Boolean)
+        .join(" · "),
+    }) +
+    actions(
+      list,
+      `<button type="button" class="mu-btn${saved ? " is-on" : ""}" data-act="save-album" aria-pressed="${saved}">${icon(
+        saved ? "check" : "plus",
+      )}${saved ? "Saved" : "Save album"}</button>`,
+    ) +
+    trackTable(tracks, list, { cover: false });
+  el._album = a;
+}
+
+export async function artist(el, { id }, app) {
+  const [data, coll] = await load(el, app, () =>
+    Promise.all([app.cached(`artists/${id}`), app.collection()]),
+  );
+  if (!app.current(el)) return;
+  const a = data.artist || {};
+  const popular = data.popular || [];
+  const following = coll.artists.some((x) => x.id === a.id);
+  const list = app.list(popular, { type: "artist", id, title: a.name });
+  el.innerHTML =
+    header({
+      kind: "Artist",
+      title: a.name || "Artist",
+      artHtml: art(a.cover, { round: true }),
+      round: true,
+    }) +
+    actions(
+      list,
+      `<button type="button" class="mu-btn${following ? " is-on" : ""}" data-act="follow" aria-pressed="${following}">${
+        following ? "Following" : "Follow"
+      }</button>`,
+    ) +
+    (popular.length
+      ? section("Popular", null, trackTable(popular.slice(0, 10), list))
+      : "") +
+    ((data.albums || []).length
+      ? section(
+          "Albums and singles",
+          null,
+          cardGrid(data.albums, "album", "albums"),
+        )
+      : "") +
+    ((data.similar || []).length
+      ? section(
+          "Fans also like",
+          null,
+          `<div class="mu-cards row">${data.similar.map((x) => card(x, "artist")).join("")}</div>`,
+        )
+      : "");
+  el._artist = a;
+  el._cards = { albums: data.albums || [] };
+}
+
+export async function playlist(el, { id }, app) {
+  const data = await load(el, app, () => api(`library/playlists/${id}`));
+  if (!app.current(el)) return;
+  const p = data.playlist;
+  const rows = data.tracks || [];
+  const tracks = rows.map((r) => r.track);
+  const missing = rows.map((r) => Boolean(r.missing));
+  const list = app.list(tracks, {
+    type: "playlist",
+    id: p.id,
+    title: p.name,
+    own: true,
+    missing,
+  });
+  el.innerHTML =
+    header({
+      kind: "Playlist",
+      title: p.name,
+      artHtml: mosaic(p.covers),
+      meta: [
+        count(p.count, "song", "songs"),
+        tracks.length ? totalTime(tracks) : "",
+      ]
+        .filter(Boolean)
+        .join(" · "),
+    }) +
+    actions(
+      list,
+      `<button type="button" class="icon-btn" data-act="playlist-menu" aria-label="Playlist options">${icon("more")}</button>`,
+    ) +
+    trackTable(tracks, list, {
+      missing: (i) => missing[i],
+      draggable: true,
+      empty: "This playlist is empty. Add songs from their ⋯ menu.",
+    });
+  el._playlist = p;
+}
+
+export async function liked(el, params, app) {
+  const first = await load(el, app, () => api("library/liked?limit=100"));
+  if (!app.current(el)) return;
+  const tracks = (first.tracks || []).map((r) => r.track);
+  let next = first.next;
+  const list = app.list(tracks, { type: "liked", title: "Liked songs" });
+  const render = () => {
+    el.innerHTML =
+      header({
+        kind: "Playlist",
+        title: "Liked songs",
+        artHtml: art(null, { liked: true }),
+        meta: count(app.likedCount(), "song", "songs"),
+      }) +
+      actions(list) +
+      trackTable(tracks, list, {
+        empty: "Songs you like show up here. Tap the heart on any song.",
+      }) +
+      (next
+        ? `<button type="button" class="mu-btn mu-more-btn" data-act="more-liked">Show more</button>`
+        : "");
+    el.querySelector('[data-act="more-liked"]')?.addEventListener(
+      "click",
+      async (e) => {
+        e.currentTarget.disabled = true;
+        try {
+          const page = await api(
+            `library/liked?limit=100&before=${encodeURIComponent(next)}`,
+          );
+          tracks.push(...(page.tracks || []).map((r) => r.track));
+          next = page.next;
+          app.relist(list, tracks);
+          render();
+        } catch {
+          app.toast("Couldn't load more songs");
+          e.currentTarget.disabled = false;
+        }
+      },
+    );
+  };
+  render();
+}
+
+export async function collection(el, params, app) {
+  const [coll, lib] = await load(el, app, () =>
+    Promise.all([app.collection(true), app.library()]),
+  );
+  if (!app.current(el)) return;
+  const playlists = [
+    `<a class="mu-card" href="/music/liked">${art(null, { liked: true })}<b>Liked songs</b><small>${count(
+      lib.liked.count,
+      "song",
+      "songs",
+    )}</small></a>`,
+    ...lib.playlists.map((p) => card(p, "playlist")),
+  ];
+  el.innerHTML =
+    section(
+      "Playlists",
+      null,
+      `<div class="mu-cards">${playlists.join("")}</div>`,
+    ) +
+    section(
+      "Albums",
+      null,
+      coll.albums.length
+        ? cardGrid(coll.albums, "album", "albums")
+        : `<div class="mu-empty">Albums you save show up here</div>`,
+    ) +
+    section(
+      "Artists",
+      null,
+      coll.artists.length
+        ? cardGrid(coll.artists, "artist", "artists")
+        : `<div class="mu-empty">Artists you follow show up here</div>`,
+    );
+  el._cards = { albums: coll.albums, artists: coll.artists };
+}
+
+export async function search(el, { q }, app) {
+  if (!q.trim()) {
+    el.innerHTML = `<div class="mu-empty"><h2>Search Music</h2><p>Find songs, albums and artists.</p></div>`;
+    return;
+  }
+  el.innerHTML = skeleton(4);
+  let data;
+  try {
+    data = await app.cached(searchPath(q));
+  } catch (e) {
+    if (!app.current(el)) return;
+    el.innerHTML = failure(e);
+    el.querySelector('[data-act="retry"]')?.addEventListener("click", () =>
+      app.reload(),
+    );
+    return;
+  }
+  if (!app.current(el)) return;
+  const tracks = data.tracks || [];
+  const albums = data.albums || [];
+  const artists = data.artists || [];
+  if (!tracks.length && !albums.length && !artists.length) {
+    el.innerHTML = `<div class="mu-empty"><h2>No results for “${h(q)}”</h2><p>Check the spelling, or try fewer words.</p></div>`;
+    return;
+  }
+  const list = app.list(tracks, { type: "search", title: `Search: ${q}` });
+  const top = data.top;
+  let topCard = "";
+  if (top?.type === "artist")
+    topCard = `<a class="mu-top-card round" href="/music/artist/${h(top.item.id)}">${art(
+      top.item.cover,
+      {
+        round: true,
+      },
+    )}<b>${h(top.item.name)}</b><small>Artist</small></a>`;
+  else if (top?.type === "album")
+    topCard = `<a class="mu-top-card" href="/music/album/${h(top.item.id)}">${art(top.item.cover)}<b>${h(
+      top.item.title,
+    )}</b><small>${top.item.type === "single" ? "Single" : "Album"} · ${h(top.item.artist)}</small></a>`;
+  else if (top?.type === "track") {
+    const i = Math.max(
+      0,
+      tracks.findIndex((t) => t.id === top.item.id),
+    );
+    topCard = `<div class="mu-top-card mu-tr" data-list="${list}" data-i="${i}" data-id="${h(
+      top.item.id,
+    )}" tabindex="0" role="button" aria-label="Play ${h(top.item.title)}">${art(top.item.cover)}<b>${h(
+      top.item.title,
+    )}</b><small>Song · ${h(top.item.artist)}</small></div>`;
+  }
+  el.innerHTML =
+    `<div class="mu-top-result"><div>${section("Top result", null, topCard)}</div><div>${section(
+      "Songs",
+      null,
+      trackTable(tracks.slice(0, 4), list, { compact: true }),
+    )}</div></div>` +
+    (tracks.length > 4
+      ? section(
+          "More songs",
+          null,
+          trackTable(tracks.slice(4, 20), list, { offset: 4 }),
+        )
+      : "") +
+    (albums.length
+      ? section(
+          "Albums",
+          null,
+          `<div class="mu-cards row">${albums.map((a) => card(a, "album")).join("")}</div>`,
+        )
+      : "") +
+    (artists.length
+      ? section(
+          "Artists",
+          null,
+          `<div class="mu-cards row">${artists.map((a) => card(a, "artist")).join("")}</div>`,
+        )
+      : "");
+}
+
+export function signedOut(el) {
+  el.innerHTML = `<div class="mu-empty"><h2>Sign in to listen</h2><p>Music is free with a 55GMS account: search any song, make playlists and keep them on every device.</p><a class="mu-btn" href="/login?next=/music">Sign in</a></div>`;
+}

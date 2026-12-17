@@ -1,0 +1,618 @@
+// The Music page (/music and /music/*): the sidebar, the client-side router,
+// the views (music-views.js) and the full player bar (music-bar.js). Its
+// URLs all show the same document, so swap.js leaves Back and Forward
+// between them to this router (GMSSwap.pageKey is "music" for every one).
+
+import {
+  api,
+  likedIds,
+  onLiked,
+  setLiked,
+  isLiked,
+  signedIn,
+} from "/assets/js/music-api.js?v=1";
+import { mountBar } from "/assets/js/music-bar.js?v=1";
+import { escapeHtml as h, icon } from "/assets/js/music-icons.js?v=1";
+import { openLyrics, lyricsOpen } from "/assets/js/music-lyrics.js?v=1";
+import * as views from "/assets/js/music-views.js?v=1";
+
+const ROUTES = [
+  [/^\/music\/?$/, "home"],
+  [/^\/music\/explore\/?$/, "explore"],
+  [/^\/music\/explore\/([\w%=-]{4,400})$/, "exploreCategory", ["params"]],
+  [/^\/music\/search\/?$/, "search"],
+  [/^\/music\/collection\/?$/, "collection"],
+  [/^\/music\/liked\/?$/, "liked"],
+  [/^\/music\/chart\/(us|global)$/, "chart", ["region"]],
+  [/^\/music\/playlist\/([\w-]{1,64})$/, "playlist", ["id"]],
+  [/^\/music\/yt\/([\w-]{2,64})$/, "ytPlaylist", ["id"]],
+  [/^\/music\/mix\/([\w-]{11})$/, "mix", ["id"]],
+  [/^\/music\/album\/([\w-]{2,64})$/, "album", ["id"]],
+  [/^\/music\/artist\/([\w-]{2,64})$/, "artist", ["id"]],
+];
+
+const CACHE_TTL = 5 * 60 * 1000;
+const cache = new Map(); // api path → {at, promise}, kept across visits in the tab
+
+let app = null;
+
+function isMusicPath(path) {
+  return path === "/music" || path.startsWith("/music/");
+}
+
+export async function start() {
+  const main = document.getElementById("music");
+  if (!main || main.dataset.started) return;
+  main.dataset.started = "1";
+  if (app) app.stop();
+  app = createApp(main);
+  await app.run();
+}
+
+function createApp(main) {
+  const native = window.GMSSwap?.native;
+  const listen = (t, type, fn, o) =>
+    native
+      ? native.addEventListener(t, type, fn, o)
+      : t.addEventListener(type, fn, o);
+  const unlisten = (t, type, fn, o) =>
+    native
+      ? native.removeEventListener(t, type, fn, o)
+      : t.removeEventListener(type, fn, o);
+  const setTimer = (fn, ms) =>
+    native ? native.setTimeout(fn, ms) : setTimeout(fn, ms);
+  const clearTimer = (id) =>
+    native ? native.clearTimeout(id) : clearTimeout(id);
+
+  const side = main.querySelector(".mu-side");
+  const viewHost = main.querySelector(".mu-view");
+  const barEl = main.querySelector(".mu-bar");
+  const searchInput = main.querySelector(".mu-search input");
+  const toastEl = main.querySelector(".mu-toast");
+
+  const offs = [];
+  let music = null;
+  let bar = null;
+  let currentEl = null;
+  let routeSeq = 0;
+  let lists = new Map();
+  let listSeq = 0;
+  let lib = null;
+  let libLoad = null;
+  let coll = null;
+  let stopped = false;
+
+  // --- data ------------------------------------------------------------------------
+
+  function cached(path) {
+    const hit = cache.get(path);
+    if (hit && Date.now() - hit.at < CACHE_TTL) return hit.promise;
+    const promise = api(path);
+    cache.set(path, { at: Date.now(), promise });
+    promise.catch(() => cache.delete(path));
+    return promise;
+  }
+
+  function library(force = false) {
+    if (lib && !force) return Promise.resolve(lib);
+    libLoad ??= api("library/")
+      .then((r) => {
+        lib = r;
+        renderSide();
+        return r;
+      })
+      .finally(() => {
+        libLoad = null;
+      });
+    return libLoad;
+  }
+
+  function collection(force = false) {
+    if (coll && !force) return Promise.resolve(coll);
+    return api("library/collection").then((r) => (coll = r));
+  }
+
+  // --- lists of songs on the current view --------------------------------------------
+
+  function list(tracks, ctx = {}) {
+    const id = `l${++listSeq}`;
+    lists.set(id, { tracks, ctx });
+    return id;
+  }
+
+  function relist(id, tracks) {
+    const entry = lists.get(id);
+    if (entry) entry.tracks = tracks;
+  }
+
+  function playFrom(id, i, { shuffle = false } = {}) {
+    const entry = lists.get(id);
+    if (!entry || !music) return;
+    const missing = entry.ctx.missing;
+    const playable = [];
+    let start = 0;
+    entry.tracks.forEach((t, k) => {
+      if (missing?.[k]) return;
+      if (k === i) start = playable.length;
+      playable.push(t);
+    });
+    if (!playable.length) return toast("Nothing here can play");
+    if (missing?.[i]) return toast("This song wasn't found on YouTube Music");
+    const { missing: _, ...context } = entry.ctx;
+    // The Shuffle button turns shuffle on and starts anywhere; a row or
+    // Play keeps the listener's own setting.
+    if (shuffle) {
+      music.setShuffle(true);
+      start = Math.floor(Math.random() * playable.length);
+    }
+    music.play(playable, Math.max(0, start), context);
+  }
+
+  // --- toast -------------------------------------------------------------------------
+
+  let toastTimer = 0;
+  function toast(text) {
+    toastEl.textContent = text;
+    toastEl.hidden = false;
+    clearTimer(toastTimer);
+    toastTimer = setTimer(() => (toastEl.hidden = true), 3200);
+  }
+
+  // --- sidebar -----------------------------------------------------------------------
+
+  function renderSide() {
+    const path = location.pathname;
+    const navs = [
+      ["/music", "home", "Home", path === "/music" || path === "/music/"],
+      [
+        "/music/explore",
+        "compass",
+        "Explore",
+        path.startsWith("/music/explore") || path.startsWith("/music/chart"),
+      ],
+      ["/music/search", "search", "Search", path.startsWith("/music/search")],
+      [
+        "/music/collection",
+        "library",
+        "Collection",
+        path.startsWith("/music/collection"),
+      ],
+    ];
+    const ctx = music?.state.context;
+    const playlists = lib?.playlists || [];
+    side.innerHTML = `${navs
+      .map(
+        ([href, ic, label, on]) =>
+          `<a class="mu-nav" href="${href}"${on ? ' aria-current="page"' : ""}>${icon(ic)}${label}${
+            label === "Collection"
+              ? `<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>`
+              : ""
+          }</a>`,
+      )
+      .join("")}
+      <div class="mu-side-head">Playlists<span>
+        <button type="button" data-act="new-playlist" aria-label="New playlist">${icon("plus")}</button>
+        <button type="button" data-act="sort-playlists" aria-label="Sort playlists">${icon("sort")}</button>
+      </span></div>
+      <div class="mu-new" hidden><input type="text" maxlength="100" placeholder="Playlist name" aria-label="New playlist name"></div>
+      <a class="mu-pl${ctx?.type === "liked" ? " is-playing" : ""}" href="/music/liked"${
+        path === "/music/liked" ? ' aria-current="page"' : ""
+      }>${views.art(null, { liked: true })}<div><b>Liked songs</b><small>${
+        lib
+          ? `${lib.liked.count} ${lib.liked.count === 1 ? "song" : "songs"}`
+          : "…"
+      }</small></div></a>
+      ${sortedPlaylists(playlists)
+        .map(
+          (p) =>
+            `<a class="mu-pl${ctx?.type === "playlist" && ctx.id === p.id ? " is-playing" : ""}" href="/music/playlist/${h(
+              p.id,
+            )}"${path === `/music/playlist/${p.id}` ? ' aria-current="page"' : ""}>${views.mosaic(p.covers)}<div><b>${h(
+              p.name,
+            )}</b><small>${p.count} ${p.count === 1 ? "song" : "songs"}</small></div></a>`,
+        )
+        .join("")}
+      <div class="mu-import" hidden></div>`;
+  }
+
+  let sortMode = (() => {
+    try {
+      return localStorage.getItem("gms-music-sort") || "recent";
+    } catch {
+      return "recent";
+    }
+  })();
+  function sortedPlaylists(list) {
+    if (sortMode === "name")
+      return [...list].sort((a, b) =>
+        a.name.localeCompare(b.name, undefined, { sensitivity: "base" }),
+      );
+    return list;
+  }
+
+  // --- routing -----------------------------------------------------------------------
+
+  function match(path) {
+    for (const [re, name, keys = []] of ROUTES) {
+      const m = path.match(re);
+      if (m) {
+        const params = {};
+        keys.forEach((k, i) => (params[k] = m[i + 1]));
+        return { name, params };
+      }
+    }
+    return null;
+  }
+
+  async function route({ restoreScroll = null } = {}) {
+    const seq = ++routeSeq;
+    const path = location.pathname.replace(/\/+$/, "") || "/";
+    const found = match(path) || { name: "missing", params: {} };
+    const q = new URLSearchParams(location.search).get("q") || "";
+    if (found.name === "search") {
+      found.params.q = q;
+      if (document.activeElement !== searchInput) searchInput.value = q;
+    } else if (document.activeElement !== searchInput) searchInput.value = "";
+    lists = new Map();
+    const el = document.createElement("div");
+    el.className = "mu-page";
+    viewHost.replaceChildren(el);
+    currentEl = el;
+    viewHost.scrollTop = 0;
+    for (const a of main.querySelectorAll(".mu-tabs a")) {
+      const on =
+        a.dataset.tab === "home"
+          ? found.name === "home"
+          : /^(explore|exploreCategory|chart)$/.test(found.name);
+      on
+        ? a.setAttribute("aria-current", "page")
+        : a.removeAttribute("aria-current");
+    }
+    renderSide();
+    if (found.name === "missing") {
+      el.innerHTML = `<div class="mu-empty"><h2>Not found</h2><p>This page doesn't exist.</p><a class="mu-btn" href="/music">Go to Music</a></div>`;
+      return;
+    }
+    try {
+      await views[found.name](el, found.params, api_);
+    } catch (e) {
+      if (!e?.shown) console.error("[music]", e);
+    }
+    if (seq !== routeSeq) return;
+    markPlaying();
+    if (restoreScroll != null) viewHost.scrollTop = restoreScroll;
+  }
+
+  function navigate(href, { replace = false } = {}) {
+    const url = new URL(href, location.href);
+    if (
+      url.pathname + url.search === location.pathname + location.search &&
+      !replace
+    ) {
+      viewHost.scrollTo({ top: 0, behavior: "smooth" });
+      return;
+    }
+    const state = {
+      ...(history.state || {}),
+      gmsSwap: true,
+      musicScroll: viewHost.scrollTop,
+    };
+    history.replaceState(state, "");
+    const next = { gmsSwap: true, scroll: 0, musicScroll: 0 };
+    if (replace) history.replaceState(next, "", url.pathname + url.search);
+    else history.pushState(next, "", url.pathname + url.search);
+    route();
+  }
+
+  function onPop(e) {
+    if (!isMusicPath(location.pathname)) return;
+    route({ restoreScroll: e.state?.musicScroll ?? null });
+  }
+
+  // --- playing state ---------------------------------------------------------------
+
+  let lastPlayingId = null;
+  let lastCtxKey = null;
+  function markPlaying() {
+    const s = music?.state;
+    const id = s?.track?.id ?? null;
+    lastPlayingId = id;
+    for (const row of viewHost.querySelectorAll(".mu-tr")) {
+      row.classList.toggle("is-playing", Boolean(id) && row.dataset.id === id);
+    }
+  }
+
+  function onState(s) {
+    const id = s.track?.id ?? null;
+    if (id !== lastPlayingId) markPlaying();
+    const ctxKey = s.context ? `${s.context.type}:${s.context.id ?? ""}` : "";
+    if (ctxKey !== lastCtxKey) {
+      lastCtxKey = ctxKey;
+      renderSide();
+    }
+    barEl.hidden = !s.track;
+  }
+
+  // --- likes -------------------------------------------------------------------------
+
+  function likedCount() {
+    return lib?.liked.count ?? 0;
+  }
+
+  function onLike({ id, liked }) {
+    for (const btn of main.querySelectorAll(
+      `.mu-tr[data-id="${CSS.escape(id)}"] .like`,
+    )) {
+      btn.classList.toggle("is-on", liked);
+      btn.setAttribute("aria-pressed", String(liked));
+      btn.setAttribute("aria-label", liked ? "Unlike" : "Like");
+    }
+  }
+
+  async function toggleLike(track, btn) {
+    const want = !isLiked(track.id);
+    if (lib) {
+      lib.liked.count += want ? 1 : -1;
+      renderSide();
+    }
+    try {
+      await setLiked(track, want);
+    } catch (e) {
+      if (lib) {
+        lib.liked.count += want ? -1 : 1;
+        renderSide();
+      }
+      toast(
+        e?.status === 409
+          ? "You've reached the limit of liked songs"
+          : "Couldn't update your liked songs",
+      );
+    }
+    btn?.focus?.();
+  }
+
+  // --- events ------------------------------------------------------------------------
+
+  function rowTrack(row) {
+    const entry = lists.get(row.dataset.list);
+    return entry
+      ? {
+          entry,
+          i: Number(row.dataset.i),
+          track: entry.tracks[Number(row.dataset.i)],
+        }
+      : null;
+  }
+
+  function onClick(e) {
+    if (e.defaultPrevented || e.button !== 0) return;
+    const actEl = e.target.closest("[data-act]");
+    if (actEl && main.contains(actEl)) {
+      e.preventDefault();
+      return act(actEl.dataset.act, actEl, e);
+    }
+    const a = e.target.closest("a[href]");
+    if (a && main.contains(a)) {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || a.target) return;
+      const url = new URL(a.href, location.href);
+      if (url.origin === location.origin && isMusicPath(url.pathname)) {
+        e.preventDefault();
+        navigate(url.href);
+      }
+      return;
+    }
+    const row = e.target.closest(".mu-tr");
+    if (row && viewHost.contains(row)) {
+      const r = rowTrack(row);
+      if (r) playFrom(row.dataset.list, r.i);
+    }
+  }
+
+  function onKey(e) {
+    if (e.key !== "Enter" && e.key !== " ") return;
+    const row = e.target.closest?.(".mu-tr");
+    if (!row || e.target !== row) return;
+    e.preventDefault();
+    const r = rowTrack(row);
+    if (r) playFrom(row.dataset.list, r.i);
+  }
+
+  // Hooks Task 3 fills in: menus and library edits.
+  const actions = {
+    like(el) {
+      const row = el.closest(".mu-tr");
+      const r = row && rowTrack(row);
+      if (r?.track) toggleLike(r.track, el);
+    },
+    "play-all"(el) {
+      playFrom(el.dataset.list, 0);
+    },
+    "shuffle-all"(el) {
+      playFrom(el.dataset.list, 0, { shuffle: true });
+    },
+    "more-cards"(el) {
+      const items = currentEl?._cards?.[el.dataset.key];
+      if (items) views.moreCards(el, items);
+    },
+    "sort-playlists"() {
+      sortMode = sortMode === "recent" ? "name" : "recent";
+      try {
+        localStorage.setItem("gms-music-sort", sortMode);
+      } catch {}
+      renderSide();
+      toast(
+        sortMode === "name"
+          ? "Playlists sorted by name"
+          : "Playlists sorted by recent",
+      );
+    },
+  };
+
+  function act(name, el, e) {
+    const fn = actions[name];
+    if (fn) fn(el, e);
+  }
+
+  let searchTimer = 0;
+  function onSearchInput() {
+    clearTimer(searchTimer);
+    searchTimer = setTimer(() => {
+      const q = searchInput.value;
+      const href = q.trim()
+        ? `/music/search?q=${encodeURIComponent(q)}`
+        : "/music/search";
+      const onSearch = location.pathname.startsWith("/music/search");
+      if (onSearch) {
+        const before = new URLSearchParams(location.search).get("q") || "";
+        if (before === q) return;
+        history.replaceState(
+          { ...(history.state || {}), gmsSwap: true },
+          "",
+          href,
+        );
+        route();
+      } else navigate(href);
+    }, 250);
+  }
+
+  function onSearchKey(e) {
+    if (e.key === "Enter") {
+      clearTimer(searchTimer);
+      searchTimer = setTimer(onSearchInput, 0);
+    }
+  }
+
+  // --- start and stop --------------------------------------------------------------
+
+  function measureNav() {
+    const nav = document.querySelector("body > nav");
+    if (!nav) return;
+    const r = nav.getBoundingClientRect();
+    main.style.setProperty(
+      "--mu-nav",
+      `${Math.ceil(r.bottom + window.scrollY + 4)}px`,
+    );
+  }
+
+  async function run() {
+    measureNav();
+    listen(window, "resize", measureNav);
+    offs.push(() => unlisten(window, "resize", measureNav));
+    renderSide();
+    if (!signedIn()) {
+      side.innerHTML = "";
+      barEl.hidden = true;
+      views.signedOut(viewHost);
+      main.querySelector(".mu-top").hidden = true;
+      return;
+    }
+    // A cover that fails is tried once more a little later (a page of new
+    // covers can meet the server's lookup limit), then leaves its empty tile
+    // rather than a broken image.
+    main.addEventListener(
+      "error",
+      (e) => {
+        const img = e.target;
+        if (!(img instanceof HTMLImageElement)) return;
+        img.hidden = true;
+        if (img.dataset.retried) return;
+        img.dataset.retried = "1";
+        const src = img.getAttribute("src");
+        img.removeAttribute("src");
+        img.addEventListener("load", () => (img.hidden = false), {
+          once: true,
+        });
+        setTimer(
+          () => {
+            if (img.isConnected) img.src = src;
+          },
+          20000 + Math.random() * 20000,
+        );
+      },
+      true,
+    );
+    main.addEventListener("click", onClick);
+    main.addEventListener("keydown", onKey);
+    searchInput.addEventListener("input", onSearchInput);
+    searchInput.addEventListener("keydown", onSearchKey);
+    listen(window, "popstate", onPop);
+    offs.push(() => unlisten(window, "popstate", onPop));
+    offs.push(onLiked(onLike));
+    window.GMSPage?.onLeave?.(stop);
+
+    try {
+      music = await (window.GMSSwap?.music?.() ??
+        import("/assets/js/music-player.js?v=1").then((m) => m.default));
+    } catch (e) {
+      console.error("[music] player:", e);
+    }
+    if (stopped) return;
+    if (music) {
+      bar = mountBar(barEl, music, {
+        onLyrics: () => openLyrics(music),
+        onQueue: () => openLyrics(music, "next"),
+        lyricsOpen,
+      });
+      barEl.hidden = !music.state.track;
+      offs.push(music.on("state", onState));
+      offs.push(
+        music.on("error", (err) => {
+          if (err.error === "sign_in") toast("Sign in to play music");
+          else if (err.status === 429)
+            toast("Too many songs at once. Try again in a minute.");
+          else if (err.status === 403 || err.status === 404)
+            toast(`“${err.track?.title || "This song"}” can't play right now`);
+          else toast("Couldn't play that song");
+        }),
+      );
+    }
+    likedIds().then(() => markPlaying());
+    library().catch(() => {});
+    await route();
+  }
+
+  function stop() {
+    if (stopped) return;
+    stopped = true;
+    offs.forEach((off) => {
+      try {
+        off();
+      } catch {}
+    });
+    bar?.destroy();
+    clearTimer(searchTimer);
+    clearTimer(toastTimer);
+    if (app === api_) app = null;
+  }
+
+  const api_ = {
+    run,
+    stop,
+    cached,
+    library,
+    collection,
+    list,
+    relist,
+    toast,
+    likedCount,
+    navigate,
+    reload: () => route(),
+    current: (el) => el === currentEl && el.isConnected,
+    get music() {
+      return music;
+    },
+    get lib() {
+      return lib;
+    },
+    renderSide,
+    actions,
+    lists: () => lists,
+    rowTrack,
+    playFrom,
+    main,
+  };
+  return api_;
+}
+
+window.GMSMusicApp = { start };
+start();
