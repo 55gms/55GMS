@@ -129,6 +129,18 @@ export async function play(kind, name, who) {
   } catch {}
 }
 
+// Makes an item permanent now, whatever its plays: a liked song.
+export async function markPermanent(kind, name) {
+  const id = playId(kind, name);
+  if (permanent.has(id)) return;
+  try {
+    await ensureDirs();
+    await fsp.writeFile(file("permanent", id), `${kind} ${name}\n`);
+    await fsp.rm(file("plays", id), { force: true });
+    remember(id);
+  } catch {}
+}
+
 function remember(id) {
   if (permanent.size > 200_000) permanent.clear();
   permanent.add(id);
