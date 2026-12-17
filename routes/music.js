@@ -1,13 +1,16 @@
 import axios from "axios";
 import http from "http";
 import https from "https";
+import { createHash } from "node:crypto";
 import { Readable } from "node:stream";
 import * as ytmusic from "../services/music/ytmusic.js";
 import {
   openToken,
   resolveSource,
+  keptAudio,
   startSelfUpdate,
 } from "../services/music/streams.js";
+import * as store from "../services/music/store.js";
 
 const allowedHosts = [
   "wolf.qqdl.site",
@@ -124,6 +127,7 @@ function getStreamingHeaders(responseHeaders) {
 
 export default async function musicRoutes(router) {
   startSelfUpdate(router.log);
+  store.startUpkeep(router.log);
 
   // The music player's API, on YouTube Music (docs/music.md). These named
   // routes win over the pass-through proxy below.
@@ -190,6 +194,7 @@ export default async function musicRoutes(router) {
     }),
   );
   router.get("/media/:token", relayMedia);
+  router.get("/audio/:id/:quality", sendKeptAudio);
   router.get("/artwork", relayArtwork);
 
   router.all("/", streamMusic);
@@ -240,14 +245,17 @@ async function answer(res, seconds, load) {
     return res.send(body);
   } catch (error) {
     const status = error.status ?? 502;
+    if (status === 503) {
+      return res
+        .status(503)
+        .send({ error: "music is busy right now, try again later" });
+    }
     if (status >= 500)
       res.log.warn({ err: error.message }, "music upstream failed");
-    return res
-      .status(status)
-      .send({
-        error:
-          status >= 500 ? "music is having trouble, try again" : error.message,
-      });
+    return res.status(status).send({
+      error:
+        status >= 500 ? "music is having trouble, try again" : error.message,
+    });
   }
 }
 
@@ -317,6 +325,23 @@ async function relayMedia(req, res) {
 
 const ARTWORK_HOST = /(^|\.)(googleusercontent\.com|ytimg\.com|ggpht\.com)$/;
 
+const YEAR = 365 * 24 * 60 * 60;
+
+// A popular song kept on this server's disk (services/music/store.js). Its URL
+// never changes, so it may be cached anywhere. After the cache drops it, it
+// answers 404 and the client asks /source again.
+async function sendKeptAudio(req, res) {
+  let kept = null;
+  if (/^[A-Za-z0-9_-]{11}$/.test(req.params.id)) {
+    kept = await keptAudio(req.params.id, req.params.quality);
+  }
+  cacheFor(res, 0);
+  if (!kept) return res.status(404).send({ error: "not kept" });
+  return store.sendFile(req, res, kept, `public, max-age=${30 * 24 * 60 * 60}`);
+}
+
+// Cover art. Images asked for often enough are kept on disk and served from
+// there; the rest are relayed.
 async function relayArtwork(req, res) {
   let url;
   try {
@@ -327,11 +352,20 @@ async function relayArtwork(req, res) {
   if (url.protocol !== "https:" || !ARTWORK_HOST.test(url.hostname)) {
     return res.status(403).send({ error: "host not allowed" });
   }
+  const name = createHash("sha1").update(url.href).digest("hex");
+  const kept = await store.findFile("art", name);
+  if (kept) {
+    cacheFor(res, YEAR);
+    return store.sendFile(req, res, kept, `public, max-age=${YEAR}, immutable`);
+  }
+  const popular = store.hit(`art:${url.href}`);
+
   let upstream;
   try {
     upstream = await fetch(url, {
       headers: { "User-Agent": "Mozilla/5.0" },
       redirect: "error",
+      signal: AbortSignal.timeout(15_000),
     });
   } catch {
     return res.status(502).send();
@@ -341,11 +375,16 @@ async function relayArtwork(req, res) {
     upstream.body?.cancel();
     return res.status(upstream.ok ? 502 : upstream.status).send();
   }
-  cacheFor(res, 7 * 24 * 60 * 60);
+  // Covers are small, so they are read whole and can be kept as they pass.
+  const body = Buffer.from(await upstream.arrayBuffer());
+  if (body.length && body.length <= 2_000_000 && (await popular)) {
+    store.writeFile("art", name, body, { type, url: url.href });
+  }
+  // A cover URL always shows the same image.
+  cacheFor(res, YEAR);
+  res.header("Cache-Control", `public, max-age=${YEAR}, immutable`);
   res.header("Content-Type", type);
-  const length = upstream.headers.get("content-length");
-  if (length) res.header("Content-Length", length);
-  return res.send(Readable.fromWeb(upstream.body));
+  return res.send(body);
 }
 
 async function streamMusic(req, res) {

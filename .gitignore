@@ -40,3 +40,6 @@ handle-migration-report.csv
 
 # yt-dlp for the music player (scripts/setup-yt-dlp.js)
 bin/yt-dlp
+
+# Popular music kept on disk (services/music/store.js)
+.music-cache/

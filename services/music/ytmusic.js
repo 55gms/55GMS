@@ -3,6 +3,7 @@
 // client reads. Audio is resolved separately (services/music/streams.js).
 import { Innertube, Log } from "youtubei.js";
 import { TtlCache } from "./cache.js";
+import * as store from "./store.js";
 
 Log.setLevel(Log.Level.NONE);
 
@@ -41,6 +42,34 @@ async function cached(key, ttl, load) {
   const value = Promise.resolve().then(load);
   cache.set(key, value, ttl);
   value.catch(() => cache.delete(key));
+  return value;
+}
+
+// Like cached(), but data asked for often enough is also kept on disk
+// (services/music/store.js): it then outlives restarts, is shared by every
+// worker, and still answers when YouTube does not. Kept data older than a week
+// is refreshed in the background.
+const onDisk = new Set();
+
+async function kept(key, ttl, load) {
+  const popular = store.hit(`meta:${key}`);
+  const value = await cached(key, ttl, async () => {
+    const disk = await store.readJson(key);
+    if (!disk) return load();
+    onDisk.add(key);
+    if (disk.age > store.META_REFRESH_AFTER) {
+      Promise.resolve()
+        .then(load)
+        .then((fresh) => store.writeJson(key, fresh))
+        .catch(() => {});
+    }
+    return disk.value;
+  });
+  if (!onDisk.has(key) && (await popular)) {
+    if (onDisk.size > 50_000) onDisk.clear();
+    onDisk.add(key);
+    store.writeJson(key, value);
+  }
   return value;
 }
 
@@ -177,7 +206,7 @@ export function search(query, type = "songs") {
 }
 
 export function track(id) {
-  return cached(`track:${id}`, 6 * HOUR, async () => {
+  return kept(`track:${id}`, 6 * HOUR, async () => {
     const client = await yt();
     // The up-next queue's first entry is the track itself, with album and
     // artist links that the player response lacks.
@@ -197,7 +226,7 @@ export function track(id) {
 }
 
 export function album(id) {
-  return cached(`album:${id}`, 6 * HOUR, async () => {
+  return kept(`album:${id}`, 6 * HOUR, async () => {
     const client = await yt();
     const page = await client.music.getAlbum(id);
     const header = page.header ?? {};
@@ -229,7 +258,7 @@ export function album(id) {
 }
 
 export function artist(id) {
-  return cached(`artist:${id}`, 6 * HOUR, async () => {
+  return kept(`artist:${id}`, 6 * HOUR, async () => {
     const client = await yt();
     const page = await client.music.getArtist(id);
     const header = page.header ?? {};
@@ -288,7 +317,7 @@ export function chart(region = "us") {
 }
 
 export function lyrics(id) {
-  return cached(`lyrics:${id}`, 24 * HOUR, async () => {
+  return kept(`lyrics:${id}`, 24 * HOUR, async () => {
     const client = await yt();
     const shelf = await client.music.getLyrics(id).catch(() => null);
     const body = text(shelf?.description);
