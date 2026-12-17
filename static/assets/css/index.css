@@ -17,6 +17,41 @@
   font-family: "Roboto", serif;
   text-align: center;
   cursor: pointer;
+  user-select: none;
+}
+
+/* Only the quote's own box scales, so the pop never pushes past the viewport. */
+#sub .sub-text {
+  display: inline-block;
+  max-width: 84%;
+  transform-origin: center;
+}
+
+#sub .sub-text.pop {
+  animation: sub-pop 0.38s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes sub-pop {
+  0% {
+    transform: scale(1);
+  }
+  25% {
+    transform: scale(0.82);
+    opacity: 0.6;
+  }
+  60% {
+    transform: scale(1.18);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #sub .sub-text.pop {
+    animation: none;
+  }
 }
 
 .form__input {
