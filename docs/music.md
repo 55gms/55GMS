@@ -18,6 +18,7 @@ The player keeps existing browser playlists. For a saved TIDAL track it searches
 | `services/music/streams.js` | Resolves a track's audio with yt-dlp, seals the URL into a token, keeps yt-dlp updated         |
 | `services/music/access.js`  | Accounts, audio tickets, cover art keys and per-account limits (see "Access")                  |
 | `services/music/catalog.js` | The catalogue check: real titles, albums, years and covers from Deezer, then MusicBrainz       |
+| `services/music/covers.js`  | Covers by album, track or artist id: found once, saved in three sizes, served publicly         |
 | `services/music/cache.js`   | The per-worker TTL cache both use                                                              |
 | `services/music/store.js`   | The disk cache: played songs, covers and data kept on this server (see "Keeping played music") |
 | `scripts/setup-yt-dlp.js`   | Installs (or updates) the standalone yt-dlp build at `bin/yt-dlp`                              |
@@ -44,8 +45,9 @@ Every id is YouTube's: tracks are 11-character video ids, albums `MPREb_…`, ar
 | `GET alternate/:id[?quality=saver]`                               | `{id, track, source}`: another upload of the same song (duration within 8 s), or 404    |
 | `GET stream/:ticket`                                              | the audio, from disk or relayed, with Range support                                     |
 | `GET artwork/<base64url cover URL>?k=<key>`                       | an image from `googleusercontent.com`, `ytimg.com` or `ggpht.com` only                  |
+| `GET cover/<album\|track\|artist>/<id>/<300\|544\|1000>.jpg`      | the cover, public (no account), see "Covers"                                            |
 
-A track is `{id, title, artist, artistId, artists: [{id, name}], album, albumId, duration, cover, art, explicit, stream}`. `cover` is 300 px and `art` 544 px, both `/api/music/artwork/<base64url of the image URL>` URLs without a key: they are stable, so saved playlists keep them, and the player adds `?k=` when it shows them. It also rewrites the older `artwork?url=` form that saved playlists and kept data still hold. Albums are `{id, title, artist, artistId, year, type: "album"|"single", cover, art}` and artists `{id, name, cover}`.
+A track is `{id, title, artist, artistId, artists: [{id, name}], album, albumId, duration, cover, art, explicit, videoType, stream}`, plus `year` and `isrc` from `tracks/:id` when the catalogue knows the song. `cover` is 300 px and `art` 544 px, both `/api/music/cover/…` URLs (see "Covers"): a song's is its album's, a track with no album has its own. The old player still adds `?k=` to them, which they ignore. Older saved playlists hold `/api/music/artwork/<base64url>` URLs, which still answer. Albums are `{id, title, artist, artistId, year, type: "album"|"single", cover, art}` and artists `{id, name, cover}`.
 
 Errors use `{error}`. No session (or a deleted account) returns 401 `{error: "sign_in"}`, and a limit 429 with `Retry-After`. A bad id or query returns 400. An unavailable video returns 403, a missing result returns 404, and an upstream failure returns 502. A YouTube bot check that the server cannot resolve returns 503, and so does a `source` or `alternate` call when this worker's yt-dlp queue is full or has kept it waiting 15 seconds. Lyrics answer `{lyrics: null}` only when YouTube Music says a song has none; a failed lookup is a 502 and is not cached.
 
@@ -57,6 +59,14 @@ YouTube Music finds a song's audio, but its titles, albums and thumbnails are of
 - **Catalogue check** (`services/music/catalog.js`). `tracks/:id` looks the song up on Deezer's public API (`artist:"…" track:"…"`) and takes the entry with the same ISRC, else the same title, a shared artist and a duration within 3 s, else asks MusicBrainz. From the match come the title, album, year, explicit flag and ISRC. The YouTube id and artist links stay. Search, charts and lists are not checked one by one.
 
 Requests to Deezer (at most 40 per 5 s per worker), MusicBrainz and the Cover Art Archive (1 per second) send `User-Agent: 55GMS-music/1.0 (+https://55gms.com)` and nothing about the account. Answers are kept in memory and on disk as unplayed data: Deezer searches for a day, matches and album covers for 30 days.
+
+## Covers
+
+`GET cover/<kind>/<id>/<size>.jpg` serves a cover by id: `album` (`MPREb_…`), `track` (a video id, for a song with no album) or `artist` (`UC…`), at 300, 544 or 1000 px. It needs no account and has no query string, so it is `public, max-age=31536000, immutable` and Bunny keeps one copy for everyone; the session hook leaves it alone so no renewed cookie makes it private. It still refuses `Sec-Fetch-Site: cross-site` (403).
+
+The first request for a cover finds its image: the one seen while normalising that item (`cover-src:<kind>:<id>`, kept on disk), else the catalogue's (Deezer or the Cover Art Archive), else a fresh YouTube Music lookup. It downloads it once (Google, YouTube, Deezer and the Cover Art Archive only), writes all three sizes as JPEG with `sharp` into the cache's `art/` (`cover-<kind>-<id>-<size>.jpg`, kept like played items), and serves the rest from disk. Concurrent requests for one cover share one lookup. An id that nothing knows gets 404 (`public, max-age=3600`) and a marker (`cover-none:…`) that answers the next requests for a day without a lookup; a lookup that failed upstream gets 502 and is retried after 5 minutes. Covers not on disk count against 60 lookups per minute per address per worker (429). Set `MUSIC_LOG_COVERS=1` to print each lookup.
+
+Kept data written before covers by id (`track:`, `album:`, `artist:` keys) is no longer read: those keys are now `v2:…`.
 
 ## Playing a track
 

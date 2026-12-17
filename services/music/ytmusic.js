@@ -5,6 +5,7 @@ import { Innertube, Log } from "youtubei.js";
 import { TtlCache } from "./cache.js";
 import * as store from "./store.js";
 import { matchTrack } from "./catalog.js";
+import { coverPaths, rememberSource, validCover } from "./covers.js";
 
 Log.setLevel(Log.Level.NONE);
 
@@ -106,20 +107,26 @@ function thumbnailList(item) {
   return [];
 }
 
-// Google image hosts take the size in the URL, so one source gives both a
-// card cover and a large player image.
-function artwork(item, size) {
+// The largest image a YouTube item offers. Google image hosts take the size in
+// the URL, so it is asked for at 1200 px.
+function bestImage(item) {
   const list = thumbnailList(item);
   if (!list.length) return "";
   const best = list.reduce((a, b) => ((b.width || 0) > (a.width || 0) ? b : a));
   let url = best.url || "";
+  if (url.startsWith("//")) url = `https:${url}`;
   if (/googleusercontent\.com|ggpht\.com/.test(url)) {
-    url = url.replace(/=w\d+-h\d+[^/?#]*$/, `=w${size}-h${size}-l90-rj`);
+    url = url.replace(/=(w\d+-h\d+|s\d+)[^/?#]*$/, "=w1200-h1200-l90-rj");
   }
-  // The cover is in the path, not the query: Bunny caches by path alone.
-  return url
-    ? `/api/music/artwork/${Buffer.from(url).toString("base64url")}`
-    : "";
+  return url;
+}
+
+// A cover by id (services/music/covers.js), noting where its image is.
+function coverFor(kind, id, item) {
+  if (!validCover(kind, id)) return { cover: "", art: "" };
+  rememberSource(kind, id, bestImage(item));
+  const { cover, art } = coverPaths(kind, id);
+  return { cover, art };
 }
 
 function artistList(item) {
@@ -147,6 +154,11 @@ export function normaliseTrack(item, extra = {}) {
     artists = [{ id: extra.artistId || null, name: extra.artist }];
   }
   const album = item?.album;
+  const albumId = album?.id || extra.albumId || null;
+  // A song's cover is its album's; a track with no album has its own.
+  const { cover, art } = validCover("album", albumId)
+    ? coverFor("album", albumId, item)
+    : coverFor("track", id, item);
   return {
     id,
     title: text(item.title ?? item.name),
@@ -154,10 +166,10 @@ export function normaliseTrack(item, extra = {}) {
     artistId: artists[0]?.id || extra.artistId || null,
     artists,
     album: text(album?.name ?? album) || extra.album || "",
-    albumId: album?.id || extra.albumId || null,
+    albumId,
     duration: seconds(item.duration),
-    cover: artwork(item, 300) || extra.cover || "",
-    art: artwork(item, 544) || extra.art || "",
+    cover,
+    art,
     explicit: (item.badges || []).some((b) =>
       /explicit/i.test(b?.icon_type || b?.label || ""),
     ),
@@ -187,8 +199,7 @@ function normaliseAlbum(item) {
     artistId: artists[0]?.id || null,
     year: item.year || subtitle.match(/\b(19|20)\d{2}\b/)?.[0] || "",
     type: /single|ep\b/i.test(subtitle) ? "single" : "album",
-    cover: artwork(item, 300),
-    art: artwork(item, 544),
+    ...coverFor("album", item.id, item),
   };
 }
 
@@ -197,7 +208,7 @@ function normaliseArtist(item) {
   return {
     id: item.id,
     name: text(item.name ?? item.title),
-    cover: artwork(item, 300),
+    cover: coverFor("artist", item.id, item).cover,
   };
 }
 
@@ -335,7 +346,7 @@ export function search(query, type = "songs") {
 }
 
 export function track(id) {
-  return kept(`track:${id}`, 6 * HOUR, async () => {
+  return kept(`v2:track:${id}`, 6 * HOUR, async () => {
     const client = await yt();
     // The up-next queue's first entry is the track itself, with album and
     // artist links that the player response lacks.
@@ -366,6 +377,10 @@ async function withCatalogue(t) {
     duration: t.duration,
   }).catch(() => null);
   if (!match) return t;
+  // A song with no album gets the catalogue's album cover.
+  if (match.coverUrl && !validCover("album", t.albumId)) {
+    rememberSource("track", t.id, match.coverUrl, { prefer: true });
+  }
   return {
     ...t,
     title: match.title || t.title,
@@ -377,7 +392,7 @@ async function withCatalogue(t) {
 }
 
 export function album(id) {
-  return kept(`album:${id}`, 6 * HOUR, async () => {
+  return kept(`v2:album:${id}`, 6 * HOUR, async () => {
     const client = await yt();
     const page = await client.music.getAlbum(id);
     const header = page.header ?? {};
@@ -394,16 +409,13 @@ export function album(id) {
         null,
       year: text(header.subtitle).match(/\b(19|20)\d{2}\b/)?.[0] || "",
       description: text(header.description?.description ?? header.description),
-      cover: artwork(header, 300),
-      art: artwork(header, 544),
+      ...coverFor("album", id, header),
     };
     const extra = {
       album: info.title,
       albumId: id,
       artist: info.artist,
       artistId: info.artistId,
-      cover: info.cover,
-      art: info.art,
     };
     const tracks = compact(
       (page.contents ?? []).map((t) => normaliseTrack(t, extra)),
@@ -413,7 +425,7 @@ export function album(id) {
 }
 
 export function artist(id) {
-  return kept(`artist:${id}`, 6 * HOUR, async () => {
+  return kept(`v2:artist:${id}`, 6 * HOUR, async () => {
     const client = await yt();
     const page = await client.music.getArtist(id);
     const header = page.header ?? {};
@@ -430,7 +442,7 @@ export function artist(id) {
         id,
         name: text(header.title),
         description: text(header.description),
-        cover: artwork(header, 544),
+        cover: coverFor("artist", id, header).art,
       },
       popular: await preferSongs(
         compact((songs?.contents ?? []).map((t) => normaliseTrack(t))),
@@ -474,7 +486,7 @@ export function chart(region = "us") {
 }
 
 export function lyrics(id) {
-  return kept(`lyrics:${id}`, 24 * HOUR, async () => {
+  return kept(`v2:lyrics:${id}`, 24 * HOUR, async () => {
     const client = await yt();
     // Only "this song has no lyrics" is an answer; a failed lookup throws, so
     // it is not cached in memory, at Bunny or on disk.
@@ -499,6 +511,21 @@ function noLyrics(error, id) {
     error?.message === "Could not find target tab." ||
     (error?.info === id && typeof error?.message === "string")
   );
+}
+
+// Where a cover's image is on YouTube Music, looked up fresh: the album's or
+// artist's header, or the track's own thumbnail.
+export async function coverSource(kind, id) {
+  const client = await yt();
+  if (kind === "album") {
+    return bestImage((await client.music.getAlbum(id)).header) || null;
+  }
+  if (kind === "artist") {
+    return bestImage((await client.music.getArtist(id)).header) || null;
+  }
+  const next = await client.music.getUpNext(id, false);
+  const first = next?.contents?.find((c) => c.video_id === id);
+  return bestImage(first) || `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
 }
 
 // Another upload of the same song, for a track whose own audio is refused
