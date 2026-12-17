@@ -60,7 +60,7 @@ async function cached(key, ttl, load) {
 const onDisk = new Set();
 const writing = new Set();
 
-async function kept(key, ttl, load) {
+export async function kept(key, ttl, load) {
   store.play("meta", key);
   const value = await cached(key, ttl, async () => {
     const disk = await store.readJson(key);
@@ -430,11 +430,27 @@ export function track(id) {
 // catalogue (services/music/catalog.js). YouTube's id and artist links stay.
 async function withCatalogue(t) {
   if (!t) return t;
-  const match = await matchTrack({
+  let match = await matchTrack({
     title: t.title,
     artist: t.artists.map((a) => a.name),
     duration: t.duration,
   }).catch(() => null);
+  // An upload titled "<artist> - <title>" on someone else's channel.
+  const split = /^(.+?)\s+-\s+(.+)$/.exec(t.title);
+  if (!match && split) {
+    match = await matchTrack({
+      title: split[2],
+      artist: split[1],
+      duration: t.duration,
+    }).catch(() => null);
+    if (match) {
+      t = {
+        ...t,
+        artist: match.artists.join(", "),
+        artists: match.artists.map((name) => ({ id: null, name })),
+      };
+    }
+  }
   if (!match) return t;
   // A song with no album gets the catalogue's album cover.
   if (match.coverUrl && !validCover("album", t.albumId)) {
