@@ -1,6 +1,6 @@
 # Music
 
-The music player's API is at `/api/music/*` (`routes/music.js`), on YouTube Music. It needs no keys or env. The browser only talks to this server: metadata comes as flat JSON, and audio and cover art are relayed.
+The music player's API is at `/api/music/*` (`routes/music.js`), on YouTube Music. It needs a signed-in 55GMS account (see "Access") and so `ADMIN_TOKEN_SECRET`; without it every player route answers 503. The browser only talks to this server: metadata comes as flat JSON, and audio and cover art are relayed under short-lived URLs tied to the account.
 
 The old TIDAL "hifi" community instances that `misc/musicplayer` used are gone (all down as of 2026-12). The path-style pass-through proxy (`/api/music/url=<url>`, `/api/music/<host>/<path>`) still serves the movie pages' TMDB calls; the named routes below win over it.
 
@@ -16,6 +16,7 @@ The player keeps existing browser playlists. For a saved TIDAL track it searches
 | --------------------------- | ------------------------------------------------------------------------------------------------ |
 | `services/music/ytmusic.js` | Search, tracks, albums, artists, up-next, charts and lyrics through `youtubei.js`, normalised    |
 | `services/music/streams.js` | Resolves a track's audio with yt-dlp, seals the URL into a token, keeps yt-dlp updated           |
+| `services/music/access.js`  | Accounts, audio tickets, cover art keys and per-account limits (see "Access")                    |
 | `services/music/cache.js`   | The per-worker TTL cache both use                                                                |
 | `services/music/store.js`   | The disk cache: popular songs, covers and data kept on this server (see "Keeping popular music") |
 | `scripts/setup-yt-dlp.js`   | Installs (or updates) the standalone yt-dlp build at `bin/yt-dlp`                                |
@@ -28,48 +29,57 @@ yt-dlp is looked up at `YTDLP_PATH`, else `bin/yt-dlp`, else `yt-dlp` on `PATH`.
 
 Every id is YouTube's: tracks are 11-character video ids, albums `MPREb_…`, artists `UC…`.
 
-| Route                                       | Answer                                                                               |
-| ------------------------------------------- | ------------------------------------------------------------------------------------ |
-| `GET search?q=&type=songs\|albums\|artists` | `{tracks}`, `{albums}` or `{artists}`                                                |
-| `GET chart?region=us\|global`               | `{tracks}` from YouTube Music's "Top 100 Songs" playlist (US by default)             |
-| `GET tracks/:id`                            | a track                                                                              |
-| `GET albums/:id`                            | `{album, tracks}`                                                                    |
-| `GET artists/:id`                           | `{artist, popular, albums, similar}`; `/popular` and `/albums` give one part         |
-| `GET recommendations?seed=<track id>`       | `{tracks}`: YouTube Music's up-next radio for the seed                               |
-| `GET lyrics?id=<track id>`                  | `{lyrics, source}` (plain text) or `{lyrics: null}`                                  |
-| `GET source/:id[?quality=saver][&fresh=1]`  | `{protocol: "progressive", url: "/api/music/media/<token>", mime, duration}`         |
-| `GET alternate/:id[?quality=saver]`         | `{id, track, source}`: another upload of the same song (duration within 8 s), or 404 |
-| `GET media/:token`                          | the audio, with Range support                                                        |
-| `GET audio/:id/:quality`                    | a kept song from disk, with Range support; 404 once the cache drops it               |
-| `GET artwork?url=`                          | an image from `googleusercontent.com`, `ytimg.com` or `ggpht.com` only               |
+| Route                                       | Answer                                                                                  |
+| ------------------------------------------- | --------------------------------------------------------------------------------------- |
+| `GET search?q=&type=songs\|albums\|artists` | `{tracks}`, `{albums}` or `{artists}`                                                   |
+| `GET chart?region=us\|global`               | `{tracks}` from YouTube Music's "Top 100 Songs" playlist (US by default)                |
+| `GET tracks/:id`                            | a track                                                                                 |
+| `GET albums/:id`                            | `{album, tracks}`                                                                       |
+| `GET artists/:id`                           | `{artist, popular, albums, similar}`; `/popular` and `/albums` give one part            |
+| `GET recommendations?seed=<track id>`       | `{tracks}`: YouTube Music's up-next radio for the seed                                  |
+| `GET lyrics?id=<track id>`                  | `{lyrics, source}` (plain text) or `{lyrics: null}`                                     |
+| `GET key`                                   | `{key, expires}`: the cover art key for this account (1 hour)                           |
+| `GET source/:id[?quality=saver][&fresh=1]`  | `{protocol: "progressive", url: "/api/music/stream/<ticket>", mime, duration, expires}` |
+| `GET alternate/:id[?quality=saver]`         | `{id, track, source}`: another upload of the same song (duration within 8 s), or 404    |
+| `GET stream/:ticket`                        | the audio, from disk or relayed, with Range support                                     |
+| `GET artwork?url=&k=<key>`                  | an image from `googleusercontent.com`, `ytimg.com` or `ggpht.com` only                  |
 
-A track is `{id, title, artist, artistId, artists: [{id, name}], album, albumId, duration, cover, art, explicit, stream}`. `cover` is 300 px and `art` 544 px, both already `/api/music/artwork` URLs. Albums are `{id, title, artist, artistId, year, type: "album"|"single", cover, art}` and artists `{id, name, cover}`.
+A track is `{id, title, artist, artistId, artists: [{id, name}], album, albumId, duration, cover, art, explicit, stream}`. `cover` is 300 px and `art` 544 px, both `/api/music/artwork?url=` URLs without a key: they are stable, so saved playlists keep them, and the player adds `&k=` when it shows them. Albums are `{id, title, artist, artistId, year, type: "album"|"single", cover, art}` and artists `{id, name, cover}`.
 
-Errors use `{error}`. A bad id or query returns 400. An unavailable video returns 403, a missing result returns 404, and an upstream failure returns 502. A YouTube bot check that the server cannot resolve returns 503.
+Errors use `{error}`. No session (or a deleted account) returns 401 `{error: "sign_in"}`, and a limit 429 with `Retry-After`. A bad id or query returns 400. An unavailable video returns 403, a missing result returns 404, and an upstream failure returns 502. A YouTube bot check that the server cannot resolve returns 503.
 
 ## Playing a track
 
 1. `GET source/:id`, then point an `<audio>` at its `url`.
 2. If `source` answers 403, ask `alternate/:id` and play its `source`.
-3. If the media URL answers 403, 404 (YouTube refused the URL, or a kept song was dropped) or 410 (the token outlived it), ask `source/:id?fresh=1` and resume at the same time.
+3. If the stream fails after its `expires`, ask `source/:id` again for a new ticket and resume at the same time.
+4. Otherwise, if it answers 403 or 404 (YouTube refused the URL, or a kept song was dropped), ask `source/:id?fresh=1` and resume.
 
 `quality=saver` picks the small streams (format 139 AAC ~48 kbps, or Opus 249/250). Opus comes as `audio/webm`.
 
-## Tokens
+## Access
 
-The media token is the googlevideo URL, its MIME type, length and expiry, deflated and sealed with AES-256-GCM under a key derived from `MUSIC_SECRET`, else `ADMIN_TOKEN_SECRET`, else a fixed string. Every pm2 worker derives the same key, so any of them can relay any token without resolving again. Even so, `media/` only fetches `https://*.googlevideo.com`, so a token sealed with a guessed key cannot point the relay anywhere else.
+Music is for 55GMS accounts only, and its audio and covers are served under URLs that expire, belong to one account and are counted against it (`services/music/access.js`).
+
+- **JSON routes** (`key`, `search`, `chart`, `tracks`, `albums`, `artists`, `recommendations`, `lyrics`, `source`, `alternate`) need the session: the cookie, or the `X-GMS-Session` header the player sends from `localStorage["gms-session"]` (Bunny strips cookies). The account must still exist (checked at most every 5 minutes per worker).
+- **Audio** is `stream/<ticket>`. `source` seals a ticket per account and per call with AES-256-GCM under a key derived from `MUSIC_SECRET`, else `ADMIN_TOKEN_SECRET`: the account, the song, its quality, the googlevideo URL (never shown to the browser) and an expiry 20 minutes out (sooner if the URL dies first). The ticket is checked when each request starts, so a song that is already loading finishes; a seek after expiry gets 410 and the player renews the ticket and resumes. Even a ticket sealed with a leaked key only reaches `https://*.googlevideo.com`.
+- **Cover art** takes `k=`, a scoped token (`music-art`) for the account that lasts an hour. The player fetches one from `key` on load, renews it when 20 minutes are left, and retries an image that failed with an old key. The session cookie is accepted too.
+- **Hotlinking**: `stream` and `artwork` refuse requests the browser marks `Sec-Fetch-Site: cross-site`.
+- **Limits**, per account and per pm2 worker: 300 JSON requests per 5 minutes; 60 `source`/`alternate` per 10 minutes and 800 per day; 400 stream requests per 10 minutes and 3 open at once; 1,500 covers per 10 minutes; 30 keys per 10 minutes. A limit hit by anything but the JSON routes is logged with the account (`music limit hit`).
+
+The old unsigned `media/<token>` and `audio/<id>/<quality>` URLs answer 410.
 
 A request with no Range header is sent upstream as `bytes=0-` and answered 200: googlevideo throttles un-ranged requests to playback speed (a 5 MB song took 3 minutes) but not open ranges.
 
 ## Caching
 
-Metadata is the same for everyone, so these routes replace the `/api` no-store headers with `public, max-age` (30 min for search, 1 h for chart and recommendations, 6 h for tracks, albums and artists, 24 h for lyrics, 1 year for artwork). `source` and `alternate` are `private, no-store`; media is `private, max-age=3600`. Each worker also keeps its own in-memory cache (`TtlCache`).
+Everything needs an account, so nothing may sit in a shared cache: responses keep `CDN-Cache-Control: no-store` and the browser alone may cache metadata (`private, max-age`: 30 min for search, 1 h for chart and recommendations, 6 h for tracks, albums and artists, 24 h for lyrics, 1 h for artwork, whose URL changes with the key anyway). `key`, `source`, `alternate` and `stream` are `private, no-store`. Each worker also keeps its own in-memory cache (`TtlCache`), shared by all accounts.
 
 ## Keeping popular music
 
 Anything asked for 3 times within 24 hours is kept on the server's disk (`services/music/store.js`), shared by every pm2 worker:
 
-- **Songs**: the 3rd `source` call for a track starts a background download of the whole file. From then on `source` answers `/api/music/audio/<id>/<quality>`, served from disk without yt-dlp or YouTube (`public, max-age` 30 days).
+- **Songs**: the 3rd `source` call for a track starts a background download of the whole file. From then on its tickets are served from disk without yt-dlp or YouTube.
 - **Covers**: the 3rd request for an `artwork` URL saves the image; it is served from disk after that.
 - **Data**: tracks, albums, artists and lyrics are written to disk on their 3rd request and read from there first, so they survive restarts and YouTube outages. Kept data older than a week is refreshed in the background.
 
@@ -88,7 +98,7 @@ Hits are lines appended to `hits/<sha1 of key>`; a download holds `<file>.part` 
 
 Each worker starts with anonymous yt-dlp lookups. If YouTube asks it to sign in to confirm it is human, the worker logs `music: YouTube bot check`. With `YTDLP_COOKIES` configured, it retries the lookup once with cookies. A successful retry starts a 30-minute window in which that worker uses cookies first. After the window expires, it tries anonymous lookups again.
 
-A signed-in lookup does not hand out a relayable URL. yt-dlp then uses YouTube's TV client, which needs a JavaScript runtime to solve YouTube's challenges (yt-dlp is given this Node), and its googlevideo URLs answer 403 to any client but yt-dlp itself, even with the same headers and IP. So in that mode yt-dlp downloads the whole song (about 9 s on production) into a working directory under the cache's `tmp/`, and it is kept on disk like a popular song: `source` answers `/api/music/audio/<id>/<quality>`.
+A signed-in lookup does not hand out a relayable URL. yt-dlp then uses YouTube's TV client, which needs a JavaScript runtime to solve YouTube's challenges (yt-dlp is given this Node), and its googlevideo URLs answer 403 to any client but yt-dlp itself, even with the same headers and IP. So in that mode yt-dlp downloads the whole song (about 9 s on production) into a working directory under the cache's `tmp/`, and it is kept on disk like a popular song.
 
 Set `YTDLP_COOKIES` to the absolute path of a Netscape-format YouTube cookie export outside the checkout, readable only by the service account. Each lookup uses a private temporary copy because yt-dlp writes back to its cookie file. The server reads the export again for each signed-in lookup, so replacing the file takes effect on the next one.
 
