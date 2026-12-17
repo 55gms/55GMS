@@ -97,6 +97,14 @@ export default async function musicLibraryRoutes(router) {
   );
   r("delete", "/artists/:id", (uuid, p) => library.unfollowArtist(uuid, p.id));
 
+  r("post", "/import/playlist", (uuid, p, body) =>
+    library.importPlaylist(uuid, body),
+  );
+  r("post", "/import/recent", (uuid, p, body) =>
+    library.importRecent(uuid, body),
+  );
+  r("get", "/mixes", (uuid) => library.mixes(uuid));
+
   r("post", "/history", (uuid, p, body) => library.addHistory(uuid, body));
   r("get", "/history", (uuid, p, body, q) => library.history(uuid, q.limit));
 }
