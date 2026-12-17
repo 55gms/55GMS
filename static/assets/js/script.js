@@ -20,7 +20,8 @@ function script(text) {
   const nativeFetch = window.fetch;
   if (typeof nativeFetch !== "function") return;
   // The same for every visitor, so caching them is fine.
-  const shared = /^\/api\/(autocomplete|music\/(search|chart|tracks|albums|artists|recommendations|lyrics|artwork))(\/|$)/;
+  const shared =
+    /^\/api\/(autocomplete|music\/(search|chart|tracks|albums|artists|recommendations|lyrics|artwork))(\/|$)/;
   const nonce = crypto.getRandomValues(new Uint32Array(2)).join("-");
   let count = 0;
 
@@ -39,10 +40,7 @@ function script(text) {
           (method === "GET" || method === "HEAD") &&
           !shared.test(url.pathname)
         ) {
-          url.searchParams.set(
-            "_",
-            nonce + "-" + count++,
-          );
+          url.searchParams.set("_", nonce + "-" + count++);
           // Absolute: a page with a <base> elsewhere (the game pages under
           // /misc/) would resolve a bare path against that instead.
           input = url.href;

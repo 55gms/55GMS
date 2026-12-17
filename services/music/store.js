@@ -11,7 +11,6 @@ import crypto from "node:crypto";
 import fs from "node:fs";
 import fsp from "node:fs/promises";
 import path from "node:path";
-import { Readable } from "node:stream";
 import { pipeline } from "node:stream/promises";
 import { fileURLToPath } from "node:url";
 
@@ -25,6 +24,9 @@ export const CACHE_DIR =
 const HITS_TO_KEEP = Number(process.env.MUSIC_CACHE_HITS) || 3;
 const HIT_WINDOW =
   (Number(process.env.MUSIC_CACHE_WINDOW_HOURS) || 24) * 60 * 60 * 1000;
+export const MAX_AUDIO_BYTES = 64 * 1024 * 1024;
+const MAX_DOWNLOADS = 2;
+let downloading = 0;
 const MAX_BYTES = (Number(process.env.MUSIC_CACHE_MAX_GB) || 50) * 1e9;
 // Kept data is refreshed in the background once it is this old.
 export const META_REFRESH_AFTER = 7 * 24 * 60 * 60 * 1000;
@@ -134,7 +136,7 @@ export async function findFile(dir, name) {
       .catch(() => null),
   ]);
   if (!stat || !info) return null;
-  return { path: p, size: stat.size, ...info };
+  return { ...info, path: p, size: stat.size };
 }
 
 export async function writeFile(dir, name, data, info) {
@@ -158,7 +160,7 @@ export async function adopt(dir, name, source, info) {
   await ensureDirs();
   const p = file(dir, name);
   const { size } = await fsp.stat(source);
-  if (!size) throw new Error("empty file");
+  if (!size || size > MAX_AUDIO_BYTES) throw new Error("invalid audio size");
   await writeAtomic(`${p}.json`, JSON.stringify({ ...info, size }));
   await fsp.rename(source, p);
 }
@@ -166,6 +168,17 @@ export async function adopt(dir, name, source, info) {
 // Downloads `url` to dir/name unless another worker already is. The response
 // must be whole: a short read leaves nothing behind.
 export async function download(dir, name, url, headers, info) {
+  // Skip background work when busy. A later play can try again.
+  if (downloading >= MAX_DOWNLOADS) return false;
+  downloading++;
+  try {
+    return await downloadFile(dir, name, url, headers, info);
+  } finally {
+    downloading--;
+  }
+}
+
+async function downloadFile(dir, name, url, headers, info) {
   await ensureDirs();
   const p = file(dir, name);
   if (await exists(p)) return false;
@@ -193,7 +206,22 @@ export async function download(dir, name, url, headers, info) {
       response.headers.get("content-range")?.split("/")[1] ??
         response.headers.get("content-length"),
     );
-    await pipeline(Readable.fromWeb(response.body), handle.createWriteStream());
+    if (expected > MAX_AUDIO_BYTES) {
+      await response.body?.cancel();
+      throw new Error("audio too large");
+    }
+    await pipeline(
+      response.body,
+      async function* limitBytes(source) {
+        let bytes = 0;
+        for await (const chunk of source) {
+          bytes += chunk.length;
+          if (bytes > MAX_AUDIO_BYTES) throw new Error("audio too large");
+          yield chunk;
+        }
+      },
+      handle.createWriteStream(),
+    );
     const { size } = await fsp.stat(part);
     if (!size || (expected && size !== expected)) {
       throw new Error(`short download ${size}/${expected}`);

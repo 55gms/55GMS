@@ -16,7 +16,11 @@ const ASSETS = {
 };
 
 if (fs.existsSync(BUNDLED_YTDLP)) {
-  const result = spawnSync(BUNDLED_YTDLP, ["-U"], { stdio: "inherit" });
+  const result = spawnSync(BUNDLED_YTDLP, ["-U"], {
+    stdio: "inherit",
+    timeout: 120_000,
+    killSignal: "SIGKILL",
+  });
   process.exit(result.status ?? 1);
 }
 
@@ -29,7 +33,7 @@ if (!asset) {
 }
 
 const url = `https://github.com/yt-dlp/yt-dlp/releases/latest/download/${asset}`;
-const response = await fetch(url);
+const response = await fetch(url, { signal: AbortSignal.timeout(120_000) });
 if (!response.ok) {
   console.error(`Download failed: ${response.status} ${url}`);
   process.exit(1);
@@ -41,7 +45,11 @@ fs.writeFileSync(temp, Buffer.from(await response.arrayBuffer()), {
 });
 fs.renameSync(temp, BUNDLED_YTDLP);
 
-const version = spawnSync(BUNDLED_YTDLP, ["--version"], { encoding: "utf8" });
+const version = spawnSync(BUNDLED_YTDLP, ["--version"], {
+  encoding: "utf8",
+  timeout: 15_000,
+  killSignal: "SIGKILL",
+});
 if (version.status !== 0) {
   console.error("yt-dlp was downloaded but does not run");
   process.exit(1);
