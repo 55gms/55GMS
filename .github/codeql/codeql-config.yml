@@ -1,0 +1,8 @@
+name: 55GMS CodeQL config
+
+query-filters:
+  # Routes are limited by utils/rateLimit.js and the music API's per-account
+  # limits (services/music/access.js), which CodeQL does not recognise, so
+  # this query flags every limited route.
+  - exclude:
+      id: js/missing-rate-limiting

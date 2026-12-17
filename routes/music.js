@@ -492,6 +492,17 @@ const YEAR = 365 * 24 * 60 * 60;
 
 const ARTWORK_HOST = /(^|\.)(googleusercontent\.com|ytimg\.com|ggpht\.com)$/;
 
+// Covers come only from Google's image hosts, over https on the default port.
+function isAllowedArtworkUrl(url) {
+  return (
+    url.protocol === "https:" &&
+    url.port === "" &&
+    url.username === "" &&
+    url.password === "" &&
+    ARTWORK_HOST.test(url.hostname)
+  );
+}
+
 // Cover art, for a signed-in account: ?k= from /key, or the session itself.
 // Every image asked for is kept on disk and served from there after that
 // (services/music/store.js decides how long).
@@ -535,7 +546,7 @@ async function relayArtwork(req, res) {
   } catch {
     return res.status(400).send({ error: "bad url" });
   }
-  if (url.protocol !== "https:" || !ARTWORK_HOST.test(url.hostname)) {
+  if (!isAllowedArtworkUrl(url)) {
     return res.status(403).send({ error: "host not allowed" });
   }
   // Kept and counted by host and path, so a varied query string cannot make
