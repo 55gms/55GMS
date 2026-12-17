@@ -88,6 +88,8 @@ Hits are lines appended to `hits/<sha1 of key>`; a download holds `<file>.part` 
 
 Each worker starts with anonymous yt-dlp lookups. If YouTube asks it to sign in to confirm it is human, the worker logs `music: YouTube bot check`. With `YTDLP_COOKIES` configured, it retries the lookup once with cookies. A successful retry starts a 30-minute window in which that worker uses cookies first. After the window expires, it tries anonymous lookups again.
 
+A signed-in lookup does not hand out a relayable URL. yt-dlp then uses YouTube's TV client, which needs a JavaScript runtime to solve YouTube's challenges (yt-dlp is given this Node), and its googlevideo URLs answer 403 to any client but yt-dlp itself, even with the same headers and IP. So in that mode yt-dlp downloads the whole song (about 9 s on production) into a working directory under the cache's `tmp/`, and it is kept on disk like a popular song: `source` answers `/api/music/audio/<id>/<quality>`.
+
 Set `YTDLP_COOKIES` to the absolute path of a Netscape-format YouTube cookie export outside the checkout, readable only by the service account. Each lookup uses a private temporary copy because yt-dlp writes back to its cookie file. The server reads the export again for each signed-in lookup, so replacing the file takes effect on the next one.
 
 If the file becomes unreadable or YouTube challenges the signed-in request during the window, the worker switches back to anonymous access and retries once. If the bot check persists or the initial cookie fallback fails, the player receives 503. Unavailable tracks still return 403 for the alternate-upload flow. Songs already on disk play without a lookup.
