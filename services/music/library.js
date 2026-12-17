@@ -290,11 +290,28 @@ export async function addTracks(uuid, id, tracks) {
   });
 }
 
-export async function removeTrack(uuid, id, position) {
+// The song a client means at a position, when it says: another edit (a
+// second tab, a quick second click) may have moved it since the client last
+// read the playlist. 409 then, so the client reloads instead of touching the
+// wrong song.
+async function expectTrack(playlistId, at, track, transaction) {
+  if (track == null || track === "") return;
+  const [rows] = await run(
+    `SELECT track_id FROM music_playlist_tracks
+     WHERE playlist_id = :id AND position = :at`,
+    { id: playlistId, at },
+    transaction,
+  );
+  if (!rows.length) throw fail(404, "not_found");
+  if (rows[0].track_id !== String(track)) throw fail(409, "playlist_changed");
+}
+
+export async function removeTrack(uuid, id, position, track) {
   const at = Number(position);
   if (!Number.isInteger(at) || at < 0) throw fail(400, "bad_position");
   return sequelize.transaction(async (transaction) => {
     const playlist = await ownPlaylist(uuid, id, transaction, true);
+    await expectTrack(playlist.id, at, track, transaction);
     const [, meta] = await run(
       `DELETE FROM music_playlist_tracks WHERE playlist_id = :id AND position = :at`,
       { id: playlist.id, at },
@@ -320,7 +337,7 @@ export async function removeTrack(uuid, id, position) {
   });
 }
 
-export async function moveTrack(uuid, id, from, to) {
+export async function moveTrack(uuid, id, from, to, track) {
   const a = Number(from);
   const b = Number(to);
   if (![a, b].every((n) => Number.isInteger(n) && n >= 0)) {
@@ -330,6 +347,7 @@ export async function moveTrack(uuid, id, from, to) {
     const playlist = await ownPlaylist(uuid, id, transaction, true);
     const count = Number(playlist.count);
     if (a >= count || b >= count) throw fail(400, "bad_position");
+    await expectTrack(playlist.id, a, track, transaction);
     if (a === b) return { ok: true };
     // The moved row parks at -1, the rows between shift by one (through
     // negatives, so no two rows share a position), then it lands at `to`.
@@ -606,7 +624,17 @@ async function mapLimited(list, n, fn) {
 
 // One old playlist into the account, once: running it again with the same
 // sourceId returns the playlist already imported.
-export async function importPlaylist(uuid, { sourceId, name, tracks }) {
+// Accounts whose import is matching songs right now (this worker): one at a
+// time, so a client that gave up and retried does not search twice.
+const importing = new Set();
+
+// `charge` is called before a new matching pass (not for one already
+// imported) and throws when the account has used its import budget.
+export async function importPlaylist(
+  uuid,
+  { sourceId, name, tracks },
+  { charge } = {},
+) {
   const source = String(sourceId ?? "").slice(0, 255);
   if (!source) throw fail(400, "bad_source");
   const list = Array.isArray(tracks)
@@ -627,7 +655,15 @@ export async function importPlaylist(uuid, { sourceId, name, tracks }) {
       existed: true,
     };
   }
-  const matches = await mapLimited(list, 4, matchLegacy);
+  if (importing.has(uuid)) throw fail(429, "import_busy");
+  await charge?.();
+  importing.add(uuid);
+  let matches;
+  try {
+    matches = await mapLimited(list, 4, matchLegacy);
+  } finally {
+    importing.delete(uuid);
+  }
   const rows = list.map((t, i) => {
     if (matches[i]) return { track: matches[i] };
     return {
