@@ -51,16 +51,15 @@ async function cached(key, ttl, load) {
   return value;
 }
 
-// Like cached(), but data asked for often enough is also kept on disk
-// (services/music/store.js): it then outlives restarts, is shared by every
-// worker, and still answers when YouTube does not. Kept data older than a week
+// Like cached(), but the data is also kept on disk (services/music/store.js),
+// and every request counts as a play there: it then outlives restarts, is
+// shared by every worker, and still answers when YouTube does not. Kept data older than a week
 // is refreshed in the background.
 const onDisk = new Set();
 const writing = new Set();
 
 async function kept(key, ttl, load) {
-  // A key already on disk needs no more counting.
-  const popular = onDisk.has(key) ? null : store.hit(`meta:${key}`);
+  store.play("meta", key);
   const value = await cached(key, ttl, async () => {
     const disk = await store.readJson(key);
     if (!disk) {
@@ -72,12 +71,12 @@ async function kept(key, ttl, load) {
     if (disk.age > store.META_REFRESH_AFTER) {
       Promise.resolve()
         .then(load)
-        .then((fresh) => store.writeJson(key, fresh))
+        .then((fresh) => store.writeJson(key, fresh, { played: disk.played }))
         .catch(() => {});
     }
     return disk.value;
   });
-  if (popular && !onDisk.has(key) && !writing.has(key) && (await popular)) {
+  if (!onDisk.has(key) && !writing.has(key)) {
     writing.add(key);
     store
       .writeJson(key, value)

@@ -167,7 +167,7 @@ let cookiesUntil = 0;
 
 // Signed-in lookups get URLs that refuse any client but yt-dlp itself (a
 // TVHTML5 link answers 403 to the same request from fetch or curl), so in
-// that mode yt-dlp downloads the song and it is kept on disk like a popular
+// that mode yt-dlp downloads the song and it is kept on disk like any played
 // one. Only the anonymous mode hands out relayable URLs.
 async function lookup(id, quality, cookieFile) {
   const args = [
@@ -216,6 +216,7 @@ async function lookup(id, quality, cookieFile) {
         id,
         type,
         duration: info.duration || null,
+        played: true,
       });
       return { kept: true, t: type, d: info.duration || null };
     }
@@ -290,7 +291,7 @@ export function keptAudio(id, quality) {
   return store.findFile("audio", keptName(id, quality));
 }
 
-// Downloads a song that has become popular, in the background. Whole-file
+// Downloads a song that was just played, in the background. Whole-file
 // requests are fast as an open range (see relayMedia in routes/music.js).
 function keep(id, quality, payload) {
   store
@@ -299,7 +300,7 @@ function keep(id, quality, payload) {
       keptName(id, quality),
       payload.u,
       { "User-Agent": "Mozilla/5.0", Range: "bytes=0-" },
-      { id, type: payload.t, duration: payload.d },
+      { id, type: payload.t, duration: payload.d, played: true },
     )
     .catch((error) =>
       console.warn(`music: keeping ${id} failed: ${error.message}`),
@@ -346,12 +347,14 @@ export async function resolveSource(
 ) {
   if (signal?.aborted) throw abortError();
   if (!FORMATS[quality]) quality = "normal";
+  // Every source asked for is a play, for the disk cache's expiry and its
+  // permanent songs.
+  store.play("audio", id, who);
   const kept = await keptAudio(id, quality);
   if (signal?.aborted) throw abortError();
   if (kept) {
     return { kept: true, mime: kept.type, duration: kept.duration ?? null };
   }
-  const popular = store.hit(`audio:${quality}:${id}`, who);
   const key = `${quality}:${id}`;
   let entry = fresh ? undefined : resolved.get(key);
   if (!entry) {
@@ -386,8 +389,7 @@ export async function resolveSource(
   if (payload.kept) {
     return { kept: true, mime: payload.t, duration: payload.d };
   }
-  if (payload.l <= store.MAX_AUDIO_BYTES && (await popular))
-    keep(id, quality, payload);
+  if (payload.l <= store.MAX_AUDIO_BYTES) keep(id, quality, payload);
   return {
     kept: false,
     url: payload.u,
