@@ -20,15 +20,18 @@ function script(text) {
   const nativeFetch = window.fetch;
   if (typeof nativeFetch !== "function") return;
   // The same for every visitor, so caching them is fine.
-  const shared = /^\/api\/(music|autocomplete)(\/|$)/;
+  const shared = /^\/api\/(autocomplete|music\/(search|chart|tracks|albums|artists|recommendations|lyrics|artwork))(\/|$)/;
+  const nonce = crypto.getRandomValues(new Uint32Array(2)).join("-");
   let count = 0;
 
   window.fetch = function (input, init) {
     let ours = false;
+    let music = false;
     try {
       const method = String((init && init.method) || "GET").toUpperCase();
       if (typeof input === "string" || input instanceof URL) {
         const url = new URL(input, location.href);
+        music = url.pathname.startsWith("/api/music/");
         ours =
           url.origin === location.origin && url.pathname.startsWith("/api/");
         if (
@@ -38,7 +41,7 @@ function script(text) {
         ) {
           url.searchParams.set(
             "_",
-            Date.now().toString(36) + (count++).toString(36),
+            nonce + "-" + count++,
           );
           // Absolute: a page with a <base> elsewhere (the game pages under
           // /misc/) would resolve a bare path against that instead.
@@ -57,7 +60,7 @@ function script(text) {
       // Anything unexpected goes through untouched.
     }
     const request = nativeFetch.call(window, input, init);
-    if (!ours) return request;
+    if (!ours || music) return request;
     return request.then((response) => {
       try {
         const renewed = response.headers.get("X-GMS-Session");
