@@ -114,6 +114,11 @@
     padding: 8px;
   }
 
+  /* Five tabs when the Music link is there (it is left out when music is off). */
+  .navbar:has(> a[href="/music"]) {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
   /* Row 1: title, with chat/profile pinned to the right */
   .navbar a:first-child {
     position: static;
