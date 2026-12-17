@@ -6,12 +6,13 @@ The old TIDAL "hifi" community instances that `misc/musicplayer` used are gone (
 
 ## Pieces
 
-| File                        | What it does                                                                                  |
-| --------------------------- | --------------------------------------------------------------------------------------------- |
-| `services/music/ytmusic.js` | Search, tracks, albums, artists, up-next, charts and lyrics through `youtubei.js`, normalised |
-| `services/music/streams.js` | Resolves a track's audio with yt-dlp, seals the URL into a token, keeps yt-dlp updated        |
-| `services/music/cache.js`   | The per-worker TTL cache both use                                                             |
-| `scripts/setup-yt-dlp.js`   | Installs (or updates) the standalone yt-dlp build at `bin/yt-dlp`                             |
+| File                        | What it does                                                                                     |
+| --------------------------- | ------------------------------------------------------------------------------------------------ |
+| `services/music/ytmusic.js` | Search, tracks, albums, artists, up-next, charts and lyrics through `youtubei.js`, normalised    |
+| `services/music/streams.js` | Resolves a track's audio with yt-dlp, seals the URL into a token, keeps yt-dlp updated           |
+| `services/music/cache.js`   | The per-worker TTL cache both use                                                                |
+| `services/music/store.js`   | The disk cache: popular songs, covers and data kept on this server (see "Keeping popular music") |
+| `scripts/setup-yt-dlp.js`   | Installs (or updates) the standalone yt-dlp build at `bin/yt-dlp`                                |
 
 Why two libraries: `youtubei.js` is fast and in-process for metadata, but the googlevideo URLs its clients get stop after the first 1 MB without a proof-of-origin token. yt-dlp's clients (VISIONOS at the time of writing) get URLs that serve the whole file, and yt-dlp follows YouTube's changes within days. A resolve takes about 2 s and is cached until an hour before the URL expires (~6 h).
 
@@ -33,6 +34,7 @@ Every id is YouTube's: tracks are 11-character video ids, albums `MPREb_…`, ar
 | `GET source/:id[?quality=saver][&fresh=1]`  | `{protocol: "progressive", url: "/api/music/media/<token>", mime, duration}`         |
 | `GET alternate/:id`                         | `{id, track, source}`: another upload of the same song (duration within 8 s), or 404 |
 | `GET media/:token`                          | the audio, with Range support                                                        |
+| `GET audio/:id/:quality`                    | a kept song from disk, with Range support; 404 once the cache drops it               |
 | `GET artwork?url=`                          | an image from `googleusercontent.com`, `ytimg.com` or `ggpht.com` only               |
 
 A track is `{id, title, artist, artistId, artists: [{id, name}], album, albumId, duration, cover, art, explicit, stream}`. `cover` is 300 px and `art` 544 px, both already `/api/music/artwork` URLs. Albums are `{id, title, artist, artistId, year, type: "album"|"single", cover, art}` and artists `{id, name, cover}`.
@@ -43,7 +45,7 @@ Errors are `{error}` with a status: 400 for a bad id or query, 403 from `source`
 
 1. `GET source/:id`, then point an `<audio>` at its `url`.
 2. If `source` answers 403, ask `alternate/:id` and play its `source`.
-3. If the media URL answers 403 (YouTube refused the URL) or 410 (the token outlived it), ask `source/:id?fresh=1` and resume at the same time.
+3. If the media URL answers 403, 404 (YouTube refused the URL, or a kept song was dropped) or 410 (the token outlived it), ask `source/:id?fresh=1` and resume at the same time.
 
 `quality=saver` picks the small streams (format 139 AAC ~48 kbps, or Opus 249/250). Opus comes as `audio/webm`.
 
@@ -56,3 +58,26 @@ A request with no Range header is sent upstream as `bytes=0-` and answered 200: 
 ## Caching
 
 Metadata is the same for everyone, so these routes replace the `/api` no-store headers with `public, max-age` (30 min for search, 1 h for chart and recommendations, 6 h for tracks, albums and artists, 24 h for lyrics, 7 days for artwork). `source` and `alternate` are `private, no-store`; media is `private, max-age=3600`. Each worker also keeps its own in-memory cache (`TtlCache`).
+
+## Keeping popular music
+
+Anything asked for 3 times within 24 hours is kept on the server's disk (`services/music/store.js`), shared by every pm2 worker:
+
+- **Songs**: the 3rd `source` call for a track starts a background download of the whole file. From then on `source` answers `/api/music/audio/<id>/<quality>`, served from disk without yt-dlp or YouTube (`public, max-age` 30 days).
+- **Covers**: the 3rd request for an `artwork` URL saves the image; it is served from disk after that.
+- **Data**: tracks, albums, artists and lyrics are written to disk on their 3rd request and read from there first, so they survive restarts and YouTube outages. Kept data older than a week is refreshed in the background.
+
+Search, charts and recommendations are never kept: they change.
+
+Hits are lines appended to `hits/<sha1 of key>`; a download holds `<file>.part` (opened exclusively) as its lock and is renamed into place only when complete. Once an hour pm2 worker 0 removes quiet hit logs and dead `.part` files and, when the cache is over its cap, deletes the least recently used files (every serve touches a file's mtime) until it is under 90% of the cap.
+
+| Env                        | Default                          |
+| -------------------------- | -------------------------------- |
+| `MUSIC_CACHE_DIR`          | `.music-cache/` in the repo      |
+| `MUSIC_CACHE_HITS`         | 3                                |
+| `MUSIC_CACHE_WINDOW_HOURS` | 24                               |
+| `MUSIC_CACHE_MAX_GB`       | 50 (about 10,000 songs at ~5 MB) |
+
+## Bot checks
+
+YouTube can start answering an IP with "Sign in to confirm you're not a bot" (it did to a development machine after a day of testing). yt-dlp then fails, `source` answers 503, and the server logs `music: YouTube bot check`. Kept songs still play. The way out is `YTDLP_COOKIES`: the path to a Netscape-format cookies file exported from a throwaway Google account signed in to YouTube, which yt-dlp then sends. Never use a real account: YouTube may ban accounts used this way.

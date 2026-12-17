@@ -14,6 +14,7 @@ import path from "node:path";
 import zlib from "node:zlib";
 import { fileURLToPath } from "node:url";
 import { TtlCache } from "./cache.js";
+import * as store from "./store.js";
 
 const ROOT = path.resolve(
   path.dirname(fileURLToPath(import.meta.url)),
@@ -141,10 +142,21 @@ function runYtdlp(args) {
 const UNPLAYABLE =
   /unavailable|private video|sign in to confirm your age|age-restricted|not available in your country|blocked it|removed|members-only|copyright/i;
 
+const BOT_CHECK = /not a bot|sign in to confirm you.re not/i;
+
+// YTDLP_COOKIES points yt-dlp at a Netscape cookies file from a throwaway
+// Google account, for when YouTube starts asking this server to sign in.
+function extraArgs() {
+  return process.env.YTDLP_COOKIES
+    ? ["--cookies", process.env.YTDLP_COOKIES]
+    : [];
+}
+
 async function resolveFresh(id, quality) {
   await slot();
   try {
     const out = await runYtdlp([
+      ...extraArgs(),
       "--no-warnings",
       "--no-playlist",
       "--no-progress",
@@ -166,11 +178,40 @@ async function resolveFresh(id, quality) {
       e: expire || Date.now() + 5 * 60 * 60 * 1000,
     };
   } catch (error) {
-    if (UNPLAYABLE.test(error.message)) error.status = 403;
+    if (BOT_CHECK.test(error.message)) {
+      // YouTube wants this server's IP to sign in. Kept songs still play;
+      // see "Bot checks" in docs/music.md.
+      console.warn(`music: YouTube bot check for ${id}: ${error.message}`);
+      error.status = 503;
+    } else if (UNPLAYABLE.test(error.message)) error.status = 403;
     throw error;
   } finally {
     release();
   }
+}
+
+// Kept songs live on disk as audio/<id>.<quality> (services/music/store.js).
+const keptName = (id, quality) => `${id}.${quality}`;
+
+export function keptAudio(id, quality) {
+  if (!FORMATS[quality]) return Promise.resolve(null);
+  return store.findFile("audio", keptName(id, quality));
+}
+
+// Downloads a song that has become popular, in the background. Whole-file
+// requests are fast as an open range (see relayMedia in routes/music.js).
+function keep(id, quality, payload) {
+  store
+    .download(
+      "audio",
+      keptName(id, quality),
+      payload.u,
+      { "User-Agent": "Mozilla/5.0", Range: "bytes=0-" },
+      { id, type: payload.t, duration: payload.d },
+    )
+    .catch((error) =>
+      console.warn(`music: keeping ${id} failed: ${error.message}`),
+    );
 }
 
 export async function resolveSource(
@@ -178,6 +219,16 @@ export async function resolveSource(
   { quality = "normal", fresh = false } = {},
 ) {
   if (!FORMATS[quality]) quality = "normal";
+  const kept = await keptAudio(id, quality);
+  if (kept) {
+    return {
+      protocol: "progressive",
+      url: `/api/music/audio/${id}/${quality}`,
+      mime: kept.type,
+      duration: kept.duration ?? null,
+    };
+  }
+  const popular = store.hit(`audio:${quality}:${id}`);
   const key = `${quality}:${id}`;
   let pending = fresh ? undefined : resolved.get(key);
   if (!pending) {
@@ -196,6 +247,7 @@ export async function resolveSource(
     resolved.set(key, pending, RESOLVE_TIMEOUT);
   }
   const payload = await pending;
+  if (await popular) keep(id, quality, payload);
   return {
     protocol: "progressive",
     url: `/api/music/media/${seal(payload)}`,
