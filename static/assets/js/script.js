@@ -152,13 +152,6 @@ function trackGamePlay(name, type) {
   });
 }
 
-if (location.pathname.startsWith("/misc/play/")) {
-  document.addEventListener("DOMContentLoaded", () => {
-    const title = document.querySelector("#gameframe .titletext");
-    if (title) trackGamePlay(title.textContent, "hosted");
-  });
-}
-
 script("Injected script 2/3 (USE AN AD BLOCKER PLEASE)");
 
 var tab = localStorage.getItem("tab");
@@ -176,17 +169,14 @@ if (tabData.title) {
   document.title = tabData.title;
 }
 
-document.addEventListener("DOMContentLoaded", function () {
-  // Set the Tab icon if saved tab data is there
-  if (tabData.icon) {
-    var iconLink = document.querySelector('link[rel="icon"]');
-    if (iconLink) {
-      iconLink.href = tabData.icon;
-    } else {
-      console.warn('No link element with rel="icon" found');
-    }
-  }
-});
+// Pages register cleanup here (chat closes its socket). swap.js runs the
+// callbacks when it swaps the page away; on a normal load they never run.
+window.GMSPage = window.GMSPage || {
+  queued: [],
+  onLeave(fn) {
+    if (typeof fn === "function") this.queued.push(fn);
+  },
+};
 
 // ====================================
 // ADS (premium accounts choose theirs in settings)
@@ -236,13 +226,19 @@ function whenDomReady(callback) {
   }
 }
 
+// Removes the slots this visitor gets no ads in and loads the ads embed for
+// the rest. Set by loadAds; run for every page (gmsPageReady).
+let fillAdSlots = () => {};
+let adsEmbedLoaded = false;
+
 (function loadAds() {
   const ads = adChoices();
 
   if (!ads.banners) {
     // The slots are in the page markup, so hide them here. (Game pages make
-    // theirs in game-page.js, which leaves them out.)
+    // theirs in game-page.js, which leaves them out.) Kept across page swaps.
     const hideAds = document.createElement("style");
+    hideAds.dataset.gmsKeep = "";
     hideAds.textContent =
       "#adleft, #adright, .bottom-addisplay, .ad-box, .site-ad, .site-ad-rail { display: none !important; }";
     document.head.append(hideAds);
@@ -256,7 +252,7 @@ function whenDomReady(callback) {
   const rewarded = onPlayPage && !inCodespace();
 
   if (ads.banners || rewarded) {
-    whenDomReady(() => {
+    fillAdSlots = () => {
       // 55GMS Ads are served from this origin (/_ads), so they work on every
       // domain. Game pages get their slots from game-page.js. The other pages
       // carry theirs in the markup (.site-ad and .site-ad-rail). One the
@@ -272,6 +268,10 @@ function whenDomReady(callback) {
           .forEach((slot) => slot.removeAttribute("data-55gms-ad"));
       }
       if (!rewarded && !document.querySelector("[data-55gms-ad]")) return;
+      // Loaded once per document: it watches for slots added later (a page
+      // swap.js brings in) and fills them itself.
+      if (adsEmbedLoaded) return;
+      adsEmbedLoaded = true;
 
       const adsScript = document.createElement("script");
       adsScript.async = true;
@@ -291,7 +291,7 @@ function whenDomReady(callback) {
       // freshApiRequests adds to every /api fetch, video.min.js's included.
       adsScript.setAttribute("data-video-endpoint", "/api/_ads");
       document.head.append(adsScript);
-    });
+    };
   }
 
   // The partner script runs only on the main pages (home, games, apps, media,
@@ -357,6 +357,27 @@ function whenDomReady(callback) {
     );
   }
 })();
+
+// What every page needs once its content is in place: on a normal load at
+// DOMContentLoaded, and again after swap.js brings in another page. Safe to
+// run twice on one page.
+function gmsPageReady() {
+  if (tabData.title) document.title = tabData.title;
+  if (tabData.icon) {
+    const iconLink = document.querySelector('link[rel="icon"]');
+    if (iconLink) iconLink.href = tabData.icon;
+  }
+  if (location.pathname.startsWith("/misc/play/")) {
+    const title = document.querySelector("#gameframe .titletext");
+    const name = title && title.textContent;
+    if (name && gmsPageReady.tracked !== location.href) {
+      gmsPageReady.tracked = location.href;
+      trackGamePlay(name, "hosted");
+    }
+  }
+  fillAdSlots();
+}
+whenDomReady(gmsPageReady);
 
 // Per-game cloud saves: on site pages, a signed-in browser syncs saves that
 // were waiting (a closed tab, a lost connection) in the background, once the
