@@ -16,22 +16,28 @@ const CHART_PLAYLISTS = {
 const SESSION_TTL = 6 * 60 * 60 * 1000;
 
 let session = null;
+let creating = null;
 
 async function yt() {
   if (session && Date.now() - session.at < SESSION_TTL) return session.client;
-  const pending = Innertube.create({
+  if (creating) return session?.client ?? creating;
+  creating = Innertube.create({
     generate_session_locally: true,
     retrieve_player: false,
-  }).then((client) => {
-    session = { client, at: Date.now() };
-    return client;
-  });
+  })
+    .then((client) => {
+      session = { client, at: Date.now() };
+      return client;
+    })
+    .finally(() => {
+      creating = null;
+    });
   // A stale session still works while its replacement is built.
   if (session) {
-    pending.catch(() => {});
+    creating.catch(() => {});
     return session.client;
   }
-  return pending;
+  return creating;
 }
 
 const cache = new TtlCache(2000);
@@ -333,7 +339,8 @@ export function lyrics(id) {
 // (blocked in this region, age-restricted, removed).
 export async function alternate(id) {
   const original = await track(id);
-  const query = `${original.title} ${original.artist}`.trim();
+  if (!original?.title?.trim()) return null;
+  const query = `${original.title} ${original.artist ?? ""}`.trim();
   const { tracks } = await search(query, "songs");
   const close = (t) =>
     !original.duration ||

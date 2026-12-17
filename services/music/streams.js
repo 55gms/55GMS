@@ -127,6 +127,10 @@ async function lookup(id, quality, cookieFile) {
         copy,
         "--js-runtimes",
         `node:${process.execPath}`,
+        "--match-filter",
+        "!is_live",
+        "--max-filesize",
+        String(store.MAX_AUDIO_BYTES),
         "--no-simulate",
         "--no-mtime",
         "-o",
@@ -147,7 +151,7 @@ async function lookup(id, quality, cookieFile) {
         type,
         duration: info.duration || null,
       });
-      return { kept: true, t: type, d: info.duration || null, e: Infinity };
+      return { kept: true, t: type, d: info.duration || null };
     }
     if (!info.url) throw new Error("yt-dlp returned no URL");
     const expire = Number(new URL(info.url).searchParams.get("expire")) * 1000;
@@ -261,6 +265,7 @@ export async function resolveSource(
     pending.then(
       (p) => {
         if (resolved.get(key) !== pending) return;
+        if (p.kept) return resolved.delete(key);
         const ttl = Math.max(60_000, p.e - Date.now() - 60 * 60 * 1000);
         resolved.set(key, pending, ttl);
       },
@@ -273,7 +278,8 @@ export async function resolveSource(
   if (payload.kept) {
     return { kept: true, mime: payload.t, duration: payload.d };
   }
-  if (await popular) keep(id, quality, payload);
+  if (payload.l <= store.MAX_AUDIO_BYTES && (await popular))
+    keep(id, quality, payload);
   return {
     kept: false,
     url: payload.u,
