@@ -540,3 +540,201 @@ export async function history(uuid, limit = 50) {
     tracks: rows.map((r) => ({ track: r.snapshot, playedAt: r.played_at })),
   };
 }
+
+// --- import from the old player ------------------------------------------------------
+
+function legacyArtist(t) {
+  if (typeof t?.artist === "string") return t.artist;
+  return (
+    t?.artist?.name ??
+    (Array.isArray(t?.artists)
+      ? t.artists.map((a) => a?.name ?? a).join(", ")
+      : "") ??
+    ""
+  );
+}
+
+function legacyAlbum(t) {
+  return typeof t?.album === "string" ? t.album : (t?.album?.title ?? "");
+}
+
+// A song from the old player's playlists as a track on YouTube: YouTube-era
+// entries are used as they are; TIDAL-era ones are searched by title and
+// artist, and taken when the title matches and the length is within 8 s.
+export async function matchLegacy(t) {
+  if (!t || typeof t !== "object") return null;
+  if (VIDEO_ID.test(String(t.id ?? ""))) {
+    try {
+      return cleanTrack({
+        ...t,
+        artist: legacyArtist(t),
+        album: legacyAlbum(t),
+      });
+    } catch {
+      return null;
+    }
+  }
+  const title = str(t.title);
+  if (!title) return null;
+  const { searchAll } = await import("./search.js");
+  const { loose } = await import("./catalog.js");
+  const found = await searchAll(`${title} ${legacyArtist(t)}`.trim()).catch(
+    () => null,
+  );
+  const duration = Number(t.duration) || 0;
+  const hit = (found?.tracks ?? []).find(
+    (s) =>
+      loose(s.title) === loose(title) &&
+      (!duration || !s.duration || Math.abs(s.duration - duration) <= 8),
+  );
+  return hit ? cleanTrack(hit) : null;
+}
+
+async function mapLimited(list, n, fn) {
+  const out = new Array(list.length);
+  let next = 0;
+  await Promise.all(
+    Array.from({ length: Math.min(n, list.length) }, async () => {
+      while (next < list.length) {
+        const i = next++;
+        out[i] = await fn(list[i]).catch(() => null);
+      }
+    }),
+  );
+  return out;
+}
+
+// One old playlist into the account, once: running it again with the same
+// sourceId returns the playlist already imported.
+export async function importPlaylist(uuid, { sourceId, name, tracks }) {
+  const source = String(sourceId ?? "").slice(0, 255);
+  if (!source) throw fail(400, "bad_source");
+  const list = Array.isArray(tracks)
+    ? tracks.slice(0, LIMITS.tracksPerPlaylist)
+    : [];
+  const [existing] = await select(
+    `SELECT p.id,
+       (SELECT count(*) FROM music_playlist_tracks t WHERE t.playlist_id = p.id AND NOT t.missing) AS matched,
+       (SELECT count(*) FROM music_playlist_tracks t WHERE t.playlist_id = p.id AND t.missing) AS missing
+     FROM music_playlists p WHERE p.user_uuid = :uuid AND p.source_id = :source`,
+    { uuid, source },
+  );
+  if (existing) {
+    return {
+      id: existing.id,
+      matched: Number(existing.matched),
+      missing: Number(existing.missing),
+      existed: true,
+    };
+  }
+  const matches = await mapLimited(list, 4, matchLegacy);
+  const rows = list.map((t, i) => {
+    if (matches[i]) return { track: matches[i] };
+    return {
+      missing: true,
+      track: cleanTrack(
+        {
+          id: `legacy:${String(t?.id ?? i).slice(0, 90)}`,
+          title: t?.title,
+          artist: legacyArtist(t),
+          album: legacyAlbum(t),
+          duration: t?.duration,
+        },
+        { legacy: true },
+      ),
+    };
+  });
+  let name_ = String(name ?? "").trim() || "Imported playlist";
+  if (name_.length > 100) name_ = name_.slice(0, 100);
+  try {
+    const { id } = await createPlaylist(uuid, name_, rows, source);
+    const matched = rows.filter((r) => !r.missing).length;
+    return { id, matched, missing: rows.length - matched };
+  } catch (error) {
+    // Two imports of one playlist at once: the second finds the first's.
+    if (/unique/i.test(String(error?.message))) {
+      return importPlaylist(uuid, { sourceId, name, tracks: [] });
+    }
+    throw error;
+  }
+}
+
+// The old player's recent albums and artists, saved and followed when they
+// are found on YouTube Music.
+export async function importRecent(uuid, { albums, artists }) {
+  const ytmusic = await import("./ytmusic.js");
+  const { loose } = await import("./catalog.js");
+  const albumList = Array.isArray(albums) ? albums.slice(0, 50) : [];
+  const artistList = Array.isArray(artists) ? artists.slice(0, 50) : [];
+  let savedAlbums = 0;
+  let followed = 0;
+  await mapLimited(albumList, 4, async (a) => {
+    const title = str(a?.title);
+    if (!title) return;
+    const artist = legacyArtist(a);
+    const { albums: found } = await ytmusic.search(
+      `${title} ${artist}`.trim(),
+      "albums",
+    );
+    const hit = found.find((x) => loose(x.title) === loose(title));
+    if (!hit) return;
+    await saveAlbum(uuid, hit.id, hit);
+    savedAlbums++;
+  });
+  await mapLimited(artistList, 4, async (a) => {
+    const name = str(a?.name ?? a?.title);
+    if (!name) return;
+    const { artists: found } = await ytmusic.search(name, "artists");
+    const hit = found.find((x) => loose(x.name) === loose(name));
+    if (!hit) return;
+    await followArtist(uuid, hit.id, hit);
+    followed++;
+  });
+  return { albums: savedAlbums, artists: followed };
+}
+
+// --- mixes ---------------------------------------------------------------------------
+
+// Up to 5 mixes from the artists played most in the last 200 plays, each
+// seeded with that artist's most played song. Opening one plays
+// recommendations/<seed>.
+export async function mixes(uuid) {
+  const rows = await select(
+    `SELECT track_id, snapshot FROM music_history WHERE user_uuid = :uuid
+     ORDER BY played_at DESC LIMIT 200`,
+    { uuid },
+  );
+  const artists = new Map();
+  for (const { track_id: id, snapshot: t } of rows) {
+    const name = t?.artists?.[0]?.name || t?.artist?.split(",")[0]?.trim();
+    if (!name || !VIDEO_ID.test(id)) continue;
+    const entry = artists.get(name) ?? {
+      plays: 0,
+      tracks: new Map(),
+      others: new Set(),
+    };
+    entry.plays++;
+    const seen = entry.tracks.get(id) ?? { count: 0, track: t };
+    seen.count++;
+    entry.tracks.set(id, seen);
+    for (const a of t.artists ?? [])
+      if (a?.name && a.name !== name) entry.others.add(a.name);
+    artists.set(name, entry);
+  }
+  return {
+    mixes: [...artists.entries()]
+      .sort((a, b) => b[1].plays - a[1].plays)
+      .slice(0, 5)
+      .map(([name, entry]) => {
+        const seed = [...entry.tracks.values()].sort(
+          (a, b) => b.count - a.count,
+        )[0];
+        return {
+          id: seed.track.id,
+          title: `${name} Mix`,
+          artists: [name, ...entry.others].slice(0, 3),
+          cover: seed.track.art || seed.track.cover || "",
+        };
+      }),
+  };
+}

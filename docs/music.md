@@ -78,25 +78,30 @@ Tracks are ranked by: the query naming both the title and an artist; being a son
 
 The Music page's library lives on the 55GMS account (tables in `services/music/librarySchema.js`, storage in `services/music/library.js`, routes in `routes/musicLibrary.js` under `/api/music/library`). It needs the `music` feature (the Postgres account backend and `ADMIN_TOKEN_SECRET`); without it every library route answers 503. Every route needs the session, is `private, no-store`, and counts against 600 requests per 5 minutes per account. Errors are `{error}`: 401 `sign_in`, 400 for a bad body, 404 `not_found`, 409 at a limit.
 
-| Route                                     | Does                                                                                                       |
-| ----------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
-| `GET /`                                   | `{playlists: [{id, name, count, covers (up to 4), sourceId, updatedAt}], liked: {count}, albums, artists}` |
-| `GET /playlists/:id`                      | `{playlist, tracks: [{position, track, addedAt, missing}]}`                                                |
-| `POST /playlists` `{name, tracks?}`       | `{id}`; a new playlist goes to the top                                                                     |
-| `PATCH /playlists/:id` `{name}`           | renames                                                                                                    |
-| `DELETE /playlists/:id`                   | deletes it and its songs                                                                                   |
-| `POST /playlists/:id/tracks` `{tracks}`   | appends up to 500 songs, `{count}`                                                                         |
-| `DELETE /playlists/:id/tracks/:position`  | removes one; the positions after it move up                                                                |
-| `PATCH /playlists/:id/order` `{from, to}` | moves one song                                                                                             |
-| `GET /liked[?before=&limit=]`             | `{tracks: [{track, likedAt}], next}`, newest first, 100 a page                                             |
-| `GET /liked/ids`                          | `{ids}`, to mark liked songs                                                                               |
-| `PUT /liked/:trackId` (body: the track)   | likes it, and makes its audio and data permanent on disk (`store.markPermanent`)                           |
-| `DELETE /liked/:trackId`                  | unlikes it                                                                                                 |
-| `GET /collection`                         | `{albums, artists}` saved and followed                                                                     |
-| `PUT\|DELETE /albums/:id`                 | saves (body: the album) or unsaves an album                                                                |
-| `PUT\|DELETE /artists/:id`                | follows (body: the artist) or unfollows an artist                                                          |
-| `POST /history` (body: the track)         | records a play (the player posts after 30 s); the last 200 are kept                                        |
-| `GET /history[?limit=]`                   | the most recent plays, one per song                                                                        |
+| Route                                              | Does                                                                                                                                                        |
+| -------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `GET /`                                            | `{playlists: [{id, name, count, covers (up to 4), sourceId, updatedAt}], liked: {count}, albums, artists}`                                                  |
+| `GET /playlists/:id`                               | `{playlist, tracks: [{position, track, addedAt, missing}]}`                                                                                                 |
+| `POST /playlists` `{name, tracks?}`                | `{id}`; a new playlist goes to the top                                                                                                                      |
+| `PATCH /playlists/:id` `{name}`                    | renames                                                                                                                                                     |
+| `DELETE /playlists/:id`                            | deletes it and its songs                                                                                                                                    |
+| `POST /playlists/:id/tracks` `{tracks}`            | appends up to 500 songs, `{count}`                                                                                                                          |
+| `DELETE /playlists/:id/tracks/:position`           | removes one; the positions after it move up                                                                                                                 |
+| `PATCH /playlists/:id/order` `{from, to}`          | moves one song                                                                                                                                              |
+| `GET /liked[?before=&limit=]`                      | `{tracks: [{track, likedAt}], next}`, newest first, 100 a page                                                                                              |
+| `GET /liked/ids`                                   | `{ids}`, to mark liked songs                                                                                                                                |
+| `PUT /liked/:trackId` (body: the track)            | likes it, and makes its audio and data permanent on disk (`store.markPermanent`)                                                                            |
+| `DELETE /liked/:trackId`                           | unlikes it                                                                                                                                                  |
+| `GET /collection`                                  | `{albums, artists}` saved and followed                                                                                                                      |
+| `PUT\|DELETE /albums/:id`                          | saves (body: the album) or unsaves an album                                                                                                                 |
+| `PUT\|DELETE /artists/:id`                         | follows (body: the artist) or unfollows an artist                                                                                                           |
+| `POST /history` (body: the track)                  | records a play (the player posts after 30 s); the last 200 are kept                                                                                         |
+| `GET /history[?limit=]`                            | the most recent plays, one per song                                                                                                                         |
+| `GET /mixes`                                       | up to 5 `{id (seed track), title: "<Artist> Mix", artists, cover}` from the most played artists in the last 200 plays; open one with `recommendations/<id>` |
+| `POST /import/playlist` `{sourceId, name, tracks}` | imports one old player playlist (up to 5,000 songs), `{id, matched, missing}`; the same `sourceId` again returns the playlist already imported              |
+| `POST /import/recent` `{albums, artists}`          | saves and follows the old player's recent albums and artists found on YouTube Music (up to 50 each), `{albums, artists}`                                    |
+
+**Import.** The old player kept playlists in `localStorage["monochrome-playlists"]`. A YouTube-era song (an 11-character id) is kept as it is. A TIDAL-era song is searched by title and artist (the Music page's search) and matched when its title is the same and its length is within 8 s; at most 4 are looked up at once per request. A song nothing matches is kept greyed out, `missing: true`, under the id `legacy:<old id>`, with the old title, artist, album and length.
 
 Rows hold a snapshot of the track, album or artist (id, title, artist, artists, album, albumId, duration, cover, art, explicit), so lists render with no lookups. Snapshots are checked: a track id must be a video id, strings are cut at 300 characters, and covers must be `/api/music/cover/…` paths. Limits: 200 playlists, 5,000 songs in each, 10,000 likes, 2,000 saved albums and followed artists, names 1 to 100 characters. Positions in a playlist are dense from 0, and removing or moving renumbers them in one transaction.
 
