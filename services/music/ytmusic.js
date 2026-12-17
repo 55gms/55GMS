@@ -4,6 +4,7 @@
 import { Innertube, Log } from "youtubei.js";
 import { TtlCache } from "./cache.js";
 import * as store from "./store.js";
+import { matchTrack } from "./catalog.js";
 
 Log.setLevel(Log.Level.NONE);
 
@@ -340,17 +341,39 @@ export function track(id) {
     // artist links that the player response lacks.
     const next = await client.music.getUpNext(id, false).catch(() => null);
     const first = next?.contents?.find((c) => c.video_id === id);
-    if (first) return normaliseTrack(first);
+    if (first) return withCatalogue(normaliseTrack(first));
     const info = await client.music.getInfo(id);
     const b = info.basic_info;
-    return normaliseTrack({
-      id: b.id,
-      title: b.title,
-      author: { name: b.author, channel_id: b.channel_id },
-      duration: b.duration,
-      thumbnail: b.thumbnail,
-    });
+    return withCatalogue(
+      normaliseTrack({
+        id: b.id,
+        title: b.title,
+        author: { name: b.author, channel_id: b.channel_id },
+        duration: b.duration,
+        thumbnail: b.thumbnail,
+      }),
+    );
   });
+}
+
+// A track with its real title, album, year and explicit flag from the
+// catalogue (services/music/catalog.js). YouTube's id and artist links stay.
+async function withCatalogue(t) {
+  if (!t) return t;
+  const match = await matchTrack({
+    title: t.title,
+    artist: t.artists.map((a) => a.name),
+    duration: t.duration,
+  }).catch(() => null);
+  if (!match) return t;
+  return {
+    ...t,
+    title: match.title || t.title,
+    album: match.album || t.album,
+    year: match.year || "",
+    explicit: match.explicit || t.explicit,
+    isrc: match.isrc,
+  };
 }
 
 export function album(id) {

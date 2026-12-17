@@ -17,6 +17,7 @@ The player keeps existing browser playlists. For a saved TIDAL track it searches
 | `services/music/ytmusic.js` | Search, tracks, albums, artists, up-next, charts and lyrics through `youtubei.js`, normalised  |
 | `services/music/streams.js` | Resolves a track's audio with yt-dlp, seals the URL into a token, keeps yt-dlp updated         |
 | `services/music/access.js`  | Accounts, audio tickets, cover art keys and per-account limits (see "Access")                  |
+| `services/music/catalog.js` | The catalogue check: real titles, albums, years and covers from Deezer, then MusicBrainz       |
 | `services/music/cache.js`   | The per-worker TTL cache both use                                                              |
 | `services/music/store.js`   | The disk cache: played songs, covers and data kept on this server (see "Keeping played music") |
 | `scripts/setup-yt-dlp.js`   | Installs (or updates) the standalone yt-dlp build at `bin/yt-dlp`                              |
@@ -47,6 +48,15 @@ Every id is YouTube's: tracks are 11-character video ids, albums `MPREb_…`, ar
 A track is `{id, title, artist, artistId, artists: [{id, name}], album, albumId, duration, cover, art, explicit, stream}`. `cover` is 300 px and `art` 544 px, both `/api/music/artwork/<base64url of the image URL>` URLs without a key: they are stable, so saved playlists keep them, and the player adds `?k=` when it shows them. It also rewrites the older `artwork?url=` form that saved playlists and kept data still hold. Albums are `{id, title, artist, artistId, year, type: "album"|"single", cover, art}` and artists `{id, name, cover}`.
 
 Errors use `{error}`. No session (or a deleted account) returns 401 `{error: "sign_in"}`, and a limit 429 with `Retry-After`. A bad id or query returns 400. An unavailable video returns 403, a missing result returns 404, and an upstream failure returns 502. A YouTube bot check that the server cannot resolve returns 503, and so does a `source` or `alternate` call when this worker's yt-dlp queue is full or has kept it waiting 15 seconds. Lyrics answer `{lyrics: null}` only when YouTube Music says a song has none; a failed lookup is a 502 and is not cached.
+
+## Catalogue
+
+YouTube Music finds a song's audio, but its titles, albums and thumbnails are often an uploader's. Two fixes run on every track:
+
+- **Song version first.** A track that comes back as a video (`videoType: "video"`: a music video, a fan upload) is swapped for its song upload (YouTube's ATV type, `videoType: "song"`) in search, the charts, recommendations and an artist's popular songs. The song is YouTube Music's own counterpart when it offers one, else the first song in a songs search with the same title and a shared artist (durations are not compared: videos run longer). Each lookup is kept on disk for 30 days (`counterpart:<id>`), misses too.
+- **Catalogue check** (`services/music/catalog.js`). `tracks/:id` looks the song up on Deezer's public API (`artist:"…" track:"…"`) and takes the entry with the same ISRC, else the same title, a shared artist and a duration within 3 s, else asks MusicBrainz. From the match come the title, album, year, explicit flag and ISRC. The YouTube id and artist links stay. Search, charts and lists are not checked one by one.
+
+Requests to Deezer (at most 40 per 5 s per worker), MusicBrainz and the Cover Art Archive (1 per second) send `User-Agent: 55GMS-music/1.0 (+https://55gms.com)` and nothing about the account. Answers are kept in memory and on disk as unplayed data: Deezer searches for a day, matches and album covers for 30 days.
 
 ## Playing a track
 
