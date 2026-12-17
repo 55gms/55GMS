@@ -83,6 +83,7 @@ function createApp(main) {
   let coll = null;
   let stopped = false;
   let editing = null;
+  let importText = "";
 
   // --- data ------------------------------------------------------------------------
 
@@ -214,7 +215,7 @@ function createApp(main) {
             )}</b><small>${p.count} ${p.count === 1 ? "song" : "songs"}</small></div></a>`,
         )
         .join("")}
-      <div class="mu-import" hidden></div>`;
+      <div class="mu-import" role="status"${importText ? "" : " hidden"}>${h(importText)}</div>`;
   }
 
   let sortMode = (() => {
@@ -569,8 +570,94 @@ function createApp(main) {
       );
     }
     likedIds().then(() => markPlaying());
-    library().catch(() => {});
+    library()
+      .then(() => importOldPlayer())
+      .catch(() => {});
     await route();
+  }
+
+  // --- the old player's playlists ----------------------------------------------------
+
+  // Once per browser: the old player (misc/musicplayer) kept playlists and
+  // recent albums and artists in localStorage on this origin. They are posted
+  // one playlist at a time (the server matches each song) and the old keys
+  // are left as they are. The import is idempotent by the playlist's id, so
+  // an import cut short simply runs again on the next visit.
+  async function importOldPlayer() {
+    let done;
+    let playlists = [];
+    let recent = { albums: [], artists: [] };
+    try {
+      done = localStorage.getItem("gms-music-imported");
+      playlists = JSON.parse(
+        localStorage.getItem("monochrome-playlists") || "[]",
+      );
+      recent =
+        JSON.parse(
+          localStorage.getItem("monochrome-recent-activity") || "null",
+        ) || recent;
+    } catch {}
+    if (done) return;
+    playlists = Array.isArray(playlists)
+      ? playlists.filter(
+          (p) => p && p.id && Array.isArray(p.tracks) && p.tracks.length,
+        )
+      : [];
+    const albums = Array.isArray(recent.albums) ? recent.albums : [];
+    const artists = Array.isArray(recent.artists) ? recent.artists : [];
+    const finish = () => {
+      try {
+        localStorage.setItem("gms-music-imported", new Date().toISOString());
+      } catch {}
+    };
+    if (!playlists.length && !albums.length && !artists.length) return finish();
+    let ok = true;
+    for (let i = 0; i < playlists.length && !stopped; i++) {
+      const p = playlists[i];
+      importText = `Bringing over your playlists… ${i + 1} of ${playlists.length}`;
+      renderSide();
+      try {
+        await api("library/import/playlist", {
+          method: "POST",
+          body: {
+            sourceId: String(p.id),
+            name: String(p.name || "Playlist").slice(0, 100) || "Playlist",
+            tracks: p.tracks.slice(0, 5000),
+          },
+        });
+      } catch (e) {
+        ok = false;
+        if (e?.status === 401 || e?.status === 503) break;
+      }
+    }
+    if (!stopped && ok && (albums.length || artists.length)) {
+      importText = "Bringing over your albums and artists…";
+      renderSide();
+      try {
+        await api("library/import/recent", {
+          method: "POST",
+          body: { albums: albums.slice(0, 50), artists: artists.slice(0, 50) },
+        });
+        coll = null;
+      } catch {
+        ok = false;
+      }
+    }
+    importText = "";
+    if (stopped) return;
+    await library(true).catch(() => {});
+    if (ok) {
+      finish();
+      if (playlists.length)
+        toast(
+          `Brought over ${playlists.length} ${playlists.length === 1 ? "playlist" : "playlists"} from the old player`,
+        );
+    } else {
+      renderSide();
+      toast(
+        "Some playlists couldn't be brought over. We'll try again next time.",
+      );
+    }
   }
 
   function stop() {
