@@ -893,6 +893,12 @@
   color: #222;
 }
 
+/* The lyrics view's own svg rule would otherwise outline the play icon. */
+#gms-lyrics .gms-bar .play svg {
+  fill: currentColor;
+  stroke: none;
+}
+
 @media (max-width: 860px) {
   #gms-lyrics .ly-body {
     grid-template-columns: 1fr;
