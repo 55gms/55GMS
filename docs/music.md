@@ -8,7 +8,7 @@ The old TIDAL "hifi" community instances that `misc/musicplayer` used are gone (
 
 The Music card in Apps opens `/misc/musicplayer/index.html`. The page pins its module entry point and styles to the `55gms/assets` commit. Relative imports follow that pin while hash navigation and API requests stay on the site origin. Update the player under `misc/musicplayer/js` in the assets repo, push it to main and run `node scripts/pin-game-assets.js` here after changes.
 
-The player keeps existing browser playlists. For a saved TIDAL track it searches by title and artist, checks the duration within eight seconds when available, and reports a missing match without changing the saved entry. Older recent album and artist links open a search. Lyrics are plain text.
+The player keeps existing browser playlists. For a saved TIDAL track it searches by title and artist, checks the duration within eight seconds when available, and reports a missing match without changing the saved entry. Older recent album and artist links open a search. It shows lyrics as plain text (the `lyrics` field).
 
 ## Pieces
 
@@ -20,6 +20,7 @@ The player keeps existing browser playlists. For a saved TIDAL track it searches
 | `services/music/catalog.js` | The catalogue check: real titles, albums, years and covers from Deezer, then MusicBrainz       |
 | `services/music/covers.js`  | Covers by album, track or artist id: found once, saved in three sizes, served publicly         |
 | `services/music/search.js`  | The Music page's search: YouTube Music and Deezer merged and ranked, with a top result         |
+| `services/music/lyrics.js`  | Synced lyrics from LRCLIB, plain text from LRCLIB or YouTube Music as the fallback             |
 | `services/music/cache.js`   | The per-worker TTL cache both use                                                              |
 | `services/music/store.js`   | The disk cache: played songs, covers and data kept on this server (see "Keeping played music") |
 | `scripts/setup-yt-dlp.js`   | Installs (or updates) the standalone yt-dlp build at `bin/yt-dlp`                              |
@@ -41,7 +42,7 @@ Every id is YouTube's: tracks are 11-character video ids, albums `MPREb_…`, ar
 | `GET albums/:id`                                                  | `{album, tracks}`                                                                       |
 | `GET artists/:id`                                                 | `{artist, popular, albums, similar}`; `/popular` and `/albums` give one part            |
 | `GET recommendations/<track id>`                                  | `{tracks}`: YouTube Music's up-next radio for the seed                                  |
-| `GET lyrics/<track id>`                                           | `{lyrics, source}` (plain text) or `{lyrics: null}`                                     |
+| `GET lyrics/<track id>`                                           | `{synced: [{time, text}] \| null, plain, source: "lrclib"\|"youtube"\|null, lyrics}`    |
 | `GET key`                                                         | `{key, expires}`: the cover art key for this account (1 hour)                           |
 | `GET source/:id[?quality=saver][&fresh=1]`                        | `{protocol: "progressive", url: "/api/music/stream/<ticket>", mime, duration, expires}` |
 | `GET alternate/:id[?quality=saver]`                               | `{id, track, source}`: another upload of the same song (duration within 8 s), or 404    |
@@ -51,7 +52,7 @@ Every id is YouTube's: tracks are 11-character video ids, albums `MPREb_…`, ar
 
 A track is `{id, title, artist, artistId, artists: [{id, name}], album, albumId, duration, cover, art, explicit, videoType, stream}`, plus `year` and `isrc` from `tracks/:id` when the catalogue knows the song. `cover` is 300 px and `art` 544 px, both `/api/music/cover/…` URLs (see "Covers"): a song's is its album's, a track with no album has its own. The old player still adds `?k=` to them, which they ignore. Older saved playlists hold `/api/music/artwork/<base64url>` URLs, which still answer. Albums are `{id, title, artist, artistId, year, type: "album"|"single", cover, art}` and artists `{id, name, cover}`.
 
-Errors use `{error}`. No session (or a deleted account) returns 401 `{error: "sign_in"}`, and a limit 429 with `Retry-After`. A bad id or query returns 400. An unavailable video returns 403, a missing result returns 404, and an upstream failure returns 502. A YouTube bot check that the server cannot resolve returns 503, and so does a `source` or `alternate` call when this worker's yt-dlp queue is full or has kept it waiting 15 seconds. Lyrics answer `{lyrics: null}` only when YouTube Music says a song has none; a failed lookup is a 502 and is not cached.
+Errors use `{error}`. No session (or a deleted account) returns 401 `{error: "sign_in"}`, and a limit 429 with `Retry-After`. A bad id or query returns 400. An unavailable video returns 403, a missing result returns 404, and an upstream failure returns 502. A YouTube bot check that the server cannot resolve returns 503, and so does a `source` or `alternate` call when this worker's yt-dlp queue is full or has kept it waiting 15 seconds. Lyrics come from LRCLIB (`/api/get` with the catalogue-checked title, artist, album and duration, then `/api/search` for a synced entry within 3 s), else YouTube Music's plain text. `synced` lines have `time` in seconds, sorted, with blank lines kept as `""`; `lyrics` repeats the text for the old player. All three empty means no source has lyrics for the song; a failed lookup is a 502 and is not cached.
 
 ## Catalogue
 

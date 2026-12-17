@@ -13,6 +13,7 @@ import * as store from "../services/music/store.js";
 import * as access from "../services/music/access.js";
 import { sendCover } from "../services/music/covers.js";
 import { searchAll, normaliseQuery } from "../services/music/search.js";
+import { lyricsFor } from "../services/music/lyrics.js";
 
 const allowedHosts = [
   "wolf.qqdl.site",
@@ -271,10 +272,10 @@ export default async function musicRoutes(router) {
     ),
   );
   router.get("/lyrics", data, (req, res) =>
-    answer(res, 24 * 60 * 60, () => ytmusic.lyrics(videoId(req.query.id))),
+    answer(res, 24 * 60 * 60, () => lyricsFor(videoId(req.query.id))),
   );
   router.get("/lyrics/:id", data, (req, res) =>
-    answer(res, 24 * 60 * 60, () => ytmusic.lyrics(videoId(req.params.id))),
+    answer(res, 24 * 60 * 60, () => lyricsFor(videoId(req.params.id))),
   );
   // A source is a ticket for this account that runs out in minutes, so it is
   // never cached.
