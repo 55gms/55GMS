@@ -257,6 +257,7 @@ export default async function musicRoutes(router) {
           quality,
           fresh: req.query.fresh === "1",
           signal: abort.signal,
+          who: req.uuid,
         });
         return access.ticketFor(req.uuid, id, quality, source);
       } finally {
@@ -277,6 +278,7 @@ export default async function musicRoutes(router) {
         const source = await resolveSource(other.id, {
           quality,
           signal: abort.signal,
+          who: req.uuid,
         });
         return {
           id: other.id,
@@ -503,6 +505,16 @@ async function relayArtwork(req, res) {
     return res.status(403).send({ error: "not allowed" });
   }
   let uuid = access.checkKey(req.query.k);
+  // A key outlives its account by up to an hour; the session path checks.
+  if (uuid) {
+    let exists;
+    try {
+      exists = await access.accountExists(uuid);
+    } catch {
+      return res.status(503).send({ error: "music is unavailable" });
+    }
+    if (!exists) return res.status(401).send({ error: "sign in again" });
+  }
   if (!uuid) {
     try {
       uuid = await access.sessionAccount(req);
@@ -526,12 +538,16 @@ async function relayArtwork(req, res) {
   if (url.protocol !== "https:" || !ARTWORK_HOST.test(url.hostname)) {
     return res.status(403).send({ error: "host not allowed" });
   }
-  const name = createHash("sha1").update(url.href).digest("hex");
+  // Kept and counted by host and path, so a varied query string cannot make
+  // one cover into many kept files. Covers are told apart by their path.
+  const canonical = `${url.origin}${url.pathname}`;
+  const name = createHash("sha1").update(canonical).digest("hex");
   const kept = await store.findFile("art", name);
   if (kept && kept.size <= MAX_ART_BYTES && RASTER.test(kept.type)) {
     return store.sendFile(req, res, kept, cacheControl);
   }
-  const popular = store.hit(`art:${url.href}`);
+  // Popular means asked for by several accounts, not several times by one.
+  const popular = store.hit(`art:${canonical}`, uuid);
 
   let upstream;
   try {
@@ -566,7 +582,7 @@ async function relayArtwork(req, res) {
   if (!size) return res.status(502).send();
   const body = Buffer.concat(chunks, size);
   if (await popular) {
-    store.writeFile("art", name, body, { type, url: url.href });
+    store.writeFile("art", name, body, { type, url: canonical });
   }
   cacheFor(res, YEAR);
   res.header("Cache-Control", cacheControl);

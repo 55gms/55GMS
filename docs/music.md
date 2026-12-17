@@ -46,7 +46,7 @@ Every id is YouTube's: tracks are 11-character video ids, albums `MPREb_…`, ar
 
 A track is `{id, title, artist, artistId, artists: [{id, name}], album, albumId, duration, cover, art, explicit, stream}`. `cover` is 300 px and `art` 544 px, both `/api/music/artwork?url=` URLs without a key: they are stable, so saved playlists keep them, and the player adds `&k=` when it shows them. Albums are `{id, title, artist, artistId, year, type: "album"|"single", cover, art}` and artists `{id, name, cover}`.
 
-Errors use `{error}`. No session (or a deleted account) returns 401 `{error: "sign_in"}`, and a limit 429 with `Retry-After`. A bad id or query returns 400. An unavailable video returns 403, a missing result returns 404, and an upstream failure returns 502. A YouTube bot check that the server cannot resolve returns 503.
+Errors use `{error}`. No session (or a deleted account) returns 401 `{error: "sign_in"}`, and a limit 429 with `Retry-After`. A bad id or query returns 400. An unavailable video returns 403, a missing result returns 404, and an upstream failure returns 502. A YouTube bot check that the server cannot resolve returns 503, and so does a `source` or `alternate` call when this worker's yt-dlp queue is full or has kept it waiting 15 seconds. Lyrics answer `{lyrics: null}` only when YouTube Music says a song has none; a failed lookup is a 502 and is not cached.
 
 ## Playing a track
 
@@ -79,13 +79,13 @@ The account check keeps direct traffic without credentials off this server; it d
 
 Anything asked for 3 times within 24 hours is kept on the server's disk (`services/music/store.js`), shared by every pm2 worker:
 
-- **Songs**: the 3rd `source` call for a track starts a background download of the whole file. From then on its tickets are served from disk without yt-dlp or YouTube.
-- **Covers**: the 3rd request for an `artwork` URL saves the image; it is served from disk after that.
+- **Songs**: the 3rd account to ask `source` for a track starts a background download of the whole file. From then on its tickets are served from disk without yt-dlp or YouTube.
+- **Covers**: the 3rd account to ask for an `artwork` URL saves the image; it is served from disk after that. Covers are kept and counted by host and path, so a different query string is the same cover.
 - **Data**: tracks, albums, artists and lyrics are written to disk on their 3rd request and read from there first, so they survive restarts and YouTube outages. Kept data older than a week is refreshed in the background.
 
 Search, charts and recommendations are never kept: they change.
 
-Hits are lines appended to `hits/<sha1 of key>`; a download holds `<file>.part` (opened exclusively) as its lock and is renamed into place only when complete. Once an hour pm2 worker 0 removes quiet hit logs and dead `.part` files and, when the cache is over its cap, deletes the least recently used files (every serve touches a file's mtime) until it is under 90% of the cap.
+Songs and covers count each account once, so one account cannot make anything popular by asking again. Hits are lines appended to `hits/<sha1 of key>` (with the account for songs and covers); a download holds `<file>.part` (opened exclusively) as its lock and is renamed into place only when complete. Once an hour pm2 worker 0 sweeps the cache: it removes quiet hit logs, dead `.part` files and working directories and, when the cache is over its cap, deletes the least recently used files (every serve touches a file's mtime) until it is under 90% of the cap. Everything under the cache directory counts towards the cap. The sweep holds `sweep.lock` and saves the total to `usage.json`. Each worker adds what it keeps to that total and keeps nothing new past the cap or with less than `MUSIC_CACHE_MIN_FREE_GB` free on the disk. A worker that has kept 2% of the cap since the last sweep, or reached the cap, starts a sweep early. Audio a cookie lookup has downloaded is always kept, as it is the only copy that plays.
 
 | Env                        | Default                          |
 | -------------------------- | -------------------------------- |
@@ -93,6 +93,7 @@ Hits are lines appended to `hits/<sha1 of key>`; a download holds `<file>.part` 
 | `MUSIC_CACHE_HITS`         | 3                                |
 | `MUSIC_CACHE_WINDOW_HOURS` | 24                               |
 | `MUSIC_CACHE_MAX_GB`       | 50 (about 10,000 songs at ~5 MB) |
+| `MUSIC_CACHE_MIN_FREE_GB`  | 2                                |
 
 ## Bot checks
 

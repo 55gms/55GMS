@@ -146,8 +146,17 @@ function runYtdlp(args) {
 
 // Errors yt-dlp reports for a video nobody can play from here; the client
 // answers a 403 by asking for another upload of the song.
+// Only yt-dlp's own wording: a passing "HTTP Error 503: Service Unavailable"
+// must not send the player to another upload.
 const UNPLAYABLE =
-  /unavailable|private video|sign in to confirm your age|age-restricted|not available in your country|blocked it|removed|members-only|copyright/i;
+  /video unavailable|this video is (?:private|unavailable|no longer available|not available)|this content isn.t available|private video|sign in to confirm your age|age-restricted|not available in your country|not made this video available|blocked it|has been removed|removed by the uploader|members-only|copyright/i;
+const HTTP_ERROR = /HTTP Error \d{3}/i;
+
+function unplayable(message) {
+  return message
+    .split("\n")
+    .some((line) => !HTTP_ERROR.test(line) && UNPLAYABLE.test(line));
+}
 
 const BOT_CHECK = /not a bot|sign in to confirm you.re not/i;
 
@@ -225,7 +234,7 @@ async function lookup(id, quality, cookieFile) {
     if (BOT_CHECK.test(message)) {
       throw Object.assign(new Error("YouTube bot check"), { status: 503 });
     }
-    if (UNPLAYABLE.test(message)) {
+    if (unplayable(message)) {
       throw Object.assign(new Error("track unavailable"), { status: 403 });
     }
     if (cookieFile) {
@@ -333,7 +342,7 @@ function awaitEntry(entry, signal) {
 // is; routes/music.js turns it into a ticket.
 export async function resolveSource(
   id,
-  { quality = "normal", fresh = false, signal } = {},
+  { quality = "normal", fresh = false, signal, who } = {},
 ) {
   if (signal?.aborted) throw abortError();
   if (!FORMATS[quality]) quality = "normal";
@@ -342,7 +351,7 @@ export async function resolveSource(
   if (kept) {
     return { kept: true, mime: kept.type, duration: kept.duration ?? null };
   }
-  const popular = store.hit(`audio:${quality}:${id}`);
+  const popular = store.hit(`audio:${quality}:${id}`, who);
   const key = `${quality}:${id}`;
   let entry = fresh ? undefined : resolved.get(key);
   if (!entry) {

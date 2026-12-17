@@ -59,7 +59,8 @@ const onDisk = new Set();
 const writing = new Set();
 
 async function kept(key, ttl, load) {
-  const popular = store.hit(`meta:${key}`);
+  // A key already on disk needs no more counting.
+  const popular = onDisk.has(key) ? null : store.hit(`meta:${key}`);
   const value = await cached(key, ttl, async () => {
     const disk = await store.readJson(key);
     if (!disk) {
@@ -76,7 +77,7 @@ async function kept(key, ttl, load) {
     }
     return disk.value;
   });
-  if (!onDisk.has(key) && !writing.has(key) && (await popular)) {
+  if (popular && !onDisk.has(key) && !writing.has(key) && (await popular)) {
     writing.add(key);
     store
       .writeJson(key, value)
@@ -340,7 +341,12 @@ export function chart(region = "us") {
 export function lyrics(id) {
   return kept(`lyrics:${id}`, 24 * HOUR, async () => {
     const client = await yt();
-    const shelf = await client.music.getLyrics(id).catch(() => null);
+    // Only "this song has no lyrics" is an answer; a failed lookup throws, so
+    // it is not cached in memory, at Bunny or on disk.
+    const shelf = await client.music.getLyrics(id).catch((error) => {
+      if (noLyrics(error, id)) return null;
+      throw error;
+    });
     const body = text(shelf?.description);
     if (!body) return { lyrics: null };
     return {
@@ -348,6 +354,16 @@ export function lyrics(id) {
       source: text(shelf.footer).replace(/^Source:\s*/i, "") || null,
     };
   });
+}
+
+// youtubei.js throws these two when YouTube Music answers that a song has no
+// lyrics: no lyrics tab, or a lyrics page holding only a message (which it
+// tags with the video id). Anything else is a failed request.
+function noLyrics(error, id) {
+  return (
+    error?.message === "Could not find target tab." ||
+    (error?.info === id && typeof error?.message === "string")
+  );
 }
 
 // Another upload of the same song, for a track whose own audio is refused
