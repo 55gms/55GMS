@@ -2086,17 +2086,27 @@ window.GMSSaves = (() => {
   async function attach(gameId, { standalone = false } = {}) {
     activeGame = gameId;
     const ent = await entitlement();
-    session = { gameId, auto: Boolean(ent.autoSync), timer: 0, firstChange: 0 };
+    if (activeGame !== gameId) return;
+    const mine = {
+      gameId,
+      auto: Boolean(ent.autoSync),
+      timer: 0,
+      firstChange: 0,
+      interval: 0,
+      release: null,
+    };
+    session = mine;
     if (navigator.locks?.request) {
       navigator.locks.request(
         `gms-game:${gameId}`,
         { mode: "shared" },
-        () => new Promise(() => {}),
+        () => new Promise((resolve) => (mine.release = resolve)),
       );
     }
-    if (!session.auto) return;
+    if (!mine.auto) return;
     let lastHash = (await extract(gameId).catch(() => null))?.hash || null;
-    setInterval(async () => {
+    if (session !== mine) return;
+    mine.interval = setInterval(async () => {
       if (document.visibilityState === "hidden") return;
       const now = await extract(gameId).catch(() => null);
       if (now && now.hash !== lastHash) {
@@ -2108,6 +2118,28 @@ window.GMSSaves = (() => {
     if (standalone) scheduleUpload(gameId);
     connectSocket();
     setTimeout(() => processQueue({ skip: gameId }), 8000);
+  }
+
+  // Stops watching the running game when the play page is swapped away (the
+  // document lives on): ends the checks, frees the game's lock and sends
+  // its last changes, as closing the page would have.
+  function detach() {
+    const old = session;
+    activeGame = null;
+    session = null;
+    if (!old) return;
+    clearTimeout(old.timer);
+    clearTimeout(old.retry);
+    clearInterval(old.interval);
+    old.release?.();
+    if (old.auto && !suspended.has(old.gameId)) {
+      syncGame(old.gameId, {
+        mode: "auto",
+        canApply: () => false,
+        pull: () => false,
+        keepalive: true,
+      }).catch(() => {});
+    }
   }
 
   // Starts a play page's game frame once its cloud save is settled: for
@@ -2613,6 +2645,7 @@ window.GMSSaves = (() => {
   return {
     launch,
     attach,
+    detach,
     notify,
     background,
     processQueue,
