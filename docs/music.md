@@ -39,7 +39,7 @@ Every id is YouTube's: tracks are 11-character video ids, albums `MPREb_…`, ar
 
 A track is `{id, title, artist, artistId, artists: [{id, name}], album, albumId, duration, cover, art, explicit, stream}`. `cover` is 300 px and `art` 544 px, both already `/api/music/artwork` URLs. Albums are `{id, title, artist, artistId, year, type: "album"|"single", cover, art}` and artists `{id, name, cover}`.
 
-Errors are `{error}` with a status: 400 for a bad id or query, 403 from `source` when YouTube will not play the video here (age, region, removed), 404 when there is nothing, 502 when YouTube fails.
+Errors use `{error}`. A bad id or query returns 400. An unavailable video returns 403, a missing result returns 404, and an upstream failure returns 502. A YouTube bot check that the server cannot resolve returns 503.
 
 ## Playing a track
 
@@ -80,4 +80,8 @@ Hits are lines appended to `hits/<sha1 of key>`; a download holds `<file>.part` 
 
 ## Bot checks
 
-YouTube can start answering an IP with "Sign in to confirm you're not a bot" (it did to a development machine after a day of testing). yt-dlp then fails, `source` answers 503, and the server logs `music: YouTube bot check`. Kept songs still play. The way out is `YTDLP_COOKIES`: the path to a Netscape-format cookies file exported from a throwaway Google account signed in to YouTube, which yt-dlp then sends. Never use a real account: YouTube may ban accounts used this way.
+Each worker starts with anonymous yt-dlp lookups. If YouTube asks it to sign in to confirm it is human, the worker logs `music: YouTube bot check`. With `YTDLP_COOKIES` configured, it retries the lookup once with cookies. A successful retry starts a 30-minute window in which that worker uses cookies first. After the window expires, it tries anonymous lookups again.
+
+Set `YTDLP_COOKIES` to the absolute path of a Netscape-format YouTube cookie export outside the checkout, readable only by the service account. Each lookup uses a private temporary copy because yt-dlp writes back to its cookie file. The server reads the export again for each signed-in lookup, so replacing the file takes effect on the next one.
+
+If the file becomes unreadable or YouTube challenges the signed-in request during the window, the worker switches back to anonymous access and retries once. If the bot check persists or the initial cookie fallback fails, the player receives 503. Unavailable tracks still return 403 for the alternate-upload flow. Songs already on disk play without a lookup.

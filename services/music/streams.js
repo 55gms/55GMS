@@ -10,6 +10,8 @@
 import { spawn } from "node:child_process";
 import crypto from "node:crypto";
 import fs from "node:fs";
+import fsp from "node:fs/promises";
+import os from "node:os";
 import path from "node:path";
 import zlib from "node:zlib";
 import { fileURLToPath } from "node:url";
@@ -22,7 +24,7 @@ const ROOT = path.resolve(
 );
 export const BUNDLED_YTDLP = path.join(ROOT, "bin", "yt-dlp");
 
-const RESOLVE_TIMEOUT = 45 * 1000;
+const RESOLVE_TIMEOUT = 60 * 1000;
 const MAX_RESOLVING = 4;
 const UPDATE_EVERY = 24 * 60 * 60 * 1000;
 
@@ -144,29 +146,34 @@ const UNPLAYABLE =
 
 const BOT_CHECK = /not a bot|sign in to confirm you.re not/i;
 
-// YTDLP_COOKIES points yt-dlp at a Netscape cookies file from a throwaway
-// Google account, for when YouTube starts asking this server to sign in.
-function extraArgs() {
-  return process.env.YTDLP_COOKIES
-    ? ["--cookies", process.env.YTDLP_COOKIES]
-    : [];
-}
+// Only prefer cookies after a successful fallback. Each worker periodically
+// tries anonymous playback again, even under continuous load.
+const COOKIE_WINDOW = 30 * 60 * 1000;
+let cookiesUntil = 0;
 
-async function resolveFresh(id, quality) {
-  await slot();
+async function lookup(id, quality, cookieFile) {
+  const args = [
+    "--ignore-config",
+    "--no-warnings",
+    "--no-playlist",
+    "--no-progress",
+    "-f",
+    FORMATS[quality],
+    "--print",
+    "%(.{url,ext,acodec,filesize,duration})j",
+  ];
+  let directory;
   try {
-    const out = await runYtdlp([
-      ...extraArgs(),
-      "--no-warnings",
-      "--no-playlist",
-      "--no-progress",
-      "-f",
-      FORMATS[quality],
-      "--print",
-      "%(.{url,ext,acodec,filesize,duration})j",
-      "--",
-      id,
-    ]);
+    if (cookieFile) {
+      // yt-dlp rewrites its jar. Give every process a private, writable
+      // copy, including when the configured export is mounted read-only.
+      directory = await fsp.mkdtemp(path.join(os.tmpdir(), "gms-ytdlp-"));
+      const copy = path.join(directory, "cookies.txt");
+      await fsp.copyFile(cookieFile, copy);
+      await fsp.chmod(copy, 0o600);
+      args.push("--cookies", copy, "--js-runtimes", `node:${process.execPath}`);
+    }
+    const out = await runYtdlp([...args, "--", id]);
     const info = JSON.parse(out.trim().split("\n").pop());
     if (!info.url) throw new Error("yt-dlp returned no URL");
     const expire = Number(new URL(info.url).searchParams.get("expire")) * 1000;
@@ -178,13 +185,54 @@ async function resolveFresh(id, quality) {
       e: expire || Date.now() + 5 * 60 * 60 * 1000,
     };
   } catch (error) {
-    if (BOT_CHECK.test(error.message)) {
-      // YouTube wants this server's IP to sign in. Kept songs still play;
-      // see "Bot checks" in docs/music.md.
-      console.warn(`music: YouTube bot check for ${id}: ${error.message}`);
-      error.status = 503;
-    } else if (UNPLAYABLE.test(error.message)) error.status = 403;
+    // yt-dlp can append help text after the line describing the failure.
+    const message = error.stderr || error.message;
+    if (BOT_CHECK.test(message)) {
+      throw Object.assign(new Error("YouTube bot check"), { status: 503 });
+    }
+    if (UNPLAYABLE.test(message)) {
+      throw Object.assign(new Error("track unavailable"), { status: 403 });
+    }
+    if (cookieFile) {
+      console.warn(
+        `music: cookie lookup failed for ${id} (${error.code || "yt-dlp"})`,
+      );
+      throw Object.assign(new Error("cookie lookup failed"), { status: 503 });
+    }
     throw error;
+  } finally {
+    if (directory) {
+      await fsp.rm(directory, { recursive: true, force: true }).catch(() => {
+        console.warn("music: failed to remove temporary cookie directory");
+      });
+    }
+  }
+}
+
+async function resolveFresh(id, quality) {
+  await slot();
+  try {
+    const cookieFile = process.env.YTDLP_COOKIES;
+    const windowEnd = cookiesUntil;
+    const preferCookies = cookieFile && Date.now() < windowEnd;
+    try {
+      return await lookup(id, quality, preferCookies ? cookieFile : undefined);
+    } catch (error) {
+      if (error.status !== 503) throw error;
+      if (preferCookies) {
+        // A missing or expired jar should not block anonymous playback.
+        if (cookiesUntil === windowEnd) cookiesUntil = 0;
+        return await lookup(id, quality);
+      }
+      console.warn(`music: YouTube bot check for ${id}`);
+      if (!cookieFile) throw error;
+    }
+    const stream = await lookup(id, quality, cookieFile);
+    if (Date.now() >= cookiesUntil) {
+      cookiesUntil = Date.now() + COOKIE_WINDOW;
+      console.info("music: using cookies for 30 minutes");
+    }
+    return stream;
   } finally {
     release();
   }
@@ -233,18 +281,21 @@ export async function resolveSource(
   let pending = fresh ? undefined : resolved.get(key);
   if (!pending) {
     pending = resolveFresh(id, quality);
+    // Queue time and a cookie retry can span more than one process timeout.
+    // Only the latest lookup may update the entry after a fresh request.
+    resolved.set(key, pending, Infinity);
     // A token stays valid until its URL expires; stop handing it out a while
     // before, so a song started late does not die halfway.
     pending.then(
-      (p) =>
-        resolved.set(
-          key,
-          pending,
-          Math.max(60_000, p.e - Date.now() - 60 * 60 * 1000),
-        ),
-      () => resolved.delete(key),
+      (p) => {
+        if (resolved.get(key) !== pending) return;
+        const ttl = Math.max(60_000, p.e - Date.now() - 60 * 60 * 1000);
+        resolved.set(key, pending, ttl);
+      },
+      () => {
+        if (resolved.get(key) === pending) resolved.delete(key);
+      },
     );
-    resolved.set(key, pending, RESOLVE_TIMEOUT);
   }
   const payload = await pending;
   if (await popular) keep(id, quality, payload);
