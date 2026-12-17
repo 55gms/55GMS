@@ -94,50 +94,50 @@ For chat, run a PostgreSQL instance and `node setup-db.js` after configuring `PO
 
 ### Backend layout
 
-| Path                          | Purpose                                                                                                                                                                         |
-| ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `index.js`                    | Server entry point — Fastify routes, Socket.IO events, static file serving                                                                                                      |
-| `config/database.js`          | Sequelize PostgreSQL connection (pool: max 10)                                                                                                                                  |
-| `models/`                     | Sequelize ORM models: `Chat`, `Message`, `ChatMember`, `Friend`, `UserStatus`, `User`, `UserSave`, `Subscription`, `GameSave`, `GameSaveVersion`                                |
-| `routes/auth.js`              | Login/signup, the handle check and the signup captcha challenge                                                                                                                 |
-| `utils/captcha.js`            | Self-hosted signup captcha: a signed proof of work bound to the handle                                                                                                          |
-| `routes/users.js`             | Premium checks, the legacy full-browser backup (read-only while per-game saves are on)                                                                                          |
-| `routes/saves.js`             | Per-game cloud saves API (`/api/saves*`), session-only; see `docs/cloud-saves.md`                                                                                               |
-| `services/gameSaves.js`       | Per-game save storage, conflict resolution (higher progress, else latest), history, legacy import, retention                                                                    |
-| `services/learnedSaveKeys.js` | Storage names learned from uploads (never values), so a browser finds saves from before the agent ran                                                                           |
-| `services/saveBlobs.js`       | Save bytes: gzip in Postgres, or a BunnyCDN storage zone above `SAVE_INLINE_MAX_BYTES`                                                                                          |
-| `utils/saveRegistry.js`       | The game id rule, the site keys a game save may never hold, and `static/assets/json/saves.json`                                                                                 |
-| `utils/saveProgress.js`       | Progress adapters (read from the save, never guessed) and how two saves compare                                                                                                 |
-| `routes/onev1.js`             | 1v1.lol's backend on 55GMS accounts (`/api/1v1/*`): game tokens, its config, the game's own calls, and the multiplayer server's internal calls; see `docs/1v1-backend.md`       |
-| `services/onev1.js`           | 1v1.lol profiles, cosmetics, LOL Pass, leaderboards, and match results the multiplayer server decides (`applyMatch`)                                                            |
-| `services/onev1Coins.js`      | 1v1.lol coins: Stripe Checkout for coin packs, refunds and disputes, rewarded-ad grants                                                                                         |
-| `services/onev1Config.js`     | The 1v1.lol remote config (`utils/1v1-config.json`): prices, coin packs, LOL Pass tiers, readable competitive modes                                                             |
-| `services/onev1Schema.js`     | The `onev1_*` tables, created by `setup-db.js` and `scripts/add-1v1.js`                                                                                                         |
-| `routes/digdig.js`            | digdig.io on 55GMS accounts (`/api/digdig/*`): game tokens, and the multiplayer server's token checks, gold grants and skin purchases; see `docs/multiplayer.md`                |
-| `services/digdig.js`          | digdig.io gold (a ledger) and skins, at the prices in `utils/digdig-skins.json`; tables in `services/digdigSchema.js`                                                           |
-| `utils/mpInternal.js`         | The check on routes only the multiplayer server may call (loopback, no proxy, `MP_SHARED_SECRET`)                                                                               |
-| `routes/admin.js`             | Premium management for `/admin` and the game bot's Add games calls (`/api/admin/games/*`); allowed only for the session cookie of user `jiayang`                                |
-| `routes/billing.js`           | Stripe checkout, portal and status routes, and the webhook; loaded only with billing on                                                                                         |
-| `services/billing.js`         | Every Stripe call and the rule for who is premium (`recomputePremium`); see `docs/billing.md`                                                                                   |
-| `services/accounts.js`        | Account/save store; `ACCOUNT_BACKEND` picks the Worker (default) or local Postgres                                                                                              |
-| `routes/messaging.js`         | Full chat REST API (~962 lines)                                                                                                                                                 |
-| `routes/music.js`             | The music player API on YouTube Music (`/api/music/*`), plus the pass-through proxy the movie pages use for TMDB; see `docs/music.md`                                           |
-| `services/music/`             | `ytmusic.js` (metadata through youtubei.js), `streams.js` (audio through yt-dlp at `bin/yt-dlp`, sealed media tokens), `store.js` (played songs, covers and data kept on disk)   |
-| `utils/features.js`           | Turns accounts and chat on or off at boot from the env; see Environment Setup                                                                                                   |
-| `utils/userCache.js`          | In-memory user data cache                                                                                                                                                       |
-| `utils/handle.js`             | The handle rule (`@handle`: lowercase letters, numbers, dashes, 3 to 16) and the choose-by deadline                                                                             |
-| `utils/avatars.js`            | The preset avatar ids an account can pick; images are `static/img/avatars/<id>.svg`                                                                                             |
-| `scripts/migrate-handles.js`  | One-off username-to-handle migration; steps in `docs/handles-rollout.md`                                                                                                        |
-| `utils/blockingCache.js`      | In-memory blocked-user cache                                                                                                                                                    |
-| `utils/saveKeys.js`           | Which localStorage keys stay out of a cloud save (the proxy's `host@key` storage); mirrored in `account.html`                                                                   |
-| `utils/ads.js`                | Mounts 55GMS Ads at `/_ads` (and `/api/_ads`, where the session tells the edge who is Premium) when `ADS_SERVER_URL` and `ADS_API_KEY` are set                                  |
-| `utils/gameAssets.js`         | Relays `/misc/` files that are not on disk from the 55gms/assets mirror on jsDelivr                                                                                             |
-| `utils/legacyPlayPages.js`    | 301s the old per-game play pages (`/misc/play/<name>.html`) to the shared play page                                                                                             |
-| `utils/ads-edge/`             | Vendored edge module from the gms-ads repo; do not edit here                                                                                                                    |
-| `scripts/build.js`            | `npm run build`: builds `static/` into `dist/builds/<id>/` and points `dist/current` at it                                                                                      |
-| `scripts/build/`              | The build stages, and `check-output.js`, the check CI runs on the built tree                                                                                                    |
-| `deploy/`                     | Server-side deploy scripts run by the GitHub Actions deploy key (`docs/deploy.md`)                                                                                              |
-| `ecosystem.config.cjs`        | pm2 settings for production (cluster, 10 workers, `STATIC_ROOT`)                                                                                                                |
+| Path                          | Purpose                                                                                                                                                                        |
+| ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `index.js`                    | Server entry point — Fastify routes, Socket.IO events, static file serving                                                                                                     |
+| `config/database.js`          | Sequelize PostgreSQL connection (pool: max 10)                                                                                                                                 |
+| `models/`                     | Sequelize ORM models: `Chat`, `Message`, `ChatMember`, `Friend`, `UserStatus`, `User`, `UserSave`, `Subscription`, `GameSave`, `GameSaveVersion`                               |
+| `routes/auth.js`              | Login/signup, the handle check and the signup captcha challenge                                                                                                                |
+| `utils/captcha.js`            | Self-hosted signup captcha: a signed proof of work bound to the handle                                                                                                         |
+| `routes/users.js`             | Premium checks, the legacy full-browser backup (read-only while per-game saves are on)                                                                                         |
+| `routes/saves.js`             | Per-game cloud saves API (`/api/saves*`), session-only; see `docs/cloud-saves.md`                                                                                              |
+| `services/gameSaves.js`       | Per-game save storage, conflict resolution (higher progress, else latest), history, legacy import, retention                                                                   |
+| `services/learnedSaveKeys.js` | Storage names learned from uploads (never values), so a browser finds saves from before the agent ran                                                                          |
+| `services/saveBlobs.js`       | Save bytes: gzip in Postgres, or a BunnyCDN storage zone above `SAVE_INLINE_MAX_BYTES`                                                                                         |
+| `utils/saveRegistry.js`       | The game id rule, the site keys a game save may never hold, and `static/assets/json/saves.json`                                                                                |
+| `utils/saveProgress.js`       | Progress adapters (read from the save, never guessed) and how two saves compare                                                                                                |
+| `routes/onev1.js`             | 1v1.lol's backend on 55GMS accounts (`/api/1v1/*`): game tokens, its config, the game's own calls, and the multiplayer server's internal calls; see `docs/1v1-backend.md`      |
+| `services/onev1.js`           | 1v1.lol profiles, cosmetics, LOL Pass, leaderboards, and match results the multiplayer server decides (`applyMatch`)                                                           |
+| `services/onev1Coins.js`      | 1v1.lol coins: Stripe Checkout for coin packs, refunds and disputes, rewarded-ad grants                                                                                        |
+| `services/onev1Config.js`     | The 1v1.lol remote config (`utils/1v1-config.json`): prices, coin packs, LOL Pass tiers, readable competitive modes                                                            |
+| `services/onev1Schema.js`     | The `onev1_*` tables, created by `setup-db.js` and `scripts/add-1v1.js`                                                                                                        |
+| `routes/digdig.js`            | digdig.io on 55GMS accounts (`/api/digdig/*`): game tokens, and the multiplayer server's token checks, gold grants and skin purchases; see `docs/multiplayer.md`               |
+| `services/digdig.js`          | digdig.io gold (a ledger) and skins, at the prices in `utils/digdig-skins.json`; tables in `services/digdigSchema.js`                                                          |
+| `utils/mpInternal.js`         | The check on routes only the multiplayer server may call (loopback, no proxy, `MP_SHARED_SECRET`)                                                                              |
+| `routes/admin.js`             | Premium management for `/admin` and the game bot's Add games calls (`/api/admin/games/*`); allowed only for the session cookie of user `jiayang`                               |
+| `routes/billing.js`           | Stripe checkout, portal and status routes, and the webhook; loaded only with billing on                                                                                        |
+| `services/billing.js`         | Every Stripe call and the rule for who is premium (`recomputePremium`); see `docs/billing.md`                                                                                  |
+| `services/accounts.js`        | Account/save store; `ACCOUNT_BACKEND` picks the Worker (default) or local Postgres                                                                                             |
+| `routes/messaging.js`         | Full chat REST API (~962 lines)                                                                                                                                                |
+| `routes/music.js`             | The music player API on YouTube Music (`/api/music/*`), plus the pass-through proxy the movie pages use for TMDB; see `docs/music.md`                                          |
+| `services/music/`             | `ytmusic.js` (metadata through youtubei.js), `streams.js` (audio through yt-dlp at `bin/yt-dlp`, sealed media tokens), `store.js` (played songs, covers and data kept on disk) |
+| `utils/features.js`           | Turns accounts and chat on or off at boot from the env; see Environment Setup                                                                                                  |
+| `utils/userCache.js`          | In-memory user data cache                                                                                                                                                      |
+| `utils/handle.js`             | The handle rule (`@handle`: lowercase letters, numbers, dashes, 3 to 16) and the choose-by deadline                                                                            |
+| `utils/avatars.js`            | The preset avatar ids an account can pick; images are `static/img/avatars/<id>.svg`                                                                                            |
+| `scripts/migrate-handles.js`  | One-off username-to-handle migration; steps in `docs/handles-rollout.md`                                                                                                       |
+| `utils/blockingCache.js`      | In-memory blocked-user cache                                                                                                                                                   |
+| `utils/saveKeys.js`           | Which localStorage keys stay out of a cloud save (the proxy's `host@key` storage); mirrored in `account.html`                                                                  |
+| `utils/ads.js`                | Mounts 55GMS Ads at `/_ads` (and `/api/_ads`, where the session tells the edge who is Premium) when `ADS_SERVER_URL` and `ADS_API_KEY` are set                                 |
+| `utils/gameAssets.js`         | Relays `/misc/` files that are not on disk from the 55gms/assets mirror on jsDelivr                                                                                            |
+| `utils/legacyPlayPages.js`    | 301s the old per-game play pages (`/misc/play/<name>.html`) to the shared play page                                                                                            |
+| `utils/ads-edge/`             | Vendored edge module from the gms-ads repo; do not edit here                                                                                                                   |
+| `scripts/build.js`            | `npm run build`: builds `static/` into `dist/builds/<id>/` and points `dist/current` at it                                                                                     |
+| `scripts/build/`              | The build stages, and `check-output.js`, the check CI runs on the built tree                                                                                                   |
+| `deploy/`                     | Server-side deploy scripts run by the GitHub Actions deploy key (`docs/deploy.md`)                                                                                             |
+| `ecosystem.config.cjs`        | pm2 settings for production (cluster, 10 workers, `STATIC_ROOT`)                                                                                                               |
 
 ### Authentication flow
 
