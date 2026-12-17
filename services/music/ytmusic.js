@@ -1,0 +1,314 @@
+// YouTube Music metadata for the music player: search, albums, artists,
+// recommendations, charts and lyrics, normalised into the flat shapes the
+// client reads. Audio is resolved separately (services/music/streams.js).
+import { Innertube, Log } from "youtubei.js";
+import { TtlCache } from "./cache.js";
+
+Log.setLevel(Log.Level.NONE);
+
+// YouTube Music's own weekly chart playlists ("Top 100 Songs ...").
+const CHART_PLAYLISTS = {
+  us: "PL4fGSI1pDJn6O1LS0XSdF3RyO0Rq_LDeI",
+  global: "PL4fGSI1pDJn6puJdseH2Rt9sMvt9E2M4i",
+};
+// A session is reused for this long, then rebuilt in the background.
+const SESSION_TTL = 6 * 60 * 60 * 1000;
+
+let session = null;
+
+async function yt() {
+  if (session && Date.now() - session.at < SESSION_TTL) return session.client;
+  const pending = Innertube.create({
+    generate_session_locally: true,
+    retrieve_player: false,
+  }).then((client) => {
+    session = { client, at: Date.now() };
+    return client;
+  });
+  // A stale session still works while its replacement is built.
+  if (session) {
+    pending.catch(() => {});
+    return session.client;
+  }
+  return pending;
+}
+
+const cache = new TtlCache(2000);
+
+async function cached(key, ttl, load) {
+  const hit = cache.get(key);
+  if (hit) return hit;
+  const value = Promise.resolve().then(load);
+  cache.set(key, value, ttl);
+  value.catch(() => cache.delete(key));
+  return value;
+}
+
+// --- normalising -----------------------------------------------------------
+
+function text(value) {
+  if (value == null) return "";
+  if (typeof value === "string") return value;
+  return String(value.text ?? value.toString?.() ?? "");
+}
+
+function thumbnailList(item) {
+  const t = item?.thumbnails ?? item?.thumbnail;
+  if (Array.isArray(t)) return t;
+  if (Array.isArray(t?.contents)) return t.contents;
+  return [];
+}
+
+// Google image hosts take the size in the URL, so one source gives both a
+// card cover and a large player image.
+function artwork(item, size) {
+  const list = thumbnailList(item);
+  if (!list.length) return "";
+  const best = list.reduce((a, b) => ((b.width || 0) > (a.width || 0) ? b : a));
+  let url = best.url || "";
+  if (/googleusercontent\.com|ggpht\.com/.test(url)) {
+    url = url.replace(/=w\d+-h\d+[^/?#]*$/, `=w${size}-h${size}-l90-rj`);
+  }
+  return url ? `/api/music/artwork?url=${encodeURIComponent(url)}` : "";
+}
+
+function artistList(item) {
+  const list = item?.artists ?? item?.authors ?? [];
+  const out = list
+    .filter((a) => a?.name)
+    .map((a) => ({ id: a.channel_id || null, name: a.name }));
+  if (!out.length) {
+    const name = text(item?.author?.name ?? item?.author);
+    if (name) out.push({ id: item?.author?.channel_id || null, name });
+  }
+  return out;
+}
+
+function seconds(duration) {
+  if (typeof duration === "number") return duration;
+  return duration?.seconds || 0;
+}
+
+export function normaliseTrack(item, extra = {}) {
+  const id = item?.id ?? item?.video_id;
+  if (!id) return null;
+  let artists = artistList(item);
+  if (!artists.length && extra.artist) {
+    artists = [{ id: extra.artistId || null, name: extra.artist }];
+  }
+  const album = item?.album;
+  return {
+    id,
+    title: text(item.title ?? item.name),
+    artist: artists.map((a) => a.name).join(", ") || extra.artist || "",
+    artistId: artists[0]?.id || extra.artistId || null,
+    artists,
+    album: text(album?.name ?? album) || extra.album || "",
+    albumId: album?.id || extra.albumId || null,
+    duration: seconds(item.duration),
+    cover: artwork(item, 300) || extra.cover || "",
+    art: artwork(item, 544) || extra.art || "",
+    explicit: (item.badges || []).some((b) =>
+      /explicit/i.test(b?.icon_type || b?.label || ""),
+    ),
+    stream: `/api/music/source/${id}`,
+  };
+}
+
+function normaliseAlbum(item) {
+  if (!item?.id) return null;
+  const artists = artistList(item);
+  const subtitle = text(item.subtitle);
+  return {
+    id: item.id,
+    title: text(item.title ?? item.name),
+    artist: artists.map((a) => a.name).join(", "),
+    artistId: artists[0]?.id || null,
+    year: item.year || subtitle.match(/\b(19|20)\d{2}\b/)?.[0] || "",
+    type: /single|ep\b/i.test(subtitle) ? "single" : "album",
+    cover: artwork(item, 300),
+    art: artwork(item, 544),
+  };
+}
+
+function normaliseArtist(item) {
+  if (!item?.id) return null;
+  return {
+    id: item.id,
+    name: text(item.name ?? item.title),
+    cover: artwork(item, 300),
+  };
+}
+
+const compact = (list) => list.filter(Boolean);
+// Only playable songs and videos; search also returns podcasts and the like.
+const isTrack = (item) =>
+  item &&
+  (item.item_type === "song" ||
+    item.item_type === "video" ||
+    item.type === "PlaylistPanelVideo" ||
+    !item.item_type);
+
+// --- API -------------------------------------------------------------------
+
+const MINUTE = 60 * 1000;
+const HOUR = 60 * MINUTE;
+
+export function search(query, type = "songs") {
+  const kind = { songs: "song", albums: "album", artists: "artist" }[type];
+  if (!kind) throw Object.assign(new Error("unknown type"), { status: 400 });
+  return cached(
+    `search:${type}:${query.toLowerCase()}`,
+    30 * MINUTE,
+    async () => {
+      const client = await yt();
+      const result = await client.music.search(query, { type: kind });
+      const shelf =
+        result[type]?.contents ?? result.contents?.[0]?.contents ?? [];
+      if (type === "albums")
+        return { albums: compact(shelf.map(normaliseAlbum)) };
+      if (type === "artists")
+        return { artists: compact(shelf.map(normaliseArtist)) };
+      return {
+        tracks: compact(shelf.filter(isTrack).map((s) => normaliseTrack(s))),
+      };
+    },
+  );
+}
+
+export function track(id) {
+  return cached(`track:${id}`, 6 * HOUR, async () => {
+    const client = await yt();
+    // The up-next queue's first entry is the track itself, with album and
+    // artist links that the player response lacks.
+    const next = await client.music.getUpNext(id, false).catch(() => null);
+    const first = next?.contents?.find((c) => c.video_id === id);
+    if (first) return normaliseTrack(first);
+    const info = await client.music.getInfo(id);
+    const b = info.basic_info;
+    return normaliseTrack({
+      id: b.id,
+      title: b.title,
+      author: { name: b.author, channel_id: b.channel_id },
+      duration: b.duration,
+      thumbnail: b.thumbnail,
+    });
+  });
+}
+
+export function album(id) {
+  return cached(`album:${id}`, 6 * HOUR, async () => {
+    const client = await yt();
+    const page = await client.music.getAlbum(id);
+    const header = page.header ?? {};
+    const strap = header.strapline_text_one;
+    const artistRun = strap?.runs?.find((r) => r.endpoint?.payload?.browseId);
+    const info = {
+      id,
+      title: text(header.title),
+      artist: text(strap) || "",
+      artistId: artistRun?.endpoint?.payload?.browseId || null,
+      year: text(header.subtitle).match(/\b(19|20)\d{2}\b/)?.[0] || "",
+      description: text(header.description?.description ?? header.description),
+      cover: artwork(header, 300),
+      art: artwork(header, 544),
+    };
+    const extra = {
+      album: info.title,
+      albumId: id,
+      artist: info.artist,
+      artistId: info.artistId,
+      cover: info.cover,
+      art: info.art,
+    };
+    const tracks = compact(
+      (page.contents ?? []).map((t) => normaliseTrack(t, extra)),
+    );
+    return { album: info, tracks };
+  });
+}
+
+export function artist(id) {
+  return cached(`artist:${id}`, 6 * HOUR, async () => {
+    const client = await yt();
+    const page = await client.music.getArtist(id);
+    const header = page.header ?? {};
+    const sections = page.sections ?? [];
+    const titled = (re) =>
+      sections.find((s) => re.test(text(s.header?.title ?? s.title)));
+    const songs =
+      titled(/songs/i) ?? sections.find((s) => s.type === "MusicShelf");
+    const albums = titled(/^albums/i);
+    const singles = titled(/singles/i);
+    const similar = titled(/might also like|similar/i);
+    return {
+      artist: {
+        id,
+        name: text(header.title),
+        description: text(header.description),
+        cover: artwork(header, 544),
+      },
+      popular: compact((songs?.contents ?? []).map((t) => normaliseTrack(t))),
+      albums: compact([
+        ...(albums?.contents ?? []).map(normaliseAlbum),
+        ...(singles?.contents ?? []).map((a) => {
+          const out = normaliseAlbum(a);
+          if (out) out.type = "single";
+          return out;
+        }),
+      ]),
+      similar: compact((similar?.contents ?? []).map(normaliseArtist)),
+    };
+  });
+}
+
+export function recommendations(seed) {
+  return cached(`recs:${seed}`, 1 * HOUR, async () => {
+    const client = await yt();
+    const next = await client.music.getUpNext(seed, true);
+    const tracks = compact(
+      (next.contents ?? [])
+        .filter((c) => c.video_id && c.video_id !== seed)
+        .map((c) => normaliseTrack(c)),
+    );
+    return { tracks };
+  });
+}
+
+export function chart(region = "us") {
+  const id = CHART_PLAYLISTS[region] ?? CHART_PLAYLISTS.us;
+  return cached(`chart:${id}`, 3 * HOUR, async () => {
+    const client = await yt();
+    const playlist = await client.music.getPlaylist(id);
+    const tracks = compact(
+      (playlist.contents ?? []).filter(isTrack).map((t) => normaliseTrack(t)),
+    );
+    return { tracks };
+  });
+}
+
+export function lyrics(id) {
+  return cached(`lyrics:${id}`, 24 * HOUR, async () => {
+    const client = await yt();
+    const shelf = await client.music.getLyrics(id).catch(() => null);
+    const body = text(shelf?.description);
+    if (!body) return { lyrics: null };
+    return {
+      lyrics: body,
+      source: text(shelf.footer).replace(/^Source:\s*/i, "") || null,
+    };
+  });
+}
+
+// Another upload of the same song, for a track whose own audio is refused
+// (blocked in this region, age-restricted, removed).
+export async function alternate(id) {
+  const original = await track(id);
+  const query = `${original.title} ${original.artist}`.trim();
+  const { tracks } = await search(query, "songs");
+  const close = (t) =>
+    !original.duration ||
+    !t.duration ||
+    Math.abs(t.duration - original.duration) <= 8;
+  return tracks.find((t) => t.id !== id && close(t)) ?? null;
+}

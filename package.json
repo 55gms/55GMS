@@ -40,7 +40,8 @@
     "sequelize": "^6.37.8",
     "socket.io": "^4.8.1",
     "stripe": "^23.0.0",
-    "uuid": "^11.1.1"
+    "uuid": "^11.1.1",
+    "youtubei.js": "^18.3.0"
   },
   "overrides": {
     "sequelize": {

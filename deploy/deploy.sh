@@ -101,12 +101,21 @@ epoxy_health() {
   curl -fs -o /dev/null "http://127.0.0.1:$EPOXY_PORT/"
 }
 
+# The music player resolves audio with yt-dlp (bin/yt-dlp, git-ignored). A
+# missing or failed copy only breaks music, so it never fails a deploy.
+ensure_ytdlp() {
+  [[ -x bin/yt-dlp ]] && return 0
+  log "installing yt-dlp"
+  node scripts/setup-yt-dlp.js || log "yt-dlp install failed; music playback is off"
+}
+
 # apply <from> <to> <preflight: yes|no>
 apply() {
   local root_before
   root_before="$(static_root)"
   install_and_build "$1" "$2" || return 1
   update_epoxy "$1" "$2" || return 1
+  ensure_ytdlp
   # The first build to produce dist/ (or a build step being removed) changes
   # what the workers serve, which only a reload picks up.
   if needs_reload "$1" "$2" || [[ "$(static_root)" != "$root_before" ]]; then
