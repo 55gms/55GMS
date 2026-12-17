@@ -104,7 +104,7 @@ epoxy_health() {
 # The music player resolves audio with yt-dlp (bin/yt-dlp, git-ignored). A
 # missing or failed copy only breaks music, so it never fails a deploy.
 ensure_ytdlp() {
-  [[ -x bin/yt-dlp ]] && return 0
+  [[ -x bin/yt-dlp ]] && timeout 15 bin/yt-dlp --version >/dev/null 2>&1 && return 0
   log "installing yt-dlp"
   node scripts/setup-yt-dlp.js || log "yt-dlp install failed; music playback is off"
 }

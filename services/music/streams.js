@@ -21,9 +21,12 @@ const ROOT = path.resolve(
   "../..",
 );
 export const BUNDLED_YTDLP = path.join(ROOT, "bin", "yt-dlp");
+const SETUP_YTDLP = path.join(ROOT, "scripts", "setup-yt-dlp.js");
 
 const RESOLVE_TIMEOUT = 60 * 1000;
+const QUEUE_TIMEOUT = 15 * 1000;
 const MAX_RESOLVING = 4;
+const MAX_QUEUE = 16;
 const UPDATE_EVERY = 24 * 60 * 60 * 1000;
 
 // Formats in order of preference. 140 is AAC in MP4 (~128 kbps), which every
@@ -45,28 +48,76 @@ const resolved = new TtlCache(3000);
 let running = 0;
 const waiting = [];
 
-async function slot() {
+function busyError(message) {
+  return Object.assign(new Error(message), { status: 503 });
+}
+
+function abortError() {
+  return Object.assign(new Error("request aborted"), {
+    code: "ABORT_ERR",
+    status: 499,
+  });
+}
+
+function removeWaiter(waiter) {
+  const index = waiting.indexOf(waiter);
+  if (index !== -1) waiting.splice(index, 1);
+}
+
+async function slot(signal, onGrant) {
+  if (signal?.aborted) throw abortError();
   if (running < MAX_RESOLVING) {
     running++;
+    onGrant?.();
     return;
   }
-  await new Promise((resolve) => waiting.push(resolve));
-  running++;
+  if (waiting.length >= MAX_QUEUE) {
+    throw busyError("resolution queue full");
+  }
+  await new Promise((resolve, reject) => {
+    let settled = false;
+    const finish = (fn, value) => {
+      if (settled) return;
+      settled = true;
+      clearTimeout(timer);
+      signal?.removeEventListener("abort", onAbort);
+      fn(value);
+    };
+    const waiter = {
+      grant() {
+        running++;
+        onGrant?.();
+        finish(resolve);
+      },
+    };
+    const onAbort = () => {
+      removeWaiter(waiter);
+      finish(reject, abortError());
+    };
+    const timer = setTimeout(() => {
+      removeWaiter(waiter);
+      finish(reject, busyError("resolution queue timed out"));
+    }, QUEUE_TIMEOUT);
+    timer.unref?.();
+    signal?.addEventListener("abort", onAbort, { once: true });
+    waiting.push(waiter);
+  });
 }
 
 function release() {
   running--;
-  waiting.shift()?.();
+  const next = waiting.shift();
+  if (next) next.grant();
 }
 
-function runYtdlp(args) {
+function runCommand(command, args, timeout = RESOLVE_TIMEOUT) {
   return new Promise((resolve, reject) => {
-    const child = spawn(ytdlpPath(), args, {
+    const child = spawn(command, args, {
       stdio: ["ignore", "pipe", "pipe"],
     });
     let out = "";
     let err = "";
-    const timer = setTimeout(() => child.kill("SIGKILL"), RESOLVE_TIMEOUT);
+    const timer = setTimeout(() => child.kill("SIGKILL"), timeout);
     child.stdout.on("data", (d) => (out += d));
     child.stderr.on("data", (d) => (err += d));
     child.on("error", (e) => {
@@ -79,12 +130,18 @@ function runYtdlp(args) {
       else
         reject(
           Object.assign(
-            new Error(err.trim().split("\n").pop() || `yt-dlp exited ${code}`),
+            new Error(
+              err.trim().split("\n").pop() || `${command} exited ${code}`,
+            ),
             { stderr: err },
           ),
         );
     });
   });
+}
+
+function runYtdlp(args) {
+  return runCommand(ytdlpPath(), args, RESOLVE_TIMEOUT);
 }
 
 // Errors yt-dlp reports for a video nobody can play from here; the client
@@ -187,8 +244,8 @@ async function lookup(id, quality, cookieFile) {
   }
 }
 
-async function resolveFresh(id, quality) {
-  await slot();
+async function resolveFresh(id, quality, signal, onStart) {
+  await slot(signal, onStart);
   try {
     const cookieFile = process.env.YTDLP_COOKIES;
     const windowEnd = cookiesUntil;
@@ -240,41 +297,83 @@ function keep(id, quality, payload) {
     );
 }
 
+function awaitEntry(entry, signal) {
+  if (signal?.aborted) return Promise.reject(abortError());
+  entry.subscribers++;
+  return new Promise((resolve, reject) => {
+    let done = false;
+    const cleanup = () => {
+      if (done) return false;
+      done = true;
+      signal?.removeEventListener("abort", onAbort);
+      entry.subscribers--;
+      return true;
+    };
+    const onAbort = () => {
+      if (!cleanup()) return;
+      if (entry.queued && entry.subscribers === 0) {
+        entry.queueAbort.abort();
+      }
+      reject(abortError());
+    };
+    signal?.addEventListener("abort", onAbort, { once: true });
+    entry.promise.then(
+      (value) => {
+        if (cleanup()) resolve(value);
+      },
+      (error) => {
+        if (cleanup()) reject(error);
+      },
+    );
+  });
+}
+
 // Where a song's audio is: kept on this server's disk ({kept: true}), or a
 // googlevideo URL ({kept: false, url, expires}). Never sent to the browser as
 // is; routes/music.js turns it into a ticket.
 export async function resolveSource(
   id,
-  { quality = "normal", fresh = false } = {},
+  { quality = "normal", fresh = false, signal } = {},
 ) {
+  if (signal?.aborted) throw abortError();
   if (!FORMATS[quality]) quality = "normal";
   const kept = await keptAudio(id, quality);
+  if (signal?.aborted) throw abortError();
   if (kept) {
     return { kept: true, mime: kept.type, duration: kept.duration ?? null };
   }
   const popular = store.hit(`audio:${quality}:${id}`);
   const key = `${quality}:${id}`;
-  let pending = fresh ? undefined : resolved.get(key);
-  if (!pending) {
-    pending = resolveFresh(id, quality);
+  let entry = fresh ? undefined : resolved.get(key);
+  if (!entry) {
+    if (running >= MAX_RESOLVING && waiting.length >= MAX_QUEUE) {
+      throw busyError("resolution queue full");
+    }
+    const queueAbort = new AbortController();
+    entry = { promise: null, queueAbort, subscribers: 0, queued: true };
+    entry.promise = resolveFresh(id, quality, queueAbort.signal, () => {
+      entry.queued = false;
+    });
     // Queue time and a cookie retry can span more than one process timeout.
     // Only the latest lookup may update the entry after a fresh request.
-    resolved.set(key, pending, Infinity);
+    resolved.set(key, entry, Infinity);
     // A URL stays valid until it expires; stop handing it out a while
     // before, so a song started late does not die halfway.
-    pending.then(
+    entry.promise.then(
       (p) => {
-        if (resolved.get(key) !== pending) return;
+        entry.queued = false;
+        if (resolved.get(key) !== entry) return;
         if (p.kept) return resolved.delete(key);
         const ttl = Math.max(60_000, p.e - Date.now() - 60 * 60 * 1000);
-        resolved.set(key, pending, ttl);
+        resolved.set(key, entry, ttl);
       },
       () => {
-        if (resolved.get(key) === pending) resolved.delete(key);
+        entry.queued = false;
+        if (resolved.get(key) === entry) resolved.delete(key);
       },
     );
   }
-  const payload = await pending;
+  const payload = await awaitEntry(entry, signal);
   if (payload.kept) {
     return { kept: true, mime: payload.t, duration: payload.d };
   }
@@ -298,10 +397,10 @@ export function startSelfUpdate(log = console) {
   if (instance && instance !== "0") return;
   if (ytdlpPath() !== BUNDLED_YTDLP) return;
   const update = () =>
-    runYtdlp(["-U"]).then(
+    runCommand(process.execPath, [SETUP_YTDLP], 150_000).then(
       (out) => {
         const line = out.trim().split("\n").pop();
-        if (/updated/i.test(line)) log.info?.(`yt-dlp: ${line}`);
+        if (/updated|installed/i.test(line)) log.info?.(`yt-dlp: ${line}`);
       },
       (e) => log.warn?.(`yt-dlp update failed: ${e.message}`),
     );
