@@ -3,6 +3,11 @@
    Every colour comes from the theme's --site-* values. */
 
 :root {
+  /* Motion: one quick curve for hovers, one long glide for things arriving. */
+  --mu-ease: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --mu-glide: cubic-bezier(0.16, 1, 0.3, 1);
+  --mu-fast: 0.18s;
+  --mu-slow: 0.45s;
   --music-panel: color-mix(in srgb, var(--site-bg) 82%, #000);
   --music-side: color-mix(in srgb, var(--site-bg) 74%, #000);
   --music-raise: color-mix(in srgb, var(--site-text) 7%, transparent);
@@ -49,6 +54,17 @@
   color: inherit;
   font: inherit;
   cursor: pointer;
+  transition:
+    color var(--mu-fast) var(--mu-ease),
+    background-color var(--mu-fast) var(--mu-ease),
+    opacity var(--mu-fast) var(--mu-ease),
+    transform var(--mu-fast) var(--mu-ease);
+}
+
+.gms-music button:active:not(:disabled),
+#gms-mini button:active:not(:disabled),
+#gms-lyrics button:active:not(:disabled) {
+  transform: scale(0.92);
 }
 
 .gms-music button:focus-visible,
@@ -87,7 +103,20 @@
   -webkit-font-smoothing: antialiased;
   transition:
     opacity 0.18s ease,
-    transform 0.18s ease;
+    transform 0.18s ease,
+    box-shadow var(--mu-slow) var(--mu-glide);
+  animation: gms-mini-in 0.55s var(--mu-glide);
+}
+
+#gms-mini:hover {
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.45);
+}
+
+@keyframes gms-mini-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.96);
+  }
 }
 
 #gms-mini[hidden],
@@ -112,6 +141,11 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  transition: transform var(--mu-slow) var(--mu-glide);
+}
+
+#gms-mini .mini-cover:hover img {
+  transform: scale(1.08);
 }
 
 #gms-mini .mini-text {
@@ -176,6 +210,10 @@
   border-radius: 50%;
   background: var(--site-text);
   color: var(--music-panel);
+}
+
+#gms-mini .play:hover {
+  transform: scale(1.08);
 }
 
 #gms-mini .play svg {
@@ -263,7 +301,31 @@
   border-radius: 4px;
   object-fit: cover;
   background: var(--music-raise-2);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
   flex: none;
+}
+
+/* A new song's cover and title settle in (music-bar.js adds .is-new). */
+.gms-bar .bar-now.is-new img {
+  animation: gms-cover-in 0.6s var(--mu-glide);
+}
+
+.gms-bar .bar-now.is-new .bar-text {
+  animation: gms-text-in 0.5s var(--mu-glide);
+}
+
+@keyframes gms-cover-in {
+  from {
+    opacity: 0;
+    transform: scale(0.88);
+  }
+}
+
+@keyframes gms-text-in {
+  from {
+    opacity: 0;
+    transform: translateX(-8px);
+  }
 }
 
 .gms-bar .bar-text {
@@ -318,8 +380,35 @@
 .gms-bar .bar-buttons {
   display: flex;
   align-items: center;
-  gap: 20px;
+  gap: 22px;
   color: var(--site-muted);
+}
+
+/* Shuffle and repeat show a dot under them while on. */
+.gms-bar :is(.shuffle, .repeat) {
+  position: relative;
+}
+
+.gms-bar :is(.shuffle, .repeat)::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -7px;
+  width: 4px;
+  height: 4px;
+  margin-left: -2px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0;
+  transform: scale(0);
+  transition:
+    opacity var(--mu-fast) var(--mu-ease),
+    transform var(--mu-slow) var(--mu-glide);
+}
+
+.gms-bar :is(.shuffle, .repeat).is-on::after {
+  opacity: 1;
+  transform: none;
 }
 
 .gms-bar .bar-buttons button:hover,
@@ -347,7 +436,7 @@
 }
 
 .gms-bar .play:hover {
-  transform: scale(1.04);
+  transform: scale(1.08);
 }
 
 .gms-bar .play svg {
@@ -390,36 +479,65 @@
   -webkit-appearance: none;
 }
 
+.gms-range {
+  --tint: color-mix(in srgb, var(--site-text) 80%, transparent);
+}
+
+.gms-range:hover,
+.gms-range:focus-visible {
+  --tint: var(--site-accent);
+}
+
 .gms-range::-webkit-slider-runnable-track {
-  height: 4px;
-  border-radius: 4px;
+  height: 3px;
+  border-radius: 3px;
   background: linear-gradient(
     90deg,
-    var(--site-text) var(--fill),
+    var(--tint) var(--fill),
     var(--music-raise-2) var(--fill)
   );
+  transition: height var(--mu-fast) var(--mu-ease);
 }
 
 .gms-range::-moz-range-track {
-  height: 4px;
-  border-radius: 4px;
+  height: 3px;
+  border-radius: 3px;
   background: linear-gradient(
     90deg,
-    var(--site-text) var(--fill),
+    var(--tint) var(--fill),
     var(--music-raise-2) var(--fill)
   );
 }
 
+.gms-range:hover::-webkit-slider-runnable-track,
+.gms-range:focus-visible::-webkit-slider-runnable-track {
+  height: 5px;
+}
+
+.gms-range:hover::-moz-range-track,
+.gms-range:focus-visible::-moz-range-track {
+  height: 5px;
+}
+
+/* margin-top centres the 12px thumb on the 3px track, and on the 5px one. */
 .gms-range::-webkit-slider-thumb {
   width: 12px;
   height: 12px;
-  margin-top: -4px;
+  margin-top: -4.5px;
   border: 0;
   border-radius: 50%;
   background: var(--site-text);
-  opacity: 0;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+  transform: scale(0);
+  transition: transform var(--mu-fast) var(--mu-ease);
   appearance: none;
   -webkit-appearance: none;
+}
+
+.gms-range:hover::-webkit-slider-thumb,
+.gms-range:focus-visible::-webkit-slider-thumb {
+  margin-top: -3.5px;
+  transform: none;
 }
 
 .gms-range::-moz-range-thumb {
@@ -428,17 +546,14 @@
   border: 0;
   border-radius: 50%;
   background: var(--site-text);
-  opacity: 0;
-}
-
-.gms-range:hover::-webkit-slider-thumb,
-.gms-range:focus-visible::-webkit-slider-thumb {
-  opacity: 1;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+  transform: scale(0);
+  transition: transform var(--mu-fast) var(--mu-ease);
 }
 
 .gms-range:hover::-moz-range-thumb,
 .gms-range:focus-visible::-moz-range-thumb {
-  opacity: 1;
+  transform: none;
 }
 
 .gms-bar .bar-right {
@@ -502,8 +617,12 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  #gms-lyrics {
-    animation: none;
+  #gms-lyrics,
+  #gms-lyrics *,
+  #gms-mini,
+  .gms-bar * {
+    animation: none !important;
+    transition-duration: 1ms !important;
   }
 }
 
@@ -511,9 +630,20 @@
   position: absolute;
   inset: -80px;
   background: center / cover no-repeat;
-  filter: blur(70px) saturate(1.2);
-  opacity: 0.55;
-  transition: background-image 0.4s ease;
+  filter: blur(80px) saturate(1.4);
+  opacity: 0.6;
+  transition: background-image 0.8s ease;
+  animation: gms-wash-drift 30s ease-in-out infinite alternate;
+}
+
+/* The colour behind drifts slowly, so the screen never looks frozen. */
+@keyframes gms-wash-drift {
+  from {
+    transform: scale(1.1) rotate(0deg);
+  }
+  to {
+    transform: scale(1.3) rotate(8deg);
+  }
 }
 
 #gms-lyrics .ly-shade {
@@ -588,6 +718,7 @@
   object-fit: cover;
   background: rgba(255, 255, 255, 0.08);
   box-shadow: 0 30px 70px rgba(0, 0, 0, 0.45);
+  animation: gms-cover-in 0.7s var(--mu-glide);
 }
 
 #gms-lyrics .ly-cover b {
@@ -632,14 +763,17 @@
   margin: 0 0 22px;
   padding: 0;
   color: rgba(255, 255, 255, 0.38);
-  font-size: 34px;
+  font-size: 36px;
   font-weight: 700;
   line-height: 1.18;
-  letter-spacing: -0.4px;
+  letter-spacing: -0.02em;
   text-align: left;
+  transform: scale(0.94);
+  transform-origin: left center;
   transition:
-    color 0.25s ease,
-    font-size 0.25s ease;
+    color 0.5s var(--mu-ease),
+    transform 0.6s var(--mu-glide),
+    filter 0.5s var(--mu-ease);
 }
 
 #gms-lyrics .ly-line:hover {
@@ -652,7 +786,8 @@
 
 #gms-lyrics .ly-line.is-now {
   color: #fff;
-  font-size: 38px;
+  transform: none;
+  text-shadow: 0 0 30px rgba(255, 255, 255, 0.18);
 }
 
 #gms-lyrics .ly-plain {
@@ -787,10 +922,7 @@
     height: 100%;
   }
   #gms-lyrics .ly-line {
-    font-size: 24px;
-  }
-  #gms-lyrics .ly-line.is-now {
-    font-size: 27px;
+    font-size: 26px;
   }
   #gms-lyrics .ly-note {
     bottom: 120px;

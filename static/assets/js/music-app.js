@@ -327,6 +327,7 @@ function createApp(main) {
   }
 
   function onState(s) {
+    main.classList.toggle("is-paused", !s.playing);
     const id = s.track?.id ?? null;
     if (id !== lastPlayingId) markPlaying();
     const ctxKey = s.context ? `${s.context.type}:${s.context.id ?? ""}` : "";
@@ -432,6 +433,32 @@ function createApp(main) {
     "shuffle-all"(el) {
       playFrom(el.dataset.list, 0, { shuffle: true });
     },
+    async "play-card"(el) {
+      if (!music || el.disabled) return;
+      el.disabled = true;
+      el.classList.add("is-loading");
+      try {
+        const { tracks, ctx } = await cardTracks(
+          el.dataset.kind,
+          el.dataset.id,
+        );
+        if (!tracks.length) return toast("Nothing here can play");
+        music.play(tracks, 0, ctx);
+      } catch {
+        toast("Couldn't play this");
+      } finally {
+        el.disabled = false;
+        el.classList.remove("is-loading");
+      }
+    },
+    "scroll-row"(el) {
+      const row = el.closest(".mu-sec")?.querySelector(".mu-cards.row");
+      if (!row) return;
+      row.scrollBy({
+        left: Number(el.dataset.dir) * row.clientWidth * 0.9,
+        behavior: "smooth",
+      });
+    },
     "more-cards"(el) {
       const items = currentEl?._cards?.[el.dataset.key];
       if (items) views.moreCards(el, items);
@@ -449,6 +476,54 @@ function createApp(main) {
       );
     },
   };
+
+  // The songs a card's play button starts, with the context the page itself
+  // would give them.
+  async function cardTracks(kind, id) {
+    if (kind === "album") {
+      const d = await cached(`albums/${id}`);
+      return {
+        tracks: d.tracks || [],
+        ctx: { type: "album", id, title: d.album?.title },
+      };
+    }
+    if (kind === "artist") {
+      const d = await cached(`artists/${id}`);
+      return {
+        tracks: d.popular || [],
+        ctx: { type: "artist", id, title: d.artist?.name },
+      };
+    }
+    if (kind === "yt") {
+      const d = await cached(`playlists/${id}`);
+      return {
+        tracks: d.tracks || [],
+        ctx: { type: "playlist", id, title: d.playlist?.title, source: "yt" },
+      };
+    }
+    if (kind === "mix") {
+      const [d, seed] = await Promise.all([
+        cached(`recommendations/${id}`),
+        cached(`tracks/${id}`).catch(() => null),
+      ]);
+      return {
+        tracks: d.tracks || [],
+        ctx: {
+          type: "mix",
+          id,
+          title: seed?.artist ? `${seed.artist} Mix` : "Mix",
+        },
+      };
+    }
+    if (kind === "playlist") {
+      const d = await api(`library/playlists/${id}`);
+      return {
+        tracks: (d.tracks || []).filter((r) => !r.missing).map((r) => r.track),
+        ctx: { type: "playlist", id, title: d.playlist?.name, own: true },
+      };
+    }
+    return { tracks: [], ctx: null };
+  }
 
   function act(name, el, e) {
     const fn = actions[name];
@@ -530,6 +605,15 @@ function createApp(main) {
           },
           20000 + Math.random() * 20000,
         );
+      },
+      true,
+    );
+    // Covers fade in as they arrive rather than popping in.
+    main.addEventListener(
+      "load",
+      (e) => {
+        if (e.target instanceof HTMLImageElement)
+          e.target.classList.add("is-in");
       },
       true,
     );

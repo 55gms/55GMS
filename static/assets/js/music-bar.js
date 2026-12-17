@@ -37,6 +37,7 @@ export function mountBar(el, music, opts = {}) {
     </div>`;
 
   const $ = (s) => el.querySelector(s);
+  const nowEl = $(".bar-now");
   const img = $(".bar-now img");
   img.addEventListener("error", () => (img.hidden = true));
   const title = $(".bar-text b");
@@ -70,6 +71,12 @@ export function mountBar(el, music, opts = {}) {
   function render(s) {
     const t = s.track;
     if (t?.id !== trackId) {
+      // Replays the settle-in animation for the new song.
+      if (trackId && t) {
+        nowEl.classList.remove("is-new");
+        void nowEl.offsetWidth;
+        nowEl.classList.add("is-new");
+      }
       trackId = t?.id ?? null;
       title.textContent = t?.title ?? "";
       artist.textContent = t?.artist ?? "";
