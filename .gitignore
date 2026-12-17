@@ -37,3 +37,6 @@ handle-migration-report.csv
 
 # Cached Krillion days (services/krillion.js)
 .krillion-cache/
+
+# yt-dlp for the music player (scripts/setup-yt-dlp.js)
+bin/yt-dlp

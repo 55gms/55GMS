@@ -1,6 +1,13 @@
 import axios from "axios";
 import http from "http";
 import https from "https";
+import { Readable } from "node:stream";
+import * as ytmusic from "../services/music/ytmusic.js";
+import {
+  openToken,
+  resolveSource,
+  startSelfUpdate,
+} from "../services/music/streams.js";
 
 const allowedHosts = [
   "wolf.qqdl.site",
@@ -116,8 +123,229 @@ function getStreamingHeaders(responseHeaders) {
 }
 
 export default async function musicRoutes(router) {
+  startSelfUpdate(router.log);
+
+  // The music player's API, on YouTube Music (docs/music.md). These named
+  // routes win over the pass-through proxy below.
+  router.get("/search", (req, res) =>
+    answer(res, 30 * 60, () => {
+      const q = String(req.query.q ?? "")
+        .trim()
+        .slice(0, 200);
+      if (!q) throw badRequest("q is required");
+      return ytmusic.search(q, String(req.query.type ?? "songs"));
+    }),
+  );
+  router.get("/chart", (req, res) =>
+    answer(res, 60 * 60, () => ytmusic.chart(String(req.query.region ?? "us"))),
+  );
+  router.get("/tracks/:id", (req, res) =>
+    answer(res, 6 * 60 * 60, () => ytmusic.track(videoId(req.params.id))),
+  );
+  router.get("/albums/:id", (req, res) =>
+    answer(res, 6 * 60 * 60, () => ytmusic.album(browseId(req.params.id))),
+  );
+  router.get("/artists/:id", (req, res) =>
+    answer(res, 6 * 60 * 60, () => ytmusic.artist(browseId(req.params.id))),
+  );
+  router.get("/artists/:id/popular", (req, res) =>
+    answer(res, 6 * 60 * 60, async () => ({
+      tracks: (await ytmusic.artist(browseId(req.params.id))).popular,
+    })),
+  );
+  router.get("/artists/:id/albums", (req, res) =>
+    answer(res, 6 * 60 * 60, async () => ({
+      albums: (await ytmusic.artist(browseId(req.params.id))).albums,
+    })),
+  );
+  router.get("/recommendations", (req, res) =>
+    answer(res, 60 * 60, () =>
+      ytmusic.recommendations(videoId(req.query.seed)),
+    ),
+  );
+  router.get("/lyrics", (req, res) =>
+    answer(res, 24 * 60 * 60, () => ytmusic.lyrics(videoId(req.query.id))),
+  );
+  // Sources expire with their googlevideo URL, so they are never cached.
+  router.get("/source/:id", (req, res) =>
+    answer(res, 0, () =>
+      resolveSource(videoId(req.params.id), {
+        quality: req.query.quality === "saver" ? "saver" : "normal",
+        fresh: req.query.fresh === "1",
+      }),
+    ),
+  );
+  router.get("/alternate/:id", (req, res) =>
+    answer(res, 0, async () => {
+      const other = await ytmusic.alternate(videoId(req.params.id));
+      if (!other)
+        throw Object.assign(new Error("no other version found"), {
+          status: 404,
+        });
+      return {
+        id: other.id,
+        track: other,
+        source: await resolveSource(other.id),
+      };
+    }),
+  );
+  router.get("/media/:token", relayMedia);
+  router.get("/artwork", relayArtwork);
+
   router.all("/", streamMusic);
   router.all("/*", streamMusic);
+}
+
+// --- the player API --------------------------------------------------------
+
+function badRequest(message) {
+  return Object.assign(new Error(message), { status: 400 });
+}
+
+function videoId(value) {
+  const id = String(value ?? "");
+  if (!/^[A-Za-z0-9_-]{11}$/.test(id)) throw badRequest("bad track id");
+  return id;
+}
+
+function browseId(value) {
+  const id = String(value ?? "");
+  if (!/^[A-Za-z0-9_-]{2,64}$/.test(id)) throw badRequest("bad id");
+  return id;
+}
+
+// Music data is the same for every visitor, so it may be cached (the onRequest
+// hook marks all of /api no-store).
+function cacheFor(res, seconds) {
+  for (const name of [
+    "CDN-Cache-Control",
+    "Surrogate-Control",
+    "Pragma",
+    "Expires",
+  ]) {
+    res.removeHeader(name);
+  }
+  res.header(
+    "Cache-Control",
+    seconds > 0
+      ? `public, max-age=${seconds}, stale-while-revalidate=${seconds}`
+      : "private, no-store",
+  );
+}
+
+async function answer(res, seconds, load) {
+  try {
+    const body = await load();
+    cacheFor(res, seconds);
+    return res.send(body);
+  } catch (error) {
+    const status = error.status ?? 502;
+    if (status >= 500)
+      res.log.warn({ err: error.message }, "music upstream failed");
+    return res
+      .status(status)
+      .send({
+        error:
+          status >= 500 ? "music is having trouble, try again" : error.message,
+      });
+  }
+}
+
+const RELAY_HEADERS = [
+  "content-type",
+  "content-length",
+  "content-range",
+  "accept-ranges",
+  "last-modified",
+];
+
+async function relayMedia(req, res) {
+  const payload = openToken(req.params.token);
+  if (!payload) return res.status(404).send({ error: "unknown stream" });
+  if (payload.e && payload.e < Date.now()) {
+    return res.status(410).send({ error: "stream expired" });
+  }
+
+  const controller = new AbortController();
+  // The response closes when it finishes or the listener goes away.
+  res.raw.on("close", () => controller.abort());
+  const headers = {
+    "User-Agent": "Mozilla/5.0",
+    "Accept-Encoding": "identity",
+  };
+  // googlevideo throttles a request with no Range to playback speed, but not
+  // an open one, so a plain GET is asked for as bytes=0- and answered as 200.
+  const ranged =
+    typeof req.headers.range === "string" &&
+    /^bytes=\d*-\d*$/.test(req.headers.range);
+  headers.Range = ranged ? req.headers.range : "bytes=0-";
+
+  let upstream;
+  try {
+    upstream = await fetch(payload.u, { headers, signal: controller.signal });
+  } catch (error) {
+    if (controller.signal.aborted) return res.status(499).send();
+    return res.status(502).send({ error: "stream unavailable" });
+  }
+  if (upstream.status === 403 || upstream.status === 410) {
+    upstream.body?.cancel();
+    // The client asks /source again with fresh=1.
+    return res.status(403).send({ error: "stream refused" });
+  }
+  if (!upstream.ok) {
+    upstream.body?.cancel();
+    return res
+      .status(upstream.status === 416 ? 416 : 502)
+      .send({ error: "stream unavailable" });
+  }
+
+  res.status(ranged ? upstream.status : 200);
+  for (const name of RELAY_HEADERS) {
+    if (!ranged && name === "content-range") continue;
+    const value = upstream.headers.get(name);
+    if (value) res.header(name, value);
+  }
+  res.header(
+    "Content-Type",
+    payload.t || upstream.headers.get("content-type") || "audio/mp4",
+  );
+  res.header("Accept-Ranges", "bytes");
+  cacheFor(res, 0);
+  res.header("Cache-Control", "private, max-age=3600");
+  return res.send(Readable.fromWeb(upstream.body));
+}
+
+const ARTWORK_HOST = /(^|\.)(googleusercontent\.com|ytimg\.com|ggpht\.com)$/;
+
+async function relayArtwork(req, res) {
+  let url;
+  try {
+    url = new URL(String(req.query.url ?? ""));
+  } catch {
+    return res.status(400).send({ error: "bad url" });
+  }
+  if (url.protocol !== "https:" || !ARTWORK_HOST.test(url.hostname)) {
+    return res.status(403).send({ error: "host not allowed" });
+  }
+  let upstream;
+  try {
+    upstream = await fetch(url, {
+      headers: { "User-Agent": "Mozilla/5.0" },
+      redirect: "error",
+    });
+  } catch {
+    return res.status(502).send();
+  }
+  const type = upstream.headers.get("content-type") || "";
+  if (!upstream.ok || !type.startsWith("image/")) {
+    upstream.body?.cancel();
+    return res.status(upstream.ok ? 502 : upstream.status).send();
+  }
+  cacheFor(res, 7 * 24 * 60 * 60);
+  res.header("Content-Type", type);
+  const length = upstream.headers.get("content-length");
+  if (length) res.header("Content-Length", length);
+  return res.send(Readable.fromWeb(upstream.body));
 }
 
 async function streamMusic(req, res) {

@@ -51,6 +51,9 @@ node scripts/build-save-registry.js && node scripts/add-save-agent.js && node sc
 # Download a game's hover clip from Poki into static/img/videos/preview/ (the catalog's "preview")
 node scripts/poki-preview.js "<Game Name>" [<poki url or slug>]
 
+# Install or update yt-dlp at bin/yt-dlp for the music player (deploys install it when missing)
+node scripts/setup-yt-dlp.js
+
 # Pin the game pages' jsDelivr URLs to 55gms/assets commits (after pushing game files there)
 node scripts/pin-game-assets.js
 
@@ -118,7 +121,8 @@ For chat, run a PostgreSQL instance and `node setup-db.js` after configuring `PO
 | `services/billing.js`         | Every Stripe call and the rule for who is premium (`recomputePremium`); see `docs/billing.md`                                                                             |
 | `services/accounts.js`        | Account/save store; `ACCOUNT_BACKEND` picks the Worker (default) or local Postgres                                                                                        |
 | `routes/messaging.js`         | Full chat REST API (~962 lines)                                                                                                                                           |
-| `routes/music.js`             | Proxy routes for music/media                                                                                                                                              |
+| `routes/music.js`             | The music player API on YouTube Music (`/api/music/*`), plus the pass-through proxy the movie pages use for TMDB; see `docs/music.md`                                     |
+| `services/music/`             | `ytmusic.js` (metadata through youtubei.js), `streams.js` (audio through yt-dlp at `bin/yt-dlp`, sealed media tokens)                                                     |
 | `utils/features.js`           | Turns accounts and chat on or off at boot from the env; see Environment Setup                                                                                             |
 | `utils/userCache.js`          | In-memory user data cache                                                                                                                                                 |
 | `utils/handle.js`             | The handle rule (`@handle`: lowercase letters, numbers, dashes, 3 to 16) and the choose-by deadline                                                                       |
