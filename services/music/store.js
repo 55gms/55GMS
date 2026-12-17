@@ -33,6 +33,12 @@ export const META_REFRESH_AFTER = 7 * 24 * 60 * 60 * 1000;
 // A .part file this old belongs to a download that died.
 const STALE_PART = 10 * 60 * 1000;
 const SWEEP_EVERY = 60 * 60 * 1000;
+// A worker that has written this much since the last sweep starts one early,
+// so the cache cannot outgrow its cap by much between hourly sweeps.
+const SWEEP_AFTER_BYTES = MAX_BYTES * 0.02;
+// Nothing new is kept while the disk has less free than this.
+const MIN_FREE = (Number(process.env.MUSIC_CACHE_MIN_FREE_GB) || 2) * 1024 ** 3;
+const SWEEP_LOCK_STALE = 15 * 60 * 1000;
 
 const DIRS = ["hits", "audio", "art", "meta", "tmp"];
 let ready = null;
@@ -68,25 +74,97 @@ export function touch(p) {
 }
 
 // Counts one request for `key` and answers whether it has now been asked for
-// often enough to keep.
-export async function hit(key) {
+// often enough to keep. With `who` (an account), each account counts once, so
+// one account cannot make anything popular on its own.
+export async function hit(key, who) {
   try {
     await ensureDirs();
     const log = file("hits", hash(key));
     const now = Date.now();
-    await fsp.appendFile(log, `${now}\n`);
+    const tag = who ? String(who).replace(/\s/g, "") : "";
+    await fsp.appendFile(log, tag ? `${now} ${tag}\n` : `${now}\n`);
     const since = now - HIT_WINDOW;
-    const times = (await fsp.readFile(log, "utf8"))
+    const recent = (await fsp.readFile(log, "utf8"))
       .split("\n")
-      .map(Number)
-      .filter((t) => t > since);
+      .map((line) => {
+        const [t, w] = line.split(" ");
+        return { t: Number(t), w };
+      })
+      .filter((e) => e.t > since);
+    // The latest line per account; lines without one each count.
+    const latest = new Map();
+    recent.forEach((e, i) => latest.set(e.w ? `@${e.w}` : i, e));
     // Keep the log short; a lost line from a race only undercounts by one.
-    if (times.length > HITS_TO_KEEP * 4) {
-      await fsp.writeFile(log, times.slice(-HITS_TO_KEEP).join("\n") + "\n");
+    if (recent.length > HITS_TO_KEEP * 4) {
+      const keep = [...latest.values()]
+        .sort((a, b) => a.t - b.t)
+        .slice(-HITS_TO_KEEP * 2);
+      await fsp.writeFile(
+        log,
+        keep.map((e) => (e.w ? `${e.t} ${e.w}` : `${e.t}`)).join("\n") + "\n",
+      );
     }
-    return times.length >= HITS_TO_KEEP;
+    return latest.size >= HITS_TO_KEEP;
   } catch {
     return false;
+  }
+}
+
+// --- the size cap ------------------------------------------------------------
+
+// What the cache held at the last sweep (usage.json, written by whichever
+// worker swept), plus what this worker has kept since. Nothing new is kept
+// past the cap or when the disk is nearly full; audio a cookie lookup has
+// already downloaded is kept anyway, as it is the only copy that plays, and
+// starts a sweep.
+let usage = { bytes: 0, at: 0 };
+let usageRead = 0;
+let added = 0;
+const free = { bytes: Infinity, at: 0 };
+
+async function readUsage() {
+  if (Date.now() - usageRead < 60_000) return;
+  usageRead = Date.now();
+  try {
+    const read = JSON.parse(
+      await fsp.readFile(path.join(CACHE_DIR, "usage.json"), "utf8"),
+    );
+    if (read.at > usage.at) {
+      usage = read;
+      added = 0;
+    }
+  } catch {}
+}
+
+async function freeBytes() {
+  if (Date.now() - free.at > 30_000) {
+    free.at = Date.now();
+    try {
+      const stat = await fsp.statfs(CACHE_DIR);
+      free.bytes = stat.bavail * stat.bsize;
+    } catch {
+      free.bytes = Infinity;
+    }
+  }
+  return free.bytes;
+}
+
+// Whether `bytes` more may be kept.
+async function room(bytes) {
+  await readUsage();
+  if ((await freeBytes()) - bytes < MIN_FREE) return false;
+  if (usage.bytes + added + bytes > MAX_BYTES) {
+    sweepSoon();
+    return false;
+  }
+  return true;
+}
+
+function wrote(bytes) {
+  added += bytes;
+  free.bytes -= bytes;
+  if (added > SWEEP_AFTER_BYTES || usage.bytes + added > MAX_BYTES) {
+    sweepSoon();
   }
 }
 
@@ -110,10 +188,10 @@ export async function readJson(key) {
 export async function writeJson(key, value) {
   try {
     await ensureDirs();
-    await writeAtomic(
-      file("meta", `${hash(key)}.json`),
-      JSON.stringify({ key, savedAt: Date.now(), value }),
-    );
+    const data = JSON.stringify({ key, savedAt: Date.now(), value });
+    if (!(await room(data.length))) return false;
+    await writeAtomic(file("meta", `${hash(key)}.json`), data);
+    wrote(data.length);
     return true;
   } catch {
     return false;
@@ -171,6 +249,7 @@ export async function writeFile(dir, name, data, info) {
   let blobPath;
   try {
     await ensureDirs();
+    if (!(await room(data.length))) return false;
     const p = file(dir, name);
     const blob = generationName(name);
     blobPath = file(dir, blob);
@@ -179,6 +258,7 @@ export async function writeFile(dir, name, data, info) {
       `${p}.json`,
       JSON.stringify({ ...info, size: data.length, blob }),
     );
+    wrote(data.length);
     return true;
   } catch {
     if (blobPath) await fsp.rm(blobPath, { force: true }).catch(() => {});
@@ -209,6 +289,7 @@ export async function adopt(dir, name, source, info) {
     await fsp.rm(blobPath, { force: true }).catch(() => {});
     throw error;
   }
+  wrote(size);
 }
 
 // Downloads `url` to dir/name unless another worker already is. The response
@@ -228,6 +309,8 @@ async function downloadFile(dir, name, url, headers, info) {
   await ensureDirs();
   const p = file(dir, name);
   if (await findFile(dir, name)) return false;
+  // The size is not known yet: make room for the largest song allowed.
+  if (!(await room(MAX_AUDIO_BYTES))) return false;
   const part = `${p}.part`;
   let handle;
   let blobPath;
@@ -277,6 +360,7 @@ async function downloadFile(dir, name, url, headers, info) {
     blobPath = file(dir, blob);
     await fsp.rename(part, blobPath);
     await writeAtomic(`${p}.json`, JSON.stringify({ ...info, size, blob }));
+    wrote(size);
     return true;
   } catch (error) {
     await handle?.close().catch(() => {});
@@ -329,13 +413,62 @@ export function sendFile(req, res, kept, cacheControl) {
 
 // --- upkeep --------------------------------------------------------------------
 
-// Once an hour one worker drops hit logs that have gone quiet, dead .part
-// files, superseded generation blobs, and, when the cache is over its cap,
-// the least recently used kept files until it is back under 90% of it.
+// Once an hour (or sooner, after a lot was kept) one worker drops hit logs
+// that have gone quiet, dead .part files and working directories, superseded
+// generation blobs, and, when the cache is over its cap, the least recently
+// used kept files until it is back under 90% of it. Everything in the cache
+// counts towards the cap; only kept files are removed for it. The total is
+// saved for every worker to read.
+let lastSoon = 0;
+let upkeepLog = console;
+
+function sweepSoon() {
+  if (Date.now() - lastSoon < 2 * 60 * 1000) return;
+  lastSoon = Date.now();
+  sweep(upkeepLog).catch((e) =>
+    upkeepLog.warn?.(`music cache sweep failed: ${e.message}`),
+  );
+}
+
+async function dirSize(p) {
+  let size = 0;
+  for (const name of await fsp.readdir(p).catch(() => [])) {
+    const stat = await exists(path.join(p, name));
+    if (stat?.isFile()) size += stat.size;
+  }
+  return size;
+}
+
+// One sweep at a time across workers: an exclusive lock file.
 export async function sweep(log = console) {
   await ensureDirs();
+  const lock = path.join(CACHE_DIR, "sweep.lock");
+  let handle;
+  try {
+    handle = await fsp.open(lock, "wx");
+  } catch {
+    const stat = await exists(lock);
+    if (!stat || Date.now() - stat.mtimeMs < SWEEP_LOCK_STALE) return;
+    await fsp.rm(lock, { force: true });
+    try {
+      handle = await fsp.open(lock, "wx");
+    } catch {
+      return;
+    }
+  }
+  try {
+    await sweepLocked(log);
+  } finally {
+    await handle.close().catch(() => {});
+    await fsp.rm(lock, { force: true });
+  }
+}
+
+async function sweepLocked(log) {
   const now = Date.now();
   const entries = [];
+  // Bytes that count towards the cap but are never evicted for it.
+  let other = 0;
   for (const dir of DIRS) {
     const base = path.join(CACHE_DIR, dir);
     const names = await fsp.readdir(base);
@@ -348,9 +481,11 @@ export async function sweep(log = console) {
         if (!stat) continue;
         if (name.endsWith(".part") || name.endsWith(".tmp")) {
           if (now - stat.mtimeMs > STALE_PART) await fsp.rm(p, { force: true });
+          else other += stat.size;
           continue;
         }
         if (name.endsWith(".json")) {
+          other += stat.size;
           manifests.push({ name, p, stat });
         } else {
           dataFiles.push({ name, p, stat });
@@ -393,6 +528,8 @@ export async function sweep(log = console) {
         if (referenced.has(f.name)) continue;
         if (now - f.stat.mtimeMs > STALE_PART) {
           await fsp.rm(f.p, { force: true });
+        } else {
+          other += f.stat.size;
         }
       }
       continue;
@@ -406,22 +543,36 @@ export async function sweep(log = console) {
         // Working directories left by a lookup that died.
         if (now - stat.mtimeMs > STALE_PART) {
           await fsp.rm(p, { recursive: true, force: true });
+        } else {
+          other += stat.isDirectory() ? await dirSize(p) : stat.size;
         }
         continue;
       }
       if (dir === "hits") {
         if (now - stat.mtimeMs > HIT_WINDOW) await fsp.rm(p, { force: true });
+        else other += stat.size;
         continue;
       }
       if (name.endsWith(".part") || name.endsWith(".tmp")) {
         if (now - stat.mtimeMs > STALE_PART) await fsp.rm(p, { force: true });
+        else other += stat.size;
         continue;
       }
       entries.push({ p, size: stat.size, used: stat.mtimeMs, dir });
     }
   }
-  let total = entries.reduce((sum, e) => sum + e.size, 0);
-  if (total <= MAX_BYTES) return;
+  let total = other + entries.reduce((sum, e) => sum + e.size, 0);
+  if (total > MAX_BYTES) total = await evict(entries, total, log);
+  const record = { bytes: total, at: Date.now() };
+  await writeAtomic(path.join(CACHE_DIR, "usage.json"), JSON.stringify(record));
+  usage = record;
+  usageRead = record.at;
+  added = 0;
+}
+
+// Removes the least recently used kept files until the cache is under 90% of
+// its cap, and answers the new total.
+async function evict(entries, total, log) {
   entries.sort((a, b) => a.used - b.used);
   let removed = 0;
   for (const e of entries) {
@@ -441,9 +592,11 @@ export async function sweep(log = console) {
     removed++;
   }
   log.info?.(`music cache: removed ${removed} least used files`);
+  return total;
 }
 
 export function startUpkeep(log = console) {
+  upkeepLog = log;
   const instance = process.env.NODE_APP_INSTANCE;
   if (instance && instance !== "0") return;
   const run = () =>
