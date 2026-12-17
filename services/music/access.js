@@ -17,6 +17,7 @@ import crypto from "node:crypto";
 import zlib from "node:zlib";
 import accounts from "../accounts.js";
 import { TtlCache } from "./cache.js";
+import { getRedisClient } from "../../utils/redisCache.js";
 import {
   createScopedToken,
   readSession,
@@ -166,9 +167,63 @@ export function ticketFor(uuid, id, quality, source, now = Date.now()) {
 
 // --- limits ----------------------------------------------------------------
 
-// Fixed-window counters per account, in memory per pm2 worker. Generous for
-// someone listening, tight for something downloading the catalogue.
-export function accountLimit({ windowMs, max }) {
+// Limits are shared by every pm2 worker through Redis (REDIS_URL). Without
+// Redis, or while it does not answer, each worker counts on its own, which
+// lets an account through up to once per worker.
+const REDIS_TIMEOUT_MS = 250;
+let redisDownUntil = 0;
+
+async function redis(command) {
+  if (!process.env.REDIS_URL || Date.now() < redisDownUntil) return null;
+  let timer;
+  try {
+    const client = await Promise.race([
+      getRedisClient(),
+      new Promise((_, reject) => {
+        timer = setTimeout(
+          () => reject(new Error("redis timed out")),
+          REDIS_TIMEOUT_MS,
+        );
+      }),
+    ]);
+    if (!client) return null;
+    return await Promise.race([
+      client.sendCommand(command),
+      new Promise((_, reject) => {
+        clearTimeout(timer);
+        timer = setTimeout(
+          () => reject(new Error("redis timed out")),
+          REDIS_TIMEOUT_MS,
+        );
+      }),
+    ]);
+  } catch (error) {
+    // Stop asking for a while, so a dead Redis costs one timeout, not one
+    // per request.
+    if (Date.now() >= redisDownUntil) {
+      console.warn(`music: limits fall back to per worker (${error.message})`);
+    }
+    redisDownUntil = Date.now() + 30_000;
+    throw error;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+// Counts one hit and answers [count, ms until the window resets].
+const COUNT = `
+local count = redis.call("INCR", KEYS[1])
+if count == 1 then redis.call("PEXPIRE", KEYS[1], ARGV[1]) end
+local ttl = redis.call("PTTL", KEYS[1])
+if ttl < 0 then
+  redis.call("PEXPIRE", KEYS[1], ARGV[1])
+  ttl = tonumber(ARGV[1])
+end
+return {count, ttl}`;
+
+// Fixed-window counters per account. Generous for someone listening, tight
+// for something downloading the catalogue.
+export function accountLimit({ name, windowMs, max }) {
   const hits = new Map();
   const sweep = setInterval(() => {
     const now = Date.now();
@@ -177,34 +232,115 @@ export function accountLimit({ windowMs, max }) {
     }
   }, windowMs);
   sweep.unref?.();
-  // Returns the seconds to wait when over the limit, else 0.
-  return (uuid, now = Date.now()) => {
+
+  function local(uuid, now) {
     let entry = hits.get(uuid);
     if (!entry || entry.resetAt <= now) {
       entry = { count: 0, resetAt: now + windowMs };
       hits.set(uuid, entry);
     }
     entry.count += 1;
-    return entry.count > max ? Math.ceil((entry.resetAt - now) / 1000) : 0;
+    return [entry.count, entry.resetAt - now];
+  }
+
+  // Resolves to the seconds to wait when over the limit, else 0.
+  return async (uuid, now = Date.now()) => {
+    let count;
+    let ttl;
+    try {
+      const answer = await redis([
+        "EVAL",
+        COUNT,
+        "1",
+        `music:limit:${name}:${uuid}`,
+        String(windowMs),
+      ]);
+      if (answer) [count, ttl] = answer.map(Number);
+    } catch {
+      // Counted locally below.
+    }
+    if (count === undefined) [count, ttl] = local(uuid, now);
+    return count > max ? Math.max(1, Math.ceil(ttl / 1000)) : 0;
   };
 }
 
 // Open audio streams per account, so one account cannot pull many songs at
-// once.
-const open = new Map();
+// once. In Redis each stream is a member of a sorted set scored by when its
+// lease ends; an open stream renews its lease, so a worker that dies leaves
+// nothing behind for longer than STREAM_LEASE_MS.
 export const MAX_OPEN_STREAMS = 3;
+const STREAM_LEASE_MS = 2 * 60 * 1000;
+const open = new Map();
 
-export function openStream(uuid) {
+const OPEN = `
+redis.call("ZREMRANGEBYSCORE", KEYS[1], "-inf", ARGV[1])
+if redis.call("ZCARD", KEYS[1]) >= tonumber(ARGV[3]) then return 0 end
+redis.call("ZADD", KEYS[1], ARGV[2], ARGV[4])
+redis.call("PEXPIRE", KEYS[1], ARGV[5])
+return 1`;
+
+function openLocally(uuid) {
   const count = open.get(uuid) ?? 0;
   if (count >= MAX_OPEN_STREAMS) return null;
   open.set(uuid, count + 1);
+  return () => {
+    const left = (open.get(uuid) ?? 1) - 1;
+    if (left > 0) open.set(uuid, left);
+    else open.delete(uuid);
+  };
+}
+
+// Resolves to a function that closes the stream, or null when the account
+// already has MAX_OPEN_STREAMS open.
+export async function openStream(uuid) {
+  const key = `music:streams:${uuid}`;
+  const id = crypto.randomUUID();
+  const now = Date.now();
+  let allowed;
+  try {
+    allowed = await redis([
+      "EVAL",
+      OPEN,
+      "1",
+      key,
+      String(now),
+      String(now + STREAM_LEASE_MS),
+      String(MAX_OPEN_STREAMS),
+      id,
+      String(STREAM_LEASE_MS),
+    ]);
+  } catch {
+    allowed = null;
+  }
+
+  let close;
+  if (allowed === null || allowed === undefined) {
+    close = openLocally(uuid);
+    if (!close) return null;
+  } else if (Number(allowed) !== 1) {
+    return null;
+  } else {
+    const renew = setInterval(() => {
+      redis([
+        "ZADD",
+        key,
+        "XX",
+        String(Date.now() + STREAM_LEASE_MS),
+        id,
+      ]).catch(() => {});
+    }, STREAM_LEASE_MS / 2);
+    renew.unref?.();
+    close = () => {
+      clearInterval(renew);
+      redis(["ZREM", key, id]).catch(() => {});
+    };
+  }
+
   let closed = false;
   return () => {
     if (closed) return;
     closed = true;
-    const left = (open.get(uuid) ?? 1) - 1;
-    if (left > 0) open.set(uuid, left);
-    else open.delete(uuid);
+    close();
   };
 }
 
