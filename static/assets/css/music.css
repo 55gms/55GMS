@@ -1777,6 +1777,25 @@
   #music .mu-actions > .mu-btn {
     min-width: 0;
     flex: 1;
+    gap: 6px;
+    padding: 0 10px;
+    font-size: 14px;
+    white-space: nowrap;
+  }
+  #music .mu-actions {
+    gap: 8px;
+  }
+  #music .no-album .mu-tr {
+    grid-template-columns: minmax(0, 1fr) 36px 36px;
+  }
+  #music .mu-wash {
+    -webkit-mask: linear-gradient(
+      transparent,
+      #000 80px,
+      #000 40%,
+      transparent
+    );
+    mask: linear-gradient(transparent, #000 80px, #000 40%, transparent);
   }
   #music .mu-search:focus-within {
     width: 100%;
