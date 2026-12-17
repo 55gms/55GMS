@@ -125,14 +125,35 @@ function getStreamingHeaders(responseHeaders) {
   return headers;
 }
 
-// Per-account limits (docs/music.md, "Access"). Per pm2 worker.
+// Per-account limits (docs/music.md, "Access"), shared by the pm2 workers
+// through Redis when REDIS_URL is set.
 const limits = {
-  data: access.accountLimit({ windowMs: 5 * 60 * 1000, max: 300 }),
-  source: access.accountLimit({ windowMs: 10 * 60 * 1000, max: 60 }),
-  sourceDay: access.accountLimit({ windowMs: 24 * 60 * 60 * 1000, max: 800 }),
-  stream: access.accountLimit({ windowMs: 10 * 60 * 1000, max: 400 }),
-  art: access.accountLimit({ windowMs: 10 * 60 * 1000, max: 1500 }),
-  key: access.accountLimit({ windowMs: 10 * 60 * 1000, max: 30 }),
+  data: access.accountLimit({
+    name: "data",
+    windowMs: 5 * 60 * 1000,
+    max: 300,
+  }),
+  source: access.accountLimit({
+    name: "source",
+    windowMs: 10 * 60 * 1000,
+    max: 60,
+  }),
+  sourceDay: access.accountLimit({
+    name: "sourceDay",
+    windowMs: 24 * 60 * 60 * 1000,
+    max: 800,
+  }),
+  stream: access.accountLimit({
+    name: "stream",
+    windowMs: 10 * 60 * 1000,
+    max: 400,
+  }),
+  art: access.accountLimit({
+    name: "art",
+    windowMs: 10 * 60 * 1000,
+    max: 1500,
+  }),
+  key: access.accountLimit({ name: "key", windowMs: 10 * 60 * 1000, max: 30 }),
 };
 
 function tooMany(res, wait) {
@@ -161,7 +182,7 @@ function player(...names) {
       return refuse(res, error);
     }
     for (const name of names) {
-      const wait = limits[name](req.uuid);
+      const wait = await limits[name](req.uuid);
       if (wait) {
         if (name !== "data")
           req.log.warn({ uuid: req.uuid, limit: name }, "music limit hit");
@@ -347,17 +368,22 @@ async function streamAudio(req, res) {
   } catch {
     return res.status(503).send({ error: "unavailable" });
   }
-  const wait = limits.stream(ticket.a);
+  const wait = await limits.stream(ticket.a);
   if (wait) {
     req.log.warn({ uuid: ticket.a, limit: "stream" }, "music limit hit");
     return tooMany(res, wait);
   }
-  const release = access.openStream(ticket.a);
+  const release = await access.openStream(ticket.a);
   if (!release) {
     res.header("Retry-After", "5");
     return res.status(429).send({ error: "too many streams" });
   }
   res.raw.on("close", release);
+  // The listener may have gone while the lease was taken.
+  if (res.raw.destroyed || req.raw.destroyed) {
+    release();
+    return res.status(499).send();
+  }
   // Tickets run out in minutes and are per account, so nothing may keep the
   // response for anyone else.
   const cacheControl = "private, no-store";
@@ -435,7 +461,7 @@ async function relayArtwork(req, res) {
       return refuse(res, error);
     }
   }
-  const wait = limits.art(uuid);
+  const wait = await limits.art(uuid);
   if (wait) {
     req.log.warn({ uuid, limit: "art" }, "music limit hit");
     return tooMany(res, wait);
