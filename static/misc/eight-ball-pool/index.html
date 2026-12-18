@@ -17,7 +17,7 @@
     ></script>
     <script src="/assets/js/cdn-compat.js"></script>
     <base
-      href="https://cdn.jsdelivr.net/gh/55gms/assets@6363073a6ad4b3634fa9f16795b8249d8062f17d/misc/eight-ball-pool/"
+      href="https://cdn.jsdelivr.net/gh/55gms/assets@4750b9eae66b0bc11a6385228922ebbbd4521fa4/misc/eight-ball-pool/"
     />
     <link rel="stylesheet" href="pool.css" />
     <script type="module" src="pool.js"></script>
@@ -50,6 +50,7 @@
           </svg>
           <span>Game</span>
         </button>
+        <button id="online">Online</button>
         <button
           id="sound"
           aria-label="Sound"
@@ -63,16 +64,25 @@
           </svg>
         </button>
         <label
-          >Power <output for="power">85%</output>
-          <input type="range" id="power" min="5" max="100" value="85" />
+          ><span>Power</span> <output for="power">85%</output>
+          <input
+            type="range"
+            aria-label="Shot power"
+            id="power"
+            min="5"
+            max="100"
+            value="85"
+          />
         </label>
         <button id="shoot" disabled>Shoot</button>
       </footer>
     </main>
-    <dialog aria-labelledby="heading">
+    <dialog id="game" aria-labelledby="heading">
       <h2 id="heading">New game</h2>
       <button id="cpu">Play computer</button>
-      <button id="local">Two players</button>
+      <button id="local">Two players on this device</button>
+      <button id="playOnline">Play online</button>
+      <button id="leave" hidden>Leave online match</button>
       <h3>House rules</h3>
       <p>
         Tap or drag on the felt to aim. Set the power, then shoot. Use ← → for
@@ -91,6 +101,34 @@
         on a foul and you lose.
       </p>
       <button id="close">Resume</button>
+    </dialog>
+    <dialog id="lobby" aria-labelledby="onlineTitle">
+      <h2 id="onlineTitle">Play online</h2>
+      <p id="notice" role="status"></p>
+      <div id="options">
+        <button id="quick">Quick match</button>
+        <h3>Play a friend</h3>
+        <button id="host">Create private table</button>
+        <form id="join">
+          <input
+            id="code"
+            aria-label="Room code"
+            placeholder="Room code"
+            required
+            maxlength="6"
+            minlength="6"
+            autocomplete="off"
+            autocapitalize="characters"
+            spellcheck="false"
+          />
+          <button>Join</button>
+        </form>
+      </div>
+      <div id="invite" hidden>
+        <strong id="room"></strong>
+        <button id="copy">Copy code</button>
+      </div>
+      <button id="cancel">Back</button>
     </dialog>
   </body>
 </html>
