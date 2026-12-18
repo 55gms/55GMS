@@ -20,6 +20,7 @@ import {
 } from "./utils/httpPerformance.js";
 
 import { createPublicFileSender } from "./utils/publicFiles.js";
+import { decompressBody } from "./utils/requestBody.js";
 import { mountProxyAssets } from "./utils/proxyAssets.js";
 import { mountAds } from "./utils/ads.js";
 import { createGameAssetFallback } from "./utils/gameAssets.js";
@@ -105,6 +106,9 @@ try {
     strictPreflight: false,
   });
   app.register(formbody, { parser: qs.parse });
+  // Cloud saves gzip their larger uploads (cloud-saves.js). Fastify does not
+  // decompress request bodies itself, and bodyLimit counts the result.
+  app.addHook("preParsing", decompressBody);
   // Some clients post an empty JSON body for actions with no arguments.
   const parseJson = app.getDefaultJsonParser("error", "error");
   app.addContentTypeParser(
@@ -143,7 +147,7 @@ try {
     app.get(`/${tree}/*`, (req, res) => {
       // The router strips a trailing slash, but directory indexes need it.
       const directory = req.url.split("?", 1)[0].endsWith("/");
-      const file = req.params["*"] + (directory ? "/" : "");
+      let file = req.params["*"] + (directory ? "/" : "");
       if (tree === "assets") {
         // Built pages put the per-build asset version in the path
         // (/assets/v/<token>/...) so query-stripping CDNs (*.b-cdn.net) give
@@ -151,6 +155,8 @@ try {
         const versioned = /^v\/[\w.-]+\/(.+)$/.exec(file);
         return sendPublicFile(req, res, versioned ? versioned[1] : file, root);
       }
+      // The movie pages' own files carry it too: /misc/media/v/<token>/...
+      file = file.replace(/^media\/v\/[\w.-]+\//, "media/");
       return res.sendFile(file, root);
     });
   }
