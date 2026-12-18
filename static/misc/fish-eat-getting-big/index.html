@@ -9,6 +9,29 @@
     data-game-id="fish-eat-getting-big"
     data-compat=""
   ></script>
+  <script src="/assets/js/loader-ui.js?v=5ihzga0k8a"></script>
+  <script src="/assets/js/game-loader.js?v=5ihzga0k8a" data-title="Fish Eat Getting Big"></script>
+  <script>
+    {
+      // Construct draws nothing until its engine is in and WebGL is up, so the
+      // shared loading screen covers the wait. Image names by sheet count.
+      const sheets = {
+        1: "backblack bite2_efx explosiona fireflame_gfx fishslide_p1 fishslide_p2 fishslide_p3 game_bg2 helptext jaws jaws_ene lightspawn mines reg_fish1 tiledbackground watchunlock_p1 watchunlock_p2 watchunlock_p3",
+        2: "game_bg jaws_loading",
+        3: "explosionb fish1 fish10 fish11 fish12 fish13 fish14 fish15 fish16 fish17 fish18 fish19 fish2 fish3 fish4 fish5 fish6 fish7 fish8 fish9 fishdummy op_title touchareap1_left touchareap2_right",
+        4: "shared-1 shared-2",
+        9: "shared-0",
+      };
+      GameLoader.track(
+        Object.entries(sheets).flatMap(([count, names]) =>
+          names.split(" ").flatMap((name) =>
+            Array.from({ length: count }, (_, i) => `images/${name}-sheet${i}.png`),
+          ),
+        ),
+        11058824,
+      );
+    }
+  </script>
 <meta charset="UTF-8">
 <base href="https://cdn.jsdelivr.net/gh/55gms/assets@a744acd0e884ac2671387cecb79d76ab2388409e/misc/fish-eat-getting-big/">
 <title>FishEatGettingBig</title>
@@ -21,6 +44,15 @@
 	<link rel="icon" type="image/png" href="icons/512x512.png">
 
 <link rel="stylesheet" href="style.css">
+<style>
+	/* Construct waits on the GPU to compile its shaders; the loading screen's
+	   animations compete for it and hold the game back on weak machines. */
+	#game-loading *,
+	#game-loading *::after {
+		animation: none !important;
+		transition: none !important;
+	}
+</style>
 
 	<script>  
     window.addEventListener("keydown", function(e) {
@@ -227,7 +259,34 @@ if (location.protocol.substr(0, 4) === "file")
 	</noscript>
 	<script src="scripts/supportcheck.js"></script>
 	<script src="scripts/offlineclient.js" type="module"></script>
+	<script>
+		// The engine adds its own scripts as tags; one that fails never reports.
+		window.addEventListener("error", (event) => {
+			if (event.target.tagName === "SCRIPT" && /\/scripts\/(main|c3runtime|project\/)/.test(event.target.src))
+				GameLoader.fail(new Error(`Failed to load ${event.target.src}`));
+		}, true);
+	</script>
 	<script src="scripts/main.js" type="module"></script>
+	<script type="module">
+		// Runs after main.js, before the engine it starts is ready.
+		const runtime = window.c3_runtimeInterface;
+		if (!runtime) {
+			// Unsupported browser: show the page's own message.
+			GameLoader.finish();
+		} else {
+			const ready = runtime._OnRuntimeReady;
+			const check = setInterval(() => {
+				if (!runtime._GetLocalRuntime()?.GetAssetManager().HasHadErrorLoading()) return;
+				clearInterval(check);
+				GameLoader.fail(new Error("A game file failed to load"));
+			}, 1000);
+			runtime._OnRuntimeReady = function () {
+				clearInterval(check);
+				ready.call(this);
+				GameLoader.finish();
+			};
+		}
+	</script>
 
 </body>
 </html>
