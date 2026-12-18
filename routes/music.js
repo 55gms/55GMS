@@ -299,6 +299,7 @@ export default async function musicRoutes(router) {
         const source = await resolveSource(id, {
           quality,
           fresh: req.query.fresh === "1",
+          ahead: req.query.ahead === "1",
           signal: abort.signal,
           who: req.uuid,
         });
@@ -523,6 +524,16 @@ async function streamAudio(req, res) {
     // The cache dropped it: the client asks /source again.
     if (!kept) return res.status(404).send({ error: "not kept" });
     return store.sendFile(req, res, kept, cacheControl);
+  }
+
+  // The background download has often finished by the time a song looked up
+  // ahead starts. Only a byte-for-byte copy will do, as the player may hold
+  // ranges of the relayed file: a remuxed one has another layout.
+  if (ticket.l) {
+    const kept = await keptAudio(ticket.i, ticket.q);
+    if (kept && !kept.remuxed && kept.size === ticket.l) {
+      return store.sendFile(req, res, kept, cacheControl);
+    }
   }
 
   // The response closes when it finishes or the listener goes away.

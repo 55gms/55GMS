@@ -25,6 +25,7 @@ const SETUP_YTDLP = path.join(ROOT, "scripts", "setup-yt-dlp.js");
 
 const RESOLVE_TIMEOUT = 60 * 1000;
 const QUEUE_TIMEOUT = 15 * 1000;
+const CHECK_TIMEOUT = 5 * 1000;
 const MAX_RESOLVING = 4;
 const MAX_QUEUE = 16;
 const UPDATE_EVERY = 24 * 60 * 60 * 1000;
@@ -209,7 +210,13 @@ async function lookup(id, quality, cookieFile) {
         "after_move:%(.{filepath,ext,duration})j",
       );
     } else {
-      args.push("--print", "%(.{url,ext,acodec,filesize,duration})j");
+      // The HLS playlist is another request, and its formats cannot be relayed.
+      args.push(
+        "--extractor-args",
+        "youtube:skip=hls",
+        "--print",
+        "%(.{url,ext,acodec,filesize,duration})j",
+      );
     }
     const out = await runYtdlp([...args, "--", id]);
     const info = JSON.parse(out.trim().split("\n").pop());
@@ -337,6 +344,22 @@ async function keep(id, quality, payload) {
   }
 }
 
+// Whether googlevideo refuses this URL. A refused one mostly stays refused,
+// while a fresh lookup's works. Anything unclear counts as not refused.
+async function isRefused(url, signal) {
+  const timeout = AbortSignal.timeout(CHECK_TIMEOUT);
+  try {
+    const res = await fetch(url, {
+      headers: { "User-Agent": "Mozilla/5.0", Range: "bytes=0-1" },
+      signal: signal ? AbortSignal.any([signal, timeout]) : timeout,
+    });
+    res.body?.cancel().catch(() => {});
+    return res.status === 403 || res.status === 410;
+  } catch {
+    return false;
+  }
+}
+
 function awaitEntry(entry, signal) {
   if (signal?.aborted) return Promise.reject(abortError());
   entry.subscribers++;
@@ -372,10 +395,11 @@ function awaitEntry(entry, signal) {
 // googlevideo URL ({kept: false, url, expires}). `quality` is the one found: a
 // song kept only at normal quality answers a saver request too, rather than
 // being downloaded again. Never sent to the browser as is; routes/music.js
-// turns it into a ticket.
+// turns it into a ticket. `ahead` is a song about to be needed: there is time
+// to check its URL and replace a refused one before the listener gets to it.
 export async function resolveSource(
   id,
-  { quality = "saver", fresh = false, signal, who } = {},
+  { quality = "saver", fresh = false, ahead = false, signal, who } = {},
 ) {
   if (signal?.aborted) throw abortError();
   if (!FORMATS[quality]) quality = "saver";
@@ -432,11 +456,16 @@ export async function resolveSource(
   if (payload.kept) {
     return { kept: true, quality, mime: payload.t, duration: payload.d };
   }
+  if (ahead && (await isRefused(payload.u, signal))) {
+    if (signal?.aborted) throw abortError();
+    return resolveSource(id, { quality, fresh: true, signal, who });
+  }
   if (payload.l <= store.MAX_AUDIO_BYTES) keep(id, quality, payload);
   return {
     kept: false,
     quality,
     url: payload.u,
+    size: payload.l,
     mime: payload.t,
     duration: payload.d,
     expires: payload.e,
