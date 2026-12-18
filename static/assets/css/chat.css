@@ -2158,3 +2158,160 @@ body.chat-page {
     transform: none;
   }
 }
+
+/* Playlist cards use the first cover as a soft wash behind the mosaic. */
+.message:has(gms-playlist) {
+  max-width: min(100%, 410px);
+}
+.message-bubble:has(gms-playlist) {
+  padding: 4px;
+  white-space: normal;
+}
+.message-bubble:has(gms-playlist) .message-text:not(:empty) {
+  display: block;
+  padding: 5px 9px 9px;
+  white-space: pre-wrap;
+}
+gms-playlist {
+  display: block;
+  width: min(340px, 100%);
+  min-width: min(320px, 65vw);
+  padding: 12px;
+  background: var(--chat-surface);
+  border-radius: 14px;
+  color: var(--site-text);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  font-size: 13px;
+  line-height: 1.4;
+}
+gms-playlist::before {
+  content: "";
+  position: absolute;
+  inset: -30px -30px 40%;
+  z-index: -1;
+  background: var(--art) center / cover;
+  opacity: 0.26;
+  filter: blur(30px);
+  pointer-events: none;
+}
+gms-playlist :is(a, button) {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: inherit;
+  text-decoration: none;
+  background: none;
+  border: 0;
+  border-radius: 8px;
+  padding: 5px;
+  cursor: pointer;
+  font: inherit;
+  text-align: left;
+}
+gms-playlist :is(a, button):hover {
+  background: color-mix(in srgb, currentColor 9%, transparent);
+}
+gms-playlist button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+gms-playlist svg {
+  width: 16px;
+  height: 16px;
+  stroke: currentColor;
+  stroke-width: 2;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+gms-playlist a {
+  gap: 12px;
+}
+gms-playlist a:hover strong {
+  text-decoration: underline;
+}
+gms-playlist strong {
+  font-size: 17px;
+}
+gms-playlist :is(b, strong, small) {
+  display: block;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+gms-playlist span {
+  min-width: 0;
+  flex: 1;
+}
+gms-playlist :is(time, small) {
+  font-size: 12px;
+  color: var(--chat-secondary-text);
+}
+gms-playlist .pc-art {
+  display: grid;
+  flex: 0 0 64px;
+  height: 64px;
+  grid-template-columns: repeat(2, 1fr);
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--chat-surface-2);
+}
+gms-playlist .pc-art :only-child {
+  grid-column: span 2;
+  align-self: center;
+  justify-self: center;
+}
+gms-playlist .pc-art img {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: cover;
+}
+gms-playlist .pc-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 8px 0;
+}
+gms-playlist .pc-controls button {
+  border-radius: 24px;
+  padding: 7px 9px;
+  background: var(--chat-surface-2);
+  font-size: 12px;
+}
+gms-playlist .pc-controls button:first-child {
+  color: var(--chat-accent-text);
+  background: var(--chat-accent);
+}
+gms-playlist .pc-controls button:hover {
+  filter: brightness(1.15);
+}
+gms-playlist .pc-list {
+  max-height: 240px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+gms-playlist .pc-list button {
+  width: 100%;
+  gap: 10px;
+}
+gms-playlist .pc-list img {
+  width: 32px;
+  height: 32px;
+  object-fit: cover;
+  border-radius: 4px;
+}
+gms-playlist :is([aria-current], [aria-pressed="true"]) {
+  color: var(--chat-accent);
+}
+gms-playlist [data-action="expand"] {
+  justify-content: center;
+  width: 100%;
+  font-size: 12px;
+  margin-top: 4px;
+}
+gms-playlist [aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}

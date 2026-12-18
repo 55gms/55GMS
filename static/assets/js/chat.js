@@ -243,9 +243,13 @@
       updateChatInList(data.chatId, data);
 
       // Show notification if not currently viewing this chat
-      showNotification("New Message", data.content, () => {
-        selectChat(data.chatId);
-      });
+      showNotification(
+        "New Message",
+        data.content || "Shared a playlist",
+        () => {
+          selectChat(data.chatId);
+        },
+      );
     });
 
     socket.on("user_typing", (data) => {
@@ -1209,6 +1213,7 @@
 
     return {
       content: String(messageData.content ?? ""),
+      playlistToken: messageData.playlistToken,
       senderUuid: String(messageData.senderUuid ?? ""),
       senderUsername:
         messageData.senderUsername ||
@@ -1332,6 +1337,17 @@
     }
 
     messagesContainer.appendChild(messageElement);
+    if (
+      !message.isSystem &&
+      (message.playlistToken || message.content.includes("/music/s/"))
+    ) {
+      const bubble = messageElement.querySelector(".message-bubble");
+      import("/assets/js/music-chat.js")
+        .then(({ attachCard }) => attachCard(bubble, message))
+        .catch(() => {
+          if (message.playlistToken) bubble.append(" Playlist unavailable");
+        });
+    }
     return messageElement;
   }
 

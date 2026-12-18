@@ -4,6 +4,8 @@
 
 import { api, searchPath, isLiked } from "/assets/js/music-api.js?v=1";
 import { escapeHtml as h, icon, time } from "/assets/js/music-icons.js?v=1";
+import { watchShare, shareAction } from "/assets/js/music-shares.js";
+import { sharePath } from "/assets/js/music-sharing.js";
 export { importer } from "/assets/js/music-import.js?v=1";
 
 // --- small pieces ------------------------------------------------------------------
@@ -77,7 +79,7 @@ export function trackRow(t, i, list, opts = {}) {
   }</b><small>${artistLinks(t)}</small></span></div>`;
   const attrs = `class="mu-tr${compact ? " compact" : ""}${
     missing ? " is-missing" : ""
-  }" data-list="${list}" data-i="${i}" data-id="${h(t.id)}" tabindex="0" role="button" aria-label="Play ${h(
+  }" ${t.entryId ? `data-entry="${h(t.entryId)}"` : ""} data-list="${list}" data-i="${i}" data-id="${h(t.id)}" tabindex="0" role="button" aria-label="Play ${h(
     t.title,
   )} by ${h(t.artist)}"${opts.draggable ? ` draggable="true"` : ""}`;
   if (compact) return `<div ${attrs}>${main}${moreBtn}</div>`;
@@ -143,6 +145,8 @@ export function card(item, kind) {
     )}</div><b>${h(item.title)}</b><small>${h(
       (item.artists || []).join(", "),
     )}</small></a>`;
+  if (kind === "shared")
+    return `<a class="mu-card" href="${h(sharePath(item.token))}"><div class="cov">${mosaic(item.covers)}${item.count ? cardPlay("shared", item.token, item.name) : ""}</div><b>${h(item.name)}</b><small>@${h(item.handle)} · ${count(item.count, "song", "songs")}</small></a>`;
   if (kind === "playlist")
     return `<a class="mu-card" href="/music/playlist/${h(item.id)}"><div class="cov">${mosaic(
       item.covers,
@@ -621,6 +625,7 @@ export async function collection(el, params, app) {
       "songs",
     )}</small></a>`,
     ...lib.playlists.map((p) => card(p, "playlist")),
+    ...(lib.saved || []).map((p) => card(p, "shared")),
     `<a class="mu-card mu-card-import" href="/music/import"><div class="art">${icon(
       "import",
     )}</div><b>Import a playlist</b><small>Spotify, Apple Music and more</small></a>`,
@@ -729,4 +734,71 @@ export async function search(el, { q }, app) {
 
 export function signedOut(el) {
   el.innerHTML = `<div class="mu-empty"><h2>Sign in to listen</h2><p>Music is free with a 55GMS account: search any song, make playlists and keep them on every device.</p><a class="mu-btn" href="/login?next=/music">Sign in</a></div>`;
+}
+
+export function shared(el, { token }, app) {
+  el.innerHTML = skeleton(4);
+  el.classList.add("mu-shared");
+  const ctx = { type: "shared", id: token };
+  const list = app.list([], ctx);
+  el._watch = watchShare(
+    token,
+    (data) => {
+      if (!app.current(el)) return;
+      if (!data) {
+        app.relist(list, []);
+        el.innerHTML =
+          '<div class="mu-empty"><h2>Playlist unavailable</h2><p>This link no longer works.</p></div>';
+        app.refreshView();
+        return;
+      }
+      const tracks = data.tracks.map((row) => ({
+        ...row.track,
+        entryId: row.entryId,
+      }));
+      ctx.missing = data.tracks.map((row) => row.missing);
+      app.relist(list, tracks);
+      const playable = ctx.missing.includes(false);
+      const save = data.owner
+        ? ""
+        : `<button class="mu-btn" data-share="save" aria-pressed="${data.saved}">${icon(data.saved ? "check" : "plus")}${data.saved ? "Saved" : "Save"}</button>`;
+      const queue = `<button class="mu-btn" data-share="queue">${icon("listPlus")}Add to queue</button>`;
+      el.innerHTML =
+        header({
+          kind: "Shared playlist",
+          title: data.name,
+          artHtml: mosaic(data.covers),
+          meta: `@${h(data.handle)} · ${count(data.count, "song", "songs")} · ${time(data.duration)}`,
+        }) +
+        actions(list, queue + save) +
+        trackTable(tracks, list, {
+          missing: (i) => ctx.missing[i],
+          empty: "This playlist is empty.",
+        });
+      for (const button of el.querySelectorAll("[data-share]")) {
+        button.onclick = async () => {
+          button.disabled = true;
+          await shareAction(token, button.dataset.share, {
+            saved: data.saved,
+            notify: app.toast,
+          });
+          button.disabled = false;
+        };
+      }
+      if (!playable)
+        for (const button of el.querySelectorAll(
+          ".mu-actions button:not([data-share=save])",
+        ))
+          button.disabled = true;
+      app.refreshView();
+    },
+    {
+      failed() {
+        if (!app.current(el) || ctx.missing) return;
+        el.innerHTML =
+          '<div class="mu-empty">Couldn’t load the playlist. <button class="mu-btn">Retry</button></div>';
+        el.querySelector("button").onclick = app.reload;
+      },
+    },
+  );
 }

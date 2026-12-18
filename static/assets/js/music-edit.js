@@ -6,6 +6,9 @@
 import { api, isLiked } from "/assets/js/music-api.js?v=1";
 import { escapeHtml as h, icon } from "/assets/js/music-icons.js?v=1";
 
+import { showShare } from "/assets/js/music-share-dialog.js";
+import { shareAction } from "/assets/js/music-shares.js";
+
 const MAX_ADD = 500;
 
 export function installEditing(app) {
@@ -233,6 +236,37 @@ export function installEditing(app) {
     const own = entry?.ctx?.own;
     const missing = entry?.ctx?.missing?.[i];
     const liked = isLiked(track.id);
+    if (entry?.ctx.type === "shared") {
+      const run = (action) =>
+        shareAction(entry.ctx.id, action, {
+          entryId: track.entryId,
+          notify: app.toast,
+        });
+      return openMenu(
+        anchor,
+        [
+          {
+            label: "Play next",
+            icon: "listStart",
+            disabled: missing,
+            run: () => run("next"),
+          },
+          {
+            label: "Add to queue",
+            icon: "listPlus",
+            disabled: missing,
+            run: () => run("queue"),
+          },
+          {
+            label: "Add to playlist",
+            icon: "plus",
+            disabled: missing,
+            sub: addToItems([track]),
+          },
+        ],
+        at,
+      );
+    }
     const items = [
       {
         label: "Play next",
@@ -317,6 +351,26 @@ export function installEditing(app) {
     if (r?.track) songMenu(el, r.track, r);
   };
 
+  const shareItem = (p) => ({
+    label: "Share",
+    icon: "link",
+    run: () => showShare(app, p),
+  });
+
+  // Right-click on an owned playlist in the sidebar, Home or Collection.
+  main.addEventListener("contextmenu", (e) => {
+    const anchor = e.target.closest('a[href^="/music/playlist/"], .mu-head');
+    if (!anchor) return;
+    const p = anchor.matches("a")
+      ? app.lib?.playlists.find(
+          (p) => anchor.pathname === "/music/playlist/" + p.id,
+        )
+      : app.view()?._playlist;
+    if (!p) return;
+    e.preventDefault();
+    openMenu(anchor, [shareItem(p)], { x: e.clientX, y: e.clientY });
+  });
+
   // Right-click on a song opens the same menu.
   main.addEventListener("contextmenu", (e) => {
     const row = e.target.closest(".mu-tr");
@@ -399,6 +453,7 @@ export function installEditing(app) {
         ),
       },
       "-",
+      shareItem(p),
       { label: "Rename", icon: "pencil", run: () => rename(p) },
       {
         label: "Delete playlist",

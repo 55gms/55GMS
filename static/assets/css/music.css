@@ -2522,3 +2522,92 @@
   fill: none;
   stroke: currentColor;
 }
+
+#music.mu-guest .mu-app {
+  grid-template-columns: minmax(0, 1fr);
+}
+#music.mu-guest .mu-view {
+  padding-top: 32px;
+}
+#music.mu-guest .mu-tr :is(.like, .more) {
+  visibility: hidden;
+}
+#music .mu-shared .mu-actions {
+  flex-wrap: wrap;
+}
+#music .mu-shared .mu-actions button {
+  min-width: max-content;
+}
+#music .mu-shared button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+#music .mu-share-dialog {
+  background: var(--music-panel);
+  color: var(--site-text);
+  width: min(430px, 92vw);
+  border: 1px solid var(--music-raise-2);
+  padding: 24px;
+  border-radius: 16px;
+  box-shadow: 0 16px 64px #0006;
+  overflow-wrap: anywhere;
+}
+#music .mu-share-dialog::backdrop {
+  background: #0009;
+  backdrop-filter: blur(4px);
+}
+#music .mu-share-dialog .close {
+  float: right;
+}
+#music .mu-share-dialog h2 {
+  font-size: 20px;
+  margin-right: 32px;
+}
+#music .mu-share-dialog p:not(:empty) {
+  margin-top: 12px;
+  line-height: 1.5;
+  color: var(--music-dim);
+}
+#music .mu-share-dialog section {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+#music .mu-share-dialog .mu-btn {
+  justify-content: center;
+  flex: auto;
+  background: var(--music-raise);
+}
+#music .mu-share-dialog .mu-btn:hover {
+  background: var(--music-raise-2);
+}
+#music .mu-share-dialog .mu-btn:disabled {
+  opacity: 0.5;
+}
+#music .mu-share-dialog :is(.mu-input, .recipients) {
+  flex: 1 0 100%;
+}
+#music .mu-share-dialog textarea {
+  height: 66px;
+  padding: 10px 12px;
+  resize: vertical;
+}
+#music .mu-share-dialog .recipients {
+  max-height: 35vh;
+  overflow-y: auto;
+}
+#music .mu-share-dialog label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+#music .mu-share-dialog label:hover {
+  background: var(--music-raise);
+}
+#music .mu-share-dialog input[type="checkbox"] {
+  accent-color: var(--site-accent);
+}
