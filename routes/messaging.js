@@ -28,11 +28,20 @@ const UNKNOWN_USER = { username: "Unknown User", avatar: null };
 const MAX_MESSAGES_PAGE = 200;
 const SOCKET_TOKEN_TTL_MS = 10 * 60 * 1000;
 
-// Middleware to authenticate user via UUID
+// The account a chat request acts for. Where sessions are configured it must
+// be the signed-in one: a uuid alone is known to everyone the account has
+// chatted with. Without sessions (no ADMIN_TOKEN_SECRET) the uuid is all
+// there is.
 const authenticateUser = (req, res, done) => {
   const uuid = req.headers["x-user-uuid"] || req.body?.uuid;
   if (!uuid) {
     return res.status(401).send({ error: "Authentication required" });
+  }
+  if (process.env.ADMIN_TOKEN_SECRET) {
+    const session = readSession(req)?.uuid;
+    if (!session || String(session) !== String(uuid)) {
+      return res.status(401).send({ error: "sign_in_again" });
+    }
   }
   req.userUuid = uuid;
   noteSeen(uuid);
@@ -67,13 +76,9 @@ export default async function messagingRoutes(
   // socket then takes the uuid, as these routes do.
   router.post("/chat-socket-token", (req, res) => {
     if (!process.env.ADMIN_TOKEN_SECRET) return res.send({ token: null });
-    const uuid = readSession(req)?.uuid;
-    if (!uuid || String(uuid) !== String(req.userUuid)) {
-      return res.status(401).send({ error: "sign_in_again" });
-    }
     return res.send({
       token: createScopedToken(
-        String(uuid),
+        String(req.userUuid),
         CHAT_SOCKET_SCOPE,
         SOCKET_TOKEN_TTL_MS,
       ),
@@ -628,11 +633,6 @@ export default async function messagingRoutes(
         getStatusesByUuidMap(friendUuids),
       ]);
 
-      // What friends are doing goes only to a signed-in session, not to
-      // whoever sends the account's uuid.
-      const showActivity =
-        !process.env.ADMIN_TOKEN_SECRET ||
-        String(readSession(req)?.uuid) === String(req.userUuid);
       const friendsWithUsernames = friendUuids.map((friendUuid) => {
         const status = statusMap.get(friendUuid);
         const userData = userMap.get(friendUuid) || UNKNOWN_USER;
@@ -643,8 +643,7 @@ export default async function messagingRoutes(
           premium: Boolean(userData.premium),
           isOnline: status?.isOnline || false,
           lastSeen: status?.lastSeen ?? null,
-          activity:
-            showActivity && status?.isOnline ? (status.activity ?? []) : [],
+          activity: status?.isOnline ? (status.activity ?? []) : [],
         };
       });
 

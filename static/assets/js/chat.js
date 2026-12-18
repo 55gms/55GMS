@@ -31,6 +31,14 @@
   const drafts = new Map();
   const recentIncoming = new Map();
 
+  // Every request here: one the server turns away because the session ended
+  // asks the visitor to sign in again.
+  async function fetch(...args) {
+    const response = await window.fetch(...args);
+    if (response.status === 401) promptSignIn();
+    return response;
+  }
+
   // Initialize chat system
   async function initializeChat() {
     currentUser = {
@@ -168,10 +176,6 @@
         method: "POST",
         headers: { "X-User-UUID": currentUser.uuid },
       });
-      if (response.status === 401) {
-        promptSignIn();
-        return null;
-      }
       if (!response.ok) return null;
       return (await response.json()).token ?? undefined;
     } catch (error) {

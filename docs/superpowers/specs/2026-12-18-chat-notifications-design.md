@@ -33,4 +33,4 @@ Not goals: notifications while 55GMS is closed, browser permission prompts, soun
 
 ## Left out
 
-The chat REST routes still trust the `X-User-UUID` header. That is a separate change.
+The chat REST routes trusted the `X-User-UUID` header. A follow-up change makes them need the session.
