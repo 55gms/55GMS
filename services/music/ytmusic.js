@@ -772,6 +772,28 @@ export function playlist(id) {
   });
 }
 
+// Every song of a playlist (up to `max`), following its continuations, for
+// imports. Not cached: an import reads a playlist once.
+export async function playlistAll(id, max = 5000) {
+  const client = await yt();
+  let page = await client.music.getPlaylist(id);
+  const header = page.header ?? {};
+  const items = [...(page.contents ?? [])];
+  for (let i = 0; i < 60 && items.length < max && page.has_continuation; i++) {
+    page = await page.getContinuation();
+    items.push(...(page.contents ?? []));
+  }
+  const tracks = await preferSongs(
+    compact(items.filter(isTrack).map((t) => normaliseTrack(t))),
+  );
+  return {
+    title: text(header.title),
+    subtitle: text(header.subtitle ?? header.strapline_text_one),
+    image: bestImage(header),
+    tracks: tracks.slice(0, max),
+  };
+}
+
 // Where a cover's image is on YouTube Music, looked up fresh: the album's or
 // artist's header, or the track's own thumbnail.
 export async function coverSource(kind, id) {

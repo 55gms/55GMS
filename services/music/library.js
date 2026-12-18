@@ -806,6 +806,191 @@ export async function importRecent(uuid, { albums, artists }) {
   return { albums: savedAlbums, artists: followed };
 }
 
+// --- import from other services ------------------------------------------------------
+
+function artistNames(value) {
+  return (Array.isArray(value) ? value : [value])
+    .flatMap((n) => String(n ?? "").split(/,|&| x | and | with |\bfeat\.?\b|\bft\.?\b/i))
+    .map((n) => n.trim().toLowerCase())
+    .filter(Boolean);
+}
+
+// How well a YouTube Music song stands for a song from another service: 0 when
+// it does not. The title must be the same (or one contain the other, with a
+// shared artist), and the length close.
+function score(candidate, wanted, loose) {
+  const a = loose(candidate.title);
+  const b = loose(wanted.title);
+  if (!a || !b) return 0;
+  const sameTitle = a === b;
+  const nearTitle =
+    !sameTitle &&
+    Math.min(a.length, b.length) >= 3 &&
+    (` ${a} `.includes(` ${b} `) || ` ${b} `.includes(` ${a} `));
+  const theirs = new Set(
+    artistNames(
+      candidate.artists?.length
+        ? candidate.artists.map((x) => x.name)
+        : candidate.artist,
+    ).map(loose),
+  );
+  const sharedArtist = artistNames(wanted.artists?.length ? wanted.artists : wanted.artist)
+    .map(loose)
+    .some((n) => n && theirs.has(n));
+  const diff =
+    wanted.duration && candidate.duration
+      ? Math.abs(candidate.duration - wanted.duration)
+      : null;
+  const closeLength = diff === null || diff <= 8;
+  if (sameTitle && sharedArtist && (diff === null || diff <= 20)) {
+    return 10 + (closeLength ? 3 : 0) - (diff ?? 0) / 10;
+  }
+  if (sameTitle && closeLength && diff !== null) return 6 - diff / 10;
+  // SoundCloud uploads with no artist of their own: the same title is enough
+  // when the length is within 15 s.
+  if (wanted.loose && sameTitle && diff !== null && diff <= 15)
+    return 4 - diff / 10;
+  if (nearTitle && sharedArtist && closeLength) return 5 - (diff ?? 4) / 10;
+  return 0;
+}
+
+function best(list, wanted, loose) {
+  let top = null;
+  let topScore = 0;
+  for (const c of list ?? []) {
+    if (!VIDEO_ID.test(String(c?.id ?? ""))) continue;
+    const s = score(c, wanted, loose);
+    if (s > topScore) {
+      top = c;
+      topScore = s;
+    }
+  }
+  return top;
+}
+
+// One song from another service, found on YouTube Music: the songs search
+// first (the real releases), then the full search, which also knows videos.
+export async function matchSong(wanted) {
+  if (wanted?.track) {
+    try {
+      return cleanTrack(wanted.track);
+    } catch {}
+  }
+  if (!str(wanted?.title)) return null;
+  const ytmusic = await import("./ytmusic.js");
+  const { loose } = await import("./catalog.js");
+  const { searchAll } = await import("./search.js");
+  const tries = [wanted];
+  if (wanted.alt && typeof wanted.alt === "object")
+    tries.push({ ...wanted.alt, loose: wanted.loose });
+  for (const want of tries) {
+    const title = str(want.title);
+    if (!title) continue;
+    const firstArtist =
+      artistNames(want.artists?.length ? want.artists : want.artist)[0] ?? "";
+    const query = `${title} ${firstArtist}`.trim().slice(0, 200);
+    const songs = await ytmusic
+      .search(query.toLowerCase(), "songs")
+      .then((r) => r.tracks)
+      .catch(() => []);
+    let hit = best(songs, want, loose);
+    if (!hit) {
+      const all = await searchAll(query).catch(() => null);
+      hit = best(all?.tracks, want, loose);
+    }
+    if (hit) return cleanTrack(hit);
+  }
+  return null;
+}
+
+function importedRow(wanted, track) {
+  if (track) return { track };
+  const title = str(wanted?.title);
+  const artist = Array.isArray(wanted?.artists)
+    ? wanted.artists.map((a) => str(a, 200)).join(", ")
+    : str(wanted?.artist);
+  const key = crypto
+    .createHash("sha1")
+    .update(`${title}|${artist}`)
+    .digest("hex")
+    .slice(0, 16);
+  return {
+    missing: true,
+    track: cleanTrack(
+      {
+        id: `legacy:imp-${key}`,
+        title,
+        artist,
+        album: wanted?.album,
+        duration: wanted?.duration,
+      },
+      { legacy: true },
+    ),
+  };
+}
+
+// Up to 25 songs at a time, so the page can show progress: each comes back as
+// a row, found ({track}) or not ({missing: true, track}).
+export async function matchImport(songs) {
+  const list = Array.isArray(songs) ? songs.slice(0, 25) : [];
+  const found = await mapLimited(list, 5, matchSong);
+  return { rows: list.map((s, i) => importedRow(s, found[i])) };
+}
+
+// The playlist an account already imported from this source, if any.
+export async function importedFrom(uuid, sourceId) {
+  const source = String(sourceId ?? "").slice(0, 255);
+  if (!source) return null;
+  const [row] = await select(
+    `SELECT id, name FROM music_playlists WHERE user_uuid = :uuid AND source_id = :source`,
+    { uuid, source },
+  );
+  return row ? { id: row.id, name: row.name } : null;
+}
+
+// The matched rows saved as a new playlist. A source already imported returns
+// that playlist instead; `replace` fills it again with these rows.
+export async function saveImport(uuid, { sourceId, name, rows, replace }) {
+  const source = String(sourceId ?? "").slice(0, 255);
+  if (!/^[a-z]+:[a-z]+:[\w./:-]{1,200}$/.test(source))
+    throw fail(400, "bad_source");
+  if (!Array.isArray(rows) || !rows.length) throw fail(400, "no_tracks");
+  if (rows.length > LIMITS.tracksPerPlaylist) throw fail(413, "too_many_tracks");
+  const clean = rows.map((r) =>
+    r?.missing
+      ? { missing: true, track: cleanTrack(r.track, { legacy: true }) }
+      : { track: cleanTrack(r?.track) },
+  );
+  const matched = clean.filter((r) => !r.missing).length;
+  const existing = await importedFrom(uuid, source);
+  if (existing && !replace) return { ...existing, existed: true };
+  if (existing) {
+    await sequelize.transaction(async (transaction) => {
+      await run(
+        `DELETE FROM music_playlist_tracks WHERE playlist_id = :id`,
+        { id: existing.id },
+        transaction,
+      );
+      for (let i = 0; i < clean.length; i += 500)
+        await append(existing.id, clean.slice(i, i + 500), transaction);
+      await touchPlaylist(existing.id, transaction);
+    });
+    return { id: existing.id, matched, missing: clean.length - matched, replaced: true };
+  }
+  let title = String(name ?? "").replace(/\s+/g, " ").trim() || "Imported playlist";
+  if (title.length > 100) title = title.slice(0, 100);
+  try {
+    const { id } = await createPlaylist(uuid, title, clean, source);
+    return { id, matched, missing: clean.length - matched };
+  } catch (error) {
+    if (/unique/i.test(String(error?.message))) {
+      const again = await importedFrom(uuid, source);
+      if (again) return { ...again, existed: true };
+    }
+    throw error;
+  }
+}
+
 // --- mixes ---------------------------------------------------------------------------
 
 // Up to 5 mixes from the artists played most in the last 200 plays, each
