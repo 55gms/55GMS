@@ -18,6 +18,8 @@ window.GMSSaves = (() => {
   const SYNC_URL = "/api/saves-sync";
   const BATCH_MAX_GAMES = 200;
   const BATCH_MAX_BYTES = 8 * 1024 * 1024;
+  const BATCH_MAX_DOWNLOAD_BYTES = 2 * 1024 * 1024;
+  const STALL_TIMEOUT_MS = 20000;
   const RECENT_MS = 60 * 1000;
   const LEARNED_TTL_MS = 60 * 60 * 1000;
   const LEARNED_TIMEOUT_MS = 2500;
@@ -1482,6 +1484,31 @@ window.GMSSaves = (() => {
     }
   }
 
+  // The body of a response as text. There is no limit on the whole download,
+  // only on how long it may go without receiving anything: a large save takes
+  // minutes on a slow connection.
+  async function readText(response, stallMs) {
+    if (!response.body?.getReader || !AbortSignal.timeout)
+      return response.text();
+    const reader = response.body.getReader();
+    const decoder = new TextDecoder();
+    let text = "";
+    for (;;) {
+      const stalled = AbortSignal.timeout(stallMs);
+      const { done: ended, value } = await new Promise((resolve, reject) => {
+        stalled.addEventListener("abort", () => reject(stalled.reason), {
+          once: true,
+        });
+        reader.read().then(resolve, reject);
+      }).catch((error) => {
+        reader.cancel().catch(() => {});
+        throw error;
+      });
+      if (ended) return text + decoder.decode();
+      text += decoder.decode(value, { stream: true });
+    }
+  }
+
   async function api(
     path,
     { method = "GET", body, keepalive = false, timeout } = {},
@@ -1509,7 +1536,15 @@ window.GMSSaves = (() => {
       180000,
       20000 + (payload?.size ?? payload?.length ?? 0) / 50,
     );
+    // Ends the request if no answer has started by then; readText() watches
+    // the download after that.
+    const controller = new AbortController();
+    let answered = false;
+    AbortSignal.timeout?.(timeout).addEventListener("abort", () => {
+      if (!answered) controller.abort();
+    });
     let response;
+    let data;
     try {
       response = await apiRequest(path, {
         method,
@@ -1518,8 +1553,20 @@ window.GMSSaves = (() => {
         keepalive,
         cache: "no-store",
         credentials: "same-origin",
-        signal: AbortSignal.timeout ? AbortSignal.timeout(timeout) : undefined,
+        signal: controller.signal,
       });
+      answered = true;
+      const text = await readText(
+        response,
+        Math.min(timeout, STALL_TIMEOUT_MS),
+      );
+      try {
+        data = JSON.parse(text);
+      } catch (error) {
+        // An error page still has its status; a good answer must be JSON.
+        if (response.ok) throw error;
+        data = {};
+      }
     } catch (error) {
       throw new SyncError(
         0,
@@ -1529,7 +1576,6 @@ window.GMSSaves = (() => {
           : "Couldn't reach 55GMS",
       );
     }
-    const data = await response.json().catch(() => ({}));
     if (!response.ok)
       throw new SyncError(
         response.status,
@@ -1690,40 +1736,81 @@ window.GMSSaves = (() => {
     return out;
   }
 
-  // Sends entries to /api/saves-sync: one request, or a few when the games
-  // are too many or too large for one. Returns each entry's result, in
-  // order, and keeps the manifest the server answers with.
+  // Sends entries to /api/saves-sync: one request, or several when the games
+  // are too many, or too large to upload or download in one. Returns each
+  // entry's result, in order, and keeps the manifest the server answers with.
+  // A request that fails gives its own games an error result and leaves the
+  // others' alone.
   async function sendBatch(entries, { mode, keepalive = false }) {
     const uuid = account();
     const device = await deviceId();
-    const results = [];
-    let chunk = [];
-    let bytes = 0;
-    const flush = async () => {
-      if (!chunk.length) return;
-      const games = chunk;
-      chunk = [];
-      bytes = 0;
-      const answer = await api(SYNC_URL, {
-        method: "POST",
-        keepalive,
-        body: { deviceId: device, mode, games },
-      });
-      if (answer.manifest)
-        await rememberManifest(uuid, answer.manifest).catch(() => {});
-      results.push(...answer.results);
+    const known = await meta("manifest").catch(() => null);
+    const cloudOf = new Map(
+      (known?.uuid === uuid ? known.manifest.saves : []).map((save) => [
+        save.gameId,
+        save,
+      ]),
+    );
+    // How much the server may send back for an entry.
+    const downloadOf = (entry) => {
+      const cloud = cloudOf.get(entry.gameId);
+      if (!cloud || entry.op === "backup") return 0;
+      if (entry.op === "get") return cloud.size;
+      if (entry.hash === cloud.hash) return 0;
+      if (entry.hash && entry.baseRevision === cloud.revision) return 0;
+      return entry.pull || entry.data ? cloud.size : 0;
     };
+
+    const chunks = [];
+    let chunk = null;
     for (const entry of entries) {
-      const size = entry.data ? entry.data.length : 0;
+      const up = entry.data ? entry.data.length : 0;
+      const down = downloadOf(entry);
       if (
-        chunk.length &&
-        (chunk.length >= BATCH_MAX_GAMES || bytes + size > BATCH_MAX_BYTES)
-      )
-        await flush();
-      chunk.push(entry);
-      bytes += size;
+        !chunk ||
+        chunk.games.length >= BATCH_MAX_GAMES ||
+        (up && chunk.up + up > BATCH_MAX_BYTES) ||
+        (down && chunk.down + down > BATCH_MAX_DOWNLOAD_BYTES)
+      ) {
+        chunk = { games: [], up: 0, down: 0 };
+        chunks.push(chunk);
+      }
+      chunk.games.push(entry);
+      chunk.up += up;
+      chunk.down += down;
     }
-    await flush();
+
+    const results = [];
+    let stopped = null;
+    for (const { games } of chunks) {
+      try {
+        if (stopped) throw stopped;
+        const answer = await api(SYNC_URL, {
+          method: "POST",
+          keepalive,
+          body: { deviceId: device, mode, games },
+        });
+        if (answer.manifest)
+          await rememberManifest(uuid, answer.manifest).catch(() => {});
+        results.push(...games.map((_, index) => answer.results[index]));
+      } catch (error) {
+        if (!(error instanceof SyncError)) throw error;
+        // Offline, signed out or over the limit: the rest would fail too.
+        if ([0, 401, 429].includes(error.status)) stopped = error;
+        results.push(
+          ...games.map(({ gameId, slot }) => ({
+            gameId,
+            slot,
+            result: "error",
+            status: error.status,
+            error: error.code,
+            message: error.message,
+          })),
+        );
+      }
+    }
+    // Every game signed out: callers ask for the password on this.
+    if (stopped?.status === 401) throw stopped;
     return results;
   }
 
