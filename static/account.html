@@ -475,6 +475,11 @@
               <span class="p-btn-label">Manage</span>
             </button>
           </div>
+          <div
+            class="visually-hidden"
+            id="savesProgressLive"
+            role="status"
+          ></div>
           <div class="saves-progress" id="savesProgress" hidden>
             <div class="saves-progress-head">
               <span id="savesProgressText"></span>
@@ -1578,16 +1583,24 @@
         // Sync now or Load from cloud is running: the card shows its progress,
         // and status changes of single games must not write over it.
         let bulkRunning = false;
+        let announcedQuarter = 0;
 
         function showProgress({ phase, done, total, failed = 0 }) {
           const [label, from, to] = PROGRESS_PHASES[phase];
           const percent = Math.round(
             from + (to - from) * (total ? done / total : 1),
           );
-          const synced = done - failed;
-          document.getElementById("savesProgressText").textContent =
-            `${label} ${synced.toLocaleString()} of ${total.toLocaleString()} game${total === 1 ? "" : "s"}` +
-            (failed ? ` · ${failed.toLocaleString()} couldn't sync` : "");
+          const verb = phase === "sync" || phase === "read" ? "sync" : "load";
+          const text =
+            `${label} ${(done - failed).toLocaleString()} of ${total.toLocaleString()} game${total === 1 ? "" : "s"}` +
+            (failed ? ` · ${failed.toLocaleString()} couldn't ${verb}` : "");
+          document.getElementById("savesProgressText").textContent = text;
+          // Read out at each quarter: every game would be too much.
+          const quarter = Math.floor(percent / 25);
+          if (quarter !== announcedQuarter) {
+            announcedQuarter = quarter;
+            document.getElementById("savesProgressLive").textContent = text;
+          }
           document.getElementById("savesProgressPercent").textContent =
             `${percent}%`;
           document.getElementById("savesProgressBar").style.width =
@@ -1599,6 +1612,7 @@
 
         function startBulk(activeButton, text) {
           bulkRunning = true;
+          announcedQuarter = 0;
           syncNowButton.disabled = true;
           loadCloudButton.disabled = true;
           setLoading(activeButton, true);
@@ -1620,6 +1634,7 @@
         function endBulk(activeButton) {
           bulkRunning = false;
           savesProgress.hidden = true;
+          document.getElementById("savesProgressLive").textContent = "";
           setLoading(activeButton, false);
           syncNowButton.disabled = false;
           loadCloudButton.disabled = false;

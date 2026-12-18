@@ -1822,18 +1822,16 @@ window.GMSSaves = (() => {
     // can share a database.
     let settling = Promise.resolve();
 
-    // Of requests running at once, the last answer may have been written
-    // before another's uploads: those saves are put into its manifest.
+    // Of requests running at once, the last answer may be older than one
+    // before it: the newest of each save seen in any of them is kept.
     const remember = (manifest, answered) => {
-      for (const { save } of answered)
-        if (save) savedOf.set(`${save.gameId}:${save.slot}`, save);
-      const merged = new Map(
-        manifest.saves.map((save) => [`${save.gameId}:${save.slot}`, save]),
-      );
-      for (const [key, save] of savedOf)
-        if (!(merged.get(key)?.revision >= save.revision))
-          merged.set(key, save);
-      const all = [...merged.values()];
+      const seen = answered.map(({ save }) => save).filter(Boolean);
+      for (const save of [...manifest.saves, ...seen]) {
+        const key = `${save.gameId}:${save.slot}`;
+        if (!(savedOf.get(key)?.revision >= save.revision))
+          savedOf.set(key, save);
+      }
+      const all = [...savedOf.values()];
       return rememberManifest(uuid, {
         ...manifest,
         saves: all,
@@ -2715,8 +2713,9 @@ window.GMSSaves = (() => {
   // Takes the cloud's current saves of games into this browser: one request
   // for the saves, and one more for this browser's own copies that differ,
   // which are kept in history instead of being lost. Returns, in order,
-  // each game's new state or { error }. onProgress({ phase, done, total }) is
-  // called in the phases "download", "check" and "load".
+  // each game's new state or { error }. onProgress({ phase, done, total, failed })
+  // is called in the phases "download", "check" and "load". Signed out
+  // partway, what was downloaded is still loaded before the error is thrown.
   async function restoreGames(gameIds, { onProgress } = {}) {
     const running = await runningGames();
     const out = new Map();
@@ -2730,24 +2729,38 @@ window.GMSSaves = (() => {
       await withLocks(
         ids.map((gameId) => `gms-sync:${gameId}`),
         async () => {
+          let failed = 0;
+          let signedOut = null;
           const report = (phase, done) =>
-            onProgress?.({ phase, done, total: ids.length });
+            onProgress?.({ phase, done, total: ids.length, failed });
+          const onSignedOut = (error) => {
+            if (error.status !== 401) throw error;
+            signedOut = error;
+          };
           let downloaded = 0;
           report("download", 0);
-          const fetched = await sendBatch(
+          const fetched = [];
+          await sendBatch(
             ids.map((gameId) => ({ gameId, slot: "default", op: "get" })),
             {
               mode: "manual",
               steps: Boolean(onProgress),
-              onResults: (start, results) =>
-                report("download", (downloaded += results.length)),
+              onResults: (start, results) => {
+                for (const [index, result] of results.entries()) {
+                  fetched[start + index] = result;
+                  if (result.result === "error") failed++;
+                }
+                report("download", (downloaded += results.length));
+              },
             },
-          );
+          ).catch(onSignedOut);
+          failed = 0;
           const items = [];
           const backups = [];
           for (const [index, gameId] of ids.entries()) {
             const result = fetched[index] || {};
             try {
+              if (signedOut && !fetched[index]) throw signedOut;
               if (result.result === "error") throw resultError(result);
               const save = JSON.parse(result.data);
               const local = await extract(gameId, { alsoFrom: save });
@@ -2769,12 +2782,15 @@ window.GMSSaves = (() => {
               }
               items.push(item);
             } catch (error) {
+              failed++;
               out.set(gameId, { error });
             }
             report("check", index + 1);
           }
           const kept = backups.length
-            ? await sendBatch(backups, { mode: "manual" })
+            ? (await sendBatch(backups, { mode: "manual" }).catch(
+                onSignedOut,
+              )) || []
             : [];
           // Games that could not be downloaded are already done.
           let finished = ids.length - items.length;
@@ -2782,6 +2798,9 @@ window.GMSSaves = (() => {
           for (const item of items) {
             try {
               const backup = kept[item.backup];
+              // Never written over a copy that was not put in history.
+              if (item.backup !== undefined && !backup)
+                throw signedOut || new Error("Couldn't back up this game");
               if (backup?.result === "error") throw resultError(backup);
               await apply(item.gameId, item.save);
               const after = await extract(item.gameId);
@@ -2801,10 +2820,12 @@ window.GMSSaves = (() => {
                 }),
               );
             } catch (error) {
+              failed++;
               out.set(item.gameId, { error });
             }
             report("load", ++finished);
           }
+          if (signedOut) throw signedOut;
         },
       );
     }
