@@ -780,6 +780,30 @@ export async function search(el, { q }, app) {
       : "");
 }
 
+export function playQueue({ queue, index, track, context }, limit) {
+  const remaining = queue.length - index - 1;
+  function entry(t, at) {
+    const current = at === index;
+    return `<button type="button" class="mu-queued${current ? " current" : ""}" data-act="${current ? "now-playing" : "jump"}" data-index="${at}">
+      ${art(t.cover)}
+      <span><b>${h(t.title)}${explicit(t)}</b><small>${h(t.artist)}</small></span>
+      ${current ? icon("expand") : `<time>${t.duration ? time(t.duration) : ""}</time>`}
+    </button>`;
+  }
+  return `${entry(track, index)}
+    <div class="mu-up-next"><h2>Up next</h2>${remaining ? `<small>${count(remaining, "song", "songs")}</small>` : ""}</div>
+    ${context?.title ? `<p>${h(context.title)}</p>` : ""}
+    ${
+      remaining
+        ? queue
+            .slice(index + 1, index + 1 + limit)
+            .map((t, i) => entry(t, index + i + 1))
+            .join("")
+        : "<p>Use a song’s menu to add it to the queue.</p>"
+    }
+    ${remaining > limit ? '<button type="button" data-act="more-queue" class="mu-btn">Show more</button>' : ""}`;
+}
+
 export function signedOut(el) {
   el.innerHTML = `<div class="mu-welcome">
     <div class="mu-record" aria-hidden="true">${MUSIC_ICON}</div>

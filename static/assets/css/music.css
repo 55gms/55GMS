@@ -1,12 +1,15 @@
 /* The Music page (/music). Colours come from the --music-* tokens in
    music-player.css, which derive from the theme's --site-* values. */
 
-#music {
-  --mu-nav: 96px;
+#music,
+.mu-menu {
   /* Leave the site's canvas intact. Deepen the theme within the player. */
   --music-panel: color-mix(in srgb, var(--site-bg) 21%, #101114);
   --music-side: color-mix(in srgb, var(--site-bg) 14%, #090a0c);
   --music-dim: color-mix(in srgb, var(--site-muted) 58%, #ababaf);
+}
+#music {
+  --mu-nav: 96px;
   --mu-display: "Helvetica Neue", Arial, sans-serif;
   --mu-gutter: clamp(24px, 3vw, 56px);
   display: flex;
@@ -81,7 +84,8 @@
   --mu-head-h: 64px;
   display: grid;
   flex: 1;
-  grid-template-columns: clamp(208px, 17vw, 264px) minmax(0, 1fr);
+  --mu-side-width: clamp(208px, 17vw, 264px);
+  grid-template-columns: var(--mu-side-width) minmax(0, 1fr);
   grid-template-rows: minmax(0, 1fr) auto;
   min-height: 0;
   overflow: hidden;
@@ -94,13 +98,201 @@
 #music .mu-bar {
   grid-column: 1 / -1;
   border-top: 1px solid var(--mu-line);
-  background: color-mix(in srgb, var(--music-side) 80%, transparent);
-  backdrop-filter: blur(20px) saturate(180%);
-  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  background: var(--music-side);
+  grid-template-columns: minmax(0, 1fr) minmax(260px, 1.55fr) minmax(210px, 1fr);
+  gap: 20px;
+  padding-inline: 20px;
 }
 
 #music .mu-bar:empty {
   display: none;
+}
+
+/* Keep the album, transport and utility controls aligned as titles change. */
+#music .mu-bar .bar-cover {
+  width: 56px;
+  height: 56px;
+  border-radius: 4px;
+}
+#music .bar-text {
+  line-height: 1.5;
+}
+#music .bar-text b {
+  font-weight: 700;
+}
+#music .bar-text a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+#music .bar-text small a:hover {
+  color: var(--site-text);
+}
+#music .mu-bar .bar-buttons {
+  gap: clamp(8px, 1.35vw, 22px);
+  color: var(--site-text);
+}
+#music .bar-buttons :is(.shuffle, .repeat):not(.is-on, :hover) {
+  color: var(--music-dim);
+}
+#music .bar-buttons .skip,
+#music .bar-right button {
+  width: 32px;
+  height: 32px;
+}
+#music .mu-bar .bar-right {
+  gap: 6px;
+}
+#music .bar-right .volume {
+  width: clamp(70px, 7vw, 104px);
+}
+#music .bar-prog {
+  position: relative;
+  color: var(--music-dim);
+  font-size: 12px;
+}
+#music .seek-hint {
+  position: absolute;
+  bottom: calc(100% + 4px);
+  transform: translateX(-50%);
+  padding: 4px 8px;
+  border-radius: 5px;
+  background: var(--site-text);
+  color: var(--music-panel);
+  text-align: center;
+  font-weight: 500;
+  pointer-events: none;
+}
+#music .gms-range {
+  min-width: 0;
+  height: 18px;
+}
+#music .gms-range:is(:hover, :focus-visible) {
+  --tint: var(--site-accent);
+}
+#music .mu-bar .play {
+  position: relative;
+}
+#music .play.is-buffering::after {
+  position: absolute;
+  content: "";
+  inset: -4px;
+  border: 2px solid transparent;
+  border-top-color: var(--site-text);
+  border-radius: 50%;
+  animation: mu-spin 0.85s linear infinite;
+}
+
+/* Queue: an independent column on desktop, the main pane on smaller screens. */
+#music .mu-queue {
+  grid-area: 1 / -2;
+  z-index: 7;
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+  flex-direction: column;
+  padding: 0 12px;
+  border-left: 1px solid var(--mu-line);
+  background: var(--music-side);
+  animation: mu-rise 0.3s var(--mu-glide);
+}
+@media (min-width: 1200px) {
+  #music .mu-app:has(.mu-queue:not([hidden])) {
+    grid-template-columns: var(--mu-side-width) minmax(0, 1fr) clamp(
+        300px,
+        23vw,
+        398px
+      );
+  }
+}
+@media (max-width: 1199px) {
+  #music .mu-main:has(+ .mu-queue:not([hidden])) {
+    visibility: hidden;
+  }
+}
+#music .mu-queue-head,
+#music .mu-up-next {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 8px;
+}
+#music .mu-queue-head {
+  height: 56px;
+}
+#music .mu-queue h2 {
+  font: 700 18px/1.2 var(--mu-display);
+  letter-spacing: -0.03em;
+}
+#music .mu-queue-body {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  padding-bottom: 16px;
+}
+#music .mu-up-next {
+  margin: 16px 0 10px;
+  padding-top: 18px;
+  border-top: 1px solid var(--mu-line);
+}
+#music .mu-queue-body :is(small, time, p) {
+  font-size: 13px;
+  color: var(--music-dim);
+}
+#music .mu-queue-body p {
+  padding: 0 8px 12px;
+}
+#music .mu-queued {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  justify-items: start;
+  gap: 12px;
+  width: 100%;
+  padding: 7px 8px;
+  text-align: left;
+  border-radius: 6px;
+  outline-offset: -2px;
+}
+#music .mu-queued:is(:hover, :focus-visible) {
+  background: var(--music-raise);
+}
+#music .mu-queued:active:not(:disabled) {
+  transform: none;
+}
+#music .mu-queued .art {
+  width: 42px;
+  height: 42px;
+}
+#music .mu-queued.current .art {
+  width: 64px;
+  height: 64px;
+}
+#music .mu-queued.current b {
+  color: var(--site-accent);
+}
+#music .mu-queued > span {
+  min-width: 0;
+  max-width: 100%;
+}
+#music .mu-queued :is(b, small),
+#music .mu-queue-body p {
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  line-height: 1.5;
+}
+#music .mu-queued b {
+  font-size: 14px;
+  font-weight: 500;
+}
+#music .mu-queued time {
+  font-variant-numeric: tabular-nums;
+}
+#music .mu-queue-body .mu-btn {
+  margin: 12px 8px;
 }
 
 /* --- sidebar ------------------------------------------------------------------- */
@@ -284,8 +476,8 @@
 }
 
 #music .art.mosaic {
-  grid-template-columns: 1fr 1fr;
-  grid-template-rows: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
 }
 
 #music .art.liked {
@@ -308,6 +500,7 @@
 /* --- top bar --------------------------------------------------------------------- */
 
 #music .mu-main {
+  grid-area: 1 / 2;
   position: relative;
   display: flex;
   flex-direction: column;
@@ -653,7 +846,8 @@
 }
 
 #music .mu-card:focus-visible,
-#music .mu-song .cov:focus-visible {
+#music .mu-song .cov:focus-visible,
+#music .mu-tr:focus-visible {
   outline: 2px solid var(--site-text);
   outline-offset: -2px;
 }
@@ -884,7 +1078,6 @@
 #music .mu-tr:hover,
 #music .mu-tr:focus-visible {
   background: color-mix(in srgb, var(--site-text) 10%, transparent);
-  outline: none;
 }
 
 #music .mu-tr.is-dragging {
@@ -1735,6 +1928,7 @@
 
 .mu-menu button:hover,
 .mu-menu button:focus-visible {
+  transform: none;
   background: var(--music-raise-2);
   outline: none;
 }
@@ -1807,15 +2001,56 @@
     border-radius: 10px;
   }
   #music .mu-main {
-    grid-row: 1;
+    grid-area: 1 / 1;
   }
   #music .mu-bar {
     grid-row: 2;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 2px 6px;
+    padding: 8px 12px 4px;
+  }
+  #music .mu-bar .bar-now {
+    gap: 9px;
+  }
+  #music .mu-bar .bar-cover {
+    width: 40px;
+    height: 40px;
+  }
+  #music .mu-bar .like {
+    margin-left: auto;
+    flex: none;
+  }
+  #music .mu-bar .bar-right {
+    gap: 4px;
+  }
+  #music .bar-ctl {
+    gap: 0;
+  }
+  #music .mu-bar .bar-buttons {
+    gap: clamp(12px, 5vw, 28px);
+  }
+  #music .bar-buttons :is(.shuffle, .repeat) {
+    display: inline-grid;
+  }
+  #music .mu-bar .play {
+    width: 34px;
+    height: 34px;
+  }
+  #music .mu-bar .bar-prog {
+    gap: 6px;
+    font-size: 11px;
+  }
+  #music .bar-prog span {
+    min-width: 32px;
+  }
+  #music .mu-toast {
+    bottom: 190px;
+  }
+  #music .mu-queue {
+    border: 0;
   }
   #music .mu-side {
     grid-row: 3;
-  }
-  #music .mu-side {
     flex-direction: row;
     gap: 0;
     padding: 4px 0;
@@ -1838,6 +2073,7 @@
     color: var(--site-text);
   }
   #music .mu-nav[aria-current="page"] svg {
+    color: var(--site-accent);
     stroke-width: 2.6;
   }
   #music .mu-nav svg {
@@ -1986,6 +2222,9 @@
 @media (hover: none) {
   #music .mu-tr :is(.like, .more) {
     opacity: 1;
+  }
+  #music .mu-card.round .mu-card-play {
+    margin-left: -17px;
   }
   #music .mu-card:not(.mu-song) .mu-card-play {
     opacity: 1;
@@ -2181,10 +2420,10 @@
   border: 2px solid color-mix(in srgb, var(--music-panel) 30%, transparent);
   border-top-color: var(--music-panel);
   border-radius: 50%;
-  animation: mu-imp-spin 0.7s linear infinite;
+  animation: mu-spin 0.7s linear infinite;
 }
 
-@keyframes mu-imp-spin {
+@keyframes mu-spin {
   to {
     transform: rotate(360deg);
   }
@@ -2589,7 +2828,7 @@
   height: 14px;
   border: 2px solid var(--music-raise-2);
   border-top-color: var(--site-text);
-  animation: mu-imp-spin 0.7s linear infinite;
+  animation: mu-spin 0.7s linear infinite;
 }
 
 #music .mu-imp-row.is-wait,
