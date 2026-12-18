@@ -467,8 +467,17 @@ function clearSession() {
   video.removeAttribute("aria-label");
   results.replaceChildren();
   controls();
+  const link = signin.querySelector("a");
+  // Bunny strips cookies, and native HLS cannot send the session header.
+  if (/\.b-cdn\.net\.?$/i.test(location.hostname)) {
+    el("signin-title").textContent =
+      "This mirror can’t keep you signed in to Sports";
+    link.href = "https://55gms.com/sports";
+    link.textContent = "Open Sports on 55gms.com";
+    link.rel = "noreferrer";
+  }
   signin.hidden = false;
-  if (wasWatching) signin.querySelector("a").focus();
+  if (wasWatching) link.focus();
 }
 
 async function refresh() {

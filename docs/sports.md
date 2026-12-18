@@ -2,6 +2,8 @@
 
 Sports requires a signed-in 55GMS account. The site uses its existing account configuration and session secret. There is no additional Sports secret, deployment setting, or database migration. With accounts or signing disabled, the service returns HTTP 503.
 
+On `*.b-cdn.net` mirrors, Bunny strips the session cookie that native video playback needs. If sign-in fails, the page offers a link to [Sports on 55gms.com](https://55gms.com/sports). The link carries no session information. Viewers may need to sign in again there.
+
 ## How the site connects
 
 The site server sends match queries, playback requests and media requests to `https://sports-api.roosterpanic.com`. This is a separate service operated outside 55GMS. The operator can see filters, match and media IDs, retry tickets and byte ranges. The adapter does not send viewer cookies, account IDs, browser authorization headers or the site secret. Only use feeds authorized for the site's audience.
