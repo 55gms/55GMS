@@ -229,7 +229,65 @@ function whenDomReady(callback) {
 // Removes the slots this visitor gets no ads in and loads the ads embed for
 // the rest. Set by loadAds; run for every page (gmsPageReady).
 let fillAdSlots = () => {};
-let adsEmbedLoaded = false;
+let adsEmbed = null; // the load of ads.min.js, once per document
+
+// Loads the 55GMS Ads embed once. Resolves when the script has run, or
+// rejects if it failed to load.
+function loadAdsEmbed() {
+  adsEmbed =
+    adsEmbed ||
+    new Promise((resolve, reject) => {
+      const adsScript = document.createElement("script");
+      adsScript.async = true;
+      // TODO(audio-ads): publish the gms-ads v1.4.0 tag before this ships;
+      // jsDelivr serves nothing for an unpublished tag.
+      adsScript.src =
+        "https://cdn.jsdelivr.net/gh/55gms/gms-ads@1.4.0/embed/dist/ads.min.js";
+      adsScript.integrity =
+        "sha384-xai0n7Y7pR9LR6eGotLr8Rak6O0AM9o7/vTQV2huXwNuai2MKkjpMFXrylfpIyW4";
+      adsScript.crossOrigin = "anonymous";
+      // Google is not approved on Bunny pull zones, and the server cannot tell
+      // them from 55gms.com, so they ask for campaign ads only (utils/ads.js).
+      if (/\.b-cdn\.net$/i.test(window.location.hostname)) {
+        adsScript.setAttribute("data-endpoint", "/_ads/no-google");
+      }
+      // Video and rewarded calls go under /api, where the session reaches
+      // the edge, so it can tell a Premium account (utils/ads.js): the
+      // cookie, or on Bunny pull zones the X-GMS-Session header that
+      // freshApiRequests adds to every /api fetch, video.min.js's included.
+      adsScript.setAttribute("data-video-endpoint", "/api/_ads");
+      adsScript.onload = () => resolve();
+      adsScript.onerror = () => {
+        adsEmbed = null;
+        reject(new Error("ads embed failed to load"));
+      };
+      document.head.append(adsScript);
+    });
+  return adsEmbed;
+}
+
+// For the music player's audio breaks (named apart from window.GMSAds, the
+// game SDK): the ads embed's video host (with
+// audioBreak), loaded on first use. Null where this visitor gets no ads at
+// all (a Codespace) or when it cannot load. Premium is decided by the ad
+// server from the session, not here.
+window.GMSAdsEmbed = window.GMSAdsEmbed || {
+  ensure() {
+    if (inCodespace()) return Promise.resolve(null);
+    if (!adChoices().banners) {
+      // The embed fills any slot it finds; this visitor turned banners off.
+      document
+        .querySelectorAll("[data-55gms-ad]")
+        .forEach((slot) => slot.removeAttribute("data-55gms-ad"));
+    }
+    return loadAdsEmbed()
+      .then(() => window.__gmsAds?.video())
+      .then((host) =>
+        host && typeof host.audioBreak === "function" ? host : null,
+      )
+      .catch(() => null);
+  },
+};
 
 (function loadAds() {
   const ads = adChoices();
@@ -270,27 +328,7 @@ let adsEmbedLoaded = false;
       if (!rewarded && !document.querySelector("[data-55gms-ad]")) return;
       // Loaded once per document: it watches for slots added later (a page
       // swap.js brings in) and fills them itself.
-      if (adsEmbedLoaded) return;
-      adsEmbedLoaded = true;
-
-      const adsScript = document.createElement("script");
-      adsScript.async = true;
-      adsScript.src =
-        "https://cdn.jsdelivr.net/gh/55gms/gms-ads@1.3.1/embed/dist/ads.min.js";
-      adsScript.integrity =
-        "sha384-f12KQdlwgK172JE1uWiVonIk3roy34gOCWwRtns72oA96Fi3ZpUMIKZzk24NYPhF";
-      adsScript.crossOrigin = "anonymous";
-      // Google is not approved on Bunny pull zones, and the server cannot tell
-      // them from 55gms.com, so they ask for campaign ads only (utils/ads.js).
-      if (/\.b-cdn\.net$/i.test(window.location.hostname)) {
-        adsScript.setAttribute("data-endpoint", "/_ads/no-google");
-      }
-      // Video and rewarded calls go under /api, where the session reaches
-      // the edge, so it can tell a Premium account (utils/ads.js): the
-      // cookie, or on Bunny pull zones the X-GMS-Session header that
-      // freshApiRequests adds to every /api fetch, video.min.js's included.
-      adsScript.setAttribute("data-video-endpoint", "/api/_ads");
-      document.head.append(adsScript);
+      loadAdsEmbed().catch(() => {});
     };
   }
 
