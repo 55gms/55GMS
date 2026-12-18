@@ -1,7 +1,8 @@
-// Chat notifications on every page: a pop-up for a new message and an unread
-// count on the navbar's Chat link. Loaded by script.js for signed-in visitors
-// and kept across page swaps. /chat has its own socket and pop-ups, so this
-// is off there. See "Notifications" in docs/chat-setup.md.
+// The connection every page keeps for a signed-in visitor: a pop-up for a new
+// chat message, an unread count on the navbar's Chat link, and their online
+// status with what they are doing, shown to friends in chat. Loaded by
+// script.js and kept across page swaps. See "Notifications" and "Online
+// status" in docs/chat-setup.md.
 (function () {
   if (window.GMSChatNotify) return;
 
@@ -23,7 +24,11 @@
   // ---- The unread count ---------------------------------------------------
 
   function paintBadge() {
-    const total = Object.values(unread).reduce((sum, n) => sum + n, 0);
+    // The chat page shows its own.
+    const total =
+      onChat() || !alertsOn()
+        ? 0
+        : Object.values(unread).reduce((sum, n) => sum + n, 0);
     document.querySelectorAll('.navbar a[href="/chat"]').forEach((link) => {
       let badge = link.querySelector(".gms-chat-badge");
       if (!total) {
@@ -64,7 +69,8 @@
 }
 .gms-chat-alert {
   display: flex; align-items: flex-start; pointer-events: auto;
-  color: var(--site-text, #fff); background: var(--site-surface-2, #5e7594);
+  color: var(--site-text, #fff);
+  background: color-mix(in srgb, var(--site-surface-2, #5e7594) 62%, #000);
   border: 1px solid var(--site-border, #353d49);
   border-radius: var(--site-radius-md, 14px);
   box-shadow: 0 10px 28px var(--site-shadow, rgba(0, 0, 0, 0.35));
@@ -106,6 +112,12 @@
       stack.setAttribute("popover", "manual");
     }
     if (!stack.isConnected) document.body.appendChild(stack);
+    // Below the navbar, whose Chat link carries the count.
+    const bar = document.fullscreenElement
+      ? null
+      : document.querySelector(".navbar");
+    const below = bar ? bar.getBoundingClientRect().bottom + 12 : 0;
+    stack.style.top = `${Math.max(16, below)}px`;
     // A popover opened after a game went fullscreen shows above it.
     if (typeof stack.showPopover !== "function") return;
     try {
@@ -218,6 +230,7 @@
     socket = null;
     account = null;
     token = null;
+    sent = null;
     unread = {};
     dismissAll();
     paintBadge();
@@ -255,14 +268,18 @@
         return;
       }
       if (socket !== own || !own.connected) return;
+      const activity = currentActivity();
+      sent = null;
       own
         .timeout(10000)
         .emit(
           "chat_alerts_subscribe",
-          { uuid, token: token?.value },
+          { uuid, token: token?.value, activity },
           (error, answer) => {
             if (socket !== own || error || !answer?.ok) return;
             unread = { ...answer.unread };
+            sent = JSON.stringify(activity);
+            beatAt = Date.now();
             paintBadge();
           },
         );
@@ -274,7 +291,7 @@
       const chatId = String(data.chatId);
       unread[chatId] = (unread[chatId] || 0) + 1;
       paintBadge();
-      if (!document.hidden) pop(chatId, data);
+      if (!document.hidden && !onChat() && alertsOn()) pop(chatId, data);
     });
 
     own.on("chat_read", (data) => {
@@ -286,18 +303,85 @@
     });
   }
 
-  // Matches the connection to the page, the account and the setting.
+  // ---- What the visitor is doing --------------------------------------------
+
+  const CHECK_MS = 3000;
+  const HIDDEN_MS = 60 * 1000;
+  const HEARTBEAT_MS = 5 * 60 * 1000;
+  let seenAt = Date.now();
+  let sent = null; // the activity the server has, as JSON
+  let last = null; // the one found at the previous check
+  let beatAt = 0;
+
+  const text = (selector) =>
+    document.querySelector(selector)?.textContent.trim() || "";
+
+  const artist = (track) =>
+    typeof track.artist === "string"
+      ? track.artist
+      : (track.artists || []).map((one) => one?.name || one).join(", ");
+
+  function currentActivity() {
+    if (localStorage.getItem("gms-chat-activity") === "false") return [];
+    const items = [];
+    const path = location.pathname;
+    // A game or a film in a tab left behind a minute ago no longer counts;
+    // music does.
+    if (!document.hidden) seenAt = Date.now();
+    if (Date.now() - seenAt < HIDDEN_MS) {
+      if (path.startsWith("/misc/play/")) {
+        const name = text("#gameframe .titletext");
+        if (name && name !== "No title provided") {
+          items.push({ type: "game", name });
+        }
+      } else if (/^\/misc\/media\/(movie|tv)\.html$/.test(path)) {
+        items.push({ type: "watch", name: text("#titletext") });
+      } else if (path === "/b") {
+        // Never which site.
+        items.push({ type: "proxy" });
+      }
+    }
+    const music = window.GMSMusic?.state;
+    if (music?.track?.title && (music.playing || music.buffering)) {
+      const by = artist(music.track);
+      items.push({
+        type: "music",
+        name: music.track.title + (by ? ` by ${by}` : ""),
+      });
+    }
+    return items;
+  }
+
+  // Sent once it has held for two checks, so the gap between two songs or a
+  // page on its way elsewhere shows nothing.
+  function reportActivity() {
+    if (!socket?.connected || sent === null) return;
+    const items = currentActivity();
+    const now = JSON.stringify(items);
+    if (now === last && now !== sent) {
+      socket.emit("activity", items);
+      sent = now;
+    }
+    last = now;
+    if (Date.now() - beatAt > HEARTBEAT_MS) {
+      beatAt = Date.now();
+      socket.emit("heartbeat");
+    }
+  }
+
+  // ---- The page -------------------------------------------------------------
+
+  const onChat = () => /^\/(c|chat)(\.html)?(\/|$)/.test(location.pathname);
+  const alertsOn = () => localStorage.getItem("gms-chat-notify") !== "false";
+
+  // Matches the connection to the account, and the count to the page.
   function refresh() {
     const uuid = localStorage.getItem("uuid");
-    const onChat = /^\/(c|chat)(\.html)?(\/|$)/.test(location.pathname);
-    const wanted =
-      uuid &&
-      !onChat &&
-      localStorage.getItem("gms-chat-notify") !== "false" &&
-      session() !== refused;
+    const wanted = uuid && session() !== refused;
     if (account && (!wanted || account !== uuid)) disconnect();
+    if (onChat() || !alertsOn()) dismissAll();
+    paintBadge();
     if (wanted && !account) connect(uuid);
-    else paintBadge();
   }
 
   addStyles();
@@ -310,6 +394,7 @@
       refresh();
     }
   });
+  setInterval(reportActivity, CHECK_MS);
   window.GMSChatNotify = { refresh };
   refresh();
 })();

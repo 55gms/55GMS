@@ -214,6 +214,12 @@ document.addEventListener("DOMContentLoaded", function () {
     notifyTextToggle.disabled = !notifyToggle.checked;
     window.GMSChatNotify?.refresh();
   });
+  var activityToggle = document.getElementById("chatActivity");
+  activityToggle.checked =
+    localStorage.getItem("gms-chat-activity") !== "false";
+  activityToggle.addEventListener("change", function () {
+    localStorage.setItem("gms-chat-activity", String(activityToggle.checked));
+  });
   notifyTextToggle.addEventListener("change", function () {
     localStorage.setItem(
       "gms-chat-notify-text",
