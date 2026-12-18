@@ -14,7 +14,7 @@ import {
 import { mountBar } from "/assets/js/music-bar.js?v=1";
 import { escapeHtml as h, icon } from "/assets/js/music-icons.js?v=1";
 import { openLyrics, lyricsOpen } from "/assets/js/music-lyrics.js?v=1";
-import * as views from "/assets/js/music-views.js?v=1";
+import * as views from "/assets/js/music-views.js?v=2";
 import { installEditing } from "/assets/js/music-edit.js?v=1";
 
 import { parseShare, sharePath } from "/assets/js/music-sharing.js";
@@ -282,6 +282,7 @@ function createApp(main) {
 
   async function route({ restoreScroll = null } = {}) {
     currentEl?._watch?.stop();
+    clearTimer(searchTimer);
     const seq = ++routeSeq;
     editing?.closeMenu({ focus: false });
     const path = location.pathname.replace(/\/+$/, "") || "/";
@@ -356,13 +357,21 @@ function createApp(main) {
     const id = s?.track?.id ?? null;
     lastPlayingId = s?.track?.entryId || id;
     for (const row of viewHost.querySelectorAll(".mu-tr")) {
-      const entryId = row.dataset.entry;
-      row.classList.toggle(
-        "is-playing",
-        entryId
-          ? entryId === s?.track?.entryId
-          : Boolean(id) && row.dataset.id === id,
-      );
+      const active = row.dataset.entry
+        ? row.dataset.entry === s?.track?.entryId
+        : Boolean(id) && row.dataset.id === id;
+      row.classList.toggle("is-playing", active);
+      const control = row.querySelector("button.cov") || row;
+      const label = control.getAttribute("aria-label");
+      if (label && (active || label.startsWith("Pause "))) {
+        control.setAttribute(
+          "aria-label",
+          label.replace(
+            /^(Play|Pause) /,
+            active && s.playing ? "Pause " : "Play ",
+          ),
+        );
+      }
     }
   }
 
@@ -493,9 +502,10 @@ function createApp(main) {
   }
 
   function onState(s) {
+    const wasPaused = main.classList.contains("is-paused");
     main.classList.toggle("is-paused", !s.playing);
     const id = s.track?.id ?? null;
-    if ((s.track?.entryId || id) !== lastPlayingId) markPlaying();
+    if ((s.track?.entryId || id) !== lastPlayingId || wasPaused === s.playing) markPlaying();
     const ctxKey = s.context ? `${s.context.type}:${s.context.id ?? ""}` : "";
     if (ctxKey !== lastCtxKey) {
       lastCtxKey = ctxKey;
@@ -553,6 +563,14 @@ function createApp(main) {
       : null;
   }
 
+  function activateRow(row) {
+    const r = rowTrack(row);
+    if (!r?.track || !music) return;
+    if (!r.entry.ctx.missing?.[r.i] && row.classList.contains("is-playing"))
+      music.toggle();
+    else playFrom(row.dataset.list, r.i);
+  }
+
   function onClick(e) {
     if (e.defaultPrevented || e.button !== 0) return;
     if (e.target.closest(".mu-share-dialog")) return;
@@ -568,13 +586,13 @@ function createApp(main) {
       if (url.origin === location.origin && isMusicPath(url.pathname)) {
         e.preventDefault();
         navigate(url.href);
+        if (url.pathname === "/music/search") searchInput.focus();
       }
       return;
     }
     const row = e.target.closest(".mu-tr");
     if (row && viewHost.contains(row)) {
-      const r = rowTrack(row);
-      if (r) playFrom(row.dataset.list, r.i);
+      activateRow(row);
     }
   }
 
@@ -583,8 +601,7 @@ function createApp(main) {
     const row = e.target.closest?.(".mu-tr");
     if (!row || e.target !== row) return;
     e.preventDefault();
-    const r = rowTrack(row);
-    if (r) playFrom(row.dataset.list, r.i);
+    activateRow(row);
   }
 
   // Hooks Task 3 fills in: menus and library edits.
@@ -634,7 +651,9 @@ function createApp(main) {
       if (!row) return;
       row.scrollBy({
         left: Number(el.dataset.dir) * row.clientWidth * 0.9,
-        behavior: "smooth",
+        behavior: matchMedia("(prefers-reduced-motion: reduce)").matches
+          ? "instant"
+          : "smooth",
       });
     },
     "more-cards"(el) {
@@ -839,7 +858,7 @@ function createApp(main) {
         onQueue: () => openLyrics(music, "next"),
         lyricsOpen,
       });
-      barEl.hidden = !music.state.track;
+      onState(music.state);
       offs.push(music.on("state", onState));
       offs.push(
         music.on("error", (err) => {
