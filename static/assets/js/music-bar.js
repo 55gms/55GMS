@@ -6,6 +6,7 @@ import {
   isLiked,
   likedIds,
   onLiked,
+  prefetchLyrics,
   setLiked,
 } from "/assets/js/music-api.js?v=1";
 import { icon, time } from "/assets/js/music-icons.js?v=1";
@@ -140,6 +141,11 @@ export function mountBar(el, music, opts = {}) {
     if (v > 0) lastVolume = v;
     music.setVolume(v > 0 ? 0 : lastVolume || 1);
   });
+  const warmLyrics = () => prefetchLyrics(music.state.track?.id);
+  lyricsBtn.addEventListener("pointerenter", warmLyrics);
+  lyricsBtn.addEventListener("focus", warmLyrics);
+  cover.addEventListener("pointerenter", warmLyrics);
+  cover.addEventListener("focus", warmLyrics);
   lyricsBtn.addEventListener("click", () => opts.onLyrics?.());
   cover.addEventListener("click", () => (opts.onCover ?? opts.onLyrics)?.());
   $(".queue").addEventListener("click", () => opts.onQueue?.());
