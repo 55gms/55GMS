@@ -28,6 +28,14 @@ h6 {
     transform 0.45s cubic-bezier(0.16, 1, 0.3, 1),
     height 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.12s,
     margin 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.12s;
+  /* Held back a moment, so it never flashes before a list already loaded. */
+  animation: loader-in 0.2s ease 0.15s backwards;
+}
+
+@keyframes loader-in {
+  from {
+    opacity: 0;
+  }
 }
 
 .loading-container.is-leaving {
@@ -481,7 +489,9 @@ h6 {
   background-color: var(--site-input-bg, #2a3a5b);
   color: var(--site-input-text, var(--site-text, #fff));
   box-shadow: none;
-  font: 500 0.95rem "Roboto", sans-serif;
+  font:
+    500 0.95rem "Roboto",
+    sans-serif;
   cursor: pointer;
   appearance: none;
   -webkit-appearance: none;
@@ -567,7 +577,11 @@ h6 {
 .game-favorite:hover {
   opacity: 0.95;
   transform: scale(1.05) translateY(-0.2vw);
-  background: color-mix(in srgb, var(--site-button-hover, #334b6a) 48%, transparent);
+  background: color-mix(
+    in srgb,
+    var(--site-button-hover, #334b6a) 48%,
+    transparent
+  );
 }
 
 .game-favorite.is-favorite {
@@ -582,7 +596,9 @@ h6 {
   stroke-width: 2;
   stroke-linecap: round;
   stroke-linejoin: round;
-  transition: fill 0.35s ease, transform 0.35s ease;
+  transition:
+    fill 0.35s ease,
+    transform 0.35s ease;
 }
 
 .game-favorite.is-favorite svg {
@@ -599,7 +615,11 @@ h6 {
   padding: 34px 24px;
   box-sizing: border-box;
   color: var(--site-text, #faf9f6);
-  background: color-mix(in srgb, var(--site-surface, #506581) 38%, rgba(0, 0, 0, 0.55));
+  background: color-mix(
+    in srgb,
+    var(--site-surface, #506581) 38%,
+    rgba(0, 0, 0, 0.55)
+  );
   border: 1px solid var(--site-control-border, rgba(255, 255, 255, 0.2));
   border-radius: var(--site-radius-md, 14px);
 }
@@ -623,7 +643,11 @@ h6 {
   /* Every star shows on a touch screen, so none is blurred: a darker fill
      keeps it readable over the thumbnail. */
   .game-favorite {
-    background: color-mix(in srgb, var(--site-button, #263b57) 70%, transparent);
+    background: color-mix(
+      in srgb,
+      var(--site-button, #263b57) 70%,
+      transparent
+    );
     opacity: 0.78;
     pointer-events: auto;
   }

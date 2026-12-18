@@ -27,10 +27,12 @@
 ### Task 1: List module and Games page
 
 **Files:**
+
 - Create: `static/assets/js/games-list.js`
 - Modify: `static/assets/js/games.js`, `static/games.html`, `static/assets/css/games.css`
 
 **Interfaces:**
+
 - Produces: `window.GMSGames = { COVERS: 24, ready(): Game[] | null, list(): Promise<Game[]>, warm(): void }`. Lists are sorted by name. `ready()` is synchronous and returns null when there is no list or it is over 10 minutes old.
 
 - [ ] **Step 1:** Write `games-list.js` as an IIFE that keeps an existing `window.GMSGames`. Move `readCatalogue` and the sort here from `games.js`. `list()` returns the fresh list or the pending request; a failure clears the pending request and rejects.
@@ -43,9 +45,11 @@
 ### Task 2: Preload from the homepage
 
 **Files:**
+
 - Modify: `static/assets/js/swap.js`, `static/assets/js/games-list.js`, `static/index.html`, `docs/page-swap.md`
 
 **Interfaces:**
+
 - Consumes: `GMSGames.warm()` from Task 1.
 - Produces: `GMSSwap.prefetch(url: string): void`.
 
