@@ -96,12 +96,44 @@ function lowerOptionalCalls(code) {
   return code;
 }
 
+// The obfuscator adds helpers of its own at the top of a script, some of them
+// `const`. swap.js runs a page's scripts again on every visit in one document,
+// and a top-level const cannot be declared twice: the second visit threw, and
+// the page stayed empty. As `var` they can. Only the names the obfuscator made
+// (`<prefix>0x...`) are changed; the source's own declarations are not.
+function redeclarableHelpers(code, prefix) {
+  const edits = [];
+  const tree = parse(code, {
+    ecmaVersion: "latest",
+    allowAwaitOutsideFunction: true,
+    allowImportExportEverywhere: true,
+    allowReturnOutsideFunction: true,
+  });
+  for (const node of tree.body) {
+    if (
+      node.type === "VariableDeclaration" &&
+      node.kind !== "var" &&
+      node.declarations.every(
+        ({ id }) =>
+          id.type === "Identifier" && id.name.startsWith(`${prefix}0x`),
+      )
+    )
+      edits.push(node);
+  }
+  for (const { start, kind } of edits.reverse())
+    code = code.slice(0, start) + "var" + code.slice(start + kind.length);
+  return code;
+}
+
 // Every script the build obfuscates, inline ones included, goes through here.
 export function obfuscate(code, options) {
-  return JavaScriptObfuscator.obfuscate(
-    lowerOptionalCalls(code),
-    options,
-  ).getObfuscatedCode();
+  return redeclarableHelpers(
+    JavaScriptObfuscator.obfuscate(
+      lowerOptionalCalls(code),
+      options,
+    ).getObfuscatedCode(),
+    options.identifiersPrefix,
+  );
 }
 
 // Most app scripts are classic scripts, but a few (unity-cdn-loader.js and
