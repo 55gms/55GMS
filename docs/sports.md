@@ -62,11 +62,13 @@ The site prefixes the match's `playback` path with `/api/sports`. The service se
 }
 ```
 
-The Sports page resolves `url` against the playback response URL and only loads playlists directly under `/api/sports/v1/media/` on the site's own origin. The player uses native HLS when available and the local hls.js library otherwise. On a playback error or sustained stall, it automatically requests the same endpoint with `?after=<ticket>` to try another feed. Playback stops at `endsAt`.
+The Sports page resolves `url` against the playback response URL and checks that the initial playlist is a 32-character lowercase hexadecimal ID with a `.m3u8` extension directly under `/api/sports/v1/media/` on the site's own origin. The player uses native HLS when available and the local hls.js library otherwise. On a playback error or sustained stall, it automatically requests the same endpoint with `?after=<ticket>` to try another feed. The earliest scheduled or playback deadline applies across source changes and reconnects.
 
 ### `GET /v1/media/<id>.<ext>`
 
-Match IDs use 16 lowercase hexadecimal characters and media IDs use 32. Playlists reference child playlists and segments by relative filename. The adapter allows `m3u8`, `ts`, `mp4`, `m4s`, `aac` and `vtt` and supports a single byte range per media request.
+Match IDs use 16 lowercase hexadecimal characters and media IDs use 32. The adapter accepts `m3u8`, `ts`, `mp4`, `m4s`, `aac` and `vtt`. Serve complete UTF-8 playlists of at most 1 MiB with HTTP 200. Before sending a playlist to either player, the adapter checks URI lines and quoted URI attributes for relative media filenames. Variant playlists must use `.m3u8`. External steering, variable definitions, interstitial asset lists and partial playlists are unsupported. Binary media streams directly and can use a single byte range.
+
+Each worker admits up to 12 concurrent Sports requests per account and 256 overall. The count includes pending connections and open responses. Requests over either limit receive HTTP 429 with `Retry-After: 2`. The 30-second upstream timeout covers the wait for response headers. A client disconnect cancels the open transfer.
 
 The player switches automatically after a fatal playback error, a stalled video clock or a sustained still image. A real broadcast with a stationary image can trigger a retry. If all current feeds fail, the match view stays open and checks again with increasing delays. Only the schedule end and viewer navigation close it.
 

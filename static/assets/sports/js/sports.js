@@ -1,4 +1,4 @@
-import { playMatch } from "/assets/sports/js/sports-player.js?v=4";
+import { playMatch } from "/assets/sports/js/sports-player.js?v=5";
 import { watchMotion } from "/assets/sports/js/sports-motion.js?v=4";
 
 const el = (id) => document.getElementById("sports-" + id);
@@ -529,6 +529,7 @@ function openGame(game) {
   el("title").focus({ preventScroll: true });
   window.scrollTo(0, 0);
   const caption = game.league + " · " + labels[game.kind];
+  let deadline = game.end;
   let attempts = 0;
   const started = () => {
     attempts = 0;
@@ -539,14 +540,19 @@ function openGame(game) {
   };
   function connect() {
     if (disposed || selected !== game.id) return;
-    if (Date.parse(game.end) <= Date.now())
+    if (Date.parse(deadline) <= Date.now())
       return closeGame("This broadcast has ended.");
+    // The same handler is reused across reconnects. Never attach it to an expired game.
+    video.addEventListener("playing", started);
     const release = playMatch(
       video,
       "/api/sports/v1/matches/" + game.id + "/playback",
       {
         mediaRoot: new URL("/api/sports/v1/media/", location.origin),
-        endsAt: game.end,
+        endsAt: deadline,
+        onDeadline: (iso) => {
+          deadline = iso;
+        },
         watchMotion,
         onSwitch: retrying,
         onUnavailable(error) {
@@ -568,7 +574,6 @@ function openGame(game) {
       release();
     };
   }
-  video.addEventListener("playing", started);
   connect();
 }
 

@@ -315,6 +315,8 @@ test("Sports limits relative and absolute playback URLs to its media route", asy
     ["https://host.example/other/" + file, false],
     ["../../media-other/" + file, false],
     ["../../media/nested/" + file, false],
+    ["../../media/" + file.replace(".m3u8", ".mp4"), false],
+    ["../../media/invalid.m3u8", false],
   ]) {
     const video = new Video();
     const errors = [];
@@ -429,14 +431,18 @@ test("a server deadline survives source changes, releases media and never retrie
   const video = new Video();
   let ended = 0;
   const stamp = (ms) => new Date(Date.now() + ms).toISOString();
+  const schedule = stamp(30000);
+  const cutoff = stamp(70);
+  const deadlines = [];
   const fetch = mockApi(
-    { ...source("a"), endsAt: stamp(70) },
+    { ...source("a"), endsAt: cutoff },
     { ...source("b"), endsAt: stamp(10000) },
   );
   t.after(
     playMatch(video, endpoint, {
       fetch,
-      endsAt: stamp(30000),
+      endsAt: schedule,
+      onDeadline: (iso) => deadlines.push(iso),
       onEnded: () => ended++,
     }),
   );
@@ -444,6 +450,7 @@ test("a server deadline survives source changes, releases media and never retrie
   video.emit("error");
   await flush();
   assert.equal(video.src, source("b").url);
+  assert.deepEqual(deadlines, [schedule, cutoff]);
   await wait(110);
   assert.equal(video.src, "");
   assert.ok(video.paused);

@@ -6,6 +6,64 @@ import { SESSION_COOKIE, verifySessionToken } from "../utils/sessionToken.js";
 const playback = /^\/v1\/matches\/[0-9a-f]{16}\/playback$/;
 const media = /^\/v1\/media\/[0-9a-f]{32}\.(m3u8|ts|mp4|m4s|aac|vtt)$/;
 const filters = new Set(["q", "sport", "league", "live"]);
+const playlistName = /^[0-9a-f]{32}\.m3u8$/;
+
+// The Match API supplies a restricted HLS format. Validate the complete
+// playlist before either native HLS or hls.js can follow a child reference.
+function validPlaylist(text) {
+  const lines = text.split(/\r?\n/);
+  if (
+    lines[0] !== "#EXTM3U" ||
+    /[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]|\r(?!\n)/.test(text)
+  )
+    return false;
+  let variant = false;
+  for (const line of lines) {
+    if (!line) continue;
+    if (!line.startsWith("#")) {
+      if (variant ? !playlistName.test(line) : !media.test("/v1/media/" + line))
+        return false;
+      variant = false;
+      continue;
+    }
+    if (!line.startsWith("#EXT")) continue;
+    // External steering, variable expansion and interstitial asset lists
+    // are outside the opaque relative-filename contract.
+    if (
+      /^#EXT-X-(?:CONTENT-STEERING|DEFINE):|X-ASSET-(?:URI|LIST)\s*=/i.test(
+        line,
+      )
+    )
+      return false;
+    if (line.startsWith("#EXT-X-STREAM-INF:")) variant = true;
+    const child =
+      /^#EXT-X-(?:MEDIA|I-FRAME-STREAM-INF|IMAGE-STREAM-INF|RENDITION-REPORT):/.test(
+        line,
+      );
+    for (const match of line.matchAll(/\bURI\s*=\s*("[^"]*"|[^,]*)/gi)) {
+      const name = /^"([^"]+)"$/.exec(match[1])?.[1];
+      if (
+        !name ||
+        (child ? !playlistName.test(name) : !media.test("/v1/media/" + name))
+      )
+        return false;
+    }
+  }
+  return !variant;
+}
+
+async function readPlaylist(body) {
+  const chunks = [];
+  let size = 0;
+  for await (const chunk of body) {
+    size += chunk.byteLength;
+    if (size > 1024 * 1024) return;
+    chunks.push(chunk);
+  }
+  const bytes = Buffer.concat(chunks, size);
+  const text = new TextDecoder("utf-8", { fatal: true }).decode(bytes);
+  if (validPlaylist(text)) return bytes;
+}
 
 function serviceUrl(value) {
   if (!URL.canParse(value)) return;
@@ -60,6 +118,9 @@ export default async function sportsRoutes(app, options) {
     options.baseUrl ?? "https://sports-api.roosterpanic.com",
   );
   const video = options.mediaUrl ? serviceUrl(options.mediaUrl) : api;
+  // Per worker. Keep room for simultaneous audio, video and subtitle loads.
+  const active = new Map();
+  let inFlight = 0;
 
   // The operator pins this public verification key from the official site's
   // HTTPS origin. There is no endpoint for registering keys or signing input.
@@ -131,10 +192,32 @@ export default async function sportsRoutes(app, options) {
       }
       Object.assign(headers, signer.headers(request.method, target, range));
 
+      if (reply.raw.destroyed) return;
+      const id = session.uuid;
+      const count = active.get(id) || 0;
+      if (
+        count >= (options.maxPerAccount ?? 12) ||
+        inFlight >= (options.maxInFlight ?? 256)
+      ) {
+        reply.header("Retry-After", "2");
+        return unavailable(reply, 429);
+      }
+      active.set(id, count + 1);
+      inFlight++;
       // Only time out the wait for headers. A client disconnect must still
       // cancel the upstream body, even during a long media transfer.
       const controller = new AbortController();
-      reply.raw.once("close", () => controller.abort());
+      function release() {
+        reply.raw.off("close", release);
+        reply.raw.off("finish", release);
+        controller.abort();
+        inFlight--;
+        const remaining = active.get(id) - 1;
+        if (remaining) active.set(id, remaining);
+        else active.delete(id);
+      }
+      reply.raw.once("close", release);
+      reply.raw.once("finish", release);
       const timeout = setTimeout(
         () => controller.abort(),
         options.timeoutMs ?? 30_000,
@@ -170,6 +253,19 @@ export default async function sportsRoutes(app, options) {
             type,
           ))
       ) {
+        await body?.cancel();
+        return unavailable(reply);
+      }
+      if (isMedia && path.endsWith(".m3u8") && request.method === "GET") {
+        if (status !== 200 || !body || upstream.headers.has("content-range")) {
+          await body?.cancel();
+          return unavailable(reply);
+        }
+        const bytes = await readPlaylist(body);
+        if (!bytes) return unavailable(reply);
+        return reply.type("application/vnd.apple.mpegurl").send(bytes);
+      }
+      if (isMedia && !path.endsWith(".m3u8") && /mpegurl$/i.test(type)) {
         await body?.cancel();
         return unavailable(reply);
       }

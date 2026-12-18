@@ -413,3 +413,139 @@ test(
     await stopped;
   },
 );
+
+test("only local media filenames are accepted in playlists and URI attributes", async (t) => {
+  const child = "b".repeat(32) + ".m3u8";
+  const variant = "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=240000\n";
+  let text;
+  const { app } = await setup(t, (_, res) => {
+    res.setHeader("Content-Type", "application/vnd.apple.mpegurl");
+    res.end(text);
+  });
+  for (const uri of [
+    "https://offsite.example/" + child,
+    "//offsite.example/a",
+    "../other/" + child,
+    "not-an-id.m3u8",
+    child.replace(".m3u8", ".ts"),
+  ]) {
+    text = variant + uri + "\n";
+    const result = await signed(app, media + ".m3u8");
+    assert.equal(result.statusCode, 502, uri);
+    assert.ok(!result.body.includes(uri));
+  }
+  for (const line of [
+    '#EXT-X-MEDIA:TYPE=AUDIO,URI="https://offsite.example/audio.m3u8"',
+    '#EXT-X-KEY:METHOD=AES-128,URI="//offsite.example/key"',
+    '#EXT-X-MAP:URI="../map.mp4"',
+    '#EXT-X-CONTENT-STEERING:SERVER-URI="https://offsite.example/steer"',
+    "#EXT-X-MAP:URI=https://offsite.example/map.mp4",
+    "#EXTINF:4,\nhttps://offsite.example/segment.ts",
+    '#EXT-X-DEFINE:NAME="a",VALUE="https://offsite.example"',
+  ]) {
+    text = "#EXTM3U\n" + line + "\n";
+    assert.equal((await signed(app, media + ".m3u8")).statusCode, 502, line);
+  }
+  for (text of [
+    variant + child + "\n",
+    '#EXTM3U\r\n#EXT-X-MEDIA:TYPE=AUDIO,GROUP-ID="radio",URI="' +
+      child +
+      '"\r\n',
+    '#EXTM3U\n#EXT-X-MAP:URI="' +
+      "b".repeat(32) +
+      '.mp4"\n#EXTINF:4,\n' +
+      "c".repeat(32) +
+      ".m4s\n",
+  ]) {
+    const r = await signed(app, media + ".m3u8");
+    assert.equal(r.statusCode, 200);
+    assert.equal(r.body, text);
+  }
+});
+
+test("bounded playlists never pass through partially", async (t) => {
+  const { app } = await setup(t, (_, res) => {
+    res.write("#EXTM3U\n");
+    res.end("#".repeat(1024 * 1024));
+  });
+  assert.equal((await signed(app, media + ".m3u8")).statusCode, 502);
+});
+
+test(
+  "Sports holds admission until the transfer finishes and releases the slot",
+  { timeout: 5000 },
+  async (t) => {
+    let done;
+    const ready = new Promise((resolve) => {
+      done = resolve;
+    });
+    let count = 0;
+    const { app, requests } = await setup(
+      t,
+      (_, res) => {
+        if (++count === 1) {
+          res.write("first");
+          done(res);
+        } else res.end("next");
+      },
+      { maxPerAccount: 1, maxInFlight: 2 },
+    );
+    const url = media + ".ts";
+    const first = signed(app, url).then((r) => r.body);
+    const stream = await ready;
+    try {
+      const blocked = await signed(app, url);
+      assert.equal(blocked.statusCode, 429);
+      assert.equal(requests.length, 1);
+      const another = createSessionToken(
+        "60000000-0000-4000-8000-000000000002",
+        secret,
+      );
+      assert.equal(
+        (await app.inject({ url, cookies: { session: another } })).body,
+        "next",
+      );
+    } finally {
+      stream.end("last");
+    }
+    assert.equal(await first, "firstlast");
+    assert.equal((await signed(app, url)).body, "next");
+  },
+);
+
+test(
+  "the per-worker limit also covers pending upstream headers",
+  { timeout: 5000 },
+  async (t) => {
+    let done;
+    const ready = new Promise((resolve) => {
+      done = resolve;
+    });
+    let count = 0;
+    const { app, requests } = await setup(
+      t,
+      (_, res) => {
+        if (++count === 1) done(res);
+        else res.end("fine");
+      },
+      { maxInFlight: 1 },
+    );
+    const first = signed(app, matches).then((r) => r.statusCode);
+    const stream = await ready;
+    const another = createSessionToken(
+      "60000000-0000-4000-8000-000000000002",
+      secret,
+    );
+    const second = { url: media + ".ts", cookies: { session: another } };
+    try {
+      const r = await app.inject(second);
+      assert.equal(r.statusCode, 429);
+      assert.equal(r.headers["retry-after"], "2");
+      assert.equal(requests.length, 1);
+    } finally {
+      stream.end("{}");
+    }
+    assert.equal(await first, 200);
+    assert.equal((await app.inject(second)).statusCode, 200);
+  },
+);

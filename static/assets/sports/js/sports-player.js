@@ -31,14 +31,19 @@ function resolveMedia(raw, responseUrl, endpoint, video, mediaRoot) {
   }
   if (url.username || url.password) invalid();
   // Compare the resolved origin and directory, including for absolute URLs.
-  if (mediaRoot && new URL(".", url).href !== mediaRoot.href) invalid();
+  if (
+    mediaRoot &&
+    (new URL(".", url).href !== mediaRoot.href ||
+      !/\/[0-9a-f]{32}\.m3u8$/.test(url.pathname))
+  )
+    invalid();
   return url.href;
 }
 
 // Pass a <video> and a match playback endpoint. The host supplies hls.js on
 // browsers without native HLS. Call the returned function before reusing the video.
 // Optional endsAt (ISO timestamp) caps playback, including retries and pauses.
-// Optional mediaRoot (a directory URL) restricts which playlists can be loaded.
+// Optional mediaRoot restricts the first playlist. The adapter checks its children.
 export function playMatch(
   video,
   playback,
@@ -49,6 +54,7 @@ export function playMatch(
     onSwitch,
     watchMotion,
     endsAt,
+    onDeadline,
     onEnded,
     autoplay = true,
     maxAttempts = 8,
@@ -100,6 +106,7 @@ export function playMatch(
     const time = Date.parse(iso);
     if (!Number.isFinite(time) || time >= deadline) return;
     deadline = time;
+    onDeadline?.(iso);
     clearTimeout(endTimer);
     checkEnd();
   }
