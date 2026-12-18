@@ -37,7 +37,7 @@ Chat is at `/chat`, for signed-in accounts.
 
 ## API
 
-All routes start with `/api`.
+All routes start with `/api`. Each needs the login session of the account named in `X-User-UUID`, and answers 401 `sign_in_again` without it. A server with no `ADMIN_TOKEN_SECRET` has no sessions and takes the uuid alone.
 
 ### Chats and messages
 
