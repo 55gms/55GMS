@@ -242,7 +242,10 @@ each make one call whatever the number of games. A call is split past 200
 games, 8 MB of uploads or 2 MB of expected downloads (from the sizes in the
 manifest), so a new browser taking an account's whole library gets it in
 pieces; a piece that fails leaves the other games alone. A download has no
-overall time limit, and fails only after 20 s without receiving anything. The server runs uploads one at a time, as each takes its
+overall time limit, and fails only after 20 s without receiving anything. Sync
+now and Load from cloud use smaller pieces (10 games or 1 MB, growing so there
+are about 40 at most, to stay under the request limit), and settle each as it
+is answered, so the bar on `/profile` counts games as they finish. The server runs uploads one at a time, as each takes its
 save's row lock and checks the quota, and reads everything else in one query.
 A second call is made only to offer data a browser had for a game before
 `save-agent.js` saw it, once the cloud's save shows what it covers, and Load
