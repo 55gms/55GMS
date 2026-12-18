@@ -326,11 +326,26 @@ export function createAdsRouter(options = {}) {
   }
 
   // Uploaded creatives live on the ad server under /media/creatives/<sha256>.<ext>.
+  // The ad server builds URLs from its PUBLIC_BASE_URL, which may differ from
+  // adServerUrl when the edge reaches it over an internal/loopback address.
   // Returns that file name, or null for external images, which keep their own URL.
   function mediaName(imageUrl) {
-    const prefix = `${opts.adServerUrl}/media/creatives/`;
-    if (!opts.cacheMedia || typeof imageUrl !== 'string' || !imageUrl.startsWith(prefix)) return null;
-    const name = imageUrl.slice(prefix.length);
+    if (!opts.cacheMedia || typeof imageUrl !== 'string') return null;
+    const directPrefix = `${opts.adServerUrl}/media/creatives/`;
+    if (imageUrl.startsWith(directPrefix)) {
+      const name = imageUrl.slice(directPrefix.length);
+      return MEDIA_RE.test(name) ? name : null;
+    }
+    let url;
+    try {
+      url = new URL(imageUrl);
+    } catch {
+      return null;
+    }
+    if ((url.protocol !== 'http:' && url.protocol !== 'https:') || url.search || url.hash) return null;
+    const prefix = '/media/creatives/';
+    if (!url.pathname.startsWith(prefix)) return null;
+    const name = url.pathname.slice(prefix.length);
     return MEDIA_RE.test(name) ? name : null;
   }
 

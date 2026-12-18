@@ -499,6 +499,10 @@ audio.addEventListener("playing", () => {
   buffering = false;
   skips = 0;
   lastTick = audio.currentTime;
+  if (!songCounted) {
+    songCounted = true;
+    recordSong();
+  }
   changed();
   prefetchLyrics(current()?.id);
   scheduleNextLyricsPrefetch(1500);
@@ -548,10 +552,6 @@ audio.addEventListener("timeupdate", () => {
   lastTick = t;
   if (!audio.paused && step > 0 && step < 2) {
     played += step;
-  }
-  if (!songCounted && played >= HISTORY_AFTER) {
-    songCounted = true;
-    recordSong();
   }
   if (!historyPosted && played >= HISTORY_AFTER) {
     historyPosted = true;
@@ -807,7 +807,11 @@ async function jump(i) {
   if (context?.type === "revoked" && queue[i]?.entryId) return;
   if (i < 0 || i >= queue.length) return;
   index = i;
-  abortBreak();
+  if (adBreak) {
+    abortBreak();
+    return void load(0, true);
+  }
+  if (loaded) return void loadAfterBreak();
   load(0, true);
 }
 
