@@ -126,7 +126,8 @@ copy in place.
    `/assets/....js` and `/assets/....css` so they carry the build token in
    their path (`/assets/v/<assetVersion>/...`), dropping any query string the
    source had. Putting the token in the path gives query-stripping CDNs
-   (`*.b-cdn.net`) a fresh cache key per build. It fails unless every reference
+   (`*.b-cdn.net`) a fresh cache key per build. The movie pages' own files get
+   the same: `/misc/media/v/<assetVersion>/...`. It fails unless every reference
    it found ends up versioned.
 
 Then `manifest.json` is written and `dist/current` is swapped. A stage that

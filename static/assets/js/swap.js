@@ -78,7 +78,7 @@
 
   // --- which code belongs to the page ----------------------------------------------
 
-  const VERSIONED_ASSETS = /^\/assets\/v\/[\w.-]+\//;
+  const VERSIONED_ASSETS = /^\/(assets|misc\/media)\/v\/[\w.-]+\//;
 
   function urlPath(url, base = location.href) {
     try {
@@ -89,7 +89,7 @@
   }
 
   function canonicalPath(pathname) {
-    return pathname.replace(VERSIONED_ASSETS, "/assets/");
+    return pathname.replace(VERSIONED_ASSETS, "/$1/");
   }
 
   // Built pages serve assets under /assets/v/<token>/... so query-stripping
