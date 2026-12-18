@@ -14,8 +14,7 @@ const MAX_TRACKS = 5000;
 const MINUTE = 60 * 1000;
 const HOUR = 60 * MINUTE;
 
-const fail = (status, code) =>
-  Object.assign(new Error(code), { status, code });
+const fail = (status, code) => Object.assign(new Error(code), { status, code });
 
 // Hosts a link may name or redirect through.
 const HOSTS = [
@@ -208,7 +207,7 @@ async function spotifyEmbed(kind, id) {
 function spotifyImage(sources) {
   const list = Array.isArray(sources) ? sources : [];
   return (
-    list.reduce((a, b) => ((b?.width || 0) > (a?.width || 0) ? b : a), null)
+    list.reduce((a, b) => ((b?.width || 0) > (a?.width || 0) ? b : a), list[0])
       ?.url ?? ""
   );
 }
@@ -273,7 +272,7 @@ async function readSpotify({ kind, id }) {
     try {
       const all = [];
       let total = Infinity;
-      for (let offset = 0; offset < Math.min(total, MAX_TRACKS); ) {
+      for (let offset = 0; offset < Math.min(total, MAX_TRACKS);) {
         const page = await spotifyPage(token, id, offset);
         total = page.total;
         if (!page.songs.length) break;
@@ -324,7 +323,10 @@ async function appleGet(path, tokens) {
           Origin: "https://music.apple.com",
         },
       });
-      appleToken = { value: token, at: appleToken?.value === token ? appleToken.at : Date.now() };
+      appleToken = {
+        value: token,
+        at: appleToken?.value === token ? appleToken.at : Date.now(),
+      };
       return json;
     } catch (error) {
       lastError = error;
@@ -337,7 +339,10 @@ async function appleGet(path, tokens) {
 
 function appleImage(artwork) {
   return artwork?.url
-    ? artwork.url.replace("{w}", "600").replace("{h}", "600").replace("{f}", "jpg")
+    ? artwork.url
+        .replace("{w}", "600")
+        .replace("{h}", "600")
+        .replace("{f}", "jpg")
     : "";
 }
 
@@ -418,7 +423,9 @@ async function readYoutube({ kind, id }) {
 async function readDeezer({ kind, id }) {
   const head = await get(`https://api.deezer.com/${kind}/${id}`);
   if (head?.error) {
-    throw head.error.code === 800 ? fail(404, "not_found") : fail(403, "private");
+    throw head.error.code === 800
+      ? fail(404, "not_found")
+      : fail(403, "private");
   }
   const rows = [];
   for (let index = 0; rows.length < MAX_TRACKS; index += 100) {
@@ -497,7 +504,8 @@ async function soundcloudClientId(force = false) {
   if (!force && soundcloudId && Date.now() - soundcloudId.at < 12 * HOUR)
     return soundcloudId.value;
   const html = await get("https://soundcloud.com/discover", { as: "text" });
-  const scripts = html.match(/https:\/\/a-v2\.sndcdn\.com\/assets\/[\w-]+\.js/g) ?? [];
+  const scripts =
+    html.match(/https:\/\/a-v2\.sndcdn\.com\/assets\/[\w-]+\.js/g) ?? [];
   for (const src of scripts.reverse()) {
     const js = await get(src, { as: "text" }).catch(() => "");
     const id = js.match(/client_id:"([A-Za-z0-9]{20,40})"/)?.[1];
@@ -530,7 +538,10 @@ function soundcloudTitle(value) {
   return String(value ?? "")
     .replace(/\.(mp3|wav|m4a|flac)$/i, "")
     .replace(/[_ ]?\d{2,3} ?kbps/gi, "")
-    .replace(/[([]\s*(official\s+(audio|video|music video|mv)|lyrics?(\s+video)?|audio|free download)\s*[)\]]/gi, "")
+    .replace(
+      /[([]\s*(official\s+(audio|video|music video|mv)|lyrics?(\s+video)?|audio|free download)\s*[)\]]/gi,
+      "",
+    )
     .replace(/\s+/g, " ")
     .trim();
 }
@@ -558,7 +569,13 @@ function soundcloudSong(t) {
   });
   // With no artist from the uploader, the title alone may be the song.
   out.loose = !t.publisher_metadata?.artist;
-  if (alt) out.alt = { title: alt.title, artist: alt.artist, artists: alt.artists, duration: alt.duration };
+  if (alt)
+    out.alt = {
+      title: alt.title,
+      artist: alt.artist,
+      artists: alt.artists,
+      duration: alt.duration,
+    };
   return out;
 }
 
@@ -572,7 +589,9 @@ async function readSoundcloud({ id }) {
   const stubs = tracks.filter((t) => !t.title).map((t) => t.id);
   const full = new Map();
   for (let i = 0; i < stubs.length; i += 50) {
-    const page = await soundcloudGet(`/tracks?ids=${stubs.slice(i, i + 50).join(",")}`);
+    const page = await soundcloudGet(
+      `/tracks?ids=${stubs.slice(i, i + 50).join(",")}`,
+    );
     for (const t of Array.isArray(page) ? page : []) full.set(t.id, t);
   }
   return {

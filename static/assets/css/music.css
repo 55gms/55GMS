@@ -1815,3 +1815,710 @@
     transform: scaleY(0.6);
   }
 }
+
+/* --- import (/music/import, music-import.js) --------------------------------------- */
+
+#music .mu-imp-hero {
+  max-width: 720px;
+  padding: 28px 0 24px;
+}
+
+#music .mu-imp-hero .kind {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--music-dim);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1.2px;
+  line-height: 16px;
+  text-transform: uppercase;
+}
+
+#music .mu-imp-hero .kind svg {
+  width: 14px;
+  height: 14px;
+}
+
+#music .mu-imp-hero h1 {
+  margin: 10px 0 12px;
+  font-size: clamp(30px, 3.6vw, 44px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+
+#music .mu-imp-hero p {
+  max-width: 560px;
+  color: var(--music-dim);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+/* The link box: one wide field with the button inside its right edge. */
+#music .mu-imp-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 720px;
+  padding: 6px 6px 6px 18px;
+  border: 1px solid var(--music-raise-2);
+  border-radius: 14px;
+  background: var(--music-raise);
+  transition:
+    border-color var(--mu-fast) var(--mu-ease),
+    background-color var(--mu-fast) var(--mu-ease),
+    box-shadow var(--mu-fast) var(--mu-ease);
+}
+
+#music .mu-imp-link:focus-within {
+  border-color: color-mix(in srgb, var(--site-text) 34%, transparent);
+  background: var(--music-raise-2);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--site-text) 6%, transparent);
+}
+
+#music .mu-imp-field {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  color: var(--music-dim);
+}
+
+#music .mu-imp-field > svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+
+#music .mu-imp-field input {
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: var(--site-text);
+  font: inherit;
+  font-size: 15px;
+}
+
+#music .mu-imp-field input::placeholder {
+  color: color-mix(in srgb, var(--music-dim) 70%, transparent);
+}
+
+#music .mu-imp-field .clear {
+  display: grid;
+  width: 28px;
+  height: 28px;
+  flex: none;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--music-dim);
+  cursor: pointer;
+  place-items: center;
+}
+
+#music .mu-imp-field .clear:hover {
+  background: var(--music-raise-2);
+  color: var(--site-text);
+}
+
+#music .mu-imp-field .clear svg {
+  width: 16px;
+  height: 16px;
+}
+
+#music .mu-imp-go {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 44px;
+  flex: none;
+  padding: 0 14px 0 20px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--site-text);
+  color: var(--music-panel);
+  cursor: pointer;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+#music .mu-imp-go:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--site-text) 85%, transparent);
+}
+
+#music .mu-imp-go:disabled {
+  cursor: default;
+  opacity: 0.4;
+}
+
+#music .mu-imp-go svg {
+  width: 18px;
+  height: 18px;
+}
+
+#music .mu-imp-go.small {
+  height: 38px;
+  margin-left: auto;
+  font-size: 13px;
+}
+
+/* Reading the link: the label fades and a spinner takes the arrow's place. */
+#music .mu-imp-go.is-loading {
+  opacity: 1;
+  color: transparent;
+}
+
+#music .mu-imp-go.is-loading::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 18px;
+  height: 18px;
+  margin: auto;
+  border: 2px solid color-mix(in srgb, var(--music-panel) 30%, transparent);
+  border-top-color: var(--music-panel);
+  border-radius: 50%;
+  animation: mu-imp-spin 0.7s linear infinite;
+}
+
+@keyframes mu-imp-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+#music .mu-imp-error {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  max-width: 720px;
+  margin-top: 12px;
+  color: #ff8a80;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+#music .mu-imp-error svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  margin-top: 1px;
+}
+
+/* The services a link can come from; the one the pasted link names lights up. */
+#music .mu-imp-services {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  max-width: 720px;
+  margin: 16px 0 28px;
+  padding: 0;
+  list-style: none;
+}
+
+#music .mu-imp-services li {
+  padding: 6px 12px;
+  border: 1px solid var(--music-raise-2);
+  border-radius: 999px;
+  color: var(--music-dim);
+  font-size: 12px;
+  font-weight: 500;
+  transition:
+    color var(--mu-fast) var(--mu-ease),
+    border-color var(--mu-fast) var(--mu-ease),
+    background-color var(--mu-fast) var(--mu-ease);
+}
+
+#music .mu-imp-services li.is-on {
+  border-color: var(--site-accent);
+  background: color-mix(in srgb, var(--site-accent) 14%, transparent);
+  color: var(--site-text);
+}
+
+/* Paste a list: a quiet card that opens. */
+#music .mu-imp-text {
+  max-width: 720px;
+  margin-bottom: 40px;
+  border: 1px solid var(--music-raise-2);
+  border-radius: 14px;
+  background: var(--music-raise);
+}
+
+#music .mu-imp-text summary {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  cursor: pointer;
+  list-style: none;
+}
+
+#music .mu-imp-text summary::-webkit-details-marker {
+  display: none;
+}
+
+#music .mu-imp-text summary > span {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  flex: none;
+  border-radius: 10px;
+  background: var(--music-raise-2);
+  color: var(--music-dim);
+  place-items: center;
+}
+
+#music .mu-imp-text summary > span svg {
+  width: 18px;
+  height: 18px;
+}
+
+#music .mu-imp-text summary > div {
+  flex: 1;
+  min-width: 0;
+}
+
+#music .mu-imp-text summary b {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+#music .mu-imp-text summary small {
+  display: block;
+  margin-top: 2px;
+  color: var(--music-dim);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+#music .mu-imp-text summary > svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  color: var(--music-dim);
+  transition: transform var(--mu-fast) var(--mu-ease);
+}
+
+#music .mu-imp-text[open] summary > svg {
+  transform: rotate(180deg);
+}
+
+#music .mu-imp-text-form {
+  display: grid;
+  gap: 10px;
+  padding: 0 16px 16px;
+}
+
+#music .mu-imp-text-form input[type="text"],
+#music .mu-imp-text-form textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--music-raise-2);
+  border-radius: 10px;
+  outline: 0;
+  background: color-mix(in srgb, var(--music-panel) 60%, transparent);
+  color: var(--site-text);
+  font: inherit;
+  font-size: 13px;
+}
+
+#music .mu-imp-text-form textarea {
+  min-height: 140px;
+  resize: vertical;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+#music .mu-imp-text-form :is(input, textarea):focus {
+  border-color: color-mix(in srgb, var(--site-text) 34%, transparent);
+}
+
+#music .mu-imp-text-form .row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+#music .mu-imp-text-form .file {
+  cursor: pointer;
+}
+
+#music .mu-imp-text-form .count {
+  color: var(--music-dim);
+  font-size: 12px;
+}
+
+#music .mu-imp-recent-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 8px;
+}
+
+#music .mu-imp-recent-list a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding: 8px;
+  border-radius: 8px;
+  background: var(--music-raise);
+}
+
+#music .mu-imp-recent-list a:hover {
+  background: var(--music-raise-2);
+}
+
+#music .mu-imp-recent-list .art {
+  width: 48px;
+  height: 48px;
+  flex: none;
+}
+
+#music .mu-imp-recent-list span {
+  min-width: 0;
+}
+
+#music .mu-imp-recent-list :is(b, small) {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#music .mu-imp-recent-list b {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+#music .mu-imp-recent-list small {
+  margin-top: 2px;
+  color: var(--music-dim);
+  font-size: 12px;
+}
+
+/* The playlist being imported: its own cover sits over the note icon. */
+#music .mu-imp-head .art img {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+#music .mu-imp-note {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: -8px 0 20px;
+  color: var(--music-dim);
+  font-size: 13px;
+}
+
+#music .mu-imp-note svg {
+  width: 16px;
+  height: 16px;
+  color: var(--site-accent);
+}
+
+#music .mu-imp-note a {
+  color: var(--site-text);
+  font-weight: 500;
+}
+
+#music .mu-imp-note a:hover {
+  text-decoration: underline;
+}
+
+#music .mu-imp-name {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: 520px;
+  margin: -12px 0 24px;
+  color: var(--music-dim);
+  font-size: 13px;
+}
+
+#music .mu-imp-name input {
+  flex: 1;
+  height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--music-raise-2);
+  border-radius: 8px;
+  outline: 0;
+  background: var(--music-raise);
+  color: var(--site-text);
+  font: inherit;
+  font-size: 14px;
+}
+
+#music .mu-imp-name input:focus {
+  border-color: color-mix(in srgb, var(--site-text) 34%, transparent);
+}
+
+#music .mu-imp-name input:disabled {
+  opacity: 0.5;
+}
+
+/* Progress under the title while songs are matched. */
+#music .mu-imp-progress {
+  width: min(420px, 100%);
+  margin-top: 18px;
+}
+
+#music .mu-imp-progress .bar {
+  height: 4px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: var(--music-raise-2);
+}
+
+#music .mu-imp-progress .bar i {
+  display: block;
+  width: 0;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--site-accent);
+  transition: width 0.4s var(--mu-glide);
+}
+
+#music .mu-imp-progress .txt {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 8px;
+  font-size: 12px;
+}
+
+#music .mu-imp-progress .txt b {
+  font-weight: 500;
+}
+
+#music .mu-imp-progress .txt span {
+  color: var(--music-dim);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Song rows: number (or the match's state), title and artist, album, time. */
+#music .mu-imp-list {
+  display: grid;
+}
+
+#music .mu-imp-row {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1.4fr) minmax(0, 1fr) 52px;
+  align-items: center;
+  gap: 16px;
+  min-height: 52px;
+  padding: 4px 12px 4px 8px;
+  border-radius: 6px;
+  transition:
+    background-color var(--mu-fast) var(--mu-ease),
+    opacity 0.3s var(--mu-ease);
+}
+
+#music .mu-imp-row:hover {
+  background: var(--music-raise);
+}
+
+#music .mu-imp-row .n {
+  color: var(--music-dim);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+#music .mu-imp-row .t {
+  min-width: 0;
+}
+
+#music .mu-imp-row :is(b, small, .al) {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#music .mu-imp-row b {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+#music .mu-imp-row small,
+#music .mu-imp-row .al,
+#music .mu-imp-row .d {
+  color: var(--music-dim);
+  font-size: 12px;
+}
+
+#music .mu-imp-row .d {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+#music .mu-imp-row .st {
+  display: grid;
+  width: 22px;
+  height: 22px;
+  margin: auto;
+  border-radius: 50%;
+  place-items: center;
+}
+
+#music .mu-imp-row .st svg {
+  width: 13px;
+  height: 13px;
+  stroke-width: 3;
+}
+
+#music .mu-imp-row .st.ok {
+  background: color-mix(in srgb, var(--site-accent) 20%, transparent);
+  color: var(--site-accent);
+  animation: mu-pop 0.4s var(--mu-glide);
+}
+
+#music .mu-imp-row .st.no {
+  background: var(--music-raise-2);
+  color: var(--music-dim);
+}
+
+#music .mu-imp-row .st.busy {
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--music-raise-2);
+  border-top-color: var(--site-text);
+  animation: mu-imp-spin 0.7s linear infinite;
+}
+
+#music .mu-imp-row.is-wait,
+#music .mu-imp-row.is-missing {
+  opacity: 0.5;
+}
+
+#music .mu-imp-list.is-running .mu-imp-row.is-wait .n {
+  opacity: 0.5;
+}
+
+#music .mu-imp-more {
+  padding: 16px 12px;
+  color: var(--music-dim);
+  font-size: 13px;
+}
+
+/* Done: a ring that fills to the share of songs found. */
+#music .mu-imp-done {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  max-width: 640px;
+  margin: -4px 0 28px;
+  padding: 18px 20px;
+  border-radius: 14px;
+  background: var(--music-raise);
+}
+
+#music .mu-imp-done .ring {
+  --p: 0;
+  display: grid;
+  width: 64px;
+  height: 64px;
+  flex: none;
+  border-radius: 50%;
+  background: conic-gradient(
+    var(--site-accent) calc(var(--p) * 1%),
+    var(--music-raise-2) 0
+  );
+  place-items: center;
+  animation: mu-pop 0.5s var(--mu-glide);
+}
+
+#music .mu-imp-done .ring span {
+  display: grid;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--music-panel);
+  font-size: 14px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  place-items: center;
+}
+
+#music .mu-imp-done b {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+#music .mu-imp-done p {
+  margin-top: 4px;
+  color: var(--music-dim);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+/* The Import card on Collection. */
+#music .mu-card-import .art {
+  border: 1px dashed color-mix(in srgb, var(--site-text) 22%, transparent);
+  background: none;
+}
+
+#music .mu-card-import:hover .art {
+  border-color: color-mix(in srgb, var(--site-text) 45%, transparent);
+  color: var(--site-text);
+}
+
+#music .mu-card-import .art > svg {
+  width: 30%;
+  height: 30%;
+}
+
+@media (max-width: 860px) {
+  #music .mu-imp-hero {
+    padding-top: 8px;
+  }
+
+  #music .mu-imp-link {
+    padding-left: 14px;
+  }
+
+  #music .mu-imp-go:not(.small) {
+    padding: 0 12px;
+    font-size: 0;
+    gap: 0;
+  }
+
+  #music .mu-imp-row {
+    grid-template-columns: 28px minmax(0, 1fr) 44px;
+    gap: 12px;
+  }
+
+  #music .mu-imp-row .al {
+    display: none;
+  }
+
+  #music .mu-imp-done {
+    align-items: flex-start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #music .mu-imp-row .st.busy,
+  #music .mu-imp-go.is-loading::after {
+    animation-duration: 2s;
+  }
+}
+
+/* Play buttons fill their icon; the import ones are outlines. */
+#music .mu-play[data-imp] svg {
+  fill: none;
+  stroke: currentColor;
+}

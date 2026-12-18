@@ -810,7 +810,9 @@ export async function importRecent(uuid, { albums, artists }) {
 
 function artistNames(value) {
   return (Array.isArray(value) ? value : [value])
-    .flatMap((n) => String(n ?? "").split(/,|&| x | and | with |\bfeat\.?\b|\bft\.?\b/i))
+    .flatMap((n) =>
+      String(n ?? "").split(/,|&| x | and | with |\bfeat\.?\b|\bft\.?\b/i),
+    )
     .map((n) => n.trim().toLowerCase())
     .filter(Boolean);
 }
@@ -834,7 +836,9 @@ function score(candidate, wanted, loose) {
         : candidate.artist,
     ).map(loose),
   );
-  const sharedArtist = artistNames(wanted.artists?.length ? wanted.artists : wanted.artist)
+  const sharedArtist = artistNames(
+    wanted.artists?.length ? wanted.artists : wanted.artist,
+  )
     .map(loose)
     .some((n) => n && theirs.has(n));
   const diff =
@@ -955,7 +959,8 @@ export async function saveImport(uuid, { sourceId, name, rows, replace }) {
   if (!/^[a-z]+:[a-z]+:[\w./:-]{1,200}$/.test(source))
     throw fail(400, "bad_source");
   if (!Array.isArray(rows) || !rows.length) throw fail(400, "no_tracks");
-  if (rows.length > LIMITS.tracksPerPlaylist) throw fail(413, "too_many_tracks");
+  if (rows.length > LIMITS.tracksPerPlaylist)
+    throw fail(413, "too_many_tracks");
   const clean = rows.map((r) =>
     r?.missing
       ? { missing: true, track: cleanTrack(r.track, { legacy: true }) }
@@ -975,9 +980,17 @@ export async function saveImport(uuid, { sourceId, name, rows, replace }) {
         await append(existing.id, clean.slice(i, i + 500), transaction);
       await touchPlaylist(existing.id, transaction);
     });
-    return { id: existing.id, matched, missing: clean.length - matched, replaced: true };
+    return {
+      id: existing.id,
+      matched,
+      missing: clean.length - matched,
+      replaced: true,
+    };
   }
-  let title = String(name ?? "").replace(/\s+/g, " ").trim() || "Imported playlist";
+  let title =
+    String(name ?? "")
+      .replace(/\s+/g, " ")
+      .trim() || "Imported playlist";
   if (title.length > 100) title = title.slice(0, 100);
   try {
     const { id } = await createPlaylist(uuid, title, clean, source);
