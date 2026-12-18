@@ -6,6 +6,7 @@ import test from "node:test";
 import cookie from "@fastify/cookie";
 import Fastify from "fastify";
 import sportsRoutes from "../routes/sports.js";
+import { createWorkerAccounts } from "../services/workerAccounts.js";
 import { createSessionToken, SESSION_TTL_MS } from "../utils/sessionToken.js";
 
 const prefix = "/api/sports";
@@ -51,6 +52,7 @@ async function setup(t, handler, options = {}) {
   app.register(cookie);
   app.register(sportsRoutes, {
     prefix,
+    accountExists: async () => true,
     baseUrl: "http://127.0.0.1:" + service.address().port + "/sports/",
     mediaUrl: "",
     ...options,
@@ -547,5 +549,165 @@ test(
     }
     assert.equal(await first, 200);
     assert.equal((await app.inject(second)).statusCode, 200);
+  },
+);
+
+test("Sports renews only a verified cookie for an account that still exists", async (t) => {
+  let lookups = 0;
+  const accounts = createWorkerAccounts({
+    httpClient: {
+      async get(_url, { signal }) {
+        assert.ok(signal instanceof AbortSignal);
+        lookups++;
+        if (lookups === 1) return { data: { uuid } };
+        if (lookups === 2) throw { response: { status: 404 } };
+        throw new Error("Account store offline");
+      },
+    },
+  });
+  const { app, requests } = await setup(t, (_, res) => res.end("ok"), {
+    accountExists: accounts.getUserByUuid,
+    maxPerAccount: 1,
+  });
+  const old = createSessionToken(uuid, secret, Date.now() - 2 * 86400000);
+  const headerOnly = await app.inject({
+    url: matches,
+    headers: { "x-gms-session": old },
+  });
+  assert.equal(headerOnly.statusCode, 401);
+  assert.equal(headerOnly.headers["set-cookie"], undefined);
+  assert.equal(lookups, 0);
+  const first = await app.inject({ url: matches, cookies: { session: old } });
+  assert.equal(first.statusCode, 200);
+  assert.match(first.headers["set-cookie"], /session=.*HttpOnly/);
+  const renewed = first.cookies.find((c) => c.name === "session").value;
+  assert.notEqual(renewed, old);
+  for (const status of [401, 503]) {
+    const r = await app.inject({
+      url: media + ".ts",
+      cookies: { session: renewed },
+    });
+    assert.equal(r.statusCode, status);
+    assert.equal(r.headers["set-cookie"], undefined);
+  }
+  assert.equal(lookups, 3);
+  assert.equal(requests.length, 1);
+});
+
+test(
+  "admission covers pending account checks and is released on denial",
+  { timeout: 5000 },
+  async (t) => {
+    const pending = Promise.withResolvers();
+    const entered = Promise.withResolvers();
+    let lookups = 0;
+    const { app, requests } = await setup(t, (_, res) => res.end("ok"), {
+      maxPerAccount: 1,
+      maxInFlight: 1,
+      accountExists() {
+        if (++lookups > 1) return true;
+        entered.resolve();
+        return pending.promise;
+      },
+    });
+    const first = signed(app, matches).then((r) => r.statusCode);
+    await entered.promise;
+    try {
+      assert.equal((await signed(app, matches)).statusCode, 429);
+      const another = createSessionToken("another", secret);
+      const other = await app.inject({
+        url: matches,
+        cookies: { session: another },
+      });
+      assert.equal(other.statusCode, 429);
+      assert.equal(lookups, 1);
+      assert.equal(requests.length, 0);
+    } finally {
+      pending.resolve(false);
+    }
+    assert.equal(await first, 401);
+    assert.equal((await signed(app, matches)).statusCode, 200);
+    assert.equal(requests.length, 1);
+  },
+);
+
+test(
+  "a stalled account lookup times out, frees capacity and cannot start a late request",
+  { timeout: 5000 },
+  async (t) => {
+    const pending = Promise.withResolvers();
+    let signal;
+    const { app, requests } = await setup(t, (_, res) => res.end("ok"), {
+      maxInFlight: 1,
+      accountTimeoutMs: 50,
+      accountExists(_, opts) {
+        if (signal) return true;
+        signal = opts.signal;
+        return pending.promise;
+      },
+    });
+    assert.equal((await signed(app, matches)).statusCode, 503);
+    assert.ok(signal.aborted);
+    assert.equal(requests.length, 0);
+    pending.resolve(true);
+    assert.equal((await signed(app, matches)).body, "ok");
+    assert.equal(requests.length, 1);
+  },
+);
+
+test(
+  "disconnect during an account check cancels it and frees the slot",
+  { timeout: 5000 },
+  async (t) => {
+    const started = Promise.withResolvers();
+    let first = true;
+    const { app, requests } = await setup(t, (_, res) => res.end("ok"), {
+      maxInFlight: 1,
+      accountExists(_, { signal }) {
+        if (!first) return true;
+        first = false;
+        started.resolve(signal);
+        return new Promise(() => {});
+      },
+    });
+    const origin = await app.listen({ host: "127.0.0.1", port: 0 });
+    const client = get(origin + matches, {
+      agent: false,
+      headers: { cookie: "session=" + session },
+    });
+    client.on("error", () => {});
+    const signal = await started.promise;
+    const cancelled = once(signal, "abort");
+    client.destroy();
+    await cancelled;
+    assert.equal(requests.length, 0);
+    assert.equal((await signed(app, matches)).body, "ok");
+  },
+);
+
+test(
+  "a stalled playlist is cancelled before responding and releases capacity",
+  { timeout: 5000 },
+  async (t) => {
+    const stopped = Promise.withResolvers();
+    const { app, requests } = await setup(
+      t,
+      (req, res) => {
+        if (req.url.endsWith(".m3u8")) {
+          res.once("close", stopped.resolve);
+          res.writeHead(200, {
+            "Content-Type": "application/vnd.apple.mpegurl",
+          });
+          res.write("#EXTM3U\n");
+        } else res.end("ok");
+      },
+      { maxInFlight: 1, playlistTimeoutMs: 50 },
+    );
+    const result = await signed(app, media + ".m3u8");
+    assert.equal(result.statusCode, 504);
+    assert.deepEqual(result.json(), { error: "Sports feed unavailable" });
+    await stopped.promise;
+    assert.equal((await signed(app, matches)).body, "ok");
+    assert.equal(requests.length, 2);
   },
 );

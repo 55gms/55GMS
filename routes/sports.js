@@ -1,5 +1,9 @@
 import { createSiteSigner } from "../services/sports/signing.js";
-import { SESSION_COOKIE, verifySessionToken } from "../utils/sessionToken.js";
+import {
+  SESSION_COOKIE,
+  renewSessionCookie,
+  verifySessionToken,
+} from "../utils/sessionToken.js";
 
 // The site talks to one configured match service. The player can select a
 // match or an opaque media ID, never a host, an arbitrary path or a credential.
@@ -65,6 +69,27 @@ async function readPlaylist(body) {
   if (validPlaylist(text)) return bytes;
 }
 
+// Pass cancellation to the Worker and bound the wait even when the account
+// store (e.g. Postgres) cannot cancel a query already in progress.
+async function checkAccount(options, id, clientSignal) {
+  const signal = AbortSignal.any([
+    clientSignal,
+    AbortSignal.timeout(options.accountTimeoutMs ?? 5000),
+  ]);
+  signal.throwIfAborted();
+  const lookup = options.accountExists(id, { signal });
+  let abort;
+  const cancelled = new Promise((_, reject) => {
+    abort = () => reject(signal.reason);
+    signal.addEventListener("abort", abort, { once: true });
+  });
+  try {
+    return await Promise.race([lookup, cancelled]);
+  } finally {
+    signal.removeEventListener("abort", abort);
+  }
+}
+
 function serviceUrl(value) {
   if (!URL.canParse(value)) return;
   const url = new URL(value);
@@ -110,7 +135,10 @@ function unavailable(reply, status = 502) {
 }
 
 export default async function sportsRoutes(app, options) {
-  const enabled = options.accounts !== false && process.env.ADMIN_TOKEN_SECRET;
+  const enabled =
+    options.accounts !== false &&
+    options.accountExists &&
+    process.env.ADMIN_TOKEN_SECRET;
   const signer = enabled
     ? createSiteSigner(process.env.ADMIN_TOKEN_SECRET)
     : null;
@@ -154,14 +182,6 @@ export default async function sportsRoutes(app, options) {
       if (typeof session?.uuid !== "string" || !session.uuid) {
         return reply.code(401).send({ error: "sign_in" });
       }
-      if (options.accountExists) {
-        try {
-          if (!(await options.accountExists(session.uuid)))
-            return reply.code(401).send({ error: "sign_in" });
-        } catch {
-          return unavailable(reply, 503);
-        }
-      }
       // Match the raw path, even under the site's case-insensitive router.
       const raw = request.raw.url;
       const index = raw.indexOf("?");
@@ -190,8 +210,6 @@ export default async function sportsRoutes(app, options) {
         if (!isMedia || !singleRange(range)) return unavailable(reply, 416);
         headers.range = range;
       }
-      Object.assign(headers, signer.headers(request.method, target, range));
-
       if (reply.raw.destroyed) return;
       const id = session.uuid;
       const count = active.get(id) || 0;
@@ -204,8 +222,7 @@ export default async function sportsRoutes(app, options) {
       }
       active.set(id, count + 1);
       inFlight++;
-      // Only time out the wait for headers. A client disconnect must still
-      // cancel the upstream body, even during a long media transfer.
+      // Each slot covers the entire request, including the account lookup.
       const controller = new AbortController();
       function release() {
         reply.raw.off("close", release);
@@ -218,6 +235,19 @@ export default async function sportsRoutes(app, options) {
       }
       reply.raw.once("close", release);
       reply.raw.once("finish", release);
+      let account;
+      try {
+        account = await checkAccount(options, id, controller.signal);
+      } catch {
+        if (reply.raw.destroyed) return;
+        return unavailable(reply, 503);
+      }
+      if (reply.raw.destroyed) return;
+      if (!account || session.exp <= Date.now())
+        return reply.code(401).send({ error: "sign_in" });
+      renewSessionCookie(request, reply);
+      Object.assign(headers, signer.headers(request.method, target, range));
+
       const timeout = setTimeout(
         () => controller.abort(),
         options.timeoutMs ?? 30_000,
@@ -261,9 +291,22 @@ export default async function sportsRoutes(app, options) {
           await body?.cancel();
           return unavailable(reply);
         }
-        const bytes = await readPlaylist(body);
-        if (!bytes) return unavailable(reply);
-        return reply.type("application/vnd.apple.mpegurl").send(bytes);
+        // Bound the complete buffered read independently of the header wait.
+        // Binary responses below keep streaming without a duration limit.
+        const deadline = setTimeout(
+          () => controller.abort(),
+          options.playlistTimeoutMs ?? 15_000,
+        );
+        try {
+          const bytes = await readPlaylist(body);
+          if (!bytes) return unavailable(reply);
+          return reply.type("application/vnd.apple.mpegurl").send(bytes);
+        } catch {
+          if (reply.raw.destroyed) return;
+          return unavailable(reply, controller.signal.aborted ? 504 : 502);
+        } finally {
+          clearTimeout(deadline);
+        }
       }
       if (isMedia && !path.endsWith(".m3u8") && /mpegurl$/i.test(type)) {
         await body?.cancel();

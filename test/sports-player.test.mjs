@@ -301,7 +301,8 @@ test("request timeout aborts and reports unavailability without waiting for fetc
 });
 
 const path = "/api/sports/v1/matches/123/playback";
-const file = "0123456789abcdef0123456789abcdef.m3u8?sig=a%2Bb%3D";
+const file = "0123456789abcdef0123456789abcdef.m3u8";
+const signature = "?sig=a%2Bb%3D";
 const relative = { url: "../../media/" + file, ticket: "first" };
 
 test("Sports limits relative and absolute playback URLs to its media route", async (t) => {
@@ -310,6 +311,8 @@ test("Sports limits relative and absolute playback URLs to its media route", asy
   for (const [url, allowed] of [
     [relative.url, true],
     [expected, true],
+    [relative.url + signature, false],
+    [expected + signature, false],
     ["https://cdn.example/api/sports/v1/media/" + file, false],
     ["https://host.example:8443/api/sports/v1/media/" + file, false],
     ["https://host.example/other/" + file, false],
@@ -334,19 +337,38 @@ test("Sports limits relative and absolute playback URLs to its media route", asy
   }
 });
 
+test("Sports only accepts retry tickets the adapter can forward", async (t) => {
+  const mediaRoot = new URL("https://host.example/api/sports/v1/media/");
+  for (const ticket of ["abc=", "a/b", "t".repeat(257), "Ab_-".repeat(64)]) {
+    const video = new Video();
+    const allowed = ticket === "Ab_-".repeat(64);
+    const errors = [];
+    t.after(
+      playMatch(video, mediaRoot.origin + path, {
+        mediaRoot,
+        fetch: mockApi({ ...relative, ticket }),
+        onUnavailable: (error) => errors.push(error),
+      }),
+    );
+    await flush();
+    assert.equal(video.plays, allowed ? 1 : 0);
+    assert.equal(errors.length, allowed ? 0 : 1);
+  }
+});
+
 test("native playback uses the response URL, preserving proxy prefix and signature", async (t) => {
   const video = new Video();
   video.ownerDocument = { baseURI: "https://host.example/app/index.html" };
   const fetch = async () => ({
     ok: true,
     url: "https://host.example/mounted" + path + "?after=previous",
-    json: async () => relative,
+    json: async () => ({ ...relative, url: relative.url + signature }),
   });
   t.after(playMatch(video, path, { fetch }));
   await flush();
   assert.equal(
     video.src,
-    "https://host.example/mounted/api/sports/v1/media/" + file,
+    "https://host.example/mounted/api/sports/v1/media/" + file + signature,
   );
 });
 
@@ -428,6 +450,10 @@ test("an expired match never fetches or starts playback", async () => {
 });
 
 test("a server deadline survives source changes, releases media and never retries afterward", async (t) => {
+  t.mock.timers.enable({
+    apis: ["Date", "setTimeout"],
+    now: 1_800_000_000_000,
+  });
   const video = new Video();
   let ended = 0;
   const stamp = (ms) => new Date(Date.now() + ms).toISOString();
@@ -451,7 +477,9 @@ test("a server deadline survives source changes, releases media and never retrie
   await flush();
   assert.equal(video.src, source("b").url);
   assert.deepEqual(deadlines, [schedule, cutoff]);
-  await wait(110);
+  t.mock.timers.tick(69);
+  assert.equal(video.src, source("b").url);
+  t.mock.timers.tick(1);
   assert.equal(video.src, "");
   assert.ok(video.paused);
   video.emit("error");
@@ -459,7 +487,11 @@ test("a server deadline survives source changes, releases media and never retrie
   assert.equal(ended, 1);
 });
 
-test("the supplied match deadline aborts an outstanding playback request", async () => {
+test("the supplied match deadline aborts an outstanding playback request", async (t) => {
+  t.mock.timers.enable({
+    apis: ["Date", "setTimeout"],
+    now: 1_800_000_000_000,
+  });
   const video = new Video();
   let signal,
     ended = 0;
@@ -471,7 +503,7 @@ test("the supplied match deadline aborts an outstanding playback request", async
         signal = opts.signal;
       }),
   });
-  await wait(60);
+  t.mock.timers.tick(30);
   assert.ok(signal.aborted);
   assert.equal(ended, 1);
   stop();

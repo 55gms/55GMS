@@ -1,4 +1,4 @@
-import { playMatch } from "/assets/sports/js/sports-player.js?v=5";
+import { playMatch } from "/assets/sports/js/sports-player.js?v=6";
 import { watchMotion } from "/assets/sports/js/sports-motion.js?v=4";
 
 const el = (id) => document.getElementById("sports-" + id);
@@ -70,7 +70,6 @@ function searchable(game) {
     ].join(" "),
   );
 }
-let reconnect;
 let games = [],
   sport = "all",
   selected,
@@ -359,8 +358,9 @@ function controls() {
   const sports = [...new Set(games.map((g) => g.sport))].sort(bySport);
   sports.unshift("all");
   if (!sports.includes(sport)) sport = "all";
-  if (tabs.dataset.values !== sports.join("|")) {
-    tabs.dataset.values = sports.join("|");
+  const sportKey = JSON.stringify(sports);
+  if (tabs.dataset.values !== sportKey) {
+    tabs.dataset.values = sportKey;
     tabs.replaceChildren(
       ...sports.map((value) => {
         const b = document.createElement("button");
@@ -384,14 +384,15 @@ function controls() {
         .map((g) => g.league),
     ),
   ].sort();
-  if (league.dataset.values !== leagues.join("|")) {
+  const leagueKey = JSON.stringify(leagues);
+  if (league.dataset.values !== leagueKey) {
     const prev = league.value;
-    league.dataset.values = leagues.join("|");
+    league.dataset.values = leagueKey;
     league.replaceChildren(
       new Option("All leagues", ""),
       ...leagues.map((name) => new Option(name, name)),
     );
-    if (leagues.includes(prev)) league.value = prev;
+    league.value = leagues.includes(prev) ? prev : "";
   }
 }
 
@@ -530,6 +531,7 @@ function openGame(game) {
   window.scrollTo(0, 0);
   const caption = game.league + " · " + labels[game.kind];
   let deadline = game.end;
+  let expiry, reconnect, release;
   let attempts = 0;
   const started = () => {
     attempts = 0;
@@ -538,20 +540,30 @@ function openGame(game) {
   const retrying = () => {
     el("subtitle").textContent = caption + " · Reconnecting…";
   };
+  // Player timers stop when a source fails. Keep the watch view's earliest
+  // deadline running throughout the delay before the next connection.
+  function checkExpiry() {
+    if (disposed || selected !== game.id) return;
+    const left = Date.parse(deadline) - Date.now();
+    if (left <= 0) return closeGame("This broadcast has ended.");
+    expiry = setTimeout(checkExpiry, Math.min(left, 2_147_483_647));
+  }
   function connect() {
     if (disposed || selected !== game.id) return;
     if (Date.parse(deadline) <= Date.now())
       return closeGame("This broadcast has ended.");
-    // The same handler is reused across reconnects. Never attach it to an expired game.
     video.addEventListener("playing", started);
-    const release = playMatch(
+    release = playMatch(
       video,
       "/api/sports/v1/matches/" + game.id + "/playback",
       {
         mediaRoot: new URL("/api/sports/v1/media/", location.origin),
         endsAt: deadline,
         onDeadline: (iso) => {
+          if (Date.parse(iso) >= Date.parse(deadline)) return;
           deadline = iso;
+          clearTimeout(expiry);
+          checkExpiry();
         },
         watchMotion,
         onSwitch: retrying,
@@ -568,12 +580,14 @@ function openGame(game) {
         onEnded: () => closeGame("This broadcast has ended."),
       },
     );
-    stop = () => {
-      clearTimeout(reconnect);
-      video.removeEventListener("playing", started);
-      release();
-    };
   }
+  stop = () => {
+    clearTimeout(expiry);
+    clearTimeout(reconnect);
+    video.removeEventListener("playing", started);
+    release?.();
+  };
+  checkExpiry();
   connect();
 }
 
@@ -615,7 +629,17 @@ el("back").addEventListener("click", () => closeGame());
 // Profile changes invalidate the previous tab's view. Only a fresh API
 // response can populate the schedule for a different signed-in user.
 window.addEventListener("storage", (event) => {
-  if (disposed || (event.key !== "uuid" && event.key !== null)) return;
+  if (disposed) return;
+  if (event.key === "gms-session") {
+    // The storage change is a hint only. The API must verify the cookie.
+    if (!signin.hidden && event.newValue && event.newValue !== event.oldValue) {
+      signin.hidden = true;
+      list.hidden = false;
+      refresh();
+    }
+    return;
+  }
+  if (event.key !== "uuid" && event.key !== null) return;
   clearSession();
   if (event.key === "uuid" && event.newValue) {
     signin.hidden = true;

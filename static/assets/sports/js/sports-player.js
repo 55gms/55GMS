@@ -34,6 +34,7 @@ function resolveMedia(raw, responseUrl, endpoint, video, mediaRoot) {
   if (
     mediaRoot &&
     (new URL(".", url).href !== mediaRoot.href ||
+      url.search ||
       !/\/[0-9a-f]{32}\.m3u8$/.test(url.pathname))
   )
     invalid();
@@ -167,6 +168,7 @@ export function playMatch(
       if (
         typeof source.ticket !== "string" ||
         !source.ticket ||
+        (mediaRoot && !/^[a-zA-Z0-9_-]{1,256}$/.test(source.ticket)) ||
         seen.has(source.ticket)
       ) {
         throw new Error("Invalid or repeated playback source.");

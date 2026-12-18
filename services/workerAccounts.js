@@ -38,11 +38,14 @@ export function createWorkerAccounts({ httpClient = axios } = {}) {
       }
     },
 
-    async getUserByUuid(uuid) {
+    async getUserByUuid(uuid, { signal } = {}) {
       try {
         const response = await httpClient.get(
           `${WORKER_API}/user/${encodeURIComponent(uuid)}`,
-          { headers: { Authorization: process.env.workerAUTH } },
+          {
+            headers: { Authorization: process.env.workerAUTH },
+            ...(signal && { signal }),
+          },
         );
         return response.data;
       } catch (error) {

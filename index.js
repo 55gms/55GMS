@@ -260,6 +260,7 @@ try {
         route !== "/api/logout" &&
         route !== "/api/stripe/webhook" &&
         !route.startsWith("/api/krillion/") &&
+        // Sports renews only after checking the cookie and the current account.
         !route.startsWith("/api/sports/") &&
         !(route.startsWith("/api/music/") && bunnyMusicRequest(req)) &&
         !route.startsWith("/api/music/cover/")
@@ -417,7 +418,7 @@ try {
     prefix: "/api/sports",
     accounts: features.accounts,
     accountExists: features.accounts
-      ? (await import("./services/music/access.js")).accountExists
+      ? (await import("./services/accounts.js")).default.getUserByUuid
       : null,
   });
 
