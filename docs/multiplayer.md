@@ -21,6 +21,21 @@ The Node server validates shots and cue placement and sends the settled table
 after each shot. Keep `games/pool/table.js` in 55gms/multiplayer identical to
 `misc/eight-ball-pool/table.js` in 55gms/assets when changing physics or rules.
 
+## Texas Holdem Poker
+
+No-limit Hold'em for up to six, at `static/misc/texas-holdem-poker/`. **Play
+online** joins a public table, where bots fill the seats people have not taken.
+A private table has a six-character code, and its host turns the bots on or off.
+**Play the computer** needs no server. Everyone sits down with 1,000 free chips,
+refills are free, and nothing is saved or tied to an account.
+
+The game connects to `/api/mp/poker/ws` on the page host (`gms-mp-base`
+overrides it, as for 8 Ball Pool). The server shuffles, deals and runs every
+bet, and leaves other players' cards out of what it sends until they are turned
+over. Keep `hands.js`, `bots.js` and `table.js` in 55gms/multiplayer's
+`games/poker/` identical to those in `misc/texas-holdem-poker/` in 55gms/assets,
+which run offline games in the browser.
+
 ## 1v1.lol (`static/misc/nowgg/`)
 
 The build's Photon app is archived (`ApplicationArchived`), so it sat on
