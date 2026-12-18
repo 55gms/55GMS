@@ -193,6 +193,9 @@ async function lookup(id, quality, cookieFile) {
         copy,
         "--js-runtimes",
         `node:${process.execPath}`,
+        ...(process.env.FFMPEG_PATH
+          ? ["--ffmpeg-location", process.env.FFMPEG_PATH]
+          : []),
         "--match-filter",
         "!is_live",
         "--max-filesize",
@@ -376,9 +379,11 @@ export async function resolveSource(
   // Every source asked for is a play, for the disk cache's expiry and its
   // permanent songs.
   store.play("audio", id, who);
-  const kept = await keptAudio(id, quality);
+  let kept = await keptAudio(id, quality);
   if (signal?.aborted) throw abortError();
   if (kept) {
+    kept = await store.repairAudio(keptName(id, quality), kept);
+    if (signal?.aborted) throw abortError();
     return { kept: true, mime: kept.type, duration: kept.duration ?? null };
   }
   const key = `${quality}:${id}`;

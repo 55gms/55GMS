@@ -17,6 +17,7 @@ import fsp from "node:fs/promises";
 import path from "node:path";
 import { pipeline } from "node:stream/promises";
 import { fileURLToPath } from "node:url";
+import { isFragmentedMp4, remuxMp4 } from "./mp4fix.js";
 
 const ROOT = path.resolve(
   path.dirname(fileURLToPath(import.meta.url)),
@@ -315,23 +316,140 @@ export async function tempDir() {
   return fsp.mkdtemp(path.join(CACHE_DIR, "tmp", "w-"));
 }
 
+// Remuxes a raw DASH fragmented MP4 into a standard faststart MP4 before
+// publishing. Falls back to the original file if ffmpeg is unavailable or fails.
+async function maybeRemuxMp4(dir, name, inputPath, info) {
+  if (dir !== "audio" || info?.type !== "audio/mp4") {
+    return { path: inputPath, remuxed: false };
+  }
+  if (!(await isFragmentedMp4(inputPath))) {
+    return { path: inputPath, remuxed: true };
+  }
+  const temp = `${file(dir, name)}.${process.pid}.${crypto.randomBytes(4).toString("hex")}.remux.tmp`;
+  const result = await remuxMp4(inputPath, temp, MAX_AUDIO_BYTES);
+  if (!result.ok) {
+    return { path: inputPath, remuxed: false };
+  }
+  return { path: temp, size: result.size, remuxed: true, temp };
+}
+
 // Moves a finished file (from tempDir) into a unique generation blob and
 // publishes the pair atomically through its manifest rename.
 export async function adopt(dir, name, source, info) {
   await ensureDirs();
   const p = file(dir, name);
-  const { size } = await fsp.stat(source);
-  if (!size || size > MAX_AUDIO_BYTES) throw new Error("invalid audio size");
+  const { size: rawSize } = await fsp.stat(source);
+  if (!rawSize || rawSize > MAX_AUDIO_BYTES)
+    throw new Error("invalid audio size");
+  const prepared = await maybeRemuxMp4(dir, name, source, info);
+  const size = prepared.size ?? rawSize;
   const blob = generationName(name);
   const blobPath = file(dir, blob);
-  await fsp.rename(source, blobPath);
   try {
-    await writeAtomic(`${p}.json`, JSON.stringify({ ...info, size, blob }));
+    await fsp.rename(prepared.path, blobPath);
+    if (prepared.temp) await fsp.rm(source, { force: true }).catch(() => {});
+  } catch (error) {
+    if (prepared.temp)
+      await fsp.rm(prepared.temp, { force: true }).catch(() => {});
+    throw error;
+  }
+  try {
+    const manifest = { ...info, size, blob };
+    if (prepared.remuxed) manifest.remuxed = true;
+    await writeAtomic(`${p}.json`, JSON.stringify(manifest));
   } catch (error) {
     await fsp.rm(blobPath, { force: true }).catch(() => {});
     throw error;
   }
   wrote(size);
+}
+
+// Deduplicates concurrent in-place repairs of an already-cached DASH MP4.
+const repairing = new Map();
+
+// Repairs an already-cached audio/mp4 file if it is a raw DASH fragmented MP4,
+// publishing a clean faststart MP4 in a new generation blob so in-flight
+// readers of the old blob are unaffected.
+export function repairAudio(name, kept) {
+  if (!kept || kept.type !== "audio/mp4" || kept.remuxed) {
+    return Promise.resolve(kept);
+  }
+  let pending = repairing.get(name);
+  if (!pending) {
+    pending = repairAudioNow(name, kept).finally(() => repairing.delete(name));
+    repairing.set(name, pending);
+  }
+  return pending;
+}
+
+async function repairAudioNow(name, kept) {
+  try {
+    if (!(await isFragmentedMp4(kept.path))) {
+      await markRemuxed(name, kept);
+      return { ...kept, remuxed: true };
+    }
+    const p = file("audio", name);
+    const temp = `${p}.${process.pid}.${crypto.randomBytes(4).toString("hex")}.remux.tmp`;
+    const result = await remuxMp4(kept.path, temp, MAX_AUDIO_BYTES);
+    if (!result.ok) return kept;
+    const blob = generationName(name);
+    const blobPath = file("audio", blob);
+    try {
+      await fsp.rename(temp, blobPath);
+    } catch {
+      await fsp.rm(temp, { force: true }).catch(() => {});
+      return kept;
+    }
+    const current = await fsp
+      .readFile(kept.manifestPath, "utf8")
+      .then(JSON.parse)
+      .catch(() => null);
+    if (manifestBlobName(name, current) !== path.basename(kept.path)) {
+      await fsp.rm(blobPath, { force: true }).catch(() => {});
+      return (await findFile("audio", name)) ?? kept;
+    }
+    const nextManifest = {
+      ...current,
+      size: result.size,
+      blob,
+      remuxed: true,
+    };
+    try {
+      await writeAtomic(kept.manifestPath, JSON.stringify(nextManifest));
+    } catch {
+      await fsp.rm(blobPath, { force: true }).catch(() => {});
+      return kept;
+    }
+    wrote(result.size);
+    return {
+      ...nextManifest,
+      path: blobPath,
+      manifestPath: kept.manifestPath,
+      size: result.size,
+    };
+  } catch {
+    return kept;
+  }
+}
+
+async function markRemuxed(name, kept) {
+  try {
+    const current = await fsp
+      .readFile(kept.manifestPath, "utf8")
+      .then(JSON.parse)
+      .catch(() => null);
+    if (
+      !current ||
+      current.remuxed ||
+      manifestBlobName(name, current) !== path.basename(kept.path)
+    ) {
+      return;
+    }
+    await writeAtomic(
+      kept.manifestPath,
+      JSON.stringify({ ...current, remuxed: true }),
+    );
+  } catch {}
 }
 
 // Downloads `url` to dir/name unless another worker already is. The response
@@ -356,6 +474,7 @@ async function downloadFile(dir, name, url, headers, info) {
   const part = `${p}.part`;
   let handle;
   let blobPath;
+  let remuxTemp;
   try {
     handle = await fsp.open(part, "wx");
   } catch {
@@ -394,19 +513,29 @@ async function downloadFile(dir, name, url, headers, info) {
       },
       handle.createWriteStream(),
     );
-    const { size } = await fsp.stat(part);
-    if (!size || (expected && size !== expected)) {
-      throw new Error(`short download ${size}/${expected}`);
+    const { size: rawSize } = await fsp.stat(part);
+    if (!rawSize || (expected && rawSize !== expected)) {
+      throw new Error(`short download ${rawSize}/${expected}`);
     }
+    const prepared = await maybeRemuxMp4(dir, name, part, info);
+    remuxTemp = prepared.temp;
+    const size = prepared.size ?? rawSize;
     const blob = generationName(name);
     blobPath = file(dir, blob);
-    await fsp.rename(part, blobPath);
-    await writeAtomic(`${p}.json`, JSON.stringify({ ...info, size, blob }));
+    await fsp.rename(prepared.path, blobPath);
+    if (remuxTemp) {
+      remuxTemp = undefined;
+      await fsp.rm(part, { force: true }).catch(() => {});
+    }
+    const manifest = { ...info, size, blob };
+    if (prepared.remuxed) manifest.remuxed = true;
+    await writeAtomic(`${p}.json`, JSON.stringify(manifest));
     wrote(size);
     return true;
   } catch (error) {
     await handle?.close().catch(() => {});
     await fsp.rm(part, { force: true });
+    if (remuxTemp) await fsp.rm(remuxTemp, { force: true }).catch(() => {});
     if (blobPath) await fsp.rm(blobPath, { force: true }).catch(() => {});
     throw error;
   }

@@ -126,9 +126,10 @@ function watchQueue() {
   );
 }
 let buffering = false;
-let ticket = null; // {id, url, expires} for the loaded track
+let ticket = null; // {id, url, expires, duration} for the loaded track
 let prepared = null; // a renewed ticket waiting to be used
 let loadSeq = 0;
+let endedSeq = 0;
 let resumeAt = 0; // position to start from on the next load (restored session)
 let wantPlaying = false; // what the listener asked for last
 let loaded = false; // the current track's source is on the audio element
@@ -211,18 +212,49 @@ function current() {
   return queue[index] ?? null;
 }
 
+function knownDuration(track = current()) {
+  if (ticket && track && ticket.id === track.id && ticket.duration > 0) {
+    return ticket.duration;
+  }
+  return Number(track?.duration) > 0 ? Number(track.duration) : 0;
+}
+
+// Raw YouTube DASH m4a containers can report ~2x duration in browsers, playing
+// silence after the real song ends. Cap to the known track length when the
+// audio element's duration is substantially inflated.
+function durationCap(track = current()) {
+  if (adBreak || adState) return 0;
+  const known = knownDuration(track);
+  const raw = loaded && Number.isFinite(audio.duration) ? audio.duration : 0;
+  if (known > 0 && raw > known * 1.15 && raw - known > 10) return known;
+  return 0;
+}
+
+function effectiveDuration(track = current()) {
+  const cap = durationCap(track);
+  if (cap) return cap;
+  return (
+    (loaded && Number.isFinite(audio.duration) && audio.duration) ||
+    knownDuration(track) ||
+    0
+  );
+}
+
 function getState() {
   const track = current();
+  const cap = durationCap(track);
   return {
     track,
     queue,
     index,
-    position: adState || loaded ? audio.currentTime : resumeAt,
-    duration: adState
-      ? adState.duration
-      : (loaded && Number.isFinite(audio.duration) && audio.duration) ||
-        track?.duration ||
-        0,
+    position: adState
+      ? audio.currentTime
+      : loaded
+        ? cap
+          ? Math.min(audio.currentTime, cap)
+          : audio.currentTime
+        : resumeAt,
+    duration: adState ? adState.duration : effectiveDuration(track),
     playing: Boolean(adState || loaded) && !audio.paused && !audio.ended,
     ad: adState,
     buffering,
@@ -333,7 +365,12 @@ async function load(at = 0, autoplay = true, { fresh = false } = {}) {
     }
   }
   if (seq !== loadSeq) return;
-  ticket = { id: current().id, url: src.url, expires: src.expires || 0 };
+  ticket = {
+    id: current().id,
+    url: src.url,
+    expires: src.expires || 0,
+    duration: Number(src.duration) > 0 ? Number(src.duration) : 0,
+  };
   setSrc(src.url, at, autoplay);
   changed();
 }
@@ -442,7 +479,15 @@ async function recover() {
     try {
       const src = await getSource(track.id, false);
       if (seq !== loadSeq) return;
-      ticket = { id: track.id, url: src.url, expires: src.expires || 0 };
+      ticket = {
+        id: track.id,
+        url: src.url,
+        expires: src.expires || 0,
+        duration:
+          Number(src.duration) > 0
+            ? Number(src.duration)
+            : ticket?.duration || 0,
+      };
       setSrc(src.url, at, wasPlaying);
       return;
     } catch {
@@ -465,7 +510,13 @@ async function renewSoon() {
     const src = await getSource(id, false);
     if (seq !== loadSeq) return;
     if (current()?.id !== id) return void (prepared = null);
-    prepared = { id, url: src.url, expires: src.expires || 0 };
+    prepared = {
+      id,
+      url: src.url,
+      expires: src.expires || 0,
+      duration:
+        Number(src.duration) > 0 ? Number(src.duration) : ticket?.duration || 0,
+    };
   } catch {
     prepared = null;
     return;
@@ -483,8 +534,8 @@ async function renewSoon() {
 }
 
 function fullyBuffered() {
-  const d = audio.duration;
-  if (!Number.isFinite(d) || !audio.buffered.length) return false;
+  const d = effectiveDuration();
+  if (!Number.isFinite(d) || d <= 0 || !audio.buffered.length) return false;
   for (let i = 0; i < audio.buffered.length; i++) {
     if (audio.buffered.start(i) <= 0.5 && audio.buffered.end(i) >= d - 0.5)
       return true;
@@ -521,25 +572,44 @@ audio.addEventListener("canplay", () => {
 });
 audio.addEventListener("loadedmetadata", changed);
 audio.addEventListener("volumechange", changed);
-audio.addEventListener("ended", async () => {
-  if (adBreak) return;
+async function handleEnded() {
+  if (adBreak || endedSeq === loadSeq) return;
+  const seq = loadSeq;
+  endedSeq = seq;
   if (!songCounted && played > 0) {
     songCounted = true;
     recordSong();
   }
-  if (repeat === "one" && context?.type === "shared" && !(await checkShare()))
+  if (repeat === "one" && context?.type === "shared" && !(await checkShare())) {
+    if (endedSeq === seq) endedSeq = 0;
     return;
+  }
+  if (seq !== loadSeq) return;
   if (repeat === "one") {
     if (breakDue()) return void loadAfterBreak();
     audio.currentTime = 0;
+    endedSeq = 0;
     played = 0;
     historyPosted = false;
     songCounted = false;
     audio.play().catch(() => {});
     return;
   }
+  audio.pause();
   next(true);
-});
+}
+
+function checkDurationCap() {
+  if (adBreak || adState) return false;
+  const cap = durationCap();
+  if (cap && !audio.paused && !audio.ended && audio.currentTime >= cap + 0.5) {
+    handleEnded();
+    return true;
+  }
+  return false;
+}
+
+audio.addEventListener("ended", handleEnded);
 audio.addEventListener("error", () => {
   // An ad that fails is the ad's business: the music goes on to the next song.
   if (adBreak || !loaded || !audio.src) return;
@@ -561,12 +631,14 @@ audio.addEventListener("timeupdate", () => {
         () => {},
       );
   }
+  if (checkDurationCap()) return;
   renewSoon();
 });
 
 // Smooth time for the lyrics view and progress lines (timeupdate is ~4 Hz).
 let ticker = 0;
 function tick() {
+  if (checkDurationCap()) return;
   const { position, duration } = getState();
   emit("time", { position, duration });
   positionState();
@@ -630,6 +702,11 @@ async function resume() {
   if (!current()) return;
   wantPlaying = true;
   if (!loaded) return void load(resumeAt, true);
+  const cap = durationCap();
+  if (cap && audio.currentTime >= cap) {
+    audio.currentTime = 0;
+    endedSeq = 0;
+  }
   audio.play().catch(() => {});
 }
 
@@ -720,7 +797,10 @@ async function prev() {
 
 function seek(seconds) {
   if (adBreak) return;
-  const t = Math.max(0, Number(seconds) || 0);
+  const cap = durationCap();
+  const raw = Math.max(0, Number(seconds) || 0);
+  const t = cap ? Math.min(raw, cap) : raw;
+  if (cap && t < cap) endedSeq = 0;
   if (!loaded) {
     resumeAt = t;
     changed();
@@ -856,7 +936,7 @@ function positionState() {
   const now = Date.now();
   if (now - lastPositionState < 1000) return;
   lastPositionState = now;
-  const d = audio.duration;
+  const d = effectiveDuration();
   if (!Number.isFinite(d) || d <= 0) return;
   try {
     navigator.mediaSession.setPositionState({

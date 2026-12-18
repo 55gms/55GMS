@@ -168,13 +168,18 @@ async function run(query) {
 
   // One of each song: the same title by the same artists is a repeat (a clean
   // and an explicit upload, a song found twice, or its video). The song
-  // upload wins over a video, then the earlier one.
+  // upload wins over a video, then a fuller entry (with duration and album),
+  // then the earlier one.
+  const richness = (t) =>
+    (t.videoType === "song" ? 4 : 0) +
+    (t.duration > 0 ? 2 : 0) +
+    (t.albumId ? 1 : 0);
   const best = new Map();
   for (const t of [...youtube, ...filled.filter(Boolean)]) {
     if (!t || junk(t.title)) continue;
     const same = `${loose(t.title)}|${artistNames(t).sort().join(",")}`;
     const held = best.get(same);
-    if (!held || (held.videoType !== "song" && t.videoType === "song")) {
+    if (!held || richness(t) > richness(held)) {
       best.set(same, t);
     }
   }
