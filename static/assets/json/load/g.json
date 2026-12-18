@@ -24,6 +24,12 @@
     "usesProxy": false
   },
   {
+    "name": "8 Ball Pool",
+    "author": "55GMS",
+    "image": "https://cdn.jsdelivr.net/gh/55gms/assets@6363073a6ad4b3634fa9f16795b8249d8062f17d/misc/eight-ball-pool/img.webp",
+    "usesProxy": false
+  },
+  {
     "name": "Crazy Cars",
     "url": "/misc/play/?title=Crazy%20Cars&author=No%20Pressure%20Studios&link=crazycars",
     "image": "https://cdn.jsdelivr.net/gh/55gms/assets@e6dafba78d77deea9bf03d88e4d94efec394ef58/misc/crazycars/img.webp",
