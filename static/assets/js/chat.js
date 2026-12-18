@@ -1346,7 +1346,10 @@
       (message.playlistToken || message.content.includes("/music/s/"))
     ) {
       const bubble = messageElement.querySelector(".message-bubble");
-      import("/assets/js/music-chat.js")
+      import(
+        window.GMSSwap?.assetUrl?.("/assets/js/music-chat.js") ||
+          "/assets/js/music-chat.js"
+      )
         .then(({ attachCard }) => attachCard(bubble, message))
         .catch(() => {
           if (message.playlistToken) bubble.append(" Playlist unavailable");

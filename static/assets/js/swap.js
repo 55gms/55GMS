@@ -78,6 +78,8 @@
 
   // --- which code belongs to the page ----------------------------------------------
 
+  const VERSIONED_ASSETS = /^\/assets\/v\/[\w.-]+\//;
+
   function urlPath(url, base = location.href) {
     try {
       return new URL(url, base);
@@ -86,11 +88,34 @@
     }
   }
 
+  function canonicalPath(pathname) {
+    return pathname.replace(VERSIONED_ASSETS, "/assets/");
+  }
+
+  // Built pages serve assets under /assets/v/<token>/... so query-stripping
+  // CDNs (*.b-cdn.net) cache each deploy separately. Pick up the same prefix
+  // from our own <script src> for runtime imports and injected stylesheets.
+  const ASSET_PREFIX =
+    (document.currentScript?.src &&
+      urlPath(document.currentScript.src)?.pathname.match(
+        /^\/assets\/v\/[\w.-]+/,
+      )?.[0]) ||
+    "/assets";
+
+  function assetUrl(path) {
+    if (ASSET_PREFIX === "/assets") return path;
+    const u = urlPath(path);
+    if (!u || u.origin !== location.origin) return path;
+    const p = canonicalPath(u.pathname);
+    if (!p.startsWith("/assets/")) return path;
+    return ASSET_PREFIX + p.slice("/assets".length);
+  }
+
   function isShared(list, url) {
     const u = urlPath(url);
     if (!u) return false;
-    const where =
-      u.origin === location.origin ? u.pathname : u.host + u.pathname;
+    const pathname = canonicalPath(u.pathname);
+    const where = u.origin === location.origin ? pathname : u.host + pathname;
     return list.some((s) => where.includes(s));
   }
 
@@ -105,7 +130,7 @@
     page = Boolean(
       u &&
       u.origin === location.origin &&
-      !u.pathname.endsWith("/assets/js/swap.js") &&
+      !canonicalPath(u.pathname).endsWith("/assets/js/swap.js") &&
       !isShared(SHARED_SCRIPTS, u.href),
     );
     if (pageFile.size > 500) pageFile.clear();
@@ -348,7 +373,7 @@
 
   function sharedKey(src) {
     const u = urlPath(src);
-    return u ? u.host + u.pathname : src;
+    return u ? u.host + canonicalPath(u.pathname) : src;
   }
 
   // The <style> elements in <head> when this script runs: only the page's
@@ -542,7 +567,15 @@
       const scripts = [
         ...doc.head.querySelectorAll("script"),
         ...doc.body.querySelectorAll("script"),
-      ].filter((s) => !(s.src && s.src.includes("/assets/js/swap.js")));
+      ].filter(
+        (s) =>
+          !(
+            s.src &&
+            canonicalPath(urlPath(s.src)?.pathname || "").endsWith(
+              "/assets/js/swap.js",
+            )
+          ),
+      );
       scripts.forEach((s) => s.remove());
 
       if (!pop) saveScroll();
@@ -735,26 +768,28 @@
 
   let musicModule = null;
   function music() {
-    musicModule ??= import("/assets/js/music-player.js?v=2").then(async (m) => {
-      const player = m.default ?? window.GMSMusic;
-      // The floating player, for signed-in listeners only.
-      if (player.signedIn) {
-        try {
-          const mini = await import("/assets/js/music-mini.js?v=4");
-          mini.mountMini(player);
-        } catch (error) {
-          console.error("[swap] music player:", error);
+    musicModule ??= import(assetUrl("/assets/js/music-player.js?v=2")).then(
+      async (m) => {
+        const player = m.default ?? window.GMSMusic;
+        // The floating player, for signed-in listeners only.
+        if (player.signedIn) {
+          try {
+            const mini = await import(assetUrl("/assets/js/music-mini.js?v=4"));
+            mini.mountMini(player);
+          } catch (error) {
+            console.error("[swap] music player:", error);
+          }
         }
-      }
-      return player;
-    });
+        return player;
+      },
+    );
     musicModule.catch(() => {
       musicModule = null;
     });
     return musicModule;
   }
 
-  window.GMSSwap = { go, native, music, isSwapPage, pageKey };
+  window.GMSSwap = { go, native, music, isSwapPage, pageKey, assetUrl };
 
   try {
     if (sessionStorage.getItem("gms-music-session")) music().catch(() => {});

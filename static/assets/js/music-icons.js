@@ -89,12 +89,13 @@ export function escapeHtml(text) {
 
 // The music stylesheet, once per document (kept across swaps).
 export function ensureStyles() {
-  if (document.querySelector('link[href*="/assets/css/music-player.css"]'))
-    return;
+  if (document.querySelector('link[href*="/css/music-player.css"]')) return;
   const link = document.createElement("link");
   link.id = "gms-music-css";
   link.rel = "stylesheet";
-  link.href = "/assets/css/music-player.css?v=3";
+  link.href =
+    window.GMSSwap?.assetUrl?.("/assets/css/music-player.css?v=3") ||
+    "/assets/css/music-player.css?v=3";
   link.setAttribute("data-gms-keep", "");
   document.head.appendChild(link);
 }

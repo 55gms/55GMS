@@ -20,7 +20,7 @@ It takes a left click with no modifier on an `<a>` to a swap page with no `targe
 
 Any error fetching, parsing or running the page logs `[swap]` and loads the URL normally.
 
-Shared, never reloaded: `script.js`, `swap.js`, `font.js`, `easteregg.min.js`, `assets/sj/hiring.js`, socket.io, SweetAlert, `cloud-saves.js` and `music-*.js`; styles `style.css`, `nav.css`, `music-player.css`, Font Awesome and Google Fonts. URLs are compared without their query, as the build rewrites `?v=`.
+Shared, never reloaded: `script.js`, `swap.js`, `font.js`, `easteregg.min.js`, `assets/sj/hiring.js`, socket.io, SweetAlert, `cloud-saves.js` and `music-*.js`; styles `style.css`, `nav.css`, `music-player.css`, Font Awesome and Google Fonts. URLs are compared without their query or `/assets/v/<token>/` prefix, as the build versions asset paths.
 
 ## Page scope
 

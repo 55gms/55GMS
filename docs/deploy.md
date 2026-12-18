@@ -123,9 +123,11 @@ copy in place.
    of `script`, `style`, `pre`, `textarea` and `template` are not encoded. It
    fails if a page's visible text is not the same before and after.
 5. **asset-version** (`asset-version.js`) rewrites references to
-   `/assets/....js` and `/assets/....css` so they carry `?v=<assetVersion>`,
-   replacing any query the source had. It fails unless every reference it
-   found ends up versioned.
+   `/assets/....js` and `/assets/....css` so they carry the build token in
+   their path (`/assets/v/<assetVersion>/...`), dropping any query string the
+   source had. Putting the token in the path gives query-stripping CDNs
+   (`*.b-cdn.net`) a fresh cache key per build. It fails unless every reference
+   it found ends up versioned.
 
 Then `manifest.json` is written and `dist/current` is swapped. A stage that
 fails stops the build before the swap, so the previous build stays live.

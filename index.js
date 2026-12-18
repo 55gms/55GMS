@@ -144,7 +144,13 @@ try {
       // The router strips a trailing slash, but directory indexes need it.
       const directory = req.url.split("?", 1)[0].endsWith("/");
       const file = req.params["*"] + (directory ? "/" : "");
-      if (tree === "assets") return sendPublicFile(req, res, file, root);
+      if (tree === "assets") {
+        // Built pages put the per-build asset version in the path
+        // (/assets/v/<token>/...) so query-stripping CDNs (*.b-cdn.net) give
+        // each deploy its own cache key; map back to the file under assets/.
+        const versioned = /^v\/[\w.-]+\/(.+)$/.exec(file);
+        return sendPublicFile(req, res, versioned ? versioned[1] : file, root);
+      }
       return res.sendFile(file, root);
     });
   }
