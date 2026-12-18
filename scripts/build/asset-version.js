@@ -31,7 +31,10 @@ export async function versionAssets(outStatic, assetVersion) {
   // misc/img symlinks.
   const targets = [];
   for await (const f of walkFiles(outStatic)) {
-    if (f.endsWith(".html") || (f.endsWith(".js") && path.dirname(f) === jsDir)) {
+    if (
+      f.endsWith(".html") ||
+      (f.endsWith(".js") && path.dirname(f) === jsDir)
+    ) {
       targets.push(f);
     }
   }
