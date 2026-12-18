@@ -801,7 +801,8 @@ function createApp(main) {
 
   // --- the old player's playlists ----------------------------------------------------
 
-  // Once per browser: the old player (misc/musicplayer) kept playlists and
+  // Once per browser (the key was bumped to -2 when the import learnt the old
+  // entries keep the song under track): the old player (misc/musicplayer) kept playlists and
   // recent albums and artists in localStorage on this origin. They are posted
   // one playlist at a time (the server matches each song) and the old keys
   // are left as they are. The import is idempotent by the playlist's id, so
@@ -811,7 +812,7 @@ function createApp(main) {
     let playlists = [];
     let recent = { albums: [], artists: [] };
     try {
-      done = localStorage.getItem("gms-music-imported");
+      done = localStorage.getItem("gms-music-imported-2");
       playlists = JSON.parse(
         localStorage.getItem("monochrome-playlists") || "[]",
       );
@@ -830,7 +831,7 @@ function createApp(main) {
     const artists = Array.isArray(recent.artists) ? recent.artists : [];
     const finish = () => {
       try {
-        localStorage.setItem("gms-music-imported", new Date().toISOString());
+        localStorage.setItem("gms-music-imported-2", new Date().toISOString());
       } catch {}
     };
     if (!playlists.length && !albums.length && !artists.length) return finish();
