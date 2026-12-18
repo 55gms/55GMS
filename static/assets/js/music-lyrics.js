@@ -4,7 +4,11 @@
 // clicking one seeks to it, and a pause before or between lines shows three
 // dots that fill as it runs out.
 
-import { api } from "/assets/js/music-api.js?v=1";
+import {
+  api,
+  cachedLyrics,
+  lyricsFor,
+} from "/assets/js/music-api.js?v=1";
 import { mountBar } from "/assets/js/music-bar.js?v=1";
 import {
   ensureStyles,
@@ -35,24 +39,12 @@ const CLOSE_MS = 340;
 const DOTS =
   '<span class="ly-dots" aria-hidden="true"><i style="--k:0"></i><i style="--k:1"></i><i style="--k:2"></i></span>';
 
-const lyricsCache = new Map(); // id → Promise<{synced, plain}>
 const similarCache = new Map();
 
 let root = null;
 let view = null; // {music, tab, offs, bar, trackId, lines, active}
 let lastFocus = null;
 let closing = null; // {timer, finish} while the view slides away
-
-function lyricsFor(id) {
-  if (!lyricsCache.has(id)) {
-    const p = api(`lyrics/${id}`).catch((e) => {
-      lyricsCache.delete(id);
-      throw e;
-    });
-    lyricsCache.set(id, p);
-  }
-  return lyricsCache.get(id);
-}
 
 function similarFor(id) {
   if (!similarCache.has(id)) {
@@ -325,16 +317,18 @@ function note(text) {
 
 async function renderLyrics() {
   const id = view.trackId;
-  panel(`<div class="ly-empty">Loading lyrics…</div>`);
-  let data;
-  try {
-    data = await lyricsFor(id);
-  } catch {
-    if (view?.trackId === id && view.tab === "lyrics")
-      panel(`<div class="ly-empty">Lyrics could not load</div>`);
-    return;
+  let data = cachedLyrics(id);
+  if (!data) {
+    panel(`<div class="ly-empty">Loading lyrics…</div>`);
+    try {
+      data = await lyricsFor(id);
+    } catch {
+      if (view?.trackId === id && view.tab === "lyrics")
+        panel(`<div class="ly-empty">Lyrics could not load</div>`);
+      return;
+    }
+    if (view?.trackId !== id || view.tab !== "lyrics") return;
   }
-  if (view?.trackId !== id || view.tab !== "lyrics") return;
   if (data?.synced?.length) {
     const lines = data.synced;
     const intro = lines[0].time >= INTRO_DOTS;

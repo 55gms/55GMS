@@ -216,13 +216,15 @@ async function run(query) {
   const shown = (t) => {
     const d = filledFor.get(t.id);
     if (!d || t.videoType === "song") return t;
-    return {
+    const cleaned = {
       ...t,
       title: d.title,
       artist: d.artists.join(", "),
       artists: d.artists.map((name) => ({ id: null, name })),
       album: d.album || t.album,
     };
+    ytmusic.rememberTrack(cleaned, { prefer: true });
+    return cleaned;
   };
   const ranked = kept
     .map((t, order) => ({ t, s: score(t, order) }))

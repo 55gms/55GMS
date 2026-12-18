@@ -27,16 +27,17 @@ export function parseLrc(text) {
   return lines.sort((a, b) => a.time - b.time);
 }
 
-async function lrclib(path, params) {
+async function lrclib(path, params, signal) {
   const url = new URL(`https://lrclib.net/api/${path}`);
   for (const [k, v] of Object.entries(params)) {
     if (v !== undefined && v !== null && v !== "") url.searchParams.set(k, v);
   }
+  const timeout = AbortSignal.timeout(8000);
   const response = await fetch(url, {
     headers: { "User-Agent": USER_AGENT, Accept: "application/json" },
-    signal: AbortSignal.timeout(8000),
+    signal: signal ? AbortSignal.any([timeout, signal]) : timeout,
   });
-  if (response.status === 404) return null;
+  if (response.status === 404 || response.status === 400) return null;
   if (!response.ok) {
     throw Object.assign(new Error(`lrclib ${response.status}`), {
       status: 502,
@@ -57,6 +58,82 @@ function fromLrclib(entry) {
   };
 }
 
+function closeDuration(entry, duration) {
+  return (
+    !duration || !entry.duration || Math.abs(entry.duration - duration) <= 3
+  );
+}
+
+function pickSearchResult(results, duration) {
+  const list = Array.isArray(results) ? results : [];
+  const synced = list.find(
+    (r) => r.syncedLyrics && closeDuration(r, duration),
+  );
+  if (synced) return fromLrclib(synced);
+  const plain = list.find((r) => r.plainLyrics && closeDuration(r, duration));
+  return fromLrclib(plain);
+}
+
+async function queryLrclib(t) {
+  const artist = t?.artists?.[0]?.name || t?.artist;
+  if (!t?.title || !artist) return { found: null, failed: null };
+
+  // LRCLIB /api/get requires track_name, artist_name, album_name and duration.
+  // When both album and duration are known, run /api/get and /api/search
+  // together and cancel /api/search as soon as /api/get returns synced lines.
+  if (t.album && t.duration) {
+    const searchAbort = new AbortController();
+    const getPromise = lrclib("get", {
+      track_name: t.title,
+      artist_name: artist,
+      album_name: t.album,
+      duration: t.duration,
+    }).then(
+      (entry) => ({ value: fromLrclib(entry), error: null }),
+      (error) => ({ value: null, error }),
+    );
+    const searchPromise = lrclib(
+      "search",
+      { track_name: t.title, artist_name: artist },
+      searchAbort.signal,
+    ).then(
+      (results) => ({
+        value: pickSearchResult(results, t.duration),
+        error: null,
+      }),
+      (error) => ({ value: null, error }),
+    );
+
+    const exact = await getPromise;
+    if (exact.value?.synced) {
+      searchAbort.abort();
+      return { found: exact.value, failed: null };
+    }
+    const searched = await searchPromise;
+    if (searched.value?.synced) {
+      return { found: searched.value, failed: null };
+    }
+    const found = exact.value ?? searched.value ?? null;
+    const failed = found ? null : (exact.error ?? searched.error ?? null);
+    return { found, failed };
+  }
+
+  try {
+    const results = await lrclib("search", {
+      track_name: t.title,
+      artist_name: artist,
+    });
+    return { found: pickSearchResult(results, t.duration), failed: null };
+  } catch (error) {
+    return { found: null, failed: error };
+  }
+}
+
+function queryKey(t) {
+  const artist = t?.artists?.[0]?.name || t?.artist || "";
+  return `${t?.title || ""}\0${artist}\0${t?.album || ""}\0${t?.duration || 0}`;
+}
+
 // `{synced, plain, source}`, kept on disk with the track's data. `lyrics`
 // repeats the text for the old player, which reads only that.
 export async function lyricsFor(id) {
@@ -70,40 +147,30 @@ export async function lyricsFor(id) {
 
 const DAY = 24 * 60 * 60 * 1000;
 
-// Uses the catalogue-checked track (title, artist, album, duration).
+// Tries fast metadata first (cached track, hint seen while normalising, or raw
+// YouTube track) so synced lyrics resolve in one LRCLIB round-trip. Falls back
+// to the full catalogue-checked track (Deezer/MusicBrainz) only when synced
+// lyrics are not found, then to YouTube Music plain lyrics.
 async function lookup(id) {
-  const t = await ytmusic.track(id);
-  const artist = t.artists?.[0]?.name || t.artist;
-  let found = null;
-  let failed = null;
-  if (t.title && artist) {
-    try {
-      found = fromLrclib(
-        await lrclib("get", {
-          track_name: t.title,
-          artist_name: artist,
-          album_name: t.album,
-          duration: t.duration || undefined,
-        }),
-      );
-      if (!found?.synced) {
-        const results = await lrclib("search", {
-          track_name: t.title,
-          artist_name: artist,
-        });
-        const close = (results ?? []).find(
-          (r) =>
-            r.syncedLyrics &&
-            (!t.duration ||
-              !r.duration ||
-              Math.abs(r.duration - t.duration) <= 3),
-        );
-        found = fromLrclib(close) ?? found;
+  const initial = await ytmusic.peekTrack(id);
+  let { found, failed } = await queryLrclib(initial.track);
+
+  if (!found?.synced && !initial.checked) {
+    const checked = await ytmusic.track(id).catch((error) => {
+      if (found) return null;
+      throw error;
+    });
+    if (checked && queryKey(checked) !== queryKey(initial.track)) {
+      const retry = await queryLrclib(checked);
+      if (retry.found?.synced || (!found && retry.found)) {
+        found = retry.found;
+        failed = null;
+      } else if (!found && retry.failed) {
+        failed = failed ?? retry.failed;
       }
-    } catch (error) {
-      failed = error;
     }
   }
+
   if (found) return found;
   const yt = await ytmusic.lyrics(id).catch((error) => {
     throw failed ?? error;

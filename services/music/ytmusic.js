@@ -159,7 +159,7 @@ export function normaliseTrack(item, extra = {}) {
   const { cover, art } = validCover("album", albumId)
     ? coverFor("album", albumId, item)
     : coverFor("track", id, item);
-  return {
+  const track = {
     id,
     title: text(item.title ?? item.name),
     artist: artists.map((a) => a.name).join(", ") || extra.artist || "",
@@ -176,6 +176,8 @@ export function normaliseTrack(item, extra = {}) {
     videoType: videoType(item),
     stream: `/api/music/source/${id}`,
   };
+  rememberTrack(track);
+  return track;
 }
 
 // "song" for the audio-only upload of a release (YouTube's ATV type), "video"
@@ -406,6 +408,67 @@ export async function searchEverything(query) {
     for (const item of shelf.contents ?? []) add(item);
   }
   return out;
+}
+
+const seenTracks = new TtlCache(20_000);
+
+// Notes a track's title, artists, album and duration as normalising sees it,
+// so a lyrics lookup can ask LRCLIB straight away without a YouTube or
+// catalogue round-trip. Written to disk once per id per worker; `prefer`
+// (a search entry cleaned with Deezer) replaces a raw YouTube one.
+export function rememberTrack(track, { prefer = false } = {}) {
+  if (!track?.id || !/^[A-Za-z0-9_-]{11}$/.test(track.id)) return;
+  const artist = track.artists?.[0]?.name || track.artist;
+  if (!track.title || !artist) return;
+  const known = seenTracks.get(track.id);
+  if (known && !prefer) return;
+  const hint = {
+    id: track.id,
+    title: track.title,
+    artist: track.artist || artist,
+    artists: track.artists?.length
+      ? track.artists
+      : [{ id: null, name: artist }],
+    album: track.album || "",
+    duration: track.duration || 0,
+    videoType: track.videoType || "song",
+  };
+  if (
+    known &&
+    known.title === hint.title &&
+    known.artist === hint.artist &&
+    known.album === hint.album &&
+    known.duration === hint.duration
+  ) {
+    return;
+  }
+  seenTracks.set(track.id, hint, DAY);
+  store.writeJson(`track-hint:${track.id}`, hint, { played: false });
+}
+
+// The fastest metadata available for a track: the catalogue-checked track if
+// already cached in memory or on disk, else the hint seen while normalising
+// search/album/playlist/chart results, else YouTube Music's raw track without
+// the Deezer/MusicBrainz catalogue check.
+export async function peekTrack(id) {
+  const key = `v2:track:${id}`;
+  const hit = cache.get(key);
+  if (hit) {
+    try {
+      const value = await hit;
+      if (value) return { track: value, checked: true };
+    } catch {}
+  }
+  const disk = await store.readJson(key);
+  if (disk?.value) return { track: disk.value, checked: true };
+  const seen = seenTracks.get(id);
+  if (seen) return { track: seen, checked: false };
+  const hint = await store.readJson(`track-hint:${id}`);
+  if (hint?.value) {
+    seenTracks.set(id, hint.value, DAY);
+    return { track: hint.value, checked: false };
+  }
+  return { track: await youtubeTrack(id), checked: false };
 }
 
 export function track(id) {

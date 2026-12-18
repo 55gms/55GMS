@@ -9,6 +9,7 @@ import {
   isLiked,
   likedIds,
   onLiked,
+  prefetchLyrics,
   setLiked,
 } from "/assets/js/music-api.js?v=1";
 
@@ -121,7 +122,11 @@ export function mountMini(music) {
     line.style.transform = `scaleX(${r})`;
   }
 
-  $(".mini-cover").addEventListener("click", () => openLyrics(music));
+  const miniCover = $(".mini-cover");
+  const warmLyrics = () => prefetchLyrics(music.state.track?.id);
+  miniCover.addEventListener("pointerenter", warmLyrics);
+  miniCover.addEventListener("focus", warmLyrics);
+  miniCover.addEventListener("click", () => openLyrics(music));
   $(".mini-text").addEventListener("click", () => {
     if (window.GMSSwap?.go) window.GMSSwap.go("/music");
     else location.href = "/music";

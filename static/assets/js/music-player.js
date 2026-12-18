@@ -4,7 +4,11 @@
 // GMSSwap.music(); the Music page, the floating player and the lyrics view
 // use only the GMSMusic object it exports.
 
-import { api, signedIn as isSignedIn } from "/assets/js/music-api.js?v=1";
+import {
+  api,
+  prefetchLyrics,
+  signedIn as isSignedIn,
+} from "/assets/js/music-api.js?v=1";
 
 const SESSION_KEY = "gms-music-session";
 const QUEUE_CAP = 500;
@@ -89,6 +93,44 @@ let played = 0; // seconds of the current track actually heard
 let lastTick = 0;
 let historyPosted = false;
 let filling = null;
+let lyricsTimer = 0;
+let nextLyricsTimer = 0;
+
+function upcomingTrack() {
+  if (index < queue.length - 1) return queue[index + 1] ?? null;
+  if (repeat === "all" && queue.length > 1) return queue[0] ?? null;
+  return null;
+}
+
+function scheduleLyricsPrefetch(track, delay = 200) {
+  if (lyricsTimer) native.clearTimeout(lyricsTimer);
+  lyricsTimer = 0;
+  if (!track?.id || !isSignedIn()) return;
+  const id = track.id;
+  if (delay <= 0) {
+    prefetchLyrics(id);
+    return;
+  }
+  lyricsTimer = native.setTimeout(() => {
+    lyricsTimer = 0;
+    if (current()?.id === id) prefetchLyrics(id);
+  }, delay);
+}
+
+function scheduleNextLyricsPrefetch(delay = 1500) {
+  if (nextLyricsTimer) native.clearTimeout(nextLyricsTimer);
+  nextLyricsTimer = 0;
+  if (!isSignedIn()) return;
+  const nextTrack = upcomingTrack();
+  if (!nextTrack?.id || nextTrack.id === current()?.id) return;
+  const id = nextTrack.id;
+  nextLyricsTimer = native.setTimeout(() => {
+    nextLyricsTimer = 0;
+    if (upcomingTrack()?.id === id && loaded && !audio.paused && !audio.ended) {
+      prefetchLyrics(id);
+    }
+  }, delay);
+}
 
 const listeners = new Map();
 function emit(event, value) {
@@ -189,6 +231,11 @@ async function load(at = 0, autoplay = true, { fresh = false } = {}) {
   changed();
   emit("track", track);
   setMediaSession(track);
+  if (nextLyricsTimer) {
+    native.clearTimeout(nextLyricsTimer);
+    nextLyricsTimer = 0;
+  }
+  scheduleLyricsPrefetch(track, 200);
   let src;
   try {
     src = await getSource(track.id, fresh);
@@ -208,6 +255,7 @@ async function load(at = 0, autoplay = true, { fresh = false } = {}) {
           emit("queue", queue);
           emit("track", replaced);
           setMediaSession(replaced);
+          scheduleLyricsPrefetch(replaced, 0);
         }
       } catch {}
     }
@@ -316,6 +364,8 @@ audio.addEventListener("playing", () => {
   skips = 0;
   lastTick = audio.currentTime;
   changed();
+  prefetchLyrics(current()?.id);
+  scheduleNextLyricsPrefetch(1500);
 });
 audio.addEventListener("pause", changed);
 audio.addEventListener("play", changed);
@@ -430,7 +480,11 @@ async function fillFromRecommendations() {
         .map(snapshot);
       queue.push(...more);
       original.push(...more);
-      if (more.length) emit("queue", queue);
+      if (more.length) {
+        emit("queue", queue);
+        if (loaded && !audio.paused && !audio.ended)
+          scheduleNextLyricsPrefetch(1500);
+      }
       return more.length > 0;
     })
     .catch(() => false)
@@ -510,12 +564,14 @@ function setShuffle(onOff) {
   }
   emit("queue", queue);
   changed();
+  if (loaded && !audio.paused && !audio.ended) scheduleNextLyricsPrefetch(1500);
 }
 
 function setRepeat(mode) {
   if (!["off", "all", "one"].includes(mode)) return;
   repeat = mode;
   changed();
+  if (loaded && !audio.paused && !audio.ended) scheduleNextLyricsPrefetch(1500);
 }
 
 function playNext(track) {
@@ -527,6 +583,7 @@ function playNext(track) {
   original.splice(o + 1, 0, t);
   emit("queue", queue);
   changed();
+  if (loaded && !audio.paused && !audio.ended) scheduleNextLyricsPrefetch(1500);
 }
 
 function enqueue(tracks) {
@@ -537,6 +594,7 @@ function enqueue(tracks) {
   original.push(...list);
   emit("queue", queue);
   changed();
+  if (loaded && !audio.paused && !audio.ended) scheduleNextLyricsPrefetch(1500);
 }
 
 // Plays queue[i] (the Up next list).
@@ -665,6 +723,7 @@ function restoreSession() {
   repeat = ["off", "all", "one"].includes(saved.repeat) ? saved.repeat : "off";
   context = saved.context ?? null;
   setMediaSession(current());
+  scheduleLyricsPrefetch(current(), 300);
 }
 
 if (isSignedIn()) restoreSession();

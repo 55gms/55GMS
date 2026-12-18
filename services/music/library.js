@@ -403,6 +403,7 @@ export async function like(uuid, track) {
   // A liked song stays on this server's disk for good (docs/music.md).
   store.markPermanent("audio", t.id).catch(() => {});
   store.markPermanent("meta", `v2:track:${t.id}`).catch(() => {});
+  store.markPermanent("meta", `v3:lyrics:${t.id}`).catch(() => {});
   return { liked: true };
 }
 
