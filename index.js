@@ -44,6 +44,7 @@ if (!wispExternal) {
 
 import searchRoutes from "./routes/search.js";
 import proxyRoutes from "./routes/music.js";
+import sportsRoutes from "./routes/sports.js";
 import krillionRoutes, { enableKrillionParty } from "./routes/krillion.js";
 import { warmKrillion } from "./services/krillion.js";
 import { warmKrillionPool } from "./services/krillionPool.js";
@@ -97,6 +98,7 @@ try {
   const server = app.server;
   const compress = createCompression();
   app.addHook("onRequest", (req, res, done) => {
+    if (req.routeOptions.url?.startsWith("/api/sports/")) return done();
     compress(req.raw, res.raw, done);
   });
   app.register(cookie);
@@ -149,6 +151,10 @@ try {
     });
   }
   mountProxyAssets(app);
+  const hlsDist = dirname(fileURLToPath(import.meta.resolve("hls.js")));
+  app.get("/assets/lib/hls.light.min.js", (req, res) =>
+    res.sendFile("hls.light.min.js", hlsDist),
+  );
   mountAds(app, { accounts: features.accounts });
 
   const io = new SocketIO({
@@ -259,6 +265,7 @@ try {
         route !== "/api/logout" &&
         route !== "/api/stripe/webhook" &&
         !route.startsWith("/api/krillion/") &&
+        !route.startsWith("/api/sports/") &&
         !(route.startsWith("/api/music/") && bunnyMusicRequest(req)) &&
         !route.startsWith("/api/music/cover/")
       ) {
@@ -387,6 +394,13 @@ try {
     );
   }
   app.register(proxyRoutes, { prefix: "/api/music" });
+  app.register(sportsRoutes, {
+    prefix: "/api/sports",
+    accounts: features.accounts,
+    accountExists: features.accounts
+      ? (await import("./services/music/access.js")).accountExists
+      : null,
+  });
 
   // Calls to a feature that is off are answered in JSON, which is what its
   // callers parse, instead of the 404 page.
@@ -763,6 +777,7 @@ try {
     { path: "/d", file: "dashboard.html" },
     { path: "/-", file: "media.html" },
     { path: "/m", file: "media.html" },
+    { path: "/sports", file: "sports.html" },
     { path: "/profile", file: "account.html" },
     { path: "/admin", file: "admin.html" },
     { path: "/premium", file: "premium.html" },

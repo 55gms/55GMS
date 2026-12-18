@@ -10,10 +10,12 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { JS_SKIP } from "./util.js";
+import { APP_JS_DIRS, JS_SKIP } from "./util.js";
 
 const ROOT = path.resolve(fileURLToPath(import.meta.url), "../../..");
-const BUILT = path.resolve(process.argv[2] || path.join(ROOT, "dist/current/static"));
+const BUILT = path.resolve(
+  process.argv[2] || path.join(ROOT, "dist/current/static"),
+);
 const SRC = path.resolve(process.argv[3] || path.join(ROOT, "static"));
 
 const problems = [];
@@ -54,7 +56,9 @@ for (const name of CATALOGUES) {
     fail(rel, "is not base64url (still plain JSON?)");
   }
   const decoded = Buffer.from(built, "base64url").toString("latin1");
-  const readable = titles.filter((t) => built.includes(t) || decoded.includes(t));
+  const readable = titles.filter(
+    (t) => built.includes(t) || decoded.includes(t),
+  );
   if (readable.length) {
     fail(rel, `${readable.length} titles readable, e.g. "${readable[0]}"`);
   }
@@ -88,34 +92,45 @@ for (const name of pages) {
   const builtWords = rawWords(built);
   const leaked = [...sourceWords].filter((word) => builtWords.has(word));
   if (leaked.length) {
-    fail(name, `${leaked.length} visible words readable, e.g. "${leaked.slice(0, 5).join('", "')}"`);
+    fail(
+      name,
+      `${leaked.length} visible words readable, e.g. "${leaked.slice(0, 5).join('", "')}"`,
+    );
   }
   if (!/&#\d+;/.test(built)) fail(name, "has no numeric entities");
 }
 
 // --- App scripts: every one must differ from its source, and the catalogue
 // path the readers fetch must not survive as a plain string.
-const JS_DIR = "assets/js";
 const CATALOGUE_PATH = `/${CATALOGUE_DIR}/`;
 let readers = 0;
 
-for (const entry of readdirSync(path.join(SRC, JS_DIR), { withFileTypes: true })) {
-  if (!entry.isFile() || !entry.name.endsWith(".js") || JS_SKIP.has(entry.name)) continue;
-  const rel = `${JS_DIR}/${entry.name}`;
-  const source = readFileSync(path.join(SRC, rel), "utf8");
-  const built = readBuilt(rel, "utf8");
-  if (built === null) continue;
-  counts.scripts++;
+for (const dir of APP_JS_DIRS) {
+  for (const entry of readdirSync(path.join(SRC, dir), {
+    withFileTypes: true,
+  })) {
+    if (!entry.isFile() || !entry.name.endsWith(".js")) continue;
+    if (dir === "assets/js" && JS_SKIP.has(entry.name)) continue;
+    const rel = `${dir}/${entry.name}`;
+    const source = readFileSync(path.join(SRC, rel), "utf8");
+    const built = readBuilt(rel, "utf8");
+    if (built === null) continue;
+    counts.scripts++;
 
-  if (built === source) fail(rel, "is identical to its source");
-  if (source.includes(CATALOGUE_PATH)) {
-    readers++;
-    if (built.includes(CATALOGUE_PATH)) {
-      fail(rel, `contains the plain string "${CATALOGUE_PATH}"`);
+    if (built === source) fail(rel, "is identical to its source");
+    if (source.includes(CATALOGUE_PATH)) {
+      readers++;
+      if (built.includes(CATALOGUE_PATH)) {
+        fail(rel, `contains the plain string "${CATALOGUE_PATH}"`);
+      }
     }
   }
 }
-if (!readers) fail(JS_DIR, `no source script mentions ${CATALOGUE_PATH}; update this check`);
+if (!readers)
+  fail(
+    "assets/js",
+    `no source script mentions ${CATALOGUE_PATH}; update this check`,
+  );
 
 if (problems.length) {
   console.error(`[check] ${BUILT} exposes readable content:`);
