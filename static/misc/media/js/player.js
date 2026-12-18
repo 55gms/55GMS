@@ -6,8 +6,8 @@ window.mediaPlayer = {
   },
 
   embedUrl(id, season, episode) {
-    const path = season ? `${id}/${season}/${episode}` : id;
-    return `https://framextv.app/embed/${path}?autoplay=1&muted=1`;
+    if (!season) return `https://vidsrc.party/embed/movie/${id}`;
+    return `https://framextv.app/embed/${id}/${season}/${episode}?autoplay=1&muted=1`;
   },
 
   async load(id, season, episode) {
@@ -48,12 +48,56 @@ window.mediaPlayer = {
     iframe.allow = "fullscreen; autoplay; encrypted-media; picture-in-picture";
     iframe.sandbox = "allow-scripts allow-same-origin allow-presentation";
     const url = this.embedUrl(id, season, episode);
+    if (!season) return this.movieSources(iframe, id, url);
     if (iframe.dataset.playerMounted) {
       // Replace the child entry so Back/Forward follows the watch-page URL.
       iframe.contentWindow.location.replace(url);
     } else {
       iframe.src = url;
       iframe.dataset.playerMounted = "true";
+    }
+  },
+
+  movieSources(iframe, id, primary) {
+    const backup = `https://framextv.app/embed/${id}?autoplay=1&muted=1`;
+    const panel = document.createElement("section");
+    this.replace(iframe, panel);
+    panel.style.display = "grid";
+    const notice = document.createElement("p");
+    notice.textContent =
+      "External players may show adult or misleading ads. Ignore verification prompts.";
+    notice.style.cssText =
+      "align-self:center;text-align:center;padding:0 1rem;font:16px/1.5 system-ui";
+    const controls = document.createElement("div");
+    controls.style.cssText =
+      "display:flex;gap:10px;justify-content:center;padding:8px";
+    panel.append(notice, controls);
+    iframe.removeAttribute("id");
+    iframe.style.cssText =
+      "display:block;width:100%;height:100%;min-height:0;border:0";
+    panel.style.gridTemplateRows = "minmax(0, 1fr) auto";
+    for (const [name, url] of [
+      ["VidSrc", primary],
+      ["FrameX", backup],
+    ]) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.textContent = name;
+      button.style.cssText =
+        "background:#282832;color:white;border:1px solid #ffffff50;border-radius:8px;padding:8px 18px;cursor:pointer;font:600 14px system-ui";
+      button.onclick = () => {
+        if (notice.isConnected) {
+          notice.replaceWith(iframe);
+          iframe.src = url;
+        } else {
+          iframe.contentWindow.location.replace(url);
+        }
+        for (const item of controls.children) {
+          item.setAttribute("aria-pressed", String(item === button));
+          item.style.background = item === button ? "#495985" : "#282832";
+        }
+      };
+      controls.append(button);
     }
   },
 
