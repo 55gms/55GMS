@@ -1,63 +1,58 @@
 // Wrapped so it can run again when swap.js brings the media page back.
 (function () {
-let tmdbAccessible = null;
+// TMDB, straight from the browser where that works, else through this server.
+// Whether it works is remembered for a day, and forgotten as soon as a direct
+// request fails: a laptop moves between networks. search.js uses it too.
 const CACHE_KEY = "tmdb_accessibility";
-const CACHE_DURATION = 30 * 24 * 60 * 60 * 1000; // 30 days
+const CACHE_DURATION = 24 * 60 * 60 * 1000;
+const IMAGES = "https://image.tmdb.org/";
+const viaServer = (url) => `/api/music/url=${encodeURIComponent(url)}`;
+let access = null;
 
-async function checkTmdbAccess() {
-  if (tmdbAccessible !== null) return tmdbAccessible;
-
-  const cached = localStorage.getItem(CACHE_KEY);
-  if (cached) {
-    const { value, timestamp } = JSON.parse(cached);
-    if (Date.now() - timestamp < CACHE_DURATION) {
-      tmdbAccessible = value;
-      return tmdbAccessible;
-    }
-  }
-
+function remember(value) {
+  access = Promise.resolve(value);
   try {
-    const controller = new AbortController();
-    const timeoutId = setTimeout(() => controller.abort(), 1500);
-    const [apiResponse, imageResponse] = await Promise.all([
-      fetch(
+    localStorage.setItem(
+      CACHE_KEY,
+      JSON.stringify({ value, timestamp: Date.now() })
+    );
+  } catch {}
+}
+
+async function testAccess() {
+  try {
+    const signal = AbortSignal.timeout(1500);
+    const answers = await Promise.all(
+      [
         "https://api.themoviedb.org/3/configuration?api_key=9a2954cb0084e80efa20b3729db69067",
-        {
-          method: "HEAD",
-          signal: controller.signal,
-        }
-      ),
-      fetch("https://image.tmdb.org/t/p/w92/q6y0Go1tsGEsmtFryDOJo3dEmqu.jpg", {
-        method: "HEAD",
-        signal: controller.signal,
-      }),
-    ]);
-    clearTimeout(timeoutId);
-    tmdbAccessible = apiResponse.ok && imageResponse.ok;
-  } catch (error) {
-    tmdbAccessible = false;
+        IMAGES + "t/p/w92/q6y0Go1tsGEsmtFryDOJo3dEmqu.jpg",
+      ].map((url) => fetch(url, { method: "HEAD", signal }))
+    );
+    return answers.every((answer) => answer.ok);
+  } catch {
+    return false;
   }
+}
 
-  localStorage.setItem(
-    CACHE_KEY,
-    JSON.stringify({
-      value: tmdbAccessible,
-      timestamp: Date.now(),
-    })
-  );
-
-  return tmdbAccessible;
+function checkTmdbAccess() {
+  if (access) return access;
+  try {
+    const cached = JSON.parse(localStorage.getItem(CACHE_KEY));
+    if (cached && Date.now() - cached.timestamp < CACHE_DURATION) {
+      access = Promise.resolve(cached.value);
+      return access;
+    }
+  } catch {}
+  access = testAccess().then((value) => {
+    remember(value);
+    return value;
+  });
+  return access;
 }
 
 async function displayPopular() {
   let url = "https://api.themoviedb.org/3/trending/all/week?api_key=d93115754010beb32ae8956c26dbc590";
-  const isAccessible = await checkTmdbAccess();
-  if (!isAccessible) {
-    url = `/api/music/url=${encodeURIComponent(url)}`;
-  }
-
-  const response = await fetch(url);
-  const data = await response.json();
+  const { data, isAccessible } = await tmdb(url);
   const popular = data.results;
 
   const gameContainer = document.getElementById("game-container");
@@ -111,13 +106,7 @@ async function displayPopular() {
 }
 async function displayMovies() {
   let url = "https://api.themoviedb.org/3/trending/movie/day?language=en-US&api_key=9a2954cb0084e80efa20b3729db69067";
-  const isAccessible = await checkTmdbAccess();
-  if (!isAccessible) {
-    url = `/api/music/url=${encodeURIComponent(url)}`;
-  }
-
-  const response = await fetch(url);
-  const data = await response.json();
+  const { data, isAccessible } = await tmdb(url);
   const popular = data.results;
 
   const gameContainer = document.getElementById("movie-container");
@@ -171,17 +160,11 @@ async function displayMovies() {
 }
 async function displayTV() {
   let url = "https://api.themoviedb.org/3/trending/tv/day?language=en-US&api_key=d93115754010beb32ae8956c26dbc590";
-  const isAccessible = await checkTmdbAccess();
-  if (!isAccessible) {
-    url = `/api/music/url=${encodeURIComponent(url)}`;
-  }
-
-  const response = await fetch(url);
-  const data = await response.json();
+  const { data, isAccessible } = await tmdb(url);
   const popular = data.results;
 
   const gameContainer = document.getElementById("tv-container");
-
+  gameContainer.innerHTML = "";
   popular.forEach(function (movie) {
     let poster;
     if (movie.poster_path === null || !movie.poster_path) {
@@ -230,10 +213,53 @@ async function displayTV() {
   });
 }
 
+async function getJson(url, options) {
+  const response = await fetch(url, options);
+  if (!response.ok) throw new Error(`TMDB answered ${response.status}`);
+  return response.json();
+}
+
+// The answer, and whether images should come through this server too.
+async function tmdb(url) {
+  if (await checkTmdbAccess()) {
+    try {
+      const data = await getJson(url, { signal: AbortSignal.timeout(5000) });
+      return { data, isAccessible: true };
+    } catch {
+      remember(false);
+    }
+  }
+  const data = await getJson(viaServer(url)).catch(() =>
+    getJson(viaServer(url))
+  );
+  return { data, isAccessible: false };
+}
+window.gmsTmdb = tmdb;
+
+// A poster that cannot load directly is asked for through the server.
+document.addEventListener(
+  "error",
+  (event) => {
+    const image = event.target;
+    if (image?.tagName === "IMG" && image.src.startsWith(IMAGES))
+      image.src = viaServer(image.src);
+  },
+  true
+);
+
 document.addEventListener("DOMContentLoaded", function () {
-  displayPopular();
-  displayMovies();
-  displayTV();
+  // Each row on its own: one that fails leaves the others alone.
+  for (const [id, show] of [
+    ["game-container", displayPopular],
+    ["movie-container", displayMovies],
+    ["tv-container", displayTV],
+  ]) {
+    show().catch((error) => {
+      console.error("Error loading movies:", error);
+      const row = document.getElementById(id);
+      if (row) row.textContent = "Couldn't load these. Reload to try again.";
+    });
+  }
   startAutoScroll();
 });
 
