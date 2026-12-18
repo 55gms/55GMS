@@ -1,3 +1,4 @@
+import { adCover, countdown } from "/assets/js/music-ad-view.js";
 // The lyrics view: covers the whole site, with the blurred cover behind, the
 // cover on the left (it tilts toward the pointer) and Up next, Similar or
 // Lyrics on the right, laid out after TIDAL's. Synced lines follow the song;
@@ -53,6 +54,7 @@ function similarFor(id) {
   return similarCache.get(id);
 }
 
+let updateCover;
 function build() {
   root = document.createElement("div");
   root.id = "gms-lyrics";
@@ -89,7 +91,9 @@ function build() {
   );
   root.querySelector(".ly-close").addEventListener("click", closeLyrics);
   root.querySelector(".ly-full").addEventListener("click", toggleFull);
-  tilt(root.querySelector(".ly-art"));
+  const art = root.querySelector(".ly-art");
+  tilt(art);
+  updateCover = adCover(art);
   for (const tab of root.querySelectorAll("[data-tab]"))
     tab.addEventListener("click", () => showTab(tab.dataset.tab));
 }
@@ -188,6 +192,9 @@ export function openLyrics(music, tab = "lyrics") {
     onQueue: () => showTab("next"),
   });
   view.offs.push(
+    music.on("state", (state) => {
+      if (state.ad || view?.inAd) showTrack();
+    }),
     music.on("track", () => showTrack()),
     music.on("queue", () => view?.tab === "next" && renderNext()),
     music.on("time", ({ position }) => follow(position)),
@@ -222,6 +229,7 @@ export function closeLyrics() {
   const finish = () => {
     closing = null;
     bar.destroy();
+    updateCover(null);
     root.classList.remove("is-leaving");
     root.hidden = true;
     root.querySelector(".ly-panel").innerHTML = "";
@@ -238,7 +246,18 @@ export function lyricsOpen() {
 }
 
 function showTrack() {
-  const t = view.music.state.track;
+  const { track: t, ad } = view.music.state;
+  updateCover(ad);
+  if (ad) {
+    root.querySelector(".ly-meta small").textContent = countdown(ad);
+    if (view.inAd) return;
+    view.inAd = true;
+    view.trackId = null;
+    wash("", true);
+    root.querySelector(".ly-meta b").textContent = "Advertisement";
+    return showTab(view.tab, true);
+  }
+  view.inAd = false;
   if (!t) return closeLyrics();
   if (t.id === view.trackId) return;
   const first = view.trackId === null;
@@ -292,6 +311,8 @@ function showTab(tab, force = false) {
   note("");
   view.lines = null;
   view.active = -1;
+  if (view.inAd && tab !== "next")
+    return panel("<p>Lyrics resume after the ad</p>");
   if (tab === "lyrics") renderLyrics();
   else if (tab === "similar") renderSimilar();
   else renderNext();

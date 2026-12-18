@@ -780,17 +780,17 @@ export async function search(el, { q }, app) {
       : "");
 }
 
-export function playQueue({ queue, index, track, context }, limit) {
+export function playQueue({ queue, index, track, context, ad }, limit) {
   const remaining = queue.length - index - 1;
   function entry(t, at) {
-    const current = at === index;
+    const current = !ad && at === index;
     return `<button type="button" class="mu-queued${current ? " current" : ""}" data-act="${current ? "now-playing" : "jump"}" data-index="${at}">
       ${art(t.cover)}
       <span><b>${h(t.title)}${explicit(t)}</b><small>${h(t.artist)}</small></span>
       ${current ? icon("expand") : `<time>${t.duration ? time(t.duration) : ""}</time>`}
     </button>`;
   }
-  return `${entry(track, index)}
+  return `${ad ? '<div class="mu-queued current music-ad-row"><span class="art"></span><span><b>Advertisement</b><small></small></span></div>' : ""}${entry(track, index)}
     <div class="mu-up-next"><h2>Up next</h2>${remaining ? `<small>${count(remaining, "song", "songs")}</small>` : ""}</div>
     ${context?.title ? `<p>${h(context.title)}</p>` : ""}
     ${

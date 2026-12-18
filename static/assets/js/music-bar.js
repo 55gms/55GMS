@@ -1,3 +1,4 @@
+import { adCover, countdown, adControls } from "/assets/js/music-ad-view.js";
 // The full player bar: the song with its like button, the controls with the
 // progress slider, then lyrics, queue and volume. The lyrics view shows it
 // along its bottom; the Music page shows it in its own panel.
@@ -61,6 +62,8 @@ export function mountBar(el, music, opts = {}) {
   const volBtn = $(".vol");
   let seeking = false;
   let lastVolume = 1;
+  const updateControls = adControls(el);
+  const updateCover = adCover(cover);
   let trackId = null;
 
   const fill = (range) => {
@@ -84,8 +87,17 @@ export function mountBar(el, music, opts = {}) {
   }
 
   function render(s) {
+    updateControls(s.ad);
+    if (opts.showCover !== false) updateCover(s.ad);
     const t = s.track;
-    if (t?.id !== trackId) {
+    if (s.ad) {
+      trackId = null;
+      title.textContent = "Advertisement";
+      title.title = "Advertisement";
+      artist.title = "";
+      seeking = false;
+      artist.textContent = countdown(s.ad);
+    } else if (t?.id !== trackId) {
       // Replays the settle-in animation for the new song.
       if (trackId && t) {
         nowEl.classList.remove("is-new");
@@ -128,6 +140,11 @@ export function mountBar(el, music, opts = {}) {
     fill(vol);
     volBtn.innerHTML = icon(s.volume === 0 ? "mute" : "volume");
     showTime(s.position, s.duration);
+    if (s.ad) {
+      pos.textContent = countdown(s.ad);
+      dur.textContent = "";
+      seek.setAttribute("aria-valuetext", pos.textContent);
+    }
   }
 
   function showTime(position, duration) {
@@ -160,7 +177,12 @@ export function mountBar(el, music, opts = {}) {
     hint.setAttribute("aria-hidden", "true");
     seek.parentElement.appendChild(hint);
     seek.addEventListener("pointermove", (event) => {
-      if (event.pointerType === "touch" || !music.state.duration) return;
+      if (
+        seek.disabled ||
+        event.pointerType === "touch" ||
+        !music.state.duration
+      )
+        return;
       const { left, width } = seek.getBoundingClientRect();
       const x = Math.min(width, Math.max(0, event.clientX - left));
       hint.textContent = time((music.state.duration * x) / width);

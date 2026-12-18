@@ -11,6 +11,7 @@ import {
   isLiked,
   signedIn,
 } from "/assets/js/music-api.js?v=1";
+import { adCover, countdown } from "/assets/js/music-ad-view.js";
 import { mountBar } from "/assets/js/music-bar.js?v=2";
 import { escapeHtml as h, icon } from "/assets/js/music-icons.js?v=1";
 import { openLyrics, lyricsOpen } from "/assets/js/music-lyrics.js?v=1";
@@ -529,6 +530,12 @@ function createApp(main) {
     queueTrack = state.track;
     const focused = queueBody.contains(document.activeElement);
     queueBody.innerHTML = views.playQueue(state, queueLimit);
+    if (state.ad) {
+      adCover(queueBody.querySelector(".music-ad-row .art"))(state.ad);
+      queueBody.querySelector(".music-ad-row small").textContent = countdown(
+        state.ad,
+      );
+    }
     if (changed) queueBody.scrollTop = 0;
     if (focused) queueClose.focus({ preventScroll: true });
   }
@@ -562,7 +569,12 @@ function createApp(main) {
       lastCtxKey = ctxKey;
       renderSide();
     }
-    if (!queuePanel.hidden && queueTrack !== s.track) renderQueue();
+    if (!queuePanel.hidden) {
+      const timer = queueBody.querySelector(".music-ad-row small");
+      if (queueTrack !== s.track || Boolean(timer) !== Boolean(s.ad))
+        renderQueue();
+      else if (timer) timer.textContent = countdown(s.ad);
+    }
     barEl.hidden = !s.track;
   }
 

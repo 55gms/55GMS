@@ -1,3 +1,4 @@
+import { adCover, countdown, adControls } from "/assets/js/music-ad-view.js";
 // The floating player on every page but Music: cover, song, back/play/skip
 // and an accent progress line. The cover opens the lyrics view, the song goes
 // to Music. It can fold down to the cover (remembered), and hides while
@@ -62,6 +63,8 @@ export function mountMini(music) {
   };
   const fold = $(".mini-fold");
   const line = $(".mini-line i");
+  const updateControls = adControls(el);
+  const updateCover = adCover($(".mini-cover"));
   let trackId = null;
   let playing = null;
 
@@ -97,8 +100,15 @@ export function mountMini(music) {
 
   function render(s = music.state) {
     el.hidden = !visible();
+    updateControls(s.ad);
+    updateCover(s.ad);
     const t = s.track;
-    if (t && t.id !== trackId) {
+    if (s.ad) {
+      trackId = null;
+      title.textContent = "Advertisement";
+      $(".mini-text").title = "Advertisement";
+      artist.textContent = countdown(s.ad);
+    } else if (t && t.id !== trackId) {
       trackId = t.id;
       showLike();
       if (t.cover) img.src = t.cover;
