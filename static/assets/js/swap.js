@@ -14,6 +14,7 @@
     "/s",
     "/-",
     "/m",
+    "/sports",
     "/chat",
     "/c",
     "/profile",
