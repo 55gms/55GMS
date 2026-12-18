@@ -1,9 +1,16 @@
 // The Music page's library on 55GMS accounts, at /api/music/library
-// (docs/music.md, "Library"). Every route needs the signed-in session and is
+// (docs/music.md, "Library"). Only unlisted share previews allow guests. All responses are
 // private: nothing here may be cached by Bunny or shared between accounts.
+import { readSession } from "../utils/sessionToken.js";
 import * as access from "../services/music/access.js";
 import * as library from "../services/music/library.js";
 import { readLink } from "../services/music/importLinks.js";
+
+const previewLimit = access.accountLimit({
+  name: "share-preview",
+  windowMs: 60000,
+  max: 180,
+});
 
 const limit = access.accountLimit({
   name: "library",
@@ -80,6 +87,34 @@ export default async function musicLibraryRoutes(router) {
     );
 
   r("get", "/", (uuid) => library.summary(uuid));
+  r("put", "/playlists/:id/share", (uuid, p) =>
+    library.enableShare(uuid, p.id),
+  );
+  r("delete", "/playlists/:id/share", (uuid, p) =>
+    library.stopSharing(uuid, p.id),
+  );
+  r("get", "/saved", (uuid) => library.savedPlaylists(uuid));
+  r("put", "/shares/:token/save", (uuid, p) =>
+    library.saveShare(uuid, p.token, true),
+  );
+  r("delete", "/shares/:token/save", (uuid, p) =>
+    library.saveShare(uuid, p.token, false),
+  );
+  r("post", "/shares/:token/listen", (uuid, p) =>
+    library.readShare(p.token, uuid),
+  );
+  router.get("/shares/:token", async (req, res) => {
+    res.header("Cache-Control", "private, no-store");
+    const uuid = readSession(req)?.uuid;
+    return reply(res, async () => {
+      const wait = await previewLimit(uuid || req.ip);
+      if (wait) {
+        res.header("Retry-After", String(wait));
+        throw limited();
+      }
+      return library.readShare(req.params.token, uuid, req.query);
+    });
+  });
 
   r("get", "/playlists/:id", (uuid, p) => library.getPlaylist(uuid, p.id));
   r("post", "/playlists", (uuid, p, body) =>

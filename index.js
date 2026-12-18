@@ -377,7 +377,20 @@ try {
   }
   if (features.chat) {
     const messaging = await import("./routes/messaging.js");
-    app.register(messaging.default, api);
+    await features.models.sequelize.query(
+      'ALTER TABLE messages ADD COLUMN IF NOT EXISTS "playlistToken" VARCHAR(32)',
+    );
+    app.register(messaging.default, {
+      ...api,
+      deliverPlaylist: async (message) => {
+        const members = await ChatMember.findAll({
+          where: { chatId: message.chatId },
+          attributes: ["userUuid"],
+          raw: true,
+        });
+        await deliverMessage(io, members, message);
+      },
+    });
   }
   app.register(searchRoutes, api);
   if (!features.music) {
@@ -416,6 +429,41 @@ try {
     !features.music
   ) {
     app.addHook("onRequest", disabledPageRedirect(features));
+  }
+
+  // Chat's composer relays from its socket. Music sends attachments through
+  // REST, so deliver the stored message to the same rooms from the server.
+  async function deliverMessage(source, chatMembers, message) {
+    const { chatId, senderUuid } = message;
+    source.to(`chat_${chatId}`).emit("new_message", message);
+    const recipientRooms = chatMembers
+      .filter((member) => member.userUuid !== senderUuid)
+      .map((member) => `user_${member.userUuid}`);
+    if (!recipientRooms.length) return;
+
+    // A user viewing this chat in any tab suppresses notifications in
+    // all of their tabs. Fetch the room union across workers in one call.
+    const recipientSockets = await io.in(recipientRooms).fetchSockets();
+    const viewingRooms = new Set(
+      recipientSockets
+        .filter(
+          (recipient) => String(recipient.data.activeChat) === String(chatId),
+        )
+        .map((recipient) => `user_${recipient.data.userUuid}`),
+    );
+    const notifyRooms = recipientRooms.filter(
+      (room) => !viewingRooms.has(room),
+    );
+    if (notifyRooms.length) {
+      source.to(notifyRooms).emit("new_message_notification", {
+        chatId,
+        content: message.content || "Shared a playlist",
+        senderUuid,
+        senderUsername: message.senderUsername,
+        timestamp: new Date(),
+        isSystem: false,
+      });
+    }
   }
 
   io.on("connection", (socket) => {
@@ -599,7 +647,7 @@ try {
           // Unknown sender: the message is still relayed, unnamed.
         }
 
-        socket.to(`chat_${chatId}`).emit("new_message", {
+        await deliverMessage(socket, chatMembers, {
           chatId,
           content,
           senderUuid,
@@ -609,36 +657,6 @@ try {
           timestamp: new Date(),
           isSystem: false,
         });
-
-        const recipientRooms = chatMembers
-          .filter((member) => member.userUuid !== senderUuid)
-          .map((member) => `user_${member.userUuid}`);
-        if (!recipientRooms.length) return;
-
-        // A user viewing this chat in any tab suppresses notifications in
-        // all of their tabs. Fetch the room union across workers in one call.
-        const recipientSockets = await io.in(recipientRooms).fetchSockets();
-        const viewingRooms = new Set(
-          recipientSockets
-            .filter(
-              (recipient) =>
-                String(recipient.data.activeChat) === String(chatId),
-            )
-            .map((recipient) => `user_${recipient.data.userUuid}`),
-        );
-        const notifyRooms = recipientRooms.filter(
-          (room) => !viewingRooms.has(room),
-        );
-        if (notifyRooms.length) {
-          socket.to(notifyRooms).emit("new_message_notification", {
-            chatId,
-            content,
-            senderUuid,
-            senderUsername: finalSenderUsername,
-            timestamp: new Date(),
-            isSystem: false,
-          });
-        }
       } catch (error) {
         console.error("Error handling message:", error);
         socket.emit("error", "Failed to send message");
