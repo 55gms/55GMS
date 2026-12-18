@@ -208,8 +208,25 @@ The music cache can use up to 200 GB of disk by default. To change its size or l
 
 ### First-party movie and TV playback
 
-Set `VIDEO_CDN_BASE` to a dedicated HTTPS directory containing only ad-free MP4
-files you have rights to serve publicly. Restart the server after changing it.
+Use a local directory or an HTTPS CDN for ad-free files you have rights to
+serve publicly. TMDB IDs identify files in your library. They do not supply
+the video. Configure one source and restart the server.
+
+#### Local library
+
+Set `VIDEO_LIBRARY_DIR` to an existing persistent directory outside the public
+static tree. For multiple servers, mount the same library on each. Install
+FFmpeg with libx264 and AAC on the import machine. The importer reads the
+directory from the environment or `.env` and refuses to overwrite a title.
+
+```bash
+node scripts/import-video.js /media/source/movie.mov movie/550
+node scripts/import-video.js /media/source/episode.mkv tv/1399/1/2
+```
+
+#### CDN library
+
+Set `VIDEO_CDN_BASE` to a dedicated HTTPS directory.
 For a base of `https://media.example.com/library/`, use these TMDB paths.
 
 - `movie/550.mp4` for movie 550
@@ -220,13 +237,30 @@ The origin must serve files directly, support byte ranges for seeking and return
 `video/mp4` or `application/octet-stream`. The server streams bytes through
 `/api/video/` and rejects redirects. The browser saves playback position locally.
 
-With this setting enabled, missing titles show an unavailable message and never
-fall back to a third-party player. With it unset, watch pages use a sandboxed
-FrameX embed. Its popup restrictions cannot filter ads within the video.
-
 For a Bunny pull zone with [Advanced Token Authentication](https://bunny.net/docs/cdn/security/token-authentication/advanced),
 set `BUNNY_VIDEO_TOKEN_KEY` to that zone's URL Token Authentication Key.
 Leave IP binding off. The relay signs the exact file path for five minutes on
 each upstream request, including seeks. The browser receives only the video
 bytes. Signing protects the CDN URL. The 55GMS relay itself remains public,
 so use a dedicated directory containing only titles intended for public viewing.
+
+#### Public embeds and playback sessions
+
+Use `/embed/movie/550` or `/embed/tv/1399/1/2` as an iframe source. These
+pages load only the first-party player. Missing files or an unconfigured
+library produce an unavailable message. The existing watch pages still use
+sandboxed FrameX when neither source is configured. Its popup restrictions
+cannot filter ads within the video.
+
+The player posts to `/api/video/session/movie/550` or
+`/api/video/session/tv/1399/1/2` for a same-origin `src` and a Unix `expires`
+timestamp in seconds. Each URL binds one title to a six-hour expiry. The
+player requests a fresh session if playback fails after expiry. Sessions
+replace direct unsigned `/api/video/movie/550.mp4` requests. Anyone can request
+a public session, so the signature limits link reuse and grants no account
+entitlements.
+
+Set `VIDEO_SESSION_SECRET` to the same random secret on every server. Generate
+one with `openssl rand -hex 32`. Without this setting each process generates a
+temporary key at startup, so a restart invalidates existing playback links.
+Keep this secret separate from the optional Bunny pull zone key.

@@ -109,11 +109,31 @@ window.mediaPlayer = {
         localStorage.removeItem(key);
       } catch {}
     };
-    video.onerror = () => {
-      if (video.isConnected) this.unavailable(video);
-    };
     this.replace(frame, video);
-    video.src = `/api/video/${path}.mp4`;
+    const openSession = async () => {
+      try {
+        const response = await fetch(`/api/video/session/${path}`, {
+          method: "POST",
+          signal: AbortSignal.timeout(10000),
+        });
+        if (!response.ok) throw new Error("Video unavailable");
+        const { src, expires } = await response.json();
+        if (!video.isConnected) return;
+        video.onerror = () => {
+          if (!video.isConnected) return;
+          if (Date.now() / 1000 >= expires) {
+            video.onerror = null;
+            openSession();
+          } else {
+            this.unavailable(video);
+          }
+        };
+        video.src = src;
+      } catch {
+        if (video.isConnected) this.unavailable(video);
+      }
+    };
+    openSession();
   },
 
   async metadata(path) {
