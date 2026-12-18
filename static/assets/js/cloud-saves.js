@@ -1484,7 +1484,7 @@ window.GMSSaves = (() => {
 
   async function api(
     path,
-    { method = "GET", body, keepalive = false, timeout = 20000 } = {},
+    { method = "GET", body, keepalive = false, timeout } = {},
   ) {
     const headers = {};
     let payload;
@@ -1503,6 +1503,12 @@ window.GMSSaves = (() => {
         headers["Content-Encoding"] = "gzip";
       }
     }
+    // 20 seconds, and more for a large upload: 8 MB of saves cannot get out
+    // over a slow school or phone connection in that.
+    timeout ??= Math.min(
+      180000,
+      20000 + (payload?.size ?? payload?.length ?? 0) / 50,
+    );
     let response;
     try {
       response = await apiRequest(path, {
