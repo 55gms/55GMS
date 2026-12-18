@@ -14,6 +14,8 @@
   let socketAuthPromise = null;
   let socketAuthenticated = false;
   let chatSelectionSeq = 0;
+  let readTimer = null;
+  let signInPrompted = false;
 
   // Matches the limit enforced by POST /api/chats/:chatId/messages
   const MESSAGE_MAX_LENGTH = 2000;
@@ -28,6 +30,14 @@
   const typingUsers = new Set();
   const drafts = new Map();
   const recentIncoming = new Map();
+
+  // Every request here: one the server turns away because the session ended
+  // asks the visitor to sign in again.
+  async function fetch(...args) {
+    const response = await window.fetch(...args);
+    if (response.status === 401) promptSignIn();
+    return response;
+  }
 
   // Initialize chat system
   async function initializeChat() {
@@ -88,7 +98,21 @@
     // Handle page unload to stop viewing chat
     window.addEventListener("beforeunload", () => {
       if (currentChatId && socket) {
+        flushRead();
         socket.emit("stop_viewing_chat");
+      }
+    });
+
+    // A chat open in a background tab is not being read: its messages should
+    // raise notifications in the tab that is.
+    document.addEventListener("visibilitychange", () => {
+      if (!currentChatId || !socket?.connected || !socketAuthenticated) return;
+      if (document.hidden) {
+        flushRead();
+        socket.emit("stop_viewing_chat");
+      } else {
+        viewChat(currentChatId);
+        socket.emit("mark_read", { chatId: currentChatId });
       }
     });
 
@@ -126,6 +150,53 @@
     });
   }
 
+  function viewChat(chatId) {
+    if (!document.hidden) socket.emit("viewing_chat", chatId);
+  }
+
+  // Marks the open chat read as its messages arrive, at most once a second.
+  function markReadSoon() {
+    if (readTimer || document.hidden) return;
+    readTimer = setTimeout(flushRead, 1000);
+  }
+
+  function flushRead() {
+    if (!readTimer) return;
+    clearTimeout(readTimer);
+    readTimer = null;
+    if (currentChatId) socket.emit("mark_read", { chatId: currentChatId });
+  }
+
+  // The token that proves to the socket which account this is. Null when it
+  // cannot be had; undefined on a server without sessions, which takes the
+  // uuid alone.
+  async function getSocketToken() {
+    try {
+      const response = await fetch("/api/chat-socket-token", {
+        method: "POST",
+        headers: { "X-User-UUID": currentUser.uuid },
+      });
+      if (!response.ok) return null;
+      return (await response.json()).token ?? undefined;
+    } catch (error) {
+      console.error("Couldn't get a chat token:", error);
+      return null;
+    }
+  }
+
+  function promptSignIn() {
+    if (signInPrompted) return;
+    signInPrompted = true;
+    ChatSwal.fire({
+      icon: "info",
+      title: "Sign in again",
+      text: "Your session ended. Sign in again to use chat.",
+      confirmButtonText: "Sign in",
+    }).then((result) => {
+      if (result.isConfirmed) window.location.href = "/login";
+    });
+  }
+
   function authenticateSocket() {
     if (!socket || !socket.connected) {
       socketAuthenticated = false;
@@ -135,17 +206,24 @@
     if (socketAuthenticated) return Promise.resolve(true);
     if (socketAuthPromise) return socketAuthPromise;
 
-    const attempt = emitWithAck("authenticate", {
-      uuid: currentUser.uuid,
-      joinChatRooms: true,
-    }).then((ok) => {
-      const authenticated = ok && Boolean(socket?.connected);
-      if (socketAuthPromise === attempt) {
-        socketAuthenticated = authenticated;
-        socketAuthPromise = null;
-      }
-      return authenticated;
-    });
+    const attempt = getSocketToken()
+      .then((token) =>
+        token === null
+          ? false
+          : emitWithAck("authenticate", {
+              uuid: currentUser.uuid,
+              token,
+              joinChatRooms: true,
+            }),
+      )
+      .then((ok) => {
+        const authenticated = ok && Boolean(socket?.connected);
+        if (socketAuthPromise === attempt) {
+          socketAuthenticated = authenticated;
+          socketAuthPromise = null;
+        }
+        return authenticated;
+      });
 
     socketAuthPromise = attempt;
     return attempt;
@@ -212,7 +290,7 @@
             return;
           }
           if (joined) {
-            socket.emit("viewing_chat", chatIdToRestore);
+            viewChat(chatIdToRestore);
           }
         });
       }
@@ -232,6 +310,7 @@
         showTypingIndicator(data.senderUuid, false);
         appendMessage(data, { forceScroll: false });
         updateChatInList(data.chatId, data);
+        markReadSoon();
         return;
       }
 
@@ -243,9 +322,13 @@
       updateChatInList(data.chatId, data);
 
       // Show notification if not currently viewing this chat
-      showNotification("New Message", data.content, () => {
-        selectChat(data.chatId);
-      });
+      showNotification(
+        "New Message",
+        data.content || "Shared a playlist",
+        () => {
+          selectChat(data.chatId);
+        },
+      );
     });
 
     socket.on("user_typing", (data) => {
@@ -282,7 +365,7 @@
     });
 
     socket.on("user_status_change", (data) => {
-      updateUserStatus(data.userUuid, data.isOnline);
+      updateUserStatus(data);
     });
 
     socket.on("messages_read", (data) => {
@@ -306,7 +389,7 @@
   // new_message_notification; only the first one within a short window counts.
   function isDuplicateIncoming(data) {
     const now = Date.now();
-    const key = `${data.chatId}|${data.senderUuid}|${data.content}`;
+    const key = data.id || `${data.chatId}|${data.senderUuid}|${data.content}`;
 
     recentIncoming.forEach((time, existingKey) => {
       if (now - time > 2000) recentIncoming.delete(existingKey);
@@ -705,6 +788,7 @@
     stopTyping();
 
     if (currentChatId && socket) {
+      flushRead();
       socket.emit("leave_chat", currentChatId);
       socket.emit("stop_viewing_chat");
     }
@@ -899,7 +983,11 @@
       }
     }
 
-    return prefix + lastMessage.content;
+    return (
+      prefix +
+      (lastMessage.content ||
+        (lastMessage.playlistToken ? "Shared a playlist" : ""))
+    );
   }
 
   // Render chat list
@@ -997,7 +1085,7 @@
     // Update status
     if (chat.type === "direct" && chat.members.length > 0) {
       const isOnline = chat.members[0].isOnline;
-      statusElement.textContent = isOnline ? "Online" : "Offline";
+      statusElement.innerHTML = presenceHtml(chat.members[0].uuid, isOnline);
       statusElement.className = isOnline ? "is-online" : "is-offline";
       onlineIndicator.style.display = "block";
       onlineIndicator.className = `online-indicator ${isOnline ? "" : "offline"}`;
@@ -1020,6 +1108,7 @@
 
     // Stop viewing previous chat
     if (currentChatId) {
+      flushRead();
       socket.emit("leave_chat", currentChatId);
       socket.emit("stop_viewing_chat");
     }
@@ -1080,7 +1169,7 @@
     }
 
     if (joined) {
-      socket.emit("viewing_chat", chatId);
+      viewChat(chatId);
     }
 
     // Load chat messages
@@ -1209,6 +1298,7 @@
 
     return {
       content: String(messageData.content ?? ""),
+      playlistToken: messageData.playlistToken,
       senderUuid: String(messageData.senderUuid ?? ""),
       senderUsername:
         messageData.senderUsername ||
@@ -1332,6 +1422,20 @@
     }
 
     messagesContainer.appendChild(messageElement);
+    if (
+      !message.isSystem &&
+      (message.playlistToken || message.content.includes("/music/s/"))
+    ) {
+      const bubble = messageElement.querySelector(".message-bubble");
+      import(
+        window.GMSSwap?.assetUrl?.("/assets/js/music-chat.js") ||
+          "/assets/js/music-chat.js"
+      )
+        .then(({ attachCard }) => attachCard(bubble, message))
+        .catch(() => {
+          if (message.playlistToken) bubble.append(" Playlist unavailable");
+        });
+    }
     return messageElement;
   }
 
@@ -1829,7 +1933,7 @@
             ${avatarHtml(friend.username, { isOnline: Boolean(friend.isOnline), avatar: friend.avatar })}
             <span class="friend-info">
                 <span class="friend-name"><span>${escapeHtml(atHandle(friend.username))}</span>${premiumBadgeHtml(friend.premium)}</span>
-                <span class="friend-meta">${friend.isOnline ? "Online" : "Offline"}</span>
+                <span class="friend-meta">${presenceHtml(friend.uuid, friend.isOnline)}</span>
             </span>
         </button>
     `,
@@ -1876,10 +1980,31 @@
       if (response.ok) {
         friends = await response.json();
         renderFriendsList();
+        // The open chat's header shows what that friend is doing.
+        updateChatHeader();
       }
     } catch (error) {
       console.error("Error loading friends:", error);
     }
+  }
+
+  function activityText({ type, name }) {
+    if (type === "game") return `Playing ${name}`;
+    if (type === "music") return `Listening to ${name}`;
+    if (type === "watch") return `Watching ${name || "something"}`;
+    if (type === "proxy") return "Browsing the proxy";
+    return "";
+  }
+
+  // "Online", "Offline", or what a friend is doing. Only friends' activity is
+  // sent here.
+  function presenceHtml(userUuid, isOnline) {
+    const friend = isOnline && friends.find((f) => f.uuid === userUuid);
+    const text =
+      (friend?.activity || []).map(activityText).filter(Boolean).join(" · ") ||
+      (isOnline ? "Online" : "Offline");
+    const safe = escapeHtml(text);
+    return `<span class="presence-text" title="${safe}">${safe}</span>`;
   }
 
   function formatLastSeen(lastSeen) {
@@ -1917,7 +2042,7 @@
             <div class="friend-info">
                 <div class="friend-name"><span>${escapeHtml(atHandle(friend.username))}</span>${premiumBadgeHtml(friend.premium)}</div>
                 <div class="friend-meta">
-                    ${friend.isOnline ? "Online" : escapeHtml(formatLastSeen(friend.lastSeen))}
+                    ${friend.isOnline ? presenceHtml(friend.uuid, true) : escapeHtml(formatLastSeen(friend.lastSeen))}
                 </div>
             </div>
             <div class="friend-actions">
@@ -2175,11 +2300,12 @@
   }
 
   // Update user status in UI
-  function updateUserStatus(userUuid, isOnline) {
+  function updateUserStatus({ userUuid, isOnline, activity }) {
     // Update in friends list
     const friendIndex = friends.findIndex((f) => f.uuid === userUuid);
     if (friendIndex !== -1) {
       friends[friendIndex].isOnline = isOnline;
+      friends[friendIndex].activity = activity || [];
       if (!isOnline) friends[friendIndex].lastSeen = new Date();
       renderFriendsList();
     }
@@ -3121,7 +3247,7 @@
             ${member.role === "admin" ? '<span class="role-badge is-admin">Admin</span>' : ""}
             ${isSelf ? '<span class="role-badge">You</span>' : ""}
           </span>
-          <span class="member-status">${isOnline ? "Online" : "Offline"}</span>
+          <span class="member-status">${presenceHtml(member.uuid, isOnline)}</span>
         </div>
         ${
           isSelf
@@ -3228,7 +3354,10 @@
   // Leaving the page through swap.js: close the socket, so a later visit
   // never holds two.
   window.GMSPage?.onLeave(() => {
-    if (socket) socket.disconnect();
+    if (socket) {
+      flushRead();
+      socket.disconnect();
+    }
   });
   window.initializeChat = initializeChat;
 })();

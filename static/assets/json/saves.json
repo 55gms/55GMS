@@ -986,6 +986,13 @@
     ]
    }
   },
+  "eight-ball-pool": {
+   "id": "eight-ball-pool",
+   "name": "8 Ball Pool",
+   "play": "/misc/play/?title=8%20Ball%20Pool&link=eight-ball-pool",
+   "frame": "/misc/eight-ball-pool/index.html",
+   "status": "observed"
+  },
   "emulator-emulatorjs": {
    "id": "emulator-emulatorjs",
    "name": "Emulator JS",

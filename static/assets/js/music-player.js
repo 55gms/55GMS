@@ -4,7 +4,20 @@
 // GMSSwap.music(); the Music page, the floating player and the lyrics view
 // use only the GMSMusic object it exports.
 
-import { api, signedIn as isSignedIn } from "/assets/js/music-api.js?v=1";
+import {
+  api,
+  prefetchLyrics,
+  signedIn as isSignedIn,
+} from "/assets/js/music-api.js?v=1";
+
+import {
+  recordSong,
+  breakDue,
+  runBreak,
+  settle,
+} from "/assets/js/music-ads.js";
+import { watchShare } from "/assets/js/music-shares.js";
+import { playableRows, refreshQueue } from "/assets/js/music-sharing.js";
 
 const SESSION_KEY = "gms-music-session";
 const QUEUE_CAP = 500;
@@ -77,18 +90,107 @@ let index = -1;
 let shuffle = false;
 let repeat = "off";
 let context = null;
+let shareWatch = null;
+
+function watchQueue() {
+  shareWatch?.stop();
+  shareWatch = null;
+  if (context?.type !== "shared") return;
+  const ctx = context;
+  shareWatch = watchShare(
+    ctx.id,
+    (data) => {
+      if (context !== ctx) return;
+      if (!data) {
+        // Keep the audio element and its position. Do not roll on into
+        // recommendations or repeat the share after the last manual pick.
+        ({ queue, original } = refreshQueue(queue, index, [], false));
+        context = { type: "revoked" };
+        repeat = "off";
+      } else {
+        if (!data.tracks || data.revision === ctx.revision) return;
+        ctx.revision = data.revision;
+        ctx.title = data.name;
+        ({ queue, original } = refreshQueue(
+          queue,
+          index,
+          playableRows(data.tracks),
+          shuffle,
+        ));
+      }
+      emit("queue", queue);
+      changed();
+      scheduleNextLyricsPrefetch();
+    },
+    { revision: ctx.revision },
+  );
+}
 let buffering = false;
-let ticket = null; // {id, url, expires} for the loaded track
+let ticket = null; // {id, url, expires, duration} for the loaded track
 let prepared = null; // a renewed ticket waiting to be used
 let loadSeq = 0;
+let endedSeq = 0;
 let resumeAt = 0; // position to start from on the next load (restored session)
 let wantPlaying = false; // what the listener asked for last
 let loaded = false; // the current track's source is on the audio element
 let retries = 0;
 let played = 0; // seconds of the current track actually heard
+// An audio ad between songs: the running break's { abort } handle, and what
+// the views show ({ remaining, duration, companion, clickUrl }) while it plays.
+let adBreak = null;
+let adState = null;
 let lastTick = 0;
 let historyPosted = false;
+let songCounted = false;
 let filling = null;
+let lyricsTimer = 0;
+let nextLyricsTimer = 0;
+
+// Never advance into a stale share, including immediately after reconnect.
+async function checkShare() {
+  const ctx = context;
+  const seq = loadSeq;
+  const ok = await shareWatch?.refresh();
+  return (
+    seq === loadSeq && ((ok && context === ctx) || context?.type === "revoked")
+  );
+}
+
+function upcomingTrack() {
+  if (index < queue.length - 1) return queue[index + 1] ?? null;
+  if (repeat === "all" && queue.length > 1) return queue[0] ?? null;
+  return null;
+}
+
+function scheduleLyricsPrefetch(track, delay = 200) {
+  if (lyricsTimer) native.clearTimeout(lyricsTimer);
+  lyricsTimer = 0;
+  if (!track?.id || !isSignedIn()) return;
+  const id = track.id;
+  if (delay <= 0) {
+    prefetchLyrics(id);
+    return;
+  }
+  lyricsTimer = native.setTimeout(() => {
+    lyricsTimer = 0;
+    if (current()?.id === id) prefetchLyrics(id);
+  }, delay);
+}
+
+function scheduleNextLyricsPrefetch(delay = 1500) {
+  if (nextLyricsTimer) native.clearTimeout(nextLyricsTimer);
+  nextLyricsTimer = 0;
+  if (!isSignedIn()) return;
+  const nextTrack = upcomingTrack();
+  if (!nextTrack?.id || nextTrack.id === current()?.id) return;
+  const id = nextTrack.id;
+  nextLyricsTimer = native.setTimeout(() => {
+    nextLyricsTimer = 0;
+    if (upcomingTrack()?.id === id && loaded && !audio.paused && !audio.ended) {
+      prefetchLyrics(id);
+    }
+  }, delay);
+}
 
 const listeners = new Map();
 function emit(event, value) {
@@ -110,18 +212,51 @@ function current() {
   return queue[index] ?? null;
 }
 
+function knownDuration(track = current()) {
+  if (ticket && track && ticket.id === track.id && ticket.duration > 0) {
+    return ticket.duration;
+  }
+  return Number(track?.duration) > 0 ? Number(track.duration) : 0;
+}
+
+// Raw YouTube DASH m4a containers can report ~2x duration in browsers, playing
+// silence after the real song ends. Cap to the known track length when the
+// audio element's duration is substantially inflated.
+function durationCap(track = current()) {
+  if (adBreak || adState) return 0;
+  const known = knownDuration(track);
+  const raw = loaded && Number.isFinite(audio.duration) ? audio.duration : 0;
+  if (known > 0 && raw > known * 1.15 && raw - known > 10) return known;
+  return 0;
+}
+
+function effectiveDuration(track = current()) {
+  const cap = durationCap(track);
+  if (cap) return cap;
+  return (
+    (loaded && Number.isFinite(audio.duration) && audio.duration) ||
+    knownDuration(track) ||
+    0
+  );
+}
+
 function getState() {
   const track = current();
+  const cap = durationCap(track);
   return {
     track,
     queue,
     index,
-    position: loaded ? audio.currentTime : resumeAt,
-    duration:
-      (loaded && Number.isFinite(audio.duration) && audio.duration) ||
-      track?.duration ||
-      0,
-    playing: loaded && !audio.paused && !audio.ended,
+    position: adState
+      ? audio.currentTime
+      : loaded
+        ? cap
+          ? Math.min(audio.currentTime, cap)
+          : audio.currentTime
+        : resumeAt,
+    duration: adState ? adState.duration : effectiveDuration(track),
+    playing: Boolean(adState || loaded) && !audio.paused && !audio.ended,
+    ad: adState,
     buffering,
     shuffle,
     repeat,
@@ -151,11 +286,57 @@ async function getSource(id, fresh) {
   return api(`source/${id}${fresh ? "?fresh=1" : ""}`);
 }
 
+// The next song's source, asked for shortly before this one ends, so the wait
+// for the server's lookup (several seconds for a song it has not kept) is over
+// by the time it is needed, after an ad included.
+const AHEAD_SECONDS = 10;
+let ahead = null; // {id, promise}
+let aheadFillSeq = 0;
+
+function lookAhead() {
+  if (!loaded || audio.paused || repeat === "one" || !isSignedIn()) return;
+  const duration = effectiveDuration();
+  if (!duration || duration - audio.currentTime > AHEAD_SECONDS) return;
+  const track = upcomingTrack();
+  if (!track) {
+    // The queue is about to run out: next() would fetch more songs, so do it
+    // now, once. The next timeupdate finds the new song.
+    if (repeat === "off" && !["shared", "revoked"].includes(context?.type)) {
+      if (aheadFillSeq === loadSeq) return;
+      aheadFillSeq = loadSeq;
+      fillFromRecommendations();
+    }
+    return;
+  }
+  if (ahead?.id === track.id) return;
+  const promise = api(`source/${track.id}?ahead=1`);
+  promise.catch(() => {}); // load() deals with it
+  ahead = { id: track.id, promise };
+}
+
+// The source looked up ahead when it is for this song and still good, else a
+// new one.
+async function sourceFor(id, fresh) {
+  const early = ahead;
+  ahead = null;
+  if (!fresh && early?.id === id) {
+    try {
+      const src = await early.promise;
+      if (src?.url && src.expires > Date.now() + 60_000) return src;
+    } catch (e) {
+      if (e?.status === 403) throw e; // unplayable: asking again won't help
+    }
+  }
+  return getSource(id, fresh);
+}
+
 function setSrc(url, at, autoplay) {
   loaded = true;
   audio.src = url;
   if (at > 0) {
+    const seq = loadSeq;
     const seekTo = () => {
+      if (seq !== loadSeq) return;
       try {
         audio.currentTime = at;
       } catch {}
@@ -185,13 +366,19 @@ async function load(at = 0, autoplay = true, { fresh = false } = {}) {
     retries = 0;
     played = 0;
     historyPosted = false;
+    songCounted = false;
   }
   changed();
   emit("track", track);
   setMediaSession(track);
+  if (nextLyricsTimer) {
+    native.clearTimeout(nextLyricsTimer);
+    nextLyricsTimer = 0;
+  }
+  scheduleLyricsPrefetch(track, 200);
   let src;
   try {
-    src = await getSource(track.id, fresh);
+    src = await sourceFor(track.id, fresh);
   } catch (e) {
     if (seq !== loadSeq) return;
     if (e?.status === 403) {
@@ -208,6 +395,7 @@ async function load(at = 0, autoplay = true, { fresh = false } = {}) {
           emit("queue", queue);
           emit("track", replaced);
           setMediaSession(replaced);
+          scheduleLyricsPrefetch(replaced, 0);
         }
       } catch {}
     }
@@ -221,9 +409,79 @@ async function load(at = 0, autoplay = true, { fresh = false } = {}) {
     }
   }
   if (seq !== loadSeq) return;
-  ticket = { id: current().id, url: src.url, expires: src.expires || 0 };
+  ticket = {
+    id: current().id,
+    url: src.url,
+    expires: src.expires || 0,
+    duration: Number(src.duration) > 0 ? Number(src.duration) : 0,
+  };
   setSrc(src.url, at, autoplay);
   changed();
+}
+
+// --- audio ad breaks ---------------------------------------------------------------
+
+function setAdMediaSession(state) {
+  if (!("mediaSession" in navigator)) return;
+  try {
+    navigator.mediaSession.metadata = new MediaMetadata({
+      title: "Advertisement",
+      artist: "55GMS Music",
+      artwork: state?.companion?.imageUrl
+        ? [{ src: absolute(state.companion.imageUrl) }]
+        : [],
+    });
+  } catch {}
+}
+
+// Plays an audio ad if one is due, before the track at `index` loads.
+// A new selection invalidates this transition via loadSeq.
+async function loadAfterBreak() {
+  if (adBreak) return;
+  if (!breakDue()) return load(0, true);
+  const seq = ++loadSeq;
+  // The old song is gone from the element once the ad is on it.
+  audio.pause();
+  loaded = false;
+  ticket = null;
+  prepared = null;
+  resumeAt = 0;
+  buffering = true;
+  wantPlaying = true;
+  changed();
+  let shown = false;
+  const handle = runBreak(audio, (state) => {
+    adState = state;
+    buffering = false;
+    if (state && !shown) {
+      shown = true;
+      setAdMediaSession(state);
+    }
+    changed();
+  });
+  adBreak = handle;
+  const outcome = await handle.done;
+  settle(outcome);
+  // Unless abortBreak already handed the element to another song.
+  if (adBreak === handle) {
+    adBreak = null;
+    adState = null;
+    buffering = false;
+    setMediaSession(current());
+  }
+  changed();
+  if (seq !== loadSeq || (context?.type === "revoked" && current()?.entryId))
+    return;
+  return load(0, true);
+}
+
+// The listener picked a song during an ad: stop it now and give the element
+// back at once. The break stays due.
+function abortBreak() {
+  const handle = adBreak;
+  adBreak = null;
+  adState = null;
+  handle?.abort();
 }
 
 let skips = 0;
@@ -233,6 +491,7 @@ function skipBroken() {
     skips = 0;
     return;
   }
+  if (context?.type === "shared") return void next(true);
   index++;
   load(0, true);
 }
@@ -240,6 +499,7 @@ function skipBroken() {
 // After expiry a new request for the stream gets 410; before it, a 403 or 404
 // means YouTube refused the URL or a kept song was dropped (fresh=1).
 async function recover() {
+  if (adBreak) return;
   const track = current();
   if (!track || retries >= 3) {
     if (track) {
@@ -263,10 +523,20 @@ async function recover() {
     try {
       const src = await getSource(track.id, false);
       if (seq !== loadSeq) return;
-      ticket = { id: track.id, url: src.url, expires: src.expires || 0 };
+      ticket = {
+        id: track.id,
+        url: src.url,
+        expires: src.expires || 0,
+        duration:
+          Number(src.duration) > 0
+            ? Number(src.duration)
+            : ticket?.duration || 0,
+      };
       setSrc(src.url, at, wasPlaying);
       return;
-    } catch {}
+    } catch {
+      if (seq !== loadSeq) return;
+    }
   }
   load(at, wasPlaying, { fresh: true });
 }
@@ -277,19 +547,27 @@ async function recover() {
 async function renewSoon() {
   if (!ticket || !loaded || prepared) return;
   if (ticket.expires - Date.now() > RENEW_BEFORE) return;
+  const seq = loadSeq;
   const id = ticket.id;
   prepared = { id, url: null, expires: 0, pending: true };
   try {
     const src = await getSource(id, false);
+    if (seq !== loadSeq) return;
     if (current()?.id !== id) return void (prepared = null);
-    prepared = { id, url: src.url, expires: src.expires || 0 };
+    prepared = {
+      id,
+      url: src.url,
+      expires: src.expires || 0,
+      duration:
+        Number(src.duration) > 0 ? Number(src.duration) : ticket?.duration || 0,
+    };
   } catch {
     prepared = null;
     return;
   }
   if (fullyBuffered()) return;
   const switchNow = () => {
-    if (!prepared?.url || current()?.id !== id) return;
+    if (seq !== loadSeq || !prepared?.url || current()?.id !== id) return;
     ticket = prepared;
     prepared = null;
     const at = audio.currentTime;
@@ -300,8 +578,8 @@ async function renewSoon() {
 }
 
 function fullyBuffered() {
-  const d = audio.duration;
-  if (!Number.isFinite(d) || !audio.buffered.length) return false;
+  const d = effectiveDuration();
+  if (!Number.isFinite(d) || d <= 0 || !audio.buffered.length) return false;
   for (let i = 0; i < audio.buffered.length; i++) {
     if (audio.buffered.start(i) <= 0.5 && audio.buffered.end(i) >= d - 0.5)
       return true;
@@ -312,10 +590,17 @@ function fullyBuffered() {
 // --- audio events ------------------------------------------------------------------
 
 audio.addEventListener("playing", () => {
+  if (adBreak) return; // the ad's own handlers track it
   buffering = false;
   skips = 0;
   lastTick = audio.currentTime;
+  if (!songCounted) {
+    songCounted = true;
+    recordSong();
+  }
   changed();
+  prefetchLyrics(current()?.id);
+  scheduleNextLyricsPrefetch(1500);
 });
 audio.addEventListener("pause", changed);
 audio.addEventListener("play", changed);
@@ -331,25 +616,57 @@ audio.addEventListener("canplay", () => {
 });
 audio.addEventListener("loadedmetadata", changed);
 audio.addEventListener("volumechange", changed);
-audio.addEventListener("ended", () => {
+async function handleEnded() {
+  if (adBreak || endedSeq === loadSeq) return;
+  const seq = loadSeq;
+  endedSeq = seq;
+  if (!songCounted && played > 0) {
+    songCounted = true;
+    recordSong();
+  }
+  if (repeat === "one" && context?.type === "shared" && !(await checkShare())) {
+    if (endedSeq === seq) endedSeq = 0;
+    return;
+  }
+  if (seq !== loadSeq) return;
   if (repeat === "one") {
+    if (breakDue()) return void loadAfterBreak();
     audio.currentTime = 0;
+    endedSeq = 0;
     played = 0;
     historyPosted = false;
+    songCounted = false;
     audio.play().catch(() => {});
     return;
   }
+  audio.pause();
   next(true);
-});
+}
+
+function checkDurationCap() {
+  if (adBreak || adState) return false;
+  const cap = durationCap();
+  if (cap && !audio.paused && !audio.ended && audio.currentTime >= cap + 0.5) {
+    handleEnded();
+    return true;
+  }
+  return false;
+}
+
+audio.addEventListener("ended", handleEnded);
 audio.addEventListener("error", () => {
-  if (!loaded || !audio.src) return;
+  // An ad that fails is the ad's business: the music goes on to the next song.
+  if (adBreak || !loaded || !audio.src) return;
   recover();
 });
 audio.addEventListener("timeupdate", () => {
+  if (adBreak) return; // ad time is not music time
   const t = audio.currentTime;
   const step = t - lastTick;
   lastTick = t;
-  if (!audio.paused && step > 0 && step < 2) played += step;
+  if (!audio.paused && step > 0 && step < 2) {
+    played += step;
+  }
   if (!historyPosted && played >= HISTORY_AFTER) {
     historyPosted = true;
     const track = current();
@@ -358,12 +675,15 @@ audio.addEventListener("timeupdate", () => {
         () => {},
       );
   }
+  if (checkDurationCap()) return;
   renewSoon();
+  lookAhead();
 });
 
 // Smooth time for the lyrics view and progress lines (timeupdate is ~4 Hz).
 let ticker = 0;
 function tick() {
+  if (checkDurationCap()) return;
   const { position, duration } = getState();
   emit("time", { position, duration });
   positionState();
@@ -384,7 +704,13 @@ audio.addEventListener("seeked", tick);
 
 function play(tracks, start = 0, ctx = null) {
   if (!isSignedIn()) return void fail("sign_in", { status: 401 });
-  const list = (tracks || []).filter(validTrack).map(snapshot);
+  const list = (tracks || [])
+    .filter(validTrack)
+    .map((t) =>
+      ctx?.type === "shared"
+        ? { ...snapshot(t), entryId: t.entryId }
+        : snapshot(t),
+    );
   if (!list.length) return;
   const at = Math.min(Math.max(0, start | 0), list.length - 1);
   original = list;
@@ -397,14 +723,35 @@ function play(tracks, start = 0, ctx = null) {
     queue = list.slice();
     index = at;
   }
+  watchQueue();
   emit("queue", queue);
+  // Picking something else during an ad ends the ad; the break stays due.
+  if (adBreak) {
+    abortBreak();
+    return void load(0, true);
+  }
+  // Starting a new list while a song is on is a track change too.
+  if (loaded) return void loadAfterBreak();
   load(0, true);
 }
 
-function resume() {
+async function resume() {
+  if (adBreak) return void (adState && audio.play().catch(() => {}));
+  if (context?.type === "shared" && !(await checkShare())) return;
+  if (
+    context?.type === "revoked" &&
+    current()?.entryId &&
+    (!loaded || audio.ended)
+  )
+    return;
   if (!current()) return;
   wantPlaying = true;
   if (!loaded) return void load(resumeAt, true);
+  const cap = durationCap();
+  if (cap && audio.currentTime >= cap) {
+    audio.currentTime = 0;
+    endedSeq = 0;
+  }
   audio.play().catch(() => {});
 }
 
@@ -414,6 +761,10 @@ function pause() {
 }
 
 function toggle() {
+  // An ad can be paused and resumed, nothing more.
+  if (adBreak && !adState) return;
+  if (adBreak)
+    return void (audio.paused ? audio.play().catch(() => {}) : audio.pause());
   if (!current()) return;
   if (!loaded || audio.paused || audio.ended) resume();
   else pause();
@@ -422,15 +773,21 @@ function toggle() {
 async function fillFromRecommendations() {
   const last = queue[queue.length - 1];
   if (!last) return false;
+  const pendingContext = context;
   filling ??= api(`recommendations/${last.id}`)
     .then((r) => {
+      if (context !== pendingContext || queue.at(-1) !== last) return false;
       const have = new Set(queue.map((t) => t.id));
       const more = (r?.tracks || [])
         .filter((t) => validTrack(t) && !have.has(t.id))
         .map(snapshot);
       queue.push(...more);
       original.push(...more);
-      if (more.length) emit("queue", queue);
+      if (more.length) {
+        emit("queue", queue);
+        if (loaded && !audio.paused && !audio.ended)
+          scheduleNextLyricsPrefetch(1500);
+      }
       return more.length > 0;
     })
     .catch(() => false)
@@ -441,9 +798,13 @@ async function fillFromRecommendations() {
 }
 
 async function next(auto = false) {
+  if (adBreak) return; // ads cannot be skipped
+  if (context?.type === "shared" && !(await checkShare())) return;
   if (!queue.length) return;
   if (index < queue.length - 1) {
     index++;
+  } else if (context?.type === "revoked") {
+    return;
   } else if (repeat === "all") {
     index = 0;
   } else {
@@ -459,10 +820,14 @@ async function next(auto = false) {
     }
     index++;
   }
-  load(0, true);
+  // A due ad plays here, between the two songs.
+  return loadAfterBreak();
 }
 
-function prev() {
+async function prev() {
+  if (adBreak) return;
+  if (context?.type === "shared" && !(await checkShare())) return;
+  if (context?.type === "revoked" && queue[index - 1]?.entryId) return;
   if (!queue.length) return;
   if ((loaded ? audio.currentTime : resumeAt) > 3 || index === 0) {
     if (index === 0 && repeat === "all" && audio.currentTime <= 3) {
@@ -476,7 +841,11 @@ function prev() {
 }
 
 function seek(seconds) {
-  const t = Math.max(0, Number(seconds) || 0);
+  if (adBreak) return;
+  const cap = durationCap();
+  const raw = Math.max(0, Number(seconds) || 0);
+  const t = cap ? Math.min(raw, cap) : raw;
+  if (cap && t < cap) endedSeq = 0;
   if (!loaded) {
     resumeAt = t;
     changed();
@@ -494,11 +863,19 @@ function setVolume(v) {
 }
 
 function setShuffle(onOff) {
+  if (adBreak) return;
   onOff = Boolean(onOff);
   if (onOff === shuffle) return;
   shuffle = onOff;
   const track = current();
-  if (shuffle) {
+  if (context?.type === "shared" || context?.type === "revoked") {
+    const tracks = original.filter((t) => t.entryId);
+    ({ queue, original } = refreshQueue(queue, index, tracks, false));
+    if (shuffle) {
+      const random = shuffled(queue.slice(index + 1).filter((t) => t.entryId));
+      queue = refreshQueue(queue, index, random, false).queue;
+    }
+  } else if (shuffle) {
     original = queue.slice();
     queue = track
       ? [track, ...shuffled(queue.filter((t) => t !== track))]
@@ -510,23 +887,26 @@ function setShuffle(onOff) {
   }
   emit("queue", queue);
   changed();
+  if (loaded && !audio.paused && !audio.ended) scheduleNextLyricsPrefetch(1500);
 }
 
 function setRepeat(mode) {
   if (!["off", "all", "one"].includes(mode)) return;
   repeat = mode;
   changed();
+  if (loaded && !audio.paused && !audio.ended) scheduleNextLyricsPrefetch(1500);
 }
 
 function playNext(track) {
   if (!validTrack(track)) return;
-  const t = snapshot(track);
+  const t = { ...snapshot(track), playNext: true };
   if (!current()) return play([t]);
   queue.splice(index + 1, 0, t);
   const o = original.indexOf(current());
   original.splice(o + 1, 0, t);
   emit("queue", queue);
   changed();
+  if (loaded && !audio.paused && !audio.ended) scheduleNextLyricsPrefetch(1500);
 }
 
 function enqueue(tracks) {
@@ -537,12 +917,26 @@ function enqueue(tracks) {
   original.push(...list);
   emit("queue", queue);
   changed();
+  if (loaded && !audio.paused && !audio.ended) scheduleNextLyricsPrefetch(1500);
 }
 
 // Plays queue[i] (the Up next list).
-function jump(i) {
+async function jump(i) {
+  const target = queue[i];
+  if (context?.type === "shared") {
+    if (!(await checkShare())) return;
+    i = queue.findIndex(
+      (t) => t === target || (target?.entryId && t.entryId === target.entryId),
+    );
+  }
+  if (context?.type === "revoked" && queue[i]?.entryId) return;
   if (i < 0 || i >= queue.length) return;
   index = i;
+  if (adBreak) {
+    abortBreak();
+    return void load(0, true);
+  }
+  if (loaded) return void loadAfterBreak();
   load(0, true);
 }
 
@@ -587,7 +981,7 @@ function positionState() {
   const now = Date.now();
   if (now - lastPositionState < 1000) return;
   lastPositionState = now;
-  const d = audio.duration;
+  const d = effectiveDuration();
   if (!Number.isFinite(d) || d <= 0) return;
   try {
     navigator.mediaSession.setPositionState({
@@ -602,7 +996,7 @@ if ("mediaSession" in navigator) {
   const handlers = {
     play: resume,
     pause,
-    previoustrack: prev,
+    previoustrack: () => prev(),
     nexttrack: () => next(),
     seekto: (d) => seek(d.seekTime),
     seekbackward: (d) => seek(audio.currentTime - (d.seekOffset || 10)),
@@ -654,7 +1048,9 @@ function restoreSession() {
     saved = JSON.parse(sessionStorage.getItem(SESSION_KEY) || "null");
   } catch {}
   if (!saved || !Array.isArray(saved.queue)) return;
-  const list = saved.queue.filter(validTrack).map(snapshot);
+  const list = saved.queue
+    .filter(validTrack)
+    .map((t) => ({ ...snapshot(t), entryId: t.entryId, playNext: t.playNext }));
   if (!list.length) return;
   queue = list;
   original = list.slice();
@@ -664,7 +1060,14 @@ function restoreSession() {
   shuffle = Boolean(saved.shuffle);
   repeat = ["off", "all", "one"].includes(saved.repeat) ? saved.repeat : "off";
   context = saved.context ?? null;
+  if (context?.type === "shared") {
+    // The saved queue may be truncated or shuffled. Restore the complete
+    // playlist order from the server before the next edit.
+    delete context.revision;
+    watchQueue();
+  }
   setMediaSession(current());
+  scheduleLyricsPrefetch(current(), 300);
 }
 
 if (isSignedIn()) restoreSession();

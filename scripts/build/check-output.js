@@ -39,8 +39,22 @@ const CATALOGUES = ["g.json", "apps.json", "packs.json"];
 // Short titles could turn up in random base64 by chance; long ones cannot.
 const MIN_TITLE = 8;
 
+// The build renames each catalogue at random and records the names in the
+// manifest beside the built static folder.
+let builtNames = {};
+try {
+  builtNames =
+    JSON.parse(
+      readFileSync(path.join(path.dirname(BUILT), "manifest.json"), "utf8"),
+    ).catalogues ?? {};
+} catch {
+  fail("manifest.json", "missing or unreadable beside the built tree");
+}
+
 for (const name of CATALOGUES) {
   const rel = `${CATALOGUE_DIR}/${name}`;
+  const builtRel = `${CATALOGUE_DIR}/${builtNames[name] ?? name}`;
+  if (!builtNames[name]) fail(rel, "was not given a random name by the build");
   const titles = JSON.parse(readFileSync(path.join(SRC, rel), "utf8"))
     .map((entry) => entry.name)
     .filter((title) => typeof title === "string" && title.length >= MIN_TITLE);
@@ -48,19 +62,19 @@ for (const name of CATALOGUES) {
     fail(rel, "source catalogue has no titles to look for");
     continue;
   }
-  const built = readBuilt(rel, "utf8");
+  const built = readBuilt(builtRel, "utf8");
   if (built === null) continue;
   counts.catalogues++;
 
   if (!/^[A-Za-z0-9_-]+$/.test(built.trim())) {
-    fail(rel, "is not base64url (still plain JSON?)");
+    fail(builtRel, "is not base64url (still plain JSON?)");
   }
   const decoded = Buffer.from(built, "base64url").toString("latin1");
   const readable = titles.filter(
     (t) => built.includes(t) || decoded.includes(t),
   );
   if (readable.length) {
-    fail(rel, `${readable.length} titles readable, e.g. "${readable[0]}"`);
+    fail(builtRel, `${readable.length} titles readable, e.g. "${readable[0]}"`);
   }
 }
 

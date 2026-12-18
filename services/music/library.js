@@ -1,7 +1,7 @@
 // The Music page's library on 55GMS accounts (docs/music.md, "Library"):
 // playlists, liked songs, saved albums, followed artists and history, in the
 // tables of services/music/librarySchema.js. Raw SQL. Every function takes
-// the signed-in account's uuid first and touches only that account's rows.
+// the signed-in account's uuid first, except public share reads.
 import crypto from "node:crypto";
 import { QueryTypes } from "sequelize";
 import { sequelize } from "../../models/index.js";
@@ -35,6 +35,7 @@ const str = (value, max = 300) =>
 const coverUrl = (value) =>
   typeof value === "string" &&
   value.startsWith("/api/music/cover/") &&
+  !value.includes("..") &&
   value.length <= 200 &&
   /^[\w/.-]+$/.test(value)
     ? value
@@ -106,7 +107,8 @@ function browseId(value) {
 
 function playlistId(value) {
   const id = String(value ?? "");
-  if (!/^[0-9a-f-]{36}$/i.test(id)) throw fail(404, "not_found");
+  if (!/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(id))
+    throw fail(404, "not_found");
   return id.toLowerCase();
 }
 
@@ -125,10 +127,12 @@ function playlistRow(row) {
     covers,
     sourceId: row.source_id ?? null,
     updatedAt: row.updated_at,
+    shareToken: row.share_token ?? null,
   };
 }
 
 const PLAYLIST_COLUMNS = `p.id, p.name, p.source_id, p.updated_at,
+  (SELECT token FROM music_shares WHERE playlist_id = p.id) AS share_token,
   (SELECT count(*) FROM music_playlist_tracks t WHERE t.playlist_id = p.id) AS count,
   (SELECT json_agg(x.cover ORDER BY x.position) FROM (
      SELECT snapshot->>'cover' AS cover, position FROM music_playlist_tracks t
@@ -136,12 +140,13 @@ const PLAYLIST_COLUMNS = `p.id, p.name, p.source_id, p.updated_at,
      ORDER BY position LIMIT 20) x) AS covers`;
 
 export async function summary(uuid) {
-  const [playlists, [counts]] = await Promise.all([
+  const [playlists, saved, [counts]] = await Promise.all([
     select(
       `SELECT ${PLAYLIST_COLUMNS} FROM music_playlists p
        WHERE p.user_uuid = :uuid ORDER BY p.position, p.created_at DESC`,
       { uuid },
     ),
+    savedPlaylists(uuid),
     select(
       `SELECT
          (SELECT count(*) FROM music_likes WHERE user_uuid = :uuid) AS liked,
@@ -152,6 +157,7 @@ export async function summary(uuid) {
   ]);
   return {
     playlists: playlists.map(playlistRow),
+    saved,
     liked: { count: Number(counts.liked) },
     albums: Number(counts.albums),
     artists: Number(counts.artists),
@@ -215,7 +221,7 @@ async function append(playlist, rows, transaction) {
 
 async function touchPlaylist(id, transaction) {
   await run(
-    `UPDATE music_playlists SET updated_at = now() WHERE id = :id`,
+    `UPDATE music_playlists SET revision = revision + 1, updated_at = now() WHERE id = :id`,
     { id },
     transaction,
   );
@@ -258,7 +264,7 @@ export async function createPlaylist(uuid, name, rows = [], sourceId = null) {
 export async function renamePlaylist(uuid, id, name) {
   const clean = playlistName(name);
   const [, meta] = await run(
-    `UPDATE music_playlists SET name = :name, updated_at = now()
+    `UPDATE music_playlists SET name = :name, revision = revision + 1, updated_at = now()
      WHERE id = :id AND user_uuid = :uuid`,
     { id: playlistId(id), uuid, name: clean },
   );
@@ -403,6 +409,7 @@ export async function like(uuid, track) {
   // A liked song stays on this server's disk for good (docs/music.md).
   store.markPermanent("audio", t.id).catch(() => {});
   store.markPermanent("meta", `v2:track:${t.id}`).catch(() => {});
+  store.markPermanent("meta", `v3:lyrics:${t.id}`).catch(() => {});
   return { liked: true };
 }
 
@@ -572,6 +579,15 @@ function legacyArtist(t) {
   );
 }
 
+// The old player kept each playlist song as { id, addedAt, track }, with the
+// song itself under track. Older entries may be the bare song.
+function legacyEntry(t) {
+  if (t && typeof t === "object" && t.track && typeof t.track === "object") {
+    return { ...t.track, id: t.track.id ?? t.id };
+  }
+  return t;
+}
+
 function legacyAlbum(t) {
   return typeof t?.album === "string" ? t.album : (t?.album?.title ?? "");
 }
@@ -600,12 +616,49 @@ export async function matchLegacy(t) {
     () => null,
   );
   const duration = Number(t.duration) || 0;
-  const hit = (found?.tracks ?? []).find(
-    (s) =>
-      loose(s.title) === loose(title) &&
-      (!duration || !s.duration || Math.abs(s.duration - duration) <= 8),
-  );
-  return hit ? cleanTrack(hit) : null;
+  const near = (s) =>
+    !duration || !s.duration || Math.abs(s.duration - duration) <= 8;
+  // A result that came without its length is checked again once filled in.
+  for (const s of found?.tracks ?? []) {
+    if (loose(s.title) !== loose(title) || !near(s)) continue;
+    const full = await completeTrack(s);
+    if (near(full)) return cleanTrack(full);
+  }
+  return null;
+}
+
+// A track with no album or length, filled in from YouTube Music: the same
+// song in a songs search for its title and artist, else its own page
+// (ytmusic.youtubeTrack). YouTube's album, not the catalogue's, so the name
+// goes with the album id. Only the missing fields change; with the album
+// come its id and cover. A song that has no album, or a lookup that fails,
+// is given back as it was.
+export async function completeTrack(t) {
+  if (!t || (str(t.album) && Number(t.duration) > 0)) return t;
+  if (!VIDEO_ID.test(String(t.id ?? ""))) return t;
+  const ytmusic = await import("./ytmusic.js");
+  const query = `${str(t.title)} ${str(t.artist)}`.trim();
+  const songs = query
+    ? await ytmusic
+        .search(query, "songs")
+        .then((r) => r.tracks)
+        .catch(() => [])
+    : [];
+  const full =
+    songs.find((s) => s.id === t.id && (s.album || s.duration)) ??
+    (await ytmusic.youtubeTrack(t.id).catch(() => null));
+  if (!full) return t;
+  const out = { ...t };
+  if (!str(out.album) && str(full.album)) {
+    out.album = full.album;
+    out.albumId = full.albumId ?? out.albumId ?? null;
+    if (full.cover) out.cover = full.cover;
+    if (full.art) out.art = full.art;
+  }
+  if (!(Number(out.duration) > 0) && Number(full.duration) > 0) {
+    out.duration = full.duration;
+  }
+  return out;
 }
 
 async function mapLimited(list, n, fn) {
@@ -638,16 +691,26 @@ export async function importPlaylist(
   const source = String(sourceId ?? "").slice(0, 255);
   if (!source) throw fail(400, "bad_source");
   const list = Array.isArray(tracks)
-    ? tracks.slice(0, LIMITS.tracksPerPlaylist)
+    ? tracks.slice(0, LIMITS.tracksPerPlaylist).map(legacyEntry)
     : [];
   const [existing] = await select(
     `SELECT p.id,
        (SELECT count(*) FROM music_playlist_tracks t WHERE t.playlist_id = p.id AND NOT t.missing) AS matched,
-       (SELECT count(*) FROM music_playlist_tracks t WHERE t.playlist_id = p.id AND t.missing) AS missing
+       (SELECT count(*) FROM music_playlist_tracks t WHERE t.playlist_id = p.id AND t.missing) AS missing,
+       (SELECT count(*) FROM music_playlist_tracks t WHERE t.playlist_id = p.id
+          AND COALESCE(t.snapshot->>'title', '') <> '') AS titled
      FROM music_playlists p WHERE p.user_uuid = :uuid AND p.source_id = :source`,
     { uuid, source },
   );
-  if (existing) {
+  // An earlier import that read the old player's entries wrongly saved every
+  // song without a title. Such a playlist is filled again from this import;
+  // any other imported playlist is left as the account has it now.
+  const broken =
+    existing &&
+    Number(existing.titled) === 0 &&
+    Number(existing.matched) + Number(existing.missing) > 0 &&
+    list.some((t) => str(t?.title));
+  if (existing && !broken) {
     return {
       id: existing.id,
       matched: Number(existing.matched),
@@ -680,6 +743,27 @@ export async function importPlaylist(
       ),
     };
   });
+  if (broken) {
+    await sequelize.transaction(async (transaction) => {
+      await ownPlaylist(uuid, existing.id, transaction, true);
+      await run(
+        `DELETE FROM music_playlist_tracks WHERE playlist_id = :id`,
+        { id: existing.id },
+        transaction,
+      );
+      for (let i = 0; i < rows.length; i += 500) {
+        await append(existing.id, rows.slice(i, i + 500), transaction);
+      }
+      await touchPlaylist(existing.id, transaction);
+    });
+    const matched = rows.filter((r) => !r.missing).length;
+    return {
+      id: existing.id,
+      matched,
+      missing: rows.length - matched,
+      repaired: true,
+    };
+  }
   let name_ = String(name ?? "").trim() || "Imported playlist";
   if (name_.length > 100) name_ = name_.slice(0, 100);
   try {
@@ -729,6 +813,205 @@ export async function importRecent(uuid, { albums, artists }) {
   return { albums: savedAlbums, artists: followed };
 }
 
+// --- import from other services ------------------------------------------------------
+
+function artistNames(value) {
+  return (Array.isArray(value) ? value : [value])
+    .flatMap((n) =>
+      String(n ?? "").split(/,|&| x | and | with |\bfeat\.?\b|\bft\.?\b/i),
+    )
+    .map((n) => n.trim().toLowerCase())
+    .filter(Boolean);
+}
+
+// How well a YouTube Music song stands for a song from another service: 0 when
+// it does not. The title must be the same (or one contain the other, with a
+// shared artist), and the length close.
+function score(candidate, wanted, loose) {
+  const a = loose(candidate.title);
+  const b = loose(wanted.title);
+  if (!a || !b) return 0;
+  const sameTitle = a === b;
+  const nearTitle =
+    !sameTitle &&
+    Math.min(a.length, b.length) >= 3 &&
+    (` ${a} `.includes(` ${b} `) || ` ${b} `.includes(` ${a} `));
+  const theirs = new Set(
+    artistNames(
+      candidate.artists?.length
+        ? candidate.artists.map((x) => x.name)
+        : candidate.artist,
+    ).map(loose),
+  );
+  const sharedArtist = artistNames(
+    wanted.artists?.length ? wanted.artists : wanted.artist,
+  )
+    .map(loose)
+    .some((n) => n && theirs.has(n));
+  const diff =
+    wanted.duration && candidate.duration
+      ? Math.abs(candidate.duration - wanted.duration)
+      : null;
+  const closeLength = diff === null || diff <= 8;
+  if (sameTitle && sharedArtist && (diff === null || diff <= 20)) {
+    return 10 + (closeLength ? 3 : 0) - (diff ?? 0) / 10;
+  }
+  if (sameTitle && closeLength && diff !== null) return 6 - diff / 10;
+  // SoundCloud uploads with no artist of their own: the same title is enough
+  // when the length is within 15 s.
+  if (wanted.loose && sameTitle && diff !== null && diff <= 15)
+    return 4 - diff / 10;
+  if (nearTitle && sharedArtist && closeLength) return 5 - (diff ?? 4) / 10;
+  return 0;
+}
+
+function best(list, wanted, loose) {
+  let top = null;
+  let topScore = 0;
+  for (const c of list ?? []) {
+    if (!VIDEO_ID.test(String(c?.id ?? ""))) continue;
+    const s = score(c, wanted, loose);
+    if (s > topScore) {
+      top = c;
+      topScore = s;
+    }
+  }
+  return top;
+}
+
+// One song from another service, found on YouTube Music: the songs search
+// first (the real releases), then the full search, which also knows videos.
+export async function matchSong(wanted) {
+  if (wanted?.track) {
+    try {
+      return cleanTrack(wanted.track);
+    } catch {}
+  }
+  if (!str(wanted?.title)) return null;
+  const ytmusic = await import("./ytmusic.js");
+  const { loose } = await import("./catalog.js");
+  const { searchAll } = await import("./search.js");
+  const tries = [wanted];
+  if (wanted.alt && typeof wanted.alt === "object")
+    tries.push({ ...wanted.alt, loose: wanted.loose });
+  for (const want of tries) {
+    const title = str(want.title);
+    if (!title) continue;
+    const firstArtist =
+      artistNames(want.artists?.length ? want.artists : want.artist)[0] ?? "";
+    const query = `${title} ${firstArtist}`.trim().slice(0, 200);
+    const songs = await ytmusic
+      .search(query.toLowerCase(), "songs")
+      .then((r) => r.tracks)
+      .catch(() => []);
+    let hit = best(songs, want, loose);
+    if (!hit) {
+      const all = await searchAll(query).catch(() => null);
+      hit = best(all?.tracks, want, loose);
+    }
+    if (hit) return cleanTrack(hit);
+  }
+  return null;
+}
+
+function importedRow(wanted, track) {
+  if (track) return { track };
+  const title = str(wanted?.title);
+  const artist = Array.isArray(wanted?.artists)
+    ? wanted.artists.map((a) => str(a, 200)).join(", ")
+    : str(wanted?.artist);
+  const key = crypto
+    .createHash("sha1")
+    .update(`${title}|${artist}`)
+    .digest("hex")
+    .slice(0, 16);
+  return {
+    missing: true,
+    track: cleanTrack(
+      {
+        id: `legacy:imp-${key}`,
+        title,
+        artist,
+        album: wanted?.album,
+        duration: wanted?.duration,
+      },
+      { legacy: true },
+    ),
+  };
+}
+
+// Up to 25 songs at a time, so the page can show progress: each comes back as
+// a row, found ({track}) or not ({missing: true, track}).
+export async function matchImport(songs) {
+  const list = Array.isArray(songs) ? songs.slice(0, 25) : [];
+  const found = await mapLimited(list, 5, matchSong);
+  return { rows: list.map((s, i) => importedRow(s, found[i])) };
+}
+
+// The playlist an account already imported from this source, if any.
+export async function importedFrom(uuid, sourceId) {
+  const source = String(sourceId ?? "").slice(0, 255);
+  if (!source) return null;
+  const [row] = await select(
+    `SELECT id, name FROM music_playlists WHERE user_uuid = :uuid AND source_id = :source`,
+    { uuid, source },
+  );
+  return row ? { id: row.id, name: row.name } : null;
+}
+
+// The matched rows saved as a new playlist. A source already imported returns
+// that playlist instead; `replace` fills it again with these rows.
+export async function saveImport(uuid, { sourceId, name, rows, replace }) {
+  const source = String(sourceId ?? "").slice(0, 255);
+  if (!/^[a-z]+:[a-z]+:[\w./:-]{1,200}$/.test(source))
+    throw fail(400, "bad_source");
+  if (!Array.isArray(rows) || !rows.length) throw fail(400, "no_tracks");
+  if (rows.length > LIMITS.tracksPerPlaylist)
+    throw fail(413, "too_many_tracks");
+  const clean = rows.map((r) =>
+    r?.missing
+      ? { missing: true, track: cleanTrack(r.track, { legacy: true }) }
+      : { track: cleanTrack(r?.track) },
+  );
+  const matched = clean.filter((r) => !r.missing).length;
+  const existing = await importedFrom(uuid, source);
+  if (existing && !replace) return { ...existing, existed: true };
+  if (existing) {
+    await sequelize.transaction(async (transaction) => {
+      await ownPlaylist(uuid, existing.id, transaction, true);
+      await run(
+        `DELETE FROM music_playlist_tracks WHERE playlist_id = :id`,
+        { id: existing.id },
+        transaction,
+      );
+      for (let i = 0; i < clean.length; i += 500)
+        await append(existing.id, clean.slice(i, i + 500), transaction);
+      await touchPlaylist(existing.id, transaction);
+    });
+    return {
+      id: existing.id,
+      matched,
+      missing: clean.length - matched,
+      replaced: true,
+    };
+  }
+  let title =
+    String(name ?? "")
+      .replace(/\s+/g, " ")
+      .trim() || "Imported playlist";
+  if (title.length > 100) title = title.slice(0, 100);
+  try {
+    const { id } = await createPlaylist(uuid, title, clean, source);
+    return { id, matched, missing: clean.length - matched };
+  } catch (error) {
+    if (/unique/i.test(String(error?.message))) {
+      const again = await importedFrom(uuid, source);
+      if (again) return { ...again, existed: true };
+    }
+    throw error;
+  }
+}
+
 // --- mixes ---------------------------------------------------------------------------
 
 // Up to 5 mixes from the artists played most in the last 200 plays, each
@@ -773,4 +1056,151 @@ export async function mixes(uuid) {
         };
       }),
   };
+}
+
+// --- unlisted playlists -----------------------------------------------------------
+
+function shareToken(token) {
+  if (!/^[\w-]{32}$/.test(token)) throw fail(404, "unavailable");
+  return token;
+}
+
+export async function enableShare(uuid, id) {
+  return sequelize.transaction(async (transaction) => {
+    const playlist = await ownPlaylist(uuid, id, transaction, true);
+    // Serialize with revocation and deletion on the owner row. A concurrent
+    // first share may already have committed while we waited for that lock.
+    const [row] = await select(
+      `INSERT INTO music_shares (playlist_id,token) VALUES (:id,:token)
+       ON CONFLICT (playlist_id) DO UPDATE SET playlist_id=EXCLUDED.playlist_id
+       RETURNING token`,
+      { id: playlist.id, token: crypto.randomBytes(24).toString("base64url") },
+      transaction,
+    );
+    return row;
+  });
+}
+
+export async function stopSharing(uuid, id) {
+  return sequelize.transaction(async (transaction) => {
+    await ownPlaylist(uuid, id, transaction, true);
+    await run(
+      "DELETE FROM music_shares WHERE playlist_id=:id",
+      { id },
+      transaction,
+    );
+    return { ok: true };
+  });
+}
+
+export async function saveShare(uuid, token, saved) {
+  const params = { uuid, token: shareToken(token) };
+  return sequelize.transaction(async (transaction) => {
+    // Pin the share until the save commits. A concurrent DELETE either wins
+    // first (unavailable), or cascades to the newly committed save.
+    const [row] = await select(
+      `SELECT p.user_uuid=:uuid AS owner FROM music_shares s
+       JOIN music_playlists p ON p.id=s.playlist_id
+       WHERE s.token=:token FOR KEY SHARE OF s`,
+      params,
+      transaction,
+    );
+    if (!row) throw fail(404, "unavailable");
+    if (row.owner) throw fail(409, "own_playlist");
+    await run(
+      saved
+        ? "INSERT INTO music_share_saves (token,user_uuid) VALUES (:token,:uuid) ON CONFLICT DO NOTHING"
+        : "DELETE FROM music_share_saves WHERE token=:token AND user_uuid=:uuid",
+      params,
+      transaction,
+    );
+    return { saved };
+  });
+}
+
+export async function savedPlaylists(uuid) {
+  const rows = await select(
+    `SELECT ${PLAYLIST_COLUMNS}, u.username, p.revision FROM music_share_saves v
+     JOIN music_shares s ON s.token=v.token
+     JOIN music_playlists p ON p.id=s.playlist_id
+     JOIN users u ON u.uuid=p.user_uuid
+     WHERE v.user_uuid=:uuid ORDER BY v.saved_at DESC`,
+    { uuid },
+  );
+  return rows.map((row) => {
+    const { name, count, covers, shareToken } = playlistRow(row);
+    return {
+      name,
+      count,
+      covers,
+      token: shareToken,
+      handle: row.username,
+      revision: row.revision,
+    };
+  });
+}
+
+// One snapshot for access, revision and rows. Never expose owner UUIDs,
+// source ids, import metadata or other listeners' saves.
+export async function readShare(
+  token,
+  uuid = null,
+  { preview, revision } = {},
+) {
+  const params = { token: shareToken(token), uuid };
+  return sequelize.transaction(
+    { isolationLevel: "REPEATABLE READ" },
+    async (transaction) => {
+      const [row] = await select(
+        `SELECT p.id,p.name,p.revision,u.username,
+       COALESCE(p.user_uuid=:uuid,false) AS owner,
+       EXISTS (SELECT 1 FROM music_share_saves v WHERE v.token=s.token AND v.user_uuid=:uuid) AS saved
+       FROM music_shares s JOIN music_playlists p ON p.id=s.playlist_id
+       JOIN users u ON u.uuid=p.user_uuid WHERE s.token=:token`,
+        params,
+        transaction,
+      );
+      if (!row) throw fail(404, "unavailable");
+      const status = {
+        revision: row.revision,
+        handle: row.username,
+        owner: row.owner,
+        saved: row.saved,
+      };
+      if (revision === row.revision) return status;
+      const [stats] = await select(
+        `SELECT count(*) AS count, sum((snapshot->>'duration')::int) AS duration,
+       array_agg(snapshot->>'cover' ORDER BY position) AS covers
+       FROM music_playlist_tracks WHERE playlist_id=:id`,
+        { id: row.id },
+        transaction,
+      );
+      const tracks = await select(
+        `SELECT entry_id, snapshot, missing FROM music_playlist_tracks
+       WHERE playlist_id=:id ${preview === "1" ? "AND NOT missing" : ""}
+       ORDER BY position ${preview === "1" ? "LIMIT 3" : ""}`,
+        { id: row.id },
+        transaction,
+      );
+      return {
+        ...status,
+        name: row.name,
+        count: Number(stats.count),
+        duration: Number(stats.duration),
+        covers: playlistRow(stats).covers.map(coverUrl).filter(Boolean),
+        tracks: tracks.map(({ entry_id, snapshot, missing }) => {
+          const track = cleanTrack(snapshot, { legacy: missing });
+          const { title, artist, album, duration, cover } = track;
+          return {
+            entryId: entry_id,
+            missing,
+            track:
+              preview === "1" || !uuid
+                ? { title, artist, album, duration, cover }
+                : track,
+          };
+        }),
+      };
+    },
+  );
 }

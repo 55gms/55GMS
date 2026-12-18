@@ -21,6 +21,11 @@ const UserStatus = sequelize.define(
       type: DataTypes.DATE,
       defaultValue: DataTypes.NOW,
     },
+    // What the account is doing: [{ type, name }], see services/presence.js.
+    activity: {
+      type: DataTypes.JSONB,
+      allowNull: true,
+    },
     socketId: {
       type: DataTypes.STRING,
       allowNull: true,

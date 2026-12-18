@@ -1,0 +1,207 @@
+# Setup
+
+How to install 55GMS, run it, and turn on its optional features. To put a copy online, see [Self-hosting](self-hosting.md).
+
+- [Requirements](#requirements)
+- [Install and run](#install-and-run)
+- [Run modes](#run-modes)
+- [Accounts and chat](#accounts-and-chat)
+- [Optional features](#optional-features)
+- [Settings](#settings)
+- [Upgrading a database](#upgrading-a-database)
+- [Troubleshooting](#troubleshooting)
+
+## Requirements
+
+| Software   | Needed for                                     | Notes                             |
+| ---------- | ---------------------------------------------- | --------------------------------- |
+| Git        | Downloading the code                           |                                   |
+| Node.js    | Everything                                     | Version 24 (22.12 is the minimum) |
+| PostgreSQL | Accounts, chat, cloud saves, music and premium | Optional                          |
+| Redis      | Chat across more than one server process       | Optional                          |
+| yt-dlp     | Playing music                                  | Optional, installed by a script   |
+
+## Install and run
+
+```bash
+git clone --depth 1 https://github.com/55gms/55GMS.git
+cd 55GMS
+npm install
+npm start
+```
+
+Open <http://localhost:8080>. Games, apps and the proxy need nothing else. Accounts, chat and the other optional features are off, and their pages send visitors to the home page.
+
+## Run modes
+
+| Command         | What it does                                                             |
+| --------------- | ------------------------------------------------------------------------ |
+| `npm start`     | Runs the server. Serves the built site if there is one, else `static/`   |
+| `npm run dev`   | Runs the server on the source files in `static/`. Use this while editing |
+| `npm run build` | Builds a minified, obfuscated copy of `static/` into `dist/`             |
+| `npm run serve` | Builds, then runs the server                                             |
+
+After a build, `npm start` keeps serving the built copy, so edits in `static/` do not show until you build again. Use `npm run dev` to see them at once. Restart the server after changing server code.
+
+`npm run dev` needs a Unix shell. In Windows PowerShell, run:
+
+```powershell
+$env:STATIC_ROOT="static"; node .
+```
+
+## Accounts and chat
+
+Accounts are stored in PostgreSQL, and most other optional features depend on them.
+
+**1. Create a database.** Use your own password in place of `choose-a-password`:
+
+```bash
+sudo -u postgres psql \
+  -c "CREATE USER gms WITH PASSWORD 'choose-a-password';" \
+  -c "CREATE DATABASE gms OWNER gms;"
+```
+
+**2. Create the settings file:**
+
+```bash
+cp EXAMPLE.env .env
+```
+
+**3. Generate a secret.** It signs login sessions, so keep it private:
+
+```bash
+openssl rand -hex 32
+```
+
+**4. Set these values in `.env`:**
+
+```env
+POSTGRES_URL=postgresql://gms:choose-a-password@localhost:5432/gms
+ACCOUNT_BACKEND=postgres
+ADMIN_TOKEN_SECRET=the-secret-from-step-3
+```
+
+**5. Create the tables, then start the server:**
+
+```bash
+node setup-db.js
+npm start
+```
+
+The startup log should now include:
+
+```
+👤 Accounts: on
+💬 Chat: on
+🎵 Music library: on
+💾 Cloud saves: per game
+```
+
+If you serve a built copy, run `npm run build` again after changing which features are on. The build leaves out links to features that are off.
+
+### The admin page
+
+`/admin` opens only for one account, set as `ADMIN_USERNAME` in [`routes/admin.js`](../routes/admin.js). Change it to your own handle and sign up with that handle before you let other people in: whoever holds it on your copy is the admin.
+
+## Optional features
+
+Each feature turns on when everything it needs is set. There are no separate on/off switches.
+
+| Feature                        | Needs                                                                      | Guide                         |
+| ------------------------------ | -------------------------------------------------------------------------- | ----------------------------- |
+| Accounts and chat              | `POSTGRES_URL`, `ACCOUNT_BACKEND=postgres`                                 | [Chat](chat-setup.md)         |
+| Per-game cloud saves           | Accounts, `ADMIN_TOKEN_SECRET`                                             | [Cloud saves](cloud-saves.md) |
+| Music                          | Accounts, `ADMIN_TOKEN_SECRET`, yt-dlp                                     | [Music](music.md)             |
+| Premium                        | Accounts, `ADMIN_TOKEN_SECRET`, `STRIPE`, `STRIPE_WEBHOOK_SECRET`          | [Premium billing](billing.md) |
+| 1v1.lol and digdig.io accounts | Accounts, `ADMIN_TOKEN_SECRET`, `MP_SHARED_SECRET`, the multiplayer server | [Multiplayer](multiplayer.md) |
+| Ads                            | `ADS_SERVER_URL`, `ADS_API_KEY`                                            |                               |
+
+To play music, also install yt-dlp:
+
+```bash
+node scripts/setup-yt-dlp.js
+```
+
+On platforms the script does not support, such as Windows, install yt-dlp yourself and set `YTDLP_PATH`.
+
+## Settings
+
+Settings are environment variables, read from `.env`. All of them are optional. [`EXAMPLE.env`](../EXAMPLE.env) lists the common ones in the same groups.
+
+### Server
+
+| Variable      | Default   | Purpose                                                                                      |
+| ------------- | --------- | -------------------------------------------------------------------------------------------- |
+| `PORT`        | `8080`    | Port the server listens on                                                                   |
+| `STATIC_ROOT` | automatic | Folder to serve the site from, instead of the built copy or `static/`                        |
+| `REDIS_URL`   | unset     | Redis address. Needed for chat when more than one server process runs                        |
+| `WISP_SERVER` | built in  | Set to `external` if another [Wisp server](proxy-stack.md#wisp-server) handles proxy traffic |
+
+### Database and accounts
+
+| Variable                    | Default  | Purpose                                                                       |
+| --------------------------- | -------- | ----------------------------------------------------------------------------- |
+| `POSTGRES_URL`              | unset    | PostgreSQL connection address                                                 |
+| `ACCOUNT_BACKEND`           | `worker` | Where accounts live. Use `postgres` for your own copy                         |
+| `ADMIN_TOKEN_SECRET`        | unset    | Signs login sessions. Use a long random string                                |
+| `workerAUTH`                | unset    | Token for the hosted 55GMS account service. Only used by the `worker` backend |
+| `ACCOUNT_WRITES_FROZEN`     | `false`  | Rejects signups and save uploads, for use during a migration                  |
+| `HANDLE_MIGRATION_DEADLINE` | unset    | When accounts must have chosen a [handle](handles-rollout.md)                 |
+
+### Cloud save storage
+
+Saves are kept in PostgreSQL. To move large ones to a private BunnyCDN storage zone, set the zone and key.
+
+| Variable                | Default                | Purpose                                             |
+| ----------------------- | ---------------------- | --------------------------------------------------- |
+| `BUNNY_SAVES_ZONE`      | unset                  | Storage zone name                                   |
+| `BUNNY_SAVES_KEY`       | unset                  | Storage zone key                                    |
+| `BUNNY_SAVES_HOST`      | `storage.bunnycdn.com` | Storage host                                        |
+| `SAVE_INLINE_MAX_BYTES` | `524288`               | Compressed size above which a save goes to the zone |
+
+### Music
+
+| Variable        | Default                        | Purpose                                                                                                |
+| --------------- | ------------------------------ | ------------------------------------------------------------------------------------------------------ |
+| `YTDLP_PATH`    | `bin/yt-dlp`, then your `PATH` | Where yt-dlp is                                                                                        |
+| `YTDLP_COOKIES` | unset                          | YouTube cookie file, used after a [bot check](music.md#bot-checks). Keep it outside the project folder |
+
+The music cache can use up to 200 GB of disk by default. To change its size or location, see [Keeping played music](music.md#keeping-played-music).
+
+### Integrations
+
+| Variable                                             | Purpose                                                               |
+| ---------------------------------------------------- | --------------------------------------------------------------------- |
+| `STRIPE`, `STRIPE_WEBHOOK_SECRET`                    | [Premium billing](billing.md)                                         |
+| `MP_SHARED_SECRET`                                   | Shared with the [multiplayer server](multiplayer.md)                  |
+| `ADS_SERVER_URL`, `ADS_API_KEY`                      | Turn on 55GMS Ads                                                     |
+| `ADS_EDGE_SECRET`                                    | Signs ad serve IDs. Use the same value on every instance              |
+| `ADS_SPOOL_DIR`                                      | Where unsent ad stats are kept (default `.ads-spool`)                 |
+| `ADS_SIGNIN_PRIVATE_KEY`, `ADS_ADVERTISER_CALLBACKS` | Let advertisers sign in with a 55GMS account                          |
+| `GAME_BOT_URL`, `GAME_BOT_TOKEN`                     | Connect `/admin` to the [game bot](https://github.com/55gms/game-bot) |
+
+## Upgrading a database
+
+`node setup-db.js` creates missing tables but does not add columns to tables you already have. If your database is from an older version, back it up, then run the scripts below. Each is safe to run again.
+
+| Script                               | Adds                 |
+| ------------------------------------ | -------------------- |
+| `node scripts/add-handle-columns.js` | Account handles      |
+| `node scripts/add-avatar-column.js`  | Account avatars      |
+| `node scripts/add-billing.js`        | Premium billing      |
+| `node scripts/add-game-saves.js`     | Per-game cloud saves |
+| `node scripts/add-1v1.js`            | 1v1.lol accounts     |
+
+## Troubleshooting
+
+**The server stops with "Unable to connect to the database".** `POSTGRES_URL` is set but PostgreSQL cannot be reached. Check that it is running and that the address, user and password are right. To run without a database, remove `POSTGRES_URL`.
+
+**A page sends me back to the home page.** Its feature is off. Check the startup log, then compare your `.env` with [Optional features](#optional-features).
+
+**Errors about a missing table or column.** Run `node setup-db.js`, then see [Upgrading a database](#upgrading-a-database).
+
+**My changes in `static/` do not show.** The server is using an earlier build. Run `npm run dev`, or build again.
+
+**The proxy works on localhost but not on my server.** Browsers only allow service workers, which the proxy needs, over HTTPS. Set up [a domain and HTTPS](self-hosting.md#4-add-a-domain-and-https), and make sure your reverse proxy passes WebSockets through.
+
+**Port 8080 is in use.** Set another `PORT` in `.env`.

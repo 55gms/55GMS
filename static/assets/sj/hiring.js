@@ -1,6 +1,7 @@
 function hire(url) {
   url = url.trim();
-  if (!isUrl(url)) url = "https://www.duckduckgo.com/?q=" + url;
+  if (!isUrl(url))
+    url = "https://www.bing.com/search?q=" + encodeURIComponent(url);
   else if (!(url.startsWith("https://") || url.startsWith("http://")))
     url = "https://" + url;
   else if (

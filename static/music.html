@@ -31,7 +31,7 @@
     <meta content="width=device-width, initial-scale=1.0" name="viewport" />
     <link href="/assets/css/style.css?v=7" rel="stylesheet" />
     <link rel="stylesheet" href="/assets/css/nav.css?v=7" />
-    <link rel="stylesheet" href="/assets/css/music-player.css?v=1" />
+    <link rel="stylesheet" href="/assets/css/music-player.css?v=3" />
     <script src="/assets/sj/hiring.js?v=2"></script>
     <script src="/assets/js/script.js?v=28"></script>
 
@@ -57,7 +57,7 @@
       </div>
     </nav>
     <main id="music" class="gms-music">
-      <link rel="stylesheet" href="/assets/css/music.css?v=1" />
+      <link rel="stylesheet" href="/assets/css/music.css?v=2" />
       <div class="mu-app">
         <aside class="mu-side" aria-label="Library"></aside>
         <section class="mu-main">
@@ -101,11 +101,27 @@
           </header>
           <div class="mu-view" role="region" aria-live="polite"></div>
         </section>
+        <aside id="mu-queue" class="mu-queue" aria-label="Play queue" hidden>
+          <div class="mu-queue-head">
+            <h2>Now playing</h2>
+            <button
+              type="button"
+              class="icon-btn"
+              data-act="close-queue"
+              aria-label="Close queue"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 6 12 12M18 6 6 18" />
+              </svg>
+            </button>
+          </div>
+          <div class="mu-queue-body"></div>
+        </aside>
         <div class="mu-bar"></div>
       </div>
       <div class="mu-toast" role="status" aria-live="polite" hidden></div>
     </main>
-    <script type="module" src="/assets/js/music-app.js?v=1"></script>
+    <script type="module" src="/assets/js/music-app.js?v=2"></script>
     <script>
       // A later visit in the same tab: the module ran already, so start again.
       if (window.GMSMusicApp) window.GMSMusicApp.start();

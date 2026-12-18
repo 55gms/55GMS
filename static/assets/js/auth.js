@@ -259,7 +259,9 @@
   const captcha = document.getElementById("captcha");
   const captchaLabel = document.getElementById("captcha-label");
   const captchaNote = document.getElementById("captcha-note");
-  const CAPTCHA_WORKER = "/assets/js/captcha-worker.js?v=1";
+  const CAPTCHA_WORKER =
+    window.GMSSwap?.assetUrl?.("/assets/js/captcha-worker.js?v=1") ||
+    "/assets/js/captcha-worker.js?v=1";
   // Long enough for the spinner to be seen before the tick replaces it
   const CAPTCHA_MIN_MS = 650;
   const CHECK_DELAY_MS = 300;

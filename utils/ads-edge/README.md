@@ -22,7 +22,8 @@ app.use('/_ads', ads);
 | `GET /site` | `{ google: true or false }`: whether Google fills the banner slots on the request's `Host`. For page scripts that must keep other ad code off those sites |
 | `POST /i` | Body `{ serveId }` or `{ serveIds: [...] }`. Counts once per serve, within 10 minutes |
 | `GET /c/:serveId` | Counts the click once and redirects to the campaign's click URL |
-| `GET /m/:file` | An uploaded creative image named by the current manifest, cached from the ad server. Ads point here instead of at the ad server |
+| `GET /m/:file` | An uploaded creative image named by the current manifest, or an audio ad (`.m4a`) and its companion image handed out by an audio session in the last hour, cached from the ad server. Ads point here instead of at the ad server. Audio session URLs carry a one-hour signature so any worker using the same API key can serve the file. Audio answers one byte range (`206`), which Safari needs |
+| `POST /v/session` with `format: 'audio'` | An audio ad for a music player: forwarded like video, with the viewer's verified Premium status. The reply's `ad.src` and companion image point at `/m/` on this origin; an ad whose file is not an uploaded creative is dropped |
 
 ## Options
 

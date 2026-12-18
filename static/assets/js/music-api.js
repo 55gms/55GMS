@@ -121,3 +121,50 @@ export function onLiked(fn) {
       ? remove(window, likedEvent, handler)
       : window.removeEventListener(likedEvent, handler);
 }
+
+// Lyrics cache, shared between the player (which preloads the active and
+// upcoming song) and the lyrics view. Failed lookups are evicted so opening
+// Lyrics retries them.
+const LYRICS_CACHE_MAX = 100;
+const lyricsCache = new Map(); // id → { promise, value, ready }
+
+function pruneLyricsCache() {
+  while (lyricsCache.size > LYRICS_CACHE_MAX) {
+    lyricsCache.delete(lyricsCache.keys().next().value);
+  }
+}
+
+export function lyricsFor(id) {
+  if (!id) return Promise.resolve(null);
+  let entry = lyricsCache.get(id);
+  if (entry) {
+    lyricsCache.delete(id);
+    lyricsCache.set(id, entry);
+    return entry.promise;
+  }
+  entry = { promise: null, value: null, ready: false };
+  entry.promise = api(`lyrics/${id}`).then(
+    (data) => {
+      entry.value = data;
+      entry.ready = true;
+      return data;
+    },
+    (e) => {
+      if (lyricsCache.get(id) === entry) lyricsCache.delete(id);
+      throw e;
+    },
+  );
+  lyricsCache.set(id, entry);
+  pruneLyricsCache();
+  return entry.promise;
+}
+
+export function cachedLyrics(id) {
+  const entry = lyricsCache.get(id);
+  return entry?.ready ? entry.value : null;
+}
+
+export function prefetchLyrics(id) {
+  if (!id || !signedIn()) return;
+  lyricsFor(id).catch(() => {});
+}

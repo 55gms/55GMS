@@ -6,6 +6,7 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import zlib from 'node:zlib';
+import { parseRange } from './lib/range.js';
 import { selectAd, normalizeHost, parseSizes, hostMatchesAny, isHostname } from './lib/selection.js';
 
 export { selectAd, eligibleCampaigns, pickWeighted, hostMatches, domainAllowed, mulberry32 } from './lib/selection.js';
@@ -13,7 +14,8 @@ export { selectAd, eligibleCampaigns, pickWeighted, hostMatches, domainAllowed, 
 const HOUR = 60 * 60 * 1000;
 const IMPRESSION_WINDOW_MS = 10 * 60 * 1000;
 const CLICK_WINDOW_MS = 60 * 60 * 1000;
-const MEDIA_RE = /^[a-f0-9]{64}\.(png|jpe?g|webp|gif|avif)$/;
+const MEDIA_RE = /^[a-f0-9]{64}\.(png|jpe?g|webp|gif|avif|m4a)$/;
+const SESSION_MEDIA_MS = 60 * 60 * 1000;
 const MEDIA_MAX_BYTES = 8 * 1024 * 1024;
 const MEDIA_MAX_FILES = 200;
 const BOT_RE = /bot|crawl|spider|slurp|headless|lighthouse|preview|monitor|pingdom|curl|wget|python-requests|facebookexternalhit|scrapy|httpclient|go-http/i;
@@ -127,6 +129,8 @@ export function createAdsRouter(options = {}) {
   let allowed = null; // hostname patterns this API key is limited to; null means any host
   let google = null; // { client, slot, domains }: hosts where Google fills the banner slots
   let mediaNames = new Set(); // uploaded creative files named by the current manifest
+  // Files an audio session handed out (the ad and its companion): name -> expiry.
+  const sessionMedia = new Map();
   const mediaCache = new Map(); // "name|variant" -> Promise<{ body, type, etag } | null>
   const seenDomains = new Set(); // hosts served since the last sealed batch, bounded by maxDomains
   const counters = new Map(); // "hour|campaign|creative|domain" -> { impressions, clicks }
@@ -322,25 +326,55 @@ export function createAdsRouter(options = {}) {
   }
 
   // Uploaded creatives live on the ad server under /media/creatives/<sha256>.<ext>.
+  // The ad server builds URLs from its PUBLIC_BASE_URL, which may differ from
+  // adServerUrl when the edge reaches it over an internal/loopback address.
   // Returns that file name, or null for external images, which keep their own URL.
   function mediaName(imageUrl) {
-    const prefix = `${opts.adServerUrl}/media/creatives/`;
-    if (!opts.cacheMedia || typeof imageUrl !== 'string' || !imageUrl.startsWith(prefix)) return null;
-    const name = imageUrl.slice(prefix.length);
+    if (!opts.cacheMedia || typeof imageUrl !== 'string') return null;
+    const directPrefix = `${opts.adServerUrl}/media/creatives/`;
+    if (imageUrl.startsWith(directPrefix)) {
+      const name = imageUrl.slice(directPrefix.length);
+      return MEDIA_RE.test(name) ? name : null;
+    }
+    let url;
+    try {
+      url = new URL(imageUrl);
+    } catch {
+      return null;
+    }
+    if ((url.protocol !== 'http:' && url.protocol !== 'https:') || url.search || url.hash) return null;
+    const prefix = '/media/creatives/';
+    if (!url.pathname.startsWith(prefix)) return null;
+    const name = url.pathname.slice(prefix.length);
     return MEDIA_RE.test(name) ? name : null;
   }
+
+  const isAudioName = (name) => name.endsWith('.m4a');
+
+  // Names an audio session handed out stay servable for an hour.
+  function allowSessionMedia(name) {
+    const now = opts.now();
+    for (const [key, until] of sessionMedia) {
+      if (until > now && sessionMedia.size < MEDIA_MAX_FILES) break;
+      sessionMedia.delete(key);
+    }
+    sessionMedia.delete(name); // re-added at the end, so the map stays in expiry order
+    sessionMedia.set(name, now + SESSION_MEDIA_MS);
+  }
+  const servable = (name) => mediaNames.has(name) || (sessionMedia.get(name) || 0) > opts.now();
 
   async function fetchMedia(name, webp) {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), opts.requestTimeoutMs);
+    const audio = isAudioName(name);
     try {
       const res = await opts.fetch(`${opts.adServerUrl}/media/creatives/${name}`, {
-        headers: { accept: webp ? 'image/webp,image/*' : 'image/*' },
+        headers: { accept: audio ? 'audio/mp4' : webp ? 'image/webp,image/*' : 'image/*' },
         signal: controller.signal,
         redirect: 'error',
       });
       const type = res.headers.get('content-type') || '';
-      if (!res.ok || !type.startsWith('image/')) throw new Error(`media request returned ${res.status}`);
+      if (!res.ok || !type.startsWith(audio ? 'audio/' : 'image/')) throw new Error(`media request returned ${res.status}`);
       const body = Buffer.from(await res.arrayBuffer());
       if (body.length > MEDIA_MAX_BYTES) throw new Error('media file is too large');
       return { body, type, etag: res.headers.get('etag') || `"${name}${webp ? '-webp' : ''}"` };
@@ -366,18 +400,47 @@ export function createAdsRouter(options = {}) {
     return entry;
   }
 
-  async function handleMedia(req, res, name) {
-    if (!MEDIA_RE.test(name) || !mediaNames.has(name)) return send(res, 404, { error: 'not found' });
-    const negotiable = !/\.(webp|gif)$/.test(name);
+  // The session and Safari's range requests can land on different workers.
+  // Sign only the filename and expiry, using a key shared by the cluster.
+  function mediaSignature(name, until) {
+    return crypto.createHmac('sha256', opts.apiKey).update(`audio-media:${name}:${until}`).digest('base64url');
+  }
+
+  function sessionUrl(name) {
+    allowSessionMedia(name);
+    const until = opts.now() + SESSION_MEDIA_MS;
+    return `${opts.mountPath}/m/${name}?until=${until}&sig=${mediaSignature(name, until)}`;
+  }
+
+  function signedMedia(name, params) {
+    const until = Number(params.get('until'));
+    if (!opts.apiKey || !Number.isSafeInteger(until) || until <= opts.now()) return false;
+    const given = Buffer.from(params.get('sig') || '');
+    const expected = Buffer.from(mediaSignature(name, until));
+    return given.length === expected.length && crypto.timingSafeEqual(given, expected);
+  }
+
+  async function handleMedia(req, res, name, params) {
+    if (!MEDIA_RE.test(name) || (!servable(name) && !signedMedia(name, params))) return send(res, 404, { error: 'not found' });
+    const audio = isAudioName(name);
+    const negotiable = !audio && !/\.(webp|gif)$/.test(name);
     const file = await loadMedia(name, negotiable && /\bimage\/webp\b/.test(req.headers.accept || ''));
-    if (!file) return send(res, 502, { error: 'image unavailable' });
+    if (!file) return send(res, 502, { error: 'media unavailable' });
     const headers = {
       'Cache-Control': 'public, max-age=31536000, immutable',
       ETag: file.etag,
       'Content-Type': file.type,
       ...(negotiable ? { Vary: 'Accept' } : {}),
+      ...(audio ? { 'Accept-Ranges': 'bytes' } : {}),
     };
     if (req.headers['if-none-match'] === file.etag) return send(res, 304, undefined, headers);
+    // Safari plays audio only from a server that answers byte ranges.
+    const range = audio ? parseRange(req.headers.range, file.body.length) : null;
+    if (range === 'unsatisfiable') return send(res, 416, undefined, { ...headers, 'Content-Range': `bytes */${file.body.length}` }, '');
+    if (range) {
+      const part = file.body.subarray(range.start, range.end + 1);
+      return send(res, 206, undefined, { ...headers, 'Content-Range': `bytes ${range.start}-${range.end}/${file.body.length}`, 'Content-Length': String(part.length) }, req.method === 'HEAD' ? undefined : part);
+    }
     send(res, 200, undefined, { ...headers, 'Content-Length': String(file.body.length) }, req.method === 'HEAD' ? undefined : file.body);
   }
 
@@ -404,7 +467,7 @@ export function createAdsRouter(options = {}) {
             if (name) mediaNames.add(name);
           }
         }
-        for (const key of mediaCache.keys()) if (!mediaNames.has(key.split('|')[0])) mediaCache.delete(key);
+        for (const key of mediaCache.keys()) if (!servable(key.split('|')[0])) mediaCache.delete(key);
       } else if (res.status === 304 && manifest) {
         manifest.fetchedAt = startedAt;
       } else {
@@ -753,7 +816,7 @@ export function createAdsRouter(options = {}) {
   // a reward needs a per-session decision. The edge adds what only it can
   // vouch for (host, viewer key, Premium) and passes on a whitelist of fields.
   const SLUG_RE = /^[A-Za-z0-9][A-Za-z0-9_.:-]{0,63}$/;
-  const VIDEO_FORMATS = new Set(['video_embedded', 'video_fullscreen', 'video_rewarded']);
+  const VIDEO_FORMATS = new Set(['video_embedded', 'video_fullscreen', 'video_rewarded', 'audio']);
   let videoConfig = null; // { at, body }
 
   const slugOrNull = (v) => (typeof v === 'string' && SLUG_RE.test(v) ? v : null);
@@ -805,6 +868,23 @@ export function createAdsRouter(options = {}) {
     send(res, 200, videoConfig.body, { 'Cache-Control': 'private, max-age=60' });
   }
 
+  // Points an audio ad's file and companion image at this origin. False when
+  // the ad's file is not an uploaded creative this edge can relay.
+  function localizeAudio(ad) {
+    const name = mediaName(ad.src);
+    if (!name || !isAudioName(name)) return false;
+    ad.src = sessionUrl(name);
+    if (ad.companion) {
+      const image = mediaName(ad.companion.imageUrl);
+      if (image) {
+        ad.companion.imageUrl = sessionUrl(image);
+      } else {
+        ad.companion = null;
+      }
+    }
+    return true;
+  }
+
   async function handleVideoSession(req, res, kind) {
     const body = await readBody(req);
     const format = VIDEO_FORMATS.has(body?.format) ? body.format : null;
@@ -823,6 +903,12 @@ export function createAdsRouter(options = {}) {
     }
     try {
       const r = await upstream(kind === 'available' ? '/api/v1/video/availability' : '/api/v1/video/sessions', payload);
+      if (r.status === 200 && r.data?.ad?.kind === 'audio' && r.data.token && !localizeAudio(r.data.ad)) {
+        // An ad this edge cannot serve from its own origin is no ad at all:
+        // browsers never fetch from the ad server.
+        log.warn('audio ad media not servable here', { src: r.data.ad.src });
+        return send(res, 200, { fill: false, reason: 'unavailable' });
+      }
       if (r.status === 200 && r.data && kind === 'session' && r.data.token) {
         // Click-throughs go via this origin so they are counted once.
         r.data.clickUrl = r.data.ad?.hasClickThrough ? `${opts.mountPath}/v/c/${encodeURIComponent(r.data.token)}` : null;
@@ -906,7 +992,7 @@ export function createAdsRouter(options = {}) {
         return;
       }
       if (route.startsWith('/m/') && (req.method === 'GET' || req.method === 'HEAD')) {
-        if (!limited('media')) handleMedia(req, res, route.slice(3)).catch(() => send(res, 502, { error: 'image unavailable' }));
+        if (!limited('media')) handleMedia(req, res, route.slice(3), url.searchParams).catch(() => send(res, 502, { error: 'image unavailable' }));
         return;
       }
       if (route.startsWith('/c/') && (req.method === 'GET' || req.method === 'HEAD')) {

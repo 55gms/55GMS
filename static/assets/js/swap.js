@@ -36,6 +36,7 @@
     "/socket.io/socket.io.js",
     "cdn.jsdelivr.net/npm/sweetalert2",
     "/assets/js/cloud-saves.js",
+    "/assets/js/chat-notify.js",
     "/assets/js/music-",
   ];
   const SHARED_STYLES = [
@@ -79,19 +80,44 @@
 
   // --- which code belongs to the page ----------------------------------------------
 
-  function urlPath(url) {
+  const VERSIONED_ASSETS = /^\/(assets|misc\/media)\/v\/[\w.-]+\//;
+
+  function urlPath(url, base = location.href) {
     try {
-      return new URL(url, location.href);
+      return new URL(url, base);
     } catch {
       return null;
     }
   }
 
+  function canonicalPath(pathname) {
+    return pathname.replace(VERSIONED_ASSETS, "/$1/");
+  }
+
+  // Built pages serve assets under /assets/v/<token>/... so query-stripping
+  // CDNs (*.b-cdn.net) cache each deploy separately. Pick up the same prefix
+  // from our own <script src> for runtime imports and injected stylesheets.
+  const ASSET_PREFIX =
+    (document.currentScript?.src &&
+      urlPath(document.currentScript.src)?.pathname.match(
+        /^\/assets\/v\/[\w.-]+/,
+      )?.[0]) ||
+    "/assets";
+
+  function assetUrl(path) {
+    if (ASSET_PREFIX === "/assets") return path;
+    const u = urlPath(path);
+    if (!u || u.origin !== location.origin) return path;
+    const p = canonicalPath(u.pathname);
+    if (!p.startsWith("/assets/")) return path;
+    return ASSET_PREFIX + p.slice("/assets".length);
+  }
+
   function isShared(list, url) {
     const u = urlPath(url);
     if (!u) return false;
-    const where =
-      u.origin === location.origin ? u.pathname : u.host + u.pathname;
+    const pathname = canonicalPath(u.pathname);
+    const where = u.origin === location.origin ? pathname : u.host + pathname;
     return list.some((s) => where.includes(s));
   }
 
@@ -106,7 +132,7 @@
     page = Boolean(
       u &&
       u.origin === location.origin &&
-      !u.pathname.endsWith("/assets/js/swap.js") &&
+      !canonicalPath(u.pathname).endsWith("/assets/js/swap.js") &&
       !isShared(SHARED_SCRIPTS, u.href),
     );
     if (pageFile.size > 500) pageFile.clear();
@@ -311,8 +337,38 @@
     return page;
   }
 
+  // Hovering a link also warms its page's stylesheets and own scripts, so the
+  // swap seldom waits for them.
+  const warmed = new Set();
   function prefetch(url) {
-    getPage(url).catch(() => {});
+    getPage(url)
+      .then((page) => {
+        const doc = new DOMParser().parseFromString(page.html, "text/html");
+        const warm = (address, as) => {
+          const href = urlPath(address, page.url)?.href;
+          if (!href || warmed.has(href)) return;
+          warmed.add(href);
+          const link = document.createElement("link");
+          link.rel = "preload";
+          link.as = as;
+          link.href = href;
+          link.dataset.gmsKeep = "";
+          document.head.appendChild(link);
+        };
+        for (const el of doc.querySelectorAll("link[rel~=stylesheet]")) {
+          warm(el.getAttribute("href"), "style");
+        }
+        for (const el of doc.querySelectorAll("script[src]:not([type])")) {
+          const u = urlPath(el.getAttribute("src"), page.url);
+          if (
+            u?.origin === location.origin &&
+            !isShared(SHARED_SCRIPTS, u.href)
+          ) {
+            warm(u.href, "script");
+          }
+        }
+      })
+      .catch(() => {});
   }
 
   // --- swapping ---------------------------------------------------------------------
@@ -331,7 +387,7 @@
 
   function sharedKey(src) {
     const u = urlPath(src);
-    return u ? u.host + u.pathname : src;
+    return u ? u.host + canonicalPath(u.pathname) : src;
   }
 
   // The <style> elements in <head> when this script runs: only the page's
@@ -466,6 +522,10 @@
       const shownUrl =
         sharedKey(finalUrl) === sharedKey(target) ? target : finalUrl;
 
+      // Capture the initial document's own styles before appending the next
+      // page's links to <head>, so firstPageStyles() never sweeps them up.
+      pageStyles ??= firstPageStyles();
+
       // The new page's stylesheets load first, switched off, so nothing
       // shows unstyled.
       const newStyles = [];
@@ -474,25 +534,34 @@
         "link[rel~=stylesheet], style",
       )) {
         if (el.tagName === "LINK") {
-          if (isShared(SHARED_STYLES, el.href)) {
+          const href =
+            urlPath(el.getAttribute("href"), finalUrl)?.href || el.href;
+          if (isShared(SHARED_STYLES, href)) {
             if (
               ![...document.querySelectorAll("link[rel~=stylesheet]")].some(
-                (l) => sharedKey(l.href) === sharedKey(el.href),
+                (l) => sharedKey(l.href) === sharedKey(href),
               )
             ) {
               const link = document.createElement("link");
               copyAttributes(el, link);
-              link.href = el.href;
+              link.href = href;
               link.dataset.gmsKeep = "";
+              link.fetchPriority = "high";
               document.head.appendChild(link);
+              waits.push(loadStyle(link));
             }
             continue;
           }
           const link = document.createElement("link");
           copyAttributes(el, link);
-          link.href = urlPath(el.getAttribute("href"))?.href || el.href;
+          link.href = href;
           const media = link.media || "all";
           link.media = "not all";
+          // Chrome fetches a stylesheet whose media does not match at its
+          // lowest priority, behind every image and clip the page is still
+          // loading, so it could miss STYLE_TIMEOUT and the page showed
+          // unstyled. Ask for it at the priority of a normal stylesheet.
+          link.fetchPriority = "high";
           document.head.appendChild(link);
           newStyles.push({ el: link, media });
           waits.push(loadStyle(link));
@@ -512,14 +581,22 @@
       const scripts = [
         ...doc.head.querySelectorAll("script"),
         ...doc.body.querySelectorAll("script"),
-      ].filter((s) => !(s.src && s.src.includes("/assets/js/swap.js")));
+      ].filter(
+        (s) =>
+          !(
+            s.src &&
+            canonicalPath(urlPath(s.src)?.pathname || "").endsWith(
+              "/assets/js/swap.js",
+            )
+          ),
+      );
       scripts.forEach((s) => s.remove());
 
       if (!pop) saveScroll();
       leavePage();
 
       const apply = () => {
-        (pageStyles ?? firstPageStyles()).forEach((el) => el.remove());
+        pageStyles.forEach((el) => el.remove());
         pageStyles = newStyles.map(({ el, media }) => {
           if (el.tagName === "STYLE") document.head.appendChild(el);
           else el.media = media;
@@ -705,26 +782,36 @@
 
   let musicModule = null;
   function music() {
-    musicModule ??= import("/assets/js/music-player.js?v=1").then(async (m) => {
-      const player = m.default ?? window.GMSMusic;
-      // The floating player, for signed-in listeners only.
-      if (player.signedIn) {
-        try {
-          const mini = await import("/assets/js/music-mini.js?v=2");
-          mini.mountMini(player);
-        } catch (error) {
-          console.error("[swap] music player:", error);
+    musicModule ??= import(assetUrl("/assets/js/music-player.js?v=4")).then(
+      async (m) => {
+        const player = m.default ?? window.GMSMusic;
+        // The floating player, for signed-in listeners only.
+        if (player.signedIn) {
+          try {
+            const mini = await import(assetUrl("/assets/js/music-mini.js?v=4"));
+            mini.mountMini(player);
+          } catch (error) {
+            console.error("[swap] music player:", error);
+          }
         }
-      }
-      return player;
-    });
+        return player;
+      },
+    );
     musicModule.catch(() => {
       musicModule = null;
     });
     return musicModule;
   }
 
-  window.GMSSwap = { go, native, music, isSwapPage, pageKey };
+  window.GMSSwap = {
+    go,
+    prefetch,
+    native,
+    music,
+    isSwapPage,
+    pageKey,
+    assetUrl,
+  };
 
   try {
     if (sessionStorage.getItem("gms-music-session")) music().catch(() => {});

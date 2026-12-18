@@ -3,7 +3,9 @@
   const DOCK_KEY = "55gms:browser:dock";
   const BOOKMARKS_KEY = "55gms:browser:bookmarks";
   const MAX_CLOSED = 15;
-  const SEARCH_URL = "https://duckduckgo.com/?q=";
+  // DuckDuckGo answers the server's address with its bot challenge, which left
+  // searches blank. hiring.js and sj/index.js search with the same engine.
+  const SEARCH_URL = "https://www.bing.com/search?q=";
   const NEW_TAB_TITLE = "New Tab";
   const NEW_TAB_ICON = "/img/favicon.ico";
   const IS_MAC = /Mac|iPhone|iPad/.test(

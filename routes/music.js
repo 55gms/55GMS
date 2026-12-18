@@ -295,14 +295,15 @@ export default async function musicRoutes(router) {
     return answer(res, 0, async () => {
       try {
         const id = videoId(req.params.id);
-        const quality = req.query.quality === "saver" ? "saver" : "normal";
+        const quality = req.query.quality === "normal" ? "normal" : "saver";
         const source = await resolveSource(id, {
           quality,
           fresh: req.query.fresh === "1",
+          ahead: req.query.ahead === "1",
           signal: abort.signal,
           who: req.uuid,
         });
-        return access.ticketFor(req.uuid, id, quality, source);
+        return access.ticketFor(req.uuid, id, source.quality, source);
       } finally {
         abort.cleanup();
       }
@@ -317,7 +318,7 @@ export default async function musicRoutes(router) {
           throw Object.assign(new Error("no other version found"), {
             status: 404,
           });
-        const quality = req.query.quality === "saver" ? "saver" : "normal";
+        const quality = req.query.quality === "normal" ? "normal" : "saver";
         const source = await resolveSource(other.id, {
           quality,
           signal: abort.signal,
@@ -326,7 +327,7 @@ export default async function musicRoutes(router) {
         return {
           id: other.id,
           track: other,
-          source: access.ticketFor(req.uuid, other.id, quality, source),
+          source: access.ticketFor(req.uuid, other.id, source.quality, source),
         };
       } finally {
         abort.cleanup();
@@ -523,6 +524,16 @@ async function streamAudio(req, res) {
     // The cache dropped it: the client asks /source again.
     if (!kept) return res.status(404).send({ error: "not kept" });
     return store.sendFile(req, res, kept, cacheControl);
+  }
+
+  // The background download has often finished by the time a song looked up
+  // ahead starts. Only a byte-for-byte copy will do, as the player may hold
+  // ranges of the relayed file: a remuxed one has another layout.
+  if (ticket.l) {
+    const kept = await keptAudio(ticket.i, ticket.q);
+    if (kept && !kept.remuxed && kept.size === ticket.l) {
+      return store.sendFile(req, res, kept, cacheControl);
+    }
   }
 
   // The response closes when it finishes or the listener goes away.

@@ -11,19 +11,25 @@ import {
   isLiked,
   signedIn,
 } from "/assets/js/music-api.js?v=1";
-import { mountBar } from "/assets/js/music-bar.js?v=1";
+import { adCover, countdown } from "/assets/js/music-ad-view.js";
+import { mountBar } from "/assets/js/music-bar.js?v=2";
 import { escapeHtml as h, icon } from "/assets/js/music-icons.js?v=1";
 import { openLyrics, lyricsOpen } from "/assets/js/music-lyrics.js?v=1";
-import * as views from "/assets/js/music-views.js?v=1";
+import * as views from "/assets/js/music-views.js?v=2";
 import { installEditing } from "/assets/js/music-edit.js?v=1";
 
+import { parseShare, sharePath } from "/assets/js/music-sharing.js";
+import { activeSaves, shareAction } from "/assets/js/music-shares.js";
+
 const ROUTES = [
+  [/^\/music\/s\/([\w-]{32})$/, "shared", ["token"]],
   [/^\/music\/?$/, "home"],
   [/^\/music\/explore\/?$/, "explore"],
   [/^\/music\/explore\/([\w%=-]{4,400})$/, "exploreCategory", ["params"]],
   [/^\/music\/search\/?$/, "search"],
   [/^\/music\/collection\/?$/, "collection"],
   [/^\/music\/liked\/?$/, "liked"],
+  [/^\/music\/import\/?$/, "importer"],
   [/^\/music\/chart\/(us|global)$/, "chart", ["region"]],
   [/^\/music\/playlist\/([\w-]{1,64})$/, "playlist", ["id"]],
   [/^\/music\/yt\/([\w-]{2,64})$/, "ytPlaylist", ["id"]],
@@ -67,6 +73,10 @@ function createApp(main) {
 
   const side = main.querySelector(".mu-side");
   const viewHost = main.querySelector(".mu-view");
+  const queuePanel = main.querySelector(".mu-queue");
+  const queueBody = queuePanel.querySelector(".mu-queue-body");
+  const queueClose = queuePanel.querySelector("button");
+  const narrow = matchMedia("(max-width: 1199px)");
   const barEl = main.querySelector(".mu-bar");
   const searchInput = main.querySelector(".mu-search input");
   const toastEl = main.querySelector(".mu-toast");
@@ -79,6 +89,7 @@ function createApp(main) {
   let lists = new Map();
   let listSeq = 0;
   let lib = null;
+  let savedSeq = 0;
   let libLoad = null;
   let coll = null;
   let stopped = false;
@@ -100,6 +111,7 @@ function createApp(main) {
     if (lib && !force) return Promise.resolve(lib);
     libLoad ??= api("library/")
       .then((r) => {
+        r.saved = activeSaves(r.saved || []);
         lib = r;
         renderSide();
         return r;
@@ -108,6 +120,24 @@ function createApp(main) {
         libLoad = null;
       });
     return libLoad;
+  }
+
+  async function refreshSaved() {
+    if (!lib || stopped) return;
+    const seq = ++savedSeq;
+    try {
+      const saved = activeSaves(await api("library/saved"));
+      if (
+        stopped ||
+        seq !== savedSeq ||
+        JSON.stringify(saved) === JSON.stringify(lib.saved)
+      )
+        return;
+      lib.saved = saved;
+      renderSide();
+      if (location.pathname === "/music/collection")
+        route({ restoreScroll: viewHost.scrollTop });
+    } catch {}
   }
 
   function collection(force = false) {
@@ -130,6 +160,13 @@ function createApp(main) {
 
   function playFrom(id, i, { shuffle = false } = {}) {
     const entry = lists.get(id);
+    if (entry?.ctx.type === "shared") {
+      if (entry.ctx.missing[i]) return;
+      return shareAction(entry.ctx.id, shuffle ? "shuffle" : "play", {
+        entryId: entry.tracks[i]?.entryId,
+        notify: toast,
+      });
+    }
     if (!entry || !music) return;
     const missing = entry.ctx.missing;
     const playable = [];
@@ -164,6 +201,7 @@ function createApp(main) {
   // --- sidebar -----------------------------------------------------------------------
 
   function renderSide() {
+    if (!signedIn()) return;
     const path = location.pathname;
     const navs = [
       ["/music", "home", "Home", path === "/music" || path === "/music/"],
@@ -180,9 +218,10 @@ function createApp(main) {
         "Collection",
         path.startsWith("/music/collection"),
       ],
+      ["/music/import", "import", "Import", path.startsWith("/music/import")],
     ];
     const ctx = music?.state.context;
-    const playlists = lib?.playlists || [];
+    const playlists = [...(lib?.playlists || []), ...(lib?.saved || [])];
     side.innerHTML = `${navs
       .map(
         ([href, ic, label, on]) =>
@@ -206,14 +245,13 @@ function createApp(main) {
           : "…"
       }</small></div></a>
       ${sortedPlaylists(playlists)
-        .map(
-          (p) =>
-            `<a class="mu-pl${ctx?.type === "playlist" && ctx.id === p.id ? " is-playing" : ""}" href="/music/playlist/${h(
-              p.id,
-            )}"${path === `/music/playlist/${p.id}` ? ' aria-current="page"' : ""}>${views.mosaic(p.covers)}<div><b>${h(
-              p.name,
-            )}</b><small>${p.count} ${p.count === 1 ? "song" : "songs"}</small></div></a>`,
-        )
+        .map((p) => {
+          const href = p.token ? sharePath(p.token) : `/music/playlist/${p.id}`;
+          const playing = p.token
+            ? ctx?.type === "shared" && ctx.id === p.token
+            : ctx?.type === "playlist" && ctx.id === p.id;
+          return `<a class="mu-pl${playing ? " is-playing" : ""}" href="${h(href)}"${path === href ? ' aria-current="page"' : ""}>${views.mosaic(p.covers)}<div><b>${h(p.name)}</b><small>${p.token ? "@" + h(p.handle) + " · " : ""}${p.count} ${p.count === 1 ? "song" : "songs"}</small></div></a>`;
+        })
         .join("")}
       <div class="mu-import" role="status"${importText ? "" : " hidden"}>${h(importText)}</div>`;
   }
@@ -248,12 +286,17 @@ function createApp(main) {
   }
 
   async function route({ restoreScroll = null } = {}) {
+    currentEl?._watch?.stop();
+    clearTimer(searchTimer);
+    if (narrow.matches && !queuePanel.hidden) setQueue(false);
     const seq = ++routeSeq;
     editing?.closeMenu({ focus: false });
     const path = location.pathname.replace(/\/+$/, "") || "/";
     const found = match(path) || { name: "missing", params: {} };
     const q = new URLSearchParams(location.search).get("q") || "";
     if (found.name === "search") {
+      const token = parseShare(q);
+      if (token) return navigate(sharePath(token), { replace: true });
       found.params.q = q;
       if (document.activeElement !== searchInput) searchInput.value = q;
     } else if (document.activeElement !== searchInput) searchInput.value = "";
@@ -268,6 +311,7 @@ function createApp(main) {
     main.classList.remove("is-compact", "is-scrolled");
     main.style.removeProperty("--mu-tint");
     renderSide();
+    if (!signedIn() && found.name !== "shared") return views.signedOut(el);
     if (found.name === "missing") {
       el.innerHTML = `<div class="mu-empty"><h2>Not found</h2><p>This page doesn't exist.</p><a class="mu-btn" href="/music">Go to Music</a></div>`;
       return;
@@ -290,7 +334,13 @@ function createApp(main) {
       url.pathname + url.search === location.pathname + location.search &&
       !replace
     ) {
-      viewHost.scrollTo({ top: 0, behavior: "smooth" });
+      if (narrow.matches && !queuePanel.hidden) setQueue(false);
+      viewHost.scrollTo({
+        top: 0,
+        behavior: matchMedia("(prefers-reduced-motion: reduce)").matches
+          ? "instant"
+          : "smooth",
+      });
       return;
     }
     const state = {
@@ -317,9 +367,24 @@ function createApp(main) {
   function markPlaying() {
     const s = music?.state;
     const id = s?.track?.id ?? null;
-    lastPlayingId = id;
+    lastPlayingId = s?.track?.entryId || id;
     for (const row of viewHost.querySelectorAll(".mu-tr")) {
-      row.classList.toggle("is-playing", Boolean(id) && row.dataset.id === id);
+      const active = row.dataset.entry
+        ? row.dataset.entry === s?.track?.entryId
+        : Boolean(id) && row.dataset.id === id;
+      if (!active && !row.classList.contains("is-playing")) continue;
+      row.classList.toggle("is-playing", active);
+      const control = row.querySelector("button.cov") || row;
+      const label = control.getAttribute("aria-label");
+      if (label && (active || label.startsWith("Pause "))) {
+        control.setAttribute(
+          "aria-label",
+          label.replace(
+            /^(Play|Pause) /,
+            active && s.playing ? "Pause " : "Play ",
+          ),
+        );
+      }
     }
   }
 
@@ -342,13 +407,19 @@ function createApp(main) {
     const line = topEl.getBoundingClientRect().bottom + 1;
     for (const th of currentEl?.querySelectorAll(".mu-th") ?? [])
       th.classList.toggle("is-stuck", th.getBoundingClientRect().top <= line);
-    main.classList.toggle("is-compact", compact);
+    if (main.classList.contains("is-compact") !== compact) {
+      topNow.inert = !compact;
+      topNow.setAttribute("aria-hidden", String(!compact));
+      main.classList.toggle("is-compact", compact);
+    }
   }
 
   function fillTopNow(head) {
     const img = head.querySelector("img")?.getAttribute("src");
     const title = head.querySelector("h1")?.textContent || "";
-    const play = currentEl.querySelector('[data-act="play-all"]');
+    const play = currentEl.querySelector(
+      '[data-act="play-all"]:not(:disabled)',
+    );
     topNow.innerHTML = `${
       img
         ? `<img src="${h(img)}" alt=""${head.classList.contains("mu-hero") ? ' class="round"' : ""}>`
@@ -360,7 +431,6 @@ function createApp(main) {
           )}" aria-label="Play">${icon("play")}</button>`
         : ""
     }<b>${h(title)}</b>`;
-    topNow.removeAttribute("aria-hidden");
   }
 
   // --- colour from the cover ------------------------------------------------------
@@ -447,14 +517,63 @@ function createApp(main) {
     for (const row of viewHost.querySelectorAll(".mu-cards.row")) rowEdges(row);
   }
 
+  // Keep the queue outside the routed view, so browsing doesn't reset it.
+  let queueLimit = 50;
+  let queueTrack = null;
+
+  function renderQueue() {
+    if (queuePanel.hidden) return;
+    const state = music.state;
+    if (!state.track) return setQueue(false);
+    const changed = queueTrack !== state.track;
+    if (changed) queueLimit = 50;
+    queueTrack = state.track;
+    const focused = queueBody.contains(document.activeElement);
+    queueBody.innerHTML = views.playQueue(state, queueLimit);
+    if (state.ad) {
+      adCover(queueBody.querySelector(".music-ad-row .art"))(state.ad);
+      queueBody.querySelector(".music-ad-row small").textContent = countdown(
+        state.ad,
+      );
+    }
+    if (changed) queueBody.scrollTop = 0;
+    if (focused) queueClose.focus({ preventScroll: true });
+  }
+
+  function setQueue(open) {
+    const button = barEl.querySelector(".queue");
+    button.setAttribute("aria-expanded", String(open));
+    button.classList.toggle("is-on", open);
+    const returnFocus = queuePanel.contains(document.activeElement);
+    queuePanel.hidden = !open;
+    if (open) {
+      renderQueue();
+      queueClose.focus({ preventScroll: true });
+    } else {
+      if (returnFocus) button.focus({ preventScroll: true });
+      queueBody.replaceChildren();
+      queueTrack = null;
+    }
+    allRowEdges();
+    onViewScroll();
+  }
+
   function onState(s) {
-    main.classList.toggle("is-paused", !s.playing);
+    const paused = !s.playing;
+    const changed = main.classList.contains("is-paused") !== paused;
+    main.classList.toggle("is-paused", paused);
     const id = s.track?.id ?? null;
-    if (id !== lastPlayingId) markPlaying();
+    if ((s.track?.entryId || id) !== lastPlayingId || changed) markPlaying();
     const ctxKey = s.context ? `${s.context.type}:${s.context.id ?? ""}` : "";
     if (ctxKey !== lastCtxKey) {
       lastCtxKey = ctxKey;
       renderSide();
+    }
+    if (!queuePanel.hidden) {
+      const timer = queueBody.querySelector(".music-ad-row small");
+      if (queueTrack !== s.track || Boolean(timer) !== Boolean(s.ad))
+        renderQueue();
+      else if (timer) timer.textContent = countdown(s.ad);
     }
     barEl.hidden = !s.track;
   }
@@ -508,8 +627,21 @@ function createApp(main) {
       : null;
   }
 
+  function activateRow(row) {
+    const r = rowTrack(row);
+    if (!r?.track) return;
+    if (
+      music &&
+      !r.entry.ctx.missing?.[r.i] &&
+      row.classList.contains("is-playing")
+    )
+      music.toggle();
+    else playFrom(row.dataset.list, r.i);
+  }
+
   function onClick(e) {
     if (e.defaultPrevented || e.button !== 0) return;
+    if (e.target.closest(".mu-share-dialog")) return;
     const actEl = e.target.closest("[data-act]");
     if (actEl && main.contains(actEl)) {
       e.preventDefault();
@@ -522,40 +654,91 @@ function createApp(main) {
       if (url.origin === location.origin && isMusicPath(url.pathname)) {
         e.preventDefault();
         navigate(url.href);
+        if (url.pathname === "/music/search") searchInput.focus();
       }
       return;
     }
     const row = e.target.closest(".mu-tr");
     if (row && viewHost.contains(row)) {
-      const r = rowTrack(row);
-      if (r) playFrom(row.dataset.list, r.i);
+      activateRow(row);
+    }
+  }
+
+  function onShortcut(e) {
+    if (
+      e.defaultPrevented ||
+      e.altKey ||
+      e.ctrlKey ||
+      e.metaKey ||
+      lyricsOpen() ||
+      e.target.isContentEditable ||
+      e.target.closest?.("input, textarea, select, [role=menu]")
+    )
+      return;
+    if (e.key === "Escape" && !queuePanel.hidden) {
+      e.preventDefault();
+      setQueue(false);
+    } else if (
+      e.key === "/" &&
+      (main.contains(e.target) || e.target === document.body)
+    ) {
+      e.preventDefault();
+      if (narrow.matches && !queuePanel.hidden) setQueue(false);
+      searchInput.focus();
+      searchInput.select();
+    } else if (
+      e.key === " " &&
+      !e.repeat &&
+      music?.state.track &&
+      (e.target === document.body || e.target === viewHost)
+    ) {
+      e.preventDefault();
+      music.toggle();
     }
   }
 
   function onKey(e) {
-    if (e.key !== "Enter" && e.key !== " ") return;
+    if (e.repeat || (e.key !== "Enter" && e.key !== " ")) return;
     const row = e.target.closest?.(".mu-tr");
     if (!row || e.target !== row) return;
     e.preventDefault();
-    const r = rowTrack(row);
-    if (r) playFrom(row.dataset.list, r.i);
+    activateRow(row);
   }
 
-  // Hooks Task 3 fills in: menus and library edits.
   const actions = {
+    "close-queue"() {
+      setQueue(false);
+    },
+    "now-playing"() {
+      openLyrics(music);
+    },
+    "more-queue"() {
+      const first = queueLimit + 1;
+      queueLimit += 50;
+      renderQueue();
+      queueBody.querySelectorAll(".mu-queued")[first]?.focus();
+    },
+    jump(el) {
+      music.jump(Number(el.dataset.index));
+    },
     like(el) {
       const row = el.closest(".mu-tr");
       const r = row && rowTrack(row);
       if (r?.track) toggleLike(r.track, el);
     },
     "play-all"(el) {
-      playFrom(el.dataset.list, 0);
+      playFrom(
+        el.dataset.list,
+        lists.get(el.dataset.list)?.ctx.type === "shared" ? -1 : 0,
+      );
     },
     "shuffle-all"(el) {
-      playFrom(el.dataset.list, 0, { shuffle: true });
+      playFrom(el.dataset.list, -1, { shuffle: true });
     },
     async "play-card"(el) {
       if (!music || el.disabled) return;
+      if (el.dataset.kind === "shared")
+        return shareAction(el.dataset.id, "play", { notify: toast });
       el.disabled = true;
       el.classList.add("is-loading");
       try {
@@ -583,7 +766,9 @@ function createApp(main) {
       if (!row) return;
       row.scrollBy({
         left: Number(el.dataset.dir) * row.clientWidth * 0.9,
-        behavior: "smooth",
+        behavior: matchMedia("(prefers-reduced-motion: reduce)").matches
+          ? "instant"
+          : "smooth",
       });
     },
     "more-cards"(el) {
@@ -662,6 +847,11 @@ function createApp(main) {
     clearTimer(searchTimer);
     searchTimer = setTimer(() => {
       const q = searchInput.value;
+      const token = parseShare(q);
+      if (token) {
+        searchInput.value = "";
+        return navigate(sharePath(token));
+      }
       const href = q.trim()
         ? `/music/search?q=${encodeURIComponent(q)}`
         : "/music/search";
@@ -688,14 +878,11 @@ function createApp(main) {
 
   // --- start and stop --------------------------------------------------------------
 
+  // The page fills the window exactly: its height is the window's less the
+  // space above it (the navbar and its margins), so nothing scrolls.
   function measureNav() {
-    const nav = document.querySelector("body > nav");
-    if (!nav) return;
-    const r = nav.getBoundingClientRect();
-    main.style.setProperty(
-      "--mu-nav",
-      `${Math.ceil(r.bottom + window.scrollY + 4)}px`,
-    );
+    const top = main.getBoundingClientRect().top + window.scrollY;
+    main.style.setProperty("--mu-nav", `${Math.ceil(top)}px`);
   }
 
   async function run() {
@@ -706,9 +893,9 @@ function createApp(main) {
     if (!signedIn()) {
       side.innerHTML = "";
       barEl.hidden = true;
-      views.signedOut(viewHost);
+      main.classList.add("mu-guest");
+      side.hidden = true;
       main.querySelector(".mu-top").hidden = true;
-      return;
     }
     // A cover that fails is tried once more a little later (a page of new
     // covers can meet the server's lookup limit), then leaves its empty tile
@@ -728,7 +915,7 @@ function createApp(main) {
         });
         setTimer(
           () => {
-            if (img.isConnected) img.src = src;
+            if (img.isConnected && !img.hasAttribute("src")) img.src = src;
           },
           20000 + Math.random() * 20000,
         );
@@ -760,15 +947,27 @@ function createApp(main) {
     main.addEventListener("keydown", onKey);
     searchInput.addEventListener("input", onSearchInput);
     searchInput.addEventListener("keydown", onSearchKey);
+    listen(document, "keydown", onShortcut);
+    offs.push(() => unlisten(document, "keydown", onShortcut));
     listen(window, "popstate", onPop);
     offs.push(() => unlisten(window, "popstate", onPop));
-    offs.push(onLiked(onLike));
     window.GMSPage?.onLeave?.(stop);
+    if (!signedIn()) return route();
+    offs.push(onLiked(onLike));
+    const timer = window.setInterval(refreshSaved, 15000);
+    for (const event of ["online", "focus", "gms:music-saved"]) {
+      listen(window, event, refreshSaved);
+      offs.push(() => unlisten(window, event, refreshSaved));
+    }
+    offs.push(() => window.clearInterval(timer));
     editing = installEditing(api_);
 
     try {
       music = await (window.GMSSwap?.music?.() ??
-        import("/assets/js/music-player.js?v=1").then((m) => m.default));
+        import(
+          window.GMSSwap?.assetUrl?.("/assets/js/music-player.js?v=4") ||
+            "/assets/js/music-player.js?v=4"
+        ).then((m) => m.default));
     } catch (e) {
       console.error("[music] player:", e);
     }
@@ -776,10 +975,15 @@ function createApp(main) {
     if (music) {
       bar = mountBar(barEl, music, {
         onLyrics: () => openLyrics(music),
-        onQueue: () => openLyrics(music, "next"),
-        lyricsOpen,
+        onQueue: () => setQueue(queuePanel.hidden),
+        linkMetadata: true,
+        seekPreview: true,
       });
-      barEl.hidden = !music.state.track;
+      const queueButton = barEl.querySelector(".queue");
+      queueButton.setAttribute("aria-controls", queuePanel.id);
+      queueButton.setAttribute("aria-expanded", "false");
+      offs.push(music.on("queue", renderQueue));
+      onState(music.state);
       offs.push(music.on("state", onState));
       offs.push(
         music.on("error", (err) => {
@@ -801,7 +1005,8 @@ function createApp(main) {
 
   // --- the old player's playlists ----------------------------------------------------
 
-  // Once per browser: the old player (misc/musicplayer) kept playlists and
+  // Once per browser (the key was bumped to -2 when the import learnt the old
+  // entries keep the song under track): the old player (misc/musicplayer) kept playlists and
   // recent albums and artists in localStorage on this origin. They are posted
   // one playlist at a time (the server matches each song) and the old keys
   // are left as they are. The import is idempotent by the playlist's id, so
@@ -811,7 +1016,7 @@ function createApp(main) {
     let playlists = [];
     let recent = { albums: [], artists: [] };
     try {
-      done = localStorage.getItem("gms-music-imported");
+      done = localStorage.getItem("gms-music-imported-2");
       playlists = JSON.parse(
         localStorage.getItem("monochrome-playlists") || "[]",
       );
@@ -830,7 +1035,7 @@ function createApp(main) {
     const artists = Array.isArray(recent.artists) ? recent.artists : [];
     const finish = () => {
       try {
-        localStorage.setItem("gms-music-imported", new Date().toISOString());
+        localStorage.setItem("gms-music-imported-2", new Date().toISOString());
       } catch {}
     };
     if (!playlists.length && !albums.length && !artists.length) return finish();
@@ -886,6 +1091,7 @@ function createApp(main) {
   function stop() {
     if (stopped) return;
     stopped = true;
+    currentEl?._watch?.stop();
     offs.forEach((off) => {
       try {
         off();
@@ -918,6 +1124,12 @@ function createApp(main) {
       return lib;
     },
     renderSide,
+    refreshView() {
+      topNow.innerHTML = "";
+      main.style.removeProperty("--mu-tint");
+      markPlaying();
+      onViewScroll();
+    },
     actions,
     toggleLike,
     view: () => currentEl,

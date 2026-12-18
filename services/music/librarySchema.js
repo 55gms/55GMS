@@ -32,6 +32,20 @@ export const MUSIC_LIBRARY_SCHEMA = [
      missing BOOLEAN NOT NULL DEFAULT false,
      PRIMARY KEY (playlist_id, position)
    )`,
+  `ALTER TABLE music_playlists ADD COLUMN IF NOT EXISTS revision BIGINT NOT NULL DEFAULT 1`,
+  `ALTER TABLE music_playlist_tracks ADD COLUMN IF NOT EXISTS entry_id UUID NOT NULL DEFAULT gen_random_uuid()`,
+  `CREATE UNIQUE INDEX IF NOT EXISTS music_playlist_entry ON music_playlist_tracks (entry_id)`,
+  `CREATE TABLE IF NOT EXISTS music_shares (
+     token VARCHAR(32) PRIMARY KEY,
+     playlist_id UUID UNIQUE NOT NULL REFERENCES music_playlists(id) ON DELETE CASCADE
+   )`,
+  `CREATE TABLE IF NOT EXISTS music_share_saves (
+     token VARCHAR(32) NOT NULL REFERENCES music_shares(token) ON DELETE CASCADE,
+     user_uuid VARCHAR(255) NOT NULL REFERENCES users(uuid) ON DELETE CASCADE,
+     saved_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+     PRIMARY KEY (token, user_uuid)
+   )`,
+  `CREATE INDEX IF NOT EXISTS music_share_listener ON music_share_saves (user_uuid, saved_at DESC)`,
   `CREATE TABLE IF NOT EXISTS music_likes (
      user_uuid VARCHAR(255) NOT NULL REFERENCES users(uuid) ON DELETE CASCADE,
      track_id VARCHAR(255) NOT NULL,

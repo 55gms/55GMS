@@ -53,14 +53,8 @@ async function searchMedia(searchQuery) {
   try {
     const encodedSearch = encodeURIComponent(searchQuery);
     let url = `https://api.themoviedb.org/3/search/multi?api_key=9a2954cb0084e80efa20b3729db69067&language=en-US&query=${encodedSearch}&page=1&include_adult=false`;
-
-    const isAccessible = await checkTmdbAccess();
-    if (!isAccessible) {
-      url = `/api/music/url=${encodeURIComponent(url)}`;
-    }
-
-    const response = await fetch(url);
-    const data = await response.json();
+    // From homepage.js, which loads first.
+    const { data, isAccessible } = await window.gmsTmdb(url);
 
     const bigDiv = document.getElementById("bigDiv");
     bigDiv.innerHTML = ``;

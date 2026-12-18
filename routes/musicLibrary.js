@@ -1,8 +1,16 @@
 // The Music page's library on 55GMS accounts, at /api/music/library
-// (docs/music.md, "Library"). Every route needs the signed-in session and is
+// (docs/music.md, "Library"). Only unlisted share previews allow guests. All responses are
 // private: nothing here may be cached by Bunny or shared between accounts.
+import { readSession } from "../utils/sessionToken.js";
 import * as access from "../services/music/access.js";
 import * as library from "../services/music/library.js";
+import { readLink } from "../services/music/importLinks.js";
+
+const previewLimit = access.accountLimit({
+  name: "share-preview",
+  windowMs: 60000,
+  max: 180,
+});
 
 const limit = access.accountLimit({
   name: "library",
@@ -17,6 +25,26 @@ const importLimit = access.accountLimit({
   windowMs: 24 * 60 * 60 * 1000,
   max: 40,
 });
+
+// Reading another service's playlist link asks that service a few times.
+const readLimit = access.accountLimit({
+  name: "import-read",
+  windowMs: 60 * 60 * 1000,
+  max: 60,
+});
+
+// Matching imported songs: 25 a call, so 10,000 songs a day.
+const matchLimit = access.accountLimit({
+  name: "import-match",
+  windowMs: 24 * 60 * 60 * 1000,
+  max: 400,
+});
+
+const limited = () =>
+  Object.assign(new Error("rate_limited"), {
+    status: 429,
+    code: "rate_limited",
+  });
 
 async function signedIn(req, res) {
   res.header("Cache-Control", "private, no-store");
@@ -38,7 +66,7 @@ async function reply(res, work) {
   try {
     return res.send(await work());
   } catch (error) {
-    if (error.status && error.status < 500) {
+    if (error.status && (error.status < 500 || error.status === 502)) {
       return res
         .status(error.status)
         .send({ error: error.code ?? "bad_request" });
@@ -59,6 +87,34 @@ export default async function musicLibraryRoutes(router) {
     );
 
   r("get", "/", (uuid) => library.summary(uuid));
+  r("put", "/playlists/:id/share", (uuid, p) =>
+    library.enableShare(uuid, p.id),
+  );
+  r("delete", "/playlists/:id/share", (uuid, p) =>
+    library.stopSharing(uuid, p.id),
+  );
+  r("get", "/saved", (uuid) => library.savedPlaylists(uuid));
+  r("put", "/shares/:token/save", (uuid, p) =>
+    library.saveShare(uuid, p.token, true),
+  );
+  r("delete", "/shares/:token/save", (uuid, p) =>
+    library.saveShare(uuid, p.token, false),
+  );
+  r("post", "/shares/:token/listen", (uuid, p) =>
+    library.readShare(p.token, uuid),
+  );
+  router.get("/shares/:token", async (req, res) => {
+    res.header("Cache-Control", "private, no-store");
+    const uuid = readSession(req)?.uuid;
+    return reply(res, async () => {
+      const wait = await previewLimit(uuid || req.ip);
+      if (wait) {
+        res.header("Retry-After", String(wait));
+        throw limited();
+      }
+      return library.readShare(req.params.token, uuid, req.query);
+    });
+  });
 
   r("get", "/playlists/:id", (uuid, p) => library.getPlaylist(uuid, p.id));
   r("post", "/playlists", (uuid, p, body) =>
@@ -117,6 +173,34 @@ export default async function musicLibraryRoutes(router) {
       },
     }),
   );
+  // Another service's playlist or album, by its share link
+  // (services/music/importLinks.js), then its songs matched 25 at a time and
+  // saved as one playlist.
+  r("post", "/import/read", async (uuid, p, body) => {
+    if (await readLimit(uuid)) throw limited();
+    let found;
+    try {
+      found = await readLink(body.url);
+    } catch (error) {
+      if (error.status) throw error;
+      throw Object.assign(new Error("upstream_failed"), {
+        status: 502,
+        code: "upstream_failed",
+      });
+    }
+    return {
+      ...found,
+      existing: await library.importedFrom(uuid, found.sourceId),
+    };
+  });
+  r("post", "/import/match", async (uuid, p, body) => {
+    if (await matchLimit(uuid)) throw limited();
+    return library.matchImport(body.songs);
+  });
+  r("post", "/import/save", async (uuid, p, body) => {
+    if (await importLimit(uuid)) throw limited();
+    return library.saveImport(uuid, body);
+  });
   r("post", "/import/recent", (uuid, p, body) =>
     library.importRecent(uuid, body),
   );

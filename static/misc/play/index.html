@@ -13,19 +13,19 @@
             document.documentElement.dataset.theme = allowedThemes.includes(theme) ? theme : "legacy";
         })();
     </script>
-    <link rel="stylesheet" type="text/css" href="/assets/css/style.css?v=5" />
-    <link rel="stylesheet" href="/assets/css/nav.css?v=6" />
+    <link rel="stylesheet" type="text/css" href="/assets/css/style.css?v=6" />
+    <link rel="stylesheet" href="/assets/css/nav.css?v=7" />
     <title>Google</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="author" content="Rednotsus" />
     <meta http-equiv="Cache-control" content="public">
     <meta charset="utf-8">
-    <script src="/assets/js/swap.js?v=4"></script>
+    <script src="/assets/js/swap.js?v=7"></script>
 
     <link rel="stylesheet" href="/assets/css/gameframe.css?v=15" />
-    <script src="/assets/js/script.js?v=38"></script>
+    <script src="/assets/js/script.js?v=40"></script>
 
-    <script src="/assets/js/cloud-saves.js?v=11"></script>
+    <script src="/assets/js/cloud-saves.js?v=13"></script>
 </head>
 
 <body>
@@ -96,7 +96,7 @@
             titleElement.textContent = title;
             byTextElement.textContent = 'By ' + author;
             // game-page.js shows the game's cover from the catalogue, or this.
-            gameIconElement.dataset.fallback = `https://cdn.jsdelivr.net/gh/55gms/assets@85081fc3e7b3466d167fa958b42dd7e1b160f8b8/misc/${encodeURIComponent(folder)}/img.webp`;
+            gameIconElement.dataset.fallback = `https://cdn.jsdelivr.net/gh/55gms/assets@815fc1819ca3feb044b5a85e62ec1f3914b4e3d4/misc/${encodeURIComponent(folder)}/img.webp`;
             gameIconElement.alt = title;
 
             // Only game documents: nothing outside /misc/, and not this page.

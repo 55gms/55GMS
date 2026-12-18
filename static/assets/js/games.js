@@ -1,6 +1,5 @@
 // Wrapped so it can run again when swap.js brings the games page back.
 (function () {
-  const PRIORITY_THUMBNAILS = 24;
   const FAVORITES_KEY = "55gms.favoriteGames.v1";
   const RECENT_KEY = "55gms.recentGames.v1";
   const RECENT_LIMIT = 24;
@@ -56,21 +55,12 @@
     return `${game.name}|${game.url || game.image || game.author || ""}`;
   }
 
-  async function readCatalogue(response) {
-    const text = (await response.text()).trim();
-    if (text[0] === "[" || text[0] === "{") return JSON.parse(text);
-    const raw = atob(text.replace(/-/g, "+").replace(/_/g, "/"));
-    const bytes = new Uint8Array(raw.length - 16);
-    for (let i = 0; i < bytes.length; i++) {
-      bytes[i] = raw.charCodeAt(i + 16) ^ raw.charCodeAt(i % 16);
-    }
-    return JSON.parse(new TextDecoder().decode(bytes));
-  }
-
   document.addEventListener("DOMContentLoaded", () => {
-    document
-      .getElementById("retry-games")
-      ?.addEventListener("click", loadGames);
+    document.getElementById("retry-games")?.addEventListener("click", () => {
+      // games-list.js itself failed to load: only a reload brings it.
+      if (window.GMSGames) loadGames();
+      else location.reload();
+    });
     document
       .getElementById("game-view-select")
       ?.addEventListener("change", (event) => {
@@ -94,7 +84,6 @@
   async function loadGames() {
     const gameContainer = document.getElementById("game-container");
     const loadingContainer = document.getElementById("loading-container");
-    const progressBar = document.getElementById("progress-bar");
     const progressPercentage = document.getElementById("progress-percentage");
     const loadingText = document.getElementById("loading-text");
     const retryButton = document.getElementById("retry-games");
@@ -105,6 +94,15 @@
     orderedGameView = "all";
     gameContainer.replaceChildren();
     document.getElementById("game-empty").hidden = true;
+
+    // Loaded ahead (games-list.js): show the grid with no bar or entrance.
+    const ready = window.GMSGames?.ready();
+    if (ready) {
+      loadingContainer.style.display = "none";
+      showGames(ready, true);
+      return;
+    }
+
     loadingContainer.classList.remove("is-leaving");
     loadingContainer.style.height = "";
     loadingContainer.style.display = "flex";
@@ -115,36 +113,10 @@
     glideProgress(0.85, 700);
 
     try {
-      const response = await fetch("/assets/json/load/g.json");
-      if (!response.ok) {
-        throw new Error(`Request failed with status ${response.status}`);
-      }
-
-      const games = await readCatalogue(response);
-      games.sort((a, b) => a.name.localeCompare(b.name));
-      migrateStoredIds(games);
-
-      const cards = games.map(createGameCard).filter(Boolean);
-      const fragment = document.createDocumentFragment();
-      cards.forEach(({ card, image, imageUrl }, index) => {
-        if (index < PRIORITY_THUMBNAILS) image.fetchPriority = "high";
-        image.addEventListener(
-          "error",
-          () => card.classList.add("game-image-error"),
-          { once: true },
-        );
-        image.src = imageUrl;
-        fragment.appendChild(card);
-      });
-
-      gameCards = cards;
-      gameContainer.appendChild(fragment);
-
-      const searchbar = document.querySelector(".searchbar");
-      if (searchbar) {
-        searchbar.placeholder = `Click here or type to search through our ${games.length} games!`;
-      }
-      applyGameFilters();
+      const games = await window.GMSGames.list();
+      // Left for another page while the list was loading.
+      if (!gameContainer.isConnected) return;
+      const cards = showGames(games);
       animateFirstScreen(cards);
 
       await glideProgress(1, 110);
@@ -157,6 +129,37 @@
       retryButton.hidden = false;
       console.error("Error loading games:", error);
     }
+  }
+
+  // Builds the grid. `preloaded`: the first covers are likely here already, so
+  // they are drawn together with their cards.
+  function showGames(games, preloaded = false) {
+    migrateStoredIds(games);
+    const cards = games.map(createGameCard).filter(Boolean);
+    const fragment = document.createDocumentFragment();
+    cards.forEach(({ card, image, imageUrl }, index) => {
+      if (index < window.GMSGames.COVERS) {
+        image.fetchPriority = "high";
+        if (preloaded) image.decoding = "sync";
+      }
+      image.addEventListener(
+        "error",
+        () => card.classList.add("game-image-error"),
+        { once: true },
+      );
+      image.src = imageUrl;
+      fragment.appendChild(card);
+    });
+
+    gameCards = cards;
+    document.getElementById("game-container").appendChild(fragment);
+
+    const searchbar = document.querySelector(".searchbar");
+    if (searchbar) {
+      searchbar.placeholder = `Click here or type to search through our ${games.length} games!`;
+    }
+    applyGameFilters();
+    return cards;
   }
 
   function animateFirstScreen(cards) {

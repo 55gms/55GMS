@@ -20,16 +20,19 @@ import {
 } from "./utils/httpPerformance.js";
 
 import { createPublicFileSender } from "./utils/publicFiles.js";
+import { decompressBody } from "./utils/requestBody.js";
 import { mountProxyAssets } from "./utils/proxyAssets.js";
 import { mountAds } from "./utils/ads.js";
 import { createGameAssetFallback } from "./utils/gameAssets.js";
 import { mountLegacyPlayRedirects } from "./utils/legacyPlayPages.js";
 import {
+  CHAT_SOCKET_SCOPE,
   renewSessionCookie,
   SESSION_HEADER,
   verifyScopedToken,
 } from "./utils/sessionToken.js";
 import { createChatRoomAdmission } from "./utils/chatRooms.js";
+import { cleanActivity, createPresence } from "./services/presence.js";
 
 // Production runs the Rust Wisp server (epoxy-server) beside this one, and
 // Caddy sends /api/live/ and /wisp/ to it (docs/proxy-stack.md). Everywhere
@@ -107,6 +110,9 @@ try {
     strictPreflight: false,
   });
   app.register(formbody, { parser: qs.parse });
+  // Cloud saves gzip their larger uploads (cloud-saves.js). Fastify does not
+  // decompress request bodies itself, and bodyLimit counts the result.
+  app.addHook("preParsing", decompressBody);
   // Some clients post an empty JSON body for actions with no arguments.
   const parseJson = app.getDefaultJsonParser("error", "error");
   app.addContentTypeParser(
@@ -145,16 +151,24 @@ try {
     app.get(`/${tree}/*`, (req, res) => {
       // The router strips a trailing slash, but directory indexes need it.
       const directory = req.url.split("?", 1)[0].endsWith("/");
-      const file = req.params["*"] + (directory ? "/" : "");
-      if (tree === "assets") return sendPublicFile(req, res, file, root);
+      let file = req.params["*"] + (directory ? "/" : "");
+      if (tree === "assets") {
+        // Built pages put the per-build asset version in the path
+        // (/assets/v/<token>/...) so query-stripping CDNs (*.b-cdn.net) give
+        // each deploy its own cache key; map back to the file under assets/.
+        const versioned = /^v\/[\w.-]+\/(.+)$/.exec(file);
+        return sendPublicFile(req, res, versioned ? versioned[1] : file, root);
+      }
+      // The movie pages' own files carry it too: /misc/media/v/<token>/...
+      file = file.replace(/^media\/v\/[\w.-]+\//, "media/");
       return res.sendFile(file, root);
     });
   }
   mountProxyAssets(app);
   const hlsDist = dirname(fileURLToPath(import.meta.resolve("hls.js")));
-  app.get("/assets/lib/hls.light.min.js", (req, res) =>
-    res.sendFile("hls.light.min.js", hlsDist),
-  );
+  const sendHls = (req, res) => res.sendFile("hls.light.min.js", hlsDist);
+  app.get("/assets/lib/hls.light.min.js", sendHls);
+  app.get("/assets/v/:version/lib/hls.light.min.js", sendHls);
   mountAds(app, { accounts: features.accounts });
 
   const io = new SocketIO({
@@ -196,11 +210,6 @@ try {
     console.log("✅ Socket.IO Redis adapter connected.");
   }
 
-  async function hasOtherUserSocket(userUuid, currentSocketId) {
-    const sockets = await io.in(`user_${userUuid}`).fetchSockets();
-    return sockets.some((userSocket) => userSocket.id !== currentSocketId);
-  }
-
   function leaveAuthenticatedRooms(socket) {
     for (const room of socket.rooms) {
       if (
@@ -212,22 +221,7 @@ try {
     }
   }
 
-  async function markUserOffline(userUuid, lastSeen) {
-    await UserStatus.update(
-      {
-        isOnline: false,
-        lastSeen,
-        socketId: null,
-      },
-      { where: { userUuid } },
-    );
-
-    io.emit("user_status_change", {
-      userUuid,
-      isOnline: false,
-      lastSeen,
-    });
-  }
+  const presence = features.chat ? createPresence(io, features.models) : null;
 
   if (features.billing) {
     const { stripeWebhook } = await import("./routes/billing.js");
@@ -277,6 +271,11 @@ try {
 
   // Music handlers may opt into public caching after the renewal hook.
   app.addHook("onSend", async (req, res, payload) => {
+    if (req.url.startsWith("/music/s/")) {
+      res.headers(NO_STORE_HEADERS);
+      res.header("X-Robots-Tag", "noindex, nofollow");
+      res.header("Referrer-Policy", "no-referrer");
+    }
     if (
       req.routeOptions.url?.startsWith("/api/music/") &&
       (res.hasHeader(SESSION_HEADER) || res.hasHeader("set-cookie"))
@@ -382,9 +381,27 @@ try {
         );
     }
   }
+  let getUnreadCounts;
   if (features.chat) {
     const messaging = await import("./routes/messaging.js");
-    app.register(messaging.default, api);
+    getUnreadCounts = messaging.getUnreadCounts;
+    await features.models.sequelize.query(
+      'ALTER TABLE messages ADD COLUMN IF NOT EXISTS "playlistToken" VARCHAR(32)',
+    );
+    await features.models.sequelize.query(
+      "ALTER TABLE user_status ADD COLUMN IF NOT EXISTS activity JSONB",
+    );
+    app.register(messaging.default, {
+      ...api,
+      deliverPlaylist: async (message) => {
+        const members = await ChatMember.findAll({
+          where: { chatId: message.chatId },
+          attributes: ["userUuid"],
+          raw: true,
+        });
+        await deliverMessage(io, members, message);
+      },
+    });
   }
   app.register(searchRoutes, api);
   if (!features.music) {
@@ -432,6 +449,83 @@ try {
     app.addHook("onRequest", disabledPageRedirect(features));
   }
 
+  // Chat's composer relays from its socket. Music sends attachments through
+  // REST, so deliver the stored message to the same rooms from the server.
+  async function deliverMessage(source, chatMembers, message) {
+    const { chatId, senderUuid } = message;
+    source.to(`chat_${chatId}`).emit("new_message", message);
+    const recipients = chatMembers
+      .map((member) => member.userUuid)
+      .filter((uuid) => uuid !== senderUuid);
+    const recipientRooms = recipients.map((uuid) => `user_${uuid}`);
+    if (!recipientRooms.length) return;
+
+    // A user viewing this chat in any tab suppresses notifications in
+    // all of their tabs. Fetch the room union across workers in one call.
+    const recipientSockets = await io.in(recipientRooms).fetchSockets();
+    const viewingRooms = new Set(
+      recipientSockets
+        .filter(
+          (recipient) => String(recipient.data.activeChat) === String(chatId),
+        )
+        .map((recipient) => `user_${recipient.data.userUuid}`),
+    );
+    const notifyRooms = recipientRooms.filter(
+      (room) => !viewingRooms.has(room),
+    );
+    if (notifyRooms.length) {
+      source.to(notifyRooms).emit("new_message_notification", {
+        chatId,
+        content: message.content || "Shared a playlist",
+        id: message.id,
+        senderUuid,
+        senderUsername: message.senderUsername,
+        timestamp: new Date(),
+        isSystem: false,
+      });
+    }
+
+    // Pop-ups on the other pages (assets/js/chat-notify.js). They can cover
+    // a game, so nobody gets one from an account they blocked.
+    const alerted = recipients.filter(
+      (uuid) => !viewingRooms.has(`user_${uuid}`),
+    );
+    if (!alerted.length) return;
+    const blocks = await features.models.Friend.findAll({
+      where: {
+        requesterUuid: alerted,
+        addresseeUuid: senderUuid,
+        status: "blocked",
+      },
+      attributes: ["requesterUuid"],
+      raw: true,
+    }).catch((error) => {
+      console.error("Error checking blocks for a chat alert:", error);
+      return [];
+    });
+    const blockedBy = new Set(blocks.map((block) => block.requesterUuid));
+    const alertRooms = alerted
+      .filter((uuid) => !blockedBy.has(uuid))
+      .map((uuid) => `notify_${uuid}`);
+    if (alertRooms.length) {
+      io.to(alertRooms).emit("chat_alert", {
+        chatId,
+        content: String(message.content || "Shared a playlist").slice(0, 200),
+        senderUsername: message.senderUsername,
+      });
+    }
+  }
+
+  // The account a chat socket speaks for: the one its token names
+  // (/api/chat-socket-token). Chat payloads carry uuids, so a uuid alone
+  // proves nothing; it is taken only where the server has no sessions.
+  function chatSocketAccount(data) {
+    if (!process.env.ADMIN_TOKEN_SECRET) {
+      return typeof data?.uuid === "string" ? data.uuid : null;
+    }
+    return verifyScopedToken(data?.token, CHAT_SOCKET_SCOPE);
+  }
+
   io.on("connection", (socket) => {
     // Cloud save notices: a device joins its account's room with a token
     // from /api/saves-socket-token, since the handshake carries no session
@@ -474,7 +568,8 @@ try {
     socket.on("authenticate", async (data, ack) => {
       const reply = typeof ack === "function" ? ack : () => {};
       try {
-        const { uuid, joinChatRooms = false } = data ?? {};
+        const uuid = chatSocketAccount(data);
+        const { joinChatRooms = false } = data ?? {};
         if (!uuid) return reply({ ok: false });
 
         const authGen = roomAdmission.invalidateAll();
@@ -484,17 +579,8 @@ try {
           socket.data.activeChat = null;
           leaveAuthenticatedRooms(socket);
 
-          if (!(await hasOtherUserSocket(previousUuid, socket.id))) {
-            await markUserOffline(previousUuid, new Date());
-          }
+          presence.left(previousUuid);
         }
-
-        await UserStatus.upsert({
-          userUuid: uuid,
-          isOnline: true,
-          lastSeen: new Date(),
-          socketId: socket.id,
-        });
 
         if (
           !socket.connected ||
@@ -526,15 +612,43 @@ try {
           if (!joinedAll) return reply({ ok: false });
         }
 
-        socket.broadcast.emit("user_status_change", {
-          userUuid: uuid,
-          isOnline: true,
-        });
+        presence.refresh(uuid);
         reply({ ok: true });
       } catch (error) {
         console.error("Error during authentication:", error);
         reply({ ok: false });
       }
+    });
+
+    // Every page's own connection (assets/js/chat-notify.js): it hears of new
+    // messages, shows the account as online and reports what it is doing.
+    socket.on("chat_alerts_subscribe", async (data, ack) => {
+      const reply = typeof ack === "function" ? ack : () => {};
+      try {
+        const uuid = chatSocketAccount(data);
+        if (!uuid) return reply({ ok: false });
+        for (const room of socket.rooms) {
+          if (room.startsWith("notify_")) socket.leave(room);
+        }
+        socket.data.siteUuid = uuid;
+        setActivity(data?.activity);
+        await socket.join(`notify_${uuid}`);
+        presence.refresh(uuid);
+        reply({ ok: true, unread: await getUnreadCounts(uuid) });
+      } catch (error) {
+        console.error("Error subscribing to chat alerts:", error);
+        reply({ ok: false });
+      }
+    });
+
+    function setActivity(items) {
+      socket.data.activity = { items: cleanActivity(items), at: Date.now() };
+    }
+
+    socket.on("activity", (items) => {
+      if (!socket.data.siteUuid) return;
+      setActivity(items);
+      presence.refresh(socket.data.siteUuid);
     });
 
     socket.on("join_chat", async (chatId, ack) => {
@@ -613,7 +727,7 @@ try {
           // Unknown sender: the message is still relayed, unnamed.
         }
 
-        socket.to(`chat_${chatId}`).emit("new_message", {
+        await deliverMessage(socket, chatMembers, {
           chatId,
           content,
           senderUuid,
@@ -623,36 +737,6 @@ try {
           timestamp: new Date(),
           isSystem: false,
         });
-
-        const recipientRooms = chatMembers
-          .filter((member) => member.userUuid !== senderUuid)
-          .map((member) => `user_${member.userUuid}`);
-        if (!recipientRooms.length) return;
-
-        // A user viewing this chat in any tab suppresses notifications in
-        // all of their tabs. Fetch the room union across workers in one call.
-        const recipientSockets = await io.in(recipientRooms).fetchSockets();
-        const viewingRooms = new Set(
-          recipientSockets
-            .filter(
-              (recipient) =>
-                String(recipient.data.activeChat) === String(chatId),
-            )
-            .map((recipient) => `user_${recipient.data.userUuid}`),
-        );
-        const notifyRooms = recipientRooms.filter(
-          (room) => !viewingRooms.has(room),
-        );
-        if (notifyRooms.length) {
-          socket.to(notifyRooms).emit("new_message_notification", {
-            chatId,
-            content,
-            senderUuid,
-            senderUsername: finalSenderUsername,
-            timestamp: new Date(),
-            isSystem: false,
-          });
-        }
       } catch (error) {
         console.error("Error handling message:", error);
         socket.emit("error", "Failed to send message");
@@ -679,10 +763,12 @@ try {
 
         if (!userUuid) return;
 
-        await ChatMember.update(
+        const [updated] = await ChatMember.update(
           { lastReadAt: new Date() },
           { where: { chatId, userUuid } },
         );
+        if (!updated) return;
+        io.to(`notify_${userUuid}`).emit("chat_read", { chatId });
 
         socket.to(`chat_${chatId}`).emit("messages_read", {
           chatId,
@@ -694,38 +780,24 @@ try {
       }
     });
 
-    socket.on("heartbeat", async (data) => {
+    // Sent every few minutes by an open page, so the cleanup below does not
+    // take someone in a long game for gone.
+    socket.on("heartbeat", async () => {
       try {
-        const { uuid } = data;
-        if (!uuid) return;
-        if (socket.data.userUuid !== uuid) return;
-
-        await UserStatus.upsert({
-          userUuid: uuid,
-          isOnline: true,
-          lastSeen: new Date(),
-          socketId: socket.id,
-        });
+        const userUuid = socket.data.userUuid || socket.data.siteUuid;
+        if (!userUuid) return;
+        await UserStatus.update(
+          { isOnline: true, lastSeen: new Date() },
+          { where: { userUuid } },
+        );
       } catch (error) {
         console.error("Error handling heartbeat:", error);
       }
     });
 
-    socket.on("disconnecting", async () => {
+    socket.on("disconnecting", () => {
       roomAdmission.invalidateAll();
-      const userUuid = socket.data.userUuid;
-      socket.data.activeChat = null;
-
-      if (!userUuid || (await hasOtherUserSocket(userUuid, socket.id))) {
-        return;
-      }
-
-      const lastSeen = new Date();
-      try {
-        await markUserOffline(userUuid, lastSeen);
-      } catch (error) {
-        console.error("Error during disconnect:", error);
-      }
+      presence.left(socket.data.userUuid || socket.data.siteUuid);
     });
   });
 
@@ -736,7 +808,7 @@ try {
       const thirtyMinutesAgo = new Date(Date.now() - 30 * 60 * 1000);
 
       const [, staleUsers] = await UserStatus.update(
-        { isOnline: false, socketId: null },
+        { isOnline: false, socketId: null, activity: [] },
         {
           where: {
             isOnline: true,
@@ -747,7 +819,7 @@ try {
       );
 
       for (const user of staleUsers) {
-        io.emit("user_status_change", {
+        await presence.announce({
           userUuid: user.userUuid,
           isOnline: false,
           lastSeen: user.lastSeen,

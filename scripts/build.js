@@ -6,17 +6,19 @@ import {
   lstat,
   symlink,
   rename,
+  readFile,
   writeFile,
 } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { prepare } from "./build/prepare.js";
 import { makeSecrets } from "./build/secrets.js";
+import { obfuscateScripts, obfuscateMiscScripts } from "./build/javascript.js";
 import {
-  obfuscateScripts,
-  obfuscateMiscScripts,
-} from "./build/javascript.js";
-import { encodeCatalogue } from "./build/catalogue.js";
+  aliasPreviousCatalogues,
+  encodeCatalogue,
+  renameCatalogues,
+} from "./build/catalogue.js";
 import { transformHtml } from "./build/html.js";
 import { versionAssets } from "./build/asset-version.js";
 
@@ -88,6 +90,18 @@ async function removeStaleTempLinks(exceptName) {
   }
 }
 
+// The manifest of the build that is live now, for its catalogue names and the
+// older names it still serves; null when there is none.
+async function previousManifest() {
+  try {
+    return JSON.parse(
+      await readFile(path.join(DIST, "current", "manifest.json"), "utf8"),
+    );
+  } catch {
+    return null;
+  }
+}
+
 async function main() {
   const secrets = makeSecrets(); // { id, assetVersion, catalogueKey }
   const buildDir = path.join(BUILDS, secrets.id);
@@ -97,9 +111,16 @@ async function main() {
   await mkdir(outStatic, { recursive: true });
 
   await prepare(SRC, outStatic);
+  const catalogues = await renameCatalogues(outStatic);
   await obfuscateScripts(outStatic);
   await obfuscateMiscScripts(outStatic);
   await encodeCatalogue(outStatic, secrets.catalogueKey);
+  const catalogueAliases = await aliasPreviousCatalogues(
+    outStatic,
+    catalogues,
+    await previousManifest(),
+    path.join(DIST, "current", "static"),
+  );
   await transformHtml(outStatic);
   await versionAssets(outStatic, secrets.assetVersion);
 
@@ -110,6 +131,8 @@ async function main() {
         id: secrets.id,
         assetVersion: secrets.assetVersion,
         catalogueKey: secrets.catalogueKey.toString("hex"),
+        catalogues,
+        catalogueAliases,
         routes: {},
       },
       null,

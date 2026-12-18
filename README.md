@@ -1,63 +1,104 @@
+<div align="center">
+
+<a href="https://55gms.com"><img src="static/img/55gms.png" alt="55GMS logo" width="96" height="96"></a>
+
 # 55GMS
 
-Welcome to 55GMS, a website for unblocked games, apps, and proxies. Our goal is to provide a safe and enjoyable experience for users who want to access blocked content.
+55GMS is an open-source website for unblocked games, apps and web browsing. It serves a catalogue of more than 500 games alongside a built-in web proxy, with optional accounts, chat, music and cloud saves.
 
-![GitHub repo size](https://img.shields.io/github/repo-size/55gms/55gms)
-![Commit](https://img.shields.io/github/commit-activity/w/55gms/55gms)
-![Site](https://img.shields.io/website?url=https%3A%2F%2F55gms.com)
+[![Site](https://img.shields.io/website?url=https%3A%2F%2F55gms.com)](https://55gms.com)
 ![Uptime](https://img.shields.io/uptimerobot/ratio/7/m793507060-97e6bef63b62591b668ced4f)
+![Commit activity](https://img.shields.io/github/commit-activity/w/55gms/55gms)
+![Repository size](https://img.shields.io/github/repo-size/55gms/55gms)
+[![License: AGPL v3](https://img.shields.io/badge/license-AGPL--3.0-blue)](LICENSE)
+
+[Website](https://55gms.com) · [Setup](docs/setup.md) · [Self-hosting](docs/self-hosting.md) · [Documentation](docs/README.md) · [Contributing](CONTRIBUTING.md)
+
+</div>
+
+## Features
+
+These work with no configuration:
+
+- **Games and apps:** a searchable catalogue, with every game on one shared play page.
+- **Web proxy:** in-browser proxying built on Scramjet, Epoxy and Wisp.
+
+These are optional, and stay off until you [configure them](docs/setup.md#optional-features):
+
+- **Accounts and chat:** direct messages, group chats and friends, in real time.
+- **Cloud saves:** progress saved for each game and synced between devices.
+- **Music:** a player with playlists, lyrics and a personal library.
+- **Premium:** paid subscriptions through Stripe.
+
+## Quick start
+
+You need [Git](https://git-scm.com) and [Node.js](https://nodejs.org) 24.
+
+```bash
+git clone --depth 1 https://github.com/55gms/55GMS.git
+cd 55GMS
+npm install
+npm start
+```
+
+Open <http://localhost:8080>. Games, apps and the proxy work straight away, without a `.env` file or a database.
+
+To turn on accounts, chat and the other optional features, follow the [setup guide](docs/setup.md).
+
+## Deployment
+
+55GMS needs a host that runs Node.js and supports WebSockets. Static hosts such as GitHub Pages, Netlify and Cloudflare Pages will not work.
+
+| Option            | Best for                       | Get started                                                                                                       |
+| ----------------- | ------------------------------ | ----------------------------------------------------------------------------------------------------------------- |
+| VPS               | A permanent site               | [VPS guide](docs/self-hosting.md#vps)                                                                             |
+| Render            | A quick hosted copy            | [Deploy to Render](https://render.com/deploy?repo=https://github.com/55gms/55GMS)                                 |
+| Koyeb             | A quick hosted copy            | [Deploy to Koyeb](https://app.koyeb.com/deploy?type=git&repository=github.com/55gms/55GMS&branch=main&name=55gms) |
+| GitHub Codespaces | Trying it out, temporary links | [Codespaces guide](docs/self-hosting.md#github-codespaces)                                                        |
+
+## Tech stack
+
+| Part     | Built with                                          |
+| -------- | --------------------------------------------------- |
+| Server   | Node.js, Fastify, Socket.IO                         |
+| Database | PostgreSQL through Sequelize, with optional Redis   |
+| Frontend | HTML, CSS and JavaScript, with no framework         |
+| Proxy    | Scramjet, Epoxy and Wisp, all from Mercury Workshop |
+
+## Project structure
+
+```
+index.js      Server entry point
+config/       Database connection
+models/       Database models
+routes/       API routes
+services/     Accounts, saves, billing, music and game backends
+utils/        Shared server helpers
+static/       Website source: pages, scripts, styles and game pages
+scripts/      Build, database and game tools
+deploy/       Production deploy scripts
+docs/         Documentation
+```
+
+Game files live in a separate repository, [55gms/assets](https://github.com/55gms/assets), and are served through jsDelivr.
 
 ## Contributing
 
-Contributing to 55GMS is simple, all you need is to fork this repository and create a [pull request](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/creating-a-pull-request) that we will review and maybe merge.
+Bug fixes, new games and improvements are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) before you open a pull request.
 
-## Deploying
+- **Found a bug?** [Open an issue](https://github.com/55gms/55GMS/issues/new/choose).
+- **Found a security problem?** [Report it privately](https://github.com/55gms/55GMS/security/advisories/new).
 
-### Quick Deployment
-
-> [!NOTE]
-> You **can't** deploy to static hosts, like Netlify, Cloudflare Pages, or GitHub Pages.
-
-[![Deploy to Render](https://binbashbanana.github.io/deploy-buttons/buttons/remade/render.svg)](https://render.com/deploy?repo=https://github.com/55gms/55GMS)
-[![Deploy to Koyeb](https://binbashbanana.github.io/deploy-buttons/buttons/remade/koyeb.svg)](https://app.koyeb.com/deploy?type=git&repository=github.com/55gms/55GMS&branch=main&name=55gms)
-[![Deploy to Cyclic](https://binbashbanana.github.io/deploy-buttons/buttons/remade/cyclic.svg)](https://app.cyclic.sh/api/app/deploy/55gms/55GMS)
-
-### Deploy to Codespaces
-
-#### Note, Codespaces does not let your site run forever, if you leve the codespaces tab alone for to long it will turn your site off.
-
-At the top of this repo, click Code.
-![image](https://github.com/user-attachments/assets/f39210a7-33a2-4ee8-b8da-97a894ddbf03)
-
-Then click Create Codespaces on Main
-
-You should be redirected to a new page
-
-## It should automatically run so all you have to do is click public on the popup. If it does not follow the steps below. Then go below these two pictures to find how to access the site.
-
-In the terminal area, type `node .`
-![image](https://github.com/user-attachments/assets/ef75f5f1-e551-4332-8e60-7e4c8a2b563f)
-Click enter, you should see a popup on the bottom right
-![image](https://github.com/user-attachments/assets/7ebef636-6cde-474e-9ccc-b93f32906fe3)
-Click Make Public.
-
-Finally, Go to ports and click on the link.
-
-![image](https://github.com/user-attachments/assets/38b12552-aedb-442e-93c9-d2cda4904e49)
-
-### Deploy to a VPS
-
-Instructions to deploy to a VPS can be found on the wiki, or <a href='https://github.com/55gms/55GMS/wiki'>here</a>
-
-## Stats
-
-![Alt](https://repobeats.axiom.co/api/embed/aa0d492e7df85dd81f1e15509991745130be77cd.svg "Repobeats analytics image")
+![Repobeats analytics](https://repobeats.axiom.co/api/embed/aa0d492e7df85dd81f1e15509991745130be77cd.svg "Repobeats analytics image")
 
 ## Credits
 
-- [Interstellar](https://github.com/UseInterstellar/Interstellar) - Some of the proxy code and nav
-- [3kh0](https://gitlab.com/3kh0/3kh0-assets) - Some of games src
-
-### Contributors
+- [Mercury Workshop](https://github.com/MercuryWorkshop): Scramjet, Epoxy and Wisp
+- [Interstellar](https://github.com/UseInterstellar/Interstellar): some of the proxy and navigation code
+- [3kh0](https://gitlab.com/3kh0/3kh0-assets): some of the game sources
 
 [![Contributors](https://contrib.rocks/image?repo=55gms/55GMS)](https://github.com/55gms/55GMS/graphs/contributors)
+
+## License
+
+55GMS is licensed under the [GNU Affero General Public License v3.0](LICENSE).

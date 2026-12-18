@@ -25,12 +25,14 @@ const SETUP_YTDLP = path.join(ROOT, "scripts", "setup-yt-dlp.js");
 
 const RESOLVE_TIMEOUT = 60 * 1000;
 const QUEUE_TIMEOUT = 15 * 1000;
+const CHECK_TIMEOUT = 5 * 1000;
 const MAX_RESOLVING = 4;
 const MAX_QUEUE = 16;
 const UPDATE_EVERY = 24 * 60 * 60 * 1000;
 
-// Formats in order of preference. 140 is AAC in MP4 (~128 kbps), which every
-// browser plays; the saver picks the small Opus or AAC streams.
+// Formats in order of preference. The saver, which the player gets by default,
+// picks the small streams: 139 is AAC in MP4 (~48 kbps), which every browser
+// plays. 140 is the same at ~128 kbps.
 const FORMATS = {
   normal: "140/bestaudio[ext=m4a]/bestaudio",
   saver: "139/249/250/worstaudio[ext=m4a]/worstaudio",
@@ -193,6 +195,9 @@ async function lookup(id, quality, cookieFile) {
         copy,
         "--js-runtimes",
         `node:${process.execPath}`,
+        ...(process.env.FFMPEG_PATH
+          ? ["--ffmpeg-location", process.env.FFMPEG_PATH]
+          : []),
         "--match-filter",
         "!is_live",
         "--max-filesize",
@@ -205,7 +210,13 @@ async function lookup(id, quality, cookieFile) {
         "after_move:%(.{filepath,ext,duration})j",
       );
     } else {
-      args.push("--print", "%(.{url,ext,acodec,filesize,duration})j");
+      // The HLS playlist is another request, and its formats cannot be relayed.
+      args.push(
+        "--extractor-args",
+        "youtube:skip=hls",
+        "--print",
+        "%(.{url,ext,acodec,filesize,duration})j",
+      );
     }
     const out = await runYtdlp([...args, "--", id]);
     const info = JSON.parse(out.trim().split("\n").pop());
@@ -333,6 +344,22 @@ async function keep(id, quality, payload) {
   }
 }
 
+// Whether googlevideo refuses this URL. A refused one mostly stays refused,
+// while a fresh lookup's works. Anything unclear counts as not refused.
+async function isRefused(url, signal) {
+  const timeout = AbortSignal.timeout(CHECK_TIMEOUT);
+  try {
+    const res = await fetch(url, {
+      headers: { "User-Agent": "Mozilla/5.0", Range: "bytes=0-1" },
+      signal: signal ? AbortSignal.any([signal, timeout]) : timeout,
+    });
+    res.body?.cancel().catch(() => {});
+    return res.status === 403 || res.status === 410;
+  } catch {
+    return false;
+  }
+}
+
 function awaitEntry(entry, signal) {
   if (signal?.aborted) return Promise.reject(abortError());
   entry.subscribers++;
@@ -365,21 +392,35 @@ function awaitEntry(entry, signal) {
 }
 
 // Where a song's audio is: kept on this server's disk ({kept: true}), or a
-// googlevideo URL ({kept: false, url, expires}). Never sent to the browser as
-// is; routes/music.js turns it into a ticket.
+// googlevideo URL ({kept: false, url, expires}). `quality` is the one found: a
+// song kept only at normal quality answers a saver request too, rather than
+// being downloaded again. Never sent to the browser as is; routes/music.js
+// turns it into a ticket. `ahead` is a song about to be needed: there is time
+// to check its URL and replace a refused one before the listener gets to it.
 export async function resolveSource(
   id,
-  { quality = "normal", fresh = false, signal, who } = {},
+  { quality = "saver", fresh = false, ahead = false, signal, who } = {},
 ) {
   if (signal?.aborted) throw abortError();
-  if (!FORMATS[quality]) quality = "normal";
+  if (!FORMATS[quality]) quality = "saver";
   // Every source asked for is a play, for the disk cache's expiry and its
   // permanent songs.
   store.play("audio", id, who);
-  const kept = await keptAudio(id, quality);
+  let kept = await keptAudio(id, quality);
+  if (!kept && quality === "saver") {
+    kept = await keptAudio(id, "normal");
+    if (kept) quality = "normal";
+  }
   if (signal?.aborted) throw abortError();
   if (kept) {
-    return { kept: true, mime: kept.type, duration: kept.duration ?? null };
+    kept = await store.repairAudio(keptName(id, quality), kept);
+    if (signal?.aborted) throw abortError();
+    return {
+      kept: true,
+      quality,
+      mime: kept.type,
+      duration: kept.duration ?? null,
+    };
   }
   const key = `${quality}:${id}`;
   let entry = fresh ? undefined : resolved.get(key);
@@ -413,12 +454,18 @@ export async function resolveSource(
   }
   const payload = await awaitEntry(entry, signal);
   if (payload.kept) {
-    return { kept: true, mime: payload.t, duration: payload.d };
+    return { kept: true, quality, mime: payload.t, duration: payload.d };
+  }
+  if (ahead && (await isRefused(payload.u, signal))) {
+    if (signal?.aborted) throw abortError();
+    return resolveSource(id, { quality, fresh: true, signal, who });
   }
   if (payload.l <= store.MAX_AUDIO_BYTES) keep(id, quality, payload);
   return {
     kept: false,
+    quality,
     url: payload.u,
+    size: payload.l,
     mime: payload.t,
     duration: payload.d,
     expires: payload.e,

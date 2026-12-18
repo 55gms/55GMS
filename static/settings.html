@@ -159,6 +159,37 @@
 
       <article class="settings-card">
         <div class="settings-card-header">
+          <i class="fa-solid fa-bell" aria-hidden="true"></i>
+          <div>
+            <h2>Chat</h2>
+            <p>New messages on every page, and what friends see you doing.</p>
+          </div>
+        </div>
+        <div class="settings-toggle-row">
+          <span id="chatNotifyLabel">Show notifications</span>
+          <label class="switch">
+            <input type="checkbox" id="chatNotify" aria-labelledby="chatNotifyLabel">
+            <span class="slider round"></span>
+          </label>
+        </div>
+        <div class="settings-toggle-row">
+          <span id="chatNotifyTextLabel">Show message text</span>
+          <label class="switch">
+            <input type="checkbox" id="chatNotifyText" aria-labelledby="chatNotifyTextLabel">
+            <span class="slider round"></span>
+          </label>
+        </div>
+        <div class="settings-toggle-row">
+          <span id="chatActivityLabel">Show friends my activity</span>
+          <label class="switch">
+            <input type="checkbox" id="chatActivity" aria-labelledby="chatActivityLabel">
+            <span class="slider round"></span>
+          </label>
+        </div>
+      </article>
+
+      <article class="settings-card">
+        <div class="settings-card-header">
           <i class="fa-solid fa-keyboard" aria-hidden="true"></i>
           <div>
             <h2>Panic key</h2>
@@ -231,6 +262,13 @@
           <span>55GMS banners</span>
           <label class="switch">
             <input type="checkbox" id="adsBanners" data-ad-source="banners">
+            <span class="slider round"></span>
+          </label>
+        </div>
+        <div class="settings-toggle-row">
+          <span>Audio ads</span>
+          <label class="switch">
+            <input type="checkbox" id="adsAudio" data-ad-source="audio">
             <span class="slider round"></span>
           </label>
         </div>

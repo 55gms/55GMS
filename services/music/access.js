@@ -161,6 +161,7 @@ export function ticketFor(uuid, id, quality, source, now = Date.now()) {
   const payload = { a: uuid, i: id, q: quality, t: source.mime };
   if (!source.kept) {
     payload.u = source.url;
+    if (source.size) payload.l = source.size;
     if (source.expires) expires = Math.min(expires, source.expires);
   }
   payload.x = expires;

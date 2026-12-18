@@ -1,7 +1,7 @@
 // One search for the Music page: YouTube Music (unfiltered and songs only)
 // and Deezer together, ranked so the song people mean comes first, with a
 // single top result (docs/music.md, "Search").
-import { TtlCache } from "./cache.js";
+import { SEARCH_CACHE, TtlCache, cachedOnDisk } from "./cache.js";
 import { deezerSearch, loose } from "./catalog.js";
 import * as ytmusic from "./ytmusic.js";
 
@@ -25,12 +25,9 @@ const cache = new TtlCache(2000);
 
 export function searchAll(q) {
   const query = normaliseQuery(q);
-  const hit = cache.get(query);
-  if (hit) return hit;
-  const value = run(query);
-  cache.set(query, value, 30 * MINUTE);
-  value.catch(() => cache.delete(query));
-  return value;
+  return cachedOnDisk(cache, `search-all:${query}`, SEARCH_CACHE, () =>
+    run(query),
+  );
 }
 
 const JUNK_WORDS =
@@ -92,9 +89,13 @@ async function run(query) {
       ),
     );
 
+  // The unfiltered search lists songs without their album or length; the
+  // songs search has both. A song both return is taken from the songs search,
+  // in the unfiltered search's place.
+  const fuller = new Map(songs.map((t) => [t.id, t]));
   // Videos become their song where there is one.
   const youtube = await ytmusic.preferSongs([
-    ...(everything?.tracks ?? []),
+    ...(everything?.tracks ?? []).map((t) => fuller.get(t.id) ?? t),
     ...songs,
   ]);
 
@@ -167,13 +168,18 @@ async function run(query) {
 
   // One of each song: the same title by the same artists is a repeat (a clean
   // and an explicit upload, a song found twice, or its video). The song
-  // upload wins over a video, then the earlier one.
+  // upload wins over a video, then a fuller entry (with duration and album),
+  // then the earlier one.
+  const richness = (t) =>
+    (t.videoType === "song" ? 4 : 0) +
+    (t.duration > 0 ? 2 : 0) +
+    (t.albumId ? 1 : 0);
   const best = new Map();
   for (const t of [...youtube, ...filled.filter(Boolean)]) {
     if (!t || junk(t.title)) continue;
     const same = `${loose(t.title)}|${artistNames(t).sort().join(",")}`;
     const held = best.get(same);
-    if (!held || (held.videoType !== "song" && t.videoType === "song")) {
+    if (!held || richness(t) > richness(held)) {
       best.set(same, t);
     }
   }
@@ -212,13 +218,15 @@ async function run(query) {
   const shown = (t) => {
     const d = filledFor.get(t.id);
     if (!d || t.videoType === "song") return t;
-    return {
+    const cleaned = {
       ...t,
       title: d.title,
       artist: d.artists.join(", "),
       artists: d.artists.map((name) => ({ id: null, name })),
       album: d.album || t.album,
     };
+    ytmusic.rememberTrack(cleaned, { prefer: true });
+    return cleaned;
   };
   const ranked = kept
     .map((t, order) => ({ t, s: score(t, order) }))

@@ -13,14 +13,16 @@ It takes a left click with no modifier on an `<a>` to a swap page with no `targe
 ## A swap
 
 1. The page's HTML is fetched (hovering a link for 65 ms, or pressing on it, fetches it early; up to 8 pages are kept for 60 s).
-2. Its stylesheets that are not shared load switched off (`media="not all"`), for at most 3 s.
+2. Its stylesheets that are not shared load switched off (`media="not all"`), for at most 3 s. They ask for `fetchpriority="high"`: Chrome otherwise fetches a stylesheet whose media does not match at its lowest priority, behind the page's images, and it could miss the 3 s. Hovering a link preloads its page's stylesheets too. A shared stylesheet the current page lacks is added (and waited for) as it is.
 3. The old page is left (see "Page scope"), then in one step (a View Transition where supported and motion is not reduced): the old page's styles go and the new ones switch on, the `<title>` and description change, every `<body>` child except `[data-gms-keep]` elements is replaced, and the URL is pushed.
 4. The new page's scripts run in document order: external ones as new `<script>` elements (awaited), inline ones inside a `{ }` block (so their `const` and `let` can be declared again on a later visit) with a `sourceURL`. Shared scripts already loaded are skipped.
 5. `DOMContentLoaded` and `load` listeners those scripts added are called, then `gmsPageReady()` (`script.js`: tab title and icon, the play page's analytics event, ad slots), then `gms:swap` is dispatched on `window`.
 
 Any error fetching, parsing or running the page logs `[swap]` and loads the URL normally.
 
-Shared, never reloaded: `script.js`, `swap.js`, `font.js`, `easteregg.min.js`, `assets/sj/hiring.js`, socket.io, SweetAlert, `cloud-saves.js` and `music-*.js`; styles `style.css`, `nav.css`, `music-player.css`, Font Awesome and Google Fonts. URLs are compared without their query, as the build rewrites `?v=`.
+Shared, never reloaded: `script.js`, `swap.js`, `font.js`, `easteregg.min.js`, `assets/sj/hiring.js`, socket.io, SweetAlert, `cloud-saves.js` and `music-*.js`; styles `style.css`, `nav.css`, `music-player.css`, Font Awesome and Google Fonts. URLs are compared without their query or `/assets/v/<token>/` prefix, as the build versions asset paths.
+
+Stylesheets must not `@import` from another site: the browser holds the whole sheet back until the import answers, so on a network that blocks or stalls it the page stays blank, or swaps in unstyled after `STYLE_TIMEOUT`. Roboto, Geist and Geist Mono are `@font-face` rules in `style.css` (and `browser.css`) whose files load from jsDelivr at a pinned version; a font file that is slow or blocked only leaves the fallback font showing.
 
 ## Page scope
 
@@ -43,4 +45,8 @@ Each entry `swap.js` makes holds `{gmsSwap: true, scroll}`. On `popstate` it swa
 
 ## API
 
-`window.GMSSwap = {go(url, {replace}), native, music(), isSwapPage(url), pageKey(url)}`. `music()` imports `/assets/js/music-player.js` once and resolves to the player; it runs at boot when `sessionStorage["gms-music-session"]` exists.
+`window.GMSSwap = {go(url, {replace}), prefetch(url), native, music(), isSwapPage(url), pageKey(url)}`. `prefetch()` fetches a page and preloads its stylesheets and own scripts; hovering a link calls it. `music()` imports `/assets/js/music-player.js` once and resolves to the player; it runs at boot when `sessionStorage["gms-music-session"]` exists.
+
+## The Games page, ahead of the click
+
+`assets/js/games-list.js` holds the game list in `window.GMSGames` for 10 minutes, across swaps. On the homepage, once it is loaded and idle (or at once when a link to `/g` is hovered, focused or touched), it prefetches `/g`, the list and the first 24 covers. With data saver on or a 2G connection, only hovering, focusing or touching does so, and without the covers. When the list is in memory, `games.js` builds the grid with no loading bar.

@@ -2,7 +2,7 @@
 // recommendations, charts and lyrics, normalised into the flat shapes the
 // client reads. Audio is resolved separately (services/music/streams.js).
 import { Innertube, Log } from "youtubei.js";
-import { TtlCache } from "./cache.js";
+import { SEARCH_CACHE, TtlCache, cachedOnDisk } from "./cache.js";
 import * as store from "./store.js";
 import { matchTrack } from "./catalog.js";
 import { coverPaths, rememberSource, validCover } from "./covers.js";
@@ -159,7 +159,7 @@ export function normaliseTrack(item, extra = {}) {
   const { cover, art } = validCover("album", albumId)
     ? coverFor("album", albumId, item)
     : coverFor("track", id, item);
-  return {
+  const track = {
     id,
     title: text(item.title ?? item.name),
     artist: artists.map((a) => a.name).join(", ") || extra.artist || "",
@@ -176,6 +176,8 @@ export function normaliseTrack(item, extra = {}) {
     videoType: videoType(item),
     stream: `/api/music/source/${id}`,
   };
+  rememberTrack(track);
+  return track;
 }
 
 // "song" for the audio-only upload of a release (YouTube's ATV type), "video"
@@ -328,9 +330,10 @@ const DAY = 24 * HOUR;
 export function search(query, type = "songs") {
   const kind = { songs: "song", albums: "album", artists: "artist" }[type];
   if (!kind) throw Object.assign(new Error("unknown type"), { status: 400 });
-  return cached(
+  return cachedOnDisk(
+    cache,
     `search:${type}:${query.toLowerCase()}`,
-    30 * MINUTE,
+    SEARCH_CACHE,
     async () => {
       const client = await yt();
       const result = await client.music.search(query, { type: kind });
@@ -408,25 +411,91 @@ export async function searchEverything(query) {
   return out;
 }
 
+const seenTracks = new TtlCache(20_000);
+
+// Notes a track's title, artists, album and duration as normalising sees it,
+// so a lyrics lookup can ask LRCLIB straight away without a YouTube or
+// catalogue round-trip. Written to disk once per id per worker; `prefer`
+// (a search entry cleaned with Deezer) replaces a raw YouTube one.
+export function rememberTrack(track, { prefer = false } = {}) {
+  if (!track?.id || !/^[A-Za-z0-9_-]{11}$/.test(track.id)) return;
+  const artist = track.artists?.[0]?.name || track.artist;
+  if (!track.title || !artist) return;
+  const known = seenTracks.get(track.id);
+  if (known && !prefer) return;
+  const hint = {
+    id: track.id,
+    title: track.title,
+    artist: track.artist || artist,
+    artists: track.artists?.length
+      ? track.artists
+      : [{ id: null, name: artist }],
+    album: track.album || "",
+    duration: track.duration || 0,
+    videoType: track.videoType || "song",
+  };
+  if (
+    known &&
+    known.title === hint.title &&
+    known.artist === hint.artist &&
+    known.album === hint.album &&
+    known.duration === hint.duration
+  ) {
+    return;
+  }
+  seenTracks.set(track.id, hint, DAY);
+  store.writeJson(`track-hint:${track.id}`, hint, { played: false });
+}
+
+// The fastest metadata available for a track: the catalogue-checked track if
+// already cached in memory or on disk, else the hint seen while normalising
+// search/album/playlist/chart results, else YouTube Music's raw track without
+// the Deezer/MusicBrainz catalogue check.
+export async function peekTrack(id) {
+  const key = `v2:track:${id}`;
+  const hit = cache.get(key);
+  if (hit) {
+    try {
+      const value = await hit;
+      if (value) return { track: value, checked: true };
+    } catch {}
+  }
+  const disk = await store.readJson(key);
+  if (disk?.value) return { track: disk.value, checked: true };
+  const seen = seenTracks.get(id);
+  if (seen) return { track: seen, checked: false };
+  const hint = await store.readJson(`track-hint:${id}`);
+  if (hint?.value) {
+    seenTracks.set(id, hint.value, DAY);
+    return { track: hint.value, checked: false };
+  }
+  return { track: await youtubeTrack(id), checked: false };
+}
+
 export function track(id) {
-  return kept(`v2:track:${id}`, 6 * HOUR, async () => {
+  return kept(`v2:track:${id}`, 6 * HOUR, async () =>
+    withCatalogue(await youtubeTrack(id)),
+  );
+}
+
+// A track as YouTube Music has it, without the catalogue's title and album.
+export function youtubeTrack(id) {
+  return cached(`yttrack:${id}`, 6 * HOUR, async () => {
     const client = await yt();
     // The up-next queue's first entry is the track itself, with album and
     // artist links that the player response lacks.
     const next = await client.music.getUpNext(id, false).catch(() => null);
     const first = next?.contents?.find((c) => c.video_id === id);
-    if (first) return withCatalogue(normaliseTrack(first));
+    if (first) return normaliseTrack(first);
     const info = await client.music.getInfo(id);
     const b = info.basic_info;
-    return withCatalogue(
-      normaliseTrack({
-        id: b.id,
-        title: b.title,
-        author: { name: b.author, channel_id: b.channel_id },
-        duration: b.duration,
-        thumbnail: b.thumbnail,
-      }),
-    );
+    return normaliseTrack({
+      id: b.id,
+      title: b.title,
+      author: { name: b.author, channel_id: b.channel_id },
+      duration: b.duration,
+      thumbnail: b.thumbnail,
+    });
   });
 }
 
@@ -701,6 +770,28 @@ export function playlist(id) {
       tracks,
     };
   });
+}
+
+// Every song of a playlist (up to `max`), following its continuations, for
+// imports. Not cached: an import reads a playlist once.
+export async function playlistAll(id, max = 5000) {
+  const client = await yt();
+  let page = await client.music.getPlaylist(id);
+  const header = page.header ?? {};
+  const items = [...(page.contents ?? [])];
+  for (let i = 0; i < 60 && items.length < max && page.has_continuation; i++) {
+    page = await page.getContinuation();
+    items.push(...(page.contents ?? []));
+  }
+  const tracks = await preferSongs(
+    compact(items.filter(isTrack).map((t) => normaliseTrack(t))),
+  );
+  return {
+    title: text(header.title),
+    subtitle: text(header.subtitle ?? header.strapline_text_one),
+    image: bestImage(header),
+    tracks: tracks.slice(0, max),
+  };
 }
 
 // Where a cover's image is on YouTube Music, looked up fresh: the album's or

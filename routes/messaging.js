@@ -10,6 +10,11 @@ import {
 } from "../services/friendships.js";
 import { trimChatMessages } from "../services/messageRetention.js";
 import accounts from "../services/accounts.js";
+import {
+  CHAT_SOCKET_SCOPE,
+  createScopedToken,
+  readSession,
+} from "../utils/sessionToken.js";
 import { noteSeen } from "../utils/lastSeen.js";
 import {
   Chat,
@@ -21,12 +26,22 @@ import {
 } from "../models/index.js";
 const UNKNOWN_USER = { username: "Unknown User", avatar: null };
 const MAX_MESSAGES_PAGE = 200;
+const SOCKET_TOKEN_TTL_MS = 10 * 60 * 1000;
 
-// Middleware to authenticate user via UUID
+// The account a chat request acts for. Where sessions are configured it must
+// be the signed-in one: a uuid alone is known to everyone the account has
+// chatted with. Without sessions (no ADMIN_TOKEN_SECRET) the uuid is all
+// there is.
 const authenticateUser = (req, res, done) => {
   const uuid = req.headers["x-user-uuid"] || req.body?.uuid;
   if (!uuid) {
     return res.status(401).send({ error: "Authentication required" });
+  }
+  if (process.env.ADMIN_TOKEN_SECRET) {
+    const session = readSession(req)?.uuid;
+    if (!session || String(session) !== String(uuid)) {
+      return res.status(401).send({ error: "sign_in_again" });
+    }
   }
   req.userUuid = uuid;
   noteSeen(uuid);
@@ -51,8 +66,25 @@ const requireChosenHandle = async (req, res) => {
   }
 };
 
-export default async function messagingRoutes(router) {
+export default async function messagingRoutes(
+  router,
+  { deliverPlaylist } = {},
+) {
   router.addHook("preHandler", authenticateUser);
+  // What a chat socket signs in with, as the Socket.IO handshake carries no
+  // session. Null where there are no sessions (no ADMIN_TOKEN_SECRET): the
+  // socket then takes the uuid, as these routes do.
+  router.post("/chat-socket-token", (req, res) => {
+    if (!process.env.ADMIN_TOKEN_SECRET) return res.send({ token: null });
+    return res.send({
+      token: createScopedToken(
+        String(req.userUuid),
+        CHAT_SOCKET_SCOPE,
+        SOCKET_TOKEN_TTL_MS,
+      ),
+    });
+  });
+
   // GET /chats/:chatId/members
   router.get("/chats/:chatId/members", async (req, res) => {
     try {
@@ -234,9 +266,20 @@ export default async function messagingRoutes(router) {
     async (req, res) => {
       try {
         const { chatId } = req.params;
-        const { content } = req.body;
-
-        if (typeof content !== "string" || content.trim().length === 0) {
+        const { content = "", playlistToken = null } = req.body;
+        if (playlistToken !== null) {
+          if (readSession(req)?.uuid !== req.userUuid)
+            return res.status(401).send({ error: "sign_in" });
+          if (
+            typeof playlistToken !== "string" ||
+            !/^[\w-]{32}$/.test(playlistToken)
+          )
+            return res.status(404).send({ error: "unavailable" });
+        }
+        if (
+          typeof content !== "string" ||
+          (!playlistToken && content.trim().length === 0)
+        ) {
           return res.status(400).send({ error: "Message content is required" });
         }
 
@@ -309,6 +352,13 @@ export default async function messagingRoutes(router) {
           }
         }
 
+        if (playlistToken) {
+          const [active] = await sequelize.query(
+            "SELECT 1 FROM music_shares WHERE token=:playlistToken",
+            { type: QueryTypes.SELECT, replacements: { playlistToken } },
+          );
+          if (!active) return res.status(404).send({ error: "unavailable" });
+        }
         // Create message and update chat's last activity
         const [message] = await Promise.all([
           Message.create({
@@ -316,6 +366,7 @@ export default async function messagingRoutes(router) {
             senderUuid: req.userUuid,
             senderUsername,
             content: sanitizedContent,
+            playlistToken,
             // System notices ("… has left this group") are written by the
             // server; a client must not be able to post one.
             isSystem: false,
@@ -329,6 +380,11 @@ export default async function messagingRoutes(router) {
         };
 
         res.status(201).send(messageWithUsername);
+        if (playlistToken && deliverPlaylist) {
+          void deliverPlaylist(messageWithUsername).catch((error) =>
+            console.error("Error relaying playlist:", error),
+          );
+        }
 
         // Enforce max 200 messages per chat. The sender doesn't need to wait on it.
         void trimChatMessages(chatId).catch((error) => {
@@ -587,6 +643,7 @@ export default async function messagingRoutes(router) {
           premium: Boolean(userData.premium),
           isOnline: status?.isOnline || false,
           lastSeen: status?.lastSeen ?? null,
+          activity: status?.isOnline ? (status.activity ?? []) : [],
         };
       });
 
@@ -1012,7 +1069,7 @@ export async function getChatMessageMap(userChats, userUuid) {
     `SELECT requested.chat_id AS "requestedChatId", latest.*, unread.count AS "unreadCount"
        FROM unnest($chatIds::uuid[], $lastReads::timestamptz[]) AS requested(chat_id, last_read)
        LEFT JOIN LATERAL (
-         SELECT m.id, m."chatId", m."senderUuid", m."senderUsername", m.content,
+         SELECT m.id, m."chatId", m."senderUuid", m."senderUsername", m.content, m."playlistToken",
                 m."isEdited", m."editedAt", m."isSystem", m."createdAt", m."updatedAt"
            FROM messages m
           WHERE m."chatId" = requested.chat_id
@@ -1044,6 +1101,22 @@ export async function getChatMessageMap(userChats, userUuid) {
       },
     ]),
   );
+}
+
+// Unread messages in each of an account's chats that has any, by chat id.
+export async function getUnreadCounts(userUuid) {
+  const rows = await sequelize.query(
+    `SELECT cm."chatId", count(*)::int AS count
+       FROM chat_members cm
+       JOIN messages m
+         ON m."chatId" = cm."chatId"
+        AND m."createdAt" > COALESCE(cm."lastReadAt", 'epoch')
+        AND m."senderUuid" <> cm."userUuid"
+      WHERE cm."userUuid" = $userUuid
+      GROUP BY cm."chatId"`,
+    { bind: { userUuid }, type: QueryTypes.SELECT },
+  );
+  return Object.fromEntries(rows.map(({ chatId, count }) => [chatId, count]));
 }
 
 export function formatUserChats(

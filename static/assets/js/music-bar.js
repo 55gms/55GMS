@@ -1,3 +1,4 @@
+import { adCover, countdown, adControls } from "/assets/js/music-ad-view.js";
 // The full player bar: the song with its like button, the controls with the
 // progress slider, then lyrics, queue and volume. The lyrics view shows it
 // along its bottom; the Music page shows it in its own panel.
@@ -6,16 +7,18 @@ import {
   isLiked,
   likedIds,
   onLiked,
+  prefetchLyrics,
   setLiked,
 } from "/assets/js/music-api.js?v=1";
 import { icon, time } from "/assets/js/music-icons.js?v=1";
 
-// opts: {onLyrics(), onQueue(), lyricsOpen: () => boolean, showCover}
+// opts: {onLyrics(), onQueue(), onCover(), lyricsOpen: () => boolean, showCover, linkMetadata, seekPreview}
+// The cover opens the lyrics view (onCover, else onLyrics), as TIDAL's does.
 export function mountBar(el, music, opts = {}) {
   el.classList.add("gms-bar", "gms-music");
   el.innerHTML = `
     <div class="bar-now">
-      <img alt="" hidden>
+      <button type="button" class="bar-cover" aria-label="Open now playing" hidden><img alt=""><span class="cover-open" aria-hidden="true">${icon("expand")}</span></button>
       <div class="bar-text"><b></b><small></small></div>
       <button type="button" class="like" aria-label="Like" aria-pressed="false">${icon("heart")}</button>
     </div>
@@ -38,8 +41,13 @@ export function mountBar(el, music, opts = {}) {
 
   const $ = (s) => el.querySelector(s);
   const nowEl = $(".bar-now");
-  const img = $(".bar-now img");
-  img.addEventListener("error", () => (img.hidden = true));
+  const cover = $(".bar-cover");
+  const img = $(".bar-cover img");
+  img.addEventListener("error", () => (cover.hidden = true));
+  img.addEventListener("load", () => {
+    if (opts.showCover !== false && music.state.track?.cover)
+      cover.hidden = false;
+  });
   const title = $(".bar-text b");
   const artist = $(".bar-text small");
   const like = $(".like");
@@ -54,6 +62,8 @@ export function mountBar(el, music, opts = {}) {
   const volBtn = $(".vol");
   let seeking = false;
   let lastVolume = 1;
+  const updateControls = adControls(el);
+  const updateCover = adCover(cover);
   let trackId = null;
 
   const fill = (range) => {
@@ -68,9 +78,26 @@ export function mountBar(el, music, opts = {}) {
     like.setAttribute("aria-label", on ? "Unlike" : "Like");
   }
 
+  function metadata(text, kind, id) {
+    if (!text || !opts.linkMetadata || !id) return text || "";
+    const link = document.createElement("a");
+    link.href = `/music/${kind}/${encodeURIComponent(id)}`;
+    link.textContent = text;
+    return link;
+  }
+
   function render(s) {
+    updateControls(s.ad);
+    if (opts.showCover !== false) updateCover(s.ad);
     const t = s.track;
-    if (t?.id !== trackId) {
+    if (s.ad) {
+      trackId = null;
+      title.textContent = "Advertisement";
+      title.title = "Advertisement";
+      artist.title = "";
+      seeking = false;
+      artist.textContent = countdown(s.ad);
+    } else if (t?.id !== trackId) {
       // Replays the settle-in animation for the new song.
       if (trackId && t) {
         nowEl.classList.remove("is-new");
@@ -78,15 +105,28 @@ export function mountBar(el, music, opts = {}) {
         nowEl.classList.add("is-new");
       }
       trackId = t?.id ?? null;
-      title.textContent = t?.title ?? "";
-      artist.textContent = t?.artist ?? "";
+      title.replaceChildren(metadata(t?.title, "album", t?.albumId));
+      title.title = t?.title || "";
+      artist.title = t?.artist || "";
+      if (opts.linkMetadata && Array.isArray(t?.artists) && t.artists.length) {
+        artist.replaceChildren();
+        for (const a of t.artists) {
+          if (artist.childNodes.length) artist.append(", ");
+          artist.append(metadata(a.name, "artist", a.id));
+        }
+      } else artist.replaceChildren(metadata(t?.artist, "artist", t?.artistId));
+      seeking = false;
       if (opts.showCover !== false && t?.cover) {
-        img.src = t.cover;
         img.hidden = false;
-      } else img.hidden = true;
+        delete img.dataset.retried;
+        img.src = t.cover;
+        cover.hidden = false;
+      } else cover.hidden = true;
       showLike();
     }
     playBtn.classList.toggle("is-paused", !s.playing);
+    playBtn.classList.toggle("is-buffering", s.buffering);
+    playBtn.setAttribute("aria-busy", String(s.buffering));
     playBtn.innerHTML = icon(s.playing ? "pause" : "play");
     playBtn.setAttribute("aria-label", s.playing ? "Pause" : "Play");
     shuffleBtn.classList.toggle("is-on", s.shuffle);
@@ -95,10 +135,16 @@ export function mountBar(el, music, opts = {}) {
     repeatBtn.innerHTML = icon(s.repeat === "one" ? "repeat1" : "repeat");
     repeatBtn.setAttribute("aria-label", `Repeat: ${s.repeat}`);
     lyricsBtn.classList.toggle("is-on", Boolean(opts.lyricsOpen?.()));
-    if (document.activeElement !== vol) vol.value = String(s.volume);
+    vol.value = String(s.volume);
+    volBtn.setAttribute("aria-label", s.volume === 0 ? "Unmute" : "Mute");
     fill(vol);
     volBtn.innerHTML = icon(s.volume === 0 ? "mute" : "volume");
     showTime(s.position, s.duration);
+    if (s.ad) {
+      pos.textContent = countdown(s.ad);
+      dur.textContent = "";
+      seek.setAttribute("aria-valuetext", pos.textContent);
+    }
   }
 
   function showTime(position, duration) {
@@ -108,6 +154,10 @@ export function mountBar(el, music, opts = {}) {
     fill(seek);
     pos.textContent = time(position);
     dur.textContent = time(duration);
+    seek.setAttribute(
+      "aria-valuetext",
+      `${pos.textContent} of ${dur.textContent}`,
+    );
   }
 
   playBtn.addEventListener("click", () => music.toggle());
@@ -120,10 +170,39 @@ export function mountBar(el, music, opts = {}) {
     const order = ["off", "all", "one"];
     music.setRepeat(order[(order.indexOf(music.state.repeat) + 1) % 3]);
   });
+  if (opts.seekPreview) {
+    const hint = document.createElement("span");
+    hint.className = "seek-hint";
+    hint.hidden = true;
+    hint.setAttribute("aria-hidden", "true");
+    seek.parentElement.appendChild(hint);
+    seek.addEventListener("pointermove", (event) => {
+      if (
+        seek.disabled ||
+        event.pointerType === "touch" ||
+        !music.state.duration
+      )
+        return;
+      const { left, width } = seek.getBoundingClientRect();
+      const x = Math.min(width, Math.max(0, event.clientX - left));
+      hint.textContent = time((music.state.duration * x) / width);
+      hint.style.left = `${seek.offsetLeft + x}px`;
+      hint.hidden = false;
+    });
+    seek.addEventListener("pointerleave", () => (hint.hidden = true));
+  }
   seek.addEventListener("input", () => {
     seeking = true;
     fill(seek);
     pos.textContent = time(seek.value);
+    seek.setAttribute(
+      "aria-valuetext",
+      `${pos.textContent} of ${dur.textContent}`,
+    );
+  });
+  seek.addEventListener("pointercancel", () => {
+    seeking = false;
+    showTime(music.state.position, music.state.duration);
   });
   seek.addEventListener("change", () => {
     seeking = false;
@@ -138,7 +217,13 @@ export function mountBar(el, music, opts = {}) {
     if (v > 0) lastVolume = v;
     music.setVolume(v > 0 ? 0 : lastVolume || 1);
   });
+  const warmLyrics = () => prefetchLyrics(music.state.track?.id);
+  lyricsBtn.addEventListener("pointerenter", warmLyrics);
+  lyricsBtn.addEventListener("focus", warmLyrics);
+  cover.addEventListener("pointerenter", warmLyrics);
+  cover.addEventListener("focus", warmLyrics);
   lyricsBtn.addEventListener("click", () => opts.onLyrics?.());
+  cover.addEventListener("click", () => (opts.onCover ?? opts.onLyrics)?.());
   $(".queue").addEventListener("click", () => opts.onQueue?.());
   like.addEventListener("click", () => {
     const t = music.state.track;

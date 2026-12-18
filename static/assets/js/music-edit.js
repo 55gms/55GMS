@@ -6,6 +6,10 @@
 import { api, isLiked } from "/assets/js/music-api.js?v=1";
 import { escapeHtml as h, icon } from "/assets/js/music-icons.js?v=1";
 
+import { showShare } from "/assets/js/music-share-dialog.js";
+import { shareAction } from "/assets/js/music-shares.js";
+import { mosaic } from "/assets/js/music-views.js?v=2";
+
 const MAX_ADD = 500;
 
 export function installEditing(app) {
@@ -52,7 +56,8 @@ export function installEditing(app) {
     } else if (e.key === "Tab") closeMenu({ focus: false });
   }
 
-  // items: [{label, icon, run, disabled, sub: () => items}] or "-"
+  // items: [{label, icon, run, disabled, danger, sub: () => items}], "-" for a
+  // line, {playlist} for its cover and name, or {note} for a line of text
   function openMenu(anchor, items, { x, y } = {}) {
     closeMenu({ focus: false });
     menuAnchor = anchor;
@@ -83,10 +88,22 @@ export function installEditing(app) {
         menu.appendChild(document.createElement("hr"));
         continue;
       }
+      if (item.playlist || item.note) {
+        const p = item.playlist;
+        const head = document.createElement("div");
+        head.className = p ? "head" : "note";
+        head.setAttribute("role", "presentation");
+        if (p)
+          head.innerHTML = `${mosaic(p.covers)}<div><b>${h(p.name)}</b><small>${songs(p.count ?? 0)}</small></div>`;
+        else head.textContent = item.note;
+        menu.appendChild(head);
+        continue;
+      }
       const b = document.createElement("button");
       b.type = "button";
       b.setAttribute("role", "menuitem");
       b.disabled = Boolean(item.disabled);
+      b.classList.toggle("danger", Boolean(item.danger));
       b.innerHTML = `${item.icon ? icon(item.icon) : ""}<span>${h(item.label)}</span>${
         item.sub ? `<span class="sub">${icon("right")}</span>` : ""
       }`;
@@ -233,6 +250,37 @@ export function installEditing(app) {
     const own = entry?.ctx?.own;
     const missing = entry?.ctx?.missing?.[i];
     const liked = isLiked(track.id);
+    if (entry?.ctx.type === "shared") {
+      const run = (action) =>
+        shareAction(entry.ctx.id, action, {
+          entryId: track.entryId,
+          notify: app.toast,
+        });
+      return openMenu(
+        anchor,
+        [
+          {
+            label: "Play next",
+            icon: "listStart",
+            disabled: missing,
+            run: () => run("next"),
+          },
+          {
+            label: "Add to queue",
+            icon: "listPlus",
+            disabled: missing,
+            run: () => run("queue"),
+          },
+          {
+            label: "Add to playlist",
+            icon: "plus",
+            disabled: missing,
+            sub: addToItems([track]),
+          },
+        ],
+        at,
+      );
+    }
     const items = [
       {
         label: "Play next",
@@ -317,6 +365,26 @@ export function installEditing(app) {
     if (r?.track) songMenu(el, r.track, r);
   };
 
+  const shareItem = (p) => ({
+    label: "Share",
+    icon: "share",
+    run: () => showShare(app, p),
+  });
+
+  // Right-click on an owned playlist in the sidebar, Home or Collection.
+  main.addEventListener("contextmenu", (e) => {
+    const anchor = e.target.closest('a[href^="/music/playlist/"], .mu-head');
+    if (!anchor) return;
+    const p = anchor.matches("a")
+      ? app.lib?.playlists.find(
+          (p) => anchor.pathname === "/music/playlist/" + p.id,
+        )
+      : app.view()?._playlist;
+    if (!p) return;
+    e.preventDefault();
+    playlistMenu(anchor, p, { x: e.clientX, y: e.clientY });
+  });
+
   // Right-click on a song opens the same menu.
   main.addEventListener("contextmenu", (e) => {
     const row = e.target.closest(".mu-tr");
@@ -367,46 +435,97 @@ export function installEditing(app) {
 
   actions["new-playlist"] = () => newPlaylistField();
 
-  // --- playlist menu: rename, delete -----------------------------------------------
+  // --- playlist menu: play, share, rename, delete ----------------------------------
 
-  actions["playlist-menu"] = (el) => {
-    const view = app.view();
-    const p = view?._playlist;
-    if (!p) return;
+  // The ⋯ on the playlist's page, and a right-click on it anywhere. Away from
+  // its page the songs are fetched when a row that needs them is picked.
+  function playlistMenu(anchor, p, at) {
     const entry = [...app.lists().values()].find(
       (x) => x.ctx.own && x.ctx.id === p.id,
     );
-    const playable = entry
-      ? entry.tracks.filter((_, k) => !entry.ctx.missing?.[k])
-      : [];
-    openMenu(el, [
-      {
-        label: "Play next",
-        icon: "listStart",
-        disabled: !playable.length,
-        run: () => {
-          [...playable].reverse().forEach((t) => app.music.playNext(t));
-          app.toast("Plays next");
+    const open = app.view()?._playlist?.id === p.id && entry;
+    const none = open
+      ? !entry.tracks.some((_, k) => !entry.ctx.missing?.[k])
+      : !p.count;
+    const withSongs = (use) => async () => {
+      try {
+        const tracks = open
+          ? entry.tracks.filter((_, k) => !entry.ctx.missing?.[k])
+          : (await api(`library/playlists/${p.id}`)).tracks
+              .filter((r) => !r.missing)
+              .map((r) => r.track);
+        if (!tracks.length) return app.toast("Nothing here can play");
+        use(tracks);
+      } catch (e) {
+        failed(e, "load the playlist");
+      }
+    };
+    openMenu(
+      anchor,
+      [
+        { playlist: p },
+        {
+          label: "Play",
+          icon: "play",
+          disabled: none,
+          run: withSongs((tracks) =>
+            app.music?.play(tracks, 0, {
+              type: "playlist",
+              id: p.id,
+              title: p.name,
+              own: true,
+            }),
+          ),
         },
-      },
-      {
-        label: "Add to queue",
-        icon: "listPlus",
-        disabled: !playable.length,
-        run: () => (
-          app.music.enqueue(playable),
-          app.toast("Added to the queue")
-        ),
-      },
-      "-",
-      { label: "Rename", icon: "pencil", run: () => rename(p) },
-      {
-        label: "Delete playlist",
-        icon: "trash",
-        run: () => confirmDelete(el, p),
-      },
-    ]);
+        {
+          label: "Play next",
+          icon: "listStart",
+          disabled: none,
+          run: withSongs((tracks) => {
+            [...tracks].reverse().forEach((t) => app.music.playNext(t));
+            app.toast("Plays next");
+          }),
+        },
+        {
+          label: "Add to queue",
+          icon: "listPlus",
+          disabled: none,
+          run: withSongs((tracks) => {
+            app.music.enqueue(tracks);
+            app.toast("Added to the queue");
+          }),
+        },
+        "-",
+        shareItem(p),
+        { label: "Rename", icon: "pencil", run: () => openAndRename(p) },
+        "-",
+        {
+          label: "Delete playlist",
+          icon: "trash",
+          danger: true,
+          run: () => confirmDelete(anchor, p, at),
+        },
+      ],
+      at,
+    );
+  }
+
+  actions["playlist-menu"] = (el) => {
+    const p = app.view()?._playlist;
+    if (p) playlistMenu(el, p);
   };
+
+  // The name is edited in the heading of the playlist's own page.
+  async function openAndRename(p) {
+    if (app.view()?._playlist?.id === p.id) return rename(app.view()._playlist);
+    const path = `/music/playlist/${p.id}`;
+    app.navigate(path);
+    for (let i = 0; i < 50 && location.pathname === path; i++) {
+      const shown = app.view()?._playlist;
+      if (shown?.id === p.id) return rename(shown);
+      await new Promise((done) => setTimeout(done, 100));
+    }
+  }
 
   function rename(p) {
     const view = app.view();
@@ -456,28 +575,45 @@ export function installEditing(app) {
     input.addEventListener("blur", () => done(true));
   }
 
-  function confirmDelete(anchor, p) {
-    openMenu(anchor, [
-      {
-        label: `Delete “${p.name}”? This can't be undone.`,
-        icon: "trash",
-        run: () => remove(p),
-      },
-      { label: "Keep it", icon: "left", run: () => {} },
-    ]);
+  function confirmDelete(anchor, p, at) {
+    openMenu(
+      anchor,
+      [
+        { playlist: p },
+        { note: "Delete this playlist? This can’t be undone." },
+        { label: "Keep it", icon: "left", run: () => {} },
+        {
+          label: "Delete playlist",
+          icon: "trash",
+          danger: true,
+          run: () => remove(p),
+        },
+      ],
+      at,
+    );
   }
 
   async function remove(p) {
     const lib = app.lib;
     const before = lib ? [...lib.playlists] : null;
     if (lib) lib.playlists = lib.playlists.filter((x) => x.id !== p.id);
-    app.navigate("/music/collection", { replace: true });
+    const open = app.view()?._playlist?.id === p.id;
+    if (open) app.navigate("/music/collection", { replace: true });
+    else {
+      app.renderSide();
+      const href = `/music/playlist/${p.id}`;
+      app
+        .view()
+        ?.querySelectorAll(`.mu-card[href="${href}"]`)
+        .forEach((card) => card.remove());
+    }
     try {
       await api(`library/playlists/${p.id}`, { method: "DELETE" });
       app.toast(`Deleted ${p.name}`);
     } catch (e) {
       if (lib && before) lib.playlists = before;
       app.renderSide();
+      if (!open) app.reload();
       failed(e, "delete the playlist");
     }
   }

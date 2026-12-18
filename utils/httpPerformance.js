@@ -29,7 +29,8 @@ export const staticOptions = { setHeaders: setStaticCacheHeaders };
 
 const ONE_YEAR = 365 * ONE_DAY;
 export const IMMUTABLE_CACHE_CONTROL = `public, max-age=${ONE_YEAR}, immutable`;
-const VERSIONED_ASSET = /^\/assets\/[^?]+\.(?:js|css)$/;
+const VERSIONED_ASSET =
+  /^\/(?:assets|misc\/media)\/v\/([\w.-]+)\/[^?]+\.(?:js|css)$/;
 
 // The asset token of the build on disk now. Read from the manifest beside the
 // served tree and re-read when that file changes, so a worker that booted
@@ -56,24 +57,28 @@ function currentAssetVersion(manifestPath, cache) {
   return cache.version || null;
 }
 
-// A built tree rewrites every /assets/*.js|css reference to ?v=<assetVersion>
-// (scripts/build/asset-version.js), and each build has its own token, so a
-// request carrying exactly the current build's token can be cached for good.
-// Any other ?v= (game pages under misc/, which are never rebuilt, or an old
-// build's token) keeps the normal caching. Serving static/ (no manifest)
-// changes nothing.
+// A built tree rewrites every /assets/*.js|css reference to
+// /assets/v/<assetVersion>/*.js|css, and the movie pages' files the same way
+// under /misc/media/v/ (scripts/build/asset-version.js), and each
+// build has its own path token, so a request carrying the current build's token
+// can be cached for good even on query-stripping CDNs (*.b-cdn.net). A stale
+// path token must revalidate so new bytes are never pinned under an old token.
+// Un-versioned /assets/ requests (game pages under misc/, or unbuilt static/)
+// keep the normal caching.
 export function createStaticOptions(manifestPath) {
   const cache = {};
   return {
     setHeaders(res, filePath) {
       const req = res.request;
-      const token = req?.query?.v;
-      if (
-        typeof token === "string" &&
-        VERSIONED_ASSET.test(req.url.split("?", 1)[0]) &&
-        token === currentAssetVersion(manifestPath, cache)
-      ) {
-        res.header("Cache-Control", IMMUTABLE_CACHE_CONTROL);
+      const pathname = req?.url?.split("?", 1)[0] || "";
+      const match = VERSIONED_ASSET.exec(pathname);
+      if (match) {
+        res.header(
+          "Cache-Control",
+          match[1] === currentAssetVersion(manifestPath, cache)
+            ? IMMUTABLE_CACHE_CONTROL
+            : REVALIDATE_CACHE_CONTROL,
+        );
         return;
       }
       setStaticCacheHeaders(res, filePath);
