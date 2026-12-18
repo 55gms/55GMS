@@ -45,4 +45,8 @@ Each entry `swap.js` makes holds `{gmsSwap: true, scroll}`. On `popstate` it swa
 
 ## API
 
-`window.GMSSwap = {go(url, {replace}), native, music(), isSwapPage(url), pageKey(url)}`. `music()` imports `/assets/js/music-player.js` once and resolves to the player; it runs at boot when `sessionStorage["gms-music-session"]` exists.
+`window.GMSSwap = {go(url, {replace}), prefetch(url), native, music(), isSwapPage(url), pageKey(url)}`. `prefetch()` fetches a page and preloads its stylesheets and own scripts; hovering a link calls it. `music()` imports `/assets/js/music-player.js` once and resolves to the player; it runs at boot when `sessionStorage["gms-music-session"]` exists.
+
+## The Games page, ahead of the click
+
+`assets/js/games-list.js` holds the game list in `window.GMSGames` for 10 minutes, across swaps. On the homepage, once it is loaded and idle (or at once when a link to `/g` is hovered, focused or touched), it prefetches `/g`, the list and the first 24 covers. With data saver on or a 2G connection, only hovering, focusing or touching does so, and without the covers. When the list is in memory, `games.js` builds the grid with no loading bar.

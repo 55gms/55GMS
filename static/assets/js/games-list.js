@@ -5,7 +5,7 @@
   const LIST_TTL = 10 * 60_000;
   const COVERS = 24;
 
-  if (!window.GMSGames) {
+  function createStore() {
     let held = null; // { games, at }
     let pending = null;
     let covers = null; // held so the browser keeps the decoded images
@@ -70,8 +70,10 @@
         .catch(() => {}); // the Games page asks again and reports it
     }
 
-    window.GMSGames = { COVERS, ready, list, lean, warm };
+    return { COVERS, ready, list, lean, warm };
   }
+
+  window.GMSGames ??= createStore();
 
   // Runs on every visit to the homepage: leaving it clears these listeners.
   if (location.pathname !== "/") return;
