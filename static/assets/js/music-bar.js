@@ -11,7 +11,7 @@ import {
 } from "/assets/js/music-api.js?v=1";
 import { icon, time } from "/assets/js/music-icons.js?v=1";
 
-// opts: {onLyrics(), onQueue(), onCover(), lyricsOpen: () => boolean, showCover}
+// opts: {onLyrics(), onQueue(), onCover(), lyricsOpen: () => boolean, showCover, linkMetadata, seekPreview}
 // The cover opens the lyrics view (onCover, else onLyrics), as TIDAL's does.
 export function mountBar(el, music, opts = {}) {
   el.classList.add("gms-bar", "gms-music");
@@ -43,6 +43,10 @@ export function mountBar(el, music, opts = {}) {
   const cover = $(".bar-cover");
   const img = $(".bar-cover img");
   img.addEventListener("error", () => (cover.hidden = true));
+  img.addEventListener("load", () => {
+    if (opts.showCover !== false && music.state.track?.cover)
+      cover.hidden = false;
+  });
   const title = $(".bar-text b");
   const artist = $(".bar-text small");
   const like = $(".like");
@@ -71,6 +75,14 @@ export function mountBar(el, music, opts = {}) {
     like.setAttribute("aria-label", on ? "Unlike" : "Like");
   }
 
+  function metadata(text, kind, id) {
+    if (!text || !opts.linkMetadata || !id) return text || "";
+    const link = document.createElement("a");
+    link.href = `/music/${kind}/${encodeURIComponent(id)}`;
+    link.textContent = text;
+    return link;
+  }
+
   function render(s) {
     const t = s.track;
     if (t?.id !== trackId) {
@@ -81,15 +93,28 @@ export function mountBar(el, music, opts = {}) {
         nowEl.classList.add("is-new");
       }
       trackId = t?.id ?? null;
-      title.textContent = t?.title ?? "";
-      artist.textContent = t?.artist ?? "";
+      title.replaceChildren(metadata(t?.title, "album", t?.albumId));
+      title.title = t?.title || "";
+      artist.title = t?.artist || "";
+      if (opts.linkMetadata && Array.isArray(t?.artists) && t.artists.length) {
+        artist.replaceChildren();
+        for (const a of t.artists) {
+          if (artist.childNodes.length) artist.append(", ");
+          artist.append(metadata(a.name, "artist", a.id));
+        }
+      } else artist.replaceChildren(metadata(t?.artist, "artist", t?.artistId));
+      seeking = false;
       if (opts.showCover !== false && t?.cover) {
+        img.hidden = false;
+        delete img.dataset.retried;
         img.src = t.cover;
         cover.hidden = false;
       } else cover.hidden = true;
       showLike();
     }
     playBtn.classList.toggle("is-paused", !s.playing);
+    playBtn.classList.toggle("is-buffering", s.buffering);
+    playBtn.setAttribute("aria-busy", String(s.buffering));
     playBtn.innerHTML = icon(s.playing ? "pause" : "play");
     playBtn.setAttribute("aria-label", s.playing ? "Pause" : "Play");
     shuffleBtn.classList.toggle("is-on", s.shuffle);
@@ -98,7 +123,8 @@ export function mountBar(el, music, opts = {}) {
     repeatBtn.innerHTML = icon(s.repeat === "one" ? "repeat1" : "repeat");
     repeatBtn.setAttribute("aria-label", `Repeat: ${s.repeat}`);
     lyricsBtn.classList.toggle("is-on", Boolean(opts.lyricsOpen?.()));
-    if (document.activeElement !== vol) vol.value = String(s.volume);
+    vol.value = String(s.volume);
+    volBtn.setAttribute("aria-label", s.volume === 0 ? "Unmute" : "Mute");
     fill(vol);
     volBtn.innerHTML = icon(s.volume === 0 ? "mute" : "volume");
     showTime(s.position, s.duration);
@@ -111,6 +137,10 @@ export function mountBar(el, music, opts = {}) {
     fill(seek);
     pos.textContent = time(position);
     dur.textContent = time(duration);
+    seek.setAttribute(
+      "aria-valuetext",
+      `${pos.textContent} of ${dur.textContent}`,
+    );
   }
 
   playBtn.addEventListener("click", () => music.toggle());
@@ -123,10 +153,34 @@ export function mountBar(el, music, opts = {}) {
     const order = ["off", "all", "one"];
     music.setRepeat(order[(order.indexOf(music.state.repeat) + 1) % 3]);
   });
+  if (opts.seekPreview) {
+    const hint = document.createElement("span");
+    hint.className = "seek-hint";
+    hint.hidden = true;
+    hint.setAttribute("aria-hidden", "true");
+    seek.parentElement.appendChild(hint);
+    seek.addEventListener("pointermove", (event) => {
+      if (event.pointerType === "touch" || !music.state.duration) return;
+      const { left, width } = seek.getBoundingClientRect();
+      const x = Math.min(width, Math.max(0, event.clientX - left));
+      hint.textContent = time((music.state.duration * x) / width);
+      hint.style.left = `${seek.offsetLeft + x}px`;
+      hint.hidden = false;
+    });
+    seek.addEventListener("pointerleave", () => (hint.hidden = true));
+  }
   seek.addEventListener("input", () => {
     seeking = true;
     fill(seek);
     pos.textContent = time(seek.value);
+    seek.setAttribute(
+      "aria-valuetext",
+      `${pos.textContent} of ${dur.textContent}`,
+    );
+  });
+  seek.addEventListener("pointercancel", () => {
+    seeking = false;
+    showTime(music.state.position, music.state.duration);
   });
   seek.addEventListener("change", () => {
     seeking = false;

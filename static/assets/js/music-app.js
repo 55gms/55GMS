@@ -11,7 +11,7 @@ import {
   isLiked,
   signedIn,
 } from "/assets/js/music-api.js?v=1";
-import { mountBar } from "/assets/js/music-bar.js?v=1";
+import { mountBar } from "/assets/js/music-bar.js?v=2";
 import { escapeHtml as h, icon } from "/assets/js/music-icons.js?v=1";
 import { openLyrics, lyricsOpen } from "/assets/js/music-lyrics.js?v=1";
 import * as views from "/assets/js/music-views.js?v=2";
@@ -72,6 +72,10 @@ function createApp(main) {
 
   const side = main.querySelector(".mu-side");
   const viewHost = main.querySelector(".mu-view");
+  const queuePanel = main.querySelector(".mu-queue");
+  const queueBody = queuePanel.querySelector(".mu-queue-body");
+  const queueClose = queuePanel.querySelector("button");
+  const narrow = matchMedia("(max-width: 1199px)");
   const barEl = main.querySelector(".mu-bar");
   const searchInput = main.querySelector(".mu-search input");
   const toastEl = main.querySelector(".mu-toast");
@@ -283,6 +287,7 @@ function createApp(main) {
   async function route({ restoreScroll = null } = {}) {
     currentEl?._watch?.stop();
     clearTimer(searchTimer);
+    if (narrow.matches && !queuePanel.hidden) setQueue(false);
     const seq = ++routeSeq;
     editing?.closeMenu({ focus: false });
     const path = location.pathname.replace(/\/+$/, "") || "/";
@@ -328,7 +333,13 @@ function createApp(main) {
       url.pathname + url.search === location.pathname + location.search &&
       !replace
     ) {
-      viewHost.scrollTo({ top: 0, behavior: "smooth" });
+      if (narrow.matches && !queuePanel.hidden) setQueue(false);
+      viewHost.scrollTo({
+        top: 0,
+        behavior: matchMedia("(prefers-reduced-motion: reduce)").matches
+          ? "instant"
+          : "smooth",
+      });
       return;
     }
     const state = {
@@ -360,6 +371,7 @@ function createApp(main) {
       const active = row.dataset.entry
         ? row.dataset.entry === s?.track?.entryId
         : Boolean(id) && row.dataset.id === id;
+      if (!active && !row.classList.contains("is-playing")) continue;
       row.classList.toggle("is-playing", active);
       const control = row.querySelector("button.cov") || row;
       const label = control.getAttribute("aria-label");
@@ -394,7 +406,11 @@ function createApp(main) {
     const line = topEl.getBoundingClientRect().bottom + 1;
     for (const th of currentEl?.querySelectorAll(".mu-th") ?? [])
       th.classList.toggle("is-stuck", th.getBoundingClientRect().top <= line);
-    main.classList.toggle("is-compact", compact);
+    if (main.classList.contains("is-compact") !== compact) {
+      topNow.inert = !compact;
+      topNow.setAttribute("aria-hidden", String(!compact));
+      main.classList.toggle("is-compact", compact);
+    }
   }
 
   function fillTopNow(head) {
@@ -414,7 +430,6 @@ function createApp(main) {
           )}" aria-label="Play">${icon("play")}</button>`
         : ""
     }<b>${h(title)}</b>`;
-    topNow.removeAttribute("aria-hidden");
   }
 
   // --- colour from the cover ------------------------------------------------------
@@ -501,16 +516,53 @@ function createApp(main) {
     for (const row of viewHost.querySelectorAll(".mu-cards.row")) rowEdges(row);
   }
 
+  // Keep the queue outside the routed view, so browsing doesn't reset it.
+  let queueLimit = 50;
+  let queueTrack = null;
+
+  function renderQueue() {
+    if (queuePanel.hidden) return;
+    const state = music.state;
+    if (!state.track) return setQueue(false);
+    const changed = queueTrack !== state.track;
+    if (changed) queueLimit = 50;
+    queueTrack = state.track;
+    const focused = queueBody.contains(document.activeElement);
+    queueBody.innerHTML = views.playQueue(state, queueLimit);
+    if (changed) queueBody.scrollTop = 0;
+    if (focused) queueClose.focus({ preventScroll: true });
+  }
+
+  function setQueue(open) {
+    const button = barEl.querySelector(".queue");
+    button.setAttribute("aria-expanded", String(open));
+    button.classList.toggle("is-on", open);
+    const returnFocus = queuePanel.contains(document.activeElement);
+    queuePanel.hidden = !open;
+    if (open) {
+      renderQueue();
+      queueClose.focus({ preventScroll: true });
+    } else {
+      if (returnFocus) button.focus({ preventScroll: true });
+      queueBody.replaceChildren();
+      queueTrack = null;
+    }
+    allRowEdges();
+    onViewScroll();
+  }
+
   function onState(s) {
-    const wasPaused = main.classList.contains("is-paused");
-    main.classList.toggle("is-paused", !s.playing);
+    const paused = !s.playing;
+    const changed = main.classList.contains("is-paused") !== paused;
+    main.classList.toggle("is-paused", paused);
     const id = s.track?.id ?? null;
-    if ((s.track?.entryId || id) !== lastPlayingId || wasPaused === s.playing) markPlaying();
+    if ((s.track?.entryId || id) !== lastPlayingId || changed) markPlaying();
     const ctxKey = s.context ? `${s.context.type}:${s.context.id ?? ""}` : "";
     if (ctxKey !== lastCtxKey) {
       lastCtxKey = ctxKey;
       renderSide();
     }
+    if (!queuePanel.hidden && queueTrack !== s.track) renderQueue();
     barEl.hidden = !s.track;
   }
 
@@ -565,8 +617,12 @@ function createApp(main) {
 
   function activateRow(row) {
     const r = rowTrack(row);
-    if (!r?.track || !music) return;
-    if (!r.entry.ctx.missing?.[r.i] && row.classList.contains("is-playing"))
+    if (!r?.track) return;
+    if (
+      music &&
+      !r.entry.ctx.missing?.[r.i] &&
+      row.classList.contains("is-playing")
+    )
       music.toggle();
     else playFrom(row.dataset.list, r.i);
   }
@@ -596,16 +652,63 @@ function createApp(main) {
     }
   }
 
+  function onShortcut(e) {
+    if (
+      e.defaultPrevented ||
+      e.altKey ||
+      e.ctrlKey ||
+      e.metaKey ||
+      lyricsOpen() ||
+      e.target.isContentEditable ||
+      e.target.closest?.("input, textarea, select, [role=menu]")
+    )
+      return;
+    if (e.key === "Escape" && !queuePanel.hidden) {
+      e.preventDefault();
+      setQueue(false);
+    } else if (
+      e.key === "/" &&
+      (main.contains(e.target) || e.target === document.body)
+    ) {
+      e.preventDefault();
+      if (narrow.matches && !queuePanel.hidden) setQueue(false);
+      searchInput.focus();
+      searchInput.select();
+    } else if (
+      e.key === " " &&
+      !e.repeat &&
+      music?.state.track &&
+      (e.target === document.body || e.target === viewHost)
+    ) {
+      e.preventDefault();
+      music.toggle();
+    }
+  }
+
   function onKey(e) {
-    if (e.key !== "Enter" && e.key !== " ") return;
+    if (e.repeat || (e.key !== "Enter" && e.key !== " ")) return;
     const row = e.target.closest?.(".mu-tr");
     if (!row || e.target !== row) return;
     e.preventDefault();
     activateRow(row);
   }
 
-  // Hooks Task 3 fills in: menus and library edits.
   const actions = {
+    "close-queue"() {
+      setQueue(false);
+    },
+    "now-playing"() {
+      openLyrics(music);
+    },
+    "more-queue"() {
+      const first = queueLimit + 1;
+      queueLimit += 50;
+      renderQueue();
+      queueBody.querySelectorAll(".mu-queued")[first]?.focus();
+    },
+    jump(el) {
+      music.jump(Number(el.dataset.index));
+    },
     like(el) {
       const row = el.closest(".mu-tr");
       const r = row && rowTrack(row);
@@ -800,7 +903,7 @@ function createApp(main) {
         });
         setTimer(
           () => {
-            if (img.isConnected) img.src = src;
+            if (img.isConnected && !img.hasAttribute("src")) img.src = src;
           },
           20000 + Math.random() * 20000,
         );
@@ -832,6 +935,8 @@ function createApp(main) {
     main.addEventListener("keydown", onKey);
     searchInput.addEventListener("input", onSearchInput);
     searchInput.addEventListener("keydown", onSearchKey);
+    listen(document, "keydown", onShortcut);
+    offs.push(() => unlisten(document, "keydown", onShortcut));
     listen(window, "popstate", onPop);
     offs.push(() => unlisten(window, "popstate", onPop));
     window.GMSPage?.onLeave?.(stop);
@@ -855,9 +960,14 @@ function createApp(main) {
     if (music) {
       bar = mountBar(barEl, music, {
         onLyrics: () => openLyrics(music),
-        onQueue: () => openLyrics(music, "next"),
-        lyricsOpen,
+        onQueue: () => setQueue(queuePanel.hidden),
+        linkMetadata: true,
+        seekPreview: true,
       });
+      const queueButton = barEl.querySelector(".queue");
+      queueButton.setAttribute("aria-controls", queuePanel.id);
+      queueButton.setAttribute("aria-expanded", "false");
+      offs.push(music.on("queue", renderQueue));
       onState(music.state);
       offs.push(music.on("state", onState));
       offs.push(
