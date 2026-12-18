@@ -9,6 +9,18 @@ goes to epoxy-server. If it is down, only multiplayer breaks.
 Each game gets endpoints under `/api/mp/<game>/` that speak the protocol its
 client already expects. 55GMS players only play each other.
 
+## 8 Ball Pool
+
+The game opens in computer mode. **Online** offers a public quick match or a
+private table with a six-character code. Both players must accept a rematch.
+Leaving closes the table. Computer and same-device matches work offline.
+
+The game connects to `/api/mp/pool/ws` on the page host. For local development,
+set `localStorage["gms-mp-base"] = "ws://localhost:8093/api/mp"` on the site.
+The Node server validates shots and cue placement and sends the settled table
+after each shot. Keep `games/pool/table.js` in 55gms/multiplayer identical to
+`misc/eight-ball-pool/table.js` in 55gms/assets when changing physics or rules.
+
 ## 1v1.lol (`static/misc/nowgg/`)
 
 The build's Photon app is archived (`ApplicationArchived`), so it sat on
