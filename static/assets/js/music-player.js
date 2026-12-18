@@ -257,7 +257,9 @@ function setSrc(url, at, autoplay) {
   loaded = true;
   audio.src = url;
   if (at > 0) {
+    const seq = loadSeq;
     const seekTo = () => {
+      if (seq !== loadSeq) return;
       try {
         audio.currentTime = at;
       } catch {}
@@ -350,8 +352,7 @@ function setAdMediaSession(state) {
 }
 
 // Plays an audio ad if one is due, before the track at `index` loads.
-// Resolves when the break is over (or there was none); the caller then
-// loads the track, unless something else was loaded meanwhile (loadSeq).
+// A new selection invalidates this transition via loadSeq.
 async function loadAfterBreak() {
   if (adBreak) return;
   if (!breakDue()) return load(0, true);

@@ -74,8 +74,16 @@ export function runBreak(audio, onState) {
   let handle = null;
   let aborted = false;
   const embed = window.GMSAdsEmbed;
-  const done = Promise.resolve()
-    .then(() => embed?.ensure())
+  const timers = window.GMSSwap?.native ?? window;
+  let timeout;
+  const deadline = new Promise((resolve) => {
+    timeout = timers.setTimeout(() => resolve(null), 5000);
+  });
+  const done = Promise.race([
+    Promise.resolve().then(() => embed?.ensure()),
+    deadline,
+  ])
+    .finally(() => timers.clearTimeout(timeout))
     .then((host) => {
       if (aborted) return "aborted";
       if (!host) return "error";

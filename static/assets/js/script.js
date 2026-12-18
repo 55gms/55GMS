@@ -244,7 +244,7 @@ function loadAdsEmbed() {
       adsScript.src =
         "https://cdn.jsdelivr.net/gh/55gms/gms-ads@1.4.0/embed/dist/ads.min.js";
       adsScript.integrity =
-        "sha384-xai0n7Y7pR9LR6eGotLr8Rak6O0AM9o7/vTQV2huXwNuai2MKkjpMFXrylfpIyW4";
+        "sha384-3cpo4w4yAYKwDessa82cYCxYQ0VY5tj3rrKSEJeyYvrmkUguCnXTENRasTWWF38X";
       adsScript.crossOrigin = "anonymous";
       // Google is not approved on Bunny pull zones, and the server cannot tell
       // them from 55gms.com, so they ask for campaign ads only (utils/ads.js).
