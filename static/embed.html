@@ -811,7 +811,7 @@
 
       function urlFromHash() {
         let raw = window.location.hash.substring(1);
-        if (!raw) return "https://start.duckduckgo.com/";
+        if (!raw) return "https://www.bing.com/";
         if (raw.startsWith("~")) raw = frameRuntime.codec.decode(raw.slice(1));
         return /^https?:\/\//i.test(raw) ? raw : "https://" + raw;
       }
