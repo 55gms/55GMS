@@ -3544,6 +3544,13 @@
    "frame": "/misc/territorial-io/index.html",
    "status": "observed"
   },
+  "texas-holdem-poker": {
+   "id": "texas-holdem-poker",
+   "name": "Texas Holdem Poker",
+   "play": "/misc/play/?title=Texas%20Holdem%20Poker&link=texas-holdem-poker",
+   "frame": "/misc/texas-holdem-poker/index.html",
+   "status": "observed"
+  },
   "the-baby-in-yellow": {
    "id": "the-baby-in-yellow",
    "name": "The Baby In Yellow",

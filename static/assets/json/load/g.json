@@ -1274,10 +1274,10 @@
     "usesProxy": false
   },
   {
-    "name": "Poker",
-    "url": "https://www.247freepoker.com/",
-    "image": "https://cdn.jsdelivr.net/gh/55gms/assets@e6dafba78d77deea9bf03d88e4d94efec394ef58/misc/poker/poker.webp",
-    "usesProxy": true
+    "name": "Texas Holdem Poker",
+    "author": "55GMS",
+    "image": "https://cdn.jsdelivr.net/gh/55gms/assets@c7a24942d95bde2ba5625f3457022412cff01bca/misc/texas-holdem-poker/img.webp",
+    "usesProxy": false
   },
   {
     "name": "Raft Wars",
