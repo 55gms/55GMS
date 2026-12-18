@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { watchMotion } from "../static/assets/js/sports-motion.js";
+import { watchMotion } from "../static/assets/sports/js/sports-motion.js";
 
 function setup(t) {
   t.mock.timers.enable({ apis: ["setInterval"] });

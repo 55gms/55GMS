@@ -13,7 +13,7 @@
     <script src="/assets/js/font.js" defer></script>
     <link rel="stylesheet" href="/assets/css/style.css?v=7" />
     <link rel="stylesheet" href="/assets/css/nav.css?v=8" />
-    <link rel="stylesheet" href="/assets/css/sports.css?v=3" />
+    <link rel="stylesheet" href="/assets/sports/css/sports.css?v=3" />
     <script src="/assets/js/script.js?v=29"></script>
   </head>
   <body>
@@ -39,7 +39,12 @@
     <main class="sports">
       <div id="sports-list">
         <header class="sports-head">
-          <h1>Sports</h1>
+          <div class="sports-heading">
+            <h1>Sports</h1>
+            <a href="/api/sports/account" id="sports-connection" hidden
+              >Manage connection</a
+            >
+          </div>
           <div class="sports-tools">
             <label class="sports-search">
               <svg
@@ -82,6 +87,9 @@
         <div id="sports-results" aria-busy="true"></div>
         <div id="sports-status" role="status">
           <p>Checking matches…</p>
+          <a id="sports-action" href="/api/sports/account" hidden
+            >Connect Sports</a
+          >
           <button type="button" hidden></button>
         </div>
       </div>
@@ -95,6 +103,6 @@
       </section>
     </main>
     <script src="/assets/lib/hls.light.min.js?v=1.7.5"></script>
-    <script type="module" src="/assets/js/sports.js?v=4"></script>
+    <script type="module" src="/assets/sports/js/sports.js?v=4"></script>
   </body>
 </html>

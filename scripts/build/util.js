@@ -2,6 +2,9 @@ import { randomBytes } from "node:crypto";
 import { cp, readdir } from "node:fs/promises";
 import path from "node:path";
 
+// Direct children of these directories are first-party browser modules.
+export const APP_JS_DIRS = ["assets/js", "assets/sports/js"];
+
 // Files later stages are ALLOWED to modify. Anything else is copied through
 // untouched by prepare, so a new kind of file is never half-transformed.
 // easteregg.min.js is third-party and already minified, so it is left alone.

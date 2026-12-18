@@ -4,7 +4,7 @@ import {
   setImmediate as flush,
   setTimeout as wait,
 } from "node:timers/promises";
-import { playMatch } from "../static/assets/js/sports-player.js";
+import { playMatch } from "../static/assets/sports/js/sports-player.js";
 
 const endpoint = "/v1/matches/123/playback";
 const source = (ticket) => ({

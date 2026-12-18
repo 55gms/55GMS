@@ -54,6 +54,25 @@ nav .navbar a[href="/sports"][aria-current="page"]:not(:first-child) {
 .sports-tools {
   width: min(68%, 680px);
 }
+#sports-connection {
+  color: var(--site-text);
+  font-size: 14px;
+  text-underline-offset: 4px;
+}
+#sports-action {
+  display: inline-flex;
+  margin-top: 18px;
+  background: var(--site-accent);
+  color: var(--site-accent-text);
+  padding: 12px 20px;
+  border-radius: var(--site-radius-pill);
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+}
+#sports-action:hover {
+  background: var(--site-accent-hover);
+}
 .sports-search {
   flex: 1;
   min-width: 0;

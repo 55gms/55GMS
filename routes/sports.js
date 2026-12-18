@@ -1,3 +1,5 @@
+import { registerSportsAccounts } from "../services/sports/account.js";
+
 // The site talks to one configured match service. The player can select a
 // match or an opaque media ID, never a host, an arbitrary path or a credential.
 const playback = /^\/v1\/matches\/[0-9a-f]{16}\/playback$/;
@@ -61,7 +63,15 @@ export default async function sportsRoutes(app, options) {
   // separate listeners on the same service process.
   const mediaUrl = options.mediaUrl ?? process.env.SPORTS_MEDIA_URL;
   const videoBase = mediaUrl ? serviceUrl(mediaUrl) : base;
-  const token = options.token ?? process.env.SPORTS_API_TOKEN;
+  const sharedToken = options.token ?? process.env.SPORTS_API_TOKEN;
+  const access = options.access ?? process.env.SPORTS_ACCESS ?? "shared";
+  const accounts = await registerSportsAccounts(app, {
+    access,
+    base,
+    videoBase,
+    db: options.db,
+    store: options.store,
+  });
 
   // A stream that fails before the first byte must not expose upstream errors.
   app.setErrorHandler((error, request, reply) => {
@@ -94,6 +104,10 @@ export default async function sportsRoutes(app, options) {
       }
       const upstreamBase = isMedia ? videoBase : base;
       if (!upstreamBase) return unavailable(reply, 503);
+      const token = accounts
+        ? await accounts.authorize(request, reply)
+        : sharedToken;
+      if (accounts && !token) return reply;
       const target = new URL(upstreamBase);
       target.pathname = upstreamBase.pathname.replace(/\/+$/, "") + path;
       target.search = new URLSearchParams(query).toString();
@@ -127,6 +141,8 @@ export default async function sportsRoutes(app, options) {
       const { status, body } = upstream;
       if (!upstream.ok) {
         await body?.cancel();
+        if (accounts && (status === 401 || status === 403))
+          reply.header("X-Sports-Access", "rejected");
         return unavailable(reply, status >= 400 ? status : 502);
       }
       const type = upstream.headers.get("content-type")?.split(";")[0].trim();
