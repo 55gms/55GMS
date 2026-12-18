@@ -4,6 +4,7 @@
 
 import { api, searchPath, isLiked } from "/assets/js/music-api.js?v=1";
 import { escapeHtml as h, icon, time } from "/assets/js/music-icons.js?v=1";
+export { importer } from "/assets/js/music-import.js?v=1";
 
 // --- small pieces ------------------------------------------------------------------
 
@@ -620,6 +621,9 @@ export async function collection(el, params, app) {
       "songs",
     )}</small></a>`,
     ...lib.playlists.map((p) => card(p, "playlist")),
+    `<a class="mu-card mu-card-import" href="/music/import"><div class="art">${icon(
+      "import",
+    )}</div><b>Import a playlist</b><small>Spotify, Apple Music and more</small></a>`,
   ];
   el.innerHTML =
     section(

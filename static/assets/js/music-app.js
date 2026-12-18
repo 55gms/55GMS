@@ -24,6 +24,7 @@ const ROUTES = [
   [/^\/music\/search\/?$/, "search"],
   [/^\/music\/collection\/?$/, "collection"],
   [/^\/music\/liked\/?$/, "liked"],
+  [/^\/music\/import\/?$/, "importer"],
   [/^\/music\/chart\/(us|global)$/, "chart", ["region"]],
   [/^\/music\/playlist\/([\w-]{1,64})$/, "playlist", ["id"]],
   [/^\/music\/yt\/([\w-]{2,64})$/, "ytPlaylist", ["id"]],
@@ -180,6 +181,7 @@ function createApp(main) {
         "Collection",
         path.startsWith("/music/collection"),
       ],
+      ["/music/import", "import", "Import", path.startsWith("/music/import")],
     ];
     const ctx = music?.state.context;
     const playlists = lib?.playlists || [];
