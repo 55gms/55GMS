@@ -6,9 +6,6 @@ const list = el("list");
 const results = el("results");
 const status = el("status");
 const reset = status.querySelector("button");
-const connection = el("connection");
-const action = el("action");
-let access = "";
 const query = el("query");
 const league = el("league");
 const tabs = el("categories");
@@ -442,25 +439,7 @@ function render() {
     terms.length || league.value || sport !== "all" || onlyLive,
   );
   status.hidden = sections.length > 0 && !notice;
-  const problem =
-    access === "sign-in"
-      ? "Sign in with cookies enabled to watch sports."
-      : access === "connect"
-        ? "Connect your Match API to see live games."
-        : access === "rejected"
-          ? "Your saved API token is no longer accepted."
-          : "";
-  connection.hidden = access !== "connected";
-  action.hidden = !problem;
-  action.href = access === "sign-in" ? "/login" : "/api/sports/account";
-  action.textContent =
-    access === "sign-in"
-      ? "Sign in"
-      : access === "rejected"
-        ? "Update token"
-        : "Connect Sports";
   status.querySelector("p").textContent =
-    problem ||
     notice ||
     (failed
       ? "Matches are temporarily unavailable."
@@ -469,7 +448,7 @@ function render() {
         : filtered
           ? "No matches found."
           : "No games are on air right now.");
-  reset.hidden = Boolean(problem || (notice && sections.length));
+  reset.hidden = Boolean(notice && sections.length);
   reset.textContent = failed || !filtered ? "Refresh" : "Clear filters";
 }
 
@@ -481,9 +460,6 @@ async function refresh() {
       cache: "no-store",
       signal: AbortSignal.any([loading.signal, AbortSignal.timeout(35000)]),
     });
-    if (disposed || selected) return;
-    const previousAccess = access;
-    access = r.headers.get("X-Sports-Access") || "";
     if (!r.ok) throw Error("Match service returned HTTP " + r.status);
     const { matches } = await r.json();
     if (disposed || selected) return;
@@ -494,12 +470,7 @@ async function refresh() {
         Date.parse(g.start) <= Date.now(),
     );
     const signature = JSON.stringify(games);
-    if (
-      signature !== lastSignature ||
-      failed ||
-      notice ||
-      access !== previousAccess
-    ) {
+    if (signature !== lastSignature || failed || notice) {
       failed = false;
       notice = "";
       lastSignature = signature;
@@ -507,8 +478,7 @@ async function refresh() {
     }
   } catch (err) {
     if (disposed || selected) return;
-    if (!["connect", "sign-in", "rejected"].includes(access))
-      console.warn("[sports] Could not list games", err.message);
+    console.warn("[sports] Could not list games", err.message);
     failed = true;
     games = [];
     render();

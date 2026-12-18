@@ -1,33 +1,28 @@
 # Sports
 
-The `/sports` page requires a separate Match API service running on Node.js 22 or later. Install the service package supplied directly to the fork owner and configure only feeds you have permission to distribute.
+All visitors, including guests, can watch through one server-side connection. Only use feeds authorized for public distribution. No 55GMS login, database migration or account settings are required. The Match API runs separately.
 
-## Connect the site
+## Configure the production deployment
 
-The site operator sets the Match API and media addresses in the host's private environment or the ignored root `.env`. Never commit credentials to Git, including `EXAMPLE.env`. Nothing in the browser may choose the upstream address. Deploying a fork affects only servers that run that fork.
+An administrator of the repository that deploys the site opens **Settings → Environments → production** and sets the following [GitHub Actions secret](https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-secrets) and [variables](https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-variables).
 
-- **Same host** — Run the Match API on its default private address, `http://127.0.0.1:8787`. Leave `SPORTS_API_URL` unset on the site. Check `GET /health` on that address for `{"ok":true}`.
-- **Remote service** — Set `SPORTS_API_URL` on the 55GMS server to the service's HTTPS base URL, without `/v1`.
+| Name               | Type                 | Value                                                                                                         |
+| ------------------ | -------------------- | ------------------------------------------------------------------------------------------------------------- |
+| `SPORTS_API_TOKEN` | Environment secret   | The 64 hexadecimal characters from the Match API's private `.env`. Never put this in a PR, issue or variable. |
+| `SPORTS_API_URL`   | Environment variable | The API origin, for example `https://sports-api.example.com`, without `/v1`.                                  |
+| `SPORTS_MEDIA_URL` | Environment variable | The video endpoint of the same service. Omit only if the API URL serves both JSON and video.                  |
 
-Restart the servers after configuration changes. Open `/api/sports/v1/matches` on the site to verify the connection. An empty `matches` array means no playable events currently match the request.
+The service and media addresses must use HTTPS or loopback HTTP. A JSON-only tunnel requires a separate media connection. When both services run on the same machine, use `http://127.0.0.1:8787` for media. On different hosts, use a private forward on the website server or a video-capable HTTPS origin. Loopback refers to the website host. Check [Cloudflare's video policy](https://developers.cloudflare.com/fundamentals/reference/policies-compliances/delivering-videos-with-cloudflare/) for both the tunnel and the public site.
 
-For a JSON-only tunnel, set `SPORTS_API_URL` to the public API origin and `SPORTS_MEDIA_URL` to the private media listener of that same process. If they share a host, use `http://127.0.0.1:8787` for media. Otherwise provide a private route or a video-capable origin. Check [Cloudflare's video policy](https://developers.cloudflare.com/fundamentals/reference/policies-compliances/delivering-videos-with-cloudflare/) before carrying video through a public hostname, including the website itself.
+1. Set the values before merging to the official `main` branch. The production workflow runs there after checks pass. A fork's environment settings do not transfer upstream.
+2. To update settings later, run **Actions → Deploy → Run workflow → main → deploy**. No new commit is necessary. Removing the secret and running Deploy disables the shared connection. Rotate compromised credentials at the Match API too.
+3. Check `/api/sports/v1/matches` in a signed-out browser, then play a match on `/sports`. An empty list can be normal. If the list loads but playback fails, check the private media route from the site server.
 
-### Personal access
+Only the production deploy step receives the secret. The existing SSH command sends a configuration record over standard input. After health checks, the server atomically saves it outside the checkout at `~/.config/55gms/sports.json`, readable by the deploy user only. Run the workers as the same user. They refresh settings within five seconds. Invalid records leave the last saved settings intact. A rollback changes code and preserves the current settings. Never share the file, log its contents or commit it.
 
-Use this mode for a private connection. Only an account with a verified token can load listings, playback or media. The signed session cookie is required on every request including native video requests. Keep the original Host, HTTPS scheme and cookies intact through any reverse proxy. A site that strips cookies cannot use this mode.
+### Local development and self-hosting
 
-1. Configure the site's existing PostgreSQL accounts with `ACCOUNT_BACKEND=postgres`, `POSTGRES_URL` and `ADMIN_TOKEN_SECRET`. Keep existing secrets unchanged. Use HTTPS outside localhost.
-2. Set `SPORTS_ACCESS=account` and leave `SPORTS_API_TOKEN` **unset on 55GMS**. The Match API still needs its own token. Set the addresses above. Account mode allows HTTPS or loopback HTTP for both services.
-3. Run `openssl rand -hex 32` once. Save the result as `SPORTS_TOKEN_KEY` in the site's private environment across all workers. Keep this encryption key separate from the Match API bearer token and the tunnel token. Rebuild and restart 55GMS. The server creates the `sports_tokens` table at startup. Missing prerequisites disable account access without falling back to shared access.
-4. Sign in. Go to **Profile → Account & security → Connect Sports** or use **Connect Sports** on `/sports`. Enter just the 64-character value of `SPORTS_API_TOKEN` from the Match API's private `.env`. Only do this on a deployment you trust with the token. The site operator controls the running code, database and decryption key.
-5. The server verifies the token on both configured listeners before saving it. **Manage Sports** lets the owner replace or remove it. A rejected replacement leaves the old connection intact. Removing a token clears the stored copy. To revoke a compromised token, rotate it on the Match API as well.
-
-The credential form at `/api/sports/account` runs without scripts and sends the token in a same-origin POST body. Disable request body logging on this route. AES-256-GCM binds the encrypted value to the account and both service addresses. Changing the encryption key or addresses requires users to reconnect. The service never returns saved tokens to clients. Deleting an account removes its stored token.
-
-### Shared access
-
-By default, the site uses a single operator-supplied `SPORTS_API_TOKEN` matching the Match API server. This grants **every visitor** access through the site. Only use this mode when all visitors are allowed to watch the feeds. The profile setting is hidden.
+Outside the production workflow, use those same three names in a private server environment or the git-ignored root `.env`. Restart the site after edits. A managed settings file takes precedence over the environment. Without a managed file or a configured URL, the development default is `http://127.0.0.1:8787`. Server-only environments can use that loopback address for both roles. The browser cannot set the credential or change the upstream destinations.
 
 ## Request flow
 

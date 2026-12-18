@@ -677,20 +677,6 @@
               <p>Manage your session and the data kept in this browser.</p>
             </div>
           </div>
-          <div id="account-sports" hidden>
-            <div class="acct-row">
-              <span class="acct-row-icon" aria-hidden="true">
-                <svg class="acct-icon"><use href="#i-sliders" /></svg>
-              </span>
-              <div class="acct-row-text">
-                <p class="profile-row-title">Sports</p>
-                <p class="profile-row-desc">Manage your Match API connection.</p>
-              </div>
-              <a class="p-btn" href="/api/sports/account">
-                <span class="p-btn-label">Connect Sports</span>
-              </a>
-            </div>
-          </div>
           <div class="acct-row">
             <span class="acct-row-icon" aria-hidden="true">
               <svg class="acct-icon"><use href="#i-logout" /></svg>
@@ -868,17 +854,6 @@
         const uuid = localStorage.getItem("uuid");
         const username = localStorage.getItem("username") || "";
         if (!uuid || !username) return;
-
-        const sports = document.getElementById("account-sports");
-        fetch("/api/sports/connection", { cache: "no-store" })
-          .then((r) => (r.ok ? r.json() : null))
-          .then((state) => {
-            if (!state?.enabled) return;
-            if (state.connected)
-              sports.querySelector(".p-btn-label").textContent = "Manage Sports";
-            sports.hidden = false;
-          })
-          .catch(() => {});
 
         const COOLDOWN_MS = 30000;
         const uploadButton = document.getElementById("uploadButton");

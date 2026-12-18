@@ -23,7 +23,20 @@ BUILT_STATIC="dist/current/static"
 cd "$APP_DIR" || exit 1
 reloaded=0
 
+# Only a marked production deployment supplies this record. Old deploy
+# clients, manual commands and rollbacks preserve the last good settings.
+unset sports_record
+if [[ "${SSH_ORIGINAL_COMMAND:-}" == "deploy $sha sports-v1" ]]; then
+  IFS= read -r sports_record || exit 1
+  exec </dev/null
+fi
+
 log() { echo "[$(date -u +%FT%TZ)] $*"; }
+
+publish_sports() {
+  [[ -v sports_record ]] || return 0
+  printf '%s\n' "$sports_record" | node services/sports/config.js
+}
 
 # What ecosystem.config.cjs will hand the workers as STATIC_ROOT.
 static_root() {
@@ -142,6 +155,7 @@ previous="$(git rev-parse HEAD)"
 if [[ "$previous" == "$sha" ]]; then
   log "$sha is already checked out; rebuilding"
   npm run --silent build --if-present && health || exit 1
+  publish_sports || exit 1
   echo "$(date -u +%FT%TZ) $sha" >>"$STATE_DIR/releases.log"
   exit 0
 fi
@@ -149,7 +163,7 @@ fi
 log "deploying $previous -> $sha"
 git checkout --quiet --detach "$sha" || exit 1
 
-if apply "$previous" "$sha" yes; then
+if apply "$previous" "$sha" yes && publish_sports; then
   echo "$(date -u +%FT%TZ) $sha" >>"$STATE_DIR/releases.log"
   log "deployed $sha"
   exit 0

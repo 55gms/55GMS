@@ -1,27 +1,10 @@
-import { registerSportsAccounts } from "../services/sports/account.js";
+import { sportsConfig } from "../services/sports/config.js";
 
 // The site talks to one configured match service. The player can select a
 // match or an opaque media ID, never a host, an arbitrary path or a credential.
 const playback = /^\/v1\/matches\/[0-9a-f]{16}\/playback$/;
 const media = /^\/v1\/media\/[0-9a-f]{32}\.(m3u8|ts|mp4|m4s|aac|vtt)$/;
 const filters = new Set(["q", "sport", "league", "live"]);
-
-function serviceUrl(value) {
-  try {
-    const url = new URL(value);
-    if (
-      ["https:", "http:"].includes(url.protocol) &&
-      !url.username &&
-      !url.password &&
-      !url.search &&
-      !url.hash
-    ) {
-      return url;
-    }
-  } catch {
-    // A bad sports configuration must not take the other site routes down.
-  }
-}
 
 function validQuery(path, query) {
   if (query.length > 2048) return false;
@@ -56,22 +39,7 @@ function unavailable(reply, status = 502) {
 }
 
 export default async function sportsRoutes(app, options) {
-  const base = serviceUrl(
-    options.baseUrl ?? (process.env.SPORTS_API_URL || "http://127.0.0.1:8787"),
-  );
-  // A JSON-only tunnel and a private media connection can terminate at
-  // separate listeners on the same service process.
-  const mediaUrl = options.mediaUrl ?? process.env.SPORTS_MEDIA_URL;
-  const videoBase = mediaUrl ? serviceUrl(mediaUrl) : base;
-  const sharedToken = options.token ?? process.env.SPORTS_API_TOKEN;
-  const access = options.access ?? process.env.SPORTS_ACCESS ?? "shared";
-  const accounts = await registerSportsAccounts(app, {
-    access,
-    base,
-    videoBase,
-    db: options.db,
-    store: options.store,
-  });
+  const config = sportsConfig(options);
 
   // A stream that fails before the first byte must not expose upstream errors.
   app.setErrorHandler((error, request, reply) => {
@@ -102,12 +70,10 @@ export default async function sportsRoutes(app, options) {
       if (!validQuery(path, query)) {
         return reply.code(400).send({ error: "Invalid sports query" });
       }
+      const settings = await config();
+      if (!settings) return unavailable(reply, 503);
+      const { base, videoBase, token } = settings;
       const upstreamBase = isMedia ? videoBase : base;
-      if (!upstreamBase) return unavailable(reply, 503);
-      const token = accounts
-        ? await accounts.authorize(request, reply)
-        : sharedToken;
-      if (accounts && !token) return reply;
       const target = new URL(upstreamBase);
       target.pathname = upstreamBase.pathname.replace(/\/+$/, "") + path;
       target.search = new URLSearchParams(query).toString();
@@ -141,8 +107,6 @@ export default async function sportsRoutes(app, options) {
       const { status, body } = upstream;
       if (!upstream.ok) {
         await body?.cancel();
-        if (accounts && (status === 401 || status === 403))
-          reply.header("X-Sports-Access", "rejected");
         return unavailable(reply, status >= 400 ? status : 502);
       }
       const type = upstream.headers.get("content-type")?.split(";")[0].trim();

@@ -394,13 +394,7 @@ try {
     );
   }
   app.register(proxyRoutes, { prefix: "/api/music" });
-  app.register(sportsRoutes, {
-    prefix: "/api/sports",
-    db:
-      features.accounts && process.env.ACCOUNT_BACKEND === "postgres"
-        ? features.models.sequelize
-        : null,
-  });
+  app.register(sportsRoutes, { prefix: "/api/sports" });
 
   // Calls to a feature that is off are answered in JSON, which is what its
   // callers parse, instead of the 404 page.
