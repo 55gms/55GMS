@@ -29,8 +29,9 @@ const MAX_RESOLVING = 4;
 const MAX_QUEUE = 16;
 const UPDATE_EVERY = 24 * 60 * 60 * 1000;
 
-// Formats in order of preference. 140 is AAC in MP4 (~128 kbps), which every
-// browser plays; the saver picks the small Opus or AAC streams.
+// Formats in order of preference. The saver, which the player gets by default,
+// picks the small streams: 139 is AAC in MP4 (~48 kbps), which every browser
+// plays. 140 is the same at ~128 kbps.
 const FORMATS = {
   normal: "140/bestaudio[ext=m4a]/bestaudio",
   saver: "139/249/250/worstaudio[ext=m4a]/worstaudio",
@@ -368,23 +369,34 @@ function awaitEntry(entry, signal) {
 }
 
 // Where a song's audio is: kept on this server's disk ({kept: true}), or a
-// googlevideo URL ({kept: false, url, expires}). Never sent to the browser as
-// is; routes/music.js turns it into a ticket.
+// googlevideo URL ({kept: false, url, expires}). `quality` is the one found: a
+// song kept only at normal quality answers a saver request too, rather than
+// being downloaded again. Never sent to the browser as is; routes/music.js
+// turns it into a ticket.
 export async function resolveSource(
   id,
-  { quality = "normal", fresh = false, signal, who } = {},
+  { quality = "saver", fresh = false, signal, who } = {},
 ) {
   if (signal?.aborted) throw abortError();
-  if (!FORMATS[quality]) quality = "normal";
+  if (!FORMATS[quality]) quality = "saver";
   // Every source asked for is a play, for the disk cache's expiry and its
   // permanent songs.
   store.play("audio", id, who);
   let kept = await keptAudio(id, quality);
+  if (!kept && quality === "saver") {
+    kept = await keptAudio(id, "normal");
+    if (kept) quality = "normal";
+  }
   if (signal?.aborted) throw abortError();
   if (kept) {
     kept = await store.repairAudio(keptName(id, quality), kept);
     if (signal?.aborted) throw abortError();
-    return { kept: true, mime: kept.type, duration: kept.duration ?? null };
+    return {
+      kept: true,
+      quality,
+      mime: kept.type,
+      duration: kept.duration ?? null,
+    };
   }
   const key = `${quality}:${id}`;
   let entry = fresh ? undefined : resolved.get(key);
@@ -418,11 +430,12 @@ export async function resolveSource(
   }
   const payload = await awaitEntry(entry, signal);
   if (payload.kept) {
-    return { kept: true, mime: payload.t, duration: payload.d };
+    return { kept: true, quality, mime: payload.t, duration: payload.d };
   }
   if (payload.l <= store.MAX_AUDIO_BYTES) keep(id, quality, payload);
   return {
     kept: false,
+    quality,
     url: payload.u,
     mime: payload.t,
     duration: payload.d,
