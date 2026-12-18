@@ -7,7 +7,11 @@ import cookie from "@fastify/cookie";
 import Fastify from "fastify";
 import sportsRoutes from "../routes/sports.js";
 import { createWorkerAccounts } from "../services/workerAccounts.js";
-import { createSessionToken, SESSION_TTL_MS } from "../utils/sessionToken.js";
+import {
+  createSessionToken,
+  verifySessionToken,
+  SESSION_TTL_MS,
+} from "../utils/sessionToken.js";
 
 const prefix = "/api/sports";
 const matches = prefix + "/v1/matches";
@@ -95,6 +99,30 @@ test("clearing the cookie stops further HLS requests", async (t) => {
   assert.equal((await app.inject(url)).statusCode, 401);
   assert.equal(requests.length, 1);
   assert.equal(requests[0].headers.cookie, undefined);
+});
+
+test("renewal stays with the account verified from the parsed cookie", async (t) => {
+  const checked = [];
+  const { app } = await setup(t, (_, res) => res.end("ok"), {
+    accountExists: async (id) => {
+      checked.push(id);
+      return id === uuid;
+    },
+  });
+  const issued = Date.now() - 2 * 86400000;
+  const token = createSessionToken(uuid, secret, issued);
+  const r = await app.inject({
+    url: matches,
+    headers: {
+      cookie: "session=" + token.replace(".", "%2E"),
+      "x-gms-session": createSessionToken("other", secret, issued),
+    },
+  });
+  assert.equal(r.statusCode, 200);
+  assert.deepEqual(checked, [uuid]);
+  const renewed = r.cookies.find((c) => c.name === "session").value;
+  assert.equal(r.headers["x-gms-session"], renewed);
+  assert.equal(verifySessionToken(renewed, secret).uuid, uuid);
 });
 
 test("a deleted account or unavailable identity backend cannot request media", async (t) => {
@@ -709,5 +737,46 @@ test(
     await stopped.promise;
     assert.equal((await signed(app, matches)).body, "ok");
     assert.equal(requests.length, 2);
+  },
+);
+
+test(
+  "unfinished Postgres queries retain lookup capacity after HTTP timeout",
+  { timeout: 5000 },
+  async (t) => {
+    const previous = process.env.ACCOUNT_BACKEND;
+    process.env.ACCOUNT_BACKEND = "postgres";
+    t.after(() => {
+      if (previous === undefined) delete process.env.ACCOUNT_BACKEND;
+      else process.env.ACCOUNT_BACKEND = previous;
+    });
+    const pending = [];
+    const { app, requests } = await setup(t, (_, res) => res.end("ok"), {
+      accountTimeoutMs: 35,
+      maxInFlight: 1,
+      accountExists() {
+        if (pending.length === 4) return true;
+        const lookup = Promise.withResolvers();
+        pending.push(lookup);
+        return lookup.promise;
+      },
+    });
+    try {
+      for (let n = 0; n < 4; n++) {
+        assert.equal((await signed(app, matches)).statusCode, 503);
+      }
+      const busy = await signed(app, matches);
+      assert.equal(busy.statusCode, 429);
+      assert.equal(busy.headers["retry-after"], "2");
+      assert.equal(pending.length, 4);
+      assert.equal(requests.length, 0);
+      pending[0].reject(new Error("late database failure"));
+      await new Promise((resolve) => setImmediate(resolve));
+      assert.equal((await signed(app, matches)).statusCode, 200);
+    } finally {
+      for (const lookup of pending) lookup.resolve(true);
+    }
+    await new Promise((resolve) => setImmediate(resolve));
+    assert.equal(requests.length, 1);
   },
 );

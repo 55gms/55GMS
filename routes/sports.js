@@ -1,7 +1,7 @@
 import { createSiteSigner } from "../services/sports/signing.js";
 import {
   SESSION_COOKIE,
-  renewSessionCookie,
+  renewVerifiedSessionCookie,
   verifySessionToken,
 } from "../utils/sessionToken.js";
 
@@ -71,13 +71,13 @@ async function readPlaylist(body) {
 
 // Pass cancellation to the Worker and bound the wait even when the account
 // store (e.g. Postgres) cannot cancel a query already in progress.
-async function checkAccount(options, id, clientSignal) {
+async function checkAccount(lookupAccount, id, clientSignal, timeoutMs = 5000) {
   const signal = AbortSignal.any([
     clientSignal,
-    AbortSignal.timeout(options.accountTimeoutMs ?? 5000),
+    AbortSignal.timeout(timeoutMs),
   ]);
   signal.throwIfAborted();
-  const lookup = options.accountExists(id, { signal });
+  const lookup = lookupAccount(id, signal);
   let abort;
   const cancelled = new Promise((_, reject) => {
     abort = () => reject(signal.reason);
@@ -149,6 +149,20 @@ export default async function sportsRoutes(app, options) {
   // Per worker. Keep room for simultaneous audio, video and subtitle loads.
   const active = new Map();
   let inFlight = 0;
+  // The Postgres pool has ten connections per worker. Leave capacity for
+  // other features even when Sports queries outlive their HTTP requests.
+  const maxLookups = process.env.ACCOUNT_BACKEND === "postgres" ? 4 : 256;
+  let lookups = 0;
+  async function lookupAccount(id, signal) {
+    lookups++;
+    try {
+      return Boolean(await options.accountExists(id, { signal }));
+    } finally {
+      // Only the actual store promise can free this slot. The caller may
+      // already have timed out or disconnected.
+      lookups--;
+    }
+  }
 
   // The operator pins this public verification key from the official site's
   // HTTPS origin. There is no endpoint for registering keys or signing input.
@@ -214,6 +228,7 @@ export default async function sportsRoutes(app, options) {
       const id = session.uuid;
       const count = active.get(id) || 0;
       if (
+        lookups >= maxLookups ||
         count >= (options.maxPerAccount ?? 12) ||
         inFlight >= (options.maxInFlight ?? 256)
       ) {
@@ -237,7 +252,12 @@ export default async function sportsRoutes(app, options) {
       reply.raw.once("finish", release);
       let account;
       try {
-        account = await checkAccount(options, id, controller.signal);
+        account = await checkAccount(
+          lookupAccount,
+          id,
+          controller.signal,
+          options.accountTimeoutMs,
+        );
       } catch {
         if (reply.raw.destroyed) return;
         return unavailable(reply, 503);
@@ -245,7 +265,7 @@ export default async function sportsRoutes(app, options) {
       if (reply.raw.destroyed) return;
       if (!account || session.exp <= Date.now())
         return reply.code(401).send({ error: "sign_in" });
-      renewSessionCookie(request, reply);
+      renewVerifiedSessionCookie(request, reply, session);
       Object.assign(headers, signer.headers(request.method, target, range));
 
       const timeout = setTimeout(

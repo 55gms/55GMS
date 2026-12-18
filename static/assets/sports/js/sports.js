@@ -1,4 +1,4 @@
-import { playMatch } from "/assets/sports/js/sports-player.js?v=6";
+import { playMatch } from "/assets/sports/js/sports-player.js?v=7";
 import { watchMotion } from "/assets/sports/js/sports-motion.js?v=4";
 
 const el = (id) => document.getElementById("sports-" + id);
@@ -72,6 +72,7 @@ function searchable(game) {
 }
 let games = [],
   sport = "all",
+  sessionVersion = 0,
   selected,
   stop,
   loading,
@@ -486,11 +487,20 @@ async function refresh() {
   const request = new AbortController();
   loading = request;
   try {
-    const r = await fetch("/api/sports/v1/matches", {
-      cache: "no-store",
-      signal: AbortSignal.any([request.signal, AbortSignal.timeout(35000)]),
-    });
+    const version = sessionVersion;
+    const fetchMatches = () =>
+      fetch("/api/sports/v1/matches", {
+        cache: "no-store",
+        signal: AbortSignal.any([request.signal, AbortSignal.timeout(35000)]),
+      });
+    let r = await fetchMatches();
     if (disposed || request.signal.aborted) return;
+    // A same-account sign-in may have replaced the cookie while this
+    // request was pending. Recheck once, even if storage changes again.
+    if (r.status === 401 && version !== sessionVersion) {
+      r = await fetchMatches();
+      if (disposed || request.signal.aborted) return;
+    }
     if (r.status === 401) return clearSession();
     if (!r.ok) throw Error("Match service returned HTTP " + r.status);
     const { matches } = await r.json();
@@ -632,7 +642,9 @@ window.addEventListener("storage", (event) => {
   if (disposed) return;
   if (event.key === "gms-session") {
     // The storage change is a hint only. The API must verify the cookie.
-    if (!signin.hidden && event.newValue && event.newValue !== event.oldValue) {
+    if (!event.newValue || event.newValue === event.oldValue) return;
+    sessionVersion++;
+    if (!signin.hidden) {
       signin.hidden = true;
       list.hidden = false;
       refresh();

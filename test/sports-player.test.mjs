@@ -508,3 +508,28 @@ test("the supplied match deadline aborts an outstanding playback request", async
   assert.equal(ended, 1);
   stop();
 });
+
+test("rejected sources cannot publish a shorter playback deadline", async (t) => {
+  const mediaRoot = new URL("https://host.example/api/sports/v1/media/");
+  const schedule = new Date(Date.now() + 300000).toISOString();
+  const endsAt = new Date(Date.now() - 10000).toISOString();
+  for (const bad of [{ ticket: "invalid=" }, { url: "../invalid.m3u8" }]) {
+    const video = new Video();
+    const deadlines = [],
+      errors = [];
+    t.after(
+      playMatch(video, mediaRoot.origin + path, {
+        mediaRoot,
+        endsAt: schedule,
+        fetch: mockApi({ ...relative, endsAt, ...bad }),
+        onDeadline: (iso) => deadlines.push(iso),
+        onEnded: () => assert.fail("rejected source ended the match"),
+        onUnavailable: (e) => errors.push(e),
+      }),
+    );
+    await flush();
+    assert.deepEqual(deadlines, [schedule]);
+    assert.equal(video.plays, 0);
+    assert.equal(errors.length, 1);
+  }
+});

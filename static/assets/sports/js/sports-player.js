@@ -155,8 +155,6 @@ export function playMatch(
       }
       const source = await response.json();
       if (!active()) return;
-      setEnd(source.endsAt);
-      if (!active()) return;
       if (deadline <= Date.now()) return checkEnd();
       mediaUrl = resolveMedia(
         source.url,
@@ -173,6 +171,10 @@ export function playMatch(
       ) {
         throw new Error("Invalid or repeated playback source.");
       }
+      // An unusable source must not shorten the next connection's deadline.
+      setEnd(source.endsAt);
+      if (!active()) return;
+      if (deadline <= Date.now()) return checkEnd();
       ticket = source.ticket;
       seen.add(ticket);
     } catch (error) {

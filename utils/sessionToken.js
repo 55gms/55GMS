@@ -105,8 +105,18 @@ export function readSession(req) {
 // cookie that lapsed while they still show it as signed in leaves cloud
 // saves asking to sign in again.
 export function renewSessionCookie(req, res, now = Date.now()) {
-  const session = readSession(req);
-  if (!session?.uuid) return;
+  return renewVerifiedSessionCookie(req, res, readSession(req), now);
+}
+
+// Cookie-only routes must use the payload they already verified and checked
+// against the account store, without falling back to the session header.
+export function renewVerifiedSessionCookie(
+  req,
+  res,
+  session,
+  now = Date.now(),
+) {
+  if (!session?.uuid || !(session.exp > now)) return;
   if (session.exp - now > SESSION_TTL_MS - SESSION_RENEW_AFTER_MS) return;
   const token = setSessionCookie(req, res, session.uuid);
   if (token) res.header(SESSION_HEADER, token);
