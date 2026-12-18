@@ -76,7 +76,8 @@ class PlaylistCard extends HTMLElement {
     );
     window.GMSSwap?.music()
       .then((music) => {
-        if (!this.watch || !this.isConnected || this.off) return;
+        if (!this.watch || !this.isConnected || this.off || this.data === null)
+          return;
         this.off = music.on("state", (s) => this.sync(s));
         this.sync(music.state);
       })
@@ -100,6 +101,7 @@ class PlaylistCard extends HTMLElement {
         <button data-action="queue" ${canPlay ? "" : "disabled"}>${icon("listPlus")}Add to queue</button>
         ${d.owner ? "" : `<button data-action="save" aria-pressed="${d.saved}">${icon(d.saved ? "check" : "plus")}${d.saved ? "Saved" : "Save"}</button>`}
       </div>
+      <small class="pc-now"></small>
       <div class="pc-list">${rows
         .map(
           ({ track, entryId, missing }) => `
@@ -128,11 +130,13 @@ class PlaylistCard extends HTMLElement {
     }
     const row = current && state.track?.entryId;
     this.querySelector("[aria-current]")?.removeAttribute("aria-current");
-    if (row)
-      this.querySelector(`[data-entry="${CSS.escape(row)}"]`)?.setAttribute(
-        "aria-current",
-        "true",
-      );
+    const active =
+      row && this.querySelector(`[data-entry="${CSS.escape(row)}"]`);
+    if (active) active.setAttribute("aria-current", "true");
+    this.querySelector(".pc-now").textContent =
+      row && !active
+        ? (pause ? "Playing · " : "Paused · ") + state.track.title
+        : "";
   }
 
   async act(event) {

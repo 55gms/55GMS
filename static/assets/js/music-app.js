@@ -18,7 +18,7 @@ import * as views from "/assets/js/music-views.js?v=1";
 import { installEditing } from "/assets/js/music-edit.js?v=1";
 
 import { parseShare, sharePath } from "/assets/js/music-sharing.js";
-import { shareAction } from "/assets/js/music-shares.js";
+import { activeSaves, shareAction } from "/assets/js/music-shares.js";
 
 const ROUTES = [
   [/^\/music\/s\/([\w-]{32})$/, "shared", ["token"]],
@@ -106,6 +106,7 @@ function createApp(main) {
     if (lib && !force) return Promise.resolve(lib);
     libLoad ??= api("library/")
       .then((r) => {
+        r.saved = activeSaves(r.saved || []);
         lib = r;
         renderSide();
         return r;
@@ -120,7 +121,7 @@ function createApp(main) {
     if (!lib || stopped) return;
     const seq = ++savedSeq;
     try {
-      const saved = await api("library/saved");
+      const saved = activeSaves(await api("library/saved"));
       if (
         stopped ||
         seq !== savedSeq ||

@@ -109,6 +109,7 @@ test(
     );
     const before = (await call(null, "GET", share)).json();
     assert.equal(before.tracks.length, 4);
+    assert.ok(before.tracks.every((row) => !row.track.id));
     assert.notEqual(before.tracks[0].entryId, before.tracks[1].entryId);
     assert.equal((await call(null, "POST", share + "/listen")).statusCode, 401);
     assert.equal((await call(null, "PUT", share + "/save")).statusCode, 401);
@@ -134,6 +135,48 @@ test(
     assert.equal(
       (await call(owner, "GET", share)).body.includes(listener.uuid),
       false,
+    );
+    await t.test(
+      "chat previews skip missing rows, full views retain them, and empty shares still open",
+      async () => {
+        const sourceId = "text:list:example";
+        const imported = await call(owner, "POST", "/import/save", {
+          sourceId,
+          name: "Imported",
+          rows: [
+            {
+              track: { title: "Not found", id: "legacy:missing" },
+              missing: true,
+            },
+            { track: song },
+          ],
+        });
+        const playlist = "/playlists/" + imported.json().id;
+        const url =
+          "/shares/" +
+          (await call(owner, "PUT", playlist + "/share")).json().token;
+        const preview = (await call(null, "GET", url + "?preview=1")).json();
+        assert.equal(preview.count, 2);
+        assert.deepEqual(
+          preview.tracks.map((row) => row.track.title),
+          ["A"],
+        );
+        const full = (await call(null, "GET", url)).json();
+        assert.equal(full.tracks[0].missing, true);
+        assert.equal(full.tracks[1].entryId, preview.tracks[0].entryId);
+        assert.equal(
+          (await call(null, "GET", url + "?revision=" + full.revision)).json()
+            .tracks,
+          undefined,
+        );
+        await call(owner, "DELETE", playlist + "/tracks/1");
+        await call(owner, "DELETE", playlist + "/tracks/0");
+        const empty = (
+          await call(null, "GET", url + "?revision=" + full.revision)
+        ).json();
+        assert.equal(empty.count, 0);
+        assert.deepEqual(empty.tracks, []);
+      },
     );
     const group = await Chat.create({
       createdBy: owner.uuid,

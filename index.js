@@ -270,6 +270,11 @@ try {
 
   // Music handlers may opt into public caching after the renewal hook.
   app.addHook("onSend", async (req, res, payload) => {
+    if (req.url.startsWith("/music/s/")) {
+      res.headers(NO_STORE_HEADERS);
+      res.header("X-Robots-Tag", "noindex, nofollow");
+      res.header("Referrer-Policy", "no-referrer");
+    }
     if (
       req.routeOptions.url?.startsWith("/api/music/") &&
       (res.hasHeader(SESSION_HEADER) || res.hasHeader("set-cookie"))
@@ -458,6 +463,7 @@ try {
       source.to(notifyRooms).emit("new_message_notification", {
         chatId,
         content: message.content || "Shared a playlist",
+        id: message.id,
         senderUuid,
         senderUsername: message.senderUsername,
         timestamp: new Date(),

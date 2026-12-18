@@ -17,6 +17,7 @@ The old TIDAL "hifi" community instances that the old player (`misc/musicplayer`
 | `/music/search?q=`                                       | Top result, songs, albums, artists (`q` stays in the browser)            |
 | `/music/collection`, `/liked`                            | Your playlists, saved albums and followed artists; liked songs           |
 | `/music/playlist/<id>`                                   | One of your playlists                                                    |
+| `/music/s/<token>`                                       | An unlisted playlist, including its full tracklist for guests            |
 | `/music/yt/<id>`, `/mix/<id>`                            | A YouTube Music playlist; a mix from `recommendations/<id>`              |
 | `/music/album/<id>`, `/artist/<id>`, `/chart/us\|global` | An album, an artist, a chart                                             |
 
@@ -116,11 +117,11 @@ Tracks are ranked by: the query naming both the title and an artist; being a son
 
 ## Library
 
-The Music page's library lives on the 55GMS account (tables in `services/music/librarySchema.js`, storage in `services/music/library.js`, routes in `routes/musicLibrary.js` under `/api/music/library`). It needs the `music` feature (the Postgres account backend and `ADMIN_TOKEN_SECRET`); without it every library route answers 503. Every route needs the session, is `private, no-store`, and counts against 600 requests per 5 minutes per account. Errors are `{error}`: 401 `sign_in`, 400 for a bad body, 404 `not_found`, 409 at a limit.
+The Music page's library lives on the 55GMS account (tables in `services/music/librarySchema.js`, storage in `services/music/library.js`, routes in `routes/musicLibrary.js` under `/api/music/library`). It needs the `music` feature (the Postgres account backend and `ADMIN_TOKEN_SECRET`); without it every library route answers 503. All library responses use `private, no-store`. Except for shared playlist previews, routes require a session and allow 600 requests per 5 minutes per account. Errors are `{error}`: 401 `sign_in`, 400 for a bad body, 404 `not_found`, 409 at a limit.
 
 | Route                                                 | Does                                                                                                                                                                                                                 |
 | ----------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `GET /`                                               | `{playlists: [{id, name, count, covers (up to 4), sourceId, updatedAt}], liked: {count}, albums, artists}`                                                                                                           |
+| `GET /`                                               | `{playlists: [{id, name, count, covers (up to 4), sourceId, updatedAt, shareToken}], saved, liked: {count}, albums, artists}`                                                                                        |
 | `GET /playlists/:id`                                  | `{playlist, tracks: [{position, track, addedAt, missing}]}`                                                                                                                                                          |
 | `POST /playlists` `{name, tracks?}`                   | `{id}`; a new playlist goes to the top                                                                                                                                                                               |
 | `PATCH /playlists/:id` `{name}`                       | renames                                                                                                                                                                                                              |
@@ -143,6 +144,21 @@ The Music page's library lives on the 55GMS account (tables in `services/music/l
 | `POST /import/read` `{url}`                           | reads a shared playlist or album link from another service (below): `{provider, providerName, kind, sourceId, name, owner, image, songs, existing}`; 60 per account per hour                                         |
 | `POST /import/match` `{songs}`                        | finds up to 25 of those songs on YouTube Music: `{rows}`, each `{track}` or `{missing: true, track}`; 400 calls per account per day                                                                                  |
 | `POST /import/save` `{sourceId, name, rows, replace}` | saves the matched rows as a playlist, `{id, matched, missing}`; a `sourceId` already imported returns `{id, name, existed}`, or with `replace` fills that playlist again. 40 per account per day                     |
+
+### Sharing playlists
+
+Playlists start private. **Share** opens a dialog. Copying a link or sending a card calls `PUT /playlists/:id/share` to get a stable, random token. The link uses the current origin and `/music/s/<token>`. Music search and chat parse links locally and discard the origin. Only a standalone link becomes a chat card. An explicit attachment stores the token in `messages.playlistToken` and the optional note in `content`. The chat server delivers it to the usual rooms after the membership and blocking checks.
+
+- `GET /shares/:token` returns the creator’s handle, playlist metadata and tracklist. Use `?preview=1` for the first three playable rows. Both forms allow 180 requests per minute per account or guest IP. A matching `revision` returns only the revision, handle and viewer flags. Unknown and revoked links return the same 404.
+- `POST /shares/:token/listen` requires a session and resolves the current list for playback or queueing. Guests sign in with the local link as `next`. The existing audio ticket checks still apply.
+- `PUT` and `DELETE /shares/:token/save` change the listener’s private save. `GET /saved` lists those saves, which also appear under `saved` in the library summary. Each points to the current playlist.
+- Only the owner can call `DELETE /playlists/:id/share`. Deleting a share or its playlist removes the saves by cascade. Sharing again creates a new token. A revoked chat card loses its metadata and leaves the note visible.
+
+The player, active playlist and visible chat cards check for changes every 15 seconds, on focus and on reconnect. The player also checks before advancing. Stable entry UUIDs distinguish duplicate songs as positions change. An edit replaces the upcoming playlist entries while preserving the current song, completed entries, surviving shuffle order and manual queue choices.
+
+Run `node --test test/playlist-sharing*.test.js` with `MUSIC_TEST_DATABASE_URL` set to a disposable PostgreSQL database to include the database and chat route checks.
+
+### Imports
 
 **Import.** The old player kept playlists in `localStorage["monochrome-playlists"]`. A YouTube-era song (an 11-character id) is kept as it is. A TIDAL-era song is searched by title and artist (the Music page's search) and matched when its title is the same and its length is within 8 s; at most 4 are looked up at once per request. A song nothing matches is kept greyed out, `missing: true`, under the id `legacy:<old id>`, with the old title, artist, album and length.
 

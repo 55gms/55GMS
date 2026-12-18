@@ -133,6 +133,7 @@ export function showShare(app, playlist) {
     const note = body.querySelector("textarea");
     const selected = new Set();
     let retry = null;
+    let playlistToken;
     function filter() {
       const q = search.value.toLowerCase().trim();
       list.replaceChildren();
@@ -157,7 +158,7 @@ export function showShare(app, playlist) {
     const send = button("Send", "listStart", async () => {
       const targets = retry ?? [...selected];
       const content = note.value.trim();
-      const playlistToken = await enable();
+      playlistToken ??= await enable();
       status.textContent = "Sending…";
       retry = await sendToChats(targets, async (choice) => {
         if (!choice.id)

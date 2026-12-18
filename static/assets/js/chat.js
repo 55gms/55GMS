@@ -310,7 +310,7 @@
   // new_message_notification; only the first one within a short window counts.
   function isDuplicateIncoming(data) {
     const now = Date.now();
-    const key = `${data.chatId}|${data.senderUuid}|${data.content}`;
+    const key = data.id || `${data.chatId}|${data.senderUuid}|${data.content}`;
 
     recentIncoming.forEach((time, existingKey) => {
       if (now - time > 2000) recentIncoming.delete(existingKey);
@@ -903,7 +903,11 @@
       }
     }
 
-    return prefix + lastMessage.content;
+    return (
+      prefix +
+      (lastMessage.content ||
+        (lastMessage.playlistToken ? "Shared a playlist" : ""))
+    );
   }
 
   // Render chat list
