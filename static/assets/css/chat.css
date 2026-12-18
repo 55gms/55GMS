@@ -825,6 +825,19 @@ body.chat-page {
   font-size: 12px;
 }
 
+.chat-details > span,
+.friend-meta,
+.member-status {
+  max-width: 100%;
+}
+
+.presence-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 .user-status::before,
 #chatStatus.is-online::before,
 #chatStatus.is-offline::before {

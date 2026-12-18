@@ -361,7 +361,7 @@
     });
 
     socket.on("user_status_change", (data) => {
-      updateUserStatus(data.userUuid, data.isOnline);
+      updateUserStatus(data);
     });
 
     socket.on("messages_read", (data) => {
@@ -1081,7 +1081,7 @@
     // Update status
     if (chat.type === "direct" && chat.members.length > 0) {
       const isOnline = chat.members[0].isOnline;
-      statusElement.textContent = isOnline ? "Online" : "Offline";
+      statusElement.innerHTML = presenceHtml(chat.members[0].uuid, isOnline);
       statusElement.className = isOnline ? "is-online" : "is-offline";
       onlineIndicator.style.display = "block";
       onlineIndicator.className = `online-indicator ${isOnline ? "" : "offline"}`;
@@ -1929,7 +1929,7 @@
             ${avatarHtml(friend.username, { isOnline: Boolean(friend.isOnline), avatar: friend.avatar })}
             <span class="friend-info">
                 <span class="friend-name"><span>${escapeHtml(atHandle(friend.username))}</span>${premiumBadgeHtml(friend.premium)}</span>
-                <span class="friend-meta">${friend.isOnline ? "Online" : "Offline"}</span>
+                <span class="friend-meta">${presenceHtml(friend.uuid, friend.isOnline)}</span>
             </span>
         </button>
     `,
@@ -1976,10 +1976,31 @@
       if (response.ok) {
         friends = await response.json();
         renderFriendsList();
+        // The open chat's header shows what that friend is doing.
+        updateChatHeader();
       }
     } catch (error) {
       console.error("Error loading friends:", error);
     }
+  }
+
+  function activityText({ type, name }) {
+    if (type === "game") return `Playing ${name}`;
+    if (type === "music") return `Listening to ${name}`;
+    if (type === "watch") return `Watching ${name || "something"}`;
+    if (type === "proxy") return "Browsing the proxy";
+    return "";
+  }
+
+  // "Online", "Offline", or what a friend is doing. Only friends' activity is
+  // sent here.
+  function presenceHtml(userUuid, isOnline) {
+    const friend = isOnline && friends.find((f) => f.uuid === userUuid);
+    const text =
+      (friend?.activity || []).map(activityText).filter(Boolean).join(" · ") ||
+      (isOnline ? "Online" : "Offline");
+    const safe = escapeHtml(text);
+    return `<span class="presence-text" title="${safe}">${safe}</span>`;
   }
 
   function formatLastSeen(lastSeen) {
@@ -2017,7 +2038,7 @@
             <div class="friend-info">
                 <div class="friend-name"><span>${escapeHtml(atHandle(friend.username))}</span>${premiumBadgeHtml(friend.premium)}</div>
                 <div class="friend-meta">
-                    ${friend.isOnline ? "Online" : escapeHtml(formatLastSeen(friend.lastSeen))}
+                    ${friend.isOnline ? presenceHtml(friend.uuid, true) : escapeHtml(formatLastSeen(friend.lastSeen))}
                 </div>
             </div>
             <div class="friend-actions">
@@ -2275,11 +2296,12 @@
   }
 
   // Update user status in UI
-  function updateUserStatus(userUuid, isOnline) {
+  function updateUserStatus({ userUuid, isOnline, activity }) {
     // Update in friends list
     const friendIndex = friends.findIndex((f) => f.uuid === userUuid);
     if (friendIndex !== -1) {
       friends[friendIndex].isOnline = isOnline;
+      friends[friendIndex].activity = activity || [];
       if (!isOnline) friends[friendIndex].lastSeen = new Date();
       renderFriendsList();
     }
@@ -3221,7 +3243,7 @@
             ${member.role === "admin" ? '<span class="role-badge is-admin">Admin</span>' : ""}
             ${isSelf ? '<span class="role-badge">You</span>' : ""}
           </span>
-          <span class="member-status">${isOnline ? "Online" : "Offline"}</span>
+          <span class="member-status">${presenceHtml(member.uuid, isOnline)}</span>
         </div>
         ${
           isSelf

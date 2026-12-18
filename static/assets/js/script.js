@@ -433,13 +433,19 @@ function gmsPageReady() {
   startChatNotify();
 }
 
-// Chat notifications and the unread count (chat-notify.js), for signed-in
-// visitors on pages with the navbar's Chat link: not game documents or the
-// proxy, nor a server with chat off, whose pages have no such link. The file
+// Chat notifications, the unread count and online status (chat-notify.js), for
+// signed-in visitors on pages with the navbar's Chat link and on the proxy's
+// page: not game documents, nor a server with chat off, whose pages have no
+// such link. The file
 // follows page swaps itself once loaded.
 function startChatNotify() {
   if (startChatNotify.started || !localStorage.getItem("uuid")) return;
-  if (!document.querySelector('.navbar a[href="/chat"]')) return;
+  if (
+    location.pathname !== "/b" &&
+    !document.querySelector('.navbar a[href="/chat"]')
+  ) {
+    return;
+  }
   startChatNotify.started = true;
   setTimeout(() => {
     const script = document.createElement("script");
