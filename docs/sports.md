@@ -62,7 +62,7 @@ The site prefixes the match's `playback` path with `/api/sports`. The service se
 }
 ```
 
-Resolve `url` against the playback response URL. The player uses native HLS when available and the local hls.js library otherwise. On a playback error or sustained stall, it automatically requests the same endpoint with `?after=<ticket>` to try another feed. Playback stops at `endsAt`.
+The Sports page resolves `url` against the playback response URL and only loads playlists directly under `/api/sports/v1/media/` on the site's own origin. The player uses native HLS when available and the local hls.js library otherwise. On a playback error or sustained stall, it automatically requests the same endpoint with `?after=<ticket>` to try another feed. Playback stops at `endsAt`.
 
 ### `GET /v1/media/<id>.<ext>`
 

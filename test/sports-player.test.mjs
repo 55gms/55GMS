@@ -304,6 +304,34 @@ const path = "/api/sports/v1/matches/123/playback";
 const file = "0123456789abcdef0123456789abcdef.m3u8?sig=a%2Bb%3D";
 const relative = { url: "../../media/" + file, ticket: "first" };
 
+test("Sports limits relative and absolute playback URLs to its media route", async (t) => {
+  const mediaRoot = new URL("https://host.example/api/sports/v1/media/");
+  const expected = new URL(file, mediaRoot).href;
+  for (const [url, allowed] of [
+    [relative.url, true],
+    [expected, true],
+    ["https://cdn.example/api/sports/v1/media/" + file, false],
+    ["https://host.example:8443/api/sports/v1/media/" + file, false],
+    ["https://host.example/other/" + file, false],
+    ["../../media-other/" + file, false],
+    ["../../media/nested/" + file, false],
+  ]) {
+    const video = new Video();
+    const errors = [];
+    t.after(
+      playMatch(video, mediaRoot.origin + path, {
+        mediaRoot,
+        fetch: mockApi({ url, ticket: "first" }),
+        onUnavailable: (error) => errors.push(error),
+      }),
+    );
+    await flush();
+    assert.equal(video.src, allowed ? expected : "", url);
+    assert.equal(video.plays, allowed ? 1 : 0, url);
+    assert.equal(errors.length, allowed ? 0 : 1, url);
+  }
+});
+
 test("native playback uses the response URL, preserving proxy prefix and signature", async (t) => {
   const video = new Video();
   video.ownerDocument = { baseURI: "https://host.example/app/index.html" };

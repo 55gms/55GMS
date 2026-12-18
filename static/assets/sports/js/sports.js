@@ -545,6 +545,7 @@ function openGame(game) {
       video,
       "/api/sports/v1/matches/" + game.id + "/playback",
       {
+        mediaRoot: new URL("/api/sports/v1/media/", location.origin),
         endsAt: game.end,
         watchMotion,
         onSwitch: retrying,

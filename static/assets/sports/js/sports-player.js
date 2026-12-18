@@ -1,4 +1,4 @@
-function resolveMedia(raw, responseUrl, endpoint, video) {
+function resolveMedia(raw, responseUrl, endpoint, video, mediaRoot) {
   const invalid = () => {
     throw new Error("Invalid playback URL.");
   };
@@ -30,17 +30,21 @@ function resolveMedia(raw, responseUrl, endpoint, video) {
       invalid();
   }
   if (url.username || url.password) invalid();
+  // Compare the resolved origin and directory, including for absolute URLs.
+  if (mediaRoot && new URL(".", url).href !== mediaRoot.href) invalid();
   return url.href;
 }
 
 // Pass a <video> and a match playback endpoint. The host supplies hls.js on
 // browsers without native HLS. Call the returned function before reusing the video.
 // Optional endsAt (ISO timestamp) caps playback, including retries and pauses.
+// Optional mediaRoot (a directory URL) restricts which playlists can be loaded.
 export function playMatch(
   video,
   playback,
   {
     Hls = globalThis.Hls,
+    mediaRoot,
     onUnavailable,
     onSwitch,
     watchMotion,
@@ -146,7 +150,13 @@ export function playMatch(
       setEnd(source.endsAt);
       if (!active()) return;
       if (deadline <= Date.now()) return checkEnd();
-      mediaUrl = resolveMedia(source.url, response.url, endpoint, video);
+      mediaUrl = resolveMedia(
+        source.url,
+        response.url,
+        endpoint,
+        video,
+        mediaRoot,
+      );
       if (
         typeof source.ticket !== "string" ||
         !source.ticket ||
