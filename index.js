@@ -32,6 +32,7 @@ import {
   verifyScopedToken,
 } from "./utils/sessionToken.js";
 import { createChatRoomAdmission } from "./utils/chatRooms.js";
+import { cleanActivity, createPresence } from "./services/presence.js";
 
 // Production runs the Rust Wisp server (epoxy-server) beside this one, and
 // Caddy sends /api/live/ and /wisp/ to it (docs/proxy-stack.md). Everywhere
@@ -203,11 +204,6 @@ try {
     console.log("✅ Socket.IO Redis adapter connected.");
   }
 
-  async function hasOtherUserSocket(userUuid, currentSocketId) {
-    const sockets = await io.in(`user_${userUuid}`).fetchSockets();
-    return sockets.some((userSocket) => userSocket.id !== currentSocketId);
-  }
-
   function leaveAuthenticatedRooms(socket) {
     for (const room of socket.rooms) {
       if (
@@ -219,22 +215,7 @@ try {
     }
   }
 
-  async function markUserOffline(userUuid, lastSeen) {
-    await UserStatus.update(
-      {
-        isOnline: false,
-        lastSeen,
-        socketId: null,
-      },
-      { where: { userUuid } },
-    );
-
-    io.to("presence").emit("user_status_change", {
-      userUuid,
-      isOnline: false,
-      lastSeen,
-    });
-  }
+  const presence = features.chat ? createPresence(io, features.models) : null;
 
   if (features.billing) {
     const { stripeWebhook } = await import("./routes/billing.js");
@@ -399,6 +380,9 @@ try {
     getUnreadCounts = messaging.getUnreadCounts;
     await features.models.sequelize.query(
       'ALTER TABLE messages ADD COLUMN IF NOT EXISTS "playlistToken" VARCHAR(32)',
+    );
+    await features.models.sequelize.query(
+      "ALTER TABLE user_status ADD COLUMN IF NOT EXISTS activity JSONB",
     );
     app.register(messaging.default, {
       ...api,
@@ -581,17 +565,8 @@ try {
           socket.data.activeChat = null;
           leaveAuthenticatedRooms(socket);
 
-          if (!(await hasOtherUserSocket(previousUuid, socket.id))) {
-            await markUserOffline(previousUuid, new Date());
-          }
+          presence.left(previousUuid);
         }
-
-        await UserStatus.upsert({
-          userUuid: uuid,
-          isOnline: true,
-          lastSeen: new Date(),
-          socketId: socket.id,
-        });
 
         if (
           !socket.connected ||
@@ -602,7 +577,7 @@ try {
 
         socket.data.userUuid = uuid;
         socket.data.activeChat = null;
-        await socket.join([`user_${uuid}`, "presence"]);
+        await socket.join(`user_${uuid}`);
         if (
           !socket.connected ||
           roomAdmission.getSessionGeneration() !== authGen
@@ -623,10 +598,7 @@ try {
           if (!joinedAll) return reply({ ok: false });
         }
 
-        socket.to("presence").emit("user_status_change", {
-          userUuid: uuid,
-          isOnline: true,
-        });
+        presence.refresh(uuid);
         reply({ ok: true });
       } catch (error) {
         console.error("Error during authentication:", error);
@@ -634,8 +606,8 @@ try {
       }
     });
 
-    // Pages other than chat hear of new messages here. Their sockets stay out
-    // of the user_ room, so they never show the account as online.
+    // Every page's own connection (assets/js/chat-notify.js): it hears of new
+    // messages, shows the account as online and reports what it is doing.
     socket.on("chat_alerts_subscribe", async (data, ack) => {
       const reply = typeof ack === "function" ? ack : () => {};
       try {
@@ -644,12 +616,25 @@ try {
         for (const room of socket.rooms) {
           if (room.startsWith("notify_")) socket.leave(room);
         }
+        socket.data.siteUuid = uuid;
+        setActivity(data?.activity);
         await socket.join(`notify_${uuid}`);
+        presence.refresh(uuid);
         reply({ ok: true, unread: await getUnreadCounts(uuid) });
       } catch (error) {
         console.error("Error subscribing to chat alerts:", error);
         reply({ ok: false });
       }
+    });
+
+    function setActivity(items) {
+      socket.data.activity = { items: cleanActivity(items), at: Date.now() };
+    }
+
+    socket.on("activity", (items) => {
+      if (!socket.data.siteUuid) return;
+      setActivity(items);
+      presence.refresh(socket.data.siteUuid);
     });
 
     socket.on("join_chat", async (chatId, ack) => {
@@ -781,38 +766,24 @@ try {
       }
     });
 
-    socket.on("heartbeat", async (data) => {
+    // Sent every few minutes by an open page, so the cleanup below does not
+    // take someone in a long game for gone.
+    socket.on("heartbeat", async () => {
       try {
-        const { uuid } = data;
-        if (!uuid) return;
-        if (socket.data.userUuid !== uuid) return;
-
-        await UserStatus.upsert({
-          userUuid: uuid,
-          isOnline: true,
-          lastSeen: new Date(),
-          socketId: socket.id,
-        });
+        const userUuid = socket.data.userUuid || socket.data.siteUuid;
+        if (!userUuid) return;
+        await UserStatus.update(
+          { isOnline: true, lastSeen: new Date() },
+          { where: { userUuid } },
+        );
       } catch (error) {
         console.error("Error handling heartbeat:", error);
       }
     });
 
-    socket.on("disconnecting", async () => {
+    socket.on("disconnecting", () => {
       roomAdmission.invalidateAll();
-      const userUuid = socket.data.userUuid;
-      socket.data.activeChat = null;
-
-      if (!userUuid || (await hasOtherUserSocket(userUuid, socket.id))) {
-        return;
-      }
-
-      const lastSeen = new Date();
-      try {
-        await markUserOffline(userUuid, lastSeen);
-      } catch (error) {
-        console.error("Error during disconnect:", error);
-      }
+      presence.left(socket.data.userUuid || socket.data.siteUuid);
     });
   });
 
@@ -823,7 +794,7 @@ try {
       const thirtyMinutesAgo = new Date(Date.now() - 30 * 60 * 1000);
 
       const [, staleUsers] = await UserStatus.update(
-        { isOnline: false, socketId: null },
+        { isOnline: false, socketId: null, activity: [] },
         {
           where: {
             isOnline: true,
@@ -834,7 +805,7 @@ try {
       );
 
       for (const user of staleUsers) {
-        io.to("presence").emit("user_status_change", {
+        await presence.announce({
           userUuid: user.userUuid,
           isOnline: false,
           lastSeen: user.lastSeen,

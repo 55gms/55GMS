@@ -628,6 +628,11 @@ export default async function messagingRoutes(
         getStatusesByUuidMap(friendUuids),
       ]);
 
+      // What friends are doing goes only to a signed-in session, not to
+      // whoever sends the account's uuid.
+      const showActivity =
+        !process.env.ADMIN_TOKEN_SECRET ||
+        String(readSession(req)?.uuid) === String(req.userUuid);
       const friendsWithUsernames = friendUuids.map((friendUuid) => {
         const status = statusMap.get(friendUuid);
         const userData = userMap.get(friendUuid) || UNKNOWN_USER;
@@ -638,6 +643,8 @@ export default async function messagingRoutes(
           premium: Boolean(userData.premium),
           isOnline: status?.isOnline || false,
           lastSeen: status?.lastSeen ?? null,
+          activity:
+            showActivity && status?.isOnline ? (status.activity ?? []) : [],
         };
       });
 
