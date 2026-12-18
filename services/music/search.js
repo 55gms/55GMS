@@ -1,7 +1,7 @@
 // One search for the Music page: YouTube Music (unfiltered and songs only)
 // and Deezer together, ranked so the song people mean comes first, with a
 // single top result (docs/music.md, "Search").
-import { TtlCache } from "./cache.js";
+import { SEARCH_CACHE, TtlCache, cachedOnDisk } from "./cache.js";
 import { deezerSearch, loose } from "./catalog.js";
 import * as ytmusic from "./ytmusic.js";
 
@@ -25,12 +25,9 @@ const cache = new TtlCache(2000);
 
 export function searchAll(q) {
   const query = normaliseQuery(q);
-  const hit = cache.get(query);
-  if (hit) return hit;
-  const value = run(query);
-  cache.set(query, value, 30 * MINUTE);
-  value.catch(() => cache.delete(query));
-  return value;
+  return cachedOnDisk(cache, `search-all:${query}`, SEARCH_CACHE, () =>
+    run(query),
+  );
 }
 
 const JUNK_WORDS =
