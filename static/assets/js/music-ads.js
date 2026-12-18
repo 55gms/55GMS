@@ -1,70 +1,57 @@
-// Audio ad breaks for the music player. A break is due after 15 minutes of
-// music actually heard; it plays at the next track change, through the
-// player's own <audio> (see music-player.js), and never cuts a song.
+// Audio ad breaks for the music player. A break is due after 10 songs played;
+// it plays at the next track change, through the player's own <audio> (see
+// music-player.js), and never cuts a song.
 //
-// The listening clock lives in localStorage, so a reload or a second tab does
-// not reset it. The ad server also refuses a second audio ad within 14
-// minutes, so a tampered clock cannot raise the rate. Premium accounts never
-// get audio ads: the server decides that from the session; the local flag
-// below only saves the request.
+// The song counter lives in localStorage, so a reload or a second tab does
+// not reset it. Premium accounts have audio ads off by default and can turn
+// them on in Settings (stored in "adPrefs", read through adChoices()).
 
-const KEY = "gms-music-ad-clock";
-const DUE_AFTER = 15 * 60; // seconds of music between ads
-const RETRY_AFTER = 5 * 60; // music before trying again after no ad
-const WRITE_EVERY = 5000;
-
-window.addEventListener("pagehide", () => {
-  if (pending) flush();
-});
-
-let pending = 0; // seconds heard since the last write
-let lastWrite = 0;
+const KEY = "gms-music-ad-songs";
+const DUE_AFTER = 10; // songs played between ads
+const RETRY_AFTER = 3; // songs before trying again after no ad
 
 function read() {
   try {
     const c = JSON.parse(localStorage.getItem(KEY) || "null");
     return {
-      listened: Math.max(0, Number(c?.listened) || 0),
+      songs: Math.max(0, Number(c?.songs) || 0),
       lastAdAt: Number(c?.lastAdAt) || 0,
     };
   } catch {
-    return { listened: 0, lastAdAt: 0 };
+    return { songs: 0, lastAdAt: 0 };
   }
 }
 
-function write(clock) {
-  lastWrite = Date.now();
+function write(state) {
   try {
-    localStorage.setItem(KEY, JSON.stringify(clock));
+    localStorage.setItem(KEY, JSON.stringify(state));
   } catch {}
 }
 
-function flush() {
-  const clock = read();
-  clock.listened += pending;
-  pending = 0;
-  write(clock);
-}
-
-function premium() {
+function audioAdsEnabled() {
   try {
+    if (typeof window.adChoices === "function") {
+      return Boolean(window.adChoices().audio);
+    }
     const flag = localStorage.getItem("premium");
-    return flag === "true" || flag === "1";
+    if (flag !== "true" && flag !== "1") return true;
+    const prefs = JSON.parse(localStorage.getItem("adPrefs") || "null");
+    return Boolean(prefs?.enabled) && prefs.audio !== false;
   } catch {
     return false;
   }
 }
 
-// Seconds of music heard (never ad time).
-export function addListened(seconds) {
-  if (!(seconds > 0)) return;
-  pending += seconds;
-  if (Date.now() - lastWrite >= WRITE_EVERY) flush();
+// Records one played song (never an ad).
+export function recordSong() {
+  if (!audioAdsEnabled()) return;
+  const state = read();
+  write({ ...state, songs: state.songs + 1 });
 }
 
 export function breakDue() {
-  if (premium()) return false;
-  return read().listened + pending >= DUE_AFTER;
+  if (!audioAdsEnabled()) return false;
+  return read().songs >= DUE_AFTER;
 }
 
 // Plays one audio ad on `audio`. Returns { done, abort }: `done` resolves to
@@ -100,18 +87,17 @@ export function runBreak(audio, onState) {
   };
 }
 
-// Moves the clock after a break.
+// Moves the counter after a break.
 export function settle(outcome) {
   if (outcome === "aborted" || outcome === "muted") return; // still due
-  flush();
-  const clock = read();
+  const state = read();
   if (outcome === "completed") {
-    write({ listened: 0, lastAdAt: Date.now() });
+    write({ songs: 0, lastAdAt: Date.now() });
   } else {
     // No ad this time: try again after a few more songs, not at every one.
     write({
-      ...clock,
-      listened: Math.min(clock.listened, DUE_AFTER - RETRY_AFTER),
+      ...state,
+      songs: Math.min(state.songs, DUE_AFTER - RETRY_AFTER),
     });
   }
 }

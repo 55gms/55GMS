@@ -49,11 +49,25 @@ function script(text) {
           init = Object.assign({}, init, { cache: "no-store" });
         }
         const session = ours && localStorage.getItem("gms-session");
-        if (session || (ours && bunnyMusic)) {
+        let audioOptIn = false;
+        if (
+          ours &&
+          method === "POST" &&
+          url.pathname === "/api/_ads/v/session" &&
+          typeof init?.body === "string" &&
+          hasPremium() &&
+          adChoices().audio
+        ) {
+          try {
+            audioOptIn = JSON.parse(init.body)?.format === "audio";
+          } catch {}
+        }
+        if (session || audioOptIn || (ours && bunnyMusic)) {
           const headers = new Headers((init && init.headers) || undefined);
           if (bunnyMusic) headers.set("X-GMS-Bunny", "1");
           if (session && !headers.has("X-GMS-Session"))
             headers.set("X-GMS-Session", session);
+          if (audioOptIn) headers.set("X-GMS-Audio-Ads", "1");
           init = Object.assign({}, init, { headers });
         }
       }
@@ -199,8 +213,10 @@ function inCodespace() {
 // whichever sources they picked there (stored in "adPrefs"). A Codespace
 // shows none at all.
 function adChoices() {
-  if (inCodespace()) return { partner: false, adsense: false, banners: false };
-  if (!hasPremium()) return { partner: true, adsense: true, banners: true };
+  if (inCodespace())
+    return { partner: false, adsense: false, banners: false, audio: false };
+  if (!hasPremium())
+    return { partner: true, adsense: true, banners: true, audio: true };
 
   let prefs = null;
   try {
@@ -209,12 +225,13 @@ function adChoices() {
     prefs = null;
   }
   if (!prefs || !prefs.enabled) {
-    return { partner: false, adsense: false, banners: false };
+    return { partner: false, adsense: false, banners: false, audio: false };
   }
   return {
     partner: prefs.partner !== false,
     adsense: prefs.adsense !== false,
     banners: prefs.banners !== false,
+    audio: prefs.audio !== false,
   };
 }
 
@@ -267,13 +284,12 @@ function loadAdsEmbed() {
 }
 
 // For the music player's audio breaks (named apart from window.GMSAds, the
-// game SDK): the ads embed's video host (with
-// audioBreak), loaded on first use. Null where this visitor gets no ads at
-// all (a Codespace) or when it cannot load. Premium is decided by the ad
-// server from the session, not here.
+// game SDK): the ads embed's video host (with audioBreak), loaded on first
+// use. Null where audio ads are off (a Codespace, or a Premium account that
+// left them off in Settings) or when the embed cannot load.
 window.GMSAdsEmbed = window.GMSAdsEmbed || {
   ensure() {
-    if (inCodespace()) return Promise.resolve(null);
+    if (inCodespace() || !adChoices().audio) return Promise.resolve(null);
     if (!adChoices().banners) {
       // The embed fills any slot it finds; this visitor turned banners off.
       document
@@ -387,7 +403,7 @@ window.GMSAdsEmbed = window.GMSAdsEmbed || {
       });
   }
 
-  if (!ads.partner && !ads.adsense && !ads.banners) {
+  if (!ads.partner && !ads.adsense && !ads.banners && !ads.audio) {
     script(
       inCodespace()
         ? "Codespace, skipping ads"

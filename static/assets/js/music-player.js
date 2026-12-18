@@ -11,7 +11,7 @@ import {
 } from "/assets/js/music-api.js?v=1";
 
 import {
-  addListened,
+  recordSong,
   breakDue,
   runBreak,
   settle,
@@ -140,6 +140,7 @@ let adBreak = null;
 let adState = null;
 let lastTick = 0;
 let historyPosted = false;
+let songCounted = false;
 let filling = null;
 let lyricsTimer = 0;
 let nextLyricsTimer = 0;
@@ -289,6 +290,7 @@ async function load(at = 0, autoplay = true, { fresh = false } = {}) {
     retries = 0;
     played = 0;
     historyPosted = false;
+    songCounted = false;
   }
   changed();
   emit("track", track);
@@ -517,12 +519,18 @@ audio.addEventListener("loadedmetadata", changed);
 audio.addEventListener("volumechange", changed);
 audio.addEventListener("ended", async () => {
   if (adBreak) return;
+  if (!songCounted && played > 0) {
+    songCounted = true;
+    recordSong();
+  }
   if (repeat === "one" && context?.type === "shared" && !(await checkShare()))
     return;
   if (repeat === "one") {
+    if (breakDue()) return void loadAfterBreak();
     audio.currentTime = 0;
     played = 0;
     historyPosted = false;
+    songCounted = false;
     audio.play().catch(() => {});
     return;
   }
@@ -540,7 +548,10 @@ audio.addEventListener("timeupdate", () => {
   lastTick = t;
   if (!audio.paused && step > 0 && step < 2) {
     played += step;
-    addListened(step);
+  }
+  if (!songCounted && played >= HISTORY_AFTER) {
+    songCounted = true;
+    recordSong();
   }
   if (!historyPosted && played >= HISTORY_AFTER) {
     historyPosted = true;

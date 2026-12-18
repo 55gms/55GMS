@@ -63,11 +63,19 @@ const premiumCache = new Map(); // uuid -> { premium, at }
 
 // The viewer for the edge: the signed-in account and whether it is Premium,
 // or null for a signed-out visitor. Only the session (cookie or
-// X-GMS-Session header) counts, never anything the page claims. A lookup
-// that fails is treated as signed out and not cached.
+// X-GMS-Session header) counts, never anything the page claims. A Premium
+// account that turned Audio ads on in Settings voluntarily gives up its
+// ad-free exemption for that audio session request (X-GMS-Audio-Ads: 1).
+// A lookup that fails is treated as signed out and not cached.
 async function resolveViewer(req) {
   const uuid = readSession(req)?.uuid;
   if (!uuid) return null;
+  if (
+    req.headers["x-gms-audio-ads"] === "1" &&
+    String(req.url || "").split("?", 1)[0] === "/v/session"
+  ) {
+    return { userId: uuid, premium: false };
+  }
   const now = Date.now();
   const cached = premiumCache.get(uuid);
   if (cached && now - cached.at < PREMIUM_TTL_MS) {
