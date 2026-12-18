@@ -203,6 +203,23 @@ document.addEventListener("DOMContentLoaded", function () {
   leaveGuardToggle.addEventListener("change", function () {
     localStorage.setItem("gms-leave-guard", String(leaveGuardToggle.checked));
   });
+  var notifyToggle = document.getElementById("chatNotify");
+  var notifyTextToggle = document.getElementById("chatNotifyText");
+  notifyToggle.checked = localStorage.getItem("gms-chat-notify") !== "false";
+  notifyTextToggle.checked =
+    localStorage.getItem("gms-chat-notify-text") !== "false";
+  notifyTextToggle.disabled = !notifyToggle.checked;
+  notifyToggle.addEventListener("change", function () {
+    localStorage.setItem("gms-chat-notify", String(notifyToggle.checked));
+    notifyTextToggle.disabled = !notifyToggle.checked;
+    window.GMSChatNotify?.refresh();
+  });
+  notifyTextToggle.addEventListener("change", function () {
+    localStorage.setItem(
+      "gms-chat-notify-text",
+      String(notifyTextToggle.checked),
+    );
+  });
   harryPotterElement = document.getElementById("harry-potter-presets");
   var themeSelect = document.getElementById("siteTheme");
   if (themeSelect) {
