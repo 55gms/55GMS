@@ -306,9 +306,7 @@ test("lyricsFor falls back to catalogue-checked track when initial hint misses L
     async () => {
       const result = await lyricsFor(id);
       assert.equal(result.source, "lrclib");
-      assert.deepEqual(result.synced, [
-        { time: 5, text: "Cleaned title hit" },
-      ]);
+      assert.deepEqual(result.synced, [{ time: 5, text: "Cleaned title hit" }]);
     },
   );
 
