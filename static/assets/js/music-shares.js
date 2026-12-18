@@ -5,10 +5,13 @@ import { playableRows, signInPath } from "/assets/js/music-sharing.js";
 // card, view or queue, even when another subscriber observed the 404.
 const revoked = new Set();
 const watchers = new Set();
+export const activeSaves = (rows) =>
+  rows.filter((row) => !revoked.has(row.token));
 const native = window.GMSSwap?.native;
 export function unavailable(token) {
   if (revoked.has(token)) return;
   revoked.add(token);
+  window.dispatchEvent(new Event("gms:music-saved"));
   for (const w of [...watchers]) if (w.token === token) w.remove();
 }
 
@@ -32,6 +35,7 @@ export function watchShare(
 ) {
   let data = revision ? { revision } : null;
   let seq = 0;
+  let latest;
   const watcher = {
     token,
     refresh,
@@ -44,7 +48,11 @@ export function watchShare(
     seq++;
     watchers.delete(watcher);
   }
-  async function refresh() {
+  function refresh() {
+    latest = read();
+    return latest;
+  }
+  async function read() {
     if (revoked.has(token)) return watcher.remove();
     const id = ++seq;
     try {
@@ -52,7 +60,7 @@ export function watchShare(
         token,
         `?preview=${preview ? 1 : 0}&revision=${data?.revision ?? ""}`,
       );
-      if (id !== seq) return;
+      if (id !== seq) return watchers.has(watcher) ? latest : false;
       if (
         !result.tracks &&
         result.saved === data?.saved &&

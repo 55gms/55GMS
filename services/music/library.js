@@ -35,6 +35,7 @@ const str = (value, max = 300) =>
 const coverUrl = (value) =>
   typeof value === "string" &&
   value.startsWith("/api/music/cover/") &&
+  !value.includes("..") &&
   value.length <= 200 &&
   /^[\w/.-]+$/.test(value)
     ? value
@@ -1189,11 +1190,14 @@ export async function readShare(
         covers: playlistRow(stats).covers.map(coverUrl).filter(Boolean),
         tracks: tracks.map(({ entry_id, snapshot, missing }) => {
           const track = cleanTrack(snapshot, { legacy: missing });
-          const { title, artist, duration, cover } = track;
+          const { title, artist, album, duration, cover } = track;
           return {
             entryId: entry_id,
             missing,
-            track: preview === "1" ? { title, artist, duration, cover } : track,
+            track:
+              preview === "1" || !uuid
+                ? { title, artist, album, duration, cover }
+                : track,
           };
         }),
       };

@@ -1040,7 +1040,7 @@ export async function getChatMessageMap(userChats, userUuid) {
     `SELECT requested.chat_id AS "requestedChatId", latest.*, unread.count AS "unreadCount"
        FROM unnest($chatIds::uuid[], $lastReads::timestamptz[]) AS requested(chat_id, last_read)
        LEFT JOIN LATERAL (
-         SELECT m.id, m."chatId", m."senderUuid", m."senderUsername", m.content,
+         SELECT m.id, m."chatId", m."senderUuid", m."senderUsername", m.content, m."playlistToken",
                 m."isEdited", m."editedAt", m."isSystem", m."createdAt", m."updatedAt"
            FROM messages m
           WHERE m."chatId" = requested.chat_id

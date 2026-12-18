@@ -537,8 +537,10 @@ function toggle() {
 async function fillFromRecommendations() {
   const last = queue[queue.length - 1];
   if (!last) return false;
+  const pendingContext = context;
   filling ??= api(`recommendations/${last.id}`)
     .then((r) => {
+      if (context !== pendingContext || queue.at(-1) !== last) return false;
       const have = new Set(queue.map((t) => t.id));
       const more = (r?.tracks || [])
         .filter((t) => validTrack(t) && !have.has(t.id))
