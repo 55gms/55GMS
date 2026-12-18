@@ -35,6 +35,9 @@ node scripts/reset-1v1-ratings.js
 # Add the Music page's library tables by hand (the server also creates them as it starts; safe to re-run)
 node scripts/add-music-library.js
 
+# Fill in the album and length of library songs saved without them (dry run; --apply)
+node scripts/repair-music-albums.js
+
 # Add the per-game cloud save tables to an existing database (safe to re-run)
 node scripts/add-game-saves.js
 

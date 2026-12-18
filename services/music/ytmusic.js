@@ -409,24 +409,29 @@ export async function searchEverything(query) {
 }
 
 export function track(id) {
-  return kept(`v2:track:${id}`, 6 * HOUR, async () => {
+  return kept(`v2:track:${id}`, 6 * HOUR, async () =>
+    withCatalogue(await youtubeTrack(id)),
+  );
+}
+
+// A track as YouTube Music has it, without the catalogue's title and album.
+export function youtubeTrack(id) {
+  return cached(`yttrack:${id}`, 6 * HOUR, async () => {
     const client = await yt();
     // The up-next queue's first entry is the track itself, with album and
     // artist links that the player response lacks.
     const next = await client.music.getUpNext(id, false).catch(() => null);
     const first = next?.contents?.find((c) => c.video_id === id);
-    if (first) return withCatalogue(normaliseTrack(first));
+    if (first) return normaliseTrack(first);
     const info = await client.music.getInfo(id);
     const b = info.basic_info;
-    return withCatalogue(
-      normaliseTrack({
-        id: b.id,
-        title: b.title,
-        author: { name: b.author, channel_id: b.channel_id },
-        duration: b.duration,
-        thumbnail: b.thumbnail,
-      }),
-    );
+    return normaliseTrack({
+      id: b.id,
+      title: b.title,
+      author: { name: b.author, channel_id: b.channel_id },
+      duration: b.duration,
+      thumbnail: b.thumbnail,
+    });
   });
 }
 

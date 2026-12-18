@@ -92,9 +92,13 @@ async function run(query) {
       ),
     );
 
+  // The unfiltered search lists songs without their album or length; the
+  // songs search has both. A song both return is taken from the songs search,
+  // in the unfiltered search's place.
+  const fuller = new Map(songs.map((t) => [t.id, t]));
   // Videos become their song where there is one.
   const youtube = await ytmusic.preferSongs([
-    ...(everything?.tracks ?? []),
+    ...(everything?.tracks ?? []).map((t) => fuller.get(t.id) ?? t),
     ...songs,
   ]);
 
