@@ -186,7 +186,7 @@ All frontend code is static files under `static/`:
 
 1. `prepare` — copies `static/`; `img/` and each game folder in `misc/` are symlinked, never copied or rebuilt; `misc/media/` (`BUILT_MISC`) is copied
 2. `javascript` — minifies and obfuscates the scripts directly in `assets/js/`, and every script under `misc/media/`
-3. `catalogue` — encodes `assets/json/load/*.json`
+3. `catalogue` — encodes `assets/json/load/*.json`; before stage 2 it gives each a random per-build file name (in `manifest.json`'s `catalogues`) and rewrites the pages and scripts that fetch it, keeping the previous build's names as copies for one build
 4. `html` — obfuscates inline scripts, minifies, and entity-encodes visible text in `static/*.html` and `misc/media/**/*.html`
 5. `asset-version` — rewrites `/assets/*.js|css` references to a per-build `?v=`
 
