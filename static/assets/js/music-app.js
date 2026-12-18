@@ -13,13 +13,15 @@ import {
   fetchList,
   prefetchList,
   thumb,
+  tooLong,
+  UNSUPPORTED,
 } from "/assets/js/music-api.js?v=1";
 import { adCover, countdown } from "/assets/js/music-ad-view.js";
 import { mountBar } from "/assets/js/music-bar.js?v=3";
 import { escapeHtml as h, icon } from "/assets/js/music-icons.js?v=1";
-import { openLyrics, lyricsOpen } from "/assets/js/music-lyrics.js?v=2";
+import { openLyrics, lyricsOpen } from "/assets/js/music-lyrics.js?v=3";
 import * as views from "/assets/js/music-views.js?v=3";
-import { installEditing } from "/assets/js/music-edit.js?v=4";
+import { installEditing } from "/assets/js/music-edit.js?v=5";
 
 import { parseShare, sharePath } from "/assets/js/music-sharing.js";
 import { activeSaves, shareAction } from "/assets/js/music-shares.js";
@@ -161,7 +163,7 @@ function createApp(main) {
     if (entry) entry.tracks = tracks;
   }
 
-  function playFrom(id, i, { shuffle = false } = {}) {
+  function playFrom(id, i, { shuffle = false, all = false } = {}) {
     const entry = lists.get(id);
     if (entry?.ctx.type === "shared") {
       if (entry.ctx.missing[i]) return;
@@ -188,6 +190,9 @@ function createApp(main) {
       music.setShuffle(true);
       start = Math.floor(Math.random() * playable.length);
     }
+    // Play and Shuffle start at a song that can play; a row is that song.
+    if ((all || shuffle) && tooLong(playable[start]))
+      start = playable.findIndex((t) => !tooLong(t));
     music.play(playable, Math.max(0, start), context);
   }
 
@@ -738,6 +743,7 @@ function createApp(main) {
       playFrom(
         el.dataset.list,
         lists.get(el.dataset.list)?.ctx.type === "shared" ? -1 : 0,
+        { all: true },
       );
     },
     "shuffle-all"(el) {
@@ -755,7 +761,8 @@ function createApp(main) {
           el.dataset.id,
         );
         if (!tracks.length) return toast("Nothing here can play");
-        music.play(tracks, 0, ctx);
+        const first = tracks.findIndex((t) => !tooLong(t));
+        music.play(tracks, Math.max(0, first), ctx);
       } catch {
         toast("Couldn't play this");
       } finally {
@@ -998,8 +1005,8 @@ function createApp(main) {
     try {
       music = await (window.GMSSwap?.music?.() ??
         import(
-          window.GMSSwap?.assetUrl?.("/assets/js/music-player.js?v=4") ||
-            "/assets/js/music-player.js?v=4"
+          window.GMSSwap?.assetUrl?.("/assets/js/music-player.js?v=5") ||
+            "/assets/js/music-player.js?v=5"
         ).then((m) => m.default));
     } catch (e) {
       console.error("[music] player:", e);
@@ -1021,6 +1028,7 @@ function createApp(main) {
       offs.push(
         music.on("error", (err) => {
           if (err.error === "sign_in") toast("Sign in to play music");
+          else if (err.status === 422) toast(UNSUPPORTED);
           else if (err.status === 429)
             toast("Too many songs at once. Try again in a minute.");
           else if (err.status === 403 || err.status === 404)

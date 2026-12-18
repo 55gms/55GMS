@@ -1,4 +1,4 @@
-import { api, signedIn } from "/assets/js/music-api.js?v=1";
+import { api, signedIn, UNSUPPORTED } from "/assets/js/music-api.js?v=1";
 import { playableRows, signInPath } from "/assets/js/music-sharing.js";
 
 // Tokens are never reused. A late response must not resurrect a revoked
@@ -108,8 +108,8 @@ export async function shareAction(
     }
     const music = await (window.GMSSwap?.music() ??
       import(
-        window.GMSSwap?.assetUrl?.("/assets/js/music-player.js?v=4") ||
-          "/assets/js/music-player.js?v=4"
+        window.GMSSwap?.assetUrl?.("/assets/js/music-player.js?v=5") ||
+          "/assets/js/music-player.js?v=5"
       ).then((m) => m.default));
     const isCurrent = () =>
       music.state.context?.type === "shared" &&
@@ -123,23 +123,24 @@ export async function shareAction(
     let start = entryId ? tracks.findIndex((t) => t.entryId === entryId) : 0;
     if (start < 0) return notify("That song is no longer available");
     if (action === "queue") {
-      music.enqueue(entryId ? [tracks[start]] : tracks);
-      return notify("Added to queue");
+      const added = music.enqueue(entryId ? [tracks[start]] : tracks);
+      return notify(added === false ? UNSUPPORTED : "Added to queue");
     }
     if (action === "next") {
-      music.playNext(tracks[start]);
-      return notify("Plays next");
+      const added = music.playNext(tracks[start]);
+      return notify(added === false ? UNSUPPORTED : "Plays next");
     }
     if (action === "shuffle") {
       music.setShuffle(true);
       start = Math.floor(Math.random() * tracks.length);
     }
-    music.play(tracks, start, {
+    const started = music.play(tracks, start, {
       type: "shared",
       id: token,
       title: data.name,
       revision: data.revision,
     });
+    if (started === false) notify(UNSUPPORTED);
   } catch (e) {
     notify(
       e.status === 404

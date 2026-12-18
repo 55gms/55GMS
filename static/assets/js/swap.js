@@ -781,7 +781,7 @@
 
   let musicModule = null;
   function music() {
-    musicModule ??= import(assetUrl("/assets/js/music-player.js?v=4")).then(
+    musicModule ??= import(assetUrl("/assets/js/music-player.js?v=5")).then(
       async (m) => {
         const player = m.default ?? window.GMSMusic;
         // The floating player, for signed-in listeners only.

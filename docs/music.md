@@ -191,6 +191,7 @@ Kept data written before covers by id (`track:`, `album:`, `artist:` keys) is no
 ## Playing a track
 
 1. `GET source/:id`, then point an `<audio>` at its `url`.
+   An upload of 55 minutes or more (an hour-long mix) answers 422, and the player says "Sorry, this isn't supported": YouTube sends those too slowly to keep on disk. The player checks the length it knows first (`tooLong` in `music-api.js`, the same limit as `MAX_SECONDS` in `streams.js`): picking one leaves the current song playing, one met in a queue is skipped, and recommendations leave them out.
 2. If `source` answers 403, ask `alternate/:id` and play its `source`.
 3. If the stream fails after its `expires`, ask `source/:id` again for a new ticket and resume at the same time.
 4. Otherwise, if it answers 403 or 404 (YouTube refused the URL, or a kept song was dropped), ask `source/:id?fresh=1` and resume.

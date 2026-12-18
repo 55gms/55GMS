@@ -139,6 +139,12 @@ export function thumb(src) {
     : src;
 }
 
+// Hour-long mixes are not played; the same limit as services/music/streams.js.
+export const UNSUPPORTED = "Sorry, this isn't supported";
+export function tooLong(track) {
+  return Number(track?.duration) >= 55 * 60;
+}
+
 // The server's search rule (services/music/search.js normaliseQuery), so
 // equal searches share one cached URL.
 export function normaliseQuery(q) {

@@ -4,7 +4,12 @@
 // server refuses it.
 
 import { mosaic } from "/assets/js/music-views.js?v=3";
-import { api, isLiked } from "/assets/js/music-api.js?v=1";
+import {
+  api,
+  isLiked,
+  tooLong,
+  UNSUPPORTED,
+} from "/assets/js/music-api.js?v=1";
 import { escapeHtml as h, icon } from "/assets/js/music-icons.js?v=1";
 
 import { showShare } from "/assets/js/music-share-dialog.js";
@@ -291,13 +296,14 @@ export function installEditing(app) {
         label: "Play next",
         icon: "listStart",
         disabled: missing,
-        run: () => (music.playNext(track), app.toast("Plays next")),
+        run: () => music.playNext(track) !== false && app.toast("Plays next"),
       },
       {
         label: "Add to queue",
         icon: "listPlus",
         disabled: missing,
-        run: () => (music.enqueue([track]), app.toast("Added to the queue")),
+        run: () =>
+          music.enqueue([track]) !== false && app.toast("Added to the queue"),
       },
       {
         label: "Add to playlist",
@@ -583,7 +589,9 @@ export function installEditing(app) {
               .filter((r) => !r.missing)
               .map((r) => r.track);
         if (!tracks.length) return app.toast("Nothing here can play");
-        use(tracks);
+        const supported = tracks.filter((t) => !tooLong(t));
+        if (!supported.length) return app.toast(UNSUPPORTED);
+        use(supported);
       } catch (e) {
         failed(e, "load the playlist");
       }

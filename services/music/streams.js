@@ -30,6 +30,17 @@ const MAX_RESOLVING = 4;
 const MAX_QUEUE = 16;
 const UPDATE_EVERY = 24 * 60 * 60 * 1000;
 
+// Hour-long mixes are not played (55 minutes, as "1 hour" uploads run a little
+// under): YouTube sends them too slowly to keep, and each one held a download
+// slot until it timed out. music-api.js has the same limit for the player.
+const MAX_SECONDS = 55 * 60;
+
+function unsupported() {
+  return Object.assign(new Error("Sorry, this isn't supported"), {
+    status: 422,
+  });
+}
+
 // Formats in order of preference. The saver, which the player gets by default,
 // picks the small streams: 139 is AAC in MP4 (~48 kbps), which every browser
 // plays. 140 is the same at ~128 kbps.
@@ -199,7 +210,7 @@ async function lookup(id, quality, cookieFile) {
           ? ["--ffmpeg-location", process.env.FFMPEG_PATH]
           : []),
         "--match-filter",
-        "!is_live",
+        `!is_live & duration <? ${MAX_SECONDS}`,
         "--max-filesize",
         String(store.MAX_AUDIO_BYTES),
         "--no-simulate",
@@ -219,7 +230,10 @@ async function lookup(id, quality, cookieFile) {
       );
     }
     const out = await runYtdlp([...args, "--", id]);
+    // A signed-in download prints nothing when a filter above turned it away.
+    if (cookieFile && !out.trim()) throw unsupported();
     const info = JSON.parse(out.trim().split("\n").pop());
+    if (info.duration >= MAX_SECONDS) throw unsupported();
     const type = info.ext === "webm" ? "audio/webm" : "audio/mp4";
     if (cookieFile) {
       if (!info.filepath) throw new Error("yt-dlp saved no file");
@@ -241,6 +255,7 @@ async function lookup(id, quality, cookieFile) {
       e: expire || Date.now() + 5 * 60 * 60 * 1000,
     };
   } catch (error) {
+    if (error.status === 422) throw error;
     // yt-dlp can append help text after the line describing the failure.
     const message = error.stderr || error.message;
     if (BOT_CHECK.test(message)) {
@@ -413,6 +428,7 @@ export async function resolveSource(
   }
   if (signal?.aborted) throw abortError();
   if (kept) {
+    if (kept.duration >= MAX_SECONDS) throw unsupported();
     kept = await store.repairAudio(keptName(id, quality), kept);
     if (signal?.aborted) throw abortError();
     return {

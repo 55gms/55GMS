@@ -8,6 +8,7 @@ import {
   api,
   prefetchLyrics,
   signedIn as isSignedIn,
+  tooLong,
 } from "/assets/js/music-api.js?v=1";
 
 import {
@@ -280,6 +281,12 @@ function fail(error, extra) {
   emit("error", { error, track: current(), ...extra });
 }
 
+// Says a song is too long to play; answers false for play() and the queue.
+function refuse(track) {
+  fail("unsupported", { status: 422, track });
+  return false;
+}
+
 // --- loading a track ---------------------------------------------------------------
 
 async function getSource(id, fresh) {
@@ -308,7 +315,7 @@ function lookAhead() {
     }
     return;
   }
-  if (ahead?.id === track.id) return;
+  if (ahead?.id === track.id || tooLong(track)) return;
   const promise = api(`source/${track.id}?ahead=1`);
   promise.catch(() => {}); // load() deals with it
   ahead = { id: track.id, promise };
@@ -378,6 +385,7 @@ async function load(at = 0, autoplay = true, { fresh = false } = {}) {
   scheduleLyricsPrefetch(track, 200);
   let src;
   try {
+    if (tooLong(track)) throw { status: 422, error: "unsupported" };
     src = await sourceFor(track.id, fresh);
   } catch (e) {
     if (seq !== loadSeq) return;
@@ -404,7 +412,7 @@ async function load(at = 0, autoplay = true, { fresh = false } = {}) {
       buffering = false;
       fail(e?.error || "source", { status: e?.status });
       changed();
-      if (e?.status === 403 || e?.status === 404) skipBroken();
+      if ([403, 404, 422].includes(e?.status)) skipBroken();
       return;
     }
   }
@@ -713,6 +721,8 @@ function play(tracks, start = 0, ctx = null) {
     );
   if (!list.length) return;
   const at = Math.min(Math.max(0, start | 0), list.length - 1);
+  // What is playing now carries on.
+  if (tooLong(list[at])) return refuse(list[at]);
   original = list;
   context = ctx || null;
   if (shuffle) {
@@ -779,7 +789,7 @@ async function fillFromRecommendations() {
       if (context !== pendingContext || queue.at(-1) !== last) return false;
       const have = new Set(queue.map((t) => t.id));
       const more = (r?.tracks || [])
-        .filter((t) => validTrack(t) && !have.has(t.id))
+        .filter((t) => validTrack(t) && !tooLong(t) && !have.has(t.id))
         .map(snapshot);
       queue.push(...more);
       original.push(...more);
@@ -899,6 +909,7 @@ function setRepeat(mode) {
 
 function playNext(track) {
   if (!validTrack(track)) return;
+  if (tooLong(track)) return refuse(track);
   const t = { ...snapshot(track), playNext: true };
   if (!current()) return play([t]);
   queue.splice(index + 1, 0, t);
@@ -910,8 +921,9 @@ function playNext(track) {
 }
 
 function enqueue(tracks) {
-  const list = (tracks || []).filter(validTrack).map(snapshot);
-  if (!list.length) return;
+  const valid = (tracks || []).filter(validTrack);
+  const list = valid.filter((t) => !tooLong(t)).map(snapshot);
+  if (!list.length) return valid.length ? refuse(valid[0]) : undefined;
   if (!current()) return play(list);
   queue.push(...list);
   original.push(...list);

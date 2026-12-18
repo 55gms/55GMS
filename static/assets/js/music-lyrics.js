@@ -5,7 +5,12 @@ import { adCover, countdown } from "/assets/js/music-ad-view.js";
 // clicking one seeks to it, and a pause before or between lines shows three
 // dots that fill as it runs out.
 
-import { api, cachedLyrics, lyricsFor } from "/assets/js/music-api.js?v=1";
+import {
+  api,
+  cachedLyrics,
+  lyricsFor,
+  tooLong,
+} from "/assets/js/music-api.js?v=1";
 import { mountBar } from "/assets/js/music-bar.js?v=3";
 import {
   ensureStyles,
@@ -522,7 +527,7 @@ async function renderSimilar() {
     return;
   }
   if (view?.trackId !== id || view.tab !== "similar") return;
-  tracks = tracks.filter((t) => t.id !== id);
+  tracks = tracks.filter((t) => t.id !== id && !tooLong(t));
   if (!tracks.length)
     return void panel(`<div class="ly-empty">No similar songs found</div>`);
   const el = panel(
