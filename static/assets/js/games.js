@@ -56,9 +56,11 @@
   }
 
   document.addEventListener("DOMContentLoaded", () => {
-    document
-      .getElementById("retry-games")
-      ?.addEventListener("click", loadGames);
+    document.getElementById("retry-games")?.addEventListener("click", () => {
+      // games-list.js itself failed to load: only a reload brings it.
+      if (window.GMSGames) loadGames();
+      else location.reload();
+    });
     document
       .getElementById("game-view-select")
       ?.addEventListener("change", (event) => {
@@ -94,7 +96,7 @@
     document.getElementById("game-empty").hidden = true;
 
     // Loaded ahead (games-list.js): show the grid with no bar or entrance.
-    const ready = window.GMSGames.ready();
+    const ready = window.GMSGames?.ready();
     if (ready) {
       loadingContainer.style.display = "none";
       showGames(ready, true);

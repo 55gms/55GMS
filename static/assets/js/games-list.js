@@ -3,6 +3,7 @@
 // page and its first covers ahead of the click.
 (function () {
   const LIST_TTL = 10 * 60_000;
+  const LIST_TIMEOUT = 30_000;
   const COVERS = 24;
 
   function createStore() {
@@ -22,7 +23,10 @@
     }
 
     async function fetchList() {
-      const response = await fetch("/assets/json/load/g.json");
+      // A stalled request must end, so the Games page can offer Try Again.
+      const response = await fetch("/assets/json/load/g.json", {
+        signal: AbortSignal.timeout?.(LIST_TIMEOUT),
+      });
       if (!response.ok) {
         throw new Error(`Request failed with status ${response.status}`);
       }
@@ -60,6 +64,8 @@
       list()
         .then((games) => {
           if (covers || lean()) return;
+          // Already left: Games loads its own covers, at high priority.
+          if (location.pathname !== "/") return;
           covers = games.slice(0, COVERS).map((game) => {
             const image = new Image();
             image.fetchPriority = "low";

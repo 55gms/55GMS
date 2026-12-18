@@ -194,7 +194,7 @@ What this means when editing the frontend:
 
 - Byte-for-byte untouched: `sw.js`, `assets/sj/`, `assets/js/frame-runtime.js`, `assets/js/easteregg.min.js`, `assets/js/captcha-worker.js`, `assets/js/save-agent.js`, `assets/js/sdks/`. CSS and the other JSON files are copied as they are.
 - Top-level function names in app scripts stay readable (global renaming is off) because pages call them from inline handlers; so does `<meta name="description">` content.
-- A built catalogue is base64url of a 16-byte key followed by the JSON XORed with that key. `games.js`, `apps.js`, `packs.js`, `loader-ui.js` and `game-page.js` each carry the decoder (`readCatalogue`) and still accept plain JSON; any new code that fetches a catalogue needs it too.
+- A built catalogue is base64url of a 16-byte key followed by the JSON XORed with that key. `games-list.js`, `apps.js`, `packs.js`, `loader-ui.js` and `game-page.js` each carry the decoder (`readCatalogue`) and still accept plain JSON; any new code that fetches a catalogue needs it too.
 - `unity-cdn-loader.js` and `unity-cdn-assets.js` are ES modules loaded by game pages under `static/misc/`, which are never rebuilt: keep their file names and export names stable. The same goes for `save-agent.js` and `cloud-saves.js` (and its global `GMSSaves`): bump the `?v=1` on them in the game pages, `script.js` and `save-agent.js` when they change.
 - Whatever `?v=` a page puts on an `/assets/*.js|css` reference is replaced by the per-build one. `/assets/lib/vendor-*` and `/assets/js/sdks/*` keep their own versions, and so do URLs built at runtime inside app scripts (the loader `VERSION` in `loader-ui.js`, still bumped with `scripts/bump-loader-version.js`) and the game pages under `static/misc/`.
 
