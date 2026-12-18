@@ -93,21 +93,92 @@ export async function renameCatalogues(outStatic) {
   return names;
 }
 
-// Copies each encoded catalogue to the name the previous build gave it, so a
-// script cached from that build still finds its catalogue for one more build.
-// Every file carries its own key, so the new contents read fine under the old
-// name. `previous` is the last build's map, or null for a build before names
-// were random (its scripts fetched the plain names).
-export async function aliasPreviousCatalogues(outStatic, names, previous) {
+// How long an old catalogue name keeps working. Pages that are never rebuilt
+// (the play page, the game pages under misc/) load app scripts under a fixed
+// `?v=`, which browsers and Cloudflare keep for a day and may serve stale for
+// a week more (LONG_CACHE_CONTROL), so such a script can name a catalogue from
+// several builds back.
+export const ALIAS_TTL_MS = 8 * 24 * 60 * 60 * 1000;
+
+// Copies each encoded catalogue to every name a build in the last
+// ALIAS_TTL_MS gave it, so a cached script from such a build still finds its
+// catalogue. Every file carries its own key, so the new contents read fine
+// under an old name. `previous` is the live build's manifest, or null; one
+// from before random names had fetched the plain names, and one from before
+// this history kept only its own names. Returns the aliases to record in the
+// new manifest: [{ catalogue, name, until }].
+export async function aliasPreviousCatalogues(
+  outStatic,
+  names,
+  previous,
+  previousStatic,
+  now = Date.now(),
+) {
   const dir = catalogueDir(outStatic);
-  const aliases = [];
-  for (const [name, renamed] of Object.entries(names)) {
-    const old = previous ? previous[name] : name;
-    if (!old || old === renamed || !/^[\w-]+\.json$/.test(old)) continue;
-    await copyFile(path.join(dir, renamed), path.join(dir, old));
-    aliases.push(old);
+  const until = new Date(now + ALIAS_TTL_MS).toISOString();
+  const candidates = [];
+  for (const alias of previous?.catalogueAliases ?? []) {
+    if (Date.parse(alias.until) > now) candidates.push(alias);
   }
-  return aliases;
+  if (previous?.catalogues && !previous.catalogueAliases && previousStatic) {
+    candidates.push(
+      ...(await unrecordedAliases(previous.catalogues, previousStatic, until)),
+    );
+  }
+  for (const name of Object.keys(names)) {
+    const old = previous?.catalogues?.[name];
+    if (old) candidates.push({ catalogue: name, name: old, until });
+    // Before this history, plain names were last fetched recently enough to
+    // still be cached; keep them for one more cache lifetime.
+    if (!previous?.catalogueAliases)
+      candidates.push({ catalogue: name, name, until });
+  }
+
+  const current = new Set(Object.values(names));
+  const kept = new Map(); // file name -> alias, the latest `until` wins
+  for (const alias of candidates) {
+    if (!names[alias.catalogue]) continue; // a catalogue that is gone
+    if (current.has(alias.name) || !/^[\w-]+\.json$/.test(alias.name)) continue;
+    const seen = kept.get(alias.name);
+    if (!seen || Date.parse(alias.until) > Date.parse(seen.until))
+      kept.set(alias.name, alias);
+  }
+  for (const alias of kept.values()) {
+    await copyFile(
+      path.join(dir, names[alias.catalogue]),
+      path.join(dir, alias.name),
+    );
+  }
+  return [...kept.values()];
+}
+
+// A live build from before this history kept its own previous names as byte
+// copies without recording them: find them in its folder by their bytes.
+async function unrecordedAliases(liveNames, liveStatic, until) {
+  const dir = catalogueDir(liveStatic);
+  const found = [];
+  let files;
+  try {
+    files = await catalogueFiles(liveStatic);
+  } catch {
+    return found;
+  }
+  const named = [];
+  for (const [catalogue, name] of Object.entries(liveNames)) {
+    try {
+      named.push({ catalogue, bytes: await readFile(path.join(dir, name)) });
+    } catch {
+      /* missing from the live build */
+    }
+  }
+  const liveSet = new Set(Object.values(liveNames));
+  for (const file of files) {
+    if (liveSet.has(file)) continue;
+    const bytes = await readFile(path.join(dir, file));
+    const match = named.find((n) => n.bytes.equals(bytes));
+    if (match) found.push({ catalogue: match.catalogue, name: file, until });
+  }
+  return found;
 }
 
 // The readers' decode, reproduced here so the build fails rather than ship a

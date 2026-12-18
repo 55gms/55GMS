@@ -107,10 +107,15 @@ copy in place.
    references in the top-level pages, `assets/js/*.js` and the built `misc/`
    folders, so `g.json` never appears in a built page or request. The names go
    in `manifest.json` (`catalogues`). After encoding, each catalogue is also
-   copied to the name the previous build gave it (read from
-   `dist/current/manifest.json`), so a script cached from that build still
-   loads for one more build; after a build from before random names, that is
-   the plain name.
+   copied to every name a build in the last 8 days gave it (the live build's
+   names, plus its `catalogueAliases`, read from `dist/current/manifest.json`)
+   and the new manifest records them with their expiry in `catalogueAliases`.
+   Pages that are never rebuilt (the play page, the game pages) load app
+   scripts under a fixed `?v=`, which Cloudflare and browsers keep for a day
+   and may serve stale for a week, so such a script can name a catalogue from
+   many builds back; with one build of grace, the play page lost its cover and
+   tiles after the second deploy. After a build from before random names, the
+   plain names are kept the same way.
 4. **html** (`html.js`) works on the pages at the top level (`static/*.html`):
    obfuscates inline scripts, minifies the page and its inline CSS, then
    rewrites visible text, and the `alt`, `aria-label`, `title`, `placeholder`
@@ -183,7 +188,7 @@ included, browsers fetch the pages' scripts and stylesheets again.
 
     dist/
       current -> builds/<id>         symlink, swapped by rename
-      builds/<id>/manifest.json      id, assetVersion, catalogueKey, routes
+      builds/<id>/manifest.json      id, assetVersion, catalogueKey, catalogues, catalogueAliases, routes
       builds/<id>/static/            the tree that is served
       builds/<id>/static/misc/<game> -> <repo>/static/misc/<game>
       builds/<id>/static/misc/media/  copied and obfuscated

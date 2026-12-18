@@ -90,14 +90,13 @@ async function removeStaleTempLinks(exceptName) {
   }
 }
 
-// The catalogue names of the build that is live now: null when it predates
-// random names (or there is none), so its plain names are kept for one build.
-async function previousCatalogueNames() {
+// The manifest of the build that is live now, for its catalogue names and the
+// older names it still serves; null when there is none.
+async function previousManifest() {
   try {
-    const manifest = JSON.parse(
+    return JSON.parse(
       await readFile(path.join(DIST, "current", "manifest.json"), "utf8"),
     );
-    return manifest.catalogues ?? null;
   } catch {
     return null;
   }
@@ -116,10 +115,11 @@ async function main() {
   await obfuscateScripts(outStatic);
   await obfuscateMiscScripts(outStatic);
   await encodeCatalogue(outStatic, secrets.catalogueKey);
-  await aliasPreviousCatalogues(
+  const catalogueAliases = await aliasPreviousCatalogues(
     outStatic,
     catalogues,
-    await previousCatalogueNames(),
+    await previousManifest(),
+    path.join(DIST, "current", "static"),
   );
   await transformHtml(outStatic);
   await versionAssets(outStatic, secrets.assetVersion);
@@ -132,6 +132,7 @@ async function main() {
         assetVersion: secrets.assetVersion,
         catalogueKey: secrets.catalogueKey.toString("hex"),
         catalogues,
+        catalogueAliases,
         routes: {},
       },
       null,
