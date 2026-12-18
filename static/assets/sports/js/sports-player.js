@@ -225,7 +225,7 @@ export function playMatch(
       monitor();
     });
     listen("pause", () => {
-      if (!video.error && video.paused) {
+      if (!video.error && !video.ended && video.paused) {
         resume = false;
         clear();
       }

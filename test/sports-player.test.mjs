@@ -83,14 +83,34 @@ test("native HLS rotates on errors, preserves opaque tickets and stops on 503", 
   assert.equal(video.src, "");
 });
 
+test("a pause at the natural end of a feed still switches to the next source", async (t) => {
+  const video = new Video();
+  const fetch = mockApi(source("first"), source("second"));
+  t.after(playMatch(video, endpoint, { fetch }));
+  await flush();
+
+  // Browsers fire pause before ended when playback reaches the end.
+  video.ended = true;
+  video.pause();
+  video.emit("ended");
+  await flush();
+
+  assert.equal(fetch.calls.length, 2);
+  assert.equal(fetch.calls[1].url, endpoint + "?after=first");
+  assert.equal(video.src, source("second").url);
+  assert.equal(video.paused, false);
+});
+
 test("expired playback reports 401 once and releases the previous source", async (t) => {
   const video = new Video();
   const fetch = mockApi(source("initial"), 401, source("unused"));
   const errors = [];
-  t.after(playMatch(video, endpoint, {
-    fetch,
-    onUnavailable: (error) => errors.push(error.status),
-  }));
+  t.after(
+    playMatch(video, endpoint, {
+      fetch,
+      onUnavailable: (error) => errors.push(error.status),
+    }),
+  );
   await flush();
   video.emit("error");
   await flush();

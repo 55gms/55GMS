@@ -372,6 +372,22 @@ test("invalid service configuration and timeout fail closed", async (t) => {
   assert.deepEqual(r.json(), { error: "Sports feed unavailable" });
 });
 
+test("media keeps streaming past the upstream header timeout", async (t) => {
+  const timeoutMs = 150;
+  const { app } = await setup(
+    t,
+    (_, res) => {
+      res.setHeader("Content-Type", "video/mp4");
+      res.write("first");
+      setTimeout(() => res.end("last"), timeoutMs * 2);
+    },
+    { timeoutMs },
+  );
+  const response = await signed(app, media + ".mp4");
+  assert.equal(response.statusCode, 200);
+  assert.equal(response.body, "firstlast");
+});
+
 test(
   "client disconnect cancels a still-streaming segment",
   { timeout: 5000 },

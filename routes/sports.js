@@ -131,22 +131,27 @@ export default async function sportsRoutes(app, options) {
       }
       Object.assign(headers, signer.headers(request.method, target, range));
 
-      // Keep cancellation active after the headers arrive. HLS players often
-      // abandon in-flight segments when switching matches or quality.
-      const client = new AbortController();
-      const timeout = AbortSignal.timeout(options.timeoutMs ?? 30_000);
-      reply.raw.once("close", () => client.abort());
+      // Only time out the wait for headers. A client disconnect must still
+      // cancel the upstream body, even during a long media transfer.
+      const controller = new AbortController();
+      reply.raw.once("close", () => controller.abort());
+      const timeout = setTimeout(
+        () => controller.abort(),
+        options.timeoutMs ?? 30_000,
+      );
       let upstream;
       try {
         upstream = await fetch(target, {
           method: request.method,
           headers,
           redirect: "error",
-          signal: AbortSignal.any([client.signal, timeout]),
+          signal: controller.signal,
         });
       } catch {
         if (reply.raw.destroyed) return;
-        return unavailable(reply, timeout.aborted ? 504 : 502);
+        return unavailable(reply, controller.signal.aborted ? 504 : 502);
+      } finally {
+        clearTimeout(timeout);
       }
 
       const { status, body } = upstream;
