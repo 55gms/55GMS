@@ -14,7 +14,8 @@ window.mediaPlayer = {
     const frame = document.getElementById("iframe");
     const request = Symbol();
     this.current = request;
-    let files;
+    const path = season ? `tv/${id}/${season}/${episode}` : `movie/${id}`;
+    let sources;
     try {
       this.config ??= fetch("/api/video/config", {
         signal: AbortSignal.timeout(5000),
@@ -23,9 +24,9 @@ window.mediaPlayer = {
         const config = await response.json();
         if (typeof config.files !== "boolean")
           throw new Error("Invalid player configuration");
-        return config.files;
+        return config;
       });
-      files = await this.config;
+      sources = await this.config;
     } catch {
       this.config = null;
       if (frame.isConnected && this.current === request)
@@ -33,8 +34,7 @@ window.mediaPlayer = {
       return;
     }
     if (!frame.isConnected || this.current !== request) return;
-    if (files) {
-      const path = season ? `tv/${id}/${season}/${episode}` : `movie/${id}`;
+    if (sources.files || sources.titles?.includes(path)) {
       this.playFile(frame, path);
       return;
     }

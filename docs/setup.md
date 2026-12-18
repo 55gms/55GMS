@@ -212,6 +212,21 @@ Use a local directory or an HTTPS CDN for ad-free files you have rights to
 serve publicly. TMDB IDs identify files in your library. They do not supply
 the video. Configure one source and restart the server.
 
+#### Built-in movie streams
+
+Without a local library or CDN, the server relays these Internet Archive
+editions marked public domain. The player requests byte ranges as needed.
+The server stores no movie files. Allow outbound HTTPS to archive.org and
+its storage mirrors. Configuring a library replaces this list.
+
+| Film | First-party player |
+| --- | --- |
+| [His Girl Friday](https://archive.org/details/HisGirlFriday) | `/embed/movie/3085` |
+| [The General](https://archive.org/details/TheGeneral1926) | `/embed/movie/961` |
+| [Nosferatu](https://archive.org/details/Nosferatu1922) | `/embed/movie/653` |
+| [The Little Shop of Horrors](https://archive.org/details/TheLittleShopOfHorrors1960) | `/embed/movie/24452` |
+| [The Lost World](https://archive.org/details/TheLostWorld1925) | `/embed/movie/2981` |
+
 #### Local library
 
 Set `VIDEO_LIBRARY_DIR` to an existing persistent directory outside the public
@@ -246,13 +261,13 @@ so use a dedicated directory containing only titles intended for public viewing.
 
 #### Public embeds and playback sessions
 
-Use `/embed/movie/550` or `/embed/tv/1399/1/2` as an iframe source. These
-pages load only the first-party player. Missing files or an unconfigured
-library produce an unavailable message. The existing watch pages still use
-sandboxed FrameX when neither source is configured. Its popup restrictions
+Use `/embed/movie/3085` or `/embed/tv/1399/1/2` as an iframe source. These
+pages load only the first-party player. Missing titles show an unavailable
+message. With no configured library, the regular watch pages use sandboxed
+FrameX for titles outside the built-in list. Its popup restrictions
 cannot filter ads within the video.
 
-The player posts to `/api/video/session/movie/550` or
+The player posts to `/api/video/session/movie/3085` or
 `/api/video/session/tv/1399/1/2` for a same-origin `src` and a Unix `expires`
 timestamp in seconds. Each URL binds one title to a six-hour expiry. The
 player requests a fresh session if playback fails after expiry. Sessions

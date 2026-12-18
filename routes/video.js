@@ -2,6 +2,7 @@ import { createHmac, randomBytes, timingSafeEqual } from "node:crypto";
 import { realpath, stat } from "node:fs/promises";
 import path from "node:path";
 import { titlePath } from "../utils/videoTitle.js";
+import { archiveTitles, fetchArchiveMovie } from "../services/archiveMovies.js";
 import { Readable } from "node:stream";
 
 // Bunny Advanced Token Authentication, exact file, no IP binding or
@@ -56,6 +57,7 @@ export default async function videoRoutes(app) {
   if (root && !(await stat(root)).isDirectory())
     throw new Error("Invalid VIDEO_LIBRARY_DIR");
   const enabled = Boolean(root || base);
+  const available = (title) => enabled || archiveTitles.includes(title);
   const secret = process.env.VIDEO_SESSION_SECRET || randomBytes(32);
   function sign(title, expires) {
     return createHmac("sha256", secret)
@@ -63,13 +65,17 @@ export default async function videoRoutes(app) {
       .digest("base64url");
   }
 
-  app.get("/config", async () => ({ files: enabled }));
+  app.get("/config", async () => ({
+    files: enabled,
+    titles: enabled ? [] : archiveTitles,
+  }));
 
   // A public embed can mint a link for one title. This limits reuse of a
   // copied media URL, not who can request a new public playback session.
   app.post("/session/*", async (req, reply) => {
     const title = req.params["*"];
-    if (!enabled || !titlePath.test(title)) return reply.code(404).send();
+    if (!available(title) || !titlePath.test(title))
+      return reply.code(404).send();
     const expires = Math.floor(Date.now() / 1000) + 6 * 3600;
     const token = sign(title, expires);
     return {
@@ -82,7 +88,7 @@ export default async function videoRoutes(app) {
     const { expires, token } = req.params;
     const file = req.params["*"];
     const title = file.slice(0, -4);
-    if (!enabled || !file.endsWith(".mp4") || !titlePath.test(title)) {
+    if (!available(title) || !file.endsWith(".mp4") || !titlePath.test(title)) {
       return reply.code(404).send();
     }
     if (
@@ -118,12 +124,15 @@ export default async function videoRoutes(app) {
     const timer = setTimeout(() => controller.abort(), 15000);
     let upstream;
     try {
-      upstream = await fetch(playbackUrl(base, file, signingKey), {
+      const options = {
         method: req.method,
         redirect: "error",
         headers,
         signal: controller.signal,
-      });
+      };
+      upstream = base
+        ? await fetch(playbackUrl(base, file, signingKey), options)
+        : await fetchArchiveMovie(title, options);
     } catch {
       return reply.code(502).send();
     } finally {
