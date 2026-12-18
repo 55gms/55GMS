@@ -1,18 +1,9 @@
-async function getMovie() {
-  ID = new URLSearchParams(window.location.search).get("id");
-  season = new URLSearchParams(window.location.search).get("s");
-  episode = new URLSearchParams(window.location.search).get("e");
-  if (!ID && !season && !episode) {
-    window.location.href = "/";
-    return;
-  }
-}
+const params = new URLSearchParams(window.location.search);
+const showId = mediaPlayer.positiveInteger(params.get("id"));
+if (!showId) window.location.href = "/";
 
-document.addEventListener("DOMContentLoaded", function () {
-  getMovie();
-});
-
-
- function play() {
-  location.href = `/embed.html#https://vidsrc.party/embed/tv/${ID}/${season}/${episode}`;
+function play() {
+  const season = mediaPlayer.positiveInteger(params.get("s"), "1");
+  const episode = mediaPlayer.positiveInteger(params.get("e"), "1");
+  window.location.href = mediaPlayer.embedUrl(showId, season, episode);
 }

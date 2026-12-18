@@ -15,9 +15,8 @@ window.mediaPlayer = {
   },
 
   embedUrl(id, season, episode) {
-    const target = season
-      ? `https://vidsrc.party/embed/tv/${id}/${season}/${episode}`
-      : `https://framextv.app/embed/${id}`;
+    const path = season ? `${id}/${season}/${episode}` : id;
+    const target = `https://framextv.app/embed/${path}`;
     return `/embed.html#~${this.token(target)}`;
   },
 
