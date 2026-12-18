@@ -66,9 +66,7 @@ function closeDuration(entry, duration) {
 
 function pickSearchResult(results, duration) {
   const list = Array.isArray(results) ? results : [];
-  const synced = list.find(
-    (r) => r.syncedLyrics && closeDuration(r, duration),
-  );
+  const synced = list.find((r) => r.syncedLyrics && closeDuration(r, duration));
   if (synced) return fromLrclib(synced);
   const plain = list.find((r) => r.plainLyrics && closeDuration(r, duration));
   return fromLrclib(plain);
