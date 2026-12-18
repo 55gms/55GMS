@@ -261,12 +261,10 @@ so use a dedicated directory containing only titles intended for public viewing.
 
 #### Public embeds and playback sessions
 
-Use `/embed/movie/3085` or `/embed/tv/1399/1/2` as an iframe source. With
-a configured library, missing titles show an unavailable message. Without
-a library, movie IDs outside the built-in list offer a choice of sandboxed
-VidSrc.party and FrameX embeds. Neither loads until selected. These providers
-control availability and in-frame ads. TV watch pages still use FrameX, and
-standalone TV embeds require a configured library.
+Movie watch pages and standalone players such as `/embed/movie/3085` and
+`/embed/tv/1399/1/2` play media through the first-party video relay only.
+A title without a stream shows an unavailable message. Regular TV watch
+pages retain their FrameX fallback when no library is configured.
 
 The player posts to `/api/video/session/movie/3085` or
 `/api/video/session/tv/1399/1/2` for a same-origin `src` and a Unix `expires`
