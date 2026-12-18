@@ -5,26 +5,15 @@ window.mediaPlayer = {
     return /^[1-9]\d*$/.test(value || "") ? value : fallback;
   },
 
-  // Must match the codec in /assets/js/frame-runtime.js.
-  token(target) {
-    const bytes = new TextEncoder().encode(target);
-    let out = "";
-    for (let i = 0; i < bytes.length; i++)
-      out += String.fromCharCode(bytes[i] ^ (37 + (i % 7)));
-    return btoa(out).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
-  },
-
   embedUrl(id, season, episode) {
     const path = season ? `${id}/${season}/${episode}` : id;
-    const target = `https://framextv.app/embed/${path}`;
-    return `/embed.html#~${this.token(target)}`;
+    return `https://framextv.app/embed/${path}?autoplay=1&muted=1`;
   },
 
   load(id, season, episode) {
     const iframe = document.getElementById("iframe");
     iframe.allow = "fullscreen; autoplay; encrypted-media; picture-in-picture";
-    // Only the hash changes between episodes, keeping the embed and its
-    // transport alive instead of rebuilding the entire watch screen.
+    iframe.sandbox = "allow-scripts allow-same-origin allow-presentation";
     const url = this.embedUrl(id, season, episode);
     if (iframe.dataset.playerMounted) {
       // Replace the child entry so Back/Forward follows the watch-page URL.
