@@ -10,6 +10,12 @@ import {
   signedIn as isSignedIn,
 } from "/assets/js/music-api.js?v=1";
 
+import {
+  addListened,
+  breakDue,
+  runBreak,
+  settle,
+} from "/assets/js/music-ads.js";
 import { watchShare } from "/assets/js/music-shares.js";
 import { playableRows, refreshQueue } from "/assets/js/music-sharing.js";
 
@@ -128,6 +134,10 @@ let wantPlaying = false; // what the listener asked for last
 let loaded = false; // the current track's source is on the audio element
 let retries = 0;
 let played = 0; // seconds of the current track actually heard
+// An audio ad between songs: the running break's { abort } handle, and what
+// the views show ({ remaining, duration, companion, clickUrl }) while it plays.
+let adBreak = null;
+let adState = null;
 let lastTick = 0;
 let historyPosted = false;
 let filling = null;
@@ -206,12 +216,14 @@ function getState() {
     track,
     queue,
     index,
-    position: loaded ? audio.currentTime : resumeAt,
-    duration:
-      (loaded && Number.isFinite(audio.duration) && audio.duration) ||
-      track?.duration ||
-      0,
-    playing: loaded && !audio.paused && !audio.ended,
+    position: adState || loaded ? audio.currentTime : resumeAt,
+    duration: adState
+      ? adState.duration
+      : (loaded && Number.isFinite(audio.duration) && audio.duration) ||
+        track?.duration ||
+        0,
+    playing: Boolean(adState || loaded) && !audio.paused && !audio.ended,
+    ad: adState,
     buffering,
     shuffle,
     repeat,
@@ -322,6 +334,72 @@ async function load(at = 0, autoplay = true, { fresh = false } = {}) {
   changed();
 }
 
+// --- audio ad breaks ---------------------------------------------------------------
+
+function setAdMediaSession(state) {
+  if (!("mediaSession" in navigator)) return;
+  try {
+    navigator.mediaSession.metadata = new MediaMetadata({
+      title: "Advertisement",
+      artist: "55GMS Music",
+      artwork: state?.companion?.imageUrl
+        ? [{ src: absolute(state.companion.imageUrl) }]
+        : [],
+    });
+  } catch {}
+}
+
+// Plays an audio ad if one is due, before the track at `index` loads.
+// Resolves when the break is over (or there was none); the caller then
+// loads the track, unless something else was loaded meanwhile (loadSeq).
+async function loadAfterBreak() {
+  if (adBreak) return;
+  if (!breakDue()) return load(0, true);
+  const seq = ++loadSeq;
+  // The old song is gone from the element once the ad is on it.
+  audio.pause();
+  loaded = false;
+  ticket = null;
+  prepared = null;
+  resumeAt = 0;
+  buffering = true;
+  wantPlaying = true;
+  changed();
+  let shown = false;
+  const handle = runBreak(audio, (state) => {
+    adState = state;
+    buffering = false;
+    if (state && !shown) {
+      shown = true;
+      setAdMediaSession(state);
+    }
+    changed();
+  });
+  adBreak = handle;
+  const outcome = await handle.done;
+  settle(outcome);
+  // Unless abortBreak already handed the element to another song.
+  if (adBreak === handle) {
+    adBreak = null;
+    adState = null;
+    buffering = false;
+    setMediaSession(current());
+  }
+  changed();
+  if (seq !== loadSeq || (context?.type === "revoked" && current()?.entryId))
+    return;
+  return load(0, true);
+}
+
+// The listener picked a song during an ad: stop it now and give the element
+// back at once. The break stays due.
+function abortBreak() {
+  const handle = adBreak;
+  adBreak = null;
+  adState = null;
+  handle?.abort();
+}
+
 let skips = 0;
 function skipBroken() {
   // An unplayable song moves on, but a queue of nothing but broken songs stops.
@@ -337,6 +415,7 @@ function skipBroken() {
 // After expiry a new request for the stream gets 410; before it, a 403 or 404
 // means YouTube refused the URL or a kept song was dropped (fresh=1).
 async function recover() {
+  if (adBreak) return;
   const track = current();
   if (!track || retries >= 3) {
     if (track) {
@@ -363,7 +442,9 @@ async function recover() {
       ticket = { id: track.id, url: src.url, expires: src.expires || 0 };
       setSrc(src.url, at, wasPlaying);
       return;
-    } catch {}
+    } catch {
+      if (seq !== loadSeq) return;
+    }
   }
   load(at, wasPlaying, { fresh: true });
 }
@@ -374,10 +455,12 @@ async function recover() {
 async function renewSoon() {
   if (!ticket || !loaded || prepared) return;
   if (ticket.expires - Date.now() > RENEW_BEFORE) return;
+  const seq = loadSeq;
   const id = ticket.id;
   prepared = { id, url: null, expires: 0, pending: true };
   try {
     const src = await getSource(id, false);
+    if (seq !== loadSeq) return;
     if (current()?.id !== id) return void (prepared = null);
     prepared = { id, url: src.url, expires: src.expires || 0 };
   } catch {
@@ -386,7 +469,7 @@ async function renewSoon() {
   }
   if (fullyBuffered()) return;
   const switchNow = () => {
-    if (!prepared?.url || current()?.id !== id) return;
+    if (seq !== loadSeq || !prepared?.url || current()?.id !== id) return;
     ticket = prepared;
     prepared = null;
     const at = audio.currentTime;
@@ -409,6 +492,7 @@ function fullyBuffered() {
 // --- audio events ------------------------------------------------------------------
 
 audio.addEventListener("playing", () => {
+  if (adBreak) return; // the ad's own handlers track it
   buffering = false;
   skips = 0;
   lastTick = audio.currentTime;
@@ -431,6 +515,7 @@ audio.addEventListener("canplay", () => {
 audio.addEventListener("loadedmetadata", changed);
 audio.addEventListener("volumechange", changed);
 audio.addEventListener("ended", async () => {
+  if (adBreak) return;
   if (repeat === "one" && context?.type === "shared" && !(await checkShare()))
     return;
   if (repeat === "one") {
@@ -443,14 +528,19 @@ audio.addEventListener("ended", async () => {
   next(true);
 });
 audio.addEventListener("error", () => {
-  if (!loaded || !audio.src) return;
+  // An ad that fails is the ad's business: the music goes on to the next song.
+  if (adBreak || !loaded || !audio.src) return;
   recover();
 });
 audio.addEventListener("timeupdate", () => {
+  if (adBreak) return; // ad time is not music time
   const t = audio.currentTime;
   const step = t - lastTick;
   lastTick = t;
-  if (!audio.paused && step > 0 && step < 2) played += step;
+  if (!audio.paused && step > 0 && step < 2) {
+    played += step;
+    addListened(step);
+  }
   if (!historyPosted && played >= HISTORY_AFTER) {
     historyPosted = true;
     const track = current();
@@ -506,10 +596,18 @@ function play(tracks, start = 0, ctx = null) {
   }
   watchQueue();
   emit("queue", queue);
+  // Picking something else during an ad ends the ad; the break stays due.
+  if (adBreak) {
+    abortBreak();
+    return void load(0, true);
+  }
+  // Starting a new list while a song is on is a track change too.
+  if (loaded) return void loadAfterBreak();
   load(0, true);
 }
 
 async function resume() {
+  if (adBreak) return void (adState && audio.play().catch(() => {}));
   if (context?.type === "shared" && !(await checkShare())) return;
   if (
     context?.type === "revoked" &&
@@ -529,6 +627,10 @@ function pause() {
 }
 
 function toggle() {
+  // An ad can be paused and resumed, nothing more.
+  if (adBreak && !adState) return;
+  if (adBreak)
+    return void (audio.paused ? audio.play().catch(() => {}) : audio.pause());
   if (!current()) return;
   if (!loaded || audio.paused || audio.ended) resume();
   else pause();
@@ -562,6 +664,7 @@ async function fillFromRecommendations() {
 }
 
 async function next(auto = false) {
+  if (adBreak) return; // ads cannot be skipped
   if (context?.type === "shared" && !(await checkShare())) return;
   if (!queue.length) return;
   if (index < queue.length - 1) {
@@ -583,10 +686,12 @@ async function next(auto = false) {
     }
     index++;
   }
-  load(0, true);
+  // A due ad plays here, between the two songs.
+  return loadAfterBreak();
 }
 
 async function prev() {
+  if (adBreak) return;
   if (context?.type === "shared" && !(await checkShare())) return;
   if (context?.type === "revoked" && queue[index - 1]?.entryId) return;
   if (!queue.length) return;
@@ -602,6 +707,7 @@ async function prev() {
 }
 
 function seek(seconds) {
+  if (adBreak) return;
   const t = Math.max(0, Number(seconds) || 0);
   if (!loaded) {
     resumeAt = t;
@@ -620,6 +726,7 @@ function setVolume(v) {
 }
 
 function setShuffle(onOff) {
+  if (adBreak) return;
   onOff = Boolean(onOff);
   if (onOff === shuffle) return;
   shuffle = onOff;
@@ -688,6 +795,7 @@ async function jump(i) {
   if (context?.type === "revoked" && queue[i]?.entryId) return;
   if (i < 0 || i >= queue.length) return;
   index = i;
+  abortBreak();
   load(0, true);
 }
 
@@ -747,7 +855,7 @@ if ("mediaSession" in navigator) {
   const handlers = {
     play: resume,
     pause,
-    previoustrack: prev,
+    previoustrack: () => prev(),
     nexttrack: () => next(),
     seekto: (d) => seek(d.seekTime),
     seekbackward: (d) => seek(audio.currentTime - (d.seekOffset || 10)),
