@@ -19,13 +19,12 @@ No build step — the project uses ES6 modules served directly by Node.js.
 Copy `EXAMPLE.env` to `.env` and fill in:
 
 ```
-API_KEY=
 POSTGRES_URL=postgresql://username:password@localhost:5432/55gms_chat
 workerAUTH=your_worker_auth_token
 PORT=8080
 ```
 
-A running PostgreSQL instance is required. Run `node setup-db.js` after configuring `POSTGRES_URL` to create schema.
+Every value is optional: with none set, the server runs without accounts and chat. For those, run PostgreSQL and `node setup-db.js` after configuring `POSTGRES_URL`. The full guide is `docs/setup.md`.
 
 ## Architecture
 
