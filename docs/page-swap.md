@@ -13,7 +13,7 @@ It takes a left click with no modifier on an `<a>` to a swap page with no `targe
 ## A swap
 
 1. The page's HTML is fetched (hovering a link for 65 ms, or pressing on it, fetches it early; up to 8 pages are kept for 60 s).
-2. Its stylesheets that are not shared load switched off (`media="not all"`), for at most 3 s.
+2. Its stylesheets that are not shared load switched off (`media="not all"`), for at most 3 s. They ask for `fetchpriority="high"`: Chrome otherwise fetches a stylesheet whose media does not match at its lowest priority, behind the page's images, and it could miss the 3 s. Hovering a link preloads its page's stylesheets too. A shared stylesheet the current page lacks is added (and waited for) as it is.
 3. The old page is left (see "Page scope"), then in one step (a View Transition where supported and motion is not reduced): the old page's styles go and the new ones switch on, the `<title>` and description change, every `<body>` child except `[data-gms-keep]` elements is replaced, and the URL is pushed.
 4. The new page's scripts run in document order: external ones as new `<script>` elements (awaited), inline ones inside a `{ }` block (so their `const` and `let` can be declared again on a later visit) with a `sourceURL`. Shared scripts already loaded are skipped.
 5. `DOMContentLoaded` and `load` listeners those scripts added are called, then `gmsPageReady()` (`script.js`: tab title and icon, the play page's analytics event, ad slots), then `gms:swap` is dispatched on `window`.

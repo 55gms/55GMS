@@ -310,8 +310,26 @@
     return page;
   }
 
+  // Hovering a link also warms its page's stylesheets, so the swap seldom
+  // waits for them.
+  const warmed = new Set();
   function prefetch(url) {
-    getPage(url).catch(() => {});
+    getPage(url)
+      .then((page) => {
+        const doc = new DOMParser().parseFromString(page.html, "text/html");
+        for (const el of doc.head.querySelectorAll("link[rel~=stylesheet]")) {
+          const href = urlPath(el.getAttribute("href"))?.href;
+          if (!href || warmed.has(href)) continue;
+          warmed.add(href);
+          const link = document.createElement("link");
+          link.rel = "preload";
+          link.as = "style";
+          link.href = href;
+          link.dataset.gmsKeep = "";
+          document.head.appendChild(link);
+        }
+      })
+      .catch(() => {});
   }
 
   // --- swapping ---------------------------------------------------------------------
@@ -483,7 +501,9 @@
               copyAttributes(el, link);
               link.href = el.href;
               link.dataset.gmsKeep = "";
+              link.fetchPriority = "high";
               document.head.appendChild(link);
+              waits.push(loadStyle(link));
             }
             continue;
           }
@@ -492,6 +512,11 @@
           link.href = urlPath(el.getAttribute("href"))?.href || el.href;
           const media = link.media || "all";
           link.media = "not all";
+          // Chrome fetches a stylesheet whose media does not match at its
+          // lowest priority, behind every image and clip the page is still
+          // loading, so it could miss STYLE_TIMEOUT and the page showed
+          // unstyled. Ask for it at the priority of a normal stylesheet.
+          link.fetchPriority = "high";
           document.head.appendChild(link);
           newStyles.push({ el: link, media });
           waits.push(loadStyle(link));
