@@ -25,6 +25,7 @@ const Message = sequelize.define(
       type: DataTypes.STRING,
       allowNull: true,
     },
+    playlistToken: { type: DataTypes.STRING(32), allowNull: true },
     content: {
       type: DataTypes.TEXT,
       allowNull: false,

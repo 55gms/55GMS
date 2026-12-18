@@ -1,7 +1,7 @@
 // The Music page's library on 55GMS accounts (docs/music.md, "Library"):
 // playlists, liked songs, saved albums, followed artists and history, in the
 // tables of services/music/librarySchema.js. Raw SQL. Every function takes
-// the signed-in account's uuid first and touches only that account's rows.
+// the signed-in account's uuid first, except public share reads.
 import crypto from "node:crypto";
 import { QueryTypes } from "sequelize";
 import { sequelize } from "../../models/index.js";
@@ -106,7 +106,8 @@ function browseId(value) {
 
 function playlistId(value) {
   const id = String(value ?? "");
-  if (!/^[0-9a-f-]{36}$/i.test(id)) throw fail(404, "not_found");
+  if (!/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(id))
+    throw fail(404, "not_found");
   return id.toLowerCase();
 }
 
@@ -125,10 +126,12 @@ function playlistRow(row) {
     covers,
     sourceId: row.source_id ?? null,
     updatedAt: row.updated_at,
+    shareToken: row.share_token ?? null,
   };
 }
 
 const PLAYLIST_COLUMNS = `p.id, p.name, p.source_id, p.updated_at,
+  (SELECT token FROM music_shares WHERE playlist_id = p.id) AS share_token,
   (SELECT count(*) FROM music_playlist_tracks t WHERE t.playlist_id = p.id) AS count,
   (SELECT json_agg(x.cover ORDER BY x.position) FROM (
      SELECT snapshot->>'cover' AS cover, position FROM music_playlist_tracks t
@@ -136,12 +139,13 @@ const PLAYLIST_COLUMNS = `p.id, p.name, p.source_id, p.updated_at,
      ORDER BY position LIMIT 20) x) AS covers`;
 
 export async function summary(uuid) {
-  const [playlists, [counts]] = await Promise.all([
+  const [playlists, saved, [counts]] = await Promise.all([
     select(
       `SELECT ${PLAYLIST_COLUMNS} FROM music_playlists p
        WHERE p.user_uuid = :uuid ORDER BY p.position, p.created_at DESC`,
       { uuid },
     ),
+    savedPlaylists(uuid),
     select(
       `SELECT
          (SELECT count(*) FROM music_likes WHERE user_uuid = :uuid) AS liked,
@@ -152,6 +156,7 @@ export async function summary(uuid) {
   ]);
   return {
     playlists: playlists.map(playlistRow),
+    saved,
     liked: { count: Number(counts.liked) },
     albums: Number(counts.albums),
     artists: Number(counts.artists),
@@ -215,7 +220,7 @@ async function append(playlist, rows, transaction) {
 
 async function touchPlaylist(id, transaction) {
   await run(
-    `UPDATE music_playlists SET updated_at = now() WHERE id = :id`,
+    `UPDATE music_playlists SET revision = revision + 1, updated_at = now() WHERE id = :id`,
     { id },
     transaction,
   );
@@ -258,7 +263,7 @@ export async function createPlaylist(uuid, name, rows = [], sourceId = null) {
 export async function renamePlaylist(uuid, id, name) {
   const clean = playlistName(name);
   const [, meta] = await run(
-    `UPDATE music_playlists SET name = :name, updated_at = now()
+    `UPDATE music_playlists SET name = :name, revision = revision + 1, updated_at = now()
      WHERE id = :id AND user_uuid = :uuid`,
     { id: playlistId(id), uuid, name: clean },
   );
@@ -739,6 +744,7 @@ export async function importPlaylist(
   });
   if (broken) {
     await sequelize.transaction(async (transaction) => {
+      await ownPlaylist(uuid, existing.id, transaction, true);
       await run(
         `DELETE FROM music_playlist_tracks WHERE playlist_id = :id`,
         { id: existing.id },
@@ -971,6 +977,7 @@ export async function saveImport(uuid, { sourceId, name, rows, replace }) {
   if (existing && !replace) return { ...existing, existed: true };
   if (existing) {
     await sequelize.transaction(async (transaction) => {
+      await ownPlaylist(uuid, existing.id, transaction, true);
       await run(
         `DELETE FROM music_playlist_tracks WHERE playlist_id = :id`,
         { id: existing.id },
@@ -1048,4 +1055,148 @@ export async function mixes(uuid) {
         };
       }),
   };
+}
+
+// --- unlisted playlists -----------------------------------------------------------
+
+function shareToken(token) {
+  if (!/^[\w-]{32}$/.test(token)) throw fail(404, "unavailable");
+  return token;
+}
+
+export async function enableShare(uuid, id) {
+  return sequelize.transaction(async (transaction) => {
+    const playlist = await ownPlaylist(uuid, id, transaction, true);
+    // Serialize with revocation and deletion on the owner row. A concurrent
+    // first share may already have committed while we waited for that lock.
+    const [row] = await select(
+      `INSERT INTO music_shares (playlist_id,token) VALUES (:id,:token)
+       ON CONFLICT (playlist_id) DO UPDATE SET playlist_id=EXCLUDED.playlist_id
+       RETURNING token`,
+      { id: playlist.id, token: crypto.randomBytes(24).toString("base64url") },
+      transaction,
+    );
+    return row;
+  });
+}
+
+export async function stopSharing(uuid, id) {
+  return sequelize.transaction(async (transaction) => {
+    await ownPlaylist(uuid, id, transaction, true);
+    await run(
+      "DELETE FROM music_shares WHERE playlist_id=:id",
+      { id },
+      transaction,
+    );
+    return { ok: true };
+  });
+}
+
+export async function saveShare(uuid, token, saved) {
+  const params = { uuid, token: shareToken(token) };
+  return sequelize.transaction(async (transaction) => {
+    // Pin the share until the save commits. A concurrent DELETE either wins
+    // first (unavailable), or cascades to the newly committed save.
+    const [row] = await select(
+      `SELECT p.user_uuid=:uuid AS owner FROM music_shares s
+       JOIN music_playlists p ON p.id=s.playlist_id
+       WHERE s.token=:token FOR KEY SHARE OF s`,
+      params,
+      transaction,
+    );
+    if (!row) throw fail(404, "unavailable");
+    if (row.owner) throw fail(409, "own_playlist");
+    await run(
+      saved
+        ? "INSERT INTO music_share_saves (token,user_uuid) VALUES (:token,:uuid) ON CONFLICT DO NOTHING"
+        : "DELETE FROM music_share_saves WHERE token=:token AND user_uuid=:uuid",
+      params,
+      transaction,
+    );
+    return { saved };
+  });
+}
+
+export async function savedPlaylists(uuid) {
+  const rows = await select(
+    `SELECT ${PLAYLIST_COLUMNS}, u.username, p.revision FROM music_share_saves v
+     JOIN music_shares s ON s.token=v.token
+     JOIN music_playlists p ON p.id=s.playlist_id
+     JOIN users u ON u.uuid=p.user_uuid
+     WHERE v.user_uuid=:uuid ORDER BY v.saved_at DESC`,
+    { uuid },
+  );
+  return rows.map((row) => {
+    const { name, count, covers, shareToken } = playlistRow(row);
+    return {
+      name,
+      count,
+      covers,
+      token: shareToken,
+      handle: row.username,
+      revision: row.revision,
+    };
+  });
+}
+
+// One snapshot for access, revision and rows. Never expose owner UUIDs,
+// source ids, import metadata or other listeners' saves.
+export async function readShare(
+  token,
+  uuid = null,
+  { preview, revision } = {},
+) {
+  const params = { token: shareToken(token), uuid };
+  return sequelize.transaction(
+    { isolationLevel: "REPEATABLE READ" },
+    async (transaction) => {
+      const [row] = await select(
+        `SELECT p.id,p.name,p.revision,u.username,
+       COALESCE(p.user_uuid=:uuid,false) AS owner,
+       EXISTS (SELECT 1 FROM music_share_saves v WHERE v.token=s.token AND v.user_uuid=:uuid) AS saved
+       FROM music_shares s JOIN music_playlists p ON p.id=s.playlist_id
+       JOIN users u ON u.uuid=p.user_uuid WHERE s.token=:token`,
+        params,
+        transaction,
+      );
+      if (!row) throw fail(404, "unavailable");
+      const status = {
+        revision: row.revision,
+        handle: row.username,
+        owner: row.owner,
+        saved: row.saved,
+      };
+      if (revision === row.revision) return status;
+      const [stats] = await select(
+        `SELECT count(*) AS count, sum((snapshot->>'duration')::int) AS duration,
+       array_agg(snapshot->>'cover' ORDER BY position) AS covers
+       FROM music_playlist_tracks WHERE playlist_id=:id`,
+        { id: row.id },
+        transaction,
+      );
+      const tracks = await select(
+        `SELECT entry_id, snapshot, missing FROM music_playlist_tracks
+       WHERE playlist_id=:id ${preview === "1" ? "AND NOT missing" : ""}
+       ORDER BY position ${preview === "1" ? "LIMIT 3" : ""}`,
+        { id: row.id },
+        transaction,
+      );
+      return {
+        ...status,
+        name: row.name,
+        count: Number(stats.count),
+        duration: Number(stats.duration),
+        covers: playlistRow(stats).covers.map(coverUrl).filter(Boolean),
+        tracks: tracks.map(({ entry_id, snapshot, missing }) => {
+          const track = cleanTrack(snapshot, { legacy: missing });
+          const { title, artist, duration, cover } = track;
+          return {
+            entryId: entry_id,
+            missing,
+            track: preview === "1" ? { title, artist, duration, cover } : track,
+          };
+        }),
+      };
+    },
+  );
 }

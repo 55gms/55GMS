@@ -10,6 +10,7 @@ import {
 } from "../services/friendships.js";
 import { trimChatMessages } from "../services/messageRetention.js";
 import accounts from "../services/accounts.js";
+import { readSession } from "../utils/sessionToken.js";
 import { noteSeen } from "../utils/lastSeen.js";
 import {
   Chat,
@@ -51,7 +52,10 @@ const requireChosenHandle = async (req, res) => {
   }
 };
 
-export default async function messagingRoutes(router) {
+export default async function messagingRoutes(
+  router,
+  { deliverPlaylist } = {},
+) {
   router.addHook("preHandler", authenticateUser);
   // GET /chats/:chatId/members
   router.get("/chats/:chatId/members", async (req, res) => {
@@ -234,9 +238,20 @@ export default async function messagingRoutes(router) {
     async (req, res) => {
       try {
         const { chatId } = req.params;
-        const { content } = req.body;
-
-        if (typeof content !== "string" || content.trim().length === 0) {
+        const { content = "", playlistToken = null } = req.body;
+        if (playlistToken !== null) {
+          if (readSession(req)?.uuid !== req.userUuid)
+            return res.status(401).send({ error: "sign_in" });
+          if (
+            typeof playlistToken !== "string" ||
+            !/^[\w-]{32}$/.test(playlistToken)
+          )
+            return res.status(404).send({ error: "unavailable" });
+        }
+        if (
+          typeof content !== "string" ||
+          (!playlistToken && content.trim().length === 0)
+        ) {
           return res.status(400).send({ error: "Message content is required" });
         }
 
@@ -309,6 +324,13 @@ export default async function messagingRoutes(router) {
           }
         }
 
+        if (playlistToken) {
+          const [active] = await sequelize.query(
+            "SELECT 1 FROM music_shares WHERE token=:playlistToken",
+            { type: QueryTypes.SELECT, replacements: { playlistToken } },
+          );
+          if (!active) return res.status(404).send({ error: "unavailable" });
+        }
         // Create message and update chat's last activity
         const [message] = await Promise.all([
           Message.create({
@@ -316,6 +338,7 @@ export default async function messagingRoutes(router) {
             senderUuid: req.userUuid,
             senderUsername,
             content: sanitizedContent,
+            playlistToken,
             // System notices ("… has left this group") are written by the
             // server; a client must not be able to post one.
             isSystem: false,
@@ -329,6 +352,11 @@ export default async function messagingRoutes(router) {
         };
 
         res.status(201).send(messageWithUsername);
+        if (playlistToken && deliverPlaylist) {
+          void deliverPlaylist(messageWithUsername).catch((error) =>
+            console.error("Error relaying playlist:", error),
+          );
+        }
 
         // Enforce max 200 messages per chat. The sender doesn't need to wait on it.
         void trimChatMessages(chatId).catch((error) => {
