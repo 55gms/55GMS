@@ -14,9 +14,7 @@ The `Deploy` workflow (`.github/workflows/deploy.yml`) runs:
    runs `scripts/build/check-output.js` on the result. If the built tree still
    exposes readable catalogue titles or page text, the job fails and nothing
    is deployed (see [The build](#the-build)).
-3. **deploy** SSHes to the server and asks for that commit. It also sends the
-   [shared Sports settings](sports.md) over standard input. Only this job uses
-   the Sports secret. Leave it unset to keep Sports disabled.
+3. **deploy** SSHes to the server and asks for that commit.
 
 On the server, `/root/deploy/entry.sh` checks the commit is on `main`, takes a
 lock, then runs that commit's `deploy/deploy.sh`, which:

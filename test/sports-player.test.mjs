@@ -83,6 +83,25 @@ test("native HLS rotates on errors, preserves opaque tickets and stops on 503", 
   assert.equal(video.src, "");
 });
 
+test("expired playback reports 401 once and releases the previous source", async (t) => {
+  const video = new Video();
+  const fetch = mockApi(source("initial"), 401, source("unused"));
+  const errors = [];
+  t.after(playMatch(video, endpoint, {
+    fetch,
+    onUnavailable: (error) => errors.push(error.status),
+  }));
+  await flush();
+  video.emit("error");
+  await flush();
+  video.emit("error");
+  await flush();
+  assert.deepEqual(errors, [401]);
+  assert.equal(fetch.calls.length, 2);
+  assert.equal(video.src, "");
+  assert.equal(video.paused, true);
+});
+
 test("hls.js ignores recoverable errors and stale callbacks, destroys each engine", async (t) => {
   const video = new Video(),
     engines = [];

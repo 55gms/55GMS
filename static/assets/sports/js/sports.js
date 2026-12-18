@@ -2,6 +2,7 @@ import { playMatch } from "/assets/sports/js/sports-player.js?v=4";
 import { watchMotion } from "/assets/sports/js/sports-motion.js?v=4";
 
 const el = (id) => document.getElementById("sports-" + id);
+const signin = el("signin");
 const list = el("list");
 const results = el("results");
 const status = el("status");
@@ -452,17 +453,38 @@ function render() {
   reset.textContent = failed || !filtered ? "Refresh" : "Clear filters";
 }
 
+function clearSession() {
+  const wasWatching = Boolean(selected);
+  selected = null;
+  stop?.();
+  stop = null;
+  loading?.abort();
+  loading = null;
+  games = [];
+  lastSignature = notice = "";
+  watch.hidden = list.hidden = true;
+  el("title").textContent = el("subtitle").textContent = "";
+  video.removeAttribute("aria-label");
+  results.replaceChildren();
+  controls();
+  signin.hidden = false;
+  if (wasWatching) signin.querySelector("a").focus();
+}
+
 async function refresh() {
-  if (disposed || loading || selected) return;
-  loading = new AbortController();
+  if (disposed || loading || selected || !signin.hidden) return;
+  const request = new AbortController();
+  loading = request;
   try {
     const r = await fetch("/api/sports/v1/matches", {
       cache: "no-store",
-      signal: AbortSignal.any([loading.signal, AbortSignal.timeout(35000)]),
+      signal: AbortSignal.any([request.signal, AbortSignal.timeout(35000)]),
     });
+    if (disposed || request.signal.aborted) return;
+    if (r.status === 401) return clearSession();
     if (!r.ok) throw Error("Match service returned HTTP " + r.status);
     const { matches } = await r.json();
-    if (disposed || selected) return;
+    if (disposed || selected || request.signal.aborted) return;
     games = matches.filter(
       (g) =>
         /^[0-9a-f]{16}$/.test(g.id) &&
@@ -477,18 +499,18 @@ async function refresh() {
       render();
     }
   } catch (err) {
-    if (disposed || selected) return;
+    if (disposed || selected || request.signal.aborted) return;
     console.warn("[sports] Could not list games", err.message);
     failed = true;
     games = [];
     render();
   } finally {
-    loading = null;
+    if (loading === request) loading = null;
   }
 }
 
 function openGame(game) {
-  if (selected) return;
+  if (disposed || selected || !signin.hidden) return;
   selected = game.id;
   list.hidden = true;
   watch.hidden = false;
@@ -517,8 +539,9 @@ function openGame(game) {
         endsAt: game.end,
         watchMotion,
         onSwitch: retrying,
-        onUnavailable() {
+        onUnavailable(error) {
           if (disposed || selected !== game.id) return;
+          if (error?.status === 401) return clearSession();
           retrying();
           clearTimeout(reconnect);
           reconnect = setTimeout(
@@ -574,6 +597,17 @@ live.addEventListener("click", () => {
   render();
 });
 el("back").addEventListener("click", () => closeGame());
+// Profile changes invalidate the previous tab's view. Only a fresh API
+// response can populate the schedule for a different signed-in user.
+window.addEventListener("storage", (event) => {
+  if (disposed || (event.key !== "uuid" && event.key !== null)) return;
+  clearSession();
+  if (event.key === "uuid" && event.newValue) {
+    signin.hidden = true;
+    list.hidden = false;
+    refresh();
+  }
+});
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape" && selected && !document.fullscreenElement)
     closeGame();

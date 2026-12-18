@@ -394,7 +394,13 @@ try {
     );
   }
   app.register(proxyRoutes, { prefix: "/api/music" });
-  app.register(sportsRoutes, { prefix: "/api/sports" });
+  app.register(sportsRoutes, {
+    prefix: "/api/sports",
+    accounts: features.accounts,
+    accountExists: features.accounts
+      ? (await import("./services/music/access.js")).accountExists
+      : null,
+  });
 
   // Calls to a feature that is off are answered in JSON, which is what its
   // callers parse, instead of the 404 page.

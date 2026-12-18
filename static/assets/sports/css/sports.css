@@ -24,7 +24,7 @@ nav .navbar a[href="/sports"][aria-current="page"]:not(:first-child) {
   border: 0;
   cursor: pointer;
 }
-.sports :is(button, select, input):focus-visible {
+.sports :is(button, select, input, a):focus-visible {
   outline: 3px solid var(--site-accent);
   outline-offset: 3px;
 }
@@ -318,6 +318,28 @@ nav .navbar a[href="/sports"][aria-current="page"]:not(:first-child) {
 }
 #sports-status button {
   margin-top: 16px;
+}
+#sports-signin {
+  display: grid;
+  justify-items: center;
+  gap: 22px;
+  padding: clamp(54px, 14vh, 150px) 0;
+  text-align: center;
+}
+#sports-signin i {
+  color: var(--site-accent);
+  font-size: 40px;
+}
+#sports-signin a {
+  padding: 13px 32px;
+  background: var(--site-accent);
+  color: var(--site-accent-text);
+  border-radius: var(--site-radius-pill);
+  text-decoration: none;
+  font-weight: 600;
+}
+#sports-signin a:hover {
+  background: var(--site-accent-hover);
 }
 #sports-watch {
   margin: auto;

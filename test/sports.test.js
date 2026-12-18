@@ -1,14 +1,35 @@
 import assert from "node:assert/strict";
+import { createPublicKey, verify } from "node:crypto";
 import { once } from "node:events";
 import { createServer, get } from "node:http";
 import test from "node:test";
+import cookie from "@fastify/cookie";
 import Fastify from "fastify";
 import sportsRoutes from "../routes/sports.js";
+import { createSessionToken, SESSION_TTL_MS } from "../utils/sessionToken.js";
 
 const prefix = "/api/sports";
 const matches = prefix + "/v1/matches";
 const playback = matches + "/0123456789abcdef/playback";
 const media = prefix + "/v1/media/" + "a".repeat(32);
+const paths = [matches, playback, media + ".m3u8", media + ".ts"];
+const secret = "sports-tests-only";
+const uuid = "50000000-0000-4000-8000-000000000001";
+const session = createSessionToken(uuid, secret);
+
+test.beforeEach((t) => {
+  const previous = process.env.ADMIN_TOKEN_SECRET;
+  process.env.ADMIN_TOKEN_SECRET = secret;
+  t.after(() => {
+    if (previous === undefined) delete process.env.ADMIN_TOKEN_SECRET;
+    else process.env.ADMIN_TOKEN_SECRET = previous;
+  });
+});
+
+function signed(app, request) {
+  const options = typeof request === "string" ? { url: request } : request;
+  return app.inject({ ...options, cookies: { session } });
+}
 
 async function setup(t, handler, options = {}) {
   const requests = [];
@@ -27,10 +48,11 @@ async function setup(t, handler, options = {}) {
     app.server.closeAllConnections();
     await app.close();
   });
+  app.register(cookie);
   app.register(sportsRoutes, {
     prefix,
     baseUrl: "http://127.0.0.1:" + service.address().port + "/sports/",
-    token: "",
+    mediaUrl: "",
     ...options,
   });
   app.all("/api/*", (_, reply) => reply.code(404).send());
@@ -38,29 +60,129 @@ async function setup(t, handler, options = {}) {
   return { app, requests, url: "http://127.0.0.1:" + service.address().port };
 }
 
+test("every sports request needs a current signed session cookie", async (t) => {
+  const { app, requests } = await setup(t, (_, res) => res.end());
+  const expired = createSessionToken(
+    uuid,
+    secret,
+    Date.now() - SESSION_TTL_MS - 1000,
+  );
+  const cases = {
+    guest: {},
+    expired: { cookie: "session=" + expired },
+    forged: { cookie: "session=" + createSessionToken(uuid, "wrong-secret") },
+    uuidOnly: { "x-user-uuid": uuid },
+    headerOnly: { "x-gms-session": session },
+    staleCookie: { cookie: "session=" + expired, "x-gms-session": session },
+  };
+  for (const url of paths) {
+    for (const method of ["GET", "HEAD"]) {
+      for (const [label, headers] of Object.entries(cases)) {
+        const response = await app.inject({ url, method, headers });
+        assert.equal(response.statusCode, 401, `${label}: ${method} ${url}`);
+      }
+    }
+  }
+  assert.equal(requests.length, 0);
+});
+
+test("clearing the cookie stops further HLS requests", async (t) => {
+  const { app, requests } = await setup(t, (_, res) => res.end("segment"));
+  const url = media + ".ts";
+  assert.equal((await signed(app, url)).statusCode, 200);
+  assert.equal((await app.inject(url)).statusCode, 401);
+  assert.equal(requests.length, 1);
+  assert.equal(requests[0].headers.cookie, undefined);
+});
+
+test("a deleted account or unavailable identity backend cannot request media", async (t) => {
+  const { app, requests } = await setup(t, (_, res) => res.end(), {
+    accountExists: async (id) => id !== uuid,
+  });
+  assert.equal((await signed(app, media + ".ts")).statusCode, 401);
+  assert.equal(requests.length, 0);
+  const unavailable = await setup(t, (_, res) => res.end(), {
+    accountExists: async () => {
+      throw Error("offline");
+    },
+  });
+  assert.equal((await signed(unavailable.app, matches)).statusCode, 503);
+  assert.equal(unavailable.requests.length, 0);
+});
+
+test("workers share a public key and sign the exact upstream method, path and range", async (t) => {
+  const { app, requests } = await setup(t, (_, res) => res.end());
+  const other = await setup(t, (_, res) => res.end());
+  const published = await app.inject(prefix + "/site-key");
+  assert.equal(published.statusCode, 200);
+  const jwk = published.json();
+  assert.deepEqual(Object.keys(jwk).sort(), ["crv", "kty", "x"]);
+  assert.equal(jwk.crv, "Ed25519");
+  assert.deepEqual((await other.app.inject(prefix + "/site-key")).json(), jwk);
+  const pub = createPublicKey({ key: jwk, format: "jwk" });
+  for (const method of ["HEAD", "GET"]) {
+    await signed(app, {
+      url: media + ".ts",
+      method,
+      headers: { range: "bytes=2-6", "x-sports-signature": "forged" },
+    });
+    const { headers, url } = requests.at(-1);
+    const message = JSON.stringify([
+      "55gms:sports:v1",
+      method,
+      url,
+      "bytes=2-6",
+      headers["x-sports-time"],
+      headers["x-sports-nonce"],
+    ]);
+    assert.ok(
+      verify(
+        null,
+        Buffer.from(message),
+        pub,
+        Buffer.from(headers["x-sports-signature"], "base64url"),
+      ),
+    );
+    assert.equal(headers.cookie, undefined);
+    assert.equal(headers.authorization, undefined);
+  }
+  assert.notEqual(
+    requests[0].headers["x-sports-nonce"],
+    requests[1].headers["x-sports-nonce"],
+  );
+});
+
+test("missing session configuration disables sports for every route", async (t) => {
+  delete process.env.ADMIN_TOKEN_SECRET;
+  const { app, requests } = await setup(t, (_, res) => res.end());
+  for (const url of paths) {
+    for (const method of ["GET", "HEAD"]) {
+      const response = await signed(app, { url, method });
+      assert.equal(response.statusCode, 503, `${method} ${url}`);
+    }
+  }
+  assert.equal(requests.length, 0);
+});
+
 test("sports queries use the configured service and only its credentials", async (t) => {
   const body = '{"matches":[]}\n';
-  const { app, requests } = await setup(
-    t,
-    (_, res) => {
-      res.writeHead(200, {
-        "Content-Type": "application/json; charset=utf-8",
-        "Set-Cookie": "session=private",
-        "X-Internal": "private",
-        "Access-Control-Allow-Origin": "https://private.example",
-        "Cache-Control": "public",
-      });
-      res.end(body);
-    },
-    { token: "service-token" },
-  );
-  const result = await app.inject({
+  const { app, requests } = await setup(t, (_, res) => {
+    res.writeHead(200, {
+      "Content-Type": "application/json; charset=utf-8",
+      "Set-Cookie": "session=private",
+      "X-Internal": "private",
+      "Access-Control-Allow-Origin": "https://private.example",
+      "Cache-Control": "public",
+    });
+    res.end(body);
+  });
+  const result = await signed(app, {
     url:
       matches +
       "?q=Atl%C3%A9tico+%26+City&sport=soccer&league=UCL&live=1&_=393874-345634-0",
     headers: {
       authorization: "Bearer client-token",
-      cookie: "token=client",
+      "x-gms-session": session,
       "x-forwarded-for": "192.0.2.1",
       "x-api-key": "client-key",
       referer: "https://private.example",
@@ -80,12 +202,20 @@ test("sports queries use the configured service and only its credentials", async
     requests[0].url,
     "/sports/v1/matches?q=Atl%C3%A9tico+%26+City&sport=soccer&league=UCL&live=1",
   );
-  assert.equal(requests[0].headers.authorization, "Bearer service-token");
-  for (const name of ["cookie", "x-forwarded-for", "x-api-key", "referer"]) {
+  assert.equal(requests[0].headers.authorization, undefined);
+  assert.ok(requests[0].headers["x-sports-signature"]);
+  for (const name of [
+    "cookie",
+    "x-gms-session",
+    "x-forwarded-for",
+    "x-api-key",
+    "referer",
+  ]) {
     assert.equal(requests[0].headers[name], undefined);
   }
   const ticket = "Ab_-".repeat(64);
-  const next = await app.inject(
+  const next = await signed(
+    app,
     playback + "?after=" + ticket + "&_=393874-345634-1",
   );
   assert.equal(next.statusCode, 200);
@@ -100,8 +230,8 @@ test("a metadata-only tunnel never receives playlists or segments", async (t) =>
   const { app, requests } = await setup(t, (_, res) => res.end("json"), {
     mediaUrl: video.url,
   });
-  assert.equal((await app.inject(playback)).body, "json");
-  assert.equal((await app.inject(media + ".ts")).body, "video");
+  assert.equal((await signed(app, playback)).body, "json");
+  assert.equal((await signed(app, media + ".ts")).body, "video");
   assert.equal(requests.length, 1);
   assert.equal(video.requests[0].url, media.slice(prefix.length) + ".ts");
 });
@@ -127,10 +257,10 @@ test("sports paths and query keys are an explicit allowlist", async (t) => {
     media + ".TS",
     media.slice(0, -1) + ".ts",
   ]) {
-    const response = await app.inject(url);
+    const response = await signed(app, url);
     assert.ok([400, 404].includes(response.statusCode), url);
   }
-  const post = await app.inject({ method: "POST", url: matches });
+  const post = await signed(app, { method: "POST", url: matches });
   assert.equal(post.statusCode, 404);
   assert.equal(requests.length, 0);
 });
@@ -148,7 +278,7 @@ test("sports media retains byte ranges, HEAD and the original bytes", async (t) 
     res.end(data);
   });
   for (const method of ["GET", "HEAD"]) {
-    const response = await app.inject({
+    const response = await signed(app, {
       method,
       url: media + ".mp4",
       headers: { range: "bytes=2-4", authorization: "Bearer client" },
@@ -169,7 +299,7 @@ test("sports media retains byte ranges, HEAD and the original bytes", async (t) 
     assert.equal(last.headers.authorization, undefined);
   }
   for (const range of ["bytes=2-1", "bytes=0-1,4-5", "bytes=-0", "items=1-2"]) {
-    const r = await app.inject({ url: media + ".ts", headers: { range } });
+    const r = await signed(app, { url: media + ".ts", headers: { range } });
     assert.equal(r.statusCode, 416);
   }
   assert.equal(requests.length, 2);
@@ -186,10 +316,26 @@ test("HLS references pass through untouched across all listed media types", asyn
     res.end(playlist ? manifest : "segment");
   });
   for (const ext of ["m3u8", "ts", "m4s", "aac", "vtt"]) {
-    const r = await app.inject(media + "." + ext);
+    const r = await signed(app, media + "." + ext);
     assert.equal(r.statusCode, 200);
     assert.equal(r.body, ext === "m3u8" ? manifest : "segment");
   }
+});
+
+test("a service 401 leaves the signed-in viewer's session intact", async (t) => {
+  const { app, requests } = await setup(t, (_, res) => {
+    res.writeHead(401, {
+      "WWW-Authenticate": "Bearer",
+      "Set-Cookie": "session=; Max-Age=0; Path=/api",
+    });
+    res.end("private service error");
+  });
+  const response = await signed(app, playback);
+  assert.equal(requests.length, 1);
+  assert.equal(response.statusCode, 502);
+  assert.deepEqual(response.json(), { error: "Sports feed unavailable" });
+  assert.equal(response.headers["set-cookie"], undefined);
+  assert.equal(response.headers["www-authenticate"], undefined);
 });
 
 test("upstream redirects, HTTP failures and HTML cannot expose details", async (t) => {
@@ -208,7 +354,7 @@ test("upstream redirects, HTTP failures and HTML cannot expose details", async (
     ["error", 409],
     ["html", 502],
   ]) {
-    const r = await app.inject(matches + "?q=" + key);
+    const r = await signed(app, matches + "?q=" + key);
     assert.equal(r.statusCode, status);
     assert.equal(r.headers.location, undefined);
     assert.equal(r.headers["x-error"], undefined);
@@ -219,9 +365,9 @@ test("upstream redirects, HTTP failures and HTML cannot expose details", async (
 
 test("invalid service configuration and timeout fail closed", async (t) => {
   const bad = await setup(t, () => {}, { baseUrl: "file:///tmp/invalid" });
-  assert.equal((await bad.app.inject(matches)).statusCode, 503);
+  assert.equal((await signed(bad.app, matches)).statusCode, 503);
   const slow = await setup(t, () => {}, { timeoutMs: 60 });
-  const r = await slow.app.inject(matches);
+  const r = await signed(slow.app, matches);
   assert.equal(r.statusCode, 504);
   assert.deepEqual(r.json(), { error: "Sports feed unavailable" });
 });
@@ -240,7 +386,10 @@ test(
       res.write("first chunk");
     });
     const origin = await app.listen({ host: "127.0.0.1", port: 0 });
-    const client = get(origin + media + ".ts", { agent: false });
+    const client = get(origin + media + ".ts", {
+      agent: false,
+      headers: { cookie: "session=" + session },
+    });
     const [response] = await once(client, "response");
     const [first] = await once(response, "data");
     assert.equal(first.toString(), "first chunk");

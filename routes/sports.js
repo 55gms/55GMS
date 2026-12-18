@@ -1,10 +1,23 @@
-import { sportsConfig } from "../services/sports/config.js";
+import { createSiteSigner } from "../services/sports/signing.js";
+import { SESSION_COOKIE, verifySessionToken } from "../utils/sessionToken.js";
 
 // The site talks to one configured match service. The player can select a
 // match or an opaque media ID, never a host, an arbitrary path or a credential.
 const playback = /^\/v1\/matches\/[0-9a-f]{16}\/playback$/;
 const media = /^\/v1\/media\/[0-9a-f]{32}\.(m3u8|ts|mp4|m4s|aac|vtt)$/;
 const filters = new Set(["q", "sport", "league", "live"]);
+
+function serviceUrl(value) {
+  if (!URL.canParse(value)) return;
+  const url = new URL(value);
+  if (url.username || url.password || url.search || url.hash) return;
+  if (
+    url.protocol === "https:" ||
+    (url.protocol === "http:" &&
+      ["127.0.0.1", "[::1]", "localhost"].includes(url.hostname))
+  )
+    return url;
+}
 
 function validQuery(path, query) {
   if (query.length > 2048) return false;
@@ -39,7 +52,22 @@ function unavailable(reply, status = 502) {
 }
 
 export default async function sportsRoutes(app, options) {
-  const config = sportsConfig(options);
+  const enabled = options.accounts !== false && process.env.ADMIN_TOKEN_SECRET;
+  const signer = enabled
+    ? createSiteSigner(process.env.ADMIN_TOKEN_SECRET)
+    : null;
+  const api = serviceUrl(
+    options.baseUrl ?? "https://sports-api.roosterpanic.com",
+  );
+  const video = options.mediaUrl ? serviceUrl(options.mediaUrl) : api;
+
+  // The operator pins this public verification key from the official site's
+  // HTTPS origin. There is no endpoint for registering keys or signing input.
+  app.get("/site-key", async (_request, reply) => {
+    reply.header("Cache-Control", "no-store");
+    if (!signer) return unavailable(reply, 503);
+    return signer.publicKey;
+  });
 
   // A stream that fails before the first byte must not expose upstream errors.
   app.setErrorHandler((error, request, reply) => {
@@ -54,6 +82,25 @@ export default async function sportsRoutes(app, options) {
     async handler(request, reply) {
       reply.header("Cache-Control", "private, no-store, no-transform");
       reply.header("X-Content-Type-Options", "nosniff");
+      // Require the same signed cookie for metadata and native HLS. Neither
+      // a UUID nor a stale localStorage header should outlive sign-out.
+      const secret = process.env.ADMIN_TOKEN_SECRET;
+      if (!signer || !secret) return unavailable(reply, 503);
+      const session = verifySessionToken(
+        request.cookies?.[SESSION_COOKIE],
+        secret,
+      );
+      if (typeof session?.uuid !== "string" || !session.uuid) {
+        return reply.code(401).send({ error: "sign_in" });
+      }
+      if (options.accountExists) {
+        try {
+          if (!(await options.accountExists(session.uuid)))
+            return reply.code(401).send({ error: "sign_in" });
+        } catch {
+          return unavailable(reply, 503);
+        }
+      }
       // Match the raw path, even under the site's case-insensitive router.
       const raw = request.raw.url;
       const index = raw.indexOf("?");
@@ -70,21 +117,19 @@ export default async function sportsRoutes(app, options) {
       if (!validQuery(path, query)) {
         return reply.code(400).send({ error: "Invalid sports query" });
       }
-      const settings = await config();
-      if (!settings) return unavailable(reply, 503);
-      const { base, videoBase, token } = settings;
-      const upstreamBase = isMedia ? videoBase : base;
+      const upstreamBase = isMedia ? video : api;
+      if (!upstreamBase) return unavailable(reply, 503);
       const target = new URL(upstreamBase);
       target.pathname = upstreamBase.pathname.replace(/\/+$/, "") + path;
       target.search = new URLSearchParams(query).toString();
       target.searchParams.delete("_");
       const headers = { "accept-encoding": "identity" };
-      if (token) headers.authorization = "Bearer " + token;
       const range = request.headers.range;
       if (range !== undefined) {
         if (!isMedia || !singleRange(range)) return unavailable(reply, 416);
         headers.range = range;
       }
+      Object.assign(headers, signer.headers(request.method, target, range));
 
       // Keep cancellation active after the headers arrive. HLS players often
       // abandon in-flight segments when switching matches or quality.
@@ -107,6 +152,8 @@ export default async function sportsRoutes(app, options) {
       const { status, body } = upstream;
       if (!upstream.ok) {
         await body?.cancel();
+        // A provider auth error must not log the viewer out of 55GMS.
+        if (status === 401 || status === 403) return unavailable(reply, 502);
         return unavailable(reply, status >= 400 ? status : 502);
       }
       const type = upstream.headers.get("content-type")?.split(";")[0].trim();

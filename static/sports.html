@@ -13,7 +13,7 @@
     <script src="/assets/js/font.js" defer></script>
     <link rel="stylesheet" href="/assets/css/style.css?v=7" />
     <link rel="stylesheet" href="/assets/css/nav.css?v=8" />
-    <link rel="stylesheet" href="/assets/sports/css/sports.css?v=3" />
+    <link rel="stylesheet" href="/assets/sports/css/sports.css?v=4" />
     <script src="/assets/js/script.js?v=29"></script>
   </head>
   <body>
@@ -37,6 +37,11 @@
       </div>
     </nav>
     <main class="sports">
+      <section id="sports-signin" hidden aria-labelledby="sports-signin-title">
+        <i class="fa-solid fa-trophy" aria-hidden="true"></i>
+        <h1 id="sports-signin-title">Sign in to watch sports</h1>
+        <a href="/login?next=%2Fsports">Sign in</a>
+      </section>
       <div id="sports-list">
         <header class="sports-head">
           <h1>Sports</h1>
@@ -95,6 +100,6 @@
       </section>
     </main>
     <script src="/assets/lib/hls.light.min.js?v=1.7.5"></script>
-    <script type="module" src="/assets/sports/js/sports.js?v=4"></script>
+    <script type="module" src="/assets/sports/js/sports.js?v=5"></script>
   </body>
 </html>
