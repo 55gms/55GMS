@@ -609,12 +609,49 @@ export async function matchLegacy(t) {
     () => null,
   );
   const duration = Number(t.duration) || 0;
-  const hit = (found?.tracks ?? []).find(
-    (s) =>
-      loose(s.title) === loose(title) &&
-      (!duration || !s.duration || Math.abs(s.duration - duration) <= 8),
-  );
-  return hit ? cleanTrack(hit) : null;
+  const near = (s) =>
+    !duration || !s.duration || Math.abs(s.duration - duration) <= 8;
+  // A result that came without its length is checked again once filled in.
+  for (const s of found?.tracks ?? []) {
+    if (loose(s.title) !== loose(title) || !near(s)) continue;
+    const full = await completeTrack(s);
+    if (near(full)) return cleanTrack(full);
+  }
+  return null;
+}
+
+// A track with no album or length, filled in from YouTube Music: the same
+// song in a songs search for its title and artist, else its own page
+// (ytmusic.youtubeTrack). YouTube's album, not the catalogue's, so the name
+// goes with the album id. Only the missing fields change; with the album
+// come its id and cover. A song that has no album, or a lookup that fails,
+// is given back as it was.
+export async function completeTrack(t) {
+  if (!t || (str(t.album) && Number(t.duration) > 0)) return t;
+  if (!VIDEO_ID.test(String(t.id ?? ""))) return t;
+  const ytmusic = await import("./ytmusic.js");
+  const query = `${str(t.title)} ${str(t.artist)}`.trim();
+  const songs = query
+    ? await ytmusic
+        .search(query, "songs")
+        .then((r) => r.tracks)
+        .catch(() => [])
+    : [];
+  const full =
+    songs.find((s) => s.id === t.id && (s.album || s.duration)) ??
+    (await ytmusic.youtubeTrack(t.id).catch(() => null));
+  if (!full) return t;
+  const out = { ...t };
+  if (!str(out.album) && str(full.album)) {
+    out.album = full.album;
+    out.albumId = full.albumId ?? out.albumId ?? null;
+    if (full.cover) out.cover = full.cover;
+    if (full.art) out.art = full.art;
+  }
+  if (!(Number(out.duration) > 0) && Number(full.duration) > 0) {
+    out.duration = full.duration;
+  }
+  return out;
 }
 
 async function mapLimited(list, n, fn) {
