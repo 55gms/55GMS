@@ -112,6 +112,9 @@ export function renewSessionCookie(req, res, now = Date.now()) {
   if (token) res.header(SESSION_HEADER, token);
 }
 
+// The scope of the token chat's sockets sign in with.
+export const CHAT_SOCKET_SCOPE = "chat";
+
 // A short-lived token naming an account for one purpose, such as joining
 // that account's cloud save notifications over Socket.IO, whose handshake
 // does not carry the /api session cookie. Null while ADMIN_TOKEN_SECRET is
