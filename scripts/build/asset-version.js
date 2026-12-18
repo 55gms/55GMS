@@ -26,7 +26,10 @@ export async function versionAssets(outStatic, assetVersion) {
   // Include app scripts and built pages, excluding vendored SDKs and symlinks.
   const targets = [];
   for await (const f of walkFiles(outStatic)) {
-    if (f.endsWith(".html") || (f.endsWith(".js") && jsDirs.has(path.dirname(f)))) {
+    if (
+      f.endsWith(".html") ||
+      (f.endsWith(".js") && jsDirs.has(path.dirname(f)))
+    ) {
       targets.push(f);
     }
   }

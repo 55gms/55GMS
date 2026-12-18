@@ -4,7 +4,12 @@ import { minify } from "terser";
 import JavaScriptObfuscator from "javascript-obfuscator";
 import { parse } from "acorn";
 import { existsSync } from "node:fs";
-import { APP_JS_DIRS, JS_SKIP, SERIALIZED_FN_SCRIPTS, walkFiles } from "./util.js";
+import {
+  APP_JS_DIRS,
+  JS_SKIP,
+  SERIALIZED_FN_SCRIPTS,
+  walkFiles,
+} from "./util.js";
 import { BUILT_MISC } from "./prepare.js";
 
 // script mode: these are classic scripts (no type="module"). renameGlobals

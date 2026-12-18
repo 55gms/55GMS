@@ -13,7 +13,9 @@ import { fileURLToPath } from "node:url";
 import { APP_JS_DIRS, JS_SKIP } from "./util.js";
 
 const ROOT = path.resolve(fileURLToPath(import.meta.url), "../../..");
-const BUILT = path.resolve(process.argv[2] || path.join(ROOT, "dist/current/static"));
+const BUILT = path.resolve(
+  process.argv[2] || path.join(ROOT, "dist/current/static"),
+);
 const SRC = path.resolve(process.argv[3] || path.join(ROOT, "static"));
 
 const problems = [];
@@ -54,7 +56,9 @@ for (const name of CATALOGUES) {
     fail(rel, "is not base64url (still plain JSON?)");
   }
   const decoded = Buffer.from(built, "base64url").toString("latin1");
-  const readable = titles.filter((t) => built.includes(t) || decoded.includes(t));
+  const readable = titles.filter(
+    (t) => built.includes(t) || decoded.includes(t),
+  );
   if (readable.length) {
     fail(rel, `${readable.length} titles readable, e.g. "${readable[0]}"`);
   }
@@ -88,7 +92,10 @@ for (const name of pages) {
   const builtWords = rawWords(built);
   const leaked = [...sourceWords].filter((word) => builtWords.has(word));
   if (leaked.length) {
-    fail(name, `${leaked.length} visible words readable, e.g. "${leaked.slice(0, 5).join('", "')}"`);
+    fail(
+      name,
+      `${leaked.length} visible words readable, e.g. "${leaked.slice(0, 5).join('", "')}"`,
+    );
   }
   if (!/&#\d+;/.test(built)) fail(name, "has no numeric entities");
 }
@@ -99,7 +106,9 @@ const CATALOGUE_PATH = `/${CATALOGUE_DIR}/`;
 let readers = 0;
 
 for (const dir of APP_JS_DIRS) {
-  for (const entry of readdirSync(path.join(SRC, dir), { withFileTypes: true })) {
+  for (const entry of readdirSync(path.join(SRC, dir), {
+    withFileTypes: true,
+  })) {
     if (!entry.isFile() || !entry.name.endsWith(".js")) continue;
     if (dir === "assets/js" && JS_SKIP.has(entry.name)) continue;
     const rel = `${dir}/${entry.name}`;
@@ -117,7 +126,11 @@ for (const dir of APP_JS_DIRS) {
     }
   }
 }
-if (!readers) fail("assets/js", `no source script mentions ${CATALOGUE_PATH}; update this check`);
+if (!readers)
+  fail(
+    "assets/js",
+    `no source script mentions ${CATALOGUE_PATH}; update this check`,
+  );
 
 if (problems.length) {
   console.error(`[check] ${BUILT} exposes readable content:`);
