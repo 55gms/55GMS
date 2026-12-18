@@ -85,7 +85,7 @@ export function trackRow(t, i, list, opts = {}) {
   if (compact) return `<div ${attrs}>${main}${moreBtn}</div>`;
   return `<div ${attrs}><span class="num"><span>${number}</span>${icon(
     "play",
-  )}${EQ}</span>${main}${album}${likeBtn}<time>${t.duration ? time(t.duration) : ""}</time>${moreBtn}</div>`;
+  )}${icon("pause")}${EQ}</span>${main}${album}${likeBtn}<time>${t.duration ? time(t.duration) : ""}</time>${moreBtn}</div>`;
 }
 
 export function trackTable(tracks, list, opts = {}) {
@@ -106,7 +106,7 @@ export function trackTable(tracks, list, opts = {}) {
     .join("")}</div>`;
 }
 
-export function card(item, kind) {
+export function card(item, kind, index = 0) {
   if (kind === "album")
     return `<a class="mu-card" href="/music/album/${h(item.id)}"><div class="cov">${art(
       item.cover,
@@ -134,17 +134,10 @@ export function card(item, kind) {
       item.title,
     )}</b><small>${h(item.subtitle || "")}</small></a>`;
   if (kind === "mix")
-    return `<a class="mu-card" href="/music/mix/${h(item.id)}"><div class="cov"><div class="art">${
-      item.cover
-        ? `<img src="${h(item.cover)}" alt="" loading="lazy">`
-        : MUSIC_ICON
-    }<span class="label">${h(item.title)}</span></div>${cardPlay(
-      "mix",
-      item.id,
-      item.title,
-    )}</div><b>${h(item.title)}</b><small>${h(
-      (item.artists || []).join(", "),
-    )}</small></a>`;
+    return `<a class="mu-card mu-mix" href="/music/mix/${h(item.id)}"><div class="cov">
+      ${art(item.cover)}<span class="label" aria-hidden="true">Mix ${String(index + 1).padStart(2, "0")}</span>
+      ${cardPlay("mix", item.id, item.title)}</div><b>${h(item.title)}</b>
+      <small>${h(item.seed || (item.artists || []).join(", "))}</small></a>`;
   if (kind === "shared")
     return `<a class="mu-card" href="${h(sharePath(item.token))}"><div class="cov">${mosaic(item.covers)}${item.count ? cardPlay("shared", item.token, item.name) : ""}</div><b>${h(item.name)}</b><small>@${h(item.handle)} · ${count(item.count, "song", "songs")}</small></a>`;
   if (kind === "playlist")
@@ -199,10 +192,46 @@ export function section(title, viewAllHref, body) {
   }</div>${body}</section>`;
 }
 
-function quickTile(href, artHtml, title, sub) {
-  return `<a href="${h(href)}">${artHtml}<span><b>${h(title)}</b>${
-    sub ? `<small>${h(sub)}</small>` : ""
-  }</span></a>`;
+function songShelf(title, tracks, list, href = null) {
+  const cards = tracks
+    .slice(0, 12)
+    .map(
+      (t, i) =>
+        `<div class="mu-song mu-card mu-tr" data-list="${list}" data-i="${i}" data-id="${h(t.id)}">
+      <button type="button" class="cov" aria-label="Play ${h(t.title)} by ${h(t.artist)}">
+        ${art(t.cover)}<span class="mu-card-play">${icon("play")}${icon("pause")}</span>
+      </button>
+      <div class="mu-song-info"><span><b>${h(t.title)}${explicit(t)}</b><small>${artistLinks(t)}</small></span>
+      <button type="button" class="icon-btn more" data-act="more" aria-label="More for ${h(t.title)}">${icon("more")}</button></div>
+    </div>`,
+    )
+    .join("");
+  return section(title, href, `<div class="mu-cards row">${cards}</div>`);
+}
+
+// Fill a short listening history with distinct chart artists. Each mix uses
+// the same real recommendation seed as the Mix page and its Play button.
+function mixShelf(personal, tracks) {
+  const mixes = [...personal];
+  const names = new Set(mixes.map((m) => m.artists?.[0]));
+  for (const t of tracks) {
+    if (mixes.length >= 5) break;
+    const name = t.artists?.[0]?.name || t.artist;
+    if (!name || names.has(name) || mixes.some((m) => m.id === t.id)) continue;
+    names.add(name);
+    mixes.push({
+      id: t.id,
+      title: `${name} Mix`,
+      cover: t.cover,
+      seed: t.title,
+    });
+  }
+  if (!mixes.length) return "";
+  return section(
+    personal.length === mixes.length ? "Your mixes" : "Track mixes",
+    null,
+    `<div class="mu-cards row">${mixes.map((m, i) => card(m, "mix", i)).join("")}</div>`,
+  );
 }
 
 // A placeholder shaped like the page it stands for: a header, then rows.
@@ -281,64 +310,67 @@ export async function home(el, params, app) {
     ]),
   );
   if (!app.current(el)) return;
-  const recent = (hist.tracks || []).map((r) => r.track).slice(0, 9);
-  const recentList = app.list(recent, {
-    type: "history",
-    title: "Recently played",
-  });
-  const tiles = [
-    quickTile(
-      "/music/liked",
-      art(null, { liked: true }),
-      "Liked songs",
-      count(lib.liked.count, "song", "songs"),
-    ),
-    ...lib.playlists
-      .slice(0, 4)
-      .map((p) =>
-        quickTile(
-          `/music/playlist/${p.id}`,
-          mosaic(p.covers),
-          p.name,
-          count(p.count, "song", "songs"),
-        ),
-      ),
-    quickTile(
-      "/music/chart/us",
-      art(chart.tracks?.[0]?.cover),
-      "Top 100 · US",
-      "Chart",
-    ),
+  const recent = [
+    ...new Map(
+      (hist.tracks || []).map(({ track }) => [track.id, track]),
+    ).values(),
   ];
-  const top = (chart.tracks || []).slice(0, 10);
-  const hour = new Date().getHours();
-  const greeting =
-    hour < 5
-      ? "Good night"
-      : hour < 12
-        ? "Good morning"
-        : hour < 18
-          ? "Good afternoon"
-          : "Good evening";
-  el.innerHTML = `<h1 class="mu-greet">${greeting}</h1><div class="mu-quick">${tiles.join("")}</div>${
-    recent.length
-      ? section(
-          "Recently played",
-          null,
-          `<div class="mu-recent mu-tracks">${recent
-            .map((t, i) => trackRow(t, i, recentList, { compact: true }))
-            .join("")}</div>`,
-        )
-      : ""
-  }${
-    mixes.mixes?.length
-      ? section(
-          "Your mixes",
-          null,
-          `<div class="mu-cards row">${mixes.mixes.map((m) => card(m, "mix")).join("")}</div>`,
-        )
-      : ""
-  }${section("Top 100 · US", "/music/chart/us", trackTable(top, app.list(chart.tracks || [], { type: "chart", id: "us", title: "Top 100 · US" })))}`;
+  const tracks = chart.tracks || [];
+  const chartTitle = "Top 100 · US";
+  const chartList = app.list(tracks, {
+    type: "chart",
+    id: "us",
+    title: chartTitle,
+  });
+  const sections = [];
+  if (recent.length) {
+    const fill = recent.length < 5 && tracks.length > 10;
+    const title = fill ? "Quick picks" : "Recently played";
+    const picks = fill
+      ? [
+          ...recent,
+          ...tracks.slice(10).filter((t) => !recent.some((r) => r.id === t.id)),
+        ].slice(0, 12)
+      : recent;
+    sections.push(
+      songShelf(
+        title,
+        picks,
+        app.list(picks, { type: fill ? "picks" : "history", title }),
+      ),
+    );
+  } else if (tracks.length) {
+    sections.push(songShelf(chartTitle, tracks, chartList, "/music/chart/us"));
+  }
+  sections.push(
+    mixShelf(
+      mixes.mixes || [],
+      recent.length ? tracks : tracks.slice(12).concat(tracks.slice(0, 12)),
+    ),
+  );
+  if (lib.playlists.length) {
+    sections.push(
+      section(
+        "Your playlists",
+        "/music/collection",
+        `<div class="mu-cards row">${lib.playlists
+          .slice(0, 12)
+          .map((p) => card(p, "playlist"))
+          .join("")}</div>`,
+      ),
+    );
+  }
+  if (recent.length && tracks.length)
+    sections.push(
+      section(
+        chartTitle,
+        "/music/chart/us",
+        trackTable(tracks.slice(0, 10), chartList),
+      ),
+    );
+  el.innerHTML =
+    sections.join("") ||
+    `<div class="mu-empty"><a class="mu-btn" href="/music/explore">Explore music</a></div>`;
 }
 
 export async function chart(el, { region }, app) {
@@ -655,7 +687,17 @@ export async function collection(el, params, app) {
 
 export async function search(el, { q }, app) {
   if (!q.trim()) {
-    el.innerHTML = `<div class="mu-empty"><h2>Search Music</h2><p>Find songs, albums and artists.</p></div>`;
+    const data = await load(el, app, () => app.cached("chart/us"));
+    if (!app.current(el)) return;
+    const tracks = data.tracks || [];
+    el.innerHTML = section(
+      "Trending in the US",
+      "/music/chart/us",
+      trackTable(
+        tracks.slice(0, 10),
+        app.list(tracks, { type: "chart", id: "us", title: "Top 100 · US" }),
+      ),
+    );
     return;
   }
   el.innerHTML = skeleton(4);
@@ -704,11 +746,17 @@ export async function search(el, { q }, app) {
     )}</b><small>Song · ${h(top.item.artist)}</small></div>`;
   }
   el.innerHTML =
-    `<div class="mu-top-result"><div>${section("Top result", null, topCard)}</div><div>${section(
-      "Songs",
-      null,
-      trackTable(tracks.slice(0, 4), list, { compact: true }),
-    )}</div></div>` +
+    (topCard && tracks.length
+      ? `<div class="mu-top-result"><div>${section("Top result", null, topCard)}</div><div>${section(
+          "Songs",
+          null,
+          trackTable(tracks.slice(0, 4), list, { compact: true }),
+        )}</div></div>`
+      : topCard
+        ? section("Top result", null, topCard)
+        : tracks.length
+          ? section("Songs", null, trackTable(tracks.slice(0, 4), list))
+          : "") +
     (tracks.length > 4
       ? section(
           "More songs",
@@ -732,8 +780,37 @@ export async function search(el, { q }, app) {
       : "");
 }
 
+export function playQueue({ queue, index, track, context }, limit) {
+  const remaining = queue.length - index - 1;
+  function entry(t, at) {
+    const current = at === index;
+    return `<button type="button" class="mu-queued${current ? " current" : ""}" data-act="${current ? "now-playing" : "jump"}" data-index="${at}">
+      ${art(t.cover)}
+      <span><b>${h(t.title)}${explicit(t)}</b><small>${h(t.artist)}</small></span>
+      ${current ? icon("expand") : `<time>${t.duration ? time(t.duration) : ""}</time>`}
+    </button>`;
+  }
+  return `${entry(track, index)}
+    <div class="mu-up-next"><h2>Up next</h2>${remaining ? `<small>${count(remaining, "song", "songs")}</small>` : ""}</div>
+    ${context?.title ? `<p>${h(context.title)}</p>` : ""}
+    ${
+      remaining
+        ? queue
+            .slice(index + 1, index + 1 + limit)
+            .map((t, i) => entry(t, index + i + 1))
+            .join("")
+        : "<p>Use a song’s menu to add it to the queue.</p>"
+    }
+    ${remaining > limit ? '<button type="button" data-act="more-queue" class="mu-btn">Show more</button>' : ""}`;
+}
+
 export function signedOut(el) {
-  el.innerHTML = `<div class="mu-empty"><h2>Sign in to listen</h2><p>Music is free with a 55GMS account: search any song, make playlists and keep them on every device.</p><a class="mu-btn" href="/login?next=/music">Sign in</a></div>`;
+  el.innerHTML = `<div class="mu-welcome">
+    <div class="mu-record" aria-hidden="true">${MUSIC_ICON}</div>
+    <div><h1>Music</h1>
+    <p>Listen while you play, follow the lyrics, and keep your playlists on every device.</p>
+    <a class="mu-play" href="/login?next=/music">Sign in to listen ${icon("right")}</a></div>
+  </div>`;
 }
 
 export function shared(el, { token }, app) {
