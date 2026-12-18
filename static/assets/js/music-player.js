@@ -10,6 +10,9 @@ import {
   signedIn as isSignedIn,
 } from "/assets/js/music-api.js?v=1";
 
+import { watchShare } from "/assets/js/music-shares.js";
+import { playableRows, refreshQueue } from "/assets/js/music-sharing.js";
+
 const SESSION_KEY = "gms-music-session";
 const QUEUE_CAP = 500;
 const HISTORY_AFTER = 30; // seconds played before a play is recorded
@@ -81,6 +84,41 @@ let index = -1;
 let shuffle = false;
 let repeat = "off";
 let context = null;
+let shareWatch = null;
+
+function watchQueue() {
+  shareWatch?.stop();
+  shareWatch = null;
+  if (context?.type !== "shared") return;
+  const ctx = context;
+  shareWatch = watchShare(
+    ctx.id,
+    (data) => {
+      if (context !== ctx) return;
+      if (!data) {
+        // Keep the audio element and its position. Do not roll on into
+        // recommendations or repeat the share after the last manual pick.
+        ({ queue, original } = refreshQueue(queue, index, [], false));
+        context = { type: "revoked" };
+        repeat = "off";
+      } else {
+        if (!data.tracks || data.revision === ctx.revision) return;
+        ctx.revision = data.revision;
+        ctx.title = data.name;
+        ({ queue, original } = refreshQueue(
+          queue,
+          index,
+          playableRows(data.tracks),
+          shuffle,
+        ));
+      }
+      emit("queue", queue);
+      changed();
+      scheduleNextLyricsPrefetch();
+    },
+    { revision: ctx.revision },
+  );
+}
 let buffering = false;
 let ticket = null; // {id, url, expires} for the loaded track
 let prepared = null; // a renewed ticket waiting to be used
@@ -95,6 +133,16 @@ let historyPosted = false;
 let filling = null;
 let lyricsTimer = 0;
 let nextLyricsTimer = 0;
+
+// Never advance into a stale share, including immediately after reconnect.
+async function checkShare() {
+  const ctx = context;
+  const seq = loadSeq;
+  const ok = await shareWatch?.refresh();
+  return (
+    seq === loadSeq && ((ok && context === ctx) || context?.type === "revoked")
+  );
+}
 
 function upcomingTrack() {
   if (index < queue.length - 1) return queue[index + 1] ?? null;
@@ -281,6 +329,7 @@ function skipBroken() {
     skips = 0;
     return;
   }
+  if (context?.type === "shared") return void next(true);
   index++;
   load(0, true);
 }
@@ -381,7 +430,9 @@ audio.addEventListener("canplay", () => {
 });
 audio.addEventListener("loadedmetadata", changed);
 audio.addEventListener("volumechange", changed);
-audio.addEventListener("ended", () => {
+audio.addEventListener("ended", async () => {
+  if (repeat === "one" && context?.type === "shared" && !(await checkShare()))
+    return;
   if (repeat === "one") {
     audio.currentTime = 0;
     played = 0;
@@ -434,7 +485,13 @@ audio.addEventListener("seeked", tick);
 
 function play(tracks, start = 0, ctx = null) {
   if (!isSignedIn()) return void fail("sign_in", { status: 401 });
-  const list = (tracks || []).filter(validTrack).map(snapshot);
+  const list = (tracks || [])
+    .filter(validTrack)
+    .map((t) =>
+      ctx?.type === "shared"
+        ? { ...snapshot(t), entryId: t.entryId }
+        : snapshot(t),
+    );
   if (!list.length) return;
   const at = Math.min(Math.max(0, start | 0), list.length - 1);
   original = list;
@@ -447,11 +504,19 @@ function play(tracks, start = 0, ctx = null) {
     queue = list.slice();
     index = at;
   }
+  watchQueue();
   emit("queue", queue);
   load(0, true);
 }
 
-function resume() {
+async function resume() {
+  if (context?.type === "shared" && !(await checkShare())) return;
+  if (
+    context?.type === "revoked" &&
+    current()?.entryId &&
+    (!loaded || audio.ended)
+  )
+    return;
   if (!current()) return;
   wantPlaying = true;
   if (!loaded) return void load(resumeAt, true);
@@ -495,9 +560,12 @@ async function fillFromRecommendations() {
 }
 
 async function next(auto = false) {
+  if (context?.type === "shared" && !(await checkShare())) return;
   if (!queue.length) return;
   if (index < queue.length - 1) {
     index++;
+  } else if (context?.type === "revoked") {
+    return;
   } else if (repeat === "all") {
     index = 0;
   } else {
@@ -516,7 +584,9 @@ async function next(auto = false) {
   load(0, true);
 }
 
-function prev() {
+async function prev() {
+  if (context?.type === "shared" && !(await checkShare())) return;
+  if (context?.type === "revoked" && queue[index - 1]?.entryId) return;
   if (!queue.length) return;
   if ((loaded ? audio.currentTime : resumeAt) > 3 || index === 0) {
     if (index === 0 && repeat === "all" && audio.currentTime <= 3) {
@@ -552,7 +622,14 @@ function setShuffle(onOff) {
   if (onOff === shuffle) return;
   shuffle = onOff;
   const track = current();
-  if (shuffle) {
+  if (context?.type === "shared" || context?.type === "revoked") {
+    const tracks = original.filter((t) => t.entryId);
+    ({ queue, original } = refreshQueue(queue, index, tracks, false));
+    if (shuffle) {
+      const random = shuffled(queue.slice(index + 1).filter((t) => t.entryId));
+      queue = refreshQueue(queue, index, random, false).queue;
+    }
+  } else if (shuffle) {
     original = queue.slice();
     queue = track
       ? [track, ...shuffled(queue.filter((t) => t !== track))]
@@ -576,7 +653,7 @@ function setRepeat(mode) {
 
 function playNext(track) {
   if (!validTrack(track)) return;
-  const t = snapshot(track);
+  const t = { ...snapshot(track), playNext: true };
   if (!current()) return play([t]);
   queue.splice(index + 1, 0, t);
   const o = original.indexOf(current());
@@ -598,7 +675,15 @@ function enqueue(tracks) {
 }
 
 // Plays queue[i] (the Up next list).
-function jump(i) {
+async function jump(i) {
+  const target = queue[i];
+  if (context?.type === "shared") {
+    if (!(await checkShare())) return;
+    i = queue.findIndex(
+      (t) => t === target || (target?.entryId && t.entryId === target.entryId),
+    );
+  }
+  if (context?.type === "revoked" && queue[i]?.entryId) return;
   if (i < 0 || i >= queue.length) return;
   index = i;
   load(0, true);
@@ -712,7 +797,9 @@ function restoreSession() {
     saved = JSON.parse(sessionStorage.getItem(SESSION_KEY) || "null");
   } catch {}
   if (!saved || !Array.isArray(saved.queue)) return;
-  const list = saved.queue.filter(validTrack).map(snapshot);
+  const list = saved.queue
+    .filter(validTrack)
+    .map((t) => ({ ...snapshot(t), entryId: t.entryId, playNext: t.playNext }));
   if (!list.length) return;
   queue = list;
   original = list.slice();
@@ -722,6 +809,12 @@ function restoreSession() {
   shuffle = Boolean(saved.shuffle);
   repeat = ["off", "all", "one"].includes(saved.repeat) ? saved.repeat : "off";
   context = saved.context ?? null;
+  if (context?.type === "shared") {
+    // The saved queue may be truncated or shuffled. Restore the complete
+    // playlist order from the server before the next edit.
+    delete context.revision;
+    watchQueue();
+  }
   setMediaSession(current());
   scheduleLyricsPrefetch(current(), 300);
 }

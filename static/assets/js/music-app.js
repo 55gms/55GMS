@@ -17,7 +17,11 @@ import { openLyrics, lyricsOpen } from "/assets/js/music-lyrics.js?v=1";
 import * as views from "/assets/js/music-views.js?v=1";
 import { installEditing } from "/assets/js/music-edit.js?v=1";
 
+import { parseShare, sharePath } from "/assets/js/music-sharing.js";
+import { shareAction } from "/assets/js/music-shares.js";
+
 const ROUTES = [
+  [/^\/music\/s\/([\w-]{32})$/, "shared", ["token"]],
   [/^\/music\/?$/, "home"],
   [/^\/music\/explore\/?$/, "explore"],
   [/^\/music\/explore\/([\w%=-]{4,400})$/, "exploreCategory", ["params"]],
@@ -80,6 +84,7 @@ function createApp(main) {
   let lists = new Map();
   let listSeq = 0;
   let lib = null;
+  let savedSeq = 0;
   let libLoad = null;
   let coll = null;
   let stopped = false;
@@ -111,6 +116,24 @@ function createApp(main) {
     return libLoad;
   }
 
+  async function refreshSaved() {
+    if (!lib || stopped) return;
+    const seq = ++savedSeq;
+    try {
+      const saved = await api("library/saved");
+      if (
+        stopped ||
+        seq !== savedSeq ||
+        JSON.stringify(saved) === JSON.stringify(lib.saved)
+      )
+        return;
+      lib.saved = saved;
+      renderSide();
+      if (location.pathname === "/music/collection")
+        route({ restoreScroll: viewHost.scrollTop });
+    } catch {}
+  }
+
   function collection(force = false) {
     if (coll && !force) return Promise.resolve(coll);
     return api("library/collection").then((r) => (coll = r));
@@ -131,6 +154,13 @@ function createApp(main) {
 
   function playFrom(id, i, { shuffle = false } = {}) {
     const entry = lists.get(id);
+    if (entry?.ctx.type === "shared") {
+      if (entry.ctx.missing[i]) return;
+      return shareAction(entry.ctx.id, shuffle ? "shuffle" : "play", {
+        entryId: entry.tracks[i]?.entryId,
+        notify: toast,
+      });
+    }
     if (!entry || !music) return;
     const missing = entry.ctx.missing;
     const playable = [];
@@ -165,6 +195,7 @@ function createApp(main) {
   // --- sidebar -----------------------------------------------------------------------
 
   function renderSide() {
+    if (!signedIn()) return;
     const path = location.pathname;
     const navs = [
       ["/music", "home", "Home", path === "/music" || path === "/music/"],
@@ -184,7 +215,7 @@ function createApp(main) {
       ["/music/import", "import", "Import", path.startsWith("/music/import")],
     ];
     const ctx = music?.state.context;
-    const playlists = lib?.playlists || [];
+    const playlists = [...(lib?.playlists || []), ...(lib?.saved || [])];
     side.innerHTML = `${navs
       .map(
         ([href, ic, label, on]) =>
@@ -208,14 +239,13 @@ function createApp(main) {
           : "…"
       }</small></div></a>
       ${sortedPlaylists(playlists)
-        .map(
-          (p) =>
-            `<a class="mu-pl${ctx?.type === "playlist" && ctx.id === p.id ? " is-playing" : ""}" href="/music/playlist/${h(
-              p.id,
-            )}"${path === `/music/playlist/${p.id}` ? ' aria-current="page"' : ""}>${views.mosaic(p.covers)}<div><b>${h(
-              p.name,
-            )}</b><small>${p.count} ${p.count === 1 ? "song" : "songs"}</small></div></a>`,
-        )
+        .map((p) => {
+          const href = p.token ? sharePath(p.token) : `/music/playlist/${p.id}`;
+          const playing = p.token
+            ? ctx?.type === "shared" && ctx.id === p.token
+            : ctx?.type === "playlist" && ctx.id === p.id;
+          return `<a class="mu-pl${playing ? " is-playing" : ""}" href="${h(href)}"${path === href ? ' aria-current="page"' : ""}>${views.mosaic(p.covers)}<div><b>${h(p.name)}</b><small>${p.token ? "@" + h(p.handle) + " · " : ""}${p.count} ${p.count === 1 ? "song" : "songs"}</small></div></a>`;
+        })
         .join("")}
       <div class="mu-import" role="status"${importText ? "" : " hidden"}>${h(importText)}</div>`;
   }
@@ -250,12 +280,15 @@ function createApp(main) {
   }
 
   async function route({ restoreScroll = null } = {}) {
+    currentEl?._watch?.stop();
     const seq = ++routeSeq;
     editing?.closeMenu({ focus: false });
     const path = location.pathname.replace(/\/+$/, "") || "/";
     const found = match(path) || { name: "missing", params: {} };
     const q = new URLSearchParams(location.search).get("q") || "";
     if (found.name === "search") {
+      const token = parseShare(q);
+      if (token) return navigate(sharePath(token), { replace: true });
       found.params.q = q;
       if (document.activeElement !== searchInput) searchInput.value = q;
     } else if (document.activeElement !== searchInput) searchInput.value = "";
@@ -270,6 +303,7 @@ function createApp(main) {
     main.classList.remove("is-compact", "is-scrolled");
     main.style.removeProperty("--mu-tint");
     renderSide();
+    if (!signedIn() && found.name !== "shared") return views.signedOut(el);
     if (found.name === "missing") {
       el.innerHTML = `<div class="mu-empty"><h2>Not found</h2><p>This page doesn't exist.</p><a class="mu-btn" href="/music">Go to Music</a></div>`;
       return;
@@ -319,9 +353,15 @@ function createApp(main) {
   function markPlaying() {
     const s = music?.state;
     const id = s?.track?.id ?? null;
-    lastPlayingId = id;
+    lastPlayingId = s?.track?.entryId || id;
     for (const row of viewHost.querySelectorAll(".mu-tr")) {
-      row.classList.toggle("is-playing", Boolean(id) && row.dataset.id === id);
+      const entryId = row.dataset.entry;
+      row.classList.toggle(
+        "is-playing",
+        entryId
+          ? entryId === s?.track?.entryId
+          : Boolean(id) && row.dataset.id === id,
+      );
     }
   }
 
@@ -350,7 +390,9 @@ function createApp(main) {
   function fillTopNow(head) {
     const img = head.querySelector("img")?.getAttribute("src");
     const title = head.querySelector("h1")?.textContent || "";
-    const play = currentEl.querySelector('[data-act="play-all"]');
+    const play = currentEl.querySelector(
+      '[data-act="play-all"]:not(:disabled)',
+    );
     topNow.innerHTML = `${
       img
         ? `<img src="${h(img)}" alt=""${head.classList.contains("mu-hero") ? ' class="round"' : ""}>`
@@ -452,7 +494,7 @@ function createApp(main) {
   function onState(s) {
     main.classList.toggle("is-paused", !s.playing);
     const id = s.track?.id ?? null;
-    if (id !== lastPlayingId) markPlaying();
+    if ((s.track?.entryId || id) !== lastPlayingId) markPlaying();
     const ctxKey = s.context ? `${s.context.type}:${s.context.id ?? ""}` : "";
     if (ctxKey !== lastCtxKey) {
       lastCtxKey = ctxKey;
@@ -512,6 +554,7 @@ function createApp(main) {
 
   function onClick(e) {
     if (e.defaultPrevented || e.button !== 0) return;
+    if (e.target.closest(".mu-share-dialog")) return;
     const actEl = e.target.closest("[data-act]");
     if (actEl && main.contains(actEl)) {
       e.preventDefault();
@@ -551,13 +594,18 @@ function createApp(main) {
       if (r?.track) toggleLike(r.track, el);
     },
     "play-all"(el) {
-      playFrom(el.dataset.list, 0);
+      playFrom(
+        el.dataset.list,
+        lists.get(el.dataset.list)?.ctx.type === "shared" ? -1 : 0,
+      );
     },
     "shuffle-all"(el) {
-      playFrom(el.dataset.list, 0, { shuffle: true });
+      playFrom(el.dataset.list, -1, { shuffle: true });
     },
     async "play-card"(el) {
       if (!music || el.disabled) return;
+      if (el.dataset.kind === "shared")
+        return shareAction(el.dataset.id, "play", { notify: toast });
       el.disabled = true;
       el.classList.add("is-loading");
       try {
@@ -664,6 +712,11 @@ function createApp(main) {
     clearTimer(searchTimer);
     searchTimer = setTimer(() => {
       const q = searchInput.value;
+      const token = parseShare(q);
+      if (token) {
+        searchInput.value = "";
+        return navigate(sharePath(token));
+      }
       const href = q.trim()
         ? `/music/search?q=${encodeURIComponent(q)}`
         : "/music/search";
@@ -705,9 +758,9 @@ function createApp(main) {
     if (!signedIn()) {
       side.innerHTML = "";
       barEl.hidden = true;
-      views.signedOut(viewHost);
+      main.classList.add("mu-guest");
+      side.hidden = true;
       main.querySelector(".mu-top").hidden = true;
-      return;
     }
     // A cover that fails is tried once more a little later (a page of new
     // covers can meet the server's lookup limit), then leaves its empty tile
@@ -761,8 +814,15 @@ function createApp(main) {
     searchInput.addEventListener("keydown", onSearchKey);
     listen(window, "popstate", onPop);
     offs.push(() => unlisten(window, "popstate", onPop));
-    offs.push(onLiked(onLike));
     window.GMSPage?.onLeave?.(stop);
+    if (!signedIn()) return route();
+    offs.push(onLiked(onLike));
+    const timer = window.setInterval(refreshSaved, 15000);
+    for (const event of ["online", "focus", "gms:music-saved"]) {
+      listen(window, event, refreshSaved);
+      offs.push(() => unlisten(window, event, refreshSaved));
+    }
+    offs.push(() => window.clearInterval(timer));
     editing = installEditing(api_);
 
     try {
@@ -886,6 +946,7 @@ function createApp(main) {
   function stop() {
     if (stopped) return;
     stopped = true;
+    currentEl?._watch?.stop();
     offs.forEach((off) => {
       try {
         off();
@@ -918,6 +979,12 @@ function createApp(main) {
       return lib;
     },
     renderSide,
+    refreshView() {
+      topNow.innerHTML = "";
+      main.style.removeProperty("--mu-tint");
+      markPlaying();
+      onViewScroll();
+    },
     actions,
     toggleLike,
     view: () => currentEl,
