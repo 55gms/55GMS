@@ -86,8 +86,8 @@ Every id is YouTube's: tracks are 11-character video ids, albums `MPREb_…`, ar
 | `GET recommendations/<track id>`                                  | `{tracks}`: YouTube Music's up-next radio for the seed                                  |
 | `GET lyrics/<track id>`                                           | `{synced: [{time, text}] \| null, plain, source: "lrclib"\|"youtube"\|null, lyrics}`    |
 | `GET key`                                                         | `{key, expires}`: the cover art key for this account (1 hour)                           |
-| `GET source/:id[?quality=saver][&fresh=1]`                        | `{protocol: "progressive", url: "/api/music/stream/<ticket>", mime, duration, expires}` |
-| `GET alternate/:id[?quality=saver]`                               | `{id, track, source}`: another upload of the same song (duration within 8 s), or 404    |
+| `GET source/:id[?quality=normal][&fresh=1]`                       | `{protocol: "progressive", url: "/api/music/stream/<ticket>", mime, duration, expires}` |
+| `GET alternate/:id[?quality=normal]`                              | `{id, track, source}`: another upload of the same song (duration within 8 s), or 404    |
 | `GET stream/:ticket`                                              | the audio, from disk or relayed, with Range support                                     |
 | `GET artwork/<base64url cover URL>?k=<key>`                       | an image from `googleusercontent.com`, `ytimg.com` or `ggpht.com` only                  |
 | `GET cover/<album\|track\|artist>/<id>/<300\|544\|1000>.jpg`      | the cover, public (no account), see "Covers"                                            |
@@ -193,7 +193,7 @@ Kept data written before covers by id (`track:`, `album:`, `artist:` keys) is no
 3. If the stream fails after its `expires`, ask `source/:id` again for a new ticket and resume at the same time.
 4. Otherwise, if it answers 403 or 404 (YouTube refused the URL, or a kept song was dropped), ask `source/:id?fresh=1` and resume.
 
-`quality=saver` picks the small streams (format 139 AAC ~48 kbps, or Opus 249/250). Opus comes as `audio/webm`.
+Songs play at saver quality by default: the small streams (format 139 AAC ~48 kbps, or Opus 249/250, which comes as `audio/webm`). `quality=normal` asks for format 140 (AAC ~128 kbps). A song already kept on disk at normal quality, such as the preloaded ones, is served as it is for a saver request instead of being downloaded again.
 
 ## Access
 

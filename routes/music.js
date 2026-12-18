@@ -295,14 +295,14 @@ export default async function musicRoutes(router) {
     return answer(res, 0, async () => {
       try {
         const id = videoId(req.params.id);
-        const quality = req.query.quality === "saver" ? "saver" : "normal";
+        const quality = req.query.quality === "normal" ? "normal" : "saver";
         const source = await resolveSource(id, {
           quality,
           fresh: req.query.fresh === "1",
           signal: abort.signal,
           who: req.uuid,
         });
-        return access.ticketFor(req.uuid, id, quality, source);
+        return access.ticketFor(req.uuid, id, source.quality, source);
       } finally {
         abort.cleanup();
       }
@@ -317,7 +317,7 @@ export default async function musicRoutes(router) {
           throw Object.assign(new Error("no other version found"), {
             status: 404,
           });
-        const quality = req.query.quality === "saver" ? "saver" : "normal";
+        const quality = req.query.quality === "normal" ? "normal" : "saver";
         const source = await resolveSource(other.id, {
           quality,
           signal: abort.signal,
@@ -326,7 +326,7 @@ export default async function musicRoutes(router) {
         return {
           id: other.id,
           track: other,
-          source: access.ticketFor(req.uuid, other.id, quality, source),
+          source: access.ticketFor(req.uuid, other.id, source.quality, source),
         };
       } finally {
         abort.cleanup();
