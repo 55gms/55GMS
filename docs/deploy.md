@@ -102,6 +102,15 @@ copy in place.
 3. **catalogue** (`catalogue.js`) encodes every `.json` file in
    `assets/json/load/` (`g.json`, `apps.json`, `packs.json`) and fails unless
    decoding gives back the source. The other JSON files are left as they are.
+   Before the javascript stage, the same module gives each catalogue a random
+   file name for the build (`9a6988cf69ce1627.json`) and rewrites the
+   references in the top-level pages, `assets/js/*.js` and the built `misc/`
+   folders, so `g.json` never appears in a built page or request. The names go
+   in `manifest.json` (`catalogues`). After encoding, each catalogue is also
+   copied to the name the previous build gave it (read from
+   `dist/current/manifest.json`), so a script cached from that build still
+   loads for one more build; after a build from before random names, that is
+   the plain name.
 4. **html** (`html.js`) works on the pages at the top level (`static/*.html`):
    obfuscates inline scripts, minifies the page and its inline CSS, then
    rewrites visible text, and the `alt`, `aria-label`, `title`, `placeholder`
@@ -206,6 +215,7 @@ The second command is what the CI `check` job runs after its own build. It
 compares `dist/current/static` with `static/` and exits non-zero, listing each
 problem, if:
 
+- a catalogue has no random name in `manifest.json`;
 - a catalogue file is not base64url, or a title from its source can be read in
   it (as it is, or after plain base64 decoding);
 - a word of a page's visible text can be read as raw text in the built page,
@@ -219,7 +229,8 @@ It proves text is hidden, not that the site works. For that, serve the build
 and look:
 
     PORT=8099 node .          # log line "Static: .../dist/current/static"
-    curl -s localhost:8099/assets/json/load/g.json | head -c 40   # no "[" or "{"
+    G=$(node -p 'require("./dist/current/manifest.json").catalogues["g.json"]')
+    curl -s localhost:8099/assets/json/load/$G | head -c 40       # no "[" or "{"
     curl -s localhost:8099/ | grep -c '&#'                         # at least 1
 
 Then open `/`, `/g`, `/a` and `/s` in a browser: the catalogues must list and
