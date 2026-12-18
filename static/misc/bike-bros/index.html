@@ -17,6 +17,8 @@
     // games/kartbros, which serves Bike Bros at bikebros), not Blue Wizard's: the game's socket
     // (wss://kart<xx>.kartbros.io/<n>) and its region ping
     // (https://kart<xx>.kartbros.io/ping) go to /api/mp/bikebros/ on this host.
+    // On a subdomain (kisd.b-cdn.net) the game looks for them on the page's own
+    // parent domain instead (kartda.b-cdn.net), so any domain is matched.
     // Locally: localStorage["gms-mp-base"] = "ws://localhost:8093/api/mp"
     (() => {
       let base = (location.protocol === "https:" ? "wss" : "ws") + "://" + location.host + "/api/mp";
@@ -25,7 +27,7 @@
       } catch (e) {}
       const httpBase = base.replace(/^ws/, "http");
       const region = (host) => {
-        const m = /^kart([a-z]{2})\.kartbros\.io$/i.exec(host);
+        const m = /^kart(da|ea|eu|mw|we)\./i.exec(host);
         return m && m[1].toUpperCase();
       };
       const Native = window.WebSocket;

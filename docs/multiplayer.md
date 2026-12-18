@@ -61,7 +61,10 @@ pages when it changes (game pages are never rebuilt).
 ## Kart Bros (`static/misc/kart-bros/`)
 
 Kart Bros's servers are hard-coded (`wss://kart{da,ea,eu,mw,we}.kartbros.io/<n>`,
-pinged at `https://kart<xx>.kartbros.io/ping`) on a domain filters block. An
+pinged at `https://kart<xx>.kartbros.io/ping`) on a domain filters block; on a
+page served from a subdomain the game swaps in the page's parent domain
+(`kartda.b-cdn.net` on `kisd.b-cdn.net`), so the script matches `kart<xx>.` on
+any domain. An
 inline script at the top of its page sends the socket to
 `/api/mp/kartbros/play` and the pings to `/api/mp/kartbros/ping` on the page's
 host, so it lists one server ("US Dallas"). The multiplayer server is the
