@@ -22,6 +22,8 @@ Any error fetching, parsing or running the page logs `[swap]` and loads the URL 
 
 Shared, never reloaded: `script.js`, `swap.js`, `font.js`, `easteregg.min.js`, `assets/sj/hiring.js`, socket.io, SweetAlert, `cloud-saves.js` and `music-*.js`; styles `style.css`, `nav.css`, `music-player.css`, Font Awesome and Google Fonts. URLs are compared without their query or `/assets/v/<token>/` prefix, as the build versions asset paths.
 
+Stylesheets must not `@import` from another site: the browser holds the whole sheet back until the import answers, so on a network that blocks or stalls it the page stays blank, or swaps in unstyled after `STYLE_TIMEOUT`. Roboto, Geist and Geist Mono are `@font-face` rules in `style.css` (and `browser.css`) whose files load from jsDelivr at a pinned version; a font file that is slow or blocked only leaves the fallback font showing.
+
 ## Page scope
 
 While a page is shown, `swap.js` records what its code registers: `setTimeout`, `setInterval`, `requestAnimationFrame`, listeners on `window` and `document`, and `MutationObserver`, `ResizeObserver` and `IntersectionObserver`. Leaving the page runs its `GMSPage.onLeave(fn)` callbacks, then clears and disconnects all of it. Listeners on elements go with the elements, and so do game and player iframes.
