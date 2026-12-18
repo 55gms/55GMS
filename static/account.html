@@ -12,7 +12,7 @@
     <link rel="stylesheet" href="/assets/css/nav.css?v=7" />
     <link rel="stylesheet" href="/assets/css/profile.css?v=5" />
     <link rel="stylesheet" href="/assets/css/premium.css?v=1" />
-    <link rel="stylesheet" href="/assets/css/account.css?v=5" />
+    <link rel="stylesheet" href="/assets/css/account.css?v=6" />
     <title>Google</title>
     <meta name="author" content="Rednotsus" />
     <meta http-equiv="Cache-control" content="public" />
@@ -474,6 +474,27 @@
             <button type="button" class="p-btn" id="manageSavesButton">
               <span class="p-btn-label">Manage</span>
             </button>
+          </div>
+          <div
+            class="visually-hidden"
+            id="savesProgressLive"
+            role="status"
+          ></div>
+          <div class="saves-progress" id="savesProgress" hidden>
+            <div class="saves-progress-head">
+              <span id="savesProgressText"></span>
+              <span id="savesProgressPercent" aria-hidden="true"></span>
+            </div>
+            <div
+              class="saves-progress-track"
+              id="savesProgressTrack"
+              role="progressbar"
+              aria-label="Cloud saves progress"
+              aria-valuemin="0"
+              aria-valuemax="100"
+            >
+              <span id="savesProgressBar"></span>
+            </div>
           </div>
           <div class="acct-foot">
             <span id="savesHint" aria-live="polite"></span>
@@ -1548,6 +1569,77 @@
           savesHint.textContent = hint || "";
         }
 
+        // What each phase of Sync now and Load from cloud (cloud-saves.js)
+        // says, and the part of the bar it fills.
+        const PROGRESS_PHASES = {
+          find: ["Looking for saves", 0, 10],
+          read: ["Reading saves", 10, 25],
+          sync: ["Synced", 25, 100],
+          download: ["Downloaded", 10, 60],
+          check: ["Checked", 60, 70],
+          load: ["Loaded", 70, 100],
+        };
+        const savesProgress = document.getElementById("savesProgress");
+        // Sync now or Load from cloud is running: the card shows its progress,
+        // and status changes of single games must not write over it.
+        let bulkRunning = false;
+        let announcedQuarter = 0;
+
+        function showProgress({ phase, done, total, failed = 0 }) {
+          const [label, from, to] = PROGRESS_PHASES[phase];
+          const percent = Math.round(
+            from + (to - from) * (total ? done / total : 1),
+          );
+          const verb = phase === "sync" || phase === "read" ? "sync" : "load";
+          const text =
+            `${label} ${(done - failed).toLocaleString()} of ${total.toLocaleString()} game${total === 1 ? "" : "s"}` +
+            (failed ? ` · ${failed.toLocaleString()} couldn't ${verb}` : "");
+          document.getElementById("savesProgressText").textContent = text;
+          // Read out at each quarter: every game would be too much.
+          const quarter = Math.floor(percent / 25);
+          if (quarter !== announcedQuarter) {
+            announcedQuarter = quarter;
+            document.getElementById("savesProgressLive").textContent = text;
+          }
+          document.getElementById("savesProgressPercent").textContent =
+            `${percent}%`;
+          document.getElementById("savesProgressBar").style.width =
+            `${percent}%`;
+          document
+            .getElementById("savesProgressTrack")
+            .setAttribute("aria-valuenow", percent);
+        }
+
+        function startBulk(activeButton, text) {
+          bulkRunning = true;
+          announcedQuarter = 0;
+          syncNowButton.disabled = true;
+          loadCloudButton.disabled = true;
+          setLoading(activeButton, true);
+          setOverall(
+            "checking",
+            text,
+            "Keep this page open until it finishes. Large saves can take a while.",
+          );
+          document.getElementById("savesProgressText").textContent =
+            "Getting ready…";
+          document.getElementById("savesProgressPercent").textContent = "";
+          document.getElementById("savesProgressBar").style.width = "0%";
+          document
+            .getElementById("savesProgressTrack")
+            .removeAttribute("aria-valuenow");
+          savesProgress.hidden = false;
+        }
+
+        function endBulk(activeButton) {
+          bulkRunning = false;
+          savesProgress.hidden = true;
+          document.getElementById("savesProgressLive").textContent = "";
+          setLoading(activeButton, false);
+          syncNowButton.disabled = false;
+          loadCloudButton.disabled = false;
+        }
+
         function showSignedOut() {
           setOverall(
             "error",
@@ -1649,11 +1741,12 @@
         }
 
         async function refreshSaves({ fresh = true } = {}) {
-          if (!perGame) return;
+          if (!perGame || bulkRunning) return;
           try {
             overviewData = await GMSSaves.overview({ fresh });
-            renderOverview();
+            if (!bulkRunning) renderOverview();
           } catch (error) {
+            if (bulkRunning) return;
             if (error.status === 503) return useLegacySync();
             if (error.status === 401) {
               showSignedOut();
@@ -1882,17 +1975,10 @@
 
         async function syncNow() {
           if (syncNowButton.disabled) return;
-          syncNowButton.disabled = true;
-          setLoading(syncNowButton, true);
-          setOverall("checking", "Syncing…", "Syncing your games…");
+          startBulk(syncNowButton, "Syncing…");
           try {
             const results = await withSession(
-              () =>
-                GMSSaves.syncAll({
-                  onProgress: (finished, total) => {
-                    savesHint.textContent = `Syncing ${finished} of ${total}…`;
-                  },
-                }),
+              () => GMSSaves.syncAll({ onProgress: showProgress }),
               (states) =>
                 states.some((state) => state?.status === "signed-out"),
             );
@@ -1917,8 +2003,7 @@
           } catch (error) {
             toast("error", error.message || "Couldn't sync right now.");
           } finally {
-            setLoading(syncNowButton, false);
-            syncNowButton.disabled = false;
+            endBulk(syncNowButton);
             // The sync answered with the manifest, so it need not be asked again.
             await refreshSaves({ fresh: false });
             updateLocalSize();
@@ -1928,16 +2013,10 @@
         const loadCloudButton = document.getElementById("loadCloudButton");
         async function loadFromCloud() {
           if (loadCloudButton.disabled) return;
-          loadCloudButton.disabled = true;
-          setLoading(loadCloudButton, true);
-          setOverall("checking", "Loading…", "Loading your cloud saves…");
+          startBulk(loadCloudButton, "Loading…");
           try {
             const { results, skipped } = await withSession(() =>
-              GMSSaves.restoreAll({
-                onProgress: (finished, total) => {
-                  savesHint.textContent = `Loading ${finished} of ${total}…`;
-                },
-              }),
+              GMSSaves.restoreAll({ onProgress: showProgress }),
             );
             const failed = results.filter((result) => result.error);
             const loaded = results.length - failed.length;
@@ -1963,8 +2042,7 @@
           } catch (error) {
             toast("error", error.message || "Couldn't load right now.");
           } finally {
-            setLoading(loadCloudButton, false);
-            loadCloudButton.disabled = false;
+            endBulk(loadCloudButton);
             await refreshSaves({ fresh: false });
             updateLocalSize();
           }

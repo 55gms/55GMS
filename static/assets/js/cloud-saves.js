@@ -19,6 +19,14 @@ window.GMSSaves = (() => {
   const BATCH_MAX_GAMES = 200;
   const BATCH_MAX_BYTES = 8 * 1024 * 1024;
   const BATCH_MAX_DOWNLOAD_BYTES = 2 * 1024 * 1024;
+  // Sync now and Load from cloud send smaller pieces, a few at once, so their
+  // progress moves as each is answered: at least this much in one, growing so
+  // there are about 40 for a large library, as the server limits how many
+  // requests an account may make.
+  const STEP_GAMES = 5;
+  const STEP_BYTES = 512 * 1024;
+  const MAX_STEPS = 40;
+  const PARALLEL_STEPS = 4;
   const STALL_TIMEOUT_MS = 20000;
   const RECENT_MS = 60 * 1000;
   const LEARNED_TTL_MS = 60 * 60 * 1000;
@@ -31,6 +39,7 @@ window.GMSSaves = (() => {
   const LAUNCH_DOWNLOAD_BUDGET_MS = 12000;
   const MOVE_BUDGET_MS = 4000;
   const KEEPALIVE_MAX_BYTES = 60000;
+  const FAILED_STATUSES = new Set(["failed", "error", "offline", "signed-out"]);
   const RETRYABLE = new Set([0, 408, 425, 429, 500, 502, 503, 504]);
 
   // Must match isSiteStorageKey() in utils/saveRegistry.js.
@@ -1511,7 +1520,7 @@ window.GMSSaves = (() => {
 
   async function api(
     path,
-    { method = "GET", body, keepalive = false, timeout } = {},
+    { method = "GET", body, keepalive = false, timeout, parallel = 1 } = {},
   ) {
     const headers = {};
     let payload;
@@ -1531,10 +1540,11 @@ window.GMSSaves = (() => {
       }
     }
     // 20 seconds, and more for a large upload: 8 MB of saves cannot get out
-    // over a slow school or phone connection in that.
+    // over a slow school or phone connection in that. Requests sent at once
+    // share the connection, so each gets that many times as long.
     timeout ??= Math.min(
       180000,
-      20000 + (payload?.size ?? payload?.length ?? 0) / 50,
+      (20000 + (payload?.size ?? payload?.length ?? 0) / 50) * parallel,
     );
     // Ends the request if no answer has started by then; readText() watches
     // the download after that.
@@ -1740,8 +1750,14 @@ window.GMSSaves = (() => {
   // are too many, or too large to upload or download in one. Returns each
   // entry's result, in order, and keeps the manifest the server answers with.
   // A request that fails gives its own games an error result and leaves the
-  // others' alone.
-  async function sendBatch(entries, { mode, keepalive = false }) {
+  // others' alone. onResults(start, results) is called for each request with
+  // its games' results and where they begin in `entries`, one call at a time
+  // but in the order the answers come; `steps` sends smaller requests, several
+  // at once, for a caller that shows progress.
+  async function sendBatch(
+    entries,
+    { mode, keepalive = false, steps = false, onResults },
+  ) {
     const uuid = account();
     const device = await deviceId();
     const known = await meta("manifest").catch(() => null);
@@ -1761,18 +1777,35 @@ window.GMSSaves = (() => {
       return entry.pull || entry.data ? cloud.size : 0;
     };
 
+    let maxGames = BATCH_MAX_GAMES;
+    let maxBytes = BATCH_MAX_BYTES;
+    let maxDownload = BATCH_MAX_DOWNLOAD_BYTES;
+    if (steps) {
+      let bytes = 0;
+      let download = 0;
+      for (const entry of entries) {
+        bytes += entry.data ? entry.data.length : 0;
+        download += downloadOf(entry);
+      }
+      const share = (total, least, most) =>
+        Math.min(most, Math.max(least, Math.ceil(total / MAX_STEPS)));
+      maxGames = share(entries.length, STEP_GAMES, BATCH_MAX_GAMES);
+      maxBytes = share(bytes, STEP_BYTES, BATCH_MAX_BYTES);
+      maxDownload = share(download, STEP_BYTES, BATCH_MAX_DOWNLOAD_BYTES);
+    }
+
     const chunks = [];
     let chunk = null;
-    for (const entry of entries) {
+    for (const [index, entry] of entries.entries()) {
       const up = entry.data ? entry.data.length : 0;
       const down = downloadOf(entry);
       if (
         !chunk ||
-        chunk.games.length >= BATCH_MAX_GAMES ||
-        (up && chunk.up + up > BATCH_MAX_BYTES) ||
-        (down && chunk.down + down > BATCH_MAX_DOWNLOAD_BYTES)
+        chunk.games.length >= maxGames ||
+        (up && chunk.up + up > maxBytes) ||
+        (down && chunk.down + down > maxDownload)
       ) {
-        chunk = { games: [], up: 0, down: 0 };
+        chunk = { start: index, games: [], up: 0, down: 0 };
         chunks.push(chunk);
       }
       chunk.games.push(entry);
@@ -1780,35 +1813,82 @@ window.GMSSaves = (() => {
       chunk.down += down;
     }
 
-    const results = [];
+    const parallel = steps ? Math.min(PARALLEL_STEPS, chunks.length) : 1;
+    const results = new Array(entries.length);
+    const savedOf = new Map();
     let stopped = null;
-    for (const { games } of chunks) {
+    let crash = null;
+    // onResults writes saves into this browser: never two at a time, as games
+    // can share a database.
+    let settling = Promise.resolve();
+
+    // Of requests running at once, the last answer may be older than one
+    // before it: the newest of each save seen in any of them is kept.
+    const remember = (manifest, answered) => {
+      const seen = answered.map(({ save }) => save).filter(Boolean);
+      for (const save of [...manifest.saves, ...seen]) {
+        const key = `${save.gameId}:${save.slot}`;
+        if (!(savedOf.get(key)?.revision >= save.revision))
+          savedOf.set(key, save);
+      }
+      const all = [...savedOf.values()];
+      return rememberManifest(uuid, {
+        ...manifest,
+        saves: all,
+        totalBytes: all.reduce((sum, save) => sum + save.size, 0),
+      }).catch(() => {});
+    };
+
+    const send = async ({ start, games }) => {
+      let answered;
       try {
         if (stopped) throw stopped;
         const answer = await api(SYNC_URL, {
           method: "POST",
           keepalive,
+          parallel,
           body: { deviceId: device, mode, games },
         });
-        if (answer.manifest)
-          await rememberManifest(uuid, answer.manifest).catch(() => {});
-        results.push(...games.map((_, index) => answer.results[index]));
+        answered = games.map((_, index) => answer.results[index] || {});
+        if (answer.manifest) await remember(answer.manifest, answered);
       } catch (error) {
         if (!(error instanceof SyncError)) throw error;
         // Offline, signed out or over the limit: the rest would fail too.
-        if ([0, 401, 429].includes(error.status)) stopped = error;
-        results.push(
-          ...games.map(({ gameId, slot }) => ({
-            gameId,
-            slot,
-            result: "error",
-            status: error.status,
-            error: error.code,
-            message: error.message,
-          })),
-        );
+        if ([0, 401, 429].includes(error.status)) stopped ??= error;
+        // Signed out is thrown below instead.
+        if (error.status === 401) {
+          stopped = error;
+          return;
+        }
+        answered = games.map(({ gameId, slot }) => ({
+          gameId,
+          slot,
+          result: "error",
+          status: error.status,
+          error: error.code,
+          message: error.message,
+        }));
       }
-    }
+      for (const [index, result] of answered.entries())
+        results[start + index] = result;
+      if (onResults)
+        settling = settling
+          .then(() => onResults(start, answered))
+          .catch((error) => {
+            crash ??= error;
+          });
+    };
+    await mapLimit(chunks, parallel, async (piece) => {
+      if (crash) return;
+      try {
+        await send(piece);
+      } catch (error) {
+        crash ??= error;
+      }
+    });
+    // Everything already answered is finished before any error goes out.
+    await settling;
+    if (crash) throw crash;
     // Every game signed out: callers ask for the password on this.
     if (stopped?.status === 401) throw stopped;
     return results;
@@ -1828,7 +1908,9 @@ window.GMSSaves = (() => {
   // sync premium allows; "manual" is a person pressing a button.
   // canApply(gameId) says whether the cloud's save may be written into this
   // browser now (never while the game is running); pull(gameId) whether it
-  // is worth downloading at all. Returns each game's new state, in order.
+  // is worth downloading at all. onStep(step, gameId, state) follows along:
+  // "read" once a game's save here has been read, "send" when requests start,
+  // "settled" when a game is done. Returns each game's new state, in order.
   function syncGames(
     gameIds,
     {
@@ -1836,6 +1918,7 @@ window.GMSSaves = (() => {
       canApply = () => true,
       pull = () => true,
       keepalive = false,
+      onStep,
     } = {},
   ) {
     const uuid = account();
@@ -1844,7 +1927,8 @@ window.GMSSaves = (() => {
     if (fresh.length) {
       const run = withLocks(
         fresh.map((id) => `gms-sync:${id}`),
-        () => syncLocked(fresh, uuid, { mode, canApply, pull, keepalive }),
+        () =>
+          syncLocked(fresh, uuid, { mode, canApply, pull, keepalive, onStep }),
       );
       for (const id of fresh) {
         const tracked = run
@@ -1853,15 +1937,29 @@ window.GMSSaves = (() => {
         inFlight.set(id, tracked);
       }
     }
+    if (onStep) {
+      // Games another call is already syncing are followed too.
+      const joined = new Set(gameIds.filter((id) => !fresh.includes(id)));
+      for (const id of joined)
+        inFlight.get(id).then(
+          (state) => onStep("settled", id, state),
+          () => {},
+        );
+      if (!fresh.length) onStep("send");
+    }
     return Promise.all(gameIds.map((id) => inFlight.get(id)));
   }
 
   async function syncLocked(
     gameIds,
     uuid,
-    { mode, canApply, pull, keepalive },
+    { mode, canApply, pull, keepalive, onStep },
   ) {
     const out = new Map();
+    const finish = (gameId, state) => {
+      out.set(gameId, state);
+      onStep?.("settled", gameId, state);
+    };
     const [games, owners, ent] = await Promise.all([
       registry(),
       ownership(),
@@ -1874,10 +1972,10 @@ window.GMSSaves = (() => {
         await tx(["dirty"], "readwrite", (t) =>
           t.objectStore("dirty").delete(gameId),
         );
-        out.set(gameId, null);
+        finish(gameId, null);
       } else if (game.status === "local-only") {
         await clearDirty(gameId, Date.now());
-        out.set(gameId, await setState(gameId, { status: "local-only" }, uuid));
+        finish(gameId, await setState(gameId, { status: "local-only" }, uuid));
       } else items.push({ gameId, game });
     }
     if (!items.length) return out;
@@ -1890,7 +1988,7 @@ window.GMSSaves = (() => {
         error instanceof SyncError
           ? error
           : new SyncError(-1, "local", error.message);
-      out.set(
+      finish(
         item.gameId,
         await setState(item.gameId, failure(status, item.state || {}), uuid),
       );
@@ -1905,7 +2003,9 @@ window.GMSSaves = (() => {
         item.failed = true;
         await fail(item, error);
       }
+      onStep?.("read", item.gameId);
     });
+    onStep?.("send");
 
     const uploadOf = (item, copy) => {
       item.sent = copy;
@@ -2080,27 +2180,33 @@ window.GMSSaves = (() => {
         (sum, entry) => sum + (entry.data ? entry.data.length : 0),
         0,
       );
-      let results;
+      const again = [];
+      // Each request's games are settled as it is answered.
+      const onResults = async (start, results) => {
+        for (const [index, result] of results.entries()) {
+          const item = list[start + index];
+          try {
+            const state = await settle(item, result || {});
+            if (state?.shadow) {
+              item.shadow = state.shadow;
+              again.push(item);
+            } else finish(item.gameId, state);
+          } catch (error) {
+            await fail(item, error);
+          }
+        }
+      };
       try {
-        results = await sendBatch(entries, {
+        await sendBatch(entries, {
           mode,
           keepalive: keepalive && size < KEEPALIVE_MAX_BYTES,
+          steps: Boolean(onStep),
+          onResults,
         });
       } catch (error) {
-        for (const item of list) await fail(item, error);
+        for (const item of list)
+          if (!out.has(item.gameId)) await fail(item, error);
         return [];
-      }
-      const again = [];
-      for (const [index, item] of list.entries()) {
-        try {
-          const state = await settle(item, results[index] || {});
-          if (state?.shadow) {
-            item.shadow = state.shadow;
-            again.push(item);
-          } else out.set(item.gameId, state);
-        } catch (error) {
-          await fail(item, error);
-        }
       }
       return again;
     };
@@ -2475,7 +2581,7 @@ window.GMSSaves = (() => {
 
   // Every game with a save here or in the cloud, with what the profile page
   // shows about it.
-  async function overview({ fresh = true, maxAge } = {}) {
+  async function overview({ fresh = true, maxAge, onProgress } = {}) {
     const uuid = account();
     const [games, owners, cloud, states, marks] = await Promise.all([
       registry(),
@@ -2497,9 +2603,14 @@ window.GMSSaves = (() => {
       (cloud?.saves || []).map((save) => [save.gameId, save]),
     );
     const ids = [...new Set([...cloudOf.keys(), ...owners.games.keys()])];
-    const locals = await mapLimit(ids, 6, (gameId) =>
-      games[gameId] ? extract(gameId, { owners }).catch(() => null) : null,
-    );
+    let found = 0;
+    const locals = await mapLimit(ids, 6, async (gameId) => {
+      const local = games[gameId]
+        ? await extract(gameId, { owners }).catch(() => null)
+        : null;
+      onProgress?.({ phase: "find", done: ++found, total: ids.length });
+      return local;
+    });
 
     const list = [];
     for (const [index, gameId] of ids.entries()) {
@@ -2551,11 +2662,16 @@ window.GMSSaves = (() => {
   }
 
   // Sync now: every game this browser has a save of, and every game only in
-  // the cloud, in one request. Changed ones are uploaded and settled;
+  // the cloud, a few games per request. Changed ones are uploaded and settled;
   // unchanged ones take a newer cloud save, and games only in the cloud are
-  // brought into this browser.
+  // brought into this browser. onProgress({ phase, done, total, failed }) is
+  // called as games go by, in the phases "find", "read" and "sync".
   async function syncAll({ onProgress } = {}) {
-    const { games } = await overview({ fresh: false, maxAge: RECENT_MS });
+    const { games } = await overview({
+      fresh: false,
+      maxAge: RECENT_MS,
+      onProgress,
+    });
     const ids = games
       .filter(
         (game) =>
@@ -2565,20 +2681,41 @@ window.GMSSaves = (() => {
       .map((game) => game.gameId);
     if (!ids.length) return [];
     const running = await runningGames();
-    onProgress?.(0, ids.length);
-    const results = await syncGames(ids, {
+    const read = new Set();
+    const settled = new Set();
+    let failed = 0;
+    let phase = "read";
+    const report = () =>
+      onProgress?.({
+        phase,
+        done: (phase === "read" ? read : settled).size,
+        total: ids.length,
+        failed,
+      });
+    report();
+    return syncGames(ids, {
       mode: "manual",
+      onStep: (step, gameId, state) => {
+        if (step === "send") phase = "sync";
+        else if (step === "read") read.add(gameId);
+        else {
+          read.add(gameId);
+          settled.add(gameId);
+          if (FAILED_STATUSES.has(state?.status)) failed++;
+        }
+        report();
+      },
       canApply: (gameId) => !running.has(gameId),
       pull: (gameId) => !running.has(gameId),
     });
-    onProgress?.(ids.length, ids.length);
-    return results;
   }
 
   // Takes the cloud's current saves of games into this browser: one request
   // for the saves, and one more for this browser's own copies that differ,
   // which are kept in history instead of being lost. Returns, in order,
-  // each game's new state or { error }.
+  // each game's new state or { error }. onProgress({ phase, done, total, failed })
+  // is called in the phases "download", "check" and "load". Signed out
+  // partway, what was downloaded is still loaded before the error is thrown.
   async function restoreGames(gameIds, { onProgress } = {}) {
     const running = await runningGames();
     const out = new Map();
@@ -2592,15 +2729,38 @@ window.GMSSaves = (() => {
       await withLocks(
         ids.map((gameId) => `gms-sync:${gameId}`),
         async () => {
-          const fetched = await sendBatch(
+          let failed = 0;
+          let signedOut = null;
+          const report = (phase, done) =>
+            onProgress?.({ phase, done, total: ids.length, failed });
+          const onSignedOut = (error) => {
+            if (error.status !== 401) throw error;
+            signedOut = error;
+          };
+          let downloaded = 0;
+          report("download", 0);
+          const fetched = [];
+          await sendBatch(
             ids.map((gameId) => ({ gameId, slot: "default", op: "get" })),
-            { mode: "manual" },
-          );
+            {
+              mode: "manual",
+              steps: Boolean(onProgress),
+              onResults: (start, results) => {
+                for (const [index, result] of results.entries()) {
+                  fetched[start + index] = result;
+                  if (result.result === "error") failed++;
+                }
+                report("download", (downloaded += results.length));
+              },
+            },
+          ).catch(onSignedOut);
+          failed = 0;
           const items = [];
           const backups = [];
           for (const [index, gameId] of ids.entries()) {
             const result = fetched[index] || {};
             try {
+              if (signedOut && !fetched[index]) throw signedOut;
               if (result.result === "error") throw resultError(result);
               const save = JSON.parse(result.data);
               const local = await extract(gameId, { alsoFrom: save });
@@ -2622,16 +2782,25 @@ window.GMSSaves = (() => {
               }
               items.push(item);
             } catch (error) {
+              failed++;
               out.set(gameId, { error });
             }
+            report("check", index + 1);
           }
           const kept = backups.length
-            ? await sendBatch(backups, { mode: "manual" })
+            ? (await sendBatch(backups, { mode: "manual" }).catch(
+                onSignedOut,
+              )) || []
             : [];
-          let finished = 0;
+          // Games that could not be downloaded are already done.
+          let finished = ids.length - items.length;
+          report("load", finished);
           for (const item of items) {
             try {
               const backup = kept[item.backup];
+              // Never written over a copy that was not put in history.
+              if (item.backup !== undefined && !backup)
+                throw signedOut || new Error("Couldn't back up this game");
               if (backup?.result === "error") throw resultError(backup);
               await apply(item.gameId, item.save);
               const after = await extract(item.gameId);
@@ -2651,10 +2820,12 @@ window.GMSSaves = (() => {
                 }),
               );
             } catch (error) {
+              failed++;
               out.set(item.gameId, { error });
             }
-            onProgress?.(++finished, items.length);
+            report("load", ++finished);
           }
+          if (signedOut) throw signedOut;
         },
       );
     }
@@ -2674,7 +2845,11 @@ window.GMSSaves = (() => {
   // older copy of. Games with changes here that aren't uploaded yet, and
   // games running in another tab, are left alone and counted as skipped.
   async function restoreAll({ onProgress } = {}) {
-    const { games } = await overview({ fresh: false, maxAge: RECENT_MS });
+    const { games } = await overview({
+      fresh: false,
+      maxAge: RECENT_MS,
+      onProgress,
+    });
     const work = games.filter(
       (game) =>
         game.cloud &&

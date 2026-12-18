@@ -205,3 +205,21 @@ The music cache can use up to 200 GB of disk by default. To change its size or l
 **The proxy works on localhost but not on my server.** Browsers only allow service workers, which the proxy needs, over HTTPS. Set up [a domain and HTTPS](self-hosting.md#4-add-a-domain-and-https), and make sure your reverse proxy passes WebSockets through.
 
 **Port 8080 is in use.** Set another `PORT` in `.env`.
+
+### First-party movie and TV playback
+
+Set `VIDEO_CDN_BASE` to a dedicated HTTPS directory containing only ad-free MP4
+files you have rights to serve publicly. Restart the server after changing it.
+For a base of `https://media.example.com/library/`, use these TMDB paths.
+
+- `movie/550.mp4` for movie 550
+- `tv/1399/1/2.mp4` for show 1399, season 1, episode 2
+
+Use browser-compatible H.264/AAC MP4 files with the metadata at the beginning.
+The origin must serve files directly, support byte ranges for seeking and return
+`video/mp4` or `application/octet-stream`. The server streams bytes through
+`/api/video/` and rejects redirects. The browser saves playback position locally.
+
+With this setting enabled, missing titles show an unavailable message and never
+fall back to a third-party player. With it unset, watch pages use a sandboxed
+FrameX embed. Its popup restrictions cannot filter ads within the video.

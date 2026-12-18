@@ -47,6 +47,7 @@ if (!wispExternal) {
 
 import searchRoutes from "./routes/search.js";
 import proxyRoutes from "./routes/music.js";
+import videoRoutes from "./routes/video.js";
 import sportsRoutes from "./routes/sports.js";
 import krillionRoutes, { enableKrillionParty } from "./routes/krillion.js";
 import { warmKrillion } from "./services/krillion.js";
@@ -411,6 +412,7 @@ try {
     );
   }
   app.register(proxyRoutes, { prefix: "/api/music" });
+  app.register(videoRoutes, { prefix: "/api/video" });
   app.register(sportsRoutes, {
     prefix: "/api/sports",
     accounts: features.accounts,

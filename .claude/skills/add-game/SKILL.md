@@ -154,7 +154,9 @@ Copy the Flint URL, with its commit, from an existing Flash page (`static/misc/r
 
 ## 5. Unity games: the shared loading screen
 
-Skip this for anything that is not Unity (Construct, Godot, PlayCanvas, plain HTML5); the loader only understands Unity.
+Skip this for anything that is not Unity (Godot, PlayCanvas, plain HTML5); the loader only understands Unity.
+
+A Construct 2 or 3 game (`c2runtime.js`, or `scripts/supportcheck.js` with `scripts/main.js`) has its own: after step 6 has wired the page, run `STATIC_ROOT=static node .` and `node scripts/add-construct-loader.js --measure http://localhost:8080 <folder>`. It needs the game's files to be on jsDelivr already; without `--measure` it writes the tags alone.
 
 A game is Unity if it has `createUnityInstance(`, `UnityLoader.instantiate(`, a `Build/*.loader.js` or `UnityLoader.js`, or `.unityweb` files. Every Unity game in 55GMS shows the same loading screen with a real MB progress bar, driven by `GameLoader` (`static/assets/js/game-loader.js`). Read [references/unity-loader.md](references/unity-loader.md) and follow the path that matches the page:
 
