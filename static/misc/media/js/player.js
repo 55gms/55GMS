@@ -14,15 +14,19 @@ window.mediaPlayer = {
     return btoa(out).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
   },
 
+  embedUrl(id, season, episode) {
+    const target = season
+      ? `https://vidsrc.party/embed/tv/${id}/${season}/${episode}`
+      : `https://framextv.app/embed/${id}`;
+    return `/embed.html#~${this.token(target)}`;
+  },
+
   load(id, season, episode) {
-    const path = season
-      ? `tv/${id}/${season}/${episode}`
-      : `movie/${id}`;
     const iframe = document.getElementById("iframe");
     iframe.allow = "fullscreen; autoplay; encrypted-media; picture-in-picture";
     // Only the hash changes between episodes, keeping the embed and its
     // transport alive instead of rebuilding the entire watch screen.
-    const url = `/embed.html#~${this.token(`https://vidsrc.party/embed/${path}`)}`;
+    const url = this.embedUrl(id, season, episode);
     if (iframe.dataset.playerMounted) {
       // Replace the child entry so Back/Forward follows the watch-page URL.
       iframe.contentWindow.location.replace(url);
