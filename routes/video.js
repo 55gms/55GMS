@@ -1,9 +1,26 @@
+import { createHmac } from "node:crypto";
 import { Readable } from "node:stream";
+
+// Bunny Advanced Token Authentication, exact file, no IP binding or
+// additional parameters. Sign each upstream request, including range seeks.
+function playbackUrl(base, file, key) {
+  const url = new URL(file, base);
+  if (!key) return url;
+
+  const expires = String(Math.floor(Date.now() / 1000) + 300);
+  const signature = createHmac("sha256", key)
+    .update(url.pathname + expires)
+    .digest("base64url");
+  url.searchParams.set("token", "HS256-" + signature);
+  url.searchParams.set("expires", expires);
+  return url;
+}
 
 // Only the operator selects the origin. Browser requests identify a title,
 // never an upstream URL, and redirects cannot escape the configured directory.
 export default async function videoRoutes(app) {
   const origin = process.env.VIDEO_CDN_BASE;
+  const signingKey = process.env.BUNNY_VIDEO_TOKEN_KEY;
   const base = origin && new URL(origin);
   if (base) {
     if (
@@ -46,7 +63,7 @@ export default async function videoRoutes(app) {
     const timer = setTimeout(() => controller.abort(), 15000);
     let upstream;
     try {
-      upstream = await fetch(new URL(file, base), {
+      upstream = await fetch(playbackUrl(base, file, signingKey), {
         method: req.method,
         redirect: "error",
         headers,

@@ -223,3 +223,10 @@ The origin must serve files directly, support byte ranges for seeking and return
 With this setting enabled, missing titles show an unavailable message and never
 fall back to a third-party player. With it unset, watch pages use a sandboxed
 FrameX embed. Its popup restrictions cannot filter ads within the video.
+
+For a Bunny pull zone with [Advanced Token Authentication](https://bunny.net/docs/cdn/security/token-authentication/advanced),
+set `BUNNY_VIDEO_TOKEN_KEY` to that zone's URL Token Authentication Key.
+Leave IP binding off. The relay signs the exact file path for five minutes on
+each upstream request, including seeks. The browser receives only the video
+bytes. Signing protects the CDN URL. The 55GMS relay itself remains public,
+so use a dedicated directory containing only titles intended for public viewing.
