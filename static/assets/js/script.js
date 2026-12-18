@@ -430,6 +430,25 @@ function gmsPageReady() {
     }
   }
   fillAdSlots();
+  startChatNotify();
+}
+
+// Chat notifications and the unread count (chat-notify.js), for signed-in
+// visitors on pages with the navbar's Chat link: not game documents or the
+// proxy, nor a server with chat off, whose pages have no such link. The file
+// follows page swaps itself once loaded.
+function startChatNotify() {
+  if (startChatNotify.started || !localStorage.getItem("uuid")) return;
+  if (!document.querySelector('.navbar a[href="/chat"]')) return;
+  startChatNotify.started = true;
+  setTimeout(() => {
+    const script = document.createElement("script");
+    script.src =
+      window.GMSSwap?.assetUrl?.("/assets/js/chat-notify.js?v=1") ||
+      "/assets/js/chat-notify.js?v=1";
+    script.async = true;
+    document.head.appendChild(script);
+  }, 1500);
 }
 whenDomReady(gmsPageReady);
 

@@ -35,6 +35,7 @@
     "/socket.io/socket.io.js",
     "cdn.jsdelivr.net/npm/sweetalert2",
     "/assets/js/cloud-saves.js",
+    "/assets/js/chat-notify.js",
     "/assets/js/music-",
   ];
   const SHARED_STYLES = [
