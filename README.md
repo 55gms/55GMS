@@ -1,3 +1,7 @@
+<div align="center">
+
+<a href="https://55gms.com"><img src="static/img/55gms.png" alt="55GMS logo" width="96" height="96"></a>
+
 # 55GMS
 
 55GMS is an open-source website for unblocked games, apps and web browsing. It serves a catalogue of more than 500 games alongside a built-in web proxy, with optional accounts, chat, music and cloud saves.
@@ -9,6 +13,8 @@
 [![License: AGPL v3](https://img.shields.io/badge/license-AGPL--3.0-blue)](LICENSE)
 
 [Website](https://55gms.com) · [Setup](docs/setup.md) · [Self-hosting](docs/self-hosting.md) · [Documentation](docs/README.md) · [Contributing](CONTRIBUTING.md)
+
+</div>
 
 ## Features
 
