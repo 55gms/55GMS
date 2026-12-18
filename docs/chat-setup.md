@@ -18,6 +18,23 @@ Chat is at `/chat`, for signed-in accounts.
 - In a direct chat, neither person can send messages while one has blocked the other.
 - An account that still has to choose a handle cannot send messages.
 
+## Online status
+
+`services/presence.js` works it out from the account's open sockets on every worker.
+
+- Someone is online while any 55GMS page is open and signed in, and offline 8 seconds after the last one closes. A status with no heartbeat for 30 minutes is cleared.
+- Friends also see what they are doing, in the chat header, the friends list and group members: "Playing 2048", "Listening to Nights by Frank Ocean", "Watching …" or "Browsing the proxy". The site open in the proxy is never sent.
+- A game, film or the proxy stops showing after its tab has been hidden for a minute; music keeps showing.
+- Only the latest activity is kept (`user_status.activity`). "Show friends my activity" in Settings (`gms-chat-activity`) turns it off.
+
+## Notifications
+
+- The chat page shows its own pop-ups for chats that are not open.
+- Every other page with the navbar shows pop-ups and an unread count on the Chat link (`static/assets/js/chat-notify.js`, loaded by `script.js`), over a fullscreen game too. Clicking one opens the chat.
+- Nobody is notified of a chat they have open in a visible tab, or of messages from an account they blocked.
+- Settings can turn them off (`gms-chat-notify`) or hide the message text (`gms-chat-notify-text`).
+- They need an open 55GMS tab; there are no browser push notifications.
+
 ## API
 
 All routes start with `/api`.
@@ -51,36 +68,42 @@ All routes start with `/api`.
 
 ### Client to server
 
-| Event                               | Purpose                                                     |
-| ----------------------------------- | ----------------------------------------------------------- |
-| `authenticate`                      | Tie the socket to an account, and optionally join its chats |
-| `join_chat`, `leave_chat`           | Join or leave a chat's room                                 |
-| `viewing_chat`, `stop_viewing_chat` | Say which chat is open                                      |
-| `send_message`                      | Relay a message already stored through the API              |
-| `typing_start`, `typing_stop`       | Show or hide the typing indicator                           |
-| `mark_read`                         | Mark a chat as read                                         |
-| `heartbeat`                         | Keep the account shown as online                            |
+| Event                               | Purpose                                                                                                                                      |
+| ----------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| `authenticate`                      | Sign the chat page in with a token from `POST /chat-socket-token`, and optionally join its chats                                             |
+| `chat_alerts_subscribe`             | Sent by every page with the same token and its activity: hear of new messages and show the account as online. Answers with the unread counts |
+| `activity`                          | What the account is doing: `{ type, name }` items, `type` being `game`, `watch`, `music` or `proxy` (never named)                            |
+| `join_chat`, `leave_chat`           | Join or leave a chat's room                                                                                                                  |
+| `viewing_chat`, `stop_viewing_chat` | Say which chat is open                                                                                                                       |
+| `send_message`                      | Relay a message already stored through the API                                                                                               |
+| `typing_start`, `typing_stop`       | Show or hide the typing indicator                                                                                                            |
+| `mark_read`                         | Mark a chat as read                                                                                                                          |
+| `heartbeat`                         | Keep the account shown as online; every open page sends it every 5 minutes                                                                   |
 
 ### Server to client
 
-| Event                      | Purpose                             |
-| -------------------------- | ----------------------------------- |
-| `new_message`              | A message in a joined chat          |
-| `new_message_notification` | A message to show as a notification |
-| `user_typing`              | Someone started or stopped typing   |
-| `user_status_change`       | Someone went online or offline      |
-| `messages_read`            | Someone read a chat                 |
-| `error`                    | A request failed                    |
+| Event                      | Purpose                                                                                                                                                  |
+| -------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `new_message`              | A message in a joined chat                                                                                                                               |
+| `new_message_notification` | A message to show as a notification                                                                                                                      |
+| `user_typing`              | Someone started or stopped typing                                                                                                                        |
+| `user_status_change`       | Someone went online or offline, or does something else. Sent to the chat pages of people who share a chat with them; `activity` only to accepted friends |
+| `chat_alert`               | A new message, for the pages other than chat to show                                                                                                     |
+| `chat_read`                | The account read a chat, so its unread count is cleared                                                                                                  |
+| `messages_read`            | Someone read a chat                                                                                                                                      |
+| `error`                    | A request failed                                                                                                                                         |
 
 ## Code
 
-| Path                           | Purpose                           |
-| ------------------------------ | --------------------------------- |
-| `index.js`                     | Socket.IO events                  |
-| `routes/messaging.js`          | API routes                        |
-| `services/messageRetention.js` | Deletes old messages              |
-| `models/`                      | Chats, messages, members, friends |
-| `static/chat.html`             | The chat page                     |
+| Path                              | Purpose                                                    |
+| --------------------------------- | ---------------------------------------------------------- |
+| `index.js`                        | Socket.IO events                                           |
+| `routes/messaging.js`             | API routes                                                 |
+| `services/presence.js`            | Online status and activity                                 |
+| `static/assets/js/chat-notify.js` | Notifications, the unread count and activity on every page |
+| `services/messageRetention.js`    | Deletes old messages                                       |
+| `models/`                         | Chats, messages, members, friends                          |
+| `static/chat.html`                | The chat page                                              |
 
 ## Troubleshooting
 
