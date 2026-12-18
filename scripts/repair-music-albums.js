@@ -80,7 +80,8 @@ for (const { table, row } of rows) {
     JSON.stringify({ album: patch.album, duration: patch.duration }),
   );
   if (!apply) continue;
-  const replacements = { patch: JSON.stringify(patch) };
+  // The song's id too: a playlist reordered meanwhile moves its positions.
+  const replacements = { patch: JSON.stringify(patch), songId: before.id };
   const where = table.key
     .map((column) => {
       replacements[column] = row[column];
@@ -88,7 +89,7 @@ for (const { table, row } of rows) {
     })
     .join(" AND ");
   await sequelize.query(
-    `UPDATE ${table.name} SET snapshot = snapshot || CAST(:patch AS jsonb) WHERE ${where}`,
+    `UPDATE ${table.name} SET snapshot = snapshot || CAST(:patch AS jsonb) WHERE ${where} AND snapshot->>'id' = :songId`,
     { replacements },
   );
 }
