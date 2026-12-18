@@ -1,0 +1,55 @@
+name: Validate JSON
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "**/*.json"
+  pull_request:
+    paths:
+      - "**/*.json"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout JSON files
+        uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            *.json
+
+      - name: Validate JSON files
+        run: |
+          python3 - <<'EOF'
+          import json
+          import subprocess
+          import sys
+
+          def reject_constant(value):
+              raise ValueError(f"Invalid JSON constant: {value}")
+
+          raw = subprocess.check_output(["git", "ls-files", "-z", "*.json"])
+          files = [p.decode("utf-8") for p in raw.split(b"\0") if p]
+
+          failed = 0
+          for path in files:
+              try:
+                  with open(path, "r", encoding="utf-8") as f:
+                      json.load(f, parse_constant=reject_constant)
+              except json.JSONDecodeError as e:
+                  print(f"::error file={path},line={e.lineno},col={e.colno}::Invalid JSON: {e.msg}")
+                  failed += 1
+              except Exception as e:
+                  print(f"::error file={path}::Invalid JSON: {e}")
+                  failed += 1
+
+          print(f"Checked {len(files)} JSON file(s), {failed} invalid.")
+          sys.exit(1 if failed else 0)
+          EOF
