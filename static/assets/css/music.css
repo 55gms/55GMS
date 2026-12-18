@@ -1747,7 +1747,8 @@
   width: min(48vw, 44vh, 400px);
   aspect-ratio: 1;
   border-radius: 50%;
-  background: radial-gradient(
+  background:
+    radial-gradient(
       circle,
       var(--site-accent) 0 22%,
       #101012 22.5% 25%,
@@ -1936,6 +1937,72 @@
 .mu-menu button[disabled] {
   opacity: 0.5;
   cursor: default;
+}
+
+.mu-menu .danger {
+  color: #ff7272;
+}
+
+/* The playlist a menu is about, and a line of text in one. */
+.mu-menu .head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 6px 4px;
+  padding: 8px 6px 12px;
+  border-bottom: 1px solid var(--music-raise-2);
+}
+
+.mu-menu .head > div:last-child {
+  min-width: 0;
+  line-height: 1.4;
+}
+
+.mu-menu .head :is(b, small) {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mu-menu .head b {
+  font-weight: 600;
+}
+
+.mu-menu .head small {
+  color: var(--music-dim);
+  font-size: 12px;
+}
+
+.mu-menu .art {
+  display: grid;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  overflow: hidden;
+  border-radius: 4px;
+  background: var(--music-raise-2);
+  color: var(--music-dim);
+  place-items: center;
+}
+
+.mu-menu .art.mosaic {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+}
+
+.mu-menu .art img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.mu-menu .note {
+  padding: 8px 12px 10px;
+  color: var(--music-dim);
+  font-size: 13px;
+  line-height: 1.45;
 }
 
 .mu-menu hr {
@@ -2974,72 +3041,473 @@
   opacity: 0.45;
   cursor: default;
 }
+/* --- share a playlist (music-share-dialog.js) -------------------------------------- */
+
 #music .mu-share-dialog {
+  --danger: #ff7272;
+  width: min(440px, calc(100vw - 32px));
+  max-width: none;
+  max-height: min(680px, calc(100dvh - 32px));
+  margin: auto;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--music-raise);
+  border-radius: 16px;
   background: var(--music-panel);
   color: var(--site-text);
-  width: min(430px, 92vw);
-  border: 1px solid var(--music-raise-2);
-  padding: 24px;
-  border-radius: 16px;
-  box-shadow: 0 16px 64px #0006;
-  overflow-wrap: anywhere;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.55);
+}
+#music .mu-share-dialog[open] {
+  display: flex;
+  flex-direction: column;
+  animation: mu-share-in 0.28s var(--mu-glide);
 }
 #music .mu-share-dialog::backdrop {
-  background: #0009;
-  backdrop-filter: blur(4px);
+  background: rgba(0, 0, 0, 0.65);
+  animation: mu-share-fade 0.2s ease-out;
 }
-#music .mu-share-dialog .close {
-  float: right;
+@keyframes mu-share-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+}
+@keyframes mu-share-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+/* The playlist, over a blur of its own cover. */
+#music .mu-share-dialog header {
+  position: relative;
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 16px;
+  padding: 24px 56px 20px 24px;
+  overflow: hidden;
+}
+#music .mu-share-dialog header > * {
+  position: relative;
+}
+#music .mu-share-dialog header .glow {
+  position: absolute;
+  inset: -40px;
+  width: calc(100% + 80px);
+  height: calc(100% + 80px);
+  filter: blur(36px) saturate(1.5);
+  opacity: 0.42;
+  -webkit-mask-image: linear-gradient(#000 15%, transparent 74%);
+  mask-image: linear-gradient(#000 15%, transparent 74%);
+}
+#music .mu-share-dialog header .art {
+  flex: none;
+  width: 84px;
+  height: 84px;
+  border-radius: 6px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+#music .mu-share-dialog header > div:not(.art) {
+  min-width: 0;
+}
+#music .mu-share-dialog header small {
+  font-size: 12px;
+  font-weight: 500;
+  opacity: 0.8;
 }
 #music .mu-share-dialog h2 {
-  font-size: 20px;
-  margin-right: 32px;
+  display: -webkit-box;
+  margin: 2px 0 6px;
+  overflow: hidden;
+  font-family: var(--mu-display);
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
 }
-#music .mu-share-dialog p:not(:empty) {
-  margin-top: 12px;
-  line-height: 1.5;
-  color: var(--music-dim);
-}
-#music .mu-share-dialog section {
+#music .mu-share-dialog header p {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 16px;
+  gap: 2px 10px;
+  color: color-mix(in srgb, var(--site-text) 72%, transparent);
+  font-size: 13px;
 }
-#music .mu-share-dialog .mu-btn {
-  justify-content: center;
-  flex: auto;
-  background: var(--music-raise);
+#music .mu-share-dialog .stop {
+  border-radius: 3px;
+  color: var(--site-text);
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
-#music .mu-share-dialog .mu-btn:hover {
-  background: var(--music-raise-2);
+#music .mu-share-dialog .stop:hover {
+  color: var(--danger);
 }
-#music .mu-share-dialog .mu-btn:disabled {
-  opacity: 0.5;
+#music .mu-share-dialog header .close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  color: var(--site-text);
 }
-#music .mu-share-dialog :is(.mu-input, .recipients) {
-  flex: 1 0 100%;
-}
-#music .mu-share-dialog textarea {
-  height: 66px;
-  padding: 10px 12px;
-  resize: vertical;
-}
-#music .mu-share-dialog .recipients {
-  max-height: 35vh;
-  overflow-y: auto;
-}
-#music .mu-share-dialog label {
+
+#music .mu-share-dialog .find {
   display: flex;
+  flex: none;
   align-items: center;
   gap: 10px;
-  padding: 10px;
+  height: 42px;
+  margin: 0 24px 10px;
+  padding: 0 14px;
+  border: 1px solid transparent;
   border-radius: 8px;
+  background: var(--music-raise);
+  color: var(--music-dim);
+  cursor: text;
+}
+#music .mu-share-dialog .find:focus-within {
+  border-color: color-mix(in srgb, var(--site-text) 45%, transparent);
+}
+#music .mu-share-dialog .find svg {
+  width: 16px;
+  height: 16px;
+}
+#music .mu-share-dialog .find input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--site-text);
+  font: inherit;
+  font-size: 14px;
+}
+#music .mu-share-dialog .find input::placeholder {
+  color: var(--music-dim);
+  opacity: 1;
+}
+
+/* A fixed height: searching never makes the dialog jump. */
+#music .mu-share-dialog .people {
+  flex: 0 1 288px;
+  min-height: 96px;
+  padding: 0 12px 8px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--music-raise-2) transparent;
+}
+#music .mu-share-dialog :is(.person, .ghost) {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 56px;
+  padding: 0 12px;
+  border-radius: 8px;
+}
+#music .mu-share-dialog .person {
   cursor: pointer;
 }
-#music .mu-share-dialog label:hover {
+#music .mu-share-dialog .person:hover {
   background: var(--music-raise);
 }
-#music .mu-share-dialog input[type="checkbox"] {
-  accent-color: var(--site-accent);
+#music .mu-share-dialog .person:has(input:focus-visible) {
+  outline: 2px solid var(--site-text);
+  outline-offset: -2px;
+}
+#music .mu-share-dialog .person:has(input:disabled) {
+  opacity: 0.6;
+  cursor: default;
+}
+#music .mu-share-dialog .person input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+#music .mu-share-dialog .face {
+  position: relative;
+  flex: none;
+}
+#music .mu-share-dialog .face i {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  overflow: hidden;
+  border-radius: 50%;
+  background: var(--music-raise-2);
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 600;
+  place-items: center;
+}
+#music .mu-share-dialog .face img {
+  width: 100%;
+  height: 100%;
+}
+#music .mu-share-dialog .face.is-online::after {
+  content: "";
+  position: absolute;
+  right: -1px;
+  bottom: -1px;
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--music-panel);
+  border-radius: 50%;
+  background: #3ecf72;
+}
+#music .mu-share-dialog .who {
+  flex: 1;
+  min-width: 0;
+  line-height: 1.4;
+}
+#music .mu-share-dialog .who :is(b, small) {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#music .mu-share-dialog .who b {
+  font-size: 14px;
+  font-weight: 500;
+}
+#music .mu-share-dialog .who small {
+  color: var(--music-dim);
+  font-size: 12px;
+}
+#music .mu-share-dialog .is-failed .who small {
+  color: var(--danger);
+}
+#music .mu-share-dialog .tick {
+  display: grid;
+  flex: none;
+  width: 22px;
+  height: 22px;
+  border: 1.5px solid color-mix(in srgb, var(--site-text) 35%, transparent);
+  border-radius: 50%;
+  color: transparent;
+  place-items: center;
+  transition:
+    background-color var(--mu-fast) var(--mu-ease),
+    border-color var(--mu-fast) var(--mu-ease);
+}
+#music .mu-share-dialog .tick svg {
+  width: 13px;
+  height: 13px;
+  stroke-width: 3;
+}
+#music .mu-share-dialog input:checked + .tick {
+  border-color: var(--site-text);
+  background: var(--site-text);
+  color: var(--music-panel);
+}
+#music .mu-share-dialog .ghost :is(i, b) {
+  background: var(--music-raise);
+  animation: mu-share-ghost 1.2s ease-in-out infinite alternate;
+}
+#music .mu-share-dialog .ghost i {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+}
+#music .mu-share-dialog .ghost b {
+  width: 38%;
+  height: 12px;
+  border-radius: 4px;
+}
+@keyframes mu-share-ghost {
+  to {
+    opacity: 0.45;
+  }
+}
+#music .mu-share-dialog .none {
+  display: grid;
+  gap: 14px;
+  align-content: center;
+  justify-items: center;
+  height: 100%;
+  padding: 16px;
+  color: var(--music-dim);
+  font-size: 14px;
+  line-height: 1.5;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+#music .mu-share-dialog .none b {
+  display: block;
+  color: var(--site-text);
+  font-size: 15px;
+}
+#music .mu-share-dialog .none a {
+  color: var(--site-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+#music .mu-share-dialog .status {
+  flex: none;
+  padding: 0 24px 10px;
+  color: var(--music-dim);
+  font-size: 13px;
+}
+#music .mu-share-dialog .status:empty {
+  display: none;
+}
+
+/* The link, the message to the people picked, or the question before stopping. */
+#music .mu-share-dialog footer {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+  min-height: 96px;
+  padding: 16px 24px;
+  border-top: 1px solid var(--music-raise);
+  background: var(--music-side);
+}
+#music .mu-share-dialog .about {
+  flex: 1 1 160px;
+  min-width: 0;
+  line-height: 1.45;
+}
+#music .mu-share-dialog .about :is(b, small) {
+  display: block;
+}
+#music .mu-share-dialog .about b {
+  font-size: 14px;
+  font-weight: 600;
+}
+#music .mu-share-dialog .about small {
+  margin-top: 2px;
+  color: var(--music-dim);
+  font-size: 12px;
+}
+#music .mu-share-dialog footer button {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 42px;
+  padding: 0 20px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+#music .mu-share-dialog footer button svg {
+  width: 16px;
+  height: 16px;
+}
+#music .mu-share-dialog footer .solid {
+  min-width: 132px;
+  background: var(--site-text);
+  color: var(--music-panel);
+}
+#music .mu-share-dialog footer .solid:hover {
+  background: color-mix(in srgb, var(--site-text) 86%, transparent);
+}
+#music .mu-share-dialog footer[data-mode="stop"] .about {
+  flex-basis: 100%;
+}
+#music .mu-share-dialog footer[data-mode="stop"] button {
+  flex: 1;
+}
+#music .mu-share-dialog footer .quiet {
+  background: var(--music-raise-2);
+}
+#music .mu-share-dialog footer .quiet:hover {
+  background: color-mix(in srgb, var(--site-text) 18%, transparent);
+}
+#music .mu-share-dialog footer .danger {
+  background: var(--danger);
+  color: #1c0606;
+}
+#music .mu-share-dialog footer .danger:hover {
+  background: #ff8c8c;
+}
+#music .mu-share-dialog.is-busy footer button {
+  pointer-events: none;
+}
+#music .mu-share-dialog footer button[aria-busy] {
+  opacity: 0.55;
+}
+#music .mu-share-dialog footer textarea {
+  flex: 1;
+  width: 0;
+  height: auto;
+  min-height: 42px;
+  max-height: 110px;
+  padding: 11px 14px;
+  resize: none;
+  line-height: 18px;
+  field-sizing: content;
+}
+#music .mu-share-dialog footer[data-mode="send"] {
+  flex-wrap: nowrap;
+}
+#music .mu-share-dialog footer .by-hand {
+  flex: 1 0 100%;
+}
+#music
+  .mu-share-dialog
+  :is(footer button, .stop, .close, .none :is(a, button)):focus-visible {
+  outline: 2px solid var(--site-text);
+  outline-offset: 2px;
+}
+
+/* Phones: a sheet from the bottom edge. */
+@media (max-width: 560px) {
+  #music .mu-share-dialog {
+    width: 100%;
+    max-height: calc(100dvh - 24px);
+    margin: auto 0 0;
+    border-width: 1px 0 0;
+    border-radius: 16px 16px 0 0;
+  }
+  #music .mu-share-dialog[open] {
+    animation-name: mu-share-up;
+  }
+  #music .mu-share-dialog header {
+    padding: 20px 52px 16px 20px;
+  }
+  #music .mu-share-dialog header .art {
+    width: 72px;
+    height: 72px;
+  }
+  #music .mu-share-dialog .find {
+    margin-inline: 20px;
+  }
+  /* 16px keeps iOS from zooming in on the field. */
+  #music .mu-share-dialog :is(.find input, textarea) {
+    font-size: 16px;
+  }
+  #music .mu-share-dialog .people {
+    padding-inline: 8px;
+  }
+  #music .mu-share-dialog .status {
+    padding-inline: 20px;
+  }
+  #music .mu-share-dialog footer {
+    padding: 14px 20px max(18px, env(safe-area-inset-bottom));
+  }
+}
+@keyframes mu-share-up {
+  from {
+    transform: translateY(100%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #music .mu-share-dialog::backdrop {
+    animation: none;
+  }
 }
