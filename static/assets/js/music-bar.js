@@ -10,12 +10,13 @@ import {
 } from "/assets/js/music-api.js?v=1";
 import { icon, time } from "/assets/js/music-icons.js?v=1";
 
-// opts: {onLyrics(), onQueue(), lyricsOpen: () => boolean, showCover}
+// opts: {onLyrics(), onQueue(), onCover(), lyricsOpen: () => boolean, showCover}
+// The cover opens the lyrics view (onCover, else onLyrics), as TIDAL's does.
 export function mountBar(el, music, opts = {}) {
   el.classList.add("gms-bar", "gms-music");
   el.innerHTML = `
     <div class="bar-now">
-      <img alt="" hidden>
+      <button type="button" class="bar-cover" aria-label="Open now playing" hidden><img alt=""><span class="cover-open" aria-hidden="true">${icon("expand")}</span></button>
       <div class="bar-text"><b></b><small></small></div>
       <button type="button" class="like" aria-label="Like" aria-pressed="false">${icon("heart")}</button>
     </div>
@@ -38,8 +39,9 @@ export function mountBar(el, music, opts = {}) {
 
   const $ = (s) => el.querySelector(s);
   const nowEl = $(".bar-now");
-  const img = $(".bar-now img");
-  img.addEventListener("error", () => (img.hidden = true));
+  const cover = $(".bar-cover");
+  const img = $(".bar-cover img");
+  img.addEventListener("error", () => (cover.hidden = true));
   const title = $(".bar-text b");
   const artist = $(".bar-text small");
   const like = $(".like");
@@ -82,8 +84,8 @@ export function mountBar(el, music, opts = {}) {
       artist.textContent = t?.artist ?? "";
       if (opts.showCover !== false && t?.cover) {
         img.src = t.cover;
-        img.hidden = false;
-      } else img.hidden = true;
+        cover.hidden = false;
+      } else cover.hidden = true;
       showLike();
     }
     playBtn.classList.toggle("is-paused", !s.playing);
@@ -139,6 +141,7 @@ export function mountBar(el, music, opts = {}) {
     music.setVolume(v > 0 ? 0 : lastVolume || 1);
   });
   lyricsBtn.addEventListener("click", () => opts.onLyrics?.());
+  cover.addEventListener("click", () => (opts.onCover ?? opts.onLyrics)?.());
   $(".queue").addEventListener("click", () => opts.onQueue?.());
   like.addEventListener("click", () => {
     const t = music.state.track;

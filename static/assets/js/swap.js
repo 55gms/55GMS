@@ -734,7 +734,7 @@
       // The floating player, for signed-in listeners only.
       if (player.signedIn) {
         try {
-          const mini = await import("/assets/js/music-mini.js?v=2");
+          const mini = await import("/assets/js/music-mini.js?v=3");
           mini.mountMini(player);
         } catch (error) {
           console.error("[swap] music player:", error);

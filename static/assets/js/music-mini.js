@@ -32,7 +32,7 @@ export function mountMini(music) {
   el.setAttribute("role", "region");
   el.setAttribute("aria-label", "Music player");
   el.innerHTML = `
-    <button type="button" class="mini-cover" aria-label="Open lyrics"><img alt=""></button>
+    <button type="button" class="mini-cover" aria-label="Open now playing"><img alt=""><span class="cover-open" aria-hidden="true">${icon("expand")}</span></button>
     <button type="button" class="mini-text" aria-label="Open Music"><b></b><small></small></button>
     <div class="mini-ctl">
       <button type="button" class="like" aria-label="Like" aria-pressed="false">${icon("heart")}</button>

@@ -22,6 +22,10 @@ const PATHS = {
   mute: '<path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"/><line x1="22" x2="16" y1="9" y2="15"/><line x1="16" x2="22" y1="9" y2="15"/>',
   clock: '<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
   down: '<path d="m6 9 6 6 6-6"/>',
+  expand:
+    '<path d="M15 3h6v6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/><path d="M9 21H3v-6"/>',
+  shrink:
+    '<path d="m14 10 7-7"/><path d="M20 10h-6V4"/><path d="m3 21 7-7"/><path d="M4 14h6v6"/>',
   left: '<path d="m15 18-6-6 6-6"/>',
   right: '<path d="m9 18 6-6-6-6"/>',
   more: '<circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/>',
@@ -78,7 +82,7 @@ export function ensureStyles() {
   const link = document.createElement("link");
   link.id = "gms-music-css";
   link.rel = "stylesheet";
-  link.href = "/assets/css/music-player.css?v=2";
+  link.href = "/assets/css/music-player.css?v=3";
   link.setAttribute("data-gms-keep", "");
   document.head.appendChild(link);
 }
