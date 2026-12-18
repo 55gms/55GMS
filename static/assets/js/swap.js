@@ -78,9 +78,9 @@
 
   // --- which code belongs to the page ----------------------------------------------
 
-  function urlPath(url) {
+  function urlPath(url, base = location.href) {
     try {
-      return new URL(url, location.href);
+      return new URL(url, base);
     } catch {
       return null;
     }
@@ -317,8 +317,8 @@
     getPage(url)
       .then((page) => {
         const doc = new DOMParser().parseFromString(page.html, "text/html");
-        for (const el of doc.head.querySelectorAll("link[rel~=stylesheet]")) {
-          const href = urlPath(el.getAttribute("href"))?.href;
+        for (const el of doc.querySelectorAll("link[rel~=stylesheet]")) {
+          const href = urlPath(el.getAttribute("href"), page.url)?.href;
           if (!href || warmed.has(href)) continue;
           warmed.add(href);
           const link = document.createElement("link");
@@ -483,6 +483,10 @@
       const shownUrl =
         sharedKey(finalUrl) === sharedKey(target) ? target : finalUrl;
 
+      // Capture the initial document's own styles before appending the next
+      // page's links to <head>, so firstPageStyles() never sweeps them up.
+      pageStyles ??= firstPageStyles();
+
       // The new page's stylesheets load first, switched off, so nothing
       // shows unstyled.
       const newStyles = [];
@@ -491,15 +495,17 @@
         "link[rel~=stylesheet], style",
       )) {
         if (el.tagName === "LINK") {
-          if (isShared(SHARED_STYLES, el.href)) {
+          const href =
+            urlPath(el.getAttribute("href"), finalUrl)?.href || el.href;
+          if (isShared(SHARED_STYLES, href)) {
             if (
               ![...document.querySelectorAll("link[rel~=stylesheet]")].some(
-                (l) => sharedKey(l.href) === sharedKey(el.href),
+                (l) => sharedKey(l.href) === sharedKey(href),
               )
             ) {
               const link = document.createElement("link");
               copyAttributes(el, link);
-              link.href = el.href;
+              link.href = href;
               link.dataset.gmsKeep = "";
               link.fetchPriority = "high";
               document.head.appendChild(link);
@@ -509,7 +515,7 @@
           }
           const link = document.createElement("link");
           copyAttributes(el, link);
-          link.href = urlPath(el.getAttribute("href"))?.href || el.href;
+          link.href = href;
           const media = link.media || "all";
           link.media = "not all";
           // Chrome fetches a stylesheet whose media does not match at its
@@ -543,7 +549,7 @@
       leavePage();
 
       const apply = () => {
-        (pageStyles ?? firstPageStyles()).forEach((el) => el.remove());
+        pageStyles.forEach((el) => el.remove());
         pageStyles = newStyles.map(({ el, media }) => {
           if (el.tagName === "STYLE") document.head.appendChild(el);
           else el.media = media;
