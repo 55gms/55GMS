@@ -86,7 +86,7 @@ Every id is YouTube's: tracks are 11-character video ids, albums `MPREb_…`, ar
 | `GET recommendations/<track id>`                                  | `{tracks}`: YouTube Music's up-next radio for the seed                                  |
 | `GET lyrics/<track id>`                                           | `{synced: [{time, text}] \| null, plain, source: "lrclib"\|"youtube"\|null, lyrics}`    |
 | `GET key`                                                         | `{key, expires}`: the cover art key for this account (1 hour)                           |
-| `GET source/:id[?quality=normal][&fresh=1]`                       | `{protocol: "progressive", url: "/api/music/stream/<ticket>", mime, duration, expires}` |
+| `GET source/:id[?quality=normal][&fresh=1][&ahead=1]`             | `{protocol: "progressive", url: "/api/music/stream/<ticket>", mime, duration, expires}` |
 | `GET alternate/:id[?quality=normal]`                              | `{id, track, source}`: another upload of the same song (duration within 8 s), or 404    |
 | `GET stream/:ticket`                                              | the audio, from disk or relayed, with Range support                                     |
 | `GET artwork/<base64url cover URL>?k=<key>`                       | an image from `googleusercontent.com`, `ytimg.com` or `ggpht.com` only                  |
@@ -217,7 +217,8 @@ The account check keeps direct traffic without credentials off this server; it d
 
 Everything the player plays is kept on the server's disk (`services/music/store.js`), shared by every pm2 worker:
 
-- **Songs**: every `source` call for a song not yet on disk starts a background download of the whole file. From then on its tickets are served from disk without yt-dlp or YouTube. googlevideo refuses some requests at random (403), so a refused download is tried again with the same URL after 2 s, then once with a fresh lookup when one of the worker's yt-dlp slots is free.
+- **Songs**: every `source` call for a song not yet on disk starts a background download of the whole file. From then on its tickets are served from disk without yt-dlp or YouTube. googlevideo refuses some requests at random (403), so a refused download is tried again with the same URL after 2 s, then once with a fresh lookup when one of the worker's yt-dlp slots is free. A ticket made before the download finished is served from disk too once it has, while the file is still byte for byte YouTube's (same size, not remuxed).
+- **The next song** is looked up when the current one has 10 seconds left (`lookAhead` in `music-player.js`, `source/:id?ahead=1`), as a first lookup takes about 3 to 5 s. When the queue is about to run out, the player fetches recommendations then as well. With `ahead=1` the server also checks the URL and does one fresh lookup if googlevideo refuses it, since a refused URL mostly stays refused.
 - **Covers**: every `artwork` image is saved and served from disk after that. Covers are kept by host and path, so a different query string is the same cover.
 - **Data**: tracks, albums, artists and lyrics are written to disk on their first request and read from there first, so they survive restarts and YouTube outages. Kept data older than a week is refreshed in the background.
 

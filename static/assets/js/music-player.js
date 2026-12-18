@@ -286,6 +286,50 @@ async function getSource(id, fresh) {
   return api(`source/${id}${fresh ? "?fresh=1" : ""}`);
 }
 
+// The next song's source, asked for shortly before this one ends, so the wait
+// for the server's lookup (several seconds for a song it has not kept) is over
+// by the time it is needed, after an ad included.
+const AHEAD_SECONDS = 10;
+let ahead = null; // {id, promise}
+let aheadFillSeq = 0;
+
+function lookAhead() {
+  if (!loaded || audio.paused || repeat === "one" || !isSignedIn()) return;
+  const duration = effectiveDuration();
+  if (!duration || duration - audio.currentTime > AHEAD_SECONDS) return;
+  const track = upcomingTrack();
+  if (!track) {
+    // The queue is about to run out: next() would fetch more songs, so do it
+    // now, once. The next timeupdate finds the new song.
+    if (repeat === "off" && !["shared", "revoked"].includes(context?.type)) {
+      if (aheadFillSeq === loadSeq) return;
+      aheadFillSeq = loadSeq;
+      fillFromRecommendations();
+    }
+    return;
+  }
+  if (ahead?.id === track.id) return;
+  const promise = api(`source/${track.id}?ahead=1`);
+  promise.catch(() => {}); // load() deals with it
+  ahead = { id: track.id, promise };
+}
+
+// The source looked up ahead when it is for this song and still good, else a
+// new one.
+async function sourceFor(id, fresh) {
+  const early = ahead;
+  ahead = null;
+  if (!fresh && early?.id === id) {
+    try {
+      const src = await early.promise;
+      if (src?.url && src.expires > Date.now() + 60_000) return src;
+    } catch (e) {
+      if (e?.status === 403) throw e; // unplayable: asking again won't help
+    }
+  }
+  return getSource(id, fresh);
+}
+
 function setSrc(url, at, autoplay) {
   loaded = true;
   audio.src = url;
@@ -334,7 +378,7 @@ async function load(at = 0, autoplay = true, { fresh = false } = {}) {
   scheduleLyricsPrefetch(track, 200);
   let src;
   try {
-    src = await getSource(track.id, fresh);
+    src = await sourceFor(track.id, fresh);
   } catch (e) {
     if (seq !== loadSeq) return;
     if (e?.status === 403) {
@@ -633,6 +677,7 @@ audio.addEventListener("timeupdate", () => {
   }
   if (checkDurationCap()) return;
   renewSoon();
+  lookAhead();
 });
 
 // Smooth time for the lyrics view and progress lines (timeupdate is ~4 Hz).

@@ -965,8 +965,8 @@ function createApp(main) {
     try {
       music = await (window.GMSSwap?.music?.() ??
         import(
-          window.GMSSwap?.assetUrl?.("/assets/js/music-player.js?v=3") ||
-            "/assets/js/music-player.js?v=3"
+          window.GMSSwap?.assetUrl?.("/assets/js/music-player.js?v=4") ||
+            "/assets/js/music-player.js?v=4"
         ).then((m) => m.default));
     } catch (e) {
       console.error("[music] player:", e);

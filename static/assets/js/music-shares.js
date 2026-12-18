@@ -108,8 +108,8 @@ export async function shareAction(
     }
     const music = await (window.GMSSwap?.music() ??
       import(
-        window.GMSSwap?.assetUrl?.("/assets/js/music-player.js?v=3") ||
-          "/assets/js/music-player.js?v=3"
+        window.GMSSwap?.assetUrl?.("/assets/js/music-player.js?v=4") ||
+          "/assets/js/music-player.js?v=4"
       ).then((m) => m.default));
     const isCurrent = () =>
       music.state.context?.type === "shared" &&
