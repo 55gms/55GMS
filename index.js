@@ -26,6 +26,7 @@ import { mountAds } from "./utils/ads.js";
 import { createGameAssetFallback } from "./utils/gameAssets.js";
 import { mountLegacyPlayRedirects } from "./utils/legacyPlayPages.js";
 import {
+  CHAT_SOCKET_SCOPE,
   renewSessionCookie,
   SESSION_HEADER,
   verifyScopedToken,
@@ -228,7 +229,7 @@ try {
       { where: { userUuid } },
     );
 
-    io.emit("user_status_change", {
+    io.to("presence").emit("user_status_change", {
       userUuid,
       isOnline: false,
       lastSeen,
@@ -392,8 +393,10 @@ try {
         );
     }
   }
+  let getUnreadCounts;
   if (features.chat) {
     const messaging = await import("./routes/messaging.js");
+    getUnreadCounts = messaging.getUnreadCounts;
     await features.models.sequelize.query(
       'ALTER TABLE messages ADD COLUMN IF NOT EXISTS "playlistToken" VARCHAR(32)',
     );
@@ -453,9 +456,10 @@ try {
   async function deliverMessage(source, chatMembers, message) {
     const { chatId, senderUuid } = message;
     source.to(`chat_${chatId}`).emit("new_message", message);
-    const recipientRooms = chatMembers
-      .filter((member) => member.userUuid !== senderUuid)
-      .map((member) => `user_${member.userUuid}`);
+    const recipients = chatMembers
+      .map((member) => member.userUuid)
+      .filter((uuid) => uuid !== senderUuid);
+    const recipientRooms = recipients.map((uuid) => `user_${uuid}`);
     if (!recipientRooms.length) return;
 
     // A user viewing this chat in any tab suppresses notifications in
@@ -482,6 +486,46 @@ try {
         isSystem: false,
       });
     }
+
+    // Pop-ups on the other pages (assets/js/chat-notify.js). They can cover
+    // a game, so nobody gets one from an account they blocked.
+    const alerted = recipients.filter(
+      (uuid) => !viewingRooms.has(`user_${uuid}`),
+    );
+    if (!alerted.length) return;
+    const blocks = await features.models.Friend.findAll({
+      where: {
+        requesterUuid: alerted,
+        addresseeUuid: senderUuid,
+        status: "blocked",
+      },
+      attributes: ["requesterUuid"],
+      raw: true,
+    }).catch((error) => {
+      console.error("Error checking blocks for a chat alert:", error);
+      return [];
+    });
+    const blockedBy = new Set(blocks.map((block) => block.requesterUuid));
+    const alertRooms = alerted
+      .filter((uuid) => !blockedBy.has(uuid))
+      .map((uuid) => `notify_${uuid}`);
+    if (alertRooms.length) {
+      io.to(alertRooms).emit("chat_alert", {
+        chatId,
+        content: String(message.content || "Shared a playlist").slice(0, 200),
+        senderUsername: message.senderUsername,
+      });
+    }
+  }
+
+  // The account a chat socket speaks for: the one its token names
+  // (/api/chat-socket-token). Chat payloads carry uuids, so a uuid alone
+  // proves nothing; it is taken only where the server has no sessions.
+  function chatSocketAccount(data) {
+    if (!process.env.ADMIN_TOKEN_SECRET) {
+      return typeof data?.uuid === "string" ? data.uuid : null;
+    }
+    return verifyScopedToken(data?.token, CHAT_SOCKET_SCOPE);
   }
 
   io.on("connection", (socket) => {
@@ -526,7 +570,8 @@ try {
     socket.on("authenticate", async (data, ack) => {
       const reply = typeof ack === "function" ? ack : () => {};
       try {
-        const { uuid, joinChatRooms = false } = data ?? {};
+        const uuid = chatSocketAccount(data);
+        const { joinChatRooms = false } = data ?? {};
         if (!uuid) return reply({ ok: false });
 
         const authGen = roomAdmission.invalidateAll();
@@ -557,7 +602,7 @@ try {
 
         socket.data.userUuid = uuid;
         socket.data.activeChat = null;
-        await socket.join(`user_${uuid}`);
+        await socket.join([`user_${uuid}`, "presence"]);
         if (
           !socket.connected ||
           roomAdmission.getSessionGeneration() !== authGen
@@ -578,13 +623,31 @@ try {
           if (!joinedAll) return reply({ ok: false });
         }
 
-        socket.broadcast.emit("user_status_change", {
+        socket.to("presence").emit("user_status_change", {
           userUuid: uuid,
           isOnline: true,
         });
         reply({ ok: true });
       } catch (error) {
         console.error("Error during authentication:", error);
+        reply({ ok: false });
+      }
+    });
+
+    // Pages other than chat hear of new messages here. Their sockets stay out
+    // of the user_ room, so they never show the account as online.
+    socket.on("chat_alerts_subscribe", async (data, ack) => {
+      const reply = typeof ack === "function" ? ack : () => {};
+      try {
+        const uuid = chatSocketAccount(data);
+        if (!uuid) return reply({ ok: false });
+        for (const room of socket.rooms) {
+          if (room.startsWith("notify_")) socket.leave(room);
+        }
+        await socket.join(`notify_${uuid}`);
+        reply({ ok: true, unread: await getUnreadCounts(uuid) });
+      } catch (error) {
+        console.error("Error subscribing to chat alerts:", error);
         reply({ ok: false });
       }
     });
@@ -701,10 +764,12 @@ try {
 
         if (!userUuid) return;
 
-        await ChatMember.update(
+        const [updated] = await ChatMember.update(
           { lastReadAt: new Date() },
           { where: { chatId, userUuid } },
         );
+        if (!updated) return;
+        io.to(`notify_${userUuid}`).emit("chat_read", { chatId });
 
         socket.to(`chat_${chatId}`).emit("messages_read", {
           chatId,
@@ -769,7 +834,7 @@ try {
       );
 
       for (const user of staleUsers) {
-        io.emit("user_status_change", {
+        io.to("presence").emit("user_status_change", {
           userUuid: user.userUuid,
           isOnline: false,
           lastSeen: user.lastSeen,

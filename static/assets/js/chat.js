@@ -14,6 +14,8 @@
   let socketAuthPromise = null;
   let socketAuthenticated = false;
   let chatSelectionSeq = 0;
+  let readTimer = null;
+  let signInPrompted = false;
 
   // Matches the limit enforced by POST /api/chats/:chatId/messages
   const MESSAGE_MAX_LENGTH = 2000;
@@ -88,7 +90,21 @@
     // Handle page unload to stop viewing chat
     window.addEventListener("beforeunload", () => {
       if (currentChatId && socket) {
+        flushRead();
         socket.emit("stop_viewing_chat");
+      }
+    });
+
+    // A chat open in a background tab is not being read: its messages should
+    // raise notifications in the tab that is.
+    document.addEventListener("visibilitychange", () => {
+      if (!currentChatId || !socket?.connected || !socketAuthenticated) return;
+      if (document.hidden) {
+        flushRead();
+        socket.emit("stop_viewing_chat");
+      } else {
+        viewChat(currentChatId);
+        socket.emit("mark_read", { chatId: currentChatId });
       }
     });
 
@@ -126,6 +142,57 @@
     });
   }
 
+  function viewChat(chatId) {
+    if (!document.hidden) socket.emit("viewing_chat", chatId);
+  }
+
+  // Marks the open chat read as its messages arrive, at most once a second.
+  function markReadSoon() {
+    if (readTimer || document.hidden) return;
+    readTimer = setTimeout(flushRead, 1000);
+  }
+
+  function flushRead() {
+    if (!readTimer) return;
+    clearTimeout(readTimer);
+    readTimer = null;
+    if (currentChatId) socket.emit("mark_read", { chatId: currentChatId });
+  }
+
+  // The token that proves to the socket which account this is. Null when it
+  // cannot be had; undefined on a server without sessions, which takes the
+  // uuid alone.
+  async function getSocketToken() {
+    try {
+      const response = await fetch("/api/chat-socket-token", {
+        method: "POST",
+        headers: { "X-User-UUID": currentUser.uuid },
+      });
+      if (response.status === 401) {
+        promptSignIn();
+        return null;
+      }
+      if (!response.ok) return null;
+      return (await response.json()).token ?? undefined;
+    } catch (error) {
+      console.error("Couldn't get a chat token:", error);
+      return null;
+    }
+  }
+
+  function promptSignIn() {
+    if (signInPrompted) return;
+    signInPrompted = true;
+    ChatSwal.fire({
+      icon: "info",
+      title: "Sign in again",
+      text: "Your session ended. Sign in again to use chat.",
+      confirmButtonText: "Sign in",
+    }).then((result) => {
+      if (result.isConfirmed) window.location.href = "/login";
+    });
+  }
+
   function authenticateSocket() {
     if (!socket || !socket.connected) {
       socketAuthenticated = false;
@@ -135,17 +202,24 @@
     if (socketAuthenticated) return Promise.resolve(true);
     if (socketAuthPromise) return socketAuthPromise;
 
-    const attempt = emitWithAck("authenticate", {
-      uuid: currentUser.uuid,
-      joinChatRooms: true,
-    }).then((ok) => {
-      const authenticated = ok && Boolean(socket?.connected);
-      if (socketAuthPromise === attempt) {
-        socketAuthenticated = authenticated;
-        socketAuthPromise = null;
-      }
-      return authenticated;
-    });
+    const attempt = getSocketToken()
+      .then((token) =>
+        token === null
+          ? false
+          : emitWithAck("authenticate", {
+              uuid: currentUser.uuid,
+              token,
+              joinChatRooms: true,
+            }),
+      )
+      .then((ok) => {
+        const authenticated = ok && Boolean(socket?.connected);
+        if (socketAuthPromise === attempt) {
+          socketAuthenticated = authenticated;
+          socketAuthPromise = null;
+        }
+        return authenticated;
+      });
 
     socketAuthPromise = attempt;
     return attempt;
@@ -212,7 +286,7 @@
             return;
           }
           if (joined) {
-            socket.emit("viewing_chat", chatIdToRestore);
+            viewChat(chatIdToRestore);
           }
         });
       }
@@ -232,6 +306,7 @@
         showTypingIndicator(data.senderUuid, false);
         appendMessage(data, { forceScroll: false });
         updateChatInList(data.chatId, data);
+        markReadSoon();
         return;
       }
 
@@ -709,6 +784,7 @@
     stopTyping();
 
     if (currentChatId && socket) {
+      flushRead();
       socket.emit("leave_chat", currentChatId);
       socket.emit("stop_viewing_chat");
     }
@@ -1028,6 +1104,7 @@
 
     // Stop viewing previous chat
     if (currentChatId) {
+      flushRead();
       socket.emit("leave_chat", currentChatId);
       socket.emit("stop_viewing_chat");
     }
@@ -1088,7 +1165,7 @@
     }
 
     if (joined) {
-      socket.emit("viewing_chat", chatId);
+      viewChat(chatId);
     }
 
     // Load chat messages
@@ -3251,7 +3328,10 @@
   // Leaving the page through swap.js: close the socket, so a later visit
   // never holds two.
   window.GMSPage?.onLeave(() => {
-    if (socket) socket.disconnect();
+    if (socket) {
+      flushRead();
+      socket.disconnect();
+    }
   });
   window.initializeChat = initializeChat;
 })();

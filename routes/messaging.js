@@ -10,7 +10,11 @@ import {
 } from "../services/friendships.js";
 import { trimChatMessages } from "../services/messageRetention.js";
 import accounts from "../services/accounts.js";
-import { readSession } from "../utils/sessionToken.js";
+import {
+  CHAT_SOCKET_SCOPE,
+  createScopedToken,
+  readSession,
+} from "../utils/sessionToken.js";
 import { noteSeen } from "../utils/lastSeen.js";
 import {
   Chat,
@@ -22,6 +26,7 @@ import {
 } from "../models/index.js";
 const UNKNOWN_USER = { username: "Unknown User", avatar: null };
 const MAX_MESSAGES_PAGE = 200;
+const SOCKET_TOKEN_TTL_MS = 10 * 60 * 1000;
 
 // Middleware to authenticate user via UUID
 const authenticateUser = (req, res, done) => {
@@ -57,6 +62,24 @@ export default async function messagingRoutes(
   { deliverPlaylist } = {},
 ) {
   router.addHook("preHandler", authenticateUser);
+  // What a chat socket signs in with, as the Socket.IO handshake carries no
+  // session. Null where there are no sessions (no ADMIN_TOKEN_SECRET): the
+  // socket then takes the uuid, as these routes do.
+  router.post("/chat-socket-token", (req, res) => {
+    if (!process.env.ADMIN_TOKEN_SECRET) return res.send({ token: null });
+    const uuid = readSession(req)?.uuid;
+    if (!uuid || String(uuid) !== String(req.userUuid)) {
+      return res.status(401).send({ error: "sign_in_again" });
+    }
+    return res.send({
+      token: createScopedToken(
+        String(uuid),
+        CHAT_SOCKET_SCOPE,
+        SOCKET_TOKEN_TTL_MS,
+      ),
+    });
+  });
+
   // GET /chats/:chatId/members
   router.get("/chats/:chatId/members", async (req, res) => {
     try {
@@ -1072,6 +1095,22 @@ export async function getChatMessageMap(userChats, userUuid) {
       },
     ]),
   );
+}
+
+// Unread messages in each of an account's chats that has any, by chat id.
+export async function getUnreadCounts(userUuid) {
+  const rows = await sequelize.query(
+    `SELECT cm."chatId", count(*)::int AS count
+       FROM chat_members cm
+       JOIN messages m
+         ON m."chatId" = cm."chatId"
+        AND m."createdAt" > COALESCE(cm."lastReadAt", 'epoch')
+        AND m."senderUuid" <> cm."userUuid"
+      WHERE cm."userUuid" = $userUuid
+      GROUP BY cm."chatId"`,
+    { bind: { userUuid }, type: QueryTypes.SELECT },
+  );
+  return Object.fromEntries(rows.map(({ chatId, count }) => [chatId, count]));
 }
 
 export function formatUserChats(
