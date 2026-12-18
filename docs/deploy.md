@@ -151,7 +151,7 @@ files of one build.
 The key is inside each file, so this hides the titles from a text search or a
 content filter, not from someone who reads the decoder. There is no separate
 boot script carrying the key, although the design spec describes one. The
-browser decodes it in `readCatalogue`, which `games.js`, `apps.js`, `packs.js`
+browser decodes it in `readCatalogue`, which `games-list.js`, `apps.js`, `packs.js`
 and `loader-ui.js` each carry; it reads plain JSON as it is, so the same
 scripts work on the unbuilt sources. Anything new that fetches a catalogue
 needs the same decoder.

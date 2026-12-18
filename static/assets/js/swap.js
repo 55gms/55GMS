@@ -335,23 +335,35 @@
     return page;
   }
 
-  // Hovering a link also warms its page's stylesheets, so the swap seldom
-  // waits for them.
+  // Hovering a link also warms its page's stylesheets and own scripts, so the
+  // swap seldom waits for them.
   const warmed = new Set();
   function prefetch(url) {
     getPage(url)
       .then((page) => {
         const doc = new DOMParser().parseFromString(page.html, "text/html");
-        for (const el of doc.querySelectorAll("link[rel~=stylesheet]")) {
-          const href = urlPath(el.getAttribute("href"), page.url)?.href;
-          if (!href || warmed.has(href)) continue;
+        const warm = (address, as) => {
+          const href = urlPath(address, page.url)?.href;
+          if (!href || warmed.has(href)) return;
           warmed.add(href);
           const link = document.createElement("link");
           link.rel = "preload";
-          link.as = "style";
+          link.as = as;
           link.href = href;
           link.dataset.gmsKeep = "";
           document.head.appendChild(link);
+        };
+        for (const el of doc.querySelectorAll("link[rel~=stylesheet]")) {
+          warm(el.getAttribute("href"), "style");
+        }
+        for (const el of doc.querySelectorAll("script[src]:not([type])")) {
+          const u = urlPath(el.getAttribute("src"), page.url);
+          if (
+            u?.origin === location.origin &&
+            !isShared(SHARED_SCRIPTS, u.href)
+          ) {
+            warm(u.href, "script");
+          }
         }
       })
       .catch(() => {});
@@ -789,7 +801,15 @@
     return musicModule;
   }
 
-  window.GMSSwap = { go, native, music, isSwapPage, pageKey, assetUrl };
+  window.GMSSwap = {
+    go,
+    prefetch,
+    native,
+    music,
+    isSwapPage,
+    pageKey,
+    assetUrl,
+  };
 
   try {
     if (sessionStorage.getItem("gms-music-session")) music().catch(() => {});
