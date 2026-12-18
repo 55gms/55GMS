@@ -14,7 +14,7 @@ playing a game or listening to music should see them too.
 - Settings to turn it off, or to hide the message text.
 - Nobody can listen to, or speak as, another account over the socket.
 
-Not goals: notifications while 55GMS is closed, browser permission prompts, sounds. Having the site open must not show someone as online in chat.
+Not goals: notifications while 55GMS is closed, browser permission prompts, sounds.
 
 ## Approaches
 
@@ -25,10 +25,10 @@ Not goals: notifications while 55GMS is closed, browser permission prompts, soun
 ## Design
 
 - `POST /api/chat-socket-token` gives the session's account a short-lived token (scope `chat`). `authenticate` and `chat_alerts_subscribe` need it. Where `ADMIN_TOKEN_SECRET` is unset there are no sessions, so the uuid is taken as before.
-- `chat_alerts_subscribe` joins `notify_<uuid>`, not `user_<uuid>`, so presence is untouched, and answers with the unread count of each chat.
+- `chat_alerts_subscribe` joins `notify_<uuid>` and answers with the unread count of each chat.
 - `deliverMessage()` sends `chat_alert` (text cut to 200 characters) to that room, except for people viewing the chat and people who blocked the sender. `mark_read` sends it `chat_read`.
-- Presence changes go to a `presence` room of chat sockets instead of every connection.
-- `assets/js/chat-notify.js` is loaded by `script.js`, lives across page swaps, and is off on `/chat`, which has its own socket. Only a visible tab shows pop-ups; every tab keeps its badge.
+- Added the same day: an open page counts as online, and friends see what the person is doing (game, song, film, or "Browsing the proxy" without the site). On by default, with a switch in Settings. Changes go only to people who share a chat with them, the activity only to accepted friends.
+- `assets/js/chat-notify.js` is loaded by `script.js`, lives across page swaps, and shows no pop-ups on `/chat`, which has its own. Only a visible tab shows pop-ups; every tab keeps its badge.
 - A chat tab in the background stops counting as viewing. An open, visible chat marks messages read as they arrive, so they are not counted as unread later.
 
 ## Left out
