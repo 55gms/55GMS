@@ -2,7 +2,7 @@
 // recommendations, charts and lyrics, normalised into the flat shapes the
 // client reads. Audio is resolved separately (services/music/streams.js).
 import { Innertube, Log } from "youtubei.js";
-import { TtlCache } from "./cache.js";
+import { SEARCH_CACHE, TtlCache, cachedOnDisk } from "./cache.js";
 import * as store from "./store.js";
 import { matchTrack } from "./catalog.js";
 import { coverPaths, rememberSource, validCover } from "./covers.js";
@@ -330,9 +330,10 @@ const DAY = 24 * HOUR;
 export function search(query, type = "songs") {
   const kind = { songs: "song", albums: "album", artists: "artist" }[type];
   if (!kind) throw Object.assign(new Error("unknown type"), { status: 400 });
-  return cached(
+  return cachedOnDisk(
+    cache,
     `search:${type}:${query.toLowerCase()}`,
-    30 * MINUTE,
+    SEARCH_CACHE,
     async () => {
       const client = await yt();
       const result = await client.music.search(query, { type: kind });

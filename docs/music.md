@@ -59,7 +59,7 @@ The old player (`misc/musicplayer`, files in the `55gms/assets` repo) is retired
 | `services/music/covers.js`  | Covers by album, track or artist id: found once, saved in three sizes, served publicly         |
 | `services/music/search.js`  | The Music page's search: YouTube Music and Deezer merged and ranked, with a top result         |
 | `services/music/lyrics.js`  | Synced lyrics from LRCLIB, plain text from LRCLIB or YouTube Music as the fallback             |
-| `services/music/cache.js`   | The per-worker TTL cache both use                                                              |
+| `services/music/cache.js`   | The per-worker TTL cache both use, and `cachedOnDisk` for searches kept across restarts        |
 | `services/music/store.js`   | The disk cache: played songs, covers and data kept on this server (see "Keeping played music") |
 | `scripts/setup-yt-dlp.js`   | Installs (or updates) the standalone yt-dlp build at `bin/yt-dlp`                              |
 
@@ -107,6 +107,8 @@ Requests to Deezer (at most 40 per 5 s per worker), MusicBrainz and the Cover Ar
 ## Search
 
 `GET search/<q>` is the Music page's search. `<q>` is the base64url of the normalised query: accents dropped, lowercased, spaces collapsed, at most 200 characters (`normaliseQuery`), so "São Paulo" and "SAO PAULO" share one cached copy; a query that is not normalised answers 301 to the one that is. The old `search/<type>/<q>` and `search?q=&type=` forms stay for the old player.
+
+Search answers, the Music page's and the old player's typed searches alike, are kept in memory and on this server's disk (`cachedOnDisk` in `services/music/cache.js`), so a restart or deploy does not send them all back upstream and every pm2 worker shares them. A copy under 30 minutes old is used as it is; one under a day old is used while a new answer loads in the background; an older one is used only when the search fails upstream. They are saved as played data, so a search nobody repeats for two weeks is deleted, and they count towards the disk cache's size cap like the rest.
 
 It runs three searches together: YouTube Music unfiltered (its top result card and every song, video, album and artist), YouTube Music songs only, and Deezer. Videos become their song upload (see "Catalogue"). Deezer's best hits that YouTube did not return are looked up as songs (by title and artist, then title and album), else as an upload titled "<artist> - <title>"; one found that way shows the song's real title and artists. Other people's remixes, slowed, sped-up, live, karaoke, cover, reprise and "type beat" uploads are dropped unless the query names them, and so is an upload of a title Deezer knows only by other artists. One of each song is kept (the song upload over its video).
 
