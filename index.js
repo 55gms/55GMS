@@ -47,6 +47,7 @@ if (!wispExternal) {
 
 import searchRoutes from "./routes/search.js";
 import proxyRoutes from "./routes/music.js";
+import videoRoutes from "./routes/video.js";
 import krillionRoutes, { enableKrillionParty } from "./routes/krillion.js";
 import { warmKrillion } from "./services/krillion.js";
 import { warmKrillionPool } from "./services/krillionPool.js";
@@ -404,6 +405,7 @@ try {
     );
   }
   app.register(proxyRoutes, { prefix: "/api/music" });
+  app.register(videoRoutes, { prefix: "/api/video" });
 
   // Calls to a feature that is off are answered in JSON, which is what its
   // callers parse, instead of the 404 page.
