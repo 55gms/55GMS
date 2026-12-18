@@ -572,6 +572,15 @@ function legacyArtist(t) {
   );
 }
 
+// The old player kept each playlist song as { id, addedAt, track }, with the
+// song itself under track. Older entries may be the bare song.
+function legacyEntry(t) {
+  if (t && typeof t === "object" && t.track && typeof t.track === "object") {
+    return { ...t.track, id: t.track.id ?? t.id };
+  }
+  return t;
+}
+
 function legacyAlbum(t) {
   return typeof t?.album === "string" ? t.album : (t?.album?.title ?? "");
 }
@@ -638,16 +647,26 @@ export async function importPlaylist(
   const source = String(sourceId ?? "").slice(0, 255);
   if (!source) throw fail(400, "bad_source");
   const list = Array.isArray(tracks)
-    ? tracks.slice(0, LIMITS.tracksPerPlaylist)
+    ? tracks.slice(0, LIMITS.tracksPerPlaylist).map(legacyEntry)
     : [];
   const [existing] = await select(
     `SELECT p.id,
        (SELECT count(*) FROM music_playlist_tracks t WHERE t.playlist_id = p.id AND NOT t.missing) AS matched,
-       (SELECT count(*) FROM music_playlist_tracks t WHERE t.playlist_id = p.id AND t.missing) AS missing
+       (SELECT count(*) FROM music_playlist_tracks t WHERE t.playlist_id = p.id AND t.missing) AS missing,
+       (SELECT count(*) FROM music_playlist_tracks t WHERE t.playlist_id = p.id
+          AND COALESCE(t.snapshot->>'title', '') <> '') AS titled
      FROM music_playlists p WHERE p.user_uuid = :uuid AND p.source_id = :source`,
     { uuid, source },
   );
-  if (existing) {
+  // An earlier import that read the old player's entries wrongly saved every
+  // song without a title. Such a playlist is filled again from this import;
+  // any other imported playlist is left as the account has it now.
+  const broken =
+    existing &&
+    Number(existing.titled) === 0 &&
+    Number(existing.matched) + Number(existing.missing) > 0 &&
+    list.some((t) => str(t?.title));
+  if (existing && !broken) {
     return {
       id: existing.id,
       matched: Number(existing.matched),
@@ -680,6 +699,26 @@ export async function importPlaylist(
       ),
     };
   });
+  if (broken) {
+    await sequelize.transaction(async (transaction) => {
+      await run(
+        `DELETE FROM music_playlist_tracks WHERE playlist_id = :id`,
+        { id: existing.id },
+        transaction,
+      );
+      for (let i = 0; i < rows.length; i += 500) {
+        await append(existing.id, rows.slice(i, i + 500), transaction);
+      }
+      await touchPlaylist(existing.id, transaction);
+    });
+    const matched = rows.filter((r) => !r.missing).length;
+    return {
+      id: existing.id,
+      matched,
+      missing: rows.length - matched,
+      repaired: true,
+    };
+  }
   let name_ = String(name ?? "").trim() || "Imported playlist";
   if (name_.length > 100) name_ = name_.slice(0, 100);
   try {
