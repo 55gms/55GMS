@@ -238,8 +238,11 @@ by it.
 
 Every sync goes through `POST /api/saves-sync`, which settles any number of
 games in one request: the queue, Sync now, a launch and a background upload
-each make one call whatever the number of games (split only past 200 games or
-8 MB of uploads). The server runs uploads one at a time, as each takes its
+each make one call whatever the number of games. A call is split past 200
+games, 8 MB of uploads or 2 MB of expected downloads (from the sizes in the
+manifest), so a new browser taking an account's whole library gets it in
+pieces; a piece that fails leaves the other games alone. A download has no
+overall time limit, and fails only after 20 s without receiving anything. The server runs uploads one at a time, as each takes its
 save's row lock and checks the quota, and reads everything else in one query.
 A second call is made only to offer data a browser had for a game before
 `save-agent.js` saw it, once the cloud's save shows what it covers, and Load

@@ -446,8 +446,8 @@ whenDomReady(gmsPageReady);
       if (window.GMSSaves) return window.GMSSaves.background();
       const script = document.createElement("script");
       script.src =
-        window.GMSSwap?.assetUrl?.("/assets/js/cloud-saves.js?v=12") ||
-        "/assets/js/cloud-saves.js?v=12";
+        window.GMSSwap?.assetUrl?.("/assets/js/cloud-saves.js?v=13") ||
+        "/assets/js/cloud-saves.js?v=13";
       script.async = true;
       script.onload = () => window.GMSSaves?.background();
       document.head.appendChild(script);
