@@ -688,14 +688,11 @@ function createApp(main) {
 
   // --- start and stop --------------------------------------------------------------
 
+  // The page fills the window exactly: its height is the window's less the
+  // space above it (the navbar and its margins), so nothing scrolls.
   function measureNav() {
-    const nav = document.querySelector("body > nav");
-    if (!nav) return;
-    const r = nav.getBoundingClientRect();
-    main.style.setProperty(
-      "--mu-nav",
-      `${Math.ceil(r.bottom + window.scrollY + 4)}px`,
-    );
+    const top = main.getBoundingClientRect().top + window.scrollY;
+    main.style.setProperty("--mu-nav", `${Math.ceil(top)}px`);
   }
 
   async function run() {
