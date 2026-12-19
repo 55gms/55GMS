@@ -97,8 +97,8 @@ export function ensureStyles() {
   link.id = "gms-music-css";
   link.rel = "stylesheet";
   link.href =
-    window.GMSSwap?.assetUrl?.("/assets/css/music-player.css?v=3") ||
-    "/assets/css/music-player.css?v=3";
+    window.GMSSwap?.assetUrl?.("/assets/css/music-player.css?v=4") ||
+    "/assets/css/music-player.css?v=4";
   link.setAttribute("data-gms-keep", "");
   document.head.appendChild(link);
 }

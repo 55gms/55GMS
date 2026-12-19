@@ -12,14 +12,14 @@ import {
 } from "/assets/js/music-api.js?v=1";
 import { icon, time } from "/assets/js/music-icons.js?v=1";
 
-// opts: {onLyrics(), onQueue(), onCover(), lyricsOpen: () => boolean, showCover, linkMetadata, seekPreview}
+// opts: {onLyrics(), onQueue(), onCover(), lyricsOpen: () => boolean, showCover, showAlbum, linkMetadata, seekPreview}
 // The cover opens the lyrics view (onCover, else onLyrics), as TIDAL's does.
 export function mountBar(el, music, opts = {}) {
   el.classList.add("gms-bar", "gms-music");
   el.innerHTML = `
     <div class="bar-now">
       <button type="button" class="bar-cover" aria-label="Open now playing" hidden><img alt=""><span class="cover-open" aria-hidden="true">${icon("expand")}</span></button>
-      <div class="bar-text"><b></b><small></small></div>
+      <div class="bar-text"><b></b><small></small>${opts.showAlbum ? `<div class="bar-album" hidden>${icon("album")}<span></span></div>` : ""}</div>
       <button type="button" class="like" aria-label="Like" aria-pressed="false">${icon("heart")}</button>
     </div>
     <div class="bar-ctl">
@@ -50,6 +50,7 @@ export function mountBar(el, music, opts = {}) {
   });
   const title = $(".bar-text b");
   const artist = $(".bar-text small");
+  const album = $(".bar-album");
   const like = $(".like");
   const playBtn = $(".play");
   const shuffleBtn = $(".shuffle");
@@ -86,6 +87,12 @@ export function mountBar(el, music, opts = {}) {
     return link;
   }
 
+  function showAlbum(name) {
+    if (!album) return;
+    album.hidden = !name;
+    album.lastElementChild.textContent = name || "";
+  }
+
   function render(s) {
     updateControls(s.ad);
     if (opts.showCover !== false) updateCover(s.ad);
@@ -94,6 +101,7 @@ export function mountBar(el, music, opts = {}) {
       trackId = null;
       title.textContent = "Advertisement";
       title.title = "Advertisement";
+      showAlbum("");
       artist.title = "";
       seeking = false;
       artist.textContent = countdown(s.ad);
@@ -107,6 +115,7 @@ export function mountBar(el, music, opts = {}) {
       trackId = t?.id ?? null;
       title.replaceChildren(metadata(t?.title, "album", t?.albumId));
       title.title = t?.title || "";
+      showAlbum(t?.album);
       artist.title = t?.artist || "";
       if (opts.linkMetadata && Array.isArray(t?.artists) && t.artists.length) {
         artist.replaceChildren();
