@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <script src="/assets/js/swap.js?v=2"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Browse sports by team and league on 55GMS."
+    />
+    <link rel="icon" href="/img/favicon.ico" />
+    <title>Sports - 55GMS</title>
+    <script src="/assets/js/font.js" defer></script>
+    <link rel="stylesheet" href="/assets/css/style.css?v=7" />
+    <link rel="stylesheet" href="/assets/css/nav.css?v=8" />
+    <link rel="stylesheet" href="/assets/sports/css/sports.css?v=6" />
+    <link rel="stylesheet" href="/assets/sports/css/sports-tv.css?v=1" />
+    <script src="/assets/js/script.js?v=29"></script>
+  </head>
+  <body>
+    <nav>
+      <div class="navbar">
+        <a id="nav-title" href="/">Reds Exploit Corner</a>
+        <a href="/g"><i class="fa-solid fa-gamepad">&nbsp;</i>Games</a>
+        <a href="/a"><i class="fa-solid fa-box-archive">&nbsp;</i>Apps</a>
+        <a href="/music"><i class="fa-solid fa-music">&nbsp;</i>Music</a>
+        <a href="/-"><i class="fa-solid fa-tv">&nbsp;</i>Media</a>
+        <a href="/sports" aria-current="page"
+          ><i class="fa-solid fa-trophy">&nbsp;</i>Sports</a
+        >
+        <a href="/s"><i class="fa-solid fa-gears">&nbsp;</i>Settings</a>
+        <a href="/chat" aria-label="Chat"
+          ><i class="fa-solid fa-comments">&nbsp;</i></a
+        >
+        <a href="/profile" aria-label="Profile"
+          ><i class="fa-solid fa-user"></i
+        ></a>
+      </div>
+    </nav>
+    <main class="sports">
+      <section id="sports-signin" hidden aria-labelledby="sports-signin-title">
+        <i class="fa-solid fa-trophy" aria-hidden="true"></i>
+        <h1 id="sports-signin-title">Sign in to watch sports</h1>
+        <a href="/login?next=%2Fsports">Sign in</a>
+      </section>
+      <div id="sports-modes" role="group" aria-label="Explore sports and TV">
+        <button type="button" data-mode="all" aria-pressed="true">
+          <i class="fa-solid fa-layer-group" aria-hidden="true"></i>All events
+        </button>
+        <button
+          type="button"
+          data-mode="live"
+          id="sports-live"
+          aria-pressed="false"
+        >
+          Live now
+        </button>
+        <button type="button" data-mode="upcoming" aria-pressed="false">
+          <i class="fa-regular fa-calendar" aria-hidden="true"></i>Upcoming
+        </button>
+        <button type="button" data-mode="tv" aria-pressed="false">
+          <i class="fa-solid fa-tv" aria-hidden="true"></i>24/7 TV
+        </button>
+      </div>
+      <div id="sports-tv" hidden></div>
+      <div id="sports-list">
+        <header class="sports-head">
+          <h1 id="sports-heading">Sports</h1>
+          <div class="sports-tools">
+            <label class="sports-search">
+              <svg
+                aria-hidden="true"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <circle cx="10" cy="10" r="7" />
+                <path d="m15 15 6 6" />
+              </svg>
+              <input
+                id="sports-query"
+                class="searchbar"
+                type="search"
+                placeholder="Search teams or leagues"
+                aria-label="Search teams or leagues"
+                autocomplete="off"
+                maxlength="100"
+              />
+            </label>
+            <select id="sports-league" aria-label="Filter by league">
+              <option value="">All leagues</option>
+            </select>
+          </div>
+        </header>
+        <div class="sports-tabs">
+          <div
+            id="sports-categories"
+            role="group"
+            aria-label="Filter by sport"
+          ></div>
+        </div>
+        <div id="sports-results" aria-busy="true"></div>
+        <div id="sports-status" role="status">
+          <p>Checking matches…</p>
+          <button type="button" hidden></button>
+        </div>
+      </div>
+      <section id="sports-watch" hidden aria-labelledby="sports-title">
+        <button id="sports-back" type="button">
+          <span aria-hidden="true">←</span> All matches
+        </button>
+        <h1 id="sports-title" tabindex="-1"></h1>
+        <p id="sports-subtitle"></p>
+        <label id="sports-source-control" hidden
+          >Stream
+          <select id="sports-source" aria-label="TV stream">
+            <option value="">Automatic</option>
+          </select>
+        </label>
+        <div class="sports-player">
+          <video id="sports-video" controls playsinline preload="none"></video>
+          <div id="sports-playback-status" role="status" hidden></div>
+        </div>
+      </section>
+    </main>
+    <script src="/assets/lib/hls.min.js?v=1.7.5"></script>
+    <script type="module" src="/assets/sports/js/sports.js?v=12"></script>
+  </body>
+</html>

@@ -31,6 +31,7 @@
     "compression": "^1.8.2",
     "dotenv": "^16.4.5",
     "fastify": "^5.12.10",
+    "hls.js": "1.7.5",
     "isomorphic-dompurify": "^2.26.0",
     "pg": "^8.16.3",
     "pg-hstore": "^2.3.4",

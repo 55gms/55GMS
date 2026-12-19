@@ -28,6 +28,7 @@ These are optional, and stay off until you [configure them](docs/setup.md#option
 - **Accounts and chat:** direct messages, group chats and friends, in real time.
 - **Cloud saves:** progress saved for each game and synced between devices.
 - **Music:** a player with playlists, lyrics and a personal library.
+- **[Sports](docs/sports.md)** lets signed-in viewers browse current events, upcoming games and 24/7 TV. Match playback selects a working stream automatically.
 - **Premium:** paid subscriptions through Stripe.
 
 ## Quick start
@@ -44,6 +45,10 @@ npm start
 Open <http://localhost:8080>. Games, apps and the proxy work straight away, without a `.env` file or a database.
 
 To turn on accounts, chat and the other optional features, follow the [setup guide](docs/setup.md).
+
+## Connect Sports
+
+The Sports page uses existing 55GMS accounts and a separately operated Match API. The website can run without that service. To enable Sports, arrange access with the API operator, configure the website's server environment and follow the [connection guide](docs/sports.md). The operator must pair the website's public verification key before it can access listings or video. A new installation has its own signing identity.
 
 ## Deployment
 

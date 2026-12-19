@@ -102,6 +102,21 @@
   right: 10px;
 }
 
+@media only screen and (min-width: 861px) and (max-width: 1150px) {
+  .navbar:has(> a[href="/sports"]) {
+    padding-left: 185px;
+    padding-right: 105px;
+  }
+  .navbar:has(> a[href="/sports"]) a:first-child {
+    max-width: 160px;
+    font-size: 16px;
+  }
+  .navbar:has(> a[href="/sports"])
+    a:not(:first-child):not([href="/chat"], [href="/profile"]) {
+    padding-inline: 7px;
+  }
+}
+
 @media only screen and (max-width: 860px) {
   .navbar {
     display: grid;
@@ -112,9 +127,11 @@
     padding: 8px;
   }
 
-  /* Five tabs when the Music link is there (it is left out when music is off). */
-  .navbar:has(> a[href="/music"]) {
+  .navbar:has(> a[href="/music"], > a[href="/sports"]) {
     grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+  .navbar:has(> a[href="/music"]):has(> a[href="/sports"]) {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
   }
 
   /* Row 1: title, with chat/profile pinned to the right */
@@ -180,6 +197,19 @@
 
   .navbar a:not(:first-child):hover {
     transform: none;
+  }
+}
+
+@media only screen and (max-width: 420px) {
+  .navbar:has(> a[href="/music"]):has(> a[href="/sports"]) {
+    gap: 4px;
+    grid-template-columns: repeat(5, minmax(0, 1fr)) minmax(0, 1.35fr);
+  }
+  .navbar:has(> a[href="/sports"])
+    a:not(:first-child):not([href="/chat"]):not([href="/profile"]) {
+    padding-inline: 1px;
+    font-size: clamp(8px, 2.55vw, 10px);
+    letter-spacing: 0;
   }
 }
 

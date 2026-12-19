@@ -1,6 +1,6 @@
 import { readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
-import { walkFiles } from "./util.js";
+import { APP_JS_DIRS, walkFiles } from "./util.js";
 
 // Pinned separately: the proxy bundles carry their package version and the
 // game SDKs are third-party files, so neither takes the per-build token.
@@ -25,16 +25,14 @@ export async function versionAssets(outStatic, assetVersion) {
   // ignore query strings in their cache key, so ?v= changes still served the
   // previous build's 1-year-cached JS/CSS.
   const marker = `/v/${assetVersion}/`;
-  const jsDir = path.join(outStatic, "assets", "js");
+  const jsDirs = new Set(APP_JS_DIRS.map((dir) => path.join(outStatic, dir)));
 
-  // Built pages anywhere in the tree, plus the app scripts directly in
-  // assets/js (not the vendored SDKs below it). walkFiles does not follow the
-  // misc/img symlinks.
+  // Include app scripts and built pages, excluding vendored SDKs and symlinks.
   const targets = [];
   for await (const f of walkFiles(outStatic)) {
     if (
       f.endsWith(".html") ||
-      (f.endsWith(".js") && path.dirname(f) === jsDir)
+      (f.endsWith(".js") && jsDirs.has(path.dirname(f)))
     ) {
       targets.push(f);
     }
