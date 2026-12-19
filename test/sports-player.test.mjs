@@ -257,6 +257,7 @@ test("unsupported HLS and non-HTTPS sources fail without playing", async (t) => 
     assert.equal(fetch.calls.length, native ? 1 : 0);
     assert.equal(video.plays, 0);
     assert.equal(errors.length, 1);
+    assert.equal(errors[0].code === "unsupported_hls", !native);
   }
 });
 
@@ -456,7 +457,9 @@ test("a server deadline survives source changes, releases media and never retrie
   });
   const video = new Video();
   let ended = 0;
-  const stamp = (ms) => new Date(Date.now() + ms).toISOString();
+  // A fast client clock would mark every source as already expired.
+  const now = () => Date.now() - 60000;
+  const stamp = (ms) => new Date(now() + ms).toISOString();
   const schedule = stamp(30000);
   const cutoff = stamp(70);
   const deadlines = [];
@@ -467,13 +470,14 @@ test("a server deadline survives source changes, releases media and never retrie
   t.after(
     playMatch(video, endpoint, {
       fetch,
+      now,
       endsAt: schedule,
       onDeadline: (iso) => deadlines.push(iso),
       onEnded: () => ended++,
     }),
   );
   await flush();
-  video.emit("error");
+  video.emit("ended");
   await flush();
   assert.equal(video.src, source("b").url);
   assert.deepEqual(deadlines, [schedule, cutoff]);

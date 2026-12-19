@@ -16,16 +16,36 @@ import {
 const prefix = "/api/sports";
 const matches = prefix + "/v1/matches";
 const playback = matches + "/0123456789abcdef/playback";
+const upcoming = prefix + "/v1/upcoming";
+const tv = prefix + "/v1/tv";
+const channelId = "89abcdef01234567";
+const tvSources = tv + "/" + channelId + "/sources";
+const tvPlayback = tv + "/" + channelId + "/playback";
+const sourceId = "abcdef0123456789";
 const media = prefix + "/v1/media/" + "a".repeat(32);
-const paths = [matches, playback, media + ".m3u8", media + ".ts"];
+const paths = [
+  matches,
+  playback,
+  upcoming,
+  tv,
+  tvSources,
+  tvPlayback,
+  tvPlayback + "?source=" + sourceId,
+  media + ".m3u8",
+  media + ".ts",
+];
 const secret = "sports-tests-only";
 const uuid = "50000000-0000-4000-8000-000000000001";
 const session = createSessionToken(uuid, secret);
 
 test.beforeEach((t) => {
   const previous = process.env.ADMIN_TOKEN_SECRET;
+  const signing = process.env.SPORTS_SIGNING_SECRET;
+  delete process.env.SPORTS_SIGNING_SECRET;
   process.env.ADMIN_TOKEN_SECRET = secret;
   t.after(() => {
+    if (signing === undefined) delete process.env.SPORTS_SIGNING_SECRET;
+    else process.env.SPORTS_SIGNING_SECRET = signing;
     if (previous === undefined) delete process.env.ADMIN_TOKEN_SECRET;
     else process.env.ADMIN_TOKEN_SECRET = previous;
   });
@@ -65,6 +85,39 @@ async function setup(t, handler, options = {}) {
   await app.ready();
   return { app, requests, url: "http://127.0.0.1:" + service.address().port };
 }
+
+test("only exhausted playback requests forward the fixed no-streams message", async (t) => {
+  const { app } = await setup(t, (req, res) => {
+    if (!req.url.includes("after="))
+      res.setHeader("x-match-playback", "no-streams");
+    res.writeHead(503).end("private provider detail");
+  });
+  for (const path of [
+    playback,
+    tvPlayback,
+    tvPlayback + "?source=" + sourceId,
+  ]) {
+    const missing = await signed(app, path);
+    assert.equal(missing.statusCode, 503);
+    assert.deepEqual(missing.json(), {
+      error: "No available streams",
+      code: "no_streams",
+    });
+  }
+  for (const path of [
+    matches,
+    upcoming,
+    tv,
+    tvSources,
+    playback + "?after=retry",
+    tvPlayback + "?after=retry",
+    media + ".ts",
+  ]) {
+    const failed = await signed(app, path);
+    assert.equal(failed.statusCode, 503);
+    assert.deepEqual(failed.json(), { error: "Sports feed unavailable" });
+  }
+});
 
 test("every sports request needs a current signed session cookie", async (t) => {
   const { app, requests } = await setup(t, (_, res) => res.end());
@@ -182,8 +235,41 @@ test("workers share a public key and sign the exact upstream method, path and ra
   );
 });
 
+test("a dedicated deployment key signs Sports independently of account cookies", async (t) => {
+  const handler = (_, res) => res.end("ok");
+  const keyFor = async (app) => (await app.inject(prefix + "/site-key")).json();
+  const fallback = await setup(t, handler);
+  const signing = "a".repeat(32);
+  process.env.SPORTS_SIGNING_SECRET = signing;
+  const { app, requests } = await setup(t, handler);
+  const key = await keyFor(app);
+  assert.deepEqual(Object.keys(key).sort(), ["crv", "kty", "x"]);
+  assert.notDeepEqual(key, await keyFor(fallback.app));
+  const forged = await app.inject({
+    url: matches,
+    cookies: { session: createSessionToken(uuid, signing) },
+  });
+  assert.equal(forged.statusCode, 401);
+  assert.equal(requests.length, 0);
+  assert.equal((await signed(app, matches)).statusCode, 200);
+  process.env.SPORTS_SIGNING_SECRET = "b".repeat(32);
+  assert.notDeepEqual(await keyFor((await setup(t, handler)).app), key);
+  process.env.SPORTS_SIGNING_SECRET = signing;
+  process.env.ADMIN_TOKEN_SECRET = "rotated-session-secret";
+  assert.deepEqual(await keyFor((await setup(t, handler)).app), key);
+});
+
+test("an invalid signing override disables forwarding instead of falling back", async (t) => {
+  process.env.SPORTS_SIGNING_SECRET = "short".padEnd(32);
+  const { app, requests } = await setup(t, (_, res) => res.end());
+  assert.equal((await app.inject(prefix + "/site-key")).statusCode, 503);
+  assert.equal((await signed(app, matches)).statusCode, 503);
+  assert.equal(requests.length, 0);
+});
+
 test("missing session configuration disables sports for every route", async (t) => {
   delete process.env.ADMIN_TOKEN_SECRET;
+  process.env.SPORTS_SIGNING_SECRET = "a".repeat(32);
   const { app, requests } = await setup(t, (_, res) => res.end());
   for (const url of paths) {
     for (const method of ["GET", "HEAD"]) {
@@ -261,9 +347,112 @@ test("a metadata-only tunnel never receives playlists or segments", async (t) =>
     mediaUrl: video.url,
   });
   assert.equal((await signed(app, playback)).body, "json");
+  assert.equal((await signed(app, tvSources)).body, "json");
+  assert.equal((await signed(app, tvPlayback)).body, "json");
   assert.equal((await signed(app, media + ".ts")).body, "video");
-  assert.equal(requests.length, 1);
+  assert.equal(requests.length, 3);
   assert.equal(video.requests[0].url, media.slice(prefix.length) + ".ts");
+});
+
+test("TV browsing, source selection, retries and upcoming filters reach the signed service", async (t) => {
+  const page = {
+    channels: [{ id: channelId, name: "Example TV" }],
+    genres: ["24/7"],
+    nextOffset: 200,
+  };
+  const sources = { sources: [{ id: sourceId, label: "Example TV · 720p" }] };
+  const schedule = { matches: [{ id: "b".repeat(16), kind: "upcoming" }] };
+  const selected = {
+    url: "../../media/" + "a".repeat(32) + ".m3u8",
+    ticket: "abc_xyz-2",
+  };
+  const cases = [
+    [tv, page],
+    [tv + "?q=News+%26+TV&genre=24%2F7&country=US&offset=100", page],
+    [tv + "?offset=0", page],
+    [tvSources, sources],
+    [tvPlayback, selected],
+    [tvPlayback + "?after=abc_xyz-2", selected],
+    [tvPlayback + "?source=" + sourceId, selected],
+    [tvPlayback + "?source=" + sourceId + "&after=abc_xyz-2", selected],
+    [upcoming, schedule],
+    [upcoming + "?sport=soccer&league=UCL&q=Atl%C3%A9tico&live=0", schedule],
+  ];
+  const { app, requests } = await setup(t, (req, res) => {
+    const path = req.url.slice("/sports".length);
+    const entry = cases.find(([url]) => url === prefix + path);
+    res.writeHead(entry ? 200 : 404, { "Content-Type": "application/json" });
+    res.end(JSON.stringify(entry?.[1]));
+  });
+  for (const [url, body] of cases) {
+    const cacheBuster = (url.includes("?") ? "&" : "?") + "_=109-2-3";
+    const response = await signed(app, url + cacheBuster);
+    assert.equal(response.statusCode, 200, url);
+    assert.deepEqual(response.json(), body);
+    assert.match(response.headers["cache-control"], /no-store/);
+    const last = requests.at(-1);
+    assert.equal(last.url, "/sports" + url.slice(prefix.length));
+    assert.ok(last.headers["x-sports-signature"]);
+    assert.equal(last.headers.cookie, undefined);
+  }
+  assert.equal(requests.length, cases.length);
+});
+
+test("TV IDs, actions and query scopes are validated before contacting the account or match service", async (t) => {
+  let lookups = 0;
+  const { app, requests } = await setup(t, (_, res) => res.end(), {
+    accountExists: async () => {
+      lookups++;
+      return true;
+    },
+  });
+  for (const id of [
+    channelId.toUpperCase(),
+    channelId.slice(1),
+    channelId + "1",
+    "g".repeat(16),
+    "%38" + channelId.slice(1),
+  ]) {
+    for (const action of ["sources", "playback"]) {
+      const url = tv + "/" + id + "/" + action;
+      assert.equal((await signed(app, url)).statusCode, 404, url);
+    }
+  }
+  for (const url of [
+    tv + "/" + channelId + "/stream",
+    tvSources + "/extra",
+    tvPlayback + "/",
+    upcoming + "/" + channelId + "/playback",
+  ])
+    assert.equal((await signed(app, url)).statusCode, 404, url);
+  for (const url of [
+    tv + "?q=" + "n".repeat(101),
+    tv + "?country=USA",
+    tv + "?country=%0AUS",
+    tv + "?genre=Sports&genre=News",
+    tv + "?sport=tennis",
+    tv + "?source=" + sourceId,
+    ...["1", "-100", "100.0", "0100", "1000000"].map(
+      (offset) => tv + "?offset=" + offset,
+    ),
+    tvSources + "?source=" + sourceId,
+    tvSources + "?after=retry",
+    tvPlayback + "?source=",
+    tvPlayback + "?source=" + sourceId.toUpperCase(),
+    tvPlayback + "?source=" + sourceId.slice(1),
+    tvPlayback + "?source=" + sourceId + "1",
+    tvPlayback + "?source=" + sourceId + "&source=" + sourceId,
+    tvPlayback + "?source=https%3A%2F%2Fexample.org%2Fvideo.m3u8",
+    tvPlayback + "?after=one%2Ftwo",
+    tvPlayback + "?after=a&after=b",
+    tvPlayback + "?country=US",
+    playback + "?source=" + sourceId,
+    upcoming + "?genre=News",
+    upcoming + "?league=NHL&league=NBA",
+  ])
+    assert.equal((await signed(app, url)).statusCode, 400, url);
+  assert.equal(lookups, 0);
+  assert.equal(requests.length, 0);
 });
 
 test("sports paths and query keys are an explicit allowlist", async (t) => {

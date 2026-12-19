@@ -7,7 +7,8 @@ import {
 
 // The site talks to one configured match service. The player can select a
 // match or an opaque media ID, never a host, an arbitrary path or a credential.
-const playback = /^\/v1\/matches\/[0-9a-f]{16}\/playback$/;
+const playback = /^\/v1\/(?:matches|tv)\/[0-9a-f]{16}\/playback$/;
+const tvSources = /^\/v1\/tv\/[0-9a-f]{16}\/sources$/;
 const media = /^\/v1\/media\/[0-9a-f]{32}\.(m3u8|ts|mp4|m4s|aac|vtt)$/;
 const filters = new Set(["q", "sport", "league", "live"]);
 const playlistName = /^[0-9a-f]{32}\.m3u8$/;
@@ -110,8 +111,23 @@ function validQuery(path, query) {
     seen.add(key);
     // The global fetch wrapper adds a per-request cache buster.
     if (key === "_" && /^\d+-\d+-\d+$/.test(value)) continue;
-    if (path === "/v1/matches") {
+    if (path === "/v1/matches" || path === "/v1/upcoming") {
       if (!filters.has(key)) return false;
+    } else if (path === "/v1/tv") {
+      if (
+        !["q", "genre", "country", "offset"].includes(key) ||
+        value.length > 100
+      )
+        return false;
+      if (key === "offset" && !/^(?:0|[1-9]\d{0,3}00)$/.test(value))
+        return false;
+      if (key === "country" && !/^[a-z]{2}$/i.test(value)) return false;
+    } else if (
+      key === "source" &&
+      playback.test(path) &&
+      path.startsWith("/v1/tv/")
+    ) {
+      if (!/^[a-f0-9]{16}$/.test(value)) return false;
     } else if (
       !playback.test(path) ||
       key !== "after" ||
@@ -139,11 +155,14 @@ export default async function sportsRoutes(app, options) {
     options.accounts !== false &&
     options.accountExists &&
     process.env.ADMIN_TOKEN_SECRET;
-  const signer = enabled
-    ? createSiteSigner(process.env.ADMIN_TOKEN_SECRET)
-    : null;
+  // An invalid override must never silently select a different signing key.
+  const dedicated = process.env.SPORTS_SIGNING_SECRET;
+  const signer =
+    enabled && (!dedicated || Buffer.byteLength(dedicated.trim()) >= 32)
+      ? createSiteSigner(dedicated || process.env.ADMIN_TOKEN_SECRET)
+      : null;
   const api = serviceUrl(
-    options.baseUrl ?? "https://sports-api.roosterpanic.com",
+    options.baseUrl ?? process.env.SPORTS_API_ORIGIN ?? "http://127.0.0.1:8787",
   );
   const video = options.mediaUrl ? serviceUrl(options.mediaUrl) : api;
   // Per worker. Keep room for simultaneous audio, video and subtitle loads.
@@ -205,7 +224,14 @@ export default async function sportsRoutes(app, options) {
       const isMedia = media.test(path);
       if (
         !pathname.startsWith(app.prefix) ||
-        !(path === "/v1/matches" || playback.test(path) || isMedia)
+        !(
+          path === "/v1/matches" ||
+          path === "/v1/upcoming" ||
+          path === "/v1/tv" ||
+          tvSources.test(path) ||
+          playback.test(path) ||
+          isMedia
+        )
       ) {
         return reply.code(404).send({ error: "Unknown sports endpoint" });
       }
@@ -270,7 +296,8 @@ export default async function sportsRoutes(app, options) {
 
       const timeout = setTimeout(
         () => controller.abort(),
-        options.timeoutMs ?? 30_000,
+        // Allow the TV directory lookup and the subsequent 40s probe budget.
+        options.timeoutMs ?? (playback.test(path) ? 53_000 : 30_000),
       );
       let upstream;
       try {
@@ -290,6 +317,17 @@ export default async function sportsRoutes(app, options) {
       const { status, body } = upstream;
       if (!upstream.ok) {
         await body?.cancel();
+        // Only the selector's explicit result means all candidates failed.
+        // Never forward untrusted error text, provider details or cookies.
+        if (
+          status === 503 &&
+          playback.test(path) &&
+          upstream.headers.get("x-match-playback") === "no-streams"
+        )
+          return reply.code(503).send({
+            code: "no_streams",
+            error: "No available streams",
+          });
         // A provider auth error must not log the viewer out of 55GMS.
         if (status === 401 || status === 403) return unavailable(reply, 502);
         return unavailable(reply, status >= 400 ? status : 502);

@@ -170,6 +170,10 @@ try {
   const sendHls = (req, res) => res.sendFile("hls.light.min.js", hlsDist);
   app.get("/assets/lib/hls.light.min.js", sendHls);
   app.get("/assets/v/:version/lib/hls.light.min.js", sendHls);
+  // The Sports relay can supply separate HLS audio renditions.
+  const sendFullHls = (req, res) => res.sendFile("hls.min.js", hlsDist);
+  app.get("/assets/lib/hls.min.js", sendFullHls);
+  app.get("/assets/v/:version/lib/hls.min.js", sendFullHls);
   mountAds(app, { accounts: features.accounts });
 
   const io = new SocketIO({

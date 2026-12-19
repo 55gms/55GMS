@@ -51,16 +51,18 @@ export function playMatch(
   {
     Hls = globalThis.Hls,
     mediaRoot,
+    onReady,
     onUnavailable,
     onSwitch,
     watchMotion,
+    now = Date.now,
     endsAt,
     onDeadline,
     onEnded,
     autoplay = true,
     maxAttempts = 8,
     stallMs = 18000,
-    requestTimeoutMs = 20000,
+    requestTimeoutMs = 60000,
     fetch: request = globalThis.fetch,
   } = {},
 ) {
@@ -93,7 +95,7 @@ export function playMatch(
 
   function checkEnd() {
     if (stopped) return;
-    const remaining = deadline - Date.now();
+    const remaining = deadline - now();
     if (remaining > 0) {
       endTimer = setTimeout(checkEnd, Math.min(remaining, 2_147_483_647));
       return;
@@ -120,7 +122,7 @@ export function playMatch(
 
   async function next() {
     if (stopped) return;
-    if (deadline <= Date.now()) return checkEnd();
+    if (deadline <= now()) return checkEnd();
     reset();
     if (seen.size >= limit)
       return unavailable(new Error("Playback attempt limit reached."));
@@ -151,11 +153,21 @@ export function playMatch(
           "Playback unavailable (HTTP " + response.status + ").",
         );
         error.status = response.status;
+        // Only the resolver's explicit result means the search was exhausted.
+        // Account store errors and site outages can also return HTTP 503.
+        if (response.status === 503) {
+          try {
+            if ((await response.json())?.code === "no_streams")
+              error.code = "no_streams";
+          } catch {
+            // A non-JSON error page is a transient service failure.
+          }
+        }
         throw error;
       }
       const source = await response.json();
       if (!active()) return;
-      if (deadline <= Date.now()) return checkEnd();
+      if (deadline <= now()) return checkEnd();
       mediaUrl = resolveMedia(
         source.url,
         response.url,
@@ -174,7 +186,7 @@ export function playMatch(
       // An unusable source must not shorten the next connection's deadline.
       setEnd(source.endsAt);
       if (!active()) return;
-      if (deadline <= Date.now()) return checkEnd();
+      if (deadline <= now()) return checkEnd();
       ticket = source.ticket;
       seen.add(ticket);
     } catch (error) {
@@ -227,7 +239,7 @@ export function playMatch(
     async function start() {
       if (!active()) return;
       awaitingManifest = false;
-      if (!resume) return;
+      if (!resume) return onReady?.();
       monitor();
       try {
         await video.play();
@@ -237,10 +249,12 @@ export function playMatch(
           // Leave the source loaded so native controls can resume on a user gesture.
           resume = false;
           clear();
+          onReady?.();
         } else fail();
       }
     }
     listen("error", fail);
+    listen("playing", () => onReady?.());
     listen("play", () => {
       resume = true;
       monitor();
@@ -253,7 +267,7 @@ export function playMatch(
     });
     listen("ended", () => {
       clear();
-      if (resume && Date.now() < deadline) fail();
+      if (resume && now() < deadline) fail();
     });
     listen("seeking", clear);
     for (const name of ["playing", "waiting", "stalled", "seeked"])
@@ -279,11 +293,10 @@ export function playMatch(
 
   setEnd(endsAt);
   if (native || Hls?.isSupported?.()) void next();
-  else
-    queueMicrotask(() =>
-      unavailable(
-        new Error("This browser needs hls.js or native HLS support."),
-      ),
-    );
+  else {
+    const error = new Error("This browser needs hls.js or native HLS support.");
+    error.code = "unsupported_hls";
+    queueMicrotask(() => unavailable(error));
+  }
   return stop;
 }

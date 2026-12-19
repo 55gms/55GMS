@@ -111,7 +111,8 @@
     max-width: 160px;
     font-size: 16px;
   }
-  .navbar:has(> a[href="/sports"]) a:not(:first-child):not([href="/chat"], [href="/profile"]) {
+  .navbar:has(> a[href="/sports"])
+    a:not(:first-child):not([href="/chat"], [href="/profile"]) {
     padding-inline: 7px;
   }
 }
@@ -204,7 +205,8 @@
     gap: 4px;
     grid-template-columns: repeat(5, minmax(0, 1fr)) minmax(0, 1.35fr);
   }
-  .navbar:has(> a[href="/sports"]) a:not(:first-child):not([href="/chat"]):not([href="/profile"]) {
+  .navbar:has(> a[href="/sports"])
+    a:not(:first-child):not([href="/chat"]):not([href="/profile"]) {
     padding-inline: 1px;
     font-size: clamp(8px, 2.55vw, 10px);
     letter-spacing: 0;

@@ -45,3 +45,14 @@ youtube-cookies.txt
 
 # Popular music kept on disk (services/music/store.js)
 .music-cache/
+
+# Sports is a client of a separately deployed service. Keep local copies private.
+/services/match-api/
+/match-api/
+/rooster-api/
+/sports-kit/
+/sports-kit*.zip
+/match-api*.zip
+/rooster-api*.zip
+/provider.env
+/.55gms-public-key
