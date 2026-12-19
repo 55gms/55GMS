@@ -62,12 +62,21 @@
     "image": "https://cdn.jsdelivr.net/gh/55gms/assets@86dba3822eb145dd1780438a918249e111dc9cae/misc/60-sec-burger-run/img.webp",
     "usesProxy": false
   },
+
+{
+    "name": "American Football Legacy",
+    "url": "https://americanfootballlegacyafl.pages.dev/",
+    "image": "/img/games/american-football-legacy.webp",
+    "usesProxy": true
+  },
+  
   {
     "name": "A Dance Of Fire & Ice",
     "url": "/misc/play/?title=A%20Dance%20Of%20Fire%20%26%20Ice&link=a-dance-of-fire-and-ice",
     "image": "https://cdn.jsdelivr.net/gh/55gms/assets@e6dafba78d77deea9bf03d88e4d94efec394ef58/misc/a-dance-of-fire-and-ice/splash.webp",
     "usesProxy": false
   },
+  
   {
     "name": "Adventure Capitalist",
     "url": "/misc/play/?title=Adventure%20Capitalist&author=Hyper%20Hippo&link=adventure-capitalist",
