@@ -6,7 +6,7 @@ import { adCover, countdown } from "/assets/js/music-ad-view.js";
 // dots that fill as it runs out.
 
 import { api, cachedLyrics, lyricsFor } from "/assets/js/music-api.js?v=1";
-import { mountBar } from "/assets/js/music-bar.js?v=2";
+import { mountBar } from "/assets/js/music-bar.js?v=3";
 import {
   ensureStyles,
   escapeHtml,
@@ -32,6 +32,8 @@ const reduced = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 const INTRO_DOTS = 3;
 // After the visitor scrolls the lines, they stay put this long.
 const HOLD_SCROLL_MS = 3500;
+// Where the sung line sits, as a share of the panel's height from the top.
+const LINE_AT = 0.32;
 const CLOSE_MS = 340;
 const DOTS =
   '<span class="ly-dots" aria-hidden="true"><i style="--k:0"></i><i style="--k:1"></i><i style="--k:2"></i></span>';
@@ -68,7 +70,7 @@ function build() {
     <div class="ly-in">
       <div class="ly-tabs" role="tablist">
         <button type="button" role="tab" data-tab="next" aria-selected="false">Up next</button>
-        <button type="button" role="tab" data-tab="similar" aria-selected="false">Similar</button>
+        <button type="button" role="tab" data-tab="similar" aria-selected="false">Similar tracks</button>
         <button type="button" role="tab" data-tab="lyrics" aria-selected="true">Lyrics</button>
         <button type="button" class="ly-full" aria-label="Full screen">${icon("expand")}</button>
         <button type="button" class="ly-close" aria-label="Close">${icon("down")}</button>
@@ -186,6 +188,7 @@ export function openLyrics(music, tab = "lyrics") {
   view = { music, tab: null, offs: [], trackId: null, lines: null, active: -1 };
   view.bar = mountBar(root.querySelector(".ly-bar"), music, {
     showCover: false,
+    showAlbum: true,
     lyricsOpen: () => view?.tab === "lyrics",
     onLyrics: () =>
       view?.tab === "lyrics" ? closeLyrics() : showTab("lyrics"),
@@ -312,7 +315,7 @@ function showTab(tab, force = false) {
   view.lines = null;
   view.active = -1;
   if (view.inAd && tab !== "next")
-    return panel("<p>Lyrics resume after the ad</p>");
+    return panel(`<div class="ly-empty">Lyrics resume after the ad</div>`);
   if (tab === "lyrics") renderLyrics();
   else if (tab === "similar") renderSimilar();
   else renderNext();
@@ -380,6 +383,14 @@ async function renderLyrics() {
     };
     box.addEventListener("wheel", hold, { passive: true });
     box.addEventListener("touchmove", hold, { passive: true });
+    // Dragging the scrollbar only says so when it starts; the scrolling it
+    // causes keeps the hold going.
+    box.addEventListener("pointerdown", (e) => e.target === box && hold());
+    box.addEventListener(
+      "scroll",
+      () => Date.now() < (view?.lines?.holdUntil ?? 0) && hold(),
+      { passive: true },
+    );
     view.lines = {
       times: lines.map((l) => l.time),
       gap: lines.map((l) => !l.text),
@@ -389,7 +400,6 @@ async function renderLyrics() {
       holdUntil: 0,
     };
     view.active = -1;
-    note("Synced lyrics");
     follow(view.music.state.position, true);
   } else if (data?.plain) {
     panel(
@@ -461,8 +471,8 @@ function follow(position, jump = false) {
   if (!jump && Date.now() < l.holdUntil) return;
   const target = i < 0 && l.intro ? l.intro : l.els[Math.max(i, 0)];
   if (!target) return;
-  const top =
-    target.offsetTop - l.box.clientHeight * 0.4 + target.offsetHeight / 2;
+  // The first row of a wrapped line sits there, so a long line grows down.
+  const top = target.offsetTop - l.box.clientHeight * LINE_AT;
   l.box.scrollTo({ top, behavior: jump || reduced() ? "auto" : "smooth" });
 }
 

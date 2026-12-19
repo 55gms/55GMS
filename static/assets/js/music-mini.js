@@ -4,7 +4,7 @@ import { adCover, countdown, adControls } from "/assets/js/music-ad-view.js";
 // to Music. It can fold down to the cover (remembered), and hides while
 // something is fullscreen.
 
-import { openLyrics } from "/assets/js/music-lyrics.js?v=1";
+import { openLyrics } from "/assets/js/music-lyrics.js?v=2";
 import { ensureStyles, icon } from "/assets/js/music-icons.js?v=1";
 import {
   isLiked,

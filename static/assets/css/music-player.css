@@ -638,19 +638,46 @@
 
 /* --- lyrics view ------------------------------------------------------------- */
 
+/* Its own small palette. Legacy is TIDAL's neutral charcoal with white on top;
+   every other theme (below) tints the same layout with its own colours. */
 #gms-lyrics {
+  --ly-base: #2b2b2b;
+  --ly-text: #fff;
+  --ly-on: #fff;
+  --ly-pill: #fff;
+  --ly-pill-text: #111;
+  --ly-wash: 0.5;
+  --ly-soft: color-mix(in srgb, var(--ly-text) 60%, transparent);
+  --ly-faint: color-mix(in srgb, var(--ly-text) 42%, transparent);
+  --ly-hover: color-mix(in srgb, var(--ly-text) 9%, transparent);
   position: fixed;
   inset: 0;
   /* Above everything, partner overlays included: it is the whole screen. */
   z-index: 2147483600;
   text-align: left;
   overflow: hidden;
-  background: var(--music-side);
-  color: #fff;
+  background: var(--ly-base);
+  color: var(--ly-text);
   font-family: Roboto, system-ui, sans-serif;
   font-size: 14px;
   -webkit-font-smoothing: antialiased;
   animation: gms-lyrics-in 0.4s var(--mu-panel-curve);
+}
+
+:root:not([data-theme="legacy"]) #gms-lyrics {
+  --ly-base: color-mix(in srgb, var(--site-bg) 88%, #000);
+  --ly-text: var(--site-text);
+  --ly-on: var(--site-accent);
+  --ly-pill: var(--site-accent);
+  --ly-pill-text: var(--site-accent-text);
+  --ly-wash: 0.38;
+}
+
+/* High contrast: no colour behind the words, and brighter quiet text. */
+:root[data-theme="contrast"] #gms-lyrics {
+  --ly-wash: 0;
+  --ly-soft: color-mix(in srgb, var(--ly-text) 78%, transparent);
+  --ly-faint: color-mix(in srgb, var(--ly-text) 78%, transparent);
 }
 
 #gms-lyrics[hidden] {
@@ -728,8 +755,8 @@
   position: absolute;
   inset: -80px;
   background: center / cover no-repeat;
-  filter: blur(80px) saturate(1.4);
-  opacity: 0.6;
+  filter: blur(90px) saturate(1.2);
+  opacity: var(--ly-wash);
   transition: background-image 0.8s ease;
   animation: gms-wash-drift 30s ease-in-out infinite alternate;
 }
@@ -757,46 +784,45 @@
   }
 }
 
-/* Darker at the top and bottom, like TIDAL's: the colour shows through in
-   the middle, where the cover and lyrics are. */
+/* The base colour holds the left, the top and the bar; the cover's light
+   comes through on the right, brightest in the corner. */
 #gms-lyrics .ly-shade {
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(
-      180deg,
-      rgba(0, 0, 0, 0.42),
-      transparent 26%,
-      transparent 62%,
-      rgba(0, 0, 0, 0.5)
-    ),
-    linear-gradient(
-      90deg,
-      color-mix(in srgb, var(--music-side) 45%, transparent),
-      color-mix(in srgb, var(--music-side) 62%, transparent)
+    linear-gradient(0deg, var(--ly-base) 4%, transparent 34%),
+    radial-gradient(
+      120% 130% at 100% 12%,
+      transparent,
+      color-mix(in srgb, var(--ly-base) 62%, transparent) 45%,
+      var(--ly-base) 88%
     );
 }
 
 #gms-lyrics .ly-in {
   position: relative;
   display: grid;
-  grid-template-rows: auto 1fr auto;
+  grid-template-rows: 48px minmax(0, 1fr) auto;
   height: 100%;
 }
 
 #gms-lyrics .ly-tabs {
+  position: relative;
+  z-index: 1;
   display: flex;
   justify-content: flex-end;
   align-items: center;
-  gap: 8px;
-  padding: 18px 22px 0;
+  gap: 2px;
+  padding: 0 16px;
 }
 
 #gms-lyrics .ly-tabs [role="tab"] {
-  padding: 7px 14px;
+  height: 28px;
+  padding: 0 11px;
   border-radius: 999px;
-  color: rgba(255, 255, 255, 0.75);
-  font-size: 14px;
+  color: var(--ly-soft);
+  font-size: 13px;
+  font-weight: 500;
   transition:
     color var(--mu-fast) var(--mu-ease),
     background-color 0.25s var(--mu-ease),
@@ -804,20 +830,23 @@
 }
 
 #gms-lyrics .ly-tabs [role="tab"]:hover {
-  color: #fff;
+  color: var(--ly-text);
 }
 
 #gms-lyrics .ly-tabs [aria-selected="true"] {
-  background: #fff;
-  color: #111;
-  font-weight: 500;
+  background: var(--ly-pill);
+  color: var(--ly-pill-text);
+}
+
+#gms-lyrics .ly-tabs [aria-selected="true"]:hover {
+  color: var(--ly-pill-text);
 }
 
 #gms-lyrics :is(.ly-close, .ly-full) {
-  width: 36px;
-  height: 36px;
+  width: 32px;
+  height: 32px;
   border-radius: 50%;
-  color: rgba(255, 255, 255, 0.8);
+  color: var(--ly-soft);
 }
 
 #gms-lyrics .ly-full {
@@ -825,36 +854,38 @@
 }
 
 #gms-lyrics .ly-full svg {
-  width: 16px;
-  height: 16px;
+  width: 14px;
+  height: 14px;
 }
 
 #gms-lyrics :is(.ly-close, .ly-full):hover {
-  background: rgba(255, 255, 255, 0.1);
-  color: #fff;
+  background: var(--ly-hover);
+  color: var(--ly-text);
 }
 
-/* TIDAL's split: a big cover centred in the left half, the lyrics in the
-   right, both on the same middle line. */
+/* TIDAL's split: the cover in the left of the window, on its middle line, and
+   the lyrics in a wider column that runs from the tabs to the bar. */
 #gms-lyrics .ly-body {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: clamp(32px, 5vw, 80px);
-  align-items: center;
+  grid-template-columns: minmax(0, 42fr) minmax(0, 58fr);
+  gap: 3.8vw;
   min-height: 0;
-  padding: 0 clamp(24px, 6vw, 110px) 0 clamp(24px, 4vw, 80px);
+  padding: 0 7.6vw 0 6.6vw;
 }
 
 #gms-lyrics .ly-cover {
   display: grid;
+  align-content: center;
   justify-items: center;
+  /* The bar is taller than the tabs: this puts the cover on the window's middle. */
+  padding-top: 44px;
 }
 
 /* The cover tilts toward the pointer (music-lyrics.js sets --rx and --ry)
    and lifts off the page; it eases back flat when the pointer leaves. */
 #gms-lyrics .ly-art {
   position: relative;
-  width: min(600px, 62vh, 100%);
+  width: min(65vh, 100%);
   aspect-ratio: 1;
   transform: perspective(1100px) rotateX(var(--rx, 0deg))
     rotateY(var(--ry, 0deg)) scale(var(--lift, 1));
@@ -862,7 +893,7 @@
   transition:
     transform 0.9s var(--mu-glide),
     box-shadow 0.9s var(--mu-glide);
-  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.22);
   will-change: transform;
 }
 
@@ -878,16 +909,14 @@
   display: block;
   width: 100%;
   height: 100%;
-  border-radius: 3px;
   object-fit: cover;
-  background: rgba(255, 255, 255, 0.08);
+  background: var(--ly-hover);
 }
 
 /* The sheen: a soft light where the pointer is. */
 #gms-lyrics .ly-glare {
   position: absolute;
   inset: 0;
-  border-radius: 3px;
   background: radial-gradient(
     circle at var(--gx, 50%) var(--gy, 50%),
     rgba(255, 255, 255, 0.22),
@@ -933,13 +962,12 @@
 #gms-lyrics .ly-cover small {
   display: block;
   margin-top: 4px;
-  color: rgba(220, 230, 240, 0.7);
+  color: var(--ly-soft);
   font-size: 15px;
 }
 
 #gms-lyrics .ly-panel {
   position: relative;
-  height: min(640px, 72vh);
   min-height: 0;
 }
 
@@ -949,57 +977,85 @@
 }
 
 #gms-lyrics .ly-lines {
+  box-sizing: border-box;
   height: 100%;
+  margin-right: -3.2vw;
+  padding-right: 3.2vw;
+  overflow-x: hidden;
   overflow-y: auto;
-  scrollbar-width: none;
-  -webkit-mask: linear-gradient(transparent, #000 18%, #000 78%, transparent);
-  mask: linear-gradient(transparent, #000 18%, #000 78%, transparent);
+  -webkit-mask: linear-gradient(
+    transparent,
+    #000 56px calc(100% - 56px),
+    transparent
+  );
+  mask: linear-gradient(transparent, #000 56px calc(100% - 56px), transparent);
 }
 
-#gms-lyrics .ly-lines::-webkit-scrollbar {
-  display: none;
+/* A bare thumb at the right edge, with no track. */
+#gms-lyrics :is(.ly-lines, .ly-list)::-webkit-scrollbar {
+  width: 5px;
 }
 
+#gms-lyrics :is(.ly-lines, .ly-list)::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+#gms-lyrics :is(.ly-lines, .ly-list)::-webkit-scrollbar-thumb {
+  border-radius: 5px;
+  background: var(--ly-faint);
+}
+
+#gms-lyrics :is(.ly-lines, .ly-list)::-webkit-scrollbar-thumb:hover {
+  background: var(--ly-soft);
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  #gms-lyrics :is(.ly-lines, .ly-list) {
+    scrollbar-width: thin;
+    scrollbar-color: var(--ly-faint) transparent;
+  }
+}
+
+/* Room for the first and last lines to reach the reading line, a third of the
+   way down (LINE_AT in music-lyrics.js). */
 #gms-lyrics .ly-lines .ly-pad {
-  height: 40%;
+  height: 30%;
 }
 
-/* TIDAL's lines: big and bold, the coming ones a soft tint of the colour
-   behind, the sung one bright white and a touch larger. */
+#gms-lyrics .ly-lines .ly-pad:last-child {
+  height: 64%;
+}
+
+/* TIDAL's lines: big and bold, the sung one at full strength and all the
+   others, before and after it, equally quiet. */
 #gms-lyrics .ly-line,
 #gms-lyrics .ly-intro {
   display: block;
   width: 100%;
-  margin: 0 0 24px;
+  margin: 0 0 0.53em;
   padding: 0;
-  color: #fff;
-  font-size: clamp(26px, 2.6vw, 38px);
+  color: var(--ly-text);
+  font-size: clamp(26px, 1.82vw, 46px);
   font-weight: 700;
-  letter-spacing: -0.01em;
-  line-height: 1.22;
+  letter-spacing: -0.005em;
+  line-height: 1.2;
   text-align: left;
-  opacity: 0.42;
-  transform: scale(0.96);
-  transform-origin: left center;
-  transition:
-    opacity 0.5s cubic-bezier(0.4, 0, 0.2, 1) 60ms,
-    transform 0.5s cubic-bezier(0.4, 0, 0.2, 1) 60ms,
-    text-shadow 0.5s ease 60ms;
+  overflow-wrap: anywhere;
+  opacity: 0.54;
+  transition: opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 #gms-lyrics .ly-line:hover {
-  opacity: 0.75;
+  opacity: 0.8;
 }
 
-#gms-lyrics .ly-line.is-past {
-  opacity: 0.32;
-}
-
-#gms-lyrics .ly-line.is-now,
-#gms-lyrics .ly-intro.is-now {
-  opacity: 1;
+/* The button press scale would shift a whole line of text. */
+#gms-lyrics :is(.ly-line, .ly-intro):active:not(:disabled) {
   transform: none;
-  text-shadow: 0 0 28px rgba(255, 255, 255, 0.22);
+}
+
+#gms-lyrics :is(.ly-line, .ly-intro).is-now {
+  opacity: 1;
 }
 
 /* --- the dots for an intro or an instrumental break ----------------------------
@@ -1007,7 +1063,7 @@
    set by music-lyrics.js), and the row breathes while it waits. */
 
 #gms-lyrics .ly-gap {
-  height: 1.22em;
+  height: 1.2em;
 }
 
 #gms-lyrics .ly-dots {
@@ -1022,7 +1078,7 @@
   width: 0.36em;
   height: 0.36em;
   border-radius: 50%;
-  background: #fff;
+  background: currentColor;
   opacity: calc(0.35 + 0.65 * clamp(0, var(--p, 0) * 3 - var(--k), 1));
   transform: scale(calc(0.8 + 0.2 * clamp(0, var(--p, 0) * 3 - var(--k), 1)));
   transition:
@@ -1059,25 +1115,27 @@
 
 #gms-lyrics .ly-plain {
   white-space: pre-wrap;
-  color: rgba(255, 255, 255, 0.82);
-  font-size: clamp(20px, 2vw, 28px);
+  padding: 56px 0 30%;
+  font-size: clamp(22px, 1.6vw, 40px);
   font-weight: 700;
-  line-height: 1.5;
+  line-height: 1.55;
+  opacity: 0.85;
 }
 
 #gms-lyrics .ly-empty {
   display: grid;
   height: 100%;
   place-items: center;
-  color: rgba(255, 255, 255, 0.6);
+  color: var(--ly-soft);
   font-size: 18px;
+  text-align: center;
 }
 
 #gms-lyrics .ly-note {
   position: absolute;
-  right: 30px;
-  bottom: 98px;
-  color: rgba(255, 255, 255, 0.45);
+  right: 26px;
+  bottom: 92px;
+  color: var(--ly-faint);
   font-size: 11px;
 }
 
@@ -1085,12 +1143,13 @@
   height: 100%;
   overflow-x: hidden;
   overflow-y: auto;
-  padding-right: 8px;
+  box-sizing: border-box;
+  padding: 16px 12px 24px 0;
 }
 
 #gms-lyrics .ly-list h4 {
   margin: 0 0 10px;
-  color: rgba(255, 255, 255, 0.6);
+  color: var(--ly-soft);
   font-size: 13px;
   font-weight: 500;
 }
@@ -1118,11 +1177,11 @@
 }
 
 #gms-lyrics .ly-row:hover {
-  background: rgba(255, 255, 255, 0.08);
+  background: var(--ly-hover);
 }
 
 #gms-lyrics .ly-row:active:not(:disabled) {
-  background: rgba(255, 255, 255, 0.14);
+  background: color-mix(in srgb, var(--ly-text) 14%, transparent);
   transform: none;
 }
 
@@ -1132,7 +1191,7 @@
   height: 44px;
   border-radius: 3px;
   object-fit: cover;
-  background: rgba(255, 255, 255, 0.08);
+  background: var(--ly-hover);
 }
 
 #gms-lyrics .ly-row b,
@@ -1150,33 +1209,172 @@
 
 #gms-lyrics .ly-row small,
 #gms-lyrics .ly-row time {
-  color: rgba(220, 230, 240, 0.7);
+  color: var(--ly-soft);
   font-size: 13px;
   font-variant-numeric: tabular-nums;
 }
 
 #gms-lyrics .ly-row.is-playing b {
-  color: var(--site-accent);
+  color: var(--ly-on);
 }
 
+/* The bar, as TIDAL draws it here: no panel, the song's name over its artist
+   and album, a bare play mark, and thin quiet controls. */
 #gms-lyrics .gms-bar {
-  padding: 0 26px;
-  --music-raise-2: rgba(255, 255, 255, 0.2);
+  --music-dim: var(--ly-soft);
+  --music-raise-2: color-mix(in srgb, var(--ly-text) 20%, transparent);
+  --site-accent: var(--ly-on);
+  height: 92px;
+  padding: 0 24px;
+  color: var(--ly-text);
 }
 
 #gms-lyrics .gms-bar .bar-cover {
   display: none;
 }
 
-#gms-lyrics .gms-bar .play {
-  background: #fff;
-  color: #222;
+#gms-lyrics .gms-bar .bar-text b {
+  font-size: 13px;
+}
+
+#gms-lyrics .gms-bar :is(.bar-text small, .bar-album) {
+  margin-top: 3px;
+  font-size: 12px;
+}
+
+#gms-lyrics .gms-bar .bar-album {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--ly-soft);
+}
+
+#gms-lyrics .gms-bar .bar-album[hidden] {
+  display: none;
+}
+
+#gms-lyrics .gms-bar .bar-album span {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+#gms-lyrics .gms-bar .bar-album svg {
+  width: 11px;
+  height: 11px;
+}
+
+#gms-lyrics .gms-bar .like:not(.is-on, :hover) {
+  color: var(--ly-soft);
+}
+
+#gms-lyrics .gms-bar .like.is-on {
+  color: var(--ly-on);
+}
+
+#gms-lyrics .gms-bar .like svg {
+  width: 15px;
+  height: 15px;
+}
+
+#gms-lyrics .gms-bar .bar-ctl {
+  gap: 4px;
+}
+
+#gms-lyrics .gms-bar .bar-buttons {
+  gap: 14px;
+  color: var(--ly-text);
+}
+
+#gms-lyrics .gms-bar :is(.shuffle, .repeat) {
+  width: 30px;
+  height: 30px;
+  color: var(--ly-soft);
+}
+
+#gms-lyrics .gms-bar :is(.shuffle, .repeat).is-on {
+  background: var(--ly-hover);
+  color: var(--ly-on);
+}
+
+#gms-lyrics .gms-bar :is(.shuffle, .repeat) svg {
+  width: 14px;
+  height: 14px;
+}
+
+#gms-lyrics .gms-bar .skip svg {
+  width: 16px;
+  height: 16px;
+  stroke-width: 2.5;
+}
+
+#gms-lyrics .gms-bar .bar-buttons .play {
+  width: 34px;
+  height: 34px;
+  background: none;
+  color: var(--ly-text);
 }
 
 /* The lyrics view's own svg rule would otherwise outline the play icon. */
 #gms-lyrics .gms-bar .play svg {
+  width: 22px;
+  height: 22px;
   fill: currentColor;
   stroke: none;
+}
+
+#gms-lyrics .gms-bar .bar-prog {
+  max-width: 660px;
+  color: var(--ly-faint);
+}
+
+#gms-lyrics .gms-bar .bar-right {
+  position: relative;
+  gap: 6px;
+}
+
+#gms-lyrics .gms-bar .bar-right button {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+}
+
+#gms-lyrics .gms-bar .bar-right button svg {
+  width: 16px;
+  height: 16px;
+}
+
+#gms-lyrics .gms-bar .bar-right .lyrics.is-on {
+  background: var(--ly-hover);
+}
+
+/* The volume slider waits above its button until that is pointed at. */
+#gms-lyrics .gms-bar .bar-right .volume {
+  position: absolute;
+  right: 0;
+  bottom: 100%;
+  box-sizing: border-box;
+  width: 148px;
+  height: 36px;
+  padding: 0 16px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ly-base) 88%, var(--ly-text));
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(4px);
+  transition:
+    opacity 0.18s var(--mu-ease) 0.15s,
+    transform 0.18s var(--mu-ease) 0.15s;
+}
+
+#gms-lyrics
+  .gms-bar
+  :is(.vol:hover + .volume, .volume:hover, .volume:focus-visible) {
+  opacity: 1;
+  pointer-events: auto;
+  transform: none;
+  transition-delay: 0s;
 }
 
 @media (max-width: 860px) {
@@ -1189,6 +1387,7 @@
   #gms-lyrics .ly-cover {
     display: flex;
     align-items: center;
+    padding-top: 0;
     gap: 14px;
   }
   #gms-lyrics .ly-art {
@@ -1204,8 +1403,20 @@
     margin-top: 0;
     font-size: 17px;
   }
-  #gms-lyrics .ly-panel {
-    height: 100%;
+  #gms-lyrics .ly-lines {
+    margin-right: -14px;
+    padding-right: 14px;
+  }
+  /* The song is named beside the cover here, so the bar keeps to controls. */
+  #gms-lyrics .gms-bar {
+    height: auto;
+    padding: 10px 16px 16px;
+  }
+  #gms-lyrics .gms-bar .bar-text {
+    display: none;
+  }
+  #gms-lyrics .gms-bar .like {
+    margin-left: 0;
   }
   #gms-lyrics .ly-line,
   #gms-lyrics .ly-intro {

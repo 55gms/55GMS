@@ -12,9 +12,9 @@ import {
   signedIn,
 } from "/assets/js/music-api.js?v=1";
 import { adCover, countdown } from "/assets/js/music-ad-view.js";
-import { mountBar } from "/assets/js/music-bar.js?v=2";
+import { mountBar } from "/assets/js/music-bar.js?v=3";
 import { escapeHtml as h, icon } from "/assets/js/music-icons.js?v=1";
-import { openLyrics, lyricsOpen } from "/assets/js/music-lyrics.js?v=1";
+import { openLyrics, lyricsOpen } from "/assets/js/music-lyrics.js?v=2";
 import * as views from "/assets/js/music-views.js?v=2";
 import { installEditing } from "/assets/js/music-edit.js?v=1";
 
