@@ -91,11 +91,22 @@ const UNPACK = (params, context, known) =>
 const REALM_FN_UPSTREAM = "$scramjet$setrealmfn";
 const REALM_FN = "$jet$setrealmfn_____";
 
+// A module script tagged outside the WASM rewriter (HTML tags, preloads and
+// dynamic imports) must get the same tail as a static import of it. Modules
+// are keyed by URL, so two spellings would run the script twice.
+function packQuery(query, rotate, encode) {
+  const mark = "%24module=module&%24io=";
+  const origin = query.slice(mark.length);
+  if (query.startsWith(mark) && !origin.includes("&"))
+    return "." + rotate("0".repeat(20) + origin, 1);
+  return encode(query);
+}
+
 const coreEdits = [
   // Building a frame URL.
   [
     'let g="";return c.toString()&&(g="?"+c.toString()),',
-    'let g="";return c.toString()&&(g="?_="+t.interface.codecEncode(c.toString())),',
+    `let g="";return c.toString()&&(g="?_="+(${packQuery})(c.toString(),${rotateTail},t.interface.codecEncode)),`,
   ],
   // Reading the metadata back off a frame request.
   [
@@ -170,7 +181,9 @@ async function readSource(name, sourceDir) {
 
 const [outDir, sourceDir] = process.argv.slice(2);
 if (!outDir) {
-  console.error("usage: node scripts/build-proxy-cdn.js <out-dir> [source-dir]");
+  console.error(
+    "usage: node scripts/build-proxy-cdn.js <out-dir> [source-dir]",
+  );
   process.exit(1);
 }
 mkdirSync(outDir, { recursive: true });

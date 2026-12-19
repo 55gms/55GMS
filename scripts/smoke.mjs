@@ -24,7 +24,7 @@ const forceSource = args.includes("--source");
 
 // The bundles frame-runtime.js, sw.js and embed.html load from jsDelivr.
 const CDN =
-  "https://cdn.jsdelivr.net/gh/55gms/assets@bfac352da7d391bcb68e867ca5e55f20ea2b0fb7/lib/";
+  "https://cdn.jsdelivr.net/gh/55gms/assets@e1101867771d1a075e9631de33c3869916151ffb/lib/";
 
 // Each check: a URL, the HTTP status we expect, and a substring the
 // Content-Type must contain. The SPA fallback answers unmatched routes with
@@ -33,7 +33,11 @@ const checks = [
   { url: "/embed.html", status: 200, type: "text/html" },
   { url: "/b", status: 200, type: "text/html" },
   { url: "/assets/js/frame-runtime.js", status: 200, type: "javascript" },
-  { url: "/assets/lib/vendor-net.js?v=3.0.1-1", status: 200, type: "javascript" },
+  {
+    url: "/assets/lib/vendor-net.js?v=3.0.1-1",
+    status: 200,
+    type: "javascript",
+  },
   { url: CDN + "vendor-core.js", status: 200, type: "javascript" },
   { url: CDN + "vendor-frame.js", status: 200, type: "javascript" },
   { url: CDN + "vendor-util.js", status: 200, type: "javascript" },
@@ -65,7 +69,11 @@ async function main() {
   const env = { ...process.env, PORT: String(PORT) };
   if (forceSource) env.STATIC_ROOT = "static";
 
-  const server = spawn("node", ["."], { cwd: ROOT, env, stdio: ["ignore", "pipe", "pipe"] });
+  const server = spawn("node", ["."], {
+    cwd: ROOT,
+    env,
+    stdio: ["ignore", "pipe", "pipe"],
+  });
   let serverLog = "";
   server.stdout.on("data", (d) => (serverLog += d));
   server.stderr.on("data", (d) => (serverLog += d));
@@ -101,7 +109,9 @@ async function main() {
       const body = await (await fetch(CDN + "vendor-core.js")).text();
       const defines = /self\.\$jet=/.test(body) && body.length > 1000;
       if (!defines) failed++;
-      console.log(`${defines ? "ok  " : "FAIL"} vendor-core defines $jet (${body.length} bytes)`);
+      console.log(
+        `${defines ? "ok  " : "FAIL"} vendor-core defines $jet (${body.length} bytes)`,
+      );
     } catch (err) {
       failed++;
       console.log(`FAIL reading vendor-core body: ${err.message}`);
@@ -110,7 +120,11 @@ async function main() {
     server.kill("SIGTERM");
   }
 
-  console.log(failed ? `\n[smoke] ${failed} check(s) FAILED` : `\n[smoke] all checks passed`);
+  console.log(
+    failed
+      ? `\n[smoke] ${failed} check(s) FAILED`
+      : `\n[smoke] all checks passed`,
+  );
   process.exitCode = failed ? 1 : 0;
 }
 

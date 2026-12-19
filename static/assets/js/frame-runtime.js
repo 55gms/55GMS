@@ -3,9 +3,10 @@
 window.frameRuntime = (() => {
   // The bundles are published to jsDelivr from 55gms/assets (lib/), pinned to
   // a commit so the URLs never change underneath a cached page. Built by
-  // scripts/build-proxy-cdn.js; sw.js and embed.html carry the same base.
+  // scripts/build-proxy-cdn.js; embed.html carries the same commit, and sw.js the
+  // one its worker bundle last changed in.
   const CDN_BASE =
-    "https://cdn.jsdelivr.net/gh/55gms/assets@bfac352da7d391bcb68e867ca5e55f20ea2b0fb7/lib/";
+    "https://cdn.jsdelivr.net/gh/55gms/assets@e1101867771d1a075e9631de33c3869916151ffb/lib/";
   // A new URL makes returning browsers install a second worker that cannot
   // take over while the old one still has frame requests pending, so the page
   // times out. Change it only when sw.js or the worker bundle changes.

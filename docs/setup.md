@@ -221,5 +221,7 @@ The origin must serve files directly, support byte ranges for seeking and return
 `/api/video/` and rejects redirects. The browser saves playback position locally.
 
 With this setting enabled, missing titles show an unavailable message and never
-fall back to a third-party player. With it unset, watch pages use a sandboxed
-FrameX embed. Its popup restrictions cannot filter ads within the video.
+fall back to a third-party player. With it unset, watch pages open FrameX
+through the site's proxy (`/embed.html`), so networks that block its domain can
+still play it. The frame is sandboxed against popups, which cannot filter ads
+within the video.
