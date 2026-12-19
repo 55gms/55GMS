@@ -23,15 +23,15 @@
   <meta name="google" content="notranslate" />
   <link rel="stylesheet" type="text/css" href="/assets/css/style.css?v=7" />
   <link rel="stylesheet" href="/assets/css/nav.css?v=7" />
-  <link rel="stylesheet" type="text/css" href="/misc/media/css/media.css?v=3" />
+  <link rel="stylesheet" type="text/css" href="/misc/media/css/media.css?v=10" />
   <title>Google</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="author" content="Rednotsus" />
   <meta http-equiv="Cache-control" content="public">
   <script src="/assets/js/script.js?v=28"></script>
 
-  <script src="/misc/media/js/homepage.js?v=3"></script>
-  <script src="/misc/media/js/search.js?v=3"></script>
+  <script src="/misc/media/js/homepage.js?v=8"></script>
+  <script src="/misc/media/js/search.js?v=5"></script>
   <script src="/assets/js/easteregg.min.js" async></script>
 </head>
 
@@ -43,45 +43,43 @@
       <a href="/a"><i class="fa-solid fa-box-archive">&nbsp;</i>Apps</a>
       <a href="/-"><i class="fa-solid fa-tv">&nbsp;</i>Media</a>
       <a href="/s"><i class="fa-solid fa-gears">&nbsp;</i>Settings</a>
-      <a href="/chat"><i class="fa-solid fa-comments">&nbsp;</i></a>
-      <a href="/profile"><i class="fa-solid fa-user"></i></a>
+      <a href="/chat" aria-label="Chat"><i class="fa-solid fa-comments">&nbsp;</i></a>
+      <a href="/profile" aria-label="Profile"><i class="fa-solid fa-user"></i></a>
     </div>
   </nav>
   <div class="site-ad-rail site-ad-rail--left site-ad-rail--gutter"><div data-55gms-ad data-size="160x600"></div></div>
   <div class="site-ad-rail site-ad-rail--right site-ad-rail--gutter"><div data-55gms-ad data-size="160x600"></div></div>
-  <br>
-  <h1>Movies/TV</h1>
-  <input tag="searchbar" placeholder="Enter the Movie/TV Name and press Enter!" class="form__input" autocomplete="off">
-  <h5 id="cooldownNotice" style="display: none;">Hold on! You're on cooldown.</h5><br><br>
-  <br>
-  <main id="bigDiv">
-    <h3 class="title">Trending</h3>
-    <div id="game-container">
-      <p id="text"></p>
-    </div>
-    <div class="site-ad"><div data-55gms-ad></div></div>
-    <div class="title-container">
-      <h3 class="title">Latest Movies &nbsp;&nbsp;
-      </h3>
-    </div>
-    <div class="scroll-container-wrapper">
-      <div class="scroll-container" id="movie-scroll-container">
-        <div id="movie-container">
-          <p id="text"></p>
+
+  <main class="media-main">
+    <h1 class="media-title">Movies/TV</h1>
+    <input tag="searchbar" placeholder="Search movies &amp; TV" aria-label="Search movies and TV" class="form__input" autocomplete="off">
+
+    <div id="bigDiv">
+      <h2 class="title">Trending</h2>
+      <div class="scroll-container-wrapper">
+        <div class="scroll-container" id="game-scroll-container">
+          <div id="game-container"></div>
         </div>
       </div>
-    </div>
-    <div class="site-ad"><div data-55gms-ad></div></div>
-    <div class="title-container">
-      <h3 class="title">Latest TV Shows
-      </h3>
-    </div>
-    <div class="scroll-container-wrapper">
-      <div class="scroll-container" id="tv-scroll-container">
-        <div id="tv-container">
-          <p id="text"></p>
+      <div class="site-ad"><div data-55gms-ad></div></div>
+      <h2 class="title">Latest Movies</h2>
+      <div class="scroll-container-wrapper">
+        <div class="scroll-container" id="movie-scroll-container">
+          <div id="movie-container"></div>
         </div>
       </div>
+      <div class="site-ad"><div data-55gms-ad></div></div>
+      <h2 class="title">Latest TV Shows</h2>
+      <div class="scroll-container-wrapper">
+        <div class="scroll-container" id="tv-scroll-container">
+          <div id="tv-container"></div>
+        </div>
+      </div>
+      <div class="site-ad"><div data-55gms-ad></div></div>
+      <h2 class="title" id="all-titles">All Movies &amp; TV, A&ndash;Z</h2>
+      <p class="az-count" id="all-count"></p>
+      <nav class="az-jump" id="az-jump" aria-label="Jump to a letter"></nav>
+      <div id="all-container"></div>
     </div>
   </main>
 
