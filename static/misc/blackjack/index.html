@@ -17,7 +17,7 @@
       data-compat=""
     ></script>
     <base
-      href="https://cdn.jsdelivr.net/gh/55gms/assets@4ebbf320cce3e813e4c3150b7c5b19a78d7e6e30/misc/blackjack/"
+      href="https://cdn.jsdelivr.net/gh/55gms/assets@33475b960e4f8f09400901bc46bd9b08560de9a0/misc/blackjack/"
     />
     <link rel="preload" href="express.webp" as="image" />
     <link rel="stylesheet" href="rail.css" />
@@ -25,9 +25,10 @@
   </head>
   <body>
     <section id="station">
-      <div id="lights"></div>
+      <div id="lights" aria-hidden="true"></div>
+      <div id="host" aria-hidden="true"></div>
       <nav>
-        <img src="logo.webp" alt="Last Stop Blackjack" />
+        <h1 aria-label="Last Stop Blackjack"></h1>
         <button id="board" class="red" disabled>Boarding…</button>
         <button data-rules>How to play</button>
       </nav>
@@ -38,7 +39,7 @@
       </header>
       <aside>
         <div id="porter"></div>
-        <div id="quip"></div>
+        <div id="quip" aria-live="polite"></div>
       </aside>
       <div id="house"></div>
       <div id="result" role="status"></div>
