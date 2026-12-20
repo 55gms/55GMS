@@ -11,9 +11,10 @@ client already expects. 55GMS players only play each other.
 
 ## 8 Ball Pool
 
-The game opens in computer mode. **Online** offers a public quick match or a
-private table with a six-character code. Both players must accept a rematch.
-Leaving closes the table. Computer and same-device matches work offline.
+The Lucky Cat title screen offers **Play computer**, **Two players** on the
+same device, and **Play online**. Online players can join a public quick match
+or use a six-character code for a private table. Both players must accept a
+rematch. Leaving closes the table. Computer and same-device matches work offline.
 
 The game connects to `/api/mp/pool/ws` on the page host. For local development,
 set `localStorage["gms-mp-base"] = "ws://localhost:8093/api/mp"` on the site.

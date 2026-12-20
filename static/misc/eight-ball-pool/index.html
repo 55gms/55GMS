@@ -6,7 +6,8 @@
       name="viewport"
       content="width=device-width, initial-scale=1, viewport-fit=cover"
     />
-    <title>8 Ball Pool</title>
+    <title>8 Ball Pool · Lucky Cat</title>
+    <meta name="theme-color" content="#08091d" />
     <script src="/assets/js/save-agent.js?v=4"></script>
     <script
       src="https://cdn.jsdelivr.net/gh/55gms/gms-ads@b995962daa60e71ea2ab3bdaf6e10f8c6853a7fe/embed/dist/sdk.min.js"
@@ -17,17 +18,109 @@
     ></script>
     <script src="/assets/js/cdn-compat.js"></script>
     <base
-      href="https://cdn.jsdelivr.net/gh/55gms/assets@815fc1819ca3feb044b5a85e62ec1f3914b4e3d4/misc/eight-ball-pool/"
+      href="https://cdn.jsdelivr.net/gh/55gms/assets@1e67f3d831bcecda36d456598a7419e4992b0cd9/misc/eight-ball-pool/"
     />
     <link rel="stylesheet" href="pool.css" />
     <script type="module" src="pool.js"></script>
   </head>
   <body>
-    <main>
+    <svg class="sprites" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="cat" viewBox="0 0 32 32">
+        <path
+          fill="#090a1d"
+          d="M2 2h4v2h3v2h3v1h8V6h3V4h3V2h4v14h1v7h-2v3h-4v2h-3v2H10v-2H7v-2H3v-3H1v-7h1Z"
+        />
+        <path
+          fill="var(--fur, #24213c)"
+          d="M4 4h2v2h3v2h3v1h8V8h3V6h3V4h2v13h1v5h-2v2h-4v2H9v-2H5v-2H3v-5h1Z"
+        />
+        <path
+          fill="#f47a63"
+          d="M5 7h1v1h2v2h2v1H7v2H5zm22 0h-1v1h-2v2h-2v1h3v2h2z"
+        />
+        <path
+          fill="var(--highlight,#504567)"
+          d="M10 10h4v4h-2v-2h-2zm6 0h3v3h-3zM4 17h2v2H4zm22 0h2v2h-2z"
+        />
+        <path
+          fill="#090a1d"
+          d="M6 14h3v1h3v1h2v5H8v-1H6zm20 0h-3v1h-3v1h-2v5h6v-1h2z"
+        />
+        <path
+          fill="var(--eyes,#ffc03d)"
+          d="M7 16h2v3h2v-2h2v3H8v-1H7zm18 0h-2v3h-2v-2h-2v3h5v-1h1z"
+        />
+        <path
+          fill="#ffe9bb"
+          d="M0 20h5v1H0zm32 0h-5v1h5zM1 24h5v-1H1zm30 0h-5v-1h5z"
+        />
+        <path fill="#ff9877" d="M14 21h4v1h-1v1h-2v-1h-1Z" />
+        <path
+          fill="#d42e35"
+          d="M8 25h5v1h9v-1h3v3h-5v2h-9v-2H8zm16 2h4v2h2v2h-5v-2h-1z"
+        />
+        <path fill="#ffcb44" d="M15 28h3v3h-3z" />
+      </symbol>
+      <symbol id="globe" viewBox="0 0 20 20">
+        <path
+          fill-rule="evenodd"
+          d="M6 1h8v2h3v3h2v8h-2v3h-3v2H6v-2H3v-3H1V6h2V3h3zM5 5v2H3v2h3V5zm10 0v2h2v2h-3V5zM8 9h4V5h-1V3H9v2H8zm0 2h4v4h-1v2H9v-2H8zm-3 4v-2H3v-2h3v4zm10 0v-2h2v-2h-3v4z"
+        />
+      </symbol>
+      <symbol id="versus" viewBox="0 0 20 20">
+        <path
+          d="M3 3h6v6H3zm9 0h5v6h-5zM2 11h8v2h1v4H1v-4h1zm10 0h6v2h1v4h-6v-5h-1z"
+        />
+      </symbol>
+      <symbol id="speaker" viewBox="0 0 20 20">
+        <path d="M1 7h4V5h2V3h3v14H7v-2H5v-2H1z" />
+        <path class="waves" d="M12 7h2v6h-2zm3-3h2v3h2v6h-2v3h-2v-3h2V7h-2z" />
+        <path
+          class="mute"
+          d="M12 7h2v2h2V7h2v2h-2v2h2v2h-2v-2h-2v2h-2v-2h2V9h-2z"
+        />
+      </symbol>
+    </svg>
+    <div id="home">
+      <div class="scene" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="selection">
+        <h1>
+          <span class="club">Lucky Cat</span
+          ><img src="title.svg" alt="8 Ball Pool" />
+        </h1>
+        <nav aria-label="Choose a game">
+          <button id="cpu" class="primary">
+            <svg aria-hidden="true"><use data-icon="cat" /></svg>Play computer
+          </button>
+          <button id="local" title="Two players on this device">
+            <svg aria-hidden="true"><use data-icon="versus" /></svg>Two players
+          </button>
+          <button id="playOnline">
+            <svg aria-hidden="true"><use data-icon="globe" /></svg>Play online
+          </button>
+          <button class="plain" id="how">How to play</button>
+        </nav>
+      </div>
+      <button
+        class="sound"
+        aria-label="Sound"
+        aria-pressed="true"
+        title="Toggle sound"
+      >
+        <svg aria-hidden="true"><use data-icon="speaker" /></svg>
+      </button>
+    </div>
+    <main hidden>
       <header>
-        <section id="left"></section>
-        <h1><span>8</span> Ball Pool</h1>
-        <section id="right"></section>
+        <section id="left">
+          <svg class="portrait" aria-hidden="true"><use data-icon="cat" /></svg>
+          <div class="score"></div>
+        </section>
+        <img class="mark" src="title.svg" alt="8 Ball Pool" />
+        <section id="right">
+          <svg class="portrait" aria-hidden="true"><use data-icon="cat" /></svg>
+          <div class="score"></div>
+        </section>
       </header>
       <div class="stage">
         <canvas
@@ -37,34 +130,32 @@
           tabindex="0"
           aria-label="Pool table. Tap to aim or use left and right arrows. Adjust power with up and down. Press space to shoot."
         ></canvas>
+        <div id="winner" hidden aria-hidden="true">
+          <svg class="portrait"><use data-icon="cat" /></svg>
+          <strong></strong>
+        </div>
       </div>
-      <p id="status" role="status">Loading table…</p>
+      <p id="status" role="status"></p>
       <footer>
-        <button
-          id="menu"
-          aria-label="New game and rules"
-          title="New game and rules"
-        >
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M3 5h18M3 12h18M3 19h18" />
+        <button id="menu" aria-label="Game menu" title="Game menu">
+          <svg viewBox="0 0 20 20" aria-hidden="true">
+            <path d="M2 3h16v3H2zm0 6h16v3H2zm0 6h16v3H2z" />
           </svg>
-          <span>Game</span>
         </button>
-        <button id="online">Online</button>
+        <button id="online" aria-label="Online play" title="Online play">
+          <svg aria-hidden="true"><use data-icon="globe" /></svg
+          ><span>Online</span>
+        </button>
         <button
-          id="sound"
+          class="sound"
           aria-label="Sound"
           aria-pressed="true"
           title="Toggle sound"
         >
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M3 9v6h4l6 5V4L7 9Z" />
-            <path id="waves" d="M16 8q4 4 0 8m3-11q7 7 0 14" />
-            <path id="mute" d="m16 9 6 6m0-6-6 6" />
-          </svg>
+          <svg aria-hidden="true"><use data-icon="speaker" /></svg>
         </button>
-        <label
-          ><span>Power</span> <output for="power">85%</output>
+        <label for="power"
+          ><span>Power</span>
           <input
             type="range"
             aria-label="Shot power"
@@ -73,40 +164,51 @@
             max="100"
             value="85"
           />
+          <output for="power">85%</output>
         </label>
-        <button id="shoot" disabled>Shoot</button>
+        <button id="shoot" class="primary" disabled>Shoot</button>
       </footer>
     </main>
     <dialog id="game" aria-labelledby="heading">
-      <h2 id="heading">New game</h2>
-      <button id="cpu">Play computer</button>
-      <button id="local">Two players on this device</button>
-      <button id="playOnline">Play online</button>
+      <h2 id="heading">Game menu</h2>
+      <button class="primary" id="close">Resume</button>
+      <button id="again">Restart game</button>
+      <button id="rulesButton">How to play</button>
+      <button id="title">Title screen</button>
       <button id="leave" hidden>Leave online match</button>
-      <h3>House rules</h3>
+    </dialog>
+    <dialog id="rules" aria-labelledby="rulesTitle">
+      <h2 id="rulesTitle">How to play</h2>
+      <h3>Line up your shot</h3>
       <p>
-        Tap or drag on the felt to aim. Set the power, then shoot. Use ← → for
-        fine aim, ↑ ↓ for power and Space to shoot.
+        Tap or drag on the felt to aim. A red line means you’ll hit the wrong
+        ball first. Set the power and press Shoot.
       </p>
       <p>
-        Your first legal pot sets solids or stripes. Hit your group first and
-        sink one to keep shooting.
+        Use ← → to aim, Shift for finer adjustments, ↑ ↓ for power and Space to
+        shoot.
+      </p>
+      <h3>Solids or stripes?</h3>
+      <p>
+        Your first legal pot sets your group. Hit your group first and sink one
+        to keep shooting.
       </p>
       <p>
-        Scratch, miss every ball or hit the wrong group first and your opponent
-        gets to place the cue ball.
+        Sink the cue ball, miss every ball or hit the wrong group first and your
+        opponent gets to place the cue ball.
       </p>
+      <h3>Save the 8 for last</h3>
       <p>
         Clear your group, then sink the 8 on a separate shot. Sink it early or
         on a foul and you lose.
       </p>
-      <button id="close">Resume</button>
+      <form method="dialog"><button class="primary">Got it</button></form>
     </dialog>
     <dialog id="lobby" aria-labelledby="onlineTitle">
       <h2 id="onlineTitle">Play online</h2>
       <p id="notice" role="status"></p>
       <div id="options">
-        <button id="quick">Quick match</button>
+        <button class="primary" id="quick">Quick match</button>
         <h3>Play a friend</h3>
         <button id="host">Create private table</button>
         <form id="join">
@@ -128,7 +230,7 @@
         <strong id="room"></strong>
         <button id="copy">Copy code</button>
       </div>
-      <button id="cancel">Back</button>
+      <button id="cancel" class="plain">Back</button>
     </dialog>
   </body>
 </html>
