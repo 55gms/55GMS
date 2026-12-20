@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>Last Stop Blackjack</title>
+    <meta name="theme-color" content="#08091d" />
+    <script src="/assets/js/save-agent.js?v=4"></script>
+    <script
+      src="https://cdn.jsdelivr.net/gh/55gms/gms-ads@b995962daa60e71ea2ab3bdaf6e10f8c6853a7fe/embed/dist/sdk.min.js"
+      integrity="sha384-TshTwF2bDJgpoZFNenR6Wn1Ldh7BMyNG42LqxG2OTTuBEUk0+Nabn9pIPCWz5AIT"
+      crossorigin="anonymous"
+      data-game-id="blackjack"
+      data-compat=""
+    ></script>
+    <base
+      href="https://cdn.jsdelivr.net/gh/55gms/assets@4ebbf320cce3e813e4c3150b7c5b19a78d7e6e30/misc/blackjack/"
+    />
+    <link rel="preload" href="express.webp" as="image" />
+    <link rel="stylesheet" href="rail.css" />
+    <script type="module" src="rail.js"></script>
+  </head>
+  <body>
+    <section id="station">
+      <div id="lights"></div>
+      <nav>
+        <img src="logo.webp" alt="Last Stop Blackjack" />
+        <button id="board" class="red" disabled>Boarding…</button>
+        <button data-rules>How to play</button>
+      </nav>
+    </section>
+    <main hidden>
+      <header>
+        <span>Bank <b id="bank"></b></span><span>Bet <b id="bet"></b></span>
+      </header>
+      <aside>
+        <div id="porter"></div>
+        <div id="quip"></div>
+      </aside>
+      <div id="house"></div>
+      <div id="result" role="status"></div>
+      <div id="hands"></div>
+      <footer id="actions"></footer>
+    </main>
+    <div id="tools">
+      <button id="audio" aria-label="Sound" aria-pressed="true">
+        <svg viewBox="0 0 32 32">
+          <path fill="currentColor" d="M3 12h6l8-7v22l-8-7H3z" />
+          <path id="waves" d="M20 10q6 6 0 12M24 6q10 10 0 20" />
+          <path id="cross" d="M21 12l8 8m0-8-8 8" />
+        </svg>
+      </button>
+      <button id="pause" aria-label="Pause" hidden>
+        <svg viewBox="0 0 32 32">
+          <path stroke-width="5" d="M10 6v20M22 6v20" />
+        </svg>
+      </button>
+    </div>
+    <dialog id="ticket" aria-labelledby="heading">
+      <h2 id="heading"></h2>
+      <article hidden>
+        <p>
+          Beat the conductor without going over 21. Faces count 10. Aces count 1
+          or 11.
+        </p>
+        <p>
+          <strong>Hit</strong> to draw. <strong>Stand</strong> to keep your
+          total. On your first two cards, <strong>double</strong> your bet for
+          one last card or <strong>split</strong> equal values into two bets.
+        </p>
+        <p>
+          Split once. Split aces get one card each. The dealer stands on all
+          17s. Ties return your bet.
+        </p>
+        <p>
+          A first-deal 21 pays 3:2. Other wins pay 1:1. Out of chips? Board
+          again with 500.
+        </p>
+      </article>
+      <button id="resume" class="red"></button>
+      <button data-rules>How to play</button>
+      <button id="exit">Main menu</button>
+    </dialog>
+  </body>
+</html>
