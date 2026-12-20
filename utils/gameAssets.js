@@ -9,7 +9,7 @@ import { getStaticCacheControl } from "./httpPerformance.js";
 // `location`). A file that is no longer on disk here is fetched from the mirror
 // and passed through, so those requests keep working from the same origin.
 const DEFAULT_BASE =
-  "https://cdn.jsdelivr.net/gh/55gms/assets@815fc1819ca3feb044b5a85e62ec1f3914b4e3d4/misc/";
+  "https://cdn.jsdelivr.net/gh/55gms/assets@347207e8f0fc0087ead94d89634dd129a8ba38de/misc/";
 
 // Pages are always served from disk: jsDelivr serves HTML as plain text.
 const PAGE = /\.html?$/i;
