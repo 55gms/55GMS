@@ -1,14 +1,14 @@
 <!doctype html>
 <html lang="en">
   <head>
-  <script src="/assets/js/save-agent.js?v=4"></script>
-  <script
-    src="https://cdn.jsdelivr.net/gh/55gms/gms-ads@b995962daa60e71ea2ab3bdaf6e10f8c6853a7fe/embed/dist/sdk.min.js"
-    integrity="sha384-TshTwF2bDJgpoZFNenR6Wn1Ldh7BMyNG42LqxG2OTTuBEUk0+Nabn9pIPCWz5AIT"
-    crossorigin="anonymous"
-    data-game-id="texas-holdem-poker"
-    data-compat=""
-  ></script>
+    <script src="/assets/js/save-agent.js?v=4"></script>
+    <script
+      src="https://cdn.jsdelivr.net/gh/55gms/gms-ads@b995962daa60e71ea2ab3bdaf6e10f8c6853a7fe/embed/dist/sdk.min.js"
+      integrity="sha384-TshTwF2bDJgpoZFNenR6Wn1Ldh7BMyNG42LqxG2OTTuBEUk0+Nabn9pIPCWz5AIT"
+      crossorigin="anonymous"
+      data-game-id="texas-holdem-poker"
+      data-compat=""
+    ></script>
     <meta charset="utf-8" />
     <meta
       name="viewport"
@@ -17,67 +17,105 @@
     <title>Texas Holdem Poker</title>
     <script src="/assets/js/cdn-compat.js"></script>
     <base
-      href="https://cdn.jsdelivr.net/gh/55gms/assets@c7a24942d95bde2ba5625f3457022412cff01bca/misc/texas-holdem-poker/"
+      href="https://cdn.jsdelivr.net/gh/55gms/assets@db1b8df8a55e9f4eb3e571eef048d757c427ce7a/misc/texas-holdem-poker/"
+    />
+    <link rel="preload" href="saloon.webp" as="image" />
+    <link
+      rel="preload"
+      href="jersey-10.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
     />
     <link rel="stylesheet" href="poker.css" />
     <script type="module" src="poker.js"></script>
   </head>
-  <body>
+  <body class="lobby">
     <header>
-      <h1>Texas Hold’em</h1>
-      <small>No limit · Blinds 5/10</small>
+      <h1><img src="title.webp" alt="Texas Hold’em" /></h1>
+      <div class="round">
+        <span id="street"></span>
+        <small>No limit · Blinds 5/10</small>
+      </div>
       <button id="code" title="Copy the table code" hidden></button>
       <button id="bots" title="Fill empty seats with bots" hidden></button>
-      <button id="sound" aria-label="Sound" title="Sound" aria-pressed="true">
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M3 9v6h4l6 5V4L7 9Z" />
-          <path class="waves" d="M16 8q4 4 0 8m3-11q7 7 0 14" />
-          <path class="mute" d="m16 9 6 6m0-6-6 6" />
-        </svg>
-      </button>
+      <button
+        class="sound"
+        aria-label="Sound"
+        title="Sound"
+        aria-pressed="true"
+      ></button>
       <button id="open">Menu</button>
     </header>
     <main>
       <div id="table">
         <div class="felt"></div>
         <div id="pot"></div>
-        <div id="board"></div>
+        <div id="board" role="group" aria-label="Community cards"></div>
         <p id="message" role="status"></p>
         <div id="hint"></div>
-        <button id="rebuy" hidden>Get 1,000 chips</button>
+        <button id="rebuy" class="gold" hidden>Get 1,000 chips</button>
       </div>
     </main>
     <footer id="actions">
-      <button id="fold" title="Fold (F)" disabled>Fold</button>
-      <button id="call" title="Check or call (C)" disabled>Check</button>
+      <button id="fold" class="red" title="Fold (F)" disabled>Fold</button>
+      <button id="call" class="green" title="Check or call (C)" disabled>
+        Check
+      </button>
       <div class="shares">
         <button data-share="0.5" disabled>½ pot</button>
         <button data-share="1" disabled>Pot</button>
         <button data-share="all" disabled>All in</button>
       </div>
       <input id="amount" type="range" aria-label="Raise amount" disabled />
-      <button id="raise" title="Bet or raise (R)" disabled>Raise</button>
+      <button id="raise" class="gold" title="Bet or raise (R)" disabled>
+        Raise
+      </button>
     </footer>
 
     <dialog id="menu" aria-labelledby="menuTitle">
-      <h2 id="menuTitle">Texas Hold’em Poker</h2>
-      <p id="notice" role="status" hidden></p>
-      <div id="playing" class="stacked" hidden>
-        <button id="resume">Back to the table</button>
-        <button id="leave">Leave table</button>
-      </div>
-      <div id="choices">
-        <p>Everyone starts with 1,000 chips. They’re free, and so are refills.</p>
-        <div class="stacked">
-          <button id="quick">Play online</button>
-          <button id="solo">Play the computer</button>
+      <div class="menu-inner">
+        <h2 id="menuTitle">
+          <img src="title.webp" alt="Texas Hold’em Poker" />
+        </h2>
+        <p id="notice" role="status" hidden></p>
+        <div id="home" class="stacked">
+          <button id="quick" class="gold">
+            <svg viewBox="0 0 20 20" aria-hidden="true">
+              <path
+                fill-rule="evenodd"
+                d="M6 1h8v2h3v3h2v8h-2v3h-3v2H6v-2H3v-3H1V6h2V3h3zM9 3v2H8v4h4V5h-1V3zm-3 2H5v2H3v2h3zm8 0v4h3V7h-2V5zM3 11v2h2v2h1v-4zm5 0v4h1v2h2v-2h1v-4zm6 0v4h1v-2h2v-2z"
+              />
+            </svg>
+            Play online
+          </button>
+          <button id="solo" class="green">
+            <svg viewBox="0 0 20 20" aria-hidden="true">
+              <path
+                d="M5 4h4v1h2V4h4v2h1v5H4V6h1zM0 10h2v2h2v1h12v-1h2v-2h2v4h-2v1h-3v1H5v-1H2v-1H0z"
+              />
+            </svg>
+            Play solo
+          </button>
+          <button id="friends" class="red">
+            <svg viewBox="0 0 20 20" aria-hidden="true">
+              <path
+                d="M4 3h5v1h1v5H9v1H4V9H3V4h1zM2 12h9v1h2v5H0v-5h2zM12 4h5v1h1v4h-1v1h-5zm1 8h5v1h2v5h-5v-5h-2z"
+              />
+            </svg>
+            Play with friends
+          </button>
         </div>
-        <fieldset>
-          <legend>Play with friends</legend>
+        <div id="playing" class="stacked" hidden>
+          <button id="resume" class="gold">Back to table</button>
+          <button id="leave">Leave table</button>
+        </div>
+        <section id="private" class="panel" hidden>
+          <h3>Private table</h3>
+          <label for="myName">Your name</label>
           <input
             id="myName"
-            aria-label="Your name at the table"
-            placeholder="Your name"
+            placeholder="Optional"
             maxlength="12"
             autocomplete="off"
             spellcheck="false"
@@ -86,7 +124,8 @@
             ><input id="withBots" type="checkbox" checked />Fill empty seats
             with bots</label
           >
-          <button id="create">Create a private table</button>
+          <button id="create" class="gold">Create table</button>
+          <div class="divider">or join a friend</div>
           <form id="join">
             <input
               id="joinCode"
@@ -99,30 +138,42 @@
               autocapitalize="characters"
               spellcheck="false"
             />
-            <button>Join</button>
+            <button class="green">Join</button>
           </form>
-        </fieldset>
+        </section>
+        <section id="guide" class="panel" hidden>
+          <h3>How to play</h3>
+          <p>
+            Start with 1,000 chips. Refills are free. Play solo against bots,
+            join a public table online or share a private table code.
+          </p>
+          <p>
+            Pick the best five cards from the two in your hand and the five on
+            the table. You also win if everyone else folds.
+          </p>
+          <p>
+            Check to pass, call to match the bet, raise to bet more or fold to
+            sit out the hand. Blinds are 5 and 10.
+          </p>
+          <h4>Strongest to weakest</h4>
+          <ol id="hands"></ol>
+          <p>
+            <kbd>F</kbd> Fold · <kbd>C</kbd> Check or call ·
+            <kbd>R</kbd> Raise<br />
+            <kbd>↑</kbd> <kbd>↓</kbd> Change amount
+          </p>
+        </section>
+        <div class="utilities">
+          <button id="help">How to play</button>
+          <button id="back" hidden>Back</button>
+          <button
+            class="sound"
+            aria-label="Sound"
+            title="Sound"
+            aria-pressed="true"
+          ></button>
+        </div>
       </div>
-      <details>
-        <summary>How to play</summary>
-        <p>
-          Make the best five-card hand from your two cards and the five on the
-          table, or bet until everyone else folds. Keys: F folds, C checks or
-          calls, R raises, and ↑ ↓ change the amount.
-        </p>
-        <p>Hands, best first:</p>
-        <ol>
-          <li>Straight flush: five in a row, one suit</li>
-          <li>Four of a kind</li>
-          <li>Full house: three of a kind and a pair</li>
-          <li>Flush: five of one suit</li>
-          <li>Straight: five in a row</li>
-          <li>Three of a kind</li>
-          <li>Two pair</li>
-          <li>Pair</li>
-          <li>High card</li>
-        </ol>
-      </details>
     </dialog>
   </body>
 </html>
