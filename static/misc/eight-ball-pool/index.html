@@ -18,7 +18,7 @@
     ></script>
     <script src="/assets/js/cdn-compat.js"></script>
     <base
-      href="https://cdn.jsdelivr.net/gh/55gms/assets@1e67f3d831bcecda36d456598a7419e4992b0cd9/misc/eight-ball-pool/"
+      href="https://cdn.jsdelivr.net/gh/55gms/assets@1897230c06c50338f1263fc1d6f8c448f7e0aae9/misc/eight-ball-pool/"
     />
     <link rel="stylesheet" href="pool.css" />
     <script type="module" src="pool.js"></script>
@@ -154,6 +154,14 @@
         >
           <svg aria-hidden="true"><use data-icon="speaker" /></svg>
         </button>
+        <button
+          id="spin"
+          title="Cue ball spin (S)"
+          aria-haspopup="dialog"
+          aria-controls="picker"
+        >
+          <i class="tip-ball" aria-hidden="true"></i><span>Spin</span>
+        </button>
         <label for="power"
           ><span>Power</span>
           <input
@@ -169,6 +177,27 @@
         <button id="shoot" class="primary" disabled>Shoot</button>
       </footer>
     </main>
+    <dialog id="picker" aria-labelledby="spinTitle">
+      <h2 id="spinTitle">Cue spin</h2>
+      <p id="spinHelp">
+        Drag the dot or use the arrow keys. Hit high to follow, low to draw
+        back, or off-center to change a bank.
+      </p>
+      <form method="dialog">
+        <button
+          id="tip"
+          type="button"
+          class="tip-ball"
+          aria-label="Cue ball contact point"
+          aria-describedby="spinHelp contact"
+        ></button>
+        <p id="contact" role="status">Center ball</p>
+        <div>
+          <button id="center" type="button">Reset</button>
+          <button class="primary">Done</button>
+        </div>
+      </form>
+    </dialog>
     <dialog id="game" aria-labelledby="heading">
       <h2 id="heading">Game menu</h2>
       <button class="primary" id="close">Resume</button>
@@ -187,6 +216,11 @@
       <p>
         Use ← → to aim, Shift for finer adjustments, ↑ ↓ for power and Space to
         shoot.
+      </p>
+      <p>
+        Press S or the cue ball button to set spin for one shot. Aim above
+        center to follow the ball or below to pull back. Left and right spin
+        change the rebound off a cushion.
       </p>
       <h3>Solids or stripes?</h3>
       <p>

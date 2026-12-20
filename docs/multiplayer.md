@@ -18,8 +18,11 @@ rematch. Leaving closes the table. Computer and same-device matches work offline
 
 The game connects to `/api/mp/pool/ws` on the page host. For local development,
 set `localStorage["gms-mp-base"] = "ws://localhost:8093/api/mp"` on the site.
-The Node server validates shots and cue placement and sends the settled table
-after each shot. Keep `games/pool/table.js` in 55gms/multiplayer identical to
+Aim previews and shots include an optional `spin` object. Its `side` (right
+positive) and `top` (follow positive) coordinates describe a point in the unit
+disk relative to the cue. Omitted spin defaults to a center hit. The Node
+server validates the shot and cue placement, relays the stroke to both players,
+and sends the settled table after each shot. Keep `games/pool/table.js` in 55gms/multiplayer identical to
 `misc/eight-ball-pool/table.js` in 55gms/assets when changing physics or rules.
 
 ## Texas Holdem Poker
