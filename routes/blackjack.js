@@ -115,6 +115,12 @@ export default async function blackjackRoutes(router) {
         ),
       );
       internal.post(
+        "/void",
+        handle((body) =>
+          blackjack.voidBet(String(body.uuid || ""), body.source),
+        ),
+      );
+      internal.post(
         "/settle",
         handle((body) => blackjack.settle(String(body.uuid || ""), body)),
       );

@@ -100,7 +100,7 @@ the platform). Up to five seats; guests at shared tables sit with a 500-chip
 table stack that lasts the visit, and accounts bet real chips. Before the
 deal the server takes each account's bet with `/internal/bet { uuid, source,
 amount }` (source `bj:<room>:<round>:<uuid>:0`; a double or split is `:1`,
-`:2`…; at most 10,000 a source; 409 `chips` sits the player out). After the
+`:2`…; at most 10,000 a source; 409 `chips` sits the player out). A bet whose reply was lost is given back with `/internal/void { uuid, source }` (`{ chips, voided }`, once; 409 `settled` after its round is paid), and voided bets do not count towards `staked`. After the
 round, `/internal/settle { uuid, source, paid, staked, stop, events, won,
 streak }` (source `bj:<room>:<round>:<uuid>`) pays it once: `staked` may not
 exceed the bets taken under that source's `:n` sources, `paid` is at most five
