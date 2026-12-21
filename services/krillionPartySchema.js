@@ -4,6 +4,13 @@
 // (index.js); setup-db.js and scripts/add-krillion-party.js do the same by
 // hand. Every statement is safe to re-run.
 export const KRILLION_PARTY_SCHEMA = [
+  `CREATE TABLE IF NOT EXISTS krillion_dives (
+    uuid VARCHAR(255) NOT NULL REFERENCES users(uuid) ON DELETE CASCADE,
+    dive TEXT NOT NULL,
+    score INTEGER NOT NULL CHECK (score BETWEEN 0 AND 700),
+    played_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    PRIMARY KEY (uuid, dive)
+  )`,
   `CREATE TABLE IF NOT EXISTS krillion_party_ratings (
      uuid VARCHAR(255) PRIMARY KEY REFERENCES users(uuid) ON DELETE CASCADE,
      rating DOUBLE PRECISION NOT NULL DEFAULT 1200,

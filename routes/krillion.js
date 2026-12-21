@@ -2,6 +2,7 @@ import accepts from "accepts";
 import zlib from "node:zlib";
 import { rateLimit } from "../utils/rateLimit.js";
 import {
+  currentDiveDate,
   findAnswer,
   getDay,
   getDayFor,
@@ -10,7 +11,11 @@ import {
   isDate,
 } from "../services/krillion.js";
 import { recordScore } from "../services/krillionScores.js";
-import { findInPrompt, poolForParty } from "../services/krillionPool.js";
+import {
+  getPool,
+  findInPrompt,
+  poolForParty,
+} from "../services/krillionPool.js";
 import { getGame } from "../services/krillionUnlimited.js";
 import { readSession, createScopedToken } from "../utils/sessionToken.js";
 import { requireMultiplayerServer } from "../utils/mpInternal.js";
@@ -22,18 +27,34 @@ import { requireMultiplayerServer } from "../utils/mpInternal.js";
 // - Puffer Party's token (/party/token); the game itself runs on the
 //   multiplayer server, which reads the pool and the accounts through
 //   /internal/* (MP_SHARED_SECRET)
-// Everything else the real site offers (Krillion accounts, friends, the
-// archive, packs) needs its live servers, and the page sends those links to
-// the proxy instead.
+// - GMS profiles, friend scores and the local archive and themed packs.
 const MAX_ANSWER_LENGTH = 120;
 const PARTY_TOKEN_TTL_MS = 12 * 60 * 60 * 1000;
 
-// Puffer Party's accounts and ratings (services/krillionParty.js), set by
-// index.js when the database and the multiplayer secret are configured.
-// Without them every player is a guest.
+let accounts = null;
 let party = null;
-export function enableKrillionParty(service) {
-  party = service;
+export function enableKrillionParty(service, multiplayer = true) {
+  accounts = service;
+  if (multiplayer) party = service;
+}
+
+async function finish(req, dive, score) {
+  const uuid = readSession(req)?.uuid;
+  if (
+    !accounts ||
+    !uuid ||
+    !Number.isInteger(score) ||
+    score < 0 ||
+    score > 700
+  )
+    return false;
+  try {
+    await accounts.saveDive(uuid, dive, score);
+    return true;
+  } catch (error) {
+    console.error("[krillion] saving dive:", error.message);
+    return false;
+  }
 }
 
 export default async function krillionRoutes(router) {
@@ -146,6 +167,7 @@ export default async function krillionRoutes(router) {
       if (date !== req.krillionDay.date || !Number.isFinite(score)) {
         return res.send({ ok: true });
       }
+      await finish(req, "daily:" + date, score);
       try {
         const { betterThan, dist } = await recordScore(
           date,
@@ -227,13 +249,16 @@ export default async function krillionRoutes(router) {
       }
       const entry = req.unlimited.rounds.find((r) => r.round === round);
       if (!entry) return res.status(400).send({ error: "Unknown round" });
-      if (typeof answer !== "string" || answer.length > MAX_ANSWER_LENGTH) {
-        return res.send({ accepted: false });
-      }
+      // The client posts a finish only after all seven rounds have a
+      // receipt. These mark completed rounds, not proof of a ranked score.
+      const receipt = version + ":" + round;
+      if (typeof answer !== "string" || answer.length > MAX_ANSWER_LENGTH)
+        return res.send({ accepted: false, receipt });
       const found = findInPrompt(entry.prompt, answer);
-      if (!found) return res.send({ accepted: false });
+      if (!found) return res.send({ accepted: false, receipt });
       res.send({
         accepted: true,
+        receipt,
         tier: found.tier,
         score: found.score,
         answer: found.answer,
@@ -242,10 +267,66 @@ export default async function krillionRoutes(router) {
     },
   );
 
-  // There is no leaderboard for Unlimited here.
-  router.post("/unlimited/:game/complete", (req, res) => {
-    res.send({ ok: true });
+  router.post(
+    "/unlimited/:game/complete",
+    { preHandler: [completeLimit, unlimitedGame] },
+    async (req, res) => {
+      const { version, score } = req.body ?? {};
+      if (version !== req.unlimited.version)
+        return res.status(409).send({ error: "This dive changed" });
+      await finish(req, "unlimited:" + req.unlimited.game, score);
+      res.send({ ok: true });
+    },
+  );
+
+  router.get("/account", async (req, res) => {
+    const uuid = readSession(req)?.uuid;
+    if (!uuid) return res.status(401).send({ error: "Sign in to 55GMS" });
+    if (!accounts)
+      return res.status(503).send({ error: "GMS profiles are unavailable" });
+    const profile = await accounts.profile(uuid, currentDiveDate());
+    if (!profile)
+      return res
+        .status(403)
+        .send({ error: "Choose a GMS handle in your profile first" });
+    res.send(profile);
   });
+
+  router.get("/library", async () => [...(await getPool()).dives.keys()]);
+  router.get("/library/:id", async (req, res) => {
+    const dive = (await getPool()).dives.get(req.params.id);
+    if (!dive) return res.status(404).send({ error: "Dive unavailable" });
+    res.send(dive.map((p) => p.text));
+  });
+  router.post(
+    "/library/:id",
+    { preHandler: completeLimit },
+    async (req, res) => {
+      const dive = (await getPool()).dives.get(req.params.id);
+      const answers = req.body?.answers;
+      if (
+        !dive ||
+        !Array.isArray(answers) ||
+        answers.length !== 7 ||
+        answers.some(
+          (a) => typeof a !== "string" || a.length > MAX_ANSWER_LENGTH,
+        )
+      )
+        return res.status(400).send({ error: "Expected seven answers" });
+      const results = dive.map((prompt, i) => {
+        const match = findInPrompt(prompt, answers[i]);
+        return {
+          answer: match?.answer ?? null,
+          score: match?.score ?? 0,
+          best: prompt.answers.reduce((a, b) => (a.score > b.score ? a : b))
+            .answer,
+        };
+      });
+      const score = results.reduce((sum, r) => sum + r.score, 0);
+      const saved = await finish(req, req.params.id, score);
+      res.send({ score, results, saved });
+    },
+  );
 
   // --- Puffer Party ------------------------------------------------------
 
@@ -332,11 +413,6 @@ export default async function krillionRoutes(router) {
     { prefix: "/internal" },
   );
 
-  const accountOff = (req, res) => {
-    res.status(401).send({ error: "Accounts are on krillion.io" });
-  };
-  router.all("/account", accountOff);
-  router.all("/account/*", accountOff);
   const missing = (req, res) => {
     res.status(404).send({ error: "Not part of the cached daily game" });
   };

@@ -375,14 +375,14 @@ try {
       );
       app.register(musicLibraryRoutes, { prefix: "/api/music/library" });
     }
-    // Puffer Party's ratings on 55GMS accounts: the same needs as 1v1.lol.
-    if (features.onev1) {
+    // Solo history also works without a multiplayer server.
+    if (features.saves) {
       const [party, { ensureKrillionPartySchema }] = await Promise.all([
         import("./services/krillionParty.js"),
         import("./services/krillionPartySchema.js"),
       ]);
       await ensureKrillionPartySchema(features.models.sequelize)
-        .then(() => enableKrillionParty(party))
+        .then(() => enableKrillionParty(party, features.onev1))
         .catch((error) =>
           console.error("[krillion] creating the party tables failed:", error),
         );
