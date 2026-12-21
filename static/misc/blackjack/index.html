@@ -27,15 +27,39 @@
     <section id="station">
       <div id="lights" aria-hidden="true"></div>
       <div id="host" aria-hidden="true"></div>
+      <p id="hello" aria-live="polite"></p>
       <nav>
         <h1 aria-label="Last Stop Blackjack"></h1>
+        <div id="who"></div>
         <button id="board" class="red" disabled>Boarding…</button>
-        <button data-rules>How to play</button>
+        <div class="pair">
+          <button id="go-shared" disabled>Shared table</button>
+          <button id="go-race" disabled>Express race</button>
+        </div>
+        <div class="pair">
+          <button id="go-shop" disabled>Kiosk</button>
+          <button id="go-stamps" disabled>Stamps</button>
+        </div>
+        <div class="pair">
+          <button id="go-ranks" disabled>Top riders</button>
+          <button data-rules disabled>How to play</button>
+        </div>
       </nav>
     </section>
+    <section id="panel" hidden role="dialog" aria-labelledby="panel-title">
+      <div class="sheet">
+        <header>
+          <h2 id="panel-title"></h2>
+          <button id="panel-close">Back</button>
+        </header>
+        <div id="panel-body"></div>
+      </div>
+    </section>
     <main hidden>
+      <div id="felt" aria-hidden="true"></div>
       <header>
-        <span>Bank <b id="bank"></b></span><span>Bet <b id="bet"></b></span>
+        <span>Bank <b id="bank"></b></span><span>Bet <b id="bet"></b></span
+        ><span id="where"></span>
       </header>
       <aside>
         <div id="porter"></div>
@@ -43,7 +67,9 @@
       </aside>
       <div id="house"></div>
       <div id="result" role="status"></div>
+      <div id="clock" aria-live="polite"></div>
       <div id="hands"></div>
+      <div id="emotes" hidden></div>
       <footer id="actions"></footer>
     </main>
     <div id="tools">
@@ -60,30 +86,57 @@
         </svg>
       </button>
     </div>
+    <div id="toasts" aria-live="polite"></div>
     <dialog id="ticket" aria-labelledby="heading">
       <h2 id="heading"></h2>
       <article hidden>
         <p>
-          Beat the conductor without going over 21. Faces count 10. Aces count 1
+          Beat the dealer without going over 21. Faces count 10. Aces count 1
           or 11.
         </p>
         <p>
           <strong>Hit</strong> to draw. <strong>Stand</strong> to keep your
           total. On your first two cards, <strong>double</strong> your bet for
-          one last card or <strong>split</strong> equal values into two bets.
+          one last card or <strong>split</strong> equal values into two hands.
         </p>
         <p>
-          Split once. Split aces get one card each. The dealer stands on all
-          17s. Ties return your bet.
+          A first-deal 21 pays 3:2. Other wins pay 1:1. Ties return your bet.
+          Split aces get one card each.
         </p>
         <p>
-          A first-deal 21 pays 3:2. Other wins pay 1:1. Out of chips? Board
-          again with 500.
+          <strong>The line.</strong> Every car has its own dealer, its own
+          limits and one twist to the rules. A car opens for good the first
+          time your bank reaches its fare.
+        </p>
+        <p>
+          Out of chips? Reboard with 500. Chips buy card backs, felts, chips
+          and portraits at the kiosk.
+        </p>
+        <p>
+          Keys: <strong>H</strong> hit, <strong>S</strong> stand,
+          <strong>D</strong> double, <strong>P</strong> split,
+          <strong>R</strong> surrender, <strong>Esc</strong> pause.
         </p>
       </article>
       <button id="resume" class="red"></button>
       <button data-rules>How to play</button>
-      <button id="exit">Main menu</button>
+      <button id="exit">Leave the table</button>
+    </dialog>
+    <dialog id="arrive" class="ticket" aria-labelledby="arrive-name">
+      <p class="kicker">Now arriving</p>
+      <div id="arrive-face"></div>
+      <h2 id="arrive-name"></h2>
+      <p id="arrive-host"></p>
+      <p id="arrive-kind"></p>
+      <p id="arrive-limits"></p>
+      <p id="arrive-twist"></p>
+      <button id="arrive-go" class="red">Take a seat</button>
+      <button id="arrive-back">Not yet</button>
+    </dialog>
+    <dialog id="notice" aria-labelledby="notice-heading">
+      <h2 id="notice-heading"></h2>
+      <p id="notice-text"></p>
+      <button class="red">OK</button>
     </dialog>
   </body>
 </html>
