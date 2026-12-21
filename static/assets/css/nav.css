@@ -102,6 +102,37 @@
   right: 10px;
 }
 
+/* Too narrow to centre the links beside a pinned title: the title joins the
+   row, so a long site name shortens instead of running under the links. */
+@media only screen and (min-width: 861px) and (max-width: 1100px) {
+  .navbar {
+    padding: 10px 104px 10px 10px;
+  }
+
+  .navbar::after {
+    content: "";
+    margin-left: auto;
+  }
+
+  .navbar a:first-child {
+    position: static;
+    flex: 0 1 auto;
+    min-width: 0;
+    max-width: none;
+    margin-right: auto;
+  }
+
+  .navbar a:first-child:hover {
+    transform: none;
+  }
+
+  .navbar a:not(:first-child):not([href="/chat"]):not([href="/profile"]) {
+    flex: none;
+    padding: 10px 9px;
+    white-space: nowrap;
+  }
+}
+
 @media only screen and (max-width: 860px) {
   .navbar {
     display: grid;
