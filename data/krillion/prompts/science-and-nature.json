@@ -11613,6 +11613,5407 @@
           "quip": "A tiny coral-reef fish packing grooved lower fangs that inject opioid-like peptides—making predators suddenly dizzy and drop-jawed so the blenny swims calmly right out of their mouths."
         }
       ]
+    },
+    {
+      "text": "Name a chemical element or famous chemical compound",
+      "answers": [
+        {
+          "answer": "Water",
+          "tier": "plankton",
+          "aliases": [
+            "H2O",
+            "Dihydrogen monoxide",
+            "DHMO",
+            "Oxidane",
+            "Ice",
+            "Steam"
+          ],
+          "quip": "One of the only substances on Earth that expands when it freezes—which is why ice floats and lakes do not freeze solid from the bottom up."
+        },
+        {
+          "answer": "Oxygen",
+          "tier": "plankton",
+          "aliases": ["O", "O2", "Dioxygen"],
+          "quip": "Makes up about 21% of Earth's atmosphere and nearly half the mass of Earth's crust, locked away in silicate rocks."
+        },
+        {
+          "answer": "Hydrogen",
+          "tier": "plankton",
+          "aliases": ["H", "H2", "Dihydrogen", "Protium"],
+          "quip": "Atomic number 1 accounts for roughly 75% of all normal matter in the universe—and every atom of it in your body was forged in the Big Bang."
+        },
+        {
+          "answer": "Carbon",
+          "tier": "plankton",
+          "aliases": ["C", "Diamond", "Graphite"],
+          "quip": "A single element capable of forming both the softest pencil lead and the hardest natural gemstone, plus the backbone of every known living molecule."
+        },
+        {
+          "answer": "Carbon dioxide",
+          "tier": "plankton",
+          "aliases": ["CO2", "Dry ice", "Carbonic acid gas"],
+          "quip": "Sublimates straight from solid dry ice into gas at atmospheric pressure without ever melting into a liquid."
+        },
+        {
+          "answer": "Gold",
+          "tier": "plankton",
+          "aliases": ["Au", "Aurum"],
+          "quip": "So extraordinarily malleable that a single gram of gold can be hammered into a translucent sheet one square meter wide."
+        },
+        {
+          "answer": "Iron",
+          "tier": "plankton",
+          "aliases": ["Fe", "Ferrum"],
+          "quip": "The heaviest element massive stars can fuse while still releasing energy—once a stellar core turns to iron, a supernova is seconds away."
+        },
+        {
+          "answer": "Sodium chloride",
+          "tier": "plankton",
+          "aliases": ["NaCl", "Table salt", "Salt", "Halite", "Common salt"],
+          "quip": "Combine a metal that explodes in water with a deadly green gas, and you somehow get the seasoning on your french fries."
+        },
+        {
+          "answer": "Helium",
+          "tier": "plankton",
+          "aliases": ["He"],
+          "quip": "Discovered in the spectrum of the Sun in 1868—twenty-seven years before anyone ever found it on Earth."
+        },
+        {
+          "answer": "Vibranium",
+          "tier": "tooclever",
+          "aliases": ["Wakandan metal", "Wakandan vibranium"],
+          "quip": "Absorbs every joule of kinetic energy thrown at Captain America's shield—still sadly missing from the IUPAC periodic table."
+        },
+        {
+          "answer": "Kryptonite",
+          "tier": "tooclever",
+          "aliases": ["Green kryptonite", "Jadarite"],
+          "quip": "Fictional bane of Superman—though in 2006 geologists found a real Serbian mineral called jadarite with almost the exact formula written in Superman Returns."
+        },
+        {
+          "answer": "Unobtainium",
+          "tier": "tooclever",
+          "aliases": ["Unobtanium"],
+          "quip": "Aerospace engineers coined the joke term in the 1950s for impossibly ideal materials decades before James Cameron mined it on Pandora."
+        },
+        {
+          "answer": "Adamantium",
+          "tier": "tooclever",
+          "aliases": ["Wolverine metal"],
+          "quip": "Indestructible enough to coat Wolverine's skeleton, yet somehow never shows up in a single metallurgy textbook."
+        },
+        {
+          "answer": "Phlogiston",
+          "tier": "tooclever",
+          "aliases": ["Phlogiston gas"],
+          "quip": "Eighteenth-century chemists insisted fire released this invisible weightless fluid until Lavoisier ruined the party with oxygen."
+        },
+        {
+          "answer": "Element of Surprise",
+          "tier": "tooclever",
+          "aliases": ["Ah!", "Surprise"],
+          "quip": "Atomic symbol Ah, periodic group 'behind you'—the classic chemistry T-shirt pun."
+        },
+        {
+          "answer": "Mithril",
+          "tier": "tooclever",
+          "aliases": ["True-silver", "Moria-silver"],
+          "quip": "Light as a feather and hard as dragon scales, mined exclusively under Khazad-dûm until the dwarves delved too greedily and too deep."
+        },
+        {
+          "answer": "Nitrogen",
+          "tier": "schooler",
+          "aliases": ["N", "N2", "Dinitrogen"],
+          "quip": "Makes up 78% of every breath you take, yet its stubborn triple bond makes it almost useless to plants until lightning or bacteria crack it open."
+        },
+        {
+          "answer": "Silver",
+          "tier": "schooler",
+          "aliases": ["Ag", "Argentum"],
+          "quip": "Boasts the highest electrical and thermal conductivity of any element—even beating copper."
+        },
+        {
+          "answer": "Copper",
+          "tier": "schooler",
+          "aliases": ["Cu", "Cuprum"],
+          "quip": "One of the only two non-silvery pure metals on the periodic table (gold is the other), and the reason the Statue of Liberty turned green."
+        },
+        {
+          "answer": "Sodium",
+          "tier": "schooler",
+          "aliases": ["Na", "Natrium"],
+          "quip": "Soft enough to slice with a butter knife and reactive enough to skitter across water in a burst of orange flames."
+        },
+        {
+          "answer": "Chlorine",
+          "tier": "schooler",
+          "aliases": ["Cl", "Cl2"],
+          "quip": "Named from the Greek word for pale green, chlorine disinfects most of the world's drinking water and swimming pools."
+        },
+        {
+          "answer": "Calcium",
+          "tier": "schooler",
+          "aliases": ["Ca"],
+          "quip": "The most abundant metal in the human body, storing 99% of its supply in your bones and teeth."
+        },
+        {
+          "answer": "Potassium",
+          "tier": "schooler",
+          "aliases": ["K", "Kalium"],
+          "quip": "Its chemical symbol K comes from kalium, derived from the Arabic al-qalyah—plant ashes—and bananas owe their mild radioactivity to potassium-40."
+        },
+        {
+          "answer": "Aluminum",
+          "tier": "schooler",
+          "aliases": ["Aluminium", "Al"],
+          "quip": "Once more precious than gold—Napoleon III served his most honored guests on aluminum plates while everyone else settled for gold."
+        },
+        {
+          "answer": "Mercury",
+          "tier": "schooler",
+          "aliases": ["Hg", "Quicksilver", "Hydrargyrum"],
+          "quip": "The only metal that is liquid at standard room temperature, so dense that a cannonball floats effortlessly on top of it."
+        },
+        {
+          "answer": "Lead",
+          "tier": "schooler",
+          "aliases": ["Pb", "Plumbum"],
+          "quip": "Roman water pipes were cast from plumbum—the very word that gave English both 'plumbing' and the symbol Pb."
+        },
+        {
+          "answer": "Uranium",
+          "tier": "schooler",
+          "aliases": ["U"],
+          "quip": "Named after the planet Uranus in 1789, long before anyone suspected it could split atoms."
+        },
+        {
+          "answer": "Neon",
+          "tier": "schooler",
+          "aliases": ["Ne"],
+          "quip": "Pure neon signs only ever glow fiery red-orange; blue, green, and purple 'neon' tubes actually rely on argon, mercury vapor, and phosphor coatings."
+        },
+        {
+          "answer": "Platinum",
+          "tier": "schooler",
+          "aliases": ["Pt"],
+          "quip": "Spanish conquistadors called it platina—'little silver'—and tossed it back into rivers as an annoying impurity in gold."
+        },
+        {
+          "answer": "Titanium",
+          "tier": "schooler",
+          "aliases": ["Ti"],
+          "quip": "As strong as steel at roughly half the weight, and biocompatible enough for human bone to fuse directly onto titanium implants."
+        },
+        {
+          "answer": "Zinc",
+          "tier": "schooler",
+          "aliases": ["Zn"],
+          "quip": "Modern U.S. pennies minted after 1982 are actually 97.5% zinc wrapped in a razor-thin copper jacket."
+        },
+        {
+          "answer": "Nickel",
+          "tier": "schooler",
+          "aliases": ["Ni"],
+          "quip": "Named after Kupfernickel—'Old Nick's copper'—by frustrated medieval German miners who blamed sprites when the ore yielded no copper."
+        },
+        {
+          "answer": "Sulfur",
+          "tier": "schooler",
+          "aliases": ["Sulphur", "S", "Brimstone"],
+          "quip": "The biblical brimstone, famous for yellow volcanic crystals and burning with an eerie electric-blue flame at night."
+        },
+        {
+          "answer": "Phosphorus",
+          "tier": "schooler",
+          "aliases": ["P"],
+          "quip": "Isolated in 1669 by alchemist Hennig Brand, who boiled down fifty buckets of fermented human urine hoping to make gold and got a glowing wax instead."
+        },
+        {
+          "answer": "Magnesium",
+          "tier": "schooler",
+          "aliases": ["Mg"],
+          "quip": "Burns so blindingly hot and bright that water cannot put it out—it rips oxygen straight out of H2O and flares even harder."
+        },
+        {
+          "answer": "Silicon",
+          "tier": "schooler",
+          "aliases": ["Si"],
+          "quip": "The second most abundant element in Earth's crust, powering everything from beach sand to the microchips running this game."
+        },
+        {
+          "answer": "Lithium",
+          "tier": "schooler",
+          "aliases": ["Li"],
+          "quip": "The lightest of all metals—so low in density that it floats on mineral oil and packs huge charge into modern batteries."
+        },
+        {
+          "answer": "Tin",
+          "tier": "schooler",
+          "aliases": ["Sn", "Stannum"],
+          "quip": "Bending a pure tin bar produces an audible crackling shriek called 'tin cry' as its crystal twins shear past one another."
+        },
+        {
+          "answer": "Fluorine",
+          "tier": "schooler",
+          "aliases": ["F", "F2"],
+          "quip": "The most electronegative element on the periodic table—a pale yellow gas so ravenous it can set glass, bricks, and even water on fire."
+        },
+        {
+          "answer": "Iodine",
+          "tier": "schooler",
+          "aliases": ["I", "I2"],
+          "quip": "Named after the Greek word for violet because its dark metallic crystals sublimate into a vivid purple vapor."
+        },
+        {
+          "answer": "Plutonium",
+          "tier": "schooler",
+          "aliases": ["Pu"],
+          "quip": "Its discoverer Glenn Seaborg cheekily chose the symbol Pu instead of Pl—and nobody on the nomenclature committee caught the 'P.U.' joke."
+        },
+        {
+          "answer": "Methane",
+          "tier": "schooler",
+          "aliases": ["CH4", "Natural gas", "Marsh gas"],
+          "quip": "The simplest hydrocarbon—colorless, odorless on its own, and responsible for the blue hue of Uranus and Neptune."
+        },
+        {
+          "answer": "Ammonia",
+          "tier": "schooler",
+          "aliases": ["NH3", "Azane"],
+          "quip": "Synthetic ammonia from the Haber-Bosch process feeds roughly half the human population alive today."
+        },
+        {
+          "answer": "Ethanol",
+          "tier": "schooler",
+          "aliases": [
+            "Ethyl alcohol",
+            "Drinking alcohol",
+            "C2H5OH",
+            "Grain alcohol",
+            "Alcohol"
+          ],
+          "quip": "The intoxicating molecule in beer, wine, and spirits—and also found drifting in colossal interstellar clouds near the Milky Way's center."
+        },
+        {
+          "answer": "Glucose",
+          "tier": "schooler",
+          "aliases": ["Dextrose", "Blood sugar", "C6H12O6", "Grape sugar"],
+          "quip": "Your brain alone burns through roughly 120 grams of glucose every single day just keeping the lights on."
+        },
+        {
+          "answer": "Sucrose",
+          "tier": "schooler",
+          "aliases": [
+            "Table sugar",
+            "Sugar",
+            "Cane sugar",
+            "C12H22O11",
+            "Saccharose"
+          ],
+          "quip": "A disaccharide formed by snapping one glucose ring and one fructose ring together."
+        },
+        {
+          "answer": "Caffeine",
+          "tier": "schooler",
+          "aliases": ["C8H10N4O2", "Guaranine", "Theine"],
+          "quip": "Plants evolved this bitter alkaloid as a natural insecticide—humans liked the buzz enough to build an entire civilization around it."
+        },
+        {
+          "answer": "Carbon monoxide",
+          "tier": "schooler",
+          "aliases": ["CO"],
+          "quip": "Binds to hemoglobin over 200 times more tightly than oxygen, silently suffocating cells without smell or color."
+        },
+        {
+          "answer": "Ozone",
+          "tier": "schooler",
+          "aliases": ["O3", "Trioxygen"],
+          "quip": "A toxic irritant down at street level, yet our indispensable ultraviolet sunscreen twenty kilometers up in the stratosphere."
+        },
+        {
+          "answer": "Hydrogen peroxide",
+          "tier": "schooler",
+          "aliases": ["H2O2", "Peroxide"],
+          "quip": "Differs from plain water by a single extra oxygen atom—which turns it into a rocket propellant, hair bleach, and bombardier-beetle spray."
+        },
+        {
+          "answer": "Sulfuric acid",
+          "tier": "schooler",
+          "aliases": [
+            "Sulphuric acid",
+            "H2SO4",
+            "Battery acid",
+            "Oil of vitriol"
+          ],
+          "quip": "Once dubbed the king of chemicals because a country's industrial output could be gauged simply by how much sulfuric acid it made."
+        },
+        {
+          "answer": "Hydrochloric acid",
+          "tier": "schooler",
+          "aliases": [
+            "HCl",
+            "Muriatic acid",
+            "Stomach acid",
+            "Hydrogen chloride"
+          ],
+          "quip": "Strong enough to dissolve zinc nails, yet your stomach lining pumps it out every meal behind a protective shield of mucus."
+        },
+        {
+          "answer": "Sodium bicarbonate",
+          "tier": "schooler",
+          "aliases": ["NaHCO3", "Baking soda", "Bicarbonate of soda", "Bicarb"],
+          "quip": "Makes volcano science fairs erupt and cakes rise by releasing carbon dioxide bubbles the moment it meets acid or heat."
+        },
+        {
+          "answer": "Acetic acid",
+          "tier": "schooler",
+          "aliases": [
+            "CH3COOH",
+            "Ethanoic acid",
+            "Vinegar",
+            "Glacial acetic acid"
+          ],
+          "quip": "Pure anhydrous acetic acid freezes into icy crystals at 16.6 °C—earning the dramatic name 'glacial acetic acid.'"
+        },
+        {
+          "answer": "Aspirin",
+          "tier": "schooler",
+          "aliases": ["Acetylsalicylic acid", "ASA", "C9H8O4"],
+          "quip": "Synthesized at Bayer in 1897 from willow-bark salicylic acid, becoming one of the most widely consumed drugs in human history."
+        },
+        {
+          "answer": "Sodium hypochlorite",
+          "tier": "schooler",
+          "aliases": ["Bleach", "NaClO", "NaOCl", "Liquid bleach"],
+          "quip": "Household chlorine bleach destroys stains by snapping apart the double bonds inside pigment molecules so they no longer absorb visible light."
+        },
+        {
+          "answer": "Argon",
+          "tier": "rare",
+          "aliases": ["Ar"],
+          "quip": "Named from the Greek for 'lazy'—it is actually the third most common gas in Earth's atmosphere at nearly 1%, far outnumbering CO2."
+        },
+        {
+          "answer": "Boron",
+          "tier": "rare",
+          "aliases": ["B"],
+          "quip": "Gives Pyrex borosilicate glass its thermal-shock resistance and turns campfires an eerie emerald green."
+        },
+        {
+          "answer": "Beryllium",
+          "tier": "rare",
+          "aliases": ["Be"],
+          "quip": "Gives emeralds their green sparkle and forms the ultra-stiff gold-coated mirror segments of the James Webb Space Telescope."
+        },
+        {
+          "answer": "Bromine",
+          "tier": "rare",
+          "aliases": ["Br", "Br2"],
+          "quip": "The only nonmetallic element that is liquid at room temperature—a fuming blood-red fluid whose name means 'stench.'"
+        },
+        {
+          "answer": "Cobalt",
+          "tier": "rare",
+          "aliases": ["Cobaltum"],
+          "quip": "Named after mischievous German mine goblins (kobolds), cobalt creates the vivid royal blue in stained glass and powers lithium-ion cathodes."
+        },
+        {
+          "answer": "Chromium",
+          "tier": "rare",
+          "aliases": ["Cr", "Chrome"],
+          "quip": "Named from the Greek word for color because its compounds paint rubies red, emeralds green, and school buses yellow."
+        },
+        {
+          "answer": "Manganese",
+          "tier": "rare",
+          "aliases": ["Mn"],
+          "quip": "Essential to steelmaking and the photosynthetic machinery in every green plant that splits water into breathable oxygen."
+        },
+        {
+          "answer": "Arsenic",
+          "tier": "rare",
+          "aliases": ["As"],
+          "quip": "Known as 'inheritance powder' in Renaissance Europe—and responsible for the lethal emerald-green Scheele's green wallpaper of the Victorian era."
+        },
+        {
+          "answer": "Krypton",
+          "tier": "rare",
+          "aliases": ["Kr"],
+          "quip": "From 1960 to 1983, the official length of the meter was defined by counting wavelengths of orange-red light emitted by krypton-86."
+        },
+        {
+          "answer": "Xenon",
+          "tier": "rare",
+          "aliases": ["Xe"],
+          "quip": "A heavy noble gas used as propellant in NASA ion thrusters—and strangely enough, a potent general anesthetic."
+        },
+        {
+          "answer": "Radon",
+          "tier": "rare",
+          "aliases": ["Rn"],
+          "quip": "A dense, colorless radioactive noble gas that seeps up from uranium-bearing bedrock into basements."
+        },
+        {
+          "answer": "Radium",
+          "tier": "rare",
+          "aliases": ["Ra"],
+          "quip": "Isolated by Marie and Pierre Curie in 1898, its eerie blue glow once graced watch dials and dubious health tonics."
+        },
+        {
+          "answer": "Tungsten",
+          "tier": "rare",
+          "aliases": ["W", "Wolfram"],
+          "quip": "Holds the highest melting point of any pure metal at 3,422 °C—which is why incandescent light-bulb filaments glow white-hot without dripping."
+        },
+        {
+          "answer": "Bismuth",
+          "tier": "rare",
+          "aliases": ["Bi"],
+          "quip": "Crystallizes into iridescent rainbow hopper staircases, repels magnets strongly, and is the active heavy metal in Pepto-Bismol."
+        },
+        {
+          "answer": "Cadmium",
+          "tier": "rare",
+          "aliases": ["Cd"],
+          "quip": "Gave painters brilliant cadmium reds and yellows long before it powered rechargeable NiCd batteries."
+        },
+        {
+          "answer": "Cesium",
+          "tier": "rare",
+          "aliases": ["Caesium", "Cs"],
+          "quip": "A pale golden metal that melts in your hand, explodes violently in water, and sets the official tick of the international second in atomic clocks."
+        },
+        {
+          "answer": "Barium",
+          "tier": "rare",
+          "aliases": ["Ba"],
+          "quip": "Lights up fireworks in electric green and blocks X-rays so doctors can image the digestive tract with 'barium milkshakes.'"
+        },
+        {
+          "answer": "Gallium",
+          "tier": "rare",
+          "aliases": ["Ga"],
+          "quip": "Melts at 29.8 °C—making it famous for prank spoons that mysteriously dissolve the instant you stir a cup of hot tea."
+        },
+        {
+          "answer": "Strontium",
+          "tier": "rare",
+          "aliases": ["Sr"],
+          "quip": "Named after the Scottish village of Strontian and responsible for the deepest crimson reds in fireworks and road flares."
+        },
+        {
+          "answer": "Selenium",
+          "tier": "rare",
+          "aliases": ["Se"],
+          "quip": "Named for the Moon goddess Selene; its electrical conductivity jumps dramatically in light, making early photocopiers possible."
+        },
+        {
+          "answer": "Antimony",
+          "tier": "rare",
+          "aliases": ["Sb", "Stibium"],
+          "quip": "Ancient Egyptians wore ground stibnite (antimony sulfide) as kohl eyeliner—giving the element its symbol Sb."
+        },
+        {
+          "answer": "Palladium",
+          "tier": "rare",
+          "aliases": ["Pd"],
+          "quip": "A catalytic-converter workhorse that can soak up 900 times its own volume of hydrogen gas like a metallic sponge."
+        },
+        {
+          "answer": "Rhodium",
+          "tier": "rare",
+          "aliases": ["Rh"],
+          "quip": "Frequently the single most expensive precious metal on Earth, prized for ultra-bright mirror finishes and exhaust catalysts."
+        },
+        {
+          "answer": "Osmium",
+          "tier": "rare",
+          "aliases": ["Os"],
+          "quip": "The densest naturally occurring element on Earth—twice as heavy as lead, named for the pungent smell of its volatile oxide."
+        },
+        {
+          "answer": "Iridium",
+          "tier": "rare",
+          "aliases": ["Ir"],
+          "quip": "Rare in Earth's crust but abundant in asteroids—a thin global iridium layer in 66-million-year-old rock gave away the dinosaur-killing impact."
+        },
+        {
+          "answer": "Vanadium",
+          "tier": "rare",
+          "aliases": ["V"],
+          "quip": "Named after the Norse goddess of beauty, Vanadis, because its aqueous ions shift through dazzling shades of violet, blue, green, and yellow."
+        },
+        {
+          "answer": "Molybdenum",
+          "tier": "rare",
+          "aliases": ["Mo"]
+        },
+        {
+          "answer": "Zirconium",
+          "tier": "rare",
+          "aliases": ["Zr"]
+        },
+        {
+          "answer": "Rubidium",
+          "tier": "rare",
+          "aliases": ["Rb"]
+        },
+        {
+          "answer": "Germanium",
+          "tier": "rare",
+          "aliases": ["Ge"],
+          "quip": "Built the world's very first working transistor at Bell Labs in 1947 before silicon stole the semiconductor crown."
+        },
+        {
+          "answer": "Indium",
+          "tier": "rare",
+          "aliases": ["In"],
+          "quip": "So soft you can chew a strip of it like gum—and essential to the transparent conductive screen you swipe every day."
+        },
+        {
+          "answer": "Tellurium",
+          "tier": "rare",
+          "aliases": ["Te"],
+          "quip": "Even tiny accidental exposure gives chemists 'tellurium breath'—an unmistakable reek of rotten garlic that lingers for weeks."
+        },
+        {
+          "answer": "Polonium",
+          "tier": "rare",
+          "aliases": ["Po"],
+          "quip": "Named by Marie Curie after her occupied homeland of Poland—and millions of times more toxic by weight than cyanide."
+        },
+        {
+          "answer": "Thorium",
+          "tier": "rare",
+          "aliases": ["Th"],
+          "quip": "Named for the Norse thunder god Thor, and roughly three times more abundant in Earth's crust than uranium."
+        },
+        {
+          "answer": "Francium",
+          "tier": "rare",
+          "aliases": ["Fr"],
+          "quip": "So fiercely radioactive (22-minute half-life) that Earth's entire crust probably holds less than an ounce of it at any moment."
+        },
+        {
+          "answer": "Neptunium",
+          "tier": "rare",
+          "aliases": ["Np"]
+        },
+        {
+          "answer": "Americium",
+          "tier": "rare",
+          "aliases": ["Am"],
+          "quip": "You probably own a synthetic transuranium element right now: a microscopic speck of americium-241 sits inside most ionization smoke detectors."
+        },
+        {
+          "answer": "Californium",
+          "tier": "rare",
+          "aliases": ["Cf"],
+          "quip": "Costs roughly $27 million per gram because a single microgram fires out 170 million neutrons every minute to jump-start nuclear reactors."
+        },
+        {
+          "answer": "Nitrous oxide",
+          "tier": "rare",
+          "aliases": ["N2O", "Laughing gas", "Whippits", "NOS"],
+          "quip": "Equally at home numbing dental patients, whipping cream out of canisters, and supercharging street-racing engines."
+        },
+        {
+          "answer": "Propane",
+          "tier": "rare",
+          "aliases": ["C3H8"]
+        },
+        {
+          "answer": "Butane",
+          "tier": "rare",
+          "aliases": ["C4H10", "n-Butane"]
+        },
+        {
+          "answer": "Octane",
+          "tier": "rare",
+          "aliases": ["C8H18", "Isooctane"]
+        },
+        {
+          "answer": "Methanol",
+          "tier": "rare",
+          "aliases": ["CH3OH", "Wood alcohol", "Methyl alcohol"],
+          "quip": "Burns with an eerie nearly invisible flame—forcing IndyCar crews to douse invisible methanol pit fires during races."
+        },
+        {
+          "answer": "Isopropyl alcohol",
+          "tier": "rare",
+          "aliases": ["Isopropanol", "Rubbing alcohol", "2-Propanol", "C3H8O"]
+        },
+        {
+          "answer": "Acetone",
+          "tier": "rare",
+          "aliases": ["Propanone", "C3H6O", "Nail polish remover"]
+        },
+        {
+          "answer": "Benzene",
+          "tier": "rare",
+          "aliases": ["C6H6"],
+          "quip": "August Kekulé famously claimed its six-carbon ring structure came to him in a daydream of a snake biting its own tail."
+        },
+        {
+          "answer": "Formaldehyde",
+          "tier": "rare",
+          "aliases": ["CH2O", "Methanal", "Formalin"]
+        },
+        {
+          "answer": "Chloroform",
+          "tier": "rare",
+          "aliases": ["CHCl3", "Trichloromethane"],
+          "quip": "Unlike thriller movies where a whiff knocks victims out in two seconds, real chloroform takes several minutes of steady inhalation."
+        },
+        {
+          "answer": "Nitric acid",
+          "tier": "rare",
+          "aliases": ["HNO3", "Aqua fortis"]
+        },
+        {
+          "answer": "Phosphoric acid",
+          "tier": "rare",
+          "aliases": ["H3PO4", "Orthophosphoric acid"],
+          "quip": "Gives cola sodas their crisp tangy bite—and also dissolves rust off iron bolts."
+        },
+        {
+          "answer": "Citric acid",
+          "tier": "rare",
+          "aliases": ["C6H8O7"]
+        },
+        {
+          "answer": "Lactic acid",
+          "tier": "rare",
+          "aliases": ["C3H6O3", "Milk acid"]
+        },
+        {
+          "answer": "Formic acid",
+          "tier": "rare",
+          "aliases": ["HCOOH", "Methanoic acid"],
+          "quip": "Named from the Latin formica for 'ant,' because 17th-century naturalist John Ray first isolated it by distilling crushed red ants."
+        },
+        {
+          "answer": "Sodium hydroxide",
+          "tier": "rare",
+          "aliases": ["NaOH", "Lye", "Caustic soda"],
+          "quip": "The powerful alkali behind soapmaking, unclogging drains, and giving Bavarian pretzels their shiny mahogany crust."
+        },
+        {
+          "answer": "Potassium hydroxide",
+          "tier": "rare",
+          "aliases": ["KOH", "Caustic potash"]
+        },
+        {
+          "answer": "Calcium carbonate",
+          "tier": "rare",
+          "aliases": ["CaCO3", "Chalk", "Limestone", "Calcite", "Marble"]
+        },
+        {
+          "answer": "Calcium oxide",
+          "tier": "rare",
+          "aliases": ["CaO", "Quicklime", "Burnt lime"],
+          "quip": "Heating quicklime in a flame produces blinding incandescent 'limelight'—the 19th-century theater spotlight that coined the idiom."
+        },
+        {
+          "answer": "Silicon dioxide",
+          "tier": "rare",
+          "aliases": ["SiO2", "Silica", "Quartz"]
+        },
+        {
+          "answer": "Iron(III) oxide",
+          "tier": "rare",
+          "aliases": [
+            "Fe2O3",
+            "Rust",
+            "Ferric oxide",
+            "Iron oxide",
+            "Hematite"
+          ],
+          "quip": "Paints the entire planet Mars red and fuels the fiery thermite reaction when mixed with powdered aluminum."
+        },
+        {
+          "answer": "Copper(II) sulfate",
+          "tier": "rare",
+          "aliases": ["CuSO4", "Copper sulfate", "Blue vitriol"]
+        },
+        {
+          "answer": "Potassium permanganate",
+          "tier": "rare",
+          "aliases": ["KMnO4"]
+        },
+        {
+          "answer": "Silver nitrate",
+          "tier": "rare",
+          "aliases": ["AgNO3", "Lunar caustic"]
+        },
+        {
+          "answer": "Potassium nitrate",
+          "tier": "rare",
+          "aliases": ["KNO3", "Saltpeter", "Saltpetre"],
+          "quip": "The oxygen-supplying workhorse making up three-quarters of traditional black gunpowder."
+        },
+        {
+          "answer": "Ammonium nitrate",
+          "tier": "rare",
+          "aliases": ["NH4NO3"]
+        },
+        {
+          "answer": "Calcium sulfate",
+          "tier": "rare",
+          "aliases": ["CaSO4", "Gypsum", "Plaster of Paris"]
+        },
+        {
+          "answer": "Magnesium sulfate",
+          "tier": "rare",
+          "aliases": ["MgSO4", "Epsom salt", "Epsom salts"]
+        },
+        {
+          "answer": "Sodium carbonate",
+          "tier": "rare",
+          "aliases": ["Na2CO3", "Washing soda", "Soda ash"]
+        },
+        {
+          "answer": "Nitroglycerin",
+          "tier": "rare",
+          "aliases": ["Nitroglycerine", "C3H5N3O9", "Glyceryl trinitrate"],
+          "quip": "Equally famous for blasting mountains apart in dynamite and dilating blood vessels to stop chest pain."
+        },
+        {
+          "answer": "TNT",
+          "tier": "rare",
+          "aliases": ["Trinitrotoluene", "2,4,6-Trinitrotoluene", "C7H5N3O6"],
+          "quip": "First synthesized in 1863 as an ordinary yellow textile dye—nobody realized it was an explosive for nearly thirty years."
+        },
+        {
+          "answer": "Hydrogen sulfide",
+          "tier": "rare",
+          "aliases": ["H2S", "Hydrogen sulphide", "Rotten egg gas", "Sewer gas"]
+        },
+        {
+          "answer": "Sulfur dioxide",
+          "tier": "rare",
+          "aliases": ["SO2", "Sulphur dioxide"]
+        },
+        {
+          "answer": "Nitrogen dioxide",
+          "tier": "rare",
+          "aliases": ["NO2"]
+        },
+        {
+          "answer": "Hydrogen cyanide",
+          "tier": "rare",
+          "aliases": ["HCN", "Prussic acid"]
+        },
+        {
+          "answer": "Potassium cyanide",
+          "tier": "rare",
+          "aliases": ["KCN", "Cyanide"]
+        },
+        {
+          "answer": "Penicillin",
+          "tier": "rare",
+          "aliases": ["Penicillin G", "Benzylpenicillin"],
+          "quip": "A stray mold spore drifting onto Alexander Fleming's messy petri dish in 1928 kicked off the antibiotic age."
+        },
+        {
+          "answer": "Morphine",
+          "tier": "rare",
+          "aliases": ["C17H19NO3"],
+          "quip": "Named after Morpheus, the Greek god of dreams—the very first active medicinal alkaloid ever isolated from a plant (1804)."
+        },
+        {
+          "answer": "Nicotine",
+          "tier": "rare",
+          "aliases": ["C10H14N2"]
+        },
+        {
+          "answer": "Dopamine",
+          "tier": "rare",
+          "aliases": ["C8H11NO2"]
+        },
+        {
+          "answer": "Serotonin",
+          "tier": "rare",
+          "aliases": ["5-HT", "5-Hydroxytryptamine"],
+          "quip": "Famous as a mood neurotransmitter, yet roughly 90% of your body's serotonin actually lives in your gut regulating digestion."
+        },
+        {
+          "answer": "Adrenaline",
+          "tier": "rare",
+          "aliases": ["Epinephrine", "C9H13NO3"]
+        },
+        {
+          "answer": "Melatonin",
+          "tier": "rare",
+          "aliases": ["C13H16N2O2"]
+        },
+        {
+          "answer": "Insulin",
+          "tier": "rare",
+          "aliases": ["Human insulin"],
+          "quip": "The first protein to have its amino acid sequence fully determined, earning Frederick Sanger his first of two Nobel Prizes."
+        },
+        {
+          "answer": "Chlorophyll",
+          "tier": "rare",
+          "aliases": ["Chlorophyll a", "Chlorophyll b"],
+          "quip": "Shares almost the exact same ring structure as human heme—just swapping an iron atom in the center for magnesium."
+        },
+        {
+          "answer": "Hemoglobin",
+          "tier": "rare",
+          "aliases": ["Haemoglobin", "Hb"]
+        },
+        {
+          "answer": "DNA",
+          "tier": "rare",
+          "aliases": ["Deoxyribonucleic acid"],
+          "quip": "Uncoiled end to end, the DNA tucked inside a single human body would stretch to Pluto and back several times."
+        },
+        {
+          "answer": "RNA",
+          "tier": "rare",
+          "aliases": ["Ribonucleic acid", "mRNA"]
+        },
+        {
+          "answer": "ATP",
+          "tier": "rare",
+          "aliases": ["Adenosine triphosphate"],
+          "quip": "Life's universal energy currency—you recycle roughly your own entire body weight in ATP every single day."
+        },
+        {
+          "answer": "Vitamin C",
+          "tier": "rare",
+          "aliases": ["Ascorbic acid", "L-Ascorbic acid", "C6H8O6"]
+        },
+        {
+          "answer": "Fructose",
+          "tier": "rare",
+          "aliases": ["Fruit sugar", "Levulose"]
+        },
+        {
+          "answer": "Lactose",
+          "tier": "rare",
+          "aliases": ["Milk sugar"]
+        },
+        {
+          "answer": "Starch",
+          "tier": "rare",
+          "aliases": ["Amylum", "Amylose"]
+        },
+        {
+          "answer": "Cellulose",
+          "tier": "rare",
+          "aliases": ["Plant fiber"],
+          "quip": "The single most abundant organic polymer on Earth—built from the exact same glucose units as starch, just flipped upside down so humans cannot digest it."
+        },
+        {
+          "answer": "Cholesterol",
+          "tier": "rare",
+          "aliases": ["C27H46O"]
+        },
+        {
+          "answer": "Capsaicin",
+          "tier": "rare",
+          "aliases": ["C18H27NO3"],
+          "quip": "Tricks mammalian heat receptors into feeling fire—while birds lack the sensitive receptor and happily disperse chili seeds."
+        },
+        {
+          "answer": "Menthol",
+          "tier": "rare",
+          "aliases": ["C10H20O"],
+          "quip": "Capsaicin's icy twin: activates cold-sensing TRPM8 nerve channels so peppermint feels freezing even at body temperature."
+        },
+        {
+          "answer": "Vanillin",
+          "tier": "rare",
+          "aliases": ["C8H8O3", "Vanilla flavor"]
+        },
+        {
+          "answer": "Teflon",
+          "tier": "rare",
+          "aliases": ["PTFE", "Polytetrafluoroethylene"],
+          "quip": "Discovered by accident in 1938 when a DuPont refrigerant cylinder stopped hissing—sawed open, it held a slick waxy powder nothing would stick to."
+        },
+        {
+          "answer": "Nylon",
+          "tier": "rare",
+          "aliases": ["Nylon 6,6", "Polyamide"]
+        },
+        {
+          "answer": "Kevlar",
+          "tier": "rare",
+          "aliases": ["Poly-paraphenylene terephthalamide"],
+          "quip": "Invented by Stephanie Kwolek in 1965—five times stronger than steel by weight and spun into everything from body armor to Mars rover airbags."
+        },
+        {
+          "answer": "Polyvinyl chloride",
+          "tier": "rare",
+          "aliases": ["PVC", "Vinyl"]
+        },
+        {
+          "answer": "Polyethylene",
+          "tier": "rare",
+          "aliases": ["Polythene", "PE", "HDPE", "LDPE"]
+        },
+        {
+          "answer": "Polystyrene",
+          "tier": "rare",
+          "aliases": ["Styrofoam", "PS"]
+        },
+        {
+          "answer": "Ibuprofen",
+          "tier": "rare",
+          "aliases": ["Advil", "Motrin", "C13H18O2"]
+        },
+        {
+          "answer": "Acetaminophen",
+          "tier": "rare",
+          "aliases": ["Paracetamol", "Tylenol", "APAP"]
+        },
+        {
+          "answer": "Monosodium glutamate",
+          "tier": "rare",
+          "aliases": ["MSG", "Sodium glutamate"],
+          "quip": "Isolated from kombu seaweed in 1908 by Kikunae Ikeda, giving science the fifth basic taste: umami."
+        },
+        {
+          "answer": "Scandium",
+          "tier": "deepcut",
+          "aliases": ["Sc"],
+          "quip": "Predicted by Mendeleev as 'eka-boron' eight years before Lars Fredrik Nilson found it in Scandinavian minerals."
+        },
+        {
+          "answer": "Yttrium",
+          "tier": "deepcut",
+          "aliases": ["Y"],
+          "quip": "One of four entire periodic-table elements named after a single tiny Swedish quarry village called Ytterby."
+        },
+        {
+          "answer": "Niobium",
+          "tier": "deepcut",
+          "aliases": ["Nb", "Columbium"],
+          "quip": "Superconducting niobium-titanium wire keeps MRI scanners and the Large Hadron Collider's magnets humming near absolute zero."
+        },
+        {
+          "answer": "Technetium",
+          "tier": "deepcut",
+          "aliases": ["Tc"],
+          "quip": "The lightest element with zero stable isotopes—and the very first element ever manufactured artificially (1937)."
+        },
+        {
+          "answer": "Ruthenium",
+          "tier": "deepcut",
+          "aliases": ["Ru"]
+        },
+        {
+          "answer": "Lanthanum",
+          "tier": "deepcut",
+          "aliases": ["La"]
+        },
+        {
+          "answer": "Cerium",
+          "tier": "deepcut",
+          "aliases": ["Ce"],
+          "quip": "The most abundant rare-earth metal—every flick of a flint cigarette lighter showers sparks of ferrocerium alloy."
+        },
+        {
+          "answer": "Praseodymium",
+          "tier": "deepcut",
+          "aliases": ["Pr"]
+        },
+        {
+          "answer": "Neodymium",
+          "tier": "deepcut",
+          "aliases": ["Nd"],
+          "quip": "Forms the strongest permanent magnets commercially available—so powerful that big ones can shatter bones if snapped together."
+        },
+        {
+          "answer": "Promethium",
+          "tier": "deepcut",
+          "aliases": ["Pm"],
+          "quip": "The only radioactive rare-earth lanthanide, named after Prometheus for the peril of stealing atomic fire."
+        },
+        {
+          "answer": "Samarium",
+          "tier": "deepcut",
+          "aliases": ["Sm"]
+        },
+        {
+          "answer": "Europium",
+          "tier": "deepcut",
+          "aliases": ["Eu"],
+          "quip": "Glows vivid red and blue under ultraviolet light, protecting euro banknotes from counterfeiters."
+        },
+        {
+          "answer": "Gadolinium",
+          "tier": "deepcut",
+          "aliases": ["Gd"],
+          "quip": "Paramagnetic gadolinium compounds light up blood vessels and tumors as MRI contrast agents."
+        },
+        {
+          "answer": "Terbium",
+          "tier": "deepcut",
+          "aliases": ["Tb"]
+        },
+        {
+          "answer": "Dysprosium",
+          "tier": "deepcut",
+          "aliases": ["Dy"],
+          "quip": "Named from the Greek dysprositos—'hard to get'—because its discoverer needed over thirty painstaking attempts to separate it."
+        },
+        {
+          "answer": "Holmium",
+          "tier": "deepcut",
+          "aliases": ["Ho"],
+          "quip": "Boasts the highest magnetic moment of any naturally occurring element, named after Stockholm."
+        },
+        {
+          "answer": "Erbium",
+          "tier": "deepcut",
+          "aliases": ["Er"],
+          "quip": "Erbium-doped fiber amplifiers boost laser signals across undersea internet cables without ever converting light back to electricity."
+        },
+        {
+          "answer": "Thulium",
+          "tier": "deepcut",
+          "aliases": ["Tm"]
+        },
+        {
+          "answer": "Ytterbium",
+          "tier": "deepcut",
+          "aliases": ["Yb"]
+        },
+        {
+          "answer": "Lutetium",
+          "tier": "deepcut",
+          "aliases": ["Lu"],
+          "quip": "Named after Lutetia, the Roman name for Paris—and the densest, hardest, and priciest of the lanthanides."
+        },
+        {
+          "answer": "Hafnium",
+          "tier": "deepcut",
+          "aliases": ["Celtium"],
+          "quip": "Named after Copenhagen (Hafnia), hafnium dioxide insulates the microscopic gates inside modern computer processors."
+        },
+        {
+          "answer": "Tantalum",
+          "tier": "deepcut",
+          "aliases": ["Ta"],
+          "quip": "Named for Tantalus because it refuses to drink up even boiling acids—making it ideal for surgical implants and tiny capacitors."
+        },
+        {
+          "answer": "Rhenium",
+          "tier": "deepcut",
+          "aliases": ["Re"],
+          "quip": "The last stable element ever discovered on Earth (1925), named after the Rhine River and prized in jet-engine turbine blades."
+        },
+        {
+          "answer": "Thallium",
+          "tier": "deepcut",
+          "aliases": ["Tl"],
+          "quip": "Nicknamed 'the poisoner's poison' because its tasteless salts cause hair loss and mimic other illnesses—featured in Agatha Christie's The Pale Horse."
+        },
+        {
+          "answer": "Astatine",
+          "tier": "deepcut",
+          "aliases": ["At"],
+          "quip": "The rarest naturally occurring element in Earth's crust—less than a gram exists across the entire planet at any instant."
+        },
+        {
+          "answer": "Actinium",
+          "tier": "deepcut",
+          "aliases": ["Ac"],
+          "quip": "So intensely radioactive that a sample glows pale blue in the dark simply by ionizing the air around it."
+        },
+        {
+          "answer": "Protactinium",
+          "tier": "deepcut",
+          "aliases": ["Pa"]
+        },
+        {
+          "answer": "Curium",
+          "tier": "deepcut",
+          "aliases": ["Cm"],
+          "quip": "Named for Marie and Pierre Curie—Mars rovers use curium-244 alpha-particle spectrometers to analyze Martian rocks."
+        },
+        {
+          "answer": "Berkelium",
+          "tier": "deepcut",
+          "aliases": ["Bk"]
+        },
+        {
+          "answer": "Einsteinium",
+          "tier": "deepcut",
+          "aliases": ["Es"],
+          "quip": "First discovered not in a lab, but in radioactive coral debris from the 1952 Ivy Mike hydrogen bomb test."
+        },
+        {
+          "answer": "Fermium",
+          "tier": "deepcut",
+          "aliases": ["Fm"]
+        },
+        {
+          "answer": "Mendelevium",
+          "tier": "deepcut",
+          "aliases": ["Md"],
+          "quip": "Fittingly honors Dmitri Mendeleev—created seventeen atoms at a time at Berkeley in 1955."
+        },
+        {
+          "answer": "Nobelium",
+          "tier": "deepcut",
+          "aliases": ["Element 102"]
+        },
+        {
+          "answer": "Lawrencium",
+          "tier": "deepcut",
+          "aliases": ["Lr"]
+        },
+        {
+          "answer": "Rutherfordium",
+          "tier": "deepcut",
+          "aliases": ["Rf", "Kurchatovium"]
+        },
+        {
+          "answer": "Dubnium",
+          "tier": "deepcut",
+          "aliases": ["Db", "Hahnium"]
+        },
+        {
+          "answer": "Seaborgium",
+          "tier": "deepcut",
+          "aliases": ["Sg"],
+          "quip": "The very first element named after someone still alive—chemist Glenn Seaborg loved pointing out he could write his address entirely in element symbols."
+        },
+        {
+          "answer": "Bohrium",
+          "tier": "deepcut",
+          "aliases": ["Bh"]
+        },
+        {
+          "answer": "Hassium",
+          "tier": "deepcut",
+          "aliases": ["Hs"]
+        },
+        {
+          "answer": "Meitnerium",
+          "tier": "deepcut",
+          "aliases": ["Mt"],
+          "quip": "Honors Austrian physicist Lise Meitner, who co-explained nuclear fission yet was famously overlooked by the Nobel committee."
+        },
+        {
+          "answer": "Darmstadtium",
+          "tier": "deepcut",
+          "aliases": ["Ds"]
+        },
+        {
+          "answer": "Roentgenium",
+          "tier": "deepcut",
+          "aliases": ["Rg"]
+        },
+        {
+          "answer": "Copernicium",
+          "tier": "deepcut",
+          "aliases": ["Cn"]
+        },
+        {
+          "answer": "Nihonium",
+          "tier": "deepcut",
+          "aliases": ["Nh"],
+          "quip": "The first periodic-table element discovered in Asia, named after Nihon—Japanese for 'Land of the Rising Sun.'"
+        },
+        {
+          "answer": "Flerovium",
+          "tier": "deepcut",
+          "aliases": ["Fl"]
+        },
+        {
+          "answer": "Moscovium",
+          "tier": "deepcut",
+          "aliases": ["Mc"]
+        },
+        {
+          "answer": "Livermorium",
+          "tier": "deepcut",
+          "aliases": ["Lv"]
+        },
+        {
+          "answer": "Tennessine",
+          "tier": "deepcut",
+          "aliases": ["Ts"],
+          "quip": "Element 117 honors Tennessee's Oak Ridge National Laboratory, where the berkelium targets used to synthesize it were forged."
+        },
+        {
+          "answer": "Oganesson",
+          "tier": "deepcut",
+          "aliases": ["Og", "Element 118"],
+          "quip": "Element 118—the heaviest confirmed element on the periodic table, so relativistic that theory predicts this 'noble gas' would actually be a reactive solid."
+        },
+        {
+          "answer": "Fluoroantimonic acid",
+          "tier": "deepcut",
+          "aliases": ["HSbF6"],
+          "quip": "The strongest known superacid—roughly 20 quintillion times stronger than pure sulfuric acid, capable of protonating even candle wax."
+        },
+        {
+          "answer": "Magic acid",
+          "tier": "deepcut",
+          "aliases": [
+            "FSO3H·SbF5",
+            "Fluorosulfuric acid-antimony pentafluoride"
+          ],
+          "quip": "Earned its cheeky name in 1966 when a postdoc dropped a Christmas candle into it and watched the paraffin wax dissolve cleanly."
+        },
+        {
+          "answer": "Carborane acid",
+          "tier": "deepcut",
+          "aliases": ["H(CHB11Cl11)", "Carborane superacid"],
+          "quip": "A million times more acidic than sulfuric acid yet weirdly gentle—its anion is so inert you can store it in plain glass."
+        },
+        {
+          "answer": "Triflic acid",
+          "tier": "deepcut",
+          "aliases": ["Trifluoromethanesulfonic acid", "TfOH"]
+        },
+        {
+          "answer": "Hydrofluoric acid",
+          "tier": "deepcut",
+          "aliases": ["HF", "Hydrogen fluoride"],
+          "quip": "Technically a weak acid, yet terrifyingly dangerous: it etches glass and slips painlessly through skin to bind calcium in your bones and blood."
+        },
+        {
+          "answer": "Perchloric acid",
+          "tier": "deepcut",
+          "aliases": ["HClO4"]
+        },
+        {
+          "answer": "Hydrobromic acid",
+          "tier": "deepcut",
+          "aliases": ["HBr", "Hydrogen bromide"]
+        },
+        {
+          "answer": "Hydroiodic acid",
+          "tier": "deepcut",
+          "aliases": ["HI", "Hydrogen iodide"]
+        },
+        {
+          "answer": "Boric acid",
+          "tier": "deepcut",
+          "aliases": ["H3BO3", "Boracic acid"]
+        },
+        {
+          "answer": "Carbonic acid",
+          "tier": "deepcut",
+          "aliases": ["H2CO3"],
+          "quip": "Gives sparkling water its gentle fizz and silently carves massive limestone caves over millennia."
+        },
+        {
+          "answer": "Chromic acid",
+          "tier": "deepcut",
+          "aliases": ["H2CrO4"]
+        },
+        {
+          "answer": "Oxalic acid",
+          "tier": "deepcut",
+          "aliases": ["C2H2O4", "Ethanedioic acid"],
+          "quip": "Gives spinach its chalky mouthfeel and makes rhubarb leaves genuinely toxic."
+        },
+        {
+          "answer": "Tartaric acid",
+          "tier": "deepcut",
+          "aliases": ["C4H6O6", "Cream of tartar acid"],
+          "quip": "Louis Pasteur launched the entire field of stereochemistry in 1848 by picking left- and right-handed tartrate crystals apart under a microscope."
+        },
+        {
+          "answer": "Malic acid",
+          "tier": "deepcut",
+          "aliases": ["C4H6O5"],
+          "quip": "Provides the puckering sour kick in green Granny Smith apples and extreme sour candies."
+        },
+        {
+          "answer": "Salicylic acid",
+          "tier": "deepcut",
+          "aliases": ["C7H6O3"]
+        },
+        {
+          "answer": "Benzoic acid",
+          "tier": "deepcut",
+          "aliases": ["C7H6O2"]
+        },
+        {
+          "answer": "Butyric acid",
+          "tier": "deepcut",
+          "aliases": ["Butanoic acid", "C4H8O2"],
+          "quip": "Creates the unmistakable pungent smell of rancid butter, parmesan cheese, and human vomit."
+        },
+        {
+          "answer": "Stearic acid",
+          "tier": "deepcut",
+          "aliases": ["Octadecanoic acid"]
+        },
+        {
+          "answer": "Oleic acid",
+          "tier": "deepcut",
+          "aliases": ["Omega-9 fatty acid"]
+        },
+        {
+          "answer": "Palmitic acid",
+          "tier": "deepcut",
+          "aliases": ["Hexadecanoic acid"]
+        },
+        {
+          "answer": "Uric acid",
+          "tier": "deepcut",
+          "aliases": ["C5H4N4O3"]
+        },
+        {
+          "answer": "Hyaluronic acid",
+          "tier": "deepcut",
+          "aliases": ["Hyaluronan"]
+        },
+        {
+          "answer": "Chlorine trifluoride",
+          "tier": "deepcut",
+          "aliases": ["ClF3"],
+          "quip": "A Nazi-era rocket oxidizer candidate so hypergolic it sets asbestos, sand, glass, concrete, and test engineers on fire—and explodes on contact with water."
+        },
+        {
+          "answer": "Dimethylmercury",
+          "tier": "deepcut",
+          "aliases": ["(CH3)2Hg", "C2H6Hg"],
+          "quip": "One of the deadliest neurotoxins ever handled in a lab—two drops seeping through a latex glove tragically claimed chemist Karen Wetterhahn's life in 1997."
+        },
+        {
+          "answer": "Heavy water",
+          "tier": "deepcut",
+          "aliases": ["D2O", "Deuterium oxide"],
+          "quip": "Ice cubes made from heavy water sink straight to the bottom of a glass of regular water—and it tastes faintly sweet."
+        },
+        {
+          "answer": "Sulfur hexafluoride",
+          "tier": "deepcut",
+          "aliases": ["SF6"],
+          "quip": "The anti-helium: five times denser than air, letting aluminum foil boats float on thin air and dropping your voice down to a booming bass."
+        },
+        {
+          "answer": "Uranium hexafluoride",
+          "tier": "deepcut",
+          "aliases": ["UF6", "Hex"]
+        },
+        {
+          "answer": "Nitric oxide",
+          "tier": "deepcut",
+          "aliases": ["NO", "Nitrogen monoxide"],
+          "quip": "Named Science's 1992 Molecule of the Year after biologists realized our blood vessels signal relaxation with a tiny toxic free-radical gas."
+        },
+        {
+          "answer": "Titanium dioxide",
+          "tier": "deepcut",
+          "aliases": ["TiO2", "Titania", "Titanium white"],
+          "quip": "The dazzling ultra-opaque white pigment inside house paint, sunscreen, toothpaste, and powdered donuts."
+        },
+        {
+          "answer": "Zinc oxide",
+          "tier": "deepcut",
+          "aliases": ["ZnO", "Zinc white"]
+        },
+        {
+          "answer": "Aluminum oxide",
+          "tier": "deepcut",
+          "aliases": ["Aluminium oxide", "Al2O3", "Alumina", "Corundum"]
+        },
+        {
+          "answer": "Magnesium oxide",
+          "tier": "deepcut",
+          "aliases": ["MgO", "Magnesia"]
+        },
+        {
+          "answer": "Calcium chloride",
+          "tier": "deepcut",
+          "aliases": ["CaCl2"]
+        },
+        {
+          "answer": "Calcium hydroxide",
+          "tier": "deepcut",
+          "aliases": ["Ca(OH)2", "Slaked lime", "Hydrated lime", "Limewater"]
+        },
+        {
+          "answer": "Sodium sulfate",
+          "tier": "deepcut",
+          "aliases": ["Na2SO4", "Glauber's salt"]
+        },
+        {
+          "answer": "Sodium thiosulfate",
+          "tier": "deepcut",
+          "aliases": ["Na2S2O3", "Hypo"]
+        },
+        {
+          "answer": "Sodium nitrate",
+          "tier": "deepcut",
+          "aliases": ["NaNO3", "Chile saltpeter"]
+        },
+        {
+          "answer": "Sodium nitrite",
+          "tier": "deepcut",
+          "aliases": ["NaNO2"]
+        },
+        {
+          "answer": "Sodium fluoride",
+          "tier": "deepcut",
+          "aliases": ["NaF"]
+        },
+        {
+          "answer": "Sodium cyanide",
+          "tier": "deepcut",
+          "aliases": ["NaCN"]
+        },
+        {
+          "answer": "Sodium azide",
+          "tier": "deepcut",
+          "aliases": ["NaN3"],
+          "quip": "The hair-trigger propellant that used to inflate car airbags with nitrogen gas in thirty milliseconds."
+        },
+        {
+          "answer": "Sodium borohydride",
+          "tier": "deepcut",
+          "aliases": ["NaBH4"]
+        },
+        {
+          "answer": "Lithium aluminum hydride",
+          "tier": "deepcut",
+          "aliases": ["LiAlH4", "LAH"]
+        },
+        {
+          "answer": "Lithium carbonate",
+          "tier": "deepcut",
+          "aliases": ["Li2CO3"]
+        },
+        {
+          "answer": "Potassium iodide",
+          "tier": "deepcut",
+          "aliases": ["KI"]
+        },
+        {
+          "answer": "Potassium chlorate",
+          "tier": "deepcut",
+          "aliases": ["KClO3"],
+          "quip": "Drop a gummy bear into molten potassium chlorate and the sugar erupts in a screaming violet fireball."
+        },
+        {
+          "answer": "Potassium dichromate",
+          "tier": "deepcut",
+          "aliases": ["K2Cr2O7"]
+        },
+        {
+          "answer": "Prussian blue",
+          "tier": "deepcut",
+          "aliases": ["Ferric ferrocyanide", "Berlin blue"],
+          "quip": "The first modern synthetic pigment (1706)—made Hokusai's Great Wave possible and doubles as a hospital antidote for radioactive cesium poisoning."
+        },
+        {
+          "answer": "Iron(III) chloride",
+          "tier": "deepcut",
+          "aliases": ["FeCl3", "Ferric chloride"]
+        },
+        {
+          "answer": "Iron(II) sulfate",
+          "tier": "deepcut",
+          "aliases": ["FeSO4", "Ferrous sulfate", "Green vitriol"]
+        },
+        {
+          "answer": "Lead(II) acetate",
+          "tier": "deepcut",
+          "aliases": ["Sugar of lead", "Pb(CH3COO)2"],
+          "quip": "Tastes deceptively sweet—ancient Romans unknowingly boiled grape juice in lead pots to make sapa syrup rich in this toxic salt."
+        },
+        {
+          "answer": "Mercury(II) sulfide",
+          "tier": "deepcut",
+          "aliases": ["HgS", "Cinnabar", "Vermilion"]
+        },
+        {
+          "answer": "Mercury(II) chloride",
+          "tier": "deepcut",
+          "aliases": ["HgCl2", "Mercuric chloride", "Corrosive sublimate"]
+        },
+        {
+          "answer": "Calomel",
+          "tier": "deepcut",
+          "aliases": ["Mercury(I) chloride", "Hg2Cl2"]
+        },
+        {
+          "answer": "Arsenic trioxide",
+          "tier": "deepcut",
+          "aliases": ["As2O3", "White arsenic"]
+        },
+        {
+          "answer": "Barium sulfate",
+          "tier": "deepcut",
+          "aliases": ["BaSO4", "Barite"]
+        },
+        {
+          "answer": "Ammonium chloride",
+          "tier": "deepcut",
+          "aliases": ["NH4Cl", "Sal ammoniac"],
+          "quip": "Gives Nordic salty black licorice (salmiakki) its fiercely acquired punch."
+        },
+        {
+          "answer": "Ammonium sulfate",
+          "tier": "deepcut",
+          "aliases": ["(NH4)2SO4"]
+        },
+        {
+          "answer": "Borax",
+          "tier": "deepcut",
+          "aliases": ["Sodium borate", "Sodium tetraborate"],
+          "quip": "Cross-links PVA glue chains into stretchy kid-favorite slime—and once traveled out of Death Valley behind twenty-mule teams."
+        },
+        {
+          "answer": "Hydrazine",
+          "tier": "deepcut",
+          "aliases": ["N2H4", "Diazane"],
+          "quip": "Smells like ammonia, burns like rocket fuel, and still steers Voyager 1 forty-plus years past launch."
+        },
+        {
+          "answer": "Silicon carbide",
+          "tier": "deepcut",
+          "aliases": ["SiC", "Carborundum", "Moissanite"]
+        },
+        {
+          "answer": "Tungsten carbide",
+          "tier": "deepcut",
+          "aliases": ["WC"],
+          "quip": "Forms both near-unscratchable wedding rings and the tiny rolling ball inside almost every ballpoint pen."
+        },
+        {
+          "answer": "Boron nitride",
+          "tier": "deepcut",
+          "aliases": ["BN", "White graphite"]
+        },
+        {
+          "answer": "Calcium carbide",
+          "tier": "deepcut",
+          "aliases": ["CaC2"],
+          "quip": "Drip water on it and it hisses out flammable acetylene gas—the bright fuel of old miners' headlamps."
+        },
+        {
+          "answer": "Silver iodide",
+          "tier": "deepcut",
+          "aliases": ["AgI"],
+          "quip": "Its crystal lattice mimics ice so closely that planes scatter it into clouds to seed rain and snow."
+        },
+        {
+          "answer": "Silver bromide",
+          "tier": "deepcut",
+          "aliases": ["AgBr"]
+        },
+        {
+          "answer": "Mercury fulminate",
+          "tier": "deepcut",
+          "aliases": ["Hg(CNO)2", "Fulminated mercury"],
+          "quip": "A notoriously touchy primary explosive immortalized when Walter White threw a crystal on the floor in Breaking Bad."
+        },
+        {
+          "answer": "Nitrogen triiodide",
+          "tier": "deepcut",
+          "aliases": ["NI3"],
+          "quip": "Dry crystals are so absurdly sensitive that brushing them with a feather—or hitting them with a single alpha particle—sets off a purple cloud snap."
+        },
+        {
+          "answer": "Phosgene",
+          "tier": "deepcut",
+          "aliases": ["COCl2", "Carbonyl dichloride"],
+          "quip": "A deadly World War I chemical weapon notorious for smelling innocuously like freshly mown hay."
+        },
+        {
+          "answer": "Phosphine",
+          "tier": "deepcut",
+          "aliases": ["PH3"],
+          "quip": "A foul, toxic gas produced by microbes on Earth—its controversial 2020 detection in Venus's clouds sparked a global astrobiology debate."
+        },
+        {
+          "answer": "Arsine",
+          "tier": "deepcut",
+          "aliases": ["AsH3"]
+        },
+        {
+          "answer": "Silane",
+          "tier": "deepcut",
+          "aliases": ["SiH4", "Silicon tetrahydride"]
+        },
+        {
+          "answer": "Diborane",
+          "tier": "deepcut",
+          "aliases": ["B2H6"]
+        },
+        {
+          "answer": "Carbon disulfide",
+          "tier": "deepcut",
+          "aliases": ["CS2"]
+        },
+        {
+          "answer": "Carbon tetrachloride",
+          "tier": "deepcut",
+          "aliases": ["CCl4", "Tetrachloromethane"]
+        },
+        {
+          "answer": "Thionyl chloride",
+          "tier": "deepcut",
+          "aliases": ["SOCl2"]
+        },
+        {
+          "answer": "Osmium tetroxide",
+          "tier": "deepcut",
+          "aliases": ["OsO4"]
+        },
+        {
+          "answer": "Manganese dioxide",
+          "tier": "deepcut",
+          "aliases": ["MnO2", "Pyrolusite"]
+        },
+        {
+          "answer": "Nickel tetracarbonyl",
+          "tier": "deepcut",
+          "aliases": ["Ni(CO)4"],
+          "quip": "Dubbed 'liquid death' by industrial chemists—a volatile liquid that splits straight back into toxic carbon monoxide and pure nickel inside the lungs."
+        },
+        {
+          "answer": "Iron pentacarbonyl",
+          "tier": "deepcut",
+          "aliases": ["Fe(CO)5"]
+        },
+        {
+          "answer": "Cisplatin",
+          "tier": "deepcut",
+          "aliases": ["Platinol", "PtCl2(NH3)2"],
+          "quip": "Discovered by chance when platinum electrodes stopped bacteria from dividing—turning testicular cancer from a death sentence into a largely curable disease."
+        },
+        {
+          "answer": "Ferrocene",
+          "tier": "deepcut",
+          "aliases": ["Fe(C5H5)2"],
+          "quip": "An iron atom wedged cleanly between two flat five-carbon rings—the iconic 'sandwich compound' that revolutionized organometallic chemistry."
+        },
+        {
+          "answer": "Xenon hexafluoroplatinate",
+          "tier": "deepcut",
+          "aliases": ["XePtF6"],
+          "quip": "The 1962 orange-yellow solid crafted by Neil Bartlett that shattered textbooks by proving 'inert' noble gases can actually react."
+        },
+        {
+          "answer": "Xenon tetrafluoride",
+          "tier": "deepcut",
+          "aliases": ["XeF4"]
+        },
+        {
+          "answer": "Krypton difluoride",
+          "tier": "deepcut",
+          "aliases": ["KrF2"]
+        },
+        {
+          "answer": "Tetraethyllead",
+          "tier": "deepcut",
+          "aliases": ["TEL", "Tetraethyl lead"],
+          "quip": "Thomas Midgley Jr.'s anti-knock gasoline additive loaded the twentieth-century atmosphere with millions of tons of toxic lead."
+        },
+        {
+          "answer": "tert-Butyllithium",
+          "tier": "deepcut",
+          "aliases": ["t-BuLi"],
+          "quip": "A pyrophoric organolithium reagent so aggressively reactive that a single drop exposed to air bursts spontaneously into purple-red flame."
+        },
+        {
+          "answer": "Tetramethylsilane",
+          "tier": "deepcut",
+          "aliases": ["TMS"]
+        },
+        {
+          "answer": "Ethane",
+          "tier": "deepcut",
+          "aliases": ["C2H6"],
+          "quip": "Falls as freezing rain and pools into massive liquid lakes on Saturn's moon Titan."
+        },
+        {
+          "answer": "Ethylene",
+          "tier": "deepcut",
+          "aliases": ["Ethene", "C2H4"],
+          "quip": "Both the world's most-produced petrochemical building block and the natural plant hormone that ripens bananas in a paper bag."
+        },
+        {
+          "answer": "Acetylene",
+          "tier": "deepcut",
+          "aliases": ["Ethyne", "C2H2"]
+        },
+        {
+          "answer": "Propylene",
+          "tier": "deepcut",
+          "aliases": ["Propene", "C3H6"]
+        },
+        {
+          "answer": "Cyclohexane",
+          "tier": "deepcut",
+          "aliases": ["C6H12"]
+        },
+        {
+          "answer": "Cyclopropane",
+          "tier": "deepcut",
+          "aliases": ["C3H6 ring"]
+        },
+        {
+          "answer": "Toluene",
+          "tier": "deepcut",
+          "aliases": ["Methylbenzene", "C7H8"]
+        },
+        {
+          "answer": "Xylene",
+          "tier": "deepcut",
+          "aliases": ["Dimethylbenzene", "C8H10"]
+        },
+        {
+          "answer": "Styrene",
+          "tier": "deepcut",
+          "aliases": ["Vinylbenzene", "Ethenylbenzene"]
+        },
+        {
+          "answer": "Naphthalene",
+          "tier": "deepcut",
+          "aliases": ["C10H8", "Mothballs"]
+        },
+        {
+          "answer": "Anthracene",
+          "tier": "deepcut",
+          "aliases": ["C14H10"]
+        },
+        {
+          "answer": "Phenol",
+          "tier": "deepcut",
+          "aliases": ["Carbolic acid", "C6H5OH"],
+          "quip": "Joseph Lister sprayed carbolic acid across Victorian operating rooms, slashing surgical deaths and launching modern antisepsis."
+        },
+        {
+          "answer": "Aniline",
+          "tier": "deepcut",
+          "aliases": ["Aminobenzene", "Phenylamine"]
+        },
+        {
+          "answer": "Pyridine",
+          "tier": "deepcut",
+          "aliases": ["C5H5N"]
+        },
+        {
+          "answer": "Indole",
+          "tier": "deepcut",
+          "aliases": ["C8H7N"],
+          "quip": "Smells strongly of feces in high concentrations—yet in tiny traces gives jasmine blossoms and fine perfumes their floral warmth."
+        },
+        {
+          "answer": "Skatole",
+          "tier": "deepcut",
+          "aliases": ["3-Methylindole"]
+        },
+        {
+          "answer": "Diethyl ether",
+          "tier": "deepcut",
+          "aliases": ["Ether", "Ethoxyethane", "Sulfuric ether"],
+          "quip": "In 1846, Boston's 'Ether Dome' staged the first public painless surgery using this sweet-smelling volatile solvent."
+        },
+        {
+          "answer": "Tetrahydrofuran",
+          "tier": "deepcut",
+          "aliases": ["THF"]
+        },
+        {
+          "answer": "Dimethyl sulfoxide",
+          "tier": "deepcut",
+          "aliases": ["DMSO"],
+          "quip": "Penetrates human skin so effortlessly that dabbing a drop on your wrist puts a metallic garlic taste on your tongue within minutes."
+        },
+        {
+          "answer": "Dimethylformamide",
+          "tier": "deepcut",
+          "aliases": ["DMF"]
+        },
+        {
+          "answer": "Acetonitrile",
+          "tier": "deepcut",
+          "aliases": ["MeCN", "Methyl cyanide"]
+        },
+        {
+          "answer": "Dichloromethane",
+          "tier": "deepcut",
+          "aliases": ["Methylene chloride", "DCM", "CH2Cl2"]
+        },
+        {
+          "answer": "Ethyl acetate",
+          "tier": "deepcut",
+          "aliases": ["EtOAc"]
+        },
+        {
+          "answer": "Ethylene glycol",
+          "tier": "deepcut",
+          "aliases": ["Antifreeze", "1,2-Ethanediol"]
+        },
+        {
+          "answer": "Propylene glycol",
+          "tier": "deepcut",
+          "aliases": ["1,2-Propanediol"]
+        },
+        {
+          "answer": "Glycerol",
+          "tier": "deepcut",
+          "aliases": ["Glycerin", "Glycerine", "C3H8O3"]
+        },
+        {
+          "answer": "Acetaldehyde",
+          "tier": "deepcut",
+          "aliases": ["Ethanal", "CH3CHO"],
+          "quip": "Your liver converts ethanol into this toxic intermediate—the main culprit behind pounding hangovers and alcohol flush."
+        },
+        {
+          "answer": "Benzaldehyde",
+          "tier": "deepcut",
+          "aliases": ["Almond oil"]
+        },
+        {
+          "answer": "Cinnamaldehyde",
+          "tier": "deepcut",
+          "aliases": ["Cinnamon oil"]
+        },
+        {
+          "answer": "Camphor",
+          "tier": "deepcut",
+          "aliases": ["C10H16O"]
+        },
+        {
+          "answer": "Limonene",
+          "tier": "deepcut",
+          "aliases": ["D-Limonene"],
+          "quip": "The exact same mirror-image molecule smells like oranges in one handedness and like lemons or turpentine in the other."
+        },
+        {
+          "answer": "Pinene",
+          "tier": "deepcut",
+          "aliases": ["Alpha-pinene", "Beta-pinene"]
+        },
+        {
+          "answer": "Linalool",
+          "tier": "deepcut",
+          "aliases": ["Lavender scent"]
+        },
+        {
+          "answer": "Eugenol",
+          "tier": "deepcut",
+          "aliases": ["Clove oil"]
+        },
+        {
+          "answer": "Thymol",
+          "tier": "deepcut",
+          "aliases": ["Thyme camphor"]
+        },
+        {
+          "answer": "Carvone",
+          "tier": "deepcut",
+          "aliases": ["R-Carvone", "S-Carvone"],
+          "quip": "A textbook chirality trick: one mirror twin tastes like spearmint gum while the other tastes like rye-bread caraway seeds."
+        },
+        {
+          "answer": "Isoamyl acetate",
+          "tier": "deepcut",
+          "aliases": ["Banana oil", "Isopentyl acetate"],
+          "quip": "Smells unmistakably like artificial banana candy—and also happens to be the honeybee's main alarm pheromone."
+        },
+        {
+          "answer": "Methyl salicylate",
+          "tier": "deepcut",
+          "aliases": ["Oil of wintergreen", "Wintergreen oil"]
+        },
+        {
+          "answer": "Coumarin",
+          "tier": "deepcut",
+          "aliases": ["Tonka bean scent"]
+        },
+        {
+          "answer": "Piperine",
+          "tier": "deepcut",
+          "aliases": ["Black pepper alkaloid"]
+        },
+        {
+          "answer": "Allicin",
+          "tier": "deepcut",
+          "aliases": ["Garlic compound"],
+          "quip": "Does not even exist inside an intact garlic clove—enzymes instantly synthesize it the second you crush or chop the cells."
+        },
+        {
+          "answer": "Curcumin",
+          "tier": "deepcut",
+          "aliases": ["Turmeric pigment"]
+        },
+        {
+          "answer": "Resveratrol",
+          "tier": "deepcut",
+          "aliases": ["Red wine polyphenol"]
+        },
+        {
+          "answer": "Lycopene",
+          "tier": "deepcut",
+          "aliases": ["Tomato pigment"]
+        },
+        {
+          "answer": "Beta-carotene",
+          "tier": "deepcut",
+          "aliases": ["Carotene", "Provitamin A"]
+        },
+        {
+          "answer": "Astaxanthin",
+          "tier": "deepcut",
+          "aliases": ["Flamingo pigment"],
+          "quip": "Gives wild salmon, cooked lobsters, and pink flamingos their fiery coral glow."
+        },
+        {
+          "answer": "Geosmin",
+          "tier": "deepcut",
+          "aliases": ["Petrichor compound"],
+          "quip": "The earthy aroma of rain hitting dry soil—human noses can detect just five parts per trillion, rivaling a shark sniffing blood."
+        },
+        {
+          "answer": "Putrescine",
+          "tier": "deepcut",
+          "aliases": ["1,4-Diaminobutane"],
+          "quip": "Exactly as charming as its name sounds: produced when rotting flesh breaks down amino acids."
+        },
+        {
+          "answer": "Cadaverine",
+          "tier": "deepcut",
+          "aliases": ["1,5-Diaminopentane"]
+        },
+        {
+          "answer": "Methanethiol",
+          "tier": "deepcut",
+          "aliases": ["Methyl mercaptan", "CH3SH"]
+        },
+        {
+          "answer": "Ethanethiol",
+          "tier": "deepcut",
+          "aliases": ["Ethyl mercaptan", "C2H5SH"],
+          "quip": "Utility companies spike odorless natural gas with tiny drops of this skunk-like thiol so you can smell a leak instantly."
+        },
+        {
+          "answer": "Thioacetone",
+          "tier": "deepcut",
+          "aliases": ["C3H6S"],
+          "quip": "Widely crowned the foulest-smelling chemical ever made—a single drop spilled in Freiburg in 1889 triggered vomiting half a kilometer away and evacuated the city."
+        },
+        {
+          "answer": "Indigo",
+          "tier": "deepcut",
+          "aliases": ["Indigotin", "Denim dye"]
+        },
+        {
+          "answer": "Tyrian purple",
+          "tier": "deepcut",
+          "aliases": ["6,6'-Dibromoindigo", "Royal purple"],
+          "quip": "Ancient Phoenicians had to crush roughly 10,000 murex sea snails just to harvest a single gram of this imperial dye."
+        },
+        {
+          "answer": "Mauveine",
+          "tier": "deepcut",
+          "aliases": ["Aniline purple", "Perkin's mauve"],
+          "quip": "Eighteen-year-old William Henry Perkin tried to synthesize quinine in 1856, failed spectacularly, and accidentally birthed the entire synthetic dye industry."
+        },
+        {
+          "answer": "Phenolphthalein",
+          "tier": "deepcut",
+          "aliases": ["pH indicator"]
+        },
+        {
+          "answer": "Fluorescein",
+          "tier": "deepcut",
+          "aliases": ["Uranine"],
+          "quip": "A fluorescent dye so intense it turns the entire Chicago River neon green every St. Patrick's Day."
+        },
+        {
+          "answer": "Luminol",
+          "tier": "deepcut",
+          "aliases": ["C8H7N3O2"],
+          "quip": "Forensic investigators mist it onto scrubbed crime scenes where iron in trace blood catalyzes an unmistakable ghostly blue glow."
+        },
+        {
+          "answer": "Luciferin",
+          "tier": "deepcut",
+          "aliases": ["Firefly luciferin"]
+        },
+        {
+          "answer": "Buckminsterfullerene",
+          "tier": "deepcut",
+          "aliases": ["C60", "Buckyball", "Fullerene"],
+          "quip": "Sixty carbon atoms stitched into a hollow soccer ball, named after geodesic-dome architect Buckminster Fuller."
+        },
+        {
+          "answer": "Graphene",
+          "tier": "deepcut",
+          "aliases": ["Monolayer graphite"],
+          "quip": "A single-atom-thick honeycomb sheet of carbon first isolated in 2004 with ordinary Scotch tape and a chunk of graphite."
+        },
+        {
+          "answer": "Carbon nanotube",
+          "tier": "deepcut",
+          "aliases": ["CNT", "Buckytube"]
+        },
+        {
+          "answer": "Polypropylene",
+          "tier": "deepcut",
+          "aliases": ["PP"]
+        },
+        {
+          "answer": "Polycarbonate",
+          "tier": "deepcut",
+          "aliases": ["Lexan"]
+        },
+        {
+          "answer": "Polyurethane",
+          "tier": "deepcut",
+          "aliases": ["PUR", "PU foam"]
+        },
+        {
+          "answer": "Polymethyl methacrylate",
+          "tier": "deepcut",
+          "aliases": ["PMMA", "Plexiglass", "Acrylic", "Perspex"]
+        },
+        {
+          "answer": "Polyethylene terephthalate",
+          "tier": "deepcut",
+          "aliases": ["PET", "Polyester", "Dacron", "Mylar"]
+        },
+        {
+          "answer": "Bakelite",
+          "tier": "deepcut",
+          "aliases": ["Polyoxybenzylmethylenglycolanhydride"],
+          "quip": "Invented in 1907 by Leo Baekeland—the world's first fully synthetic plastic, molded into vintage radios, telephones, and billiard balls."
+        },
+        {
+          "answer": "Neoprene",
+          "tier": "deepcut",
+          "aliases": ["Polychloroprene"]
+        },
+        {
+          "answer": "Polydimethylsiloxane",
+          "tier": "deepcut",
+          "aliases": ["PDMS", "Silicone", "Dimethicone"],
+          "quip": "Forms Silly Putty, contact lenses, caulk, and anti-foaming agents in fast-food fryer oil."
+        },
+        {
+          "answer": "Polylactic acid",
+          "tier": "deepcut",
+          "aliases": ["PLA"]
+        },
+        {
+          "answer": "Spandex",
+          "tier": "deepcut",
+          "aliases": ["Elastane", "Lycra"],
+          "quip": "Its name is literally a playful anagram of 'expands.'"
+        },
+        {
+          "answer": "Chitin",
+          "tier": "deepcut",
+          "aliases": ["Insect exoskeleton polymer"]
+        },
+        {
+          "answer": "Keratin",
+          "tier": "deepcut",
+          "aliases": ["Hair protein"]
+        },
+        {
+          "answer": "Collagen",
+          "tier": "deepcut",
+          "aliases": ["Connective tissue protein"]
+        },
+        {
+          "answer": "Cubane",
+          "tier": "deepcut",
+          "aliases": ["C8H8"],
+          "quip": "Eight carbon atoms forced into impossibly tight 90-degree corners of a cube—once deemed too strained to exist until Philip Eaton built it in 1964."
+        },
+        {
+          "answer": "Octanitrocubane",
+          "tier": "deepcut",
+          "aliases": ["ONC", "C8(NO2)8"],
+          "quip": "A cube of carbon studded with eight nitro groups—one of the most powerful non-nuclear explosives ever synthesized."
+        },
+        {
+          "answer": "Adamantane",
+          "tier": "deepcut",
+          "aliases": ["C10H16"],
+          "quip": "A tiny ten-carbon cage mimicking the exact crystal unit of diamond."
+        },
+        {
+          "answer": "Penguinone",
+          "tier": "deepcut",
+          "aliases": ["3,4,4,5-Tetramethylcyclohexa-2,5-dienone"],
+          "quip": "Named purely because its 2D skeletal chemical diagram looks uncannily like a plump little penguin."
+        },
+        {
+          "answer": "Olympicene",
+          "tier": "deepcut",
+          "aliases": ["C19H12"],
+          "quip": "Five fused hexagonal carbon rings built in 2012 specifically to resemble the Olympic logo at the atomic scale."
+        },
+        {
+          "answer": "Bullvalene",
+          "tier": "deepcut",
+          "aliases": ["C10H10"],
+          "quip": "A shapeshifting fluxional molecule that rearranges its own bonds constantly through more than 1.2 million equivalent structures."
+        },
+        {
+          "answer": "Nitrocellulose",
+          "tier": "deepcut",
+          "aliases": ["Guncotton", "Celluloid", "Flash paper"],
+          "quip": "Christian Schönbein wiped up spilled acid with his wife's cotton apron in 1846, hung it by the stove to dry, and watched it vanish in a smokeless flash."
+        },
+        {
+          "answer": "RDX",
+          "tier": "deepcut",
+          "aliases": ["Cyclonite", "Hexogen", "C4 explosive"]
+        },
+        {
+          "answer": "PETN",
+          "tier": "deepcut",
+          "aliases": ["Pentaerythritol tetranitrate"]
+        },
+        {
+          "answer": "Picric acid",
+          "tier": "deepcut",
+          "aliases": ["2,4,6-Trinitrophenol"]
+        },
+        {
+          "answer": "Triacetone triperoxide",
+          "tier": "deepcut",
+          "aliases": ["TATP", "Acetone peroxide"]
+        },
+        {
+          "answer": "Oxytocin",
+          "tier": "deepcut",
+          "aliases": ["Love hormone", "Cuddle hormone"]
+        },
+        {
+          "answer": "Testosterone",
+          "tier": "deepcut",
+          "aliases": ["C19H28O2"]
+        },
+        {
+          "answer": "Estradiol",
+          "tier": "deepcut",
+          "aliases": ["Estrogen", "Oestrogen"]
+        },
+        {
+          "answer": "Progesterone",
+          "tier": "deepcut",
+          "aliases": ["P4"]
+        },
+        {
+          "answer": "Cortisol",
+          "tier": "deepcut",
+          "aliases": ["Hydrocortisone", "Stress hormone"]
+        },
+        {
+          "answer": "Histamine",
+          "tier": "deepcut",
+          "aliases": ["C5H9N3"]
+        },
+        {
+          "answer": "Acetylcholine",
+          "tier": "deepcut",
+          "aliases": ["ACh"],
+          "quip": "The very first neurotransmitter ever discovered—Otto Loewi dreamed up the frog-heart experiment that proved chemical nerve signaling."
+        },
+        {
+          "answer": "GABA",
+          "tier": "deepcut",
+          "aliases": ["Gamma-aminobutyric acid"]
+        },
+        {
+          "answer": "Norepinephrine",
+          "tier": "deepcut",
+          "aliases": ["Noradrenaline"]
+        },
+        {
+          "answer": "Anandamide",
+          "tier": "deepcut",
+          "aliases": ["Bliss molecule"]
+        },
+        {
+          "answer": "Glycine",
+          "tier": "deepcut",
+          "aliases": ["Aminoacetic acid"],
+          "quip": "The simplest amino acid—spotted even in the icy coma of Comet 67P by the Rosetta spacecraft."
+        },
+        {
+          "answer": "Tryptophan",
+          "tier": "deepcut",
+          "aliases": ["L-Tryptophan"]
+        },
+        {
+          "answer": "Cysteine",
+          "tier": "deepcut",
+          "aliases": ["L-Cysteine"]
+        },
+        {
+          "answer": "Tyrosine",
+          "tier": "deepcut",
+          "aliases": ["L-Tyrosine"]
+        },
+        {
+          "answer": "Phenylalanine",
+          "tier": "deepcut",
+          "aliases": ["L-Phenylalanine"]
+        },
+        {
+          "answer": "Lysine",
+          "tier": "deepcut",
+          "aliases": ["L-Lysine"]
+        },
+        {
+          "answer": "Arginine",
+          "tier": "deepcut",
+          "aliases": ["L-Arginine"]
+        },
+        {
+          "answer": "Glutathione",
+          "tier": "deepcut",
+          "aliases": ["GSH"]
+        },
+        {
+          "answer": "Creatine",
+          "tier": "deepcut",
+          "aliases": ["C4H9N3O2"]
+        },
+        {
+          "answer": "Taurine",
+          "tier": "deepcut",
+          "aliases": ["2-Aminoethanesulfonic acid"],
+          "quip": "First isolated from ox bile in 1827—hence its Taurus-inspired name, long before energy drinks made it famous."
+        },
+        {
+          "answer": "Urea",
+          "tier": "deepcut",
+          "aliases": ["Carbamide", "CH4N2O"],
+          "quip": "Friedrich Wöhler synthesized urea from inorganic salts in 1828, toppling the ancient dogma that organic molecules required a mystical 'vital force.'"
+        },
+        {
+          "answer": "Melanin",
+          "tier": "deepcut",
+          "aliases": ["Eumelanin", "Pheomelanin"]
+        },
+        {
+          "answer": "Bilirubin",
+          "tier": "deepcut",
+          "aliases": ["Bile pigment"]
+        },
+        {
+          "answer": "Rhodopsin",
+          "tier": "deepcut",
+          "aliases": ["Visual purple"]
+        },
+        {
+          "answer": "RuBisCO",
+          "tier": "deepcut",
+          "aliases": ["Ribulose-1,5-bisphosphate carboxylase/oxygenase"],
+          "quip": "The slow, clunky carbon-fixing enzyme plants need in such massive bulk that it is the most abundant protein on Earth."
+        },
+        {
+          "answer": "Green fluorescent protein",
+          "tier": "deepcut",
+          "aliases": ["GFP"],
+          "quip": "Harvested from crystal jellyfish, this glowing molecular lantern revolutionized cell biology and won the 2008 Chemistry Nobel."
+        },
+        {
+          "answer": "Catalase",
+          "tier": "deepcut",
+          "aliases": ["Peroxide enzyme"]
+        },
+        {
+          "answer": "Lysozyme",
+          "tier": "deepcut",
+          "aliases": ["Muramidase"]
+        },
+        {
+          "answer": "Vitamin A",
+          "tier": "deepcut",
+          "aliases": ["Retinol"]
+        },
+        {
+          "answer": "Vitamin B1",
+          "tier": "deepcut",
+          "aliases": ["Thiamine", "Thiamin"]
+        },
+        {
+          "answer": "Vitamin B2",
+          "tier": "deepcut",
+          "aliases": ["Riboflavin"],
+          "quip": "Contains a bright yellow flavin ring that turns your urine neon highlighter yellow after a multivitamin."
+        },
+        {
+          "answer": "Vitamin B3",
+          "tier": "deepcut",
+          "aliases": ["Niacin", "Nicotinic acid"]
+        },
+        {
+          "answer": "Folic acid",
+          "tier": "deepcut",
+          "aliases": ["Vitamin B9", "Folate"]
+        },
+        {
+          "answer": "Vitamin B12",
+          "tier": "deepcut",
+          "aliases": ["Cobalamin", "Cyanocobalamin"],
+          "quip": "The largest, most complex vitamin molecule—and the only one built around a cobalt atom at its heart."
+        },
+        {
+          "answer": "Vitamin D",
+          "tier": "deepcut",
+          "aliases": ["Cholecalciferol", "Vitamin D3", "Calciferol"]
+        },
+        {
+          "answer": "Vitamin E",
+          "tier": "deepcut",
+          "aliases": ["Tocopherol", "Alpha-tocopherol"]
+        },
+        {
+          "answer": "Vitamin K",
+          "tier": "deepcut",
+          "aliases": ["Phylloquinone", "Vitamin K1"]
+        },
+        {
+          "answer": "Coenzyme Q10",
+          "tier": "deepcut",
+          "aliases": ["Ubiquinone", "CoQ10"]
+        },
+        {
+          "answer": "LSD",
+          "tier": "deepcut",
+          "aliases": ["Lysergic acid diethylamide", "Acid"],
+          "quip": "Albert Hofmann first experienced its psychedelic power on April 19, 1943—immortalized as 'Bicycle Day' after his wobbling ride home."
+        },
+        {
+          "answer": "Psilocybin",
+          "tier": "deepcut",
+          "aliases": ["Magic mushroom alkaloid"]
+        },
+        {
+          "answer": "Dimethyltryptamine",
+          "tier": "deepcut",
+          "aliases": ["DMT"]
+        },
+        {
+          "answer": "Mescaline",
+          "tier": "deepcut",
+          "aliases": ["Peyote alkaloid"]
+        },
+        {
+          "answer": "Tetrahydrocannabinol",
+          "tier": "deepcut",
+          "aliases": ["THC"]
+        },
+        {
+          "answer": "Cannabidiol",
+          "tier": "deepcut",
+          "aliases": ["CBD"]
+        },
+        {
+          "answer": "Cocaine",
+          "tier": "deepcut",
+          "aliases": ["Benzoylmethylecgonine"]
+        },
+        {
+          "answer": "Heroin",
+          "tier": "deepcut",
+          "aliases": ["Diacetylmorphine", "Diamorphine"]
+        },
+        {
+          "answer": "Codeine",
+          "tier": "deepcut",
+          "aliases": ["Methylmorphine"]
+        },
+        {
+          "answer": "Fentanyl",
+          "tier": "deepcut",
+          "aliases": ["C22H28N2O"]
+        },
+        {
+          "answer": "Amphetamine",
+          "tier": "deepcut",
+          "aliases": ["Speed"]
+        },
+        {
+          "answer": "Methamphetamine",
+          "tier": "deepcut",
+          "aliases": ["Crystal meth", "Meth"]
+        },
+        {
+          "answer": "MDMA",
+          "tier": "deepcut",
+          "aliases": ["Ecstasy", "Molly", "3,4-Methylenedioxymethamphetamine"]
+        },
+        {
+          "answer": "Ketamine",
+          "tier": "deepcut",
+          "aliases": ["Special K"]
+        },
+        {
+          "answer": "Propofol",
+          "tier": "deepcut",
+          "aliases": ["Diprivan"]
+        },
+        {
+          "answer": "Lidocaine",
+          "tier": "deepcut",
+          "aliases": ["Xylocaine", "Lignocaine"]
+        },
+        {
+          "answer": "Procaine",
+          "tier": "deepcut",
+          "aliases": ["Novocaine", "Novocain"]
+        },
+        {
+          "answer": "Quinine",
+          "tier": "deepcut",
+          "aliases": ["Tonic water alkaloid"],
+          "quip": "Fought malaria for centuries—and still makes gin and tonics glow ghostly electric blue under blacklight."
+        },
+        {
+          "answer": "Artemisinin",
+          "tier": "deepcut",
+          "aliases": ["Qinghaosu"],
+          "quip": "Tu Youyou unearthed this antimalarial breakthrough from a 4th-century Chinese herbal treatise, winning the 2015 Nobel Prize."
+        },
+        {
+          "answer": "Paclitaxel",
+          "tier": "deepcut",
+          "aliases": ["Taxol"],
+          "quip": "First extracted from Pacific yew bark—a fiercely intricate anticancer molecule that locks dividing tumor cells in place."
+        },
+        {
+          "answer": "Metformin",
+          "tier": "deepcut",
+          "aliases": ["Glucophage"]
+        },
+        {
+          "answer": "Atorvastatin",
+          "tier": "deepcut",
+          "aliases": ["Lipitor"]
+        },
+        {
+          "answer": "Sildenafil",
+          "tier": "deepcut",
+          "aliases": ["Viagra"],
+          "quip": "Originally trialed for heart angina—until male volunteers strangely refused to return their leftover pills."
+        },
+        {
+          "answer": "Fluoxetine",
+          "tier": "deepcut",
+          "aliases": ["Prozac"]
+        },
+        {
+          "answer": "Diazepam",
+          "tier": "deepcut",
+          "aliases": ["Valium"]
+        },
+        {
+          "answer": "Alprazolam",
+          "tier": "deepcut",
+          "aliases": ["Xanax"]
+        },
+        {
+          "answer": "Warfarin",
+          "tier": "deepcut",
+          "aliases": ["Coumadin"],
+          "quip": "Named after the Wisconsin Alumni Research Foundation—began life as rat poison before saving millions of lives as a blood thinner."
+        },
+        {
+          "answer": "Digoxin",
+          "tier": "deepcut",
+          "aliases": ["Lanoxin", "Digitalis glycoside"]
+        },
+        {
+          "answer": "Atropine",
+          "tier": "deepcut",
+          "aliases": ["Belladonna alkaloid"],
+          "quip": "Renaissance women dripped deadly nightshade extract into their eyes to dilate their pupils—earning the plant the name belladonna, 'beautiful lady.'"
+        },
+        {
+          "answer": "Scopolamine",
+          "tier": "deepcut",
+          "aliases": ["Hyoscine"]
+        },
+        {
+          "answer": "Colchicine",
+          "tier": "deepcut",
+          "aliases": ["Autumn crocus alkaloid"]
+        },
+        {
+          "answer": "Amoxicillin",
+          "tier": "deepcut",
+          "aliases": ["Amoxil"]
+        },
+        {
+          "answer": "Vancomycin",
+          "tier": "deepcut",
+          "aliases": ["Vancocin"]
+        },
+        {
+          "answer": "Streptomycin",
+          "tier": "deepcut",
+          "aliases": ["Tuberculosis antibiotic"]
+        },
+        {
+          "answer": "Ivermectin",
+          "tier": "deepcut",
+          "aliases": ["Stromectol"],
+          "quip": "Derived from a single soil bacterium scooped near a Japanese golf course, wiping out river blindness across huge swaths of Africa."
+        },
+        {
+          "answer": "Cyclosporine",
+          "tier": "deepcut",
+          "aliases": ["Ciclosporin", "Cyclosporin A"],
+          "quip": "Discovered in a Norwegian soil fungus collected on vacation—making modern organ transplants viable by calming immune rejection."
+        },
+        {
+          "answer": "Rapamycin",
+          "tier": "deepcut",
+          "aliases": ["Sirolimus"],
+          "quip": "Named after Rapa Nui (Easter Island), where its soil bacterium was collected in 1964—now a star of longevity research."
+        },
+        {
+          "answer": "Thalidomide",
+          "tier": "deepcut",
+          "aliases": ["Contergan"]
+        },
+        {
+          "answer": "Zidovudine",
+          "tier": "deepcut",
+          "aliases": ["AZT", "Azidothymidine"]
+        },
+        {
+          "answer": "Strychnine",
+          "tier": "deepcut",
+          "aliases": ["C21H22N2O2"]
+        },
+        {
+          "answer": "Tetrodotoxin",
+          "tier": "deepcut",
+          "aliases": ["TTX", "Pufferfish toxin"],
+          "quip": "Over a thousand times deadlier than cyanide, blocking sodium channels in pufferfish and blue-ringed octopuses."
+        },
+        {
+          "answer": "Batrachotoxin",
+          "tier": "deepcut",
+          "aliases": ["Poison dart frog toxin"]
+        },
+        {
+          "answer": "Saxitoxin",
+          "tier": "deepcut",
+          "aliases": ["STX", "Paralytic shellfish toxin"]
+        },
+        {
+          "answer": "Maitotoxin",
+          "tier": "deepcut",
+          "aliases": ["MTX"],
+          "quip": "The largest, most lethal non-protein natural molecule ever isolated—a staggering 32-ring sea-dinoflagellate monster."
+        },
+        {
+          "answer": "Ricin",
+          "tier": "deepcut",
+          "aliases": ["Castor bean toxin"]
+        },
+        {
+          "answer": "Botulinum toxin",
+          "tier": "deepcut",
+          "aliases": ["Botox", "BTX"],
+          "quip": "The most acutely lethal substance known to science—yet injected in billionths of a gram to smooth forehead wrinkles."
+        },
+        {
+          "answer": "Alpha-amanitin",
+          "tier": "deepcut",
+          "aliases": ["Amatoxin", "Death cap toxin"]
+        },
+        {
+          "answer": "Aflatoxin B1",
+          "tier": "deepcut",
+          "aliases": ["Aflatoxin"]
+        },
+        {
+          "answer": "Solanine",
+          "tier": "deepcut",
+          "aliases": ["Green potato toxin"]
+        },
+        {
+          "answer": "Sarin",
+          "tier": "deepcut",
+          "aliases": ["GB nerve agent"]
+        },
+        {
+          "answer": "VX",
+          "tier": "deepcut",
+          "aliases": ["VX nerve agent"]
+        },
+        {
+          "answer": "Sulfur mustard",
+          "tier": "deepcut",
+          "aliases": ["Mustard gas", "Yperite"]
+        },
+        {
+          "answer": "CS gas",
+          "tier": "deepcut",
+          "aliases": ["Tear gas", "2-Chlorobenzalmalononitrile"]
+        },
+        {
+          "answer": "DDT",
+          "tier": "deepcut",
+          "aliases": ["Dichlorodiphenyltrichloroethane"]
+        },
+        {
+          "answer": "Glyphosate",
+          "tier": "deepcut",
+          "aliases": ["Roundup"]
+        },
+        {
+          "answer": "DEET",
+          "tier": "deepcut",
+          "aliases": ["N,N-Diethyl-meta-toluamide"]
+        },
+        {
+          "answer": "Bisphenol A",
+          "tier": "deepcut",
+          "aliases": ["BPA"]
+        },
+        {
+          "answer": "PFOA",
+          "tier": "deepcut",
+          "aliases": ["Perfluorooctanoic acid", "C8"]
+        },
+        {
+          "answer": "2,3,7,8-TCDD",
+          "tier": "deepcut",
+          "aliases": ["Dioxin", "TCDD"]
+        },
+        {
+          "answer": "Aspartame",
+          "tier": "deepcut",
+          "aliases": ["NutraSweet", "Equal"],
+          "quip": "Discovered in 1965 when chemist James Schlatter accidentally licked his finger to pick up a piece of paper and tasted intense sweetness."
+        },
+        {
+          "answer": "Sucralose",
+          "tier": "deepcut",
+          "aliases": ["Splenda"],
+          "quip": "Created when a graduate student misheard 'test this compound' as 'taste this compound'—and discovered chlorinated sugar 600 times sweeter than sucrose."
+        },
+        {
+          "answer": "Saccharin",
+          "tier": "deepcut",
+          "aliases": ["Sweet'N Low"]
+        },
+        {
+          "answer": "Theobromine",
+          "tier": "deepcut",
+          "aliases": ["C7H8N4O2", "Chocolate alkaloid"],
+          "quip": "Gives dark chocolate its mild kick—harmless to humans, but dogs metabolize it so slowly that chocolate becomes dangerous."
+        },
+        {
+          "answer": "Squalene",
+          "tier": "deepcut",
+          "aliases": ["C30H50"]
+        },
+        {
+          "answer": "Lanolin",
+          "tier": "deepcut",
+          "aliases": ["Wool wax"]
+        },
+        {
+          "answer": "Dioxygen difluoride",
+          "tier": "krillion",
+          "aliases": ["FOOF", "O2F2", "Perfluoroperoxide"],
+          "quip": "Nicknamed 'FOOF' both for its structure and the sound it makes when it blows up your lab—an unholy oxidizer that violently ignites solid water ice at -180 °C."
+        },
+        {
+          "answer": "Azidoazide azide",
+          "tier": "krillion",
+          "aliases": ["C2N14", "1-Diazidocarbamoyl-5-azidotetrazole"],
+          "quip": "Fourteen furious nitrogen atoms crammed around two helpless carbons—so hair-trigger sensitive that its discoverers reported it detonating untouched inside a dark, climate-controlled room."
+        },
+        {
+          "answer": "Helium hydride ion",
+          "tier": "krillion",
+          "aliases": ["HeH+", "Hydridohelium(1+)", "Helonium"],
+          "quip": "The very first molecule ever formed in the early universe after the Big Bang—finally detected in planetary nebula NGC 7027 in 2019—and the strongest known acid in existence."
+        },
+        {
+          "answer": "Palytoxin",
+          "tier": "krillion",
+          "aliases": ["PLTX"],
+          "quip": "A colossal coral-derived toxin packing 64 chiral centers (over a sextillion possible mirror isomers) whose 1994 total synthesis by Yoshito Kishi is revered as the Mount Everest of organic chemistry."
+        },
+        {
+          "answer": "Arsole",
+          "tier": "krillion",
+          "aliases": ["C4H5As", "Arsenole"],
+          "quip": "The legitimate, IUPAC-approved name for the arsenic cousin of pyrrole—generating an astonishing number of straight-faced journal titles about 'the aromaticity of arsoles.'"
+        },
+        {
+          "answer": "NanoPutian",
+          "tier": "krillion",
+          "aliases": ["NanoKid", "NanoChef", "NanoAthlete"],
+          "quip": "A playful family of two-nanometer-tall human-shaped organic molecules synthesized at Rice University in 2003, complete with molecular hats for NanoChef, NanoScholar, and NanoBalletDancer."
+        }
+      ]
+    },
+    {
+      "text": "Name a star, nebula, galaxy, or deep-space object",
+      "answers": [
+        {
+          "answer": "Sun",
+          "tier": "plankton",
+          "aliases": ["The Sun", "Sol"],
+          "quip": "Contains 99.86% of the entire mass of our Solar System—and takes about 230 million years to complete one lap around the Milky Way."
+        },
+        {
+          "answer": "Milky Way",
+          "tier": "plankton",
+          "aliases": ["Milky Way Galaxy", "The Milky Way"],
+          "quip": "A barred spiral galaxy roughly 100,000 light-years across, home to at least 100 billion stars and one very noisy blue planet."
+        },
+        {
+          "answer": "Andromeda Galaxy",
+          "tier": "plankton",
+          "aliases": ["Andromeda", "M31", "Messier 31", "NGC 224"],
+          "quip": "The most distant object easily visible to the naked eye at 2.5 million light-years away—and barreling straight toward a merger with the Milky Way in 4.5 billion years."
+        },
+        {
+          "answer": "Polaris",
+          "tier": "plankton",
+          "aliases": ["North Star", "Pole Star", "Alpha Ursae Minoris"],
+          "quip": "Not actually the brightest star in the night sky—it ranks around 48th—and it is really a triple star system dominated by a yellow supergiant."
+        },
+        {
+          "answer": "Sirius",
+          "tier": "plankton",
+          "aliases": ["Dog Star", "Sirius A", "Alpha Canis Majoris"],
+          "quip": "The brightest star in Earth's night sky, blazing nearly twice as bright as runner-up Canopus just 8.6 light-years away."
+        },
+        {
+          "answer": "Betelgeuse",
+          "tier": "plankton",
+          "aliases": ["Alpha Orionis"],
+          "quip": "A bloated red supergiant in Orion's shoulder so colossal that placing it where our Sun sits would swallow Mercury, Venus, Earth, Mars, and possibly Jupiter."
+        },
+        {
+          "answer": "Orion Nebula",
+          "tier": "plankton",
+          "aliases": ["M42", "Messier 42", "NGC 1976"],
+          "quip": "The fuzzy middle 'star' of Orion's sword is actually a roaring stellar nursery 24 light-years wide forging thousands of newborn stars."
+        },
+        {
+          "answer": "Proxima Centauri",
+          "tier": "plankton",
+          "aliases": ["Alpha Centauri C"],
+          "quip": "The closest known star to our Sun at 4.24 light-years away—yet this dim red dwarf is far too faint to spot without a telescope."
+        },
+        {
+          "answer": "Alpha Centauri",
+          "tier": "plankton",
+          "aliases": [
+            "Rigil Kentaurus",
+            "Alpha Centauri A",
+            "Toliman",
+            "Alpha Centauri B"
+          ],
+          "quip": "Our nearest bright stellar neighbor, shining as a single golden star to the naked eye while hiding two Sun-like suns locked in an 80-year orbit."
+        },
+        {
+          "answer": "Death Star",
+          "tier": "tooclever",
+          "aliases": ["DS-1 Orbital Battle Station", "The Death Star"],
+          "quip": "That's no moon—and technically not a star either, just a moon-sized Imperial liability with one famously unguarded exhaust port."
+        },
+        {
+          "answer": "A Galaxy Far, Far Away",
+          "tier": "tooclever",
+          "aliases": ["Star Wars galaxy", "Galaxy far far away"],
+          "quip": "Somewhere beyond the James Webb Space Telescope's reach, apparently a very long time ago."
+        },
+        {
+          "answer": "Patrick Star",
+          "tier": "tooclever",
+          "aliases": ["Patrick"],
+          "quip": "Resides under a rock in Bikini Bottom rather than the Orion Arm—still firmly insists mayonnaise might be an instrument."
+        },
+        {
+          "answer": "Tatooine",
+          "tier": "tooclever",
+          "aliases": ["Tatoo I and II"],
+          "quip": "A fictional desert world with iconic twin suns—though astronomers have since found real circumbinary 'Tatooine' planets like Kepler-16b."
+        },
+        {
+          "answer": "Movie star",
+          "tier": "tooclever",
+          "aliases": ["Hollywood star", "Pop star", "Rock star"],
+          "quip": "Burns bright for a few decades on Earth instead of ten billion years fusing hydrogen in space."
+        },
+        {
+          "answer": "USS Enterprise",
+          "tier": "tooclever",
+          "aliases": ["Starship Enterprise", "The Enterprise", "NCC-1701"],
+          "quip": "Boldly visiting deep-space objects that nobody on the IAU catalog committee has approved yet."
+        },
+        {
+          "answer": "Black hole in my wallet",
+          "tier": "tooclever",
+          "aliases": ["My bank account", "My wallet"],
+          "quip": "Possesses an event horizon beyond which no paycheck has ever been observed to escape."
+        },
+        {
+          "answer": "Rigel",
+          "tier": "schooler",
+          "aliases": ["Beta Orionis"],
+          "quip": "A scorching blue supergiant in Orion's foot shining roughly 120,000 times brighter than our Sun."
+        },
+        {
+          "answer": "Vega",
+          "tier": "schooler",
+          "aliases": ["Alpha Lyrae"],
+          "quip": "Spinning so furiously fast that it bulges flat at its equator—and in about 12,000 years, Earth's wobble will make Vega our new North Star."
+        },
+        {
+          "answer": "Arcturus",
+          "tier": "schooler",
+          "aliases": ["Alpha Boötis"],
+          "quip": "The brightest star in the northern celestial hemisphere—and an ancient interloper originally torn from a dwarf galaxy swallowed by the Milky Way."
+        },
+        {
+          "answer": "Aldebaran",
+          "tier": "schooler",
+          "aliases": ["Alpha Tauri"],
+          "quip": "The fiery orange 'eye' of Taurus the Bull—NASA's Pioneer 10 probe is headed loosely in its direction and will pass nearby in about two million years."
+        },
+        {
+          "answer": "Antares",
+          "tier": "schooler",
+          "aliases": ["Alpha Scorpii"],
+          "quip": "Its Greek name literally means 'rival of Mars' because the crimson supergiant matches the Red Planet in brightness and color."
+        },
+        {
+          "answer": "Altair",
+          "tier": "schooler",
+          "aliases": ["Alpha Aquilae"],
+          "quip": "Completes a full rotation in less than nine hours—compared to 25 days for our Sun—squashing itself into a cosmic oblate football."
+        },
+        {
+          "answer": "Capella",
+          "tier": "schooler",
+          "aliases": ["Alpha Aurigae", "Goat Star"],
+          "quip": "Shines as the sixth-brightest star in the sky, yet is actually a quadruple system of two giant golden pairs."
+        },
+        {
+          "answer": "Deneb",
+          "tier": "schooler",
+          "aliases": ["Alpha Cygni"],
+          "quip": "One of the most luminous stars in the entire Milky Way—visible across thousands of light-years as the tail of Cygnus the Swan."
+        },
+        {
+          "answer": "Spica",
+          "tier": "schooler",
+          "aliases": ["Alpha Virginis"],
+          "quip": "Two massive blue stars whirling so tightly around each other every four days that gravity stretches both into egg shapes."
+        },
+        {
+          "answer": "Canopus",
+          "tier": "schooler",
+          "aliases": ["Alpha Carinae"],
+          "quip": "The second-brightest star in the night sky, used as a golden navigational anchor by deep-space spacecraft sensors."
+        },
+        {
+          "answer": "Pollux",
+          "tier": "schooler",
+          "aliases": ["Beta Geminorum"],
+          "quip": "Outshines its famous Gemini twin Castor despite carrying the 'Beta' label, and hosts a confirmed gas-giant planet."
+        },
+        {
+          "answer": "Castor",
+          "tier": "schooler",
+          "aliases": ["Alpha Geminorum"],
+          "quip": "Looks like one star of the Gemini twins, yet hides a dazzling sextuple system of six stars dancing in three nested pairs."
+        },
+        {
+          "answer": "Regulus",
+          "tier": "schooler",
+          "aliases": ["Alpha Leonis"],
+          "quip": "Means 'little king' in Latin—sitting right on the heart of Leo and spinning so fast that another 15% faster would rip it apart."
+        },
+        {
+          "answer": "Fomalhaut",
+          "tier": "schooler",
+          "aliases": ["Alpha Piscis Austrini", "Lonely Star"],
+          "quip": "Surrounded by an eerie glowing ring of icy dust nicknamed the 'Eye of Sauron' in Hubble and JWST portraits."
+        },
+        {
+          "answer": "Bellatrix",
+          "tier": "schooler",
+          "aliases": ["Gamma Orionis", "Amazon Star"]
+        },
+        {
+          "answer": "Procyon",
+          "tier": "schooler",
+          "aliases": ["Alpha Canis Minoris", "Little Dog Star"]
+        },
+        {
+          "answer": "Barnard's Star",
+          "tier": "schooler",
+          "aliases": ["Barnard's Runaway Star", "Gliese 699"],
+          "quip": "Sprints faster across Earth's sky than any other star—crossing the apparent width of a full Moon every 180 years."
+        },
+        {
+          "answer": "UY Scuti",
+          "tier": "schooler",
+          "aliases": ["BD-12 5055"],
+          "quip": "A monstrous red supergiant long celebrated as one of the largest known stars by radius—big enough to pack billions of Suns inside."
+        },
+        {
+          "answer": "VY Canis Majoris",
+          "tier": "schooler",
+          "aliases": ["VY CMa"],
+          "quip": "A dying red hypergiant roughly 1,400 times wider than our Sun, violently shedding colossal arcs of dusty plasma."
+        },
+        {
+          "answer": "TRAPPIST-1",
+          "tier": "schooler",
+          "aliases": ["2MASS J23062928-0502285"],
+          "quip": "An ultra-cool Jupiter-sized red dwarf 40 light-years away hosting seven Earth-sized rocky planets packed tighter than Mercury's orbit."
+        },
+        {
+          "answer": "Crab Nebula",
+          "tier": "schooler",
+          "aliases": ["M1", "Messier 1", "NGC 1952"],
+          "quip": "The shredded supernova debris of a 'guest star' Chinese astronomers recorded blazing in daytime back in the year 1054 AD."
+        },
+        {
+          "answer": "Eagle Nebula",
+          "tier": "schooler",
+          "aliases": ["M16", "Messier 16", "NGC 6611", "Star Queen Nebula"],
+          "quip": "A sweeping 70-light-year star-forming cloud in Serpens famous for sheltering the iconic Pillars of Creation."
+        },
+        {
+          "answer": "Pillars of Creation",
+          "tier": "schooler",
+          "aliases": ["Eagle Nebula pillars"],
+          "quip": "Towering five-light-year elephants' trunks of cold interstellar gas immortalized by Hubble in 1995 and re-imaged in razor-sharp infrared by JWST."
+        },
+        {
+          "answer": "Horsehead Nebula",
+          "tier": "schooler",
+          "aliases": ["Barnard 33", "IC 434"],
+          "quip": "A pitch-black silhouette of dense cosmic dust shaped uncannily like a chess knight rising against a glowing red curtain of hydrogen in Orion."
+        },
+        {
+          "answer": "Ring Nebula",
+          "tier": "schooler",
+          "aliases": ["M57", "Messier 57", "NGC 6720"],
+          "quip": "A glowing smoke ring in Lyra blown off by a dying Sun-like star—actually a barrel-shaped tunnel we happen to peer straight down."
+        },
+        {
+          "answer": "Helix Nebula",
+          "tier": "schooler",
+          "aliases": ["Eye of God", "NGC 7293", "Caldwell 63"],
+          "quip": "One of the closest bright planetary nebulae to Earth, earning its 'Eye of God' nickname from its haunting iris-like ring."
+        },
+        {
+          "answer": "Carina Nebula",
+          "tier": "schooler",
+          "aliases": ["Eta Carinae Nebula", "NGC 3372"],
+          "quip": "Dwarfs the Orion Nebula four times over, home to the volatile hypergiant Eta Carinae and JWST's famous 'Cosmic Cliffs.'"
+        },
+        {
+          "answer": "Lagoon Nebula",
+          "tier": "schooler",
+          "aliases": ["M8", "Messier 8", "NGC 6523"]
+        },
+        {
+          "answer": "Cat's Eye Nebula",
+          "tier": "schooler",
+          "aliases": ["NGC 6543", "Caldwell 6"],
+          "quip": "One of the most structurally intricate planetary nebulae ever photographed, ringed by eleven concentric shells blown off like cosmic tree rings."
+        },
+        {
+          "answer": "Triangulum Galaxy",
+          "tier": "schooler",
+          "aliases": ["M33", "Messier 33", "NGC 598"],
+          "quip": "The third-largest member of our Local Group after Andromeda and the Milky Way, bursting with young blue star clusters."
+        },
+        {
+          "answer": "Whirlpool Galaxy",
+          "tier": "schooler",
+          "aliases": ["M51", "Messier 51", "NGC 5194"],
+          "quip": "The very first galaxy ever recognized to have spiral arms, sketched by Lord Rosse through his giant Irish Leviathan telescope in 1845."
+        },
+        {
+          "answer": "Sombrero Galaxy",
+          "tier": "schooler",
+          "aliases": ["M104", "Messier 104", "NGC 4594"],
+          "quip": "Viewed nearly edge-on, its crisp dark dust ring and luminous white central bulge look unmistakably like a floating wide-brimmed hat."
+        },
+        {
+          "answer": "Pinwheel Galaxy",
+          "tier": "schooler",
+          "aliases": ["M101", "Messier 101", "NGC 5457"]
+        },
+        {
+          "answer": "Large Magellanic Cloud",
+          "tier": "schooler",
+          "aliases": ["LMC"],
+          "quip": "Our Milky Way's largest bright satellite galaxy, dominating the southern night sky and hosting the nearby 1987 supernova."
+        },
+        {
+          "answer": "Small Magellanic Cloud",
+          "tier": "schooler",
+          "aliases": ["SMC", "NGC 292"]
+        },
+        {
+          "answer": "Messier 87",
+          "tier": "schooler",
+          "aliases": ["M87", "Virgo A", "NGC 4486"],
+          "quip": "A colossal elliptical galaxy blasting a 5,000-light-year relativistic jet from its central black hole—the first black hole ever directly imaged (2019)."
+        },
+        {
+          "answer": "Pleiades",
+          "tier": "schooler",
+          "aliases": ["Seven Sisters", "M45", "Messier 45", "Subaru"],
+          "quip": "Known as Subaru in Japan—look closely at the car brand's logo and you will spot its iconic cluster of six shining stars."
+        },
+        {
+          "answer": "Sagittarius A*",
+          "tier": "schooler",
+          "aliases": ["Sgr A*", "Sagittarius A Star"],
+          "quip": "The four-million-solar-mass supermassive black hole anchoring the exact heart of our Milky Way, directly imaged by the Event Horizon Telescope in 2022."
+        },
+        {
+          "answer": "Powehi",
+          "tier": "schooler",
+          "aliases": ["M87 black hole", "Messier 87 black hole"],
+          "quip": "Hawaiian name bestowed on Messier 87's 6.5-billion-solar-mass black hole—meaning 'embellished dark source of unending creation.'"
+        },
+        {
+          "answer": "Cygnus X-1",
+          "tier": "schooler",
+          "aliases": ["Cyg X-1"],
+          "quip": "The first widely confirmed black hole—and subject of a famous 1974 bet Stephen Hawking playfully conceded to Kip Thorne in 1990."
+        },
+        {
+          "answer": "Achernar",
+          "tier": "rare",
+          "aliases": ["Alpha Eridani"],
+          "quip": "The flattest known bright star in the sky—spinning so violently that its equatorial diameter is more than 50% wider than its polar diameter."
+        },
+        {
+          "answer": "Hadar",
+          "tier": "rare",
+          "aliases": ["Beta Centauri", "Agena"]
+        },
+        {
+          "answer": "Acrux",
+          "tier": "rare",
+          "aliases": ["Alpha Crucis"]
+        },
+        {
+          "answer": "Mimosa",
+          "tier": "rare",
+          "aliases": ["Beta Crucis", "Becrux"]
+        },
+        {
+          "answer": "Gacrux",
+          "tier": "rare",
+          "aliases": ["Gamma Crucis"]
+        },
+        {
+          "answer": "Shaula",
+          "tier": "rare",
+          "aliases": ["Lambda Scorpii"]
+        },
+        {
+          "answer": "Adhara",
+          "tier": "rare",
+          "aliases": ["Epsilon Canis Majoris"],
+          "quip": "About 4.7 million years ago, Adhara passed close enough to outshine Sirius by fivefold as the brightest star in Earth's sky."
+        },
+        {
+          "answer": "Alnilam",
+          "tier": "rare",
+          "aliases": ["Epsilon Orionis"],
+          "quip": "The luminous middle jewel of Orion's Belt—a blue supergiant blazing roughly 500,000 times brighter than our Sun."
+        },
+        {
+          "answer": "Alnitak",
+          "tier": "rare",
+          "aliases": ["Zeta Orionis"]
+        },
+        {
+          "answer": "Mintaka",
+          "tier": "rare",
+          "aliases": ["Delta Orionis"]
+        },
+        {
+          "answer": "Saiph",
+          "tier": "rare",
+          "aliases": ["Kappa Orionis"]
+        },
+        {
+          "answer": "Dubhe",
+          "tier": "rare",
+          "aliases": ["Alpha Ursae Majoris"]
+        },
+        {
+          "answer": "Merak",
+          "tier": "rare",
+          "aliases": ["Beta Ursae Majoris"]
+        },
+        {
+          "answer": "Mizar",
+          "tier": "rare",
+          "aliases": ["Zeta Ursae Majoris"],
+          "quip": "The famous bend in the Big Dipper's handle—actually four stars orbiting together, paired optically with neighbor Alcor."
+        },
+        {
+          "answer": "Alcor",
+          "tier": "rare",
+          "aliases": ["80 Ursae Majoris"],
+          "quip": "For centuries, spotting faint Alcor beside Mizar served as an ancient naked-eye vision test."
+        },
+        {
+          "answer": "Alioth",
+          "tier": "rare",
+          "aliases": ["Epsilon Ursae Majoris"]
+        },
+        {
+          "answer": "Alkaid",
+          "tier": "rare",
+          "aliases": ["Eta Ursae Majoris", "Benetnash"]
+        },
+        {
+          "answer": "Algol",
+          "tier": "rare",
+          "aliases": ["Demon Star", "Beta Persei"],
+          "quip": "Dubbed the 'Demon Star' because it mysteriously winks dimmer every 2.87 days as a fainter companion eclipses it."
+        },
+        {
+          "answer": "Mira",
+          "tier": "rare",
+          "aliases": ["Omicron Ceti"],
+          "quip": "A pulsating red giant streaking through space so fast it leaves a glowing 13-light-year comet-like tail of shed stardust behind it."
+        },
+        {
+          "answer": "Albireo",
+          "tier": "rare",
+          "aliases": ["Beta Cygni"],
+          "quip": "Backyard astronomers' favorite double star, resolving in small telescopes into a dazzling sapphire-blue and topaz-gold pair."
+        },
+        {
+          "answer": "Denebola",
+          "tier": "rare",
+          "aliases": ["Beta Leonis"]
+        },
+        {
+          "answer": "Rasalhague",
+          "tier": "rare",
+          "aliases": ["Alpha Ophiuchi"]
+        },
+        {
+          "answer": "Alphard",
+          "tier": "rare",
+          "aliases": ["Alpha Hydrae", "Solitary One"]
+        },
+        {
+          "answer": "Mirfak",
+          "tier": "rare",
+          "aliases": ["Alpha Persei"]
+        },
+        {
+          "answer": "Hamal",
+          "tier": "rare",
+          "aliases": ["Alpha Arietis"]
+        },
+        {
+          "answer": "Diphda",
+          "tier": "rare",
+          "aliases": ["Beta Ceti", "Deneb Kaitos"]
+        },
+        {
+          "answer": "Polaris Australis",
+          "tier": "rare",
+          "aliases": ["Sigma Octantis", "South Star"],
+          "quip": "The Southern Hemisphere's faint apology for a pole star—just barely visible to the naked eye on a moonless night."
+        },
+        {
+          "answer": "Tau Ceti",
+          "tier": "rare",
+          "aliases": ["HD 10700"],
+          "quip": "The closest solitary Sun-like star at 11.9 light-years away, and a perennial favorite destination in classic science fiction."
+        },
+        {
+          "answer": "Epsilon Eridani",
+          "tier": "rare",
+          "aliases": ["Ran"]
+        },
+        {
+          "answer": "Wolf 359",
+          "tier": "rare",
+          "aliases": ["CN Leonis"],
+          "quip": "One of the nearest stars to Earth at 7.9 light-years away—immortalized by Star Trek fans as the site of Starfleet's catastrophic Borg battle."
+        },
+        {
+          "answer": "Eta Carinae",
+          "tier": "rare",
+          "aliases": ["Eta Car"],
+          "quip": "A volatile 100-solar-mass hypergiant that briefly became the second-brightest star in the sky during its 1843 'Great Eruption'—and is primed to go supernova."
+        },
+        {
+          "answer": "Stephenson 2-18",
+          "tier": "rare",
+          "aliases": ["St2-18", "RSGC2-18"],
+          "quip": "Frequently cited as the largest known star by volume—spanning roughly 2,150 solar radii, big enough to reach out past Saturn's orbit."
+        },
+        {
+          "answer": "Tabby's Star",
+          "tier": "rare",
+          "aliases": ["Boyajian's Star", "KIC 8462852", "WTF Star"],
+          "quip": "Triggered global 'alien megastructure' headlines in 2015 with weird 22% brightness dips—later traced to dense clouds of uneven circumstellar dust."
+        },
+        {
+          "answer": "Methuselah Star",
+          "tier": "rare",
+          "aliases": ["HD 140283"],
+          "quip": "An ancient metal-poor halo star whose initial age estimates comically exceeded the age of the universe until refined to roughly 13.7 billion years."
+        },
+        {
+          "answer": "Pistol Star",
+          "tier": "rare",
+          "aliases": ["V4647 Sagittarii"],
+          "quip": "A luminous blue hypergiant near the Milky Way's core that radiates as much energy in 20 seconds as our Sun puts out in a full year."
+        },
+        {
+          "answer": "Trifid Nebula",
+          "tier": "rare",
+          "aliases": ["M20", "Messier 20", "NGC 6514"],
+          "quip": "Combines pink emission gas, blue reflection dust, and dark dividing lanes in one photogenic Sagittarius showpiece."
+        },
+        {
+          "answer": "Dumbbell Nebula",
+          "tier": "rare",
+          "aliases": ["M27", "Messier 27", "NGC 6853", "Apple Core Nebula"],
+          "quip": "The very first planetary nebula ever discovered, spotted by Charles Messier in 1764."
+        },
+        {
+          "answer": "Rosette Nebula",
+          "tier": "rare",
+          "aliases": ["Caldwell 49", "NGC 2237", "Skull Nebula"]
+        },
+        {
+          "answer": "Veil Nebula",
+          "tier": "rare",
+          "aliases": ["Cygnus Loop", "NGC 6960", "Witch's Broom Nebula"]
+        },
+        {
+          "answer": "Tarantula Nebula",
+          "tier": "rare",
+          "aliases": ["30 Doradus", "NGC 2070", "Doradus Nebula"],
+          "quip": "A starburst monster in the Large Magellanic Cloud so luminous that moving it as close as the Orion Nebula would cast shadows at night on Earth."
+        },
+        {
+          "answer": "Boomerang Nebula",
+          "tier": "rare",
+          "aliases": ["Bow Tie Nebula", "PGC 3074547"],
+          "quip": "The coldest known natural place in the universe at just 1 Kelvin—colder even than the cosmic microwave background left over from the Big Bang."
+        },
+        {
+          "answer": "Butterfly Nebula",
+          "tier": "rare",
+          "aliases": ["NGC 6302", "Bug Nebula", "Caldwell 69"],
+          "quip": "Its hidden central white dwarf burns above 250,000 °C, blasting twin luminous wings outward at 600,000 miles per hour."
+        },
+        {
+          "answer": "Bubble Nebula",
+          "tier": "rare",
+          "aliases": ["NGC 7635", "Caldwell 11"]
+        },
+        {
+          "answer": "Flame Nebula",
+          "tier": "rare",
+          "aliases": ["NGC 2024", "Sh2-277"]
+        },
+        {
+          "answer": "North America Nebula",
+          "tier": "rare",
+          "aliases": ["NGC 7000", "Caldwell 20"]
+        },
+        {
+          "answer": "Pelican Nebula",
+          "tier": "rare",
+          "aliases": ["IC 5070"]
+        },
+        {
+          "answer": "Witch Head Nebula",
+          "tier": "rare",
+          "aliases": ["IC 2118"]
+        },
+        {
+          "answer": "Eskimo Nebula",
+          "tier": "rare",
+          "aliases": ["Clownface Nebula", "NGC 2392", "Caldwell 39"]
+        },
+        {
+          "answer": "Owl Nebula",
+          "tier": "rare",
+          "aliases": ["M97", "Messier 97", "NGC 3587"]
+        },
+        {
+          "answer": "Heart Nebula",
+          "tier": "rare",
+          "aliases": ["IC 1805", "Sh2-190"]
+        },
+        {
+          "answer": "Soul Nebula",
+          "tier": "rare",
+          "aliases": ["IC 1848", "Embryo Nebula", "Westerhout 5"]
+        },
+        {
+          "answer": "California Nebula",
+          "tier": "rare",
+          "aliases": ["NGC 1499", "Sh2-220"]
+        },
+        {
+          "answer": "Pacman Nebula",
+          "tier": "rare",
+          "aliases": ["NGC 281", "IC 11"]
+        },
+        {
+          "answer": "Cone Nebula",
+          "tier": "rare",
+          "aliases": ["Monoceros Cone"]
+        },
+        {
+          "answer": "Running Man Nebula",
+          "tier": "rare",
+          "aliases": ["NGC 1977", "Sh2-279"]
+        },
+        {
+          "answer": "Wizard Nebula",
+          "tier": "rare",
+          "aliases": ["NGC 7380", "Sh2-142"]
+        },
+        {
+          "answer": "Elephant's Trunk Nebula",
+          "tier": "rare",
+          "aliases": ["IC 1396A"]
+        },
+        {
+          "answer": "Iris Nebula",
+          "tier": "rare",
+          "aliases": ["NGC 7023", "Caldwell 4"]
+        },
+        {
+          "answer": "Ghost of Jupiter",
+          "tier": "rare",
+          "aliases": ["NGC 3242", "Eye Nebula", "Caldwell 59"]
+        },
+        {
+          "answer": "Stingray Nebula",
+          "tier": "rare",
+          "aliases": ["Hen 3-1357"],
+          "quip": "The youngest known planetary nebula—Hubble watched it brighten into view in the 1990s and then fade dramatically over just twenty years."
+        },
+        {
+          "answer": "Cigar Galaxy",
+          "tier": "rare",
+          "aliases": ["M82", "Messier 82", "NGC 3034"],
+          "quip": "A starburst dynamo forging new stars ten times faster than the Milky Way while firing crimson superwinds from its core."
+        },
+        {
+          "answer": "Bode's Galaxy",
+          "tier": "rare",
+          "aliases": ["M81", "Messier 81", "NGC 3031"]
+        },
+        {
+          "answer": "Centaurus A",
+          "tier": "rare",
+          "aliases": ["NGC 5128", "Caldwell 77"],
+          "quip": "The closest active radio galaxy to Earth—sliced cleanly in half by a dramatic dark dust lane from a past galactic collision."
+        },
+        {
+          "answer": "Cartwheel Galaxy",
+          "tier": "rare",
+          "aliases": ["ESO 350-40", "PGC 2248"],
+          "quip": "A smaller galaxy punched straight through its bullseye 400 million years ago, sending a 150,000-light-year shockwave ring of newborn blue stars rippling outward."
+        },
+        {
+          "answer": "Tadpole Galaxy",
+          "tier": "rare",
+          "aliases": ["UGC 10214", "Arp 188"],
+          "quip": "Trails a jaw-dropping 280,000-light-year tidal tail of stars ripped out by a hit-and-run intruding galaxy."
+        },
+        {
+          "answer": "Antennae Galaxies",
+          "tier": "rare",
+          "aliases": ["NGC 4038", "NGC 4039", "Ringtail Galaxy"],
+          "quip": "Two colliding spiral galaxies flinging twin insect-like arcs of stars into space—a preview of our own Milky Way-Andromeda future."
+        },
+        {
+          "answer": "Black Eye Galaxy",
+          "tier": "rare",
+          "aliases": [
+            "M64",
+            "Messier 64",
+            "NGC 4826",
+            "Evil Eye Galaxy",
+            "Sleeping Beauty Galaxy"
+          ],
+          "quip": "Its outer gas disk rotates in the exact opposite direction from its inner stars—the lingering bruise of a cannibalized galaxy."
+        },
+        {
+          "answer": "Sunflower Galaxy",
+          "tier": "rare",
+          "aliases": ["M63", "Messier 63", "NGC 5055"]
+        },
+        {
+          "answer": "Hoag's Object",
+          "tier": "rare",
+          "aliases": ["PGC 54559"],
+          "quip": "A hauntingly symmetrical ring of hot blue stars hovering detached around a golden spherical core—with another tiny ring galaxy peeking through the gap behind it."
+        },
+        {
+          "answer": "IC 1101",
+          "tier": "rare",
+          "aliases": ["Abell 2029 central galaxy"],
+          "quip": "One of the largest known galaxies in the universe, a golden supergiant elliptical housing roughly 100 trillion stars."
+        },
+        {
+          "answer": "GN-z11",
+          "tier": "rare",
+          "aliases": ["GOODS-N z11"],
+          "quip": "Held the record for the most distant confirmed galaxy for years—seen as it looked just 400 million years after the Big Bang."
+        },
+        {
+          "answer": "JADES-GS-z14-0",
+          "tier": "rare",
+          "aliases": ["GS-z14-0"],
+          "quip": "Discovered by the James Webb Space Telescope in 2024 shining just 290 million years after the Big Bang—surprisingly bright and rich in oxygen."
+        },
+        {
+          "answer": "Sculptor Galaxy",
+          "tier": "rare",
+          "aliases": ["Silver Coin Galaxy", "NGC 253", "Caldwell 65"]
+        },
+        {
+          "answer": "Spindle Galaxy",
+          "tier": "rare",
+          "aliases": ["M102", "Messier 102", "NGC 5866"]
+        },
+        {
+          "answer": "Mice Galaxies",
+          "tier": "rare",
+          "aliases": ["NGC 4676", "Arp 242"]
+        },
+        {
+          "answer": "Mayall's Object",
+          "tier": "rare",
+          "aliases": ["Arp 148"]
+        },
+        {
+          "answer": "Fireworks Galaxy",
+          "tier": "rare",
+          "aliases": ["NGC 6946", "Caldwell 12"],
+          "quip": "Earned its name after astronomers caught ten separate supernovae exploding inside it in just a single century."
+        },
+        {
+          "answer": "Southern Pinwheel Galaxy",
+          "tier": "rare",
+          "aliases": ["M83", "Messier 83", "NGC 5236"]
+        },
+        {
+          "answer": "Barnard's Galaxy",
+          "tier": "rare",
+          "aliases": ["NGC 6822", "IC 4895", "Caldwell 57"]
+        },
+        {
+          "answer": "Leo Triplet",
+          "tier": "rare",
+          "aliases": ["M66 Group"]
+        },
+        {
+          "answer": "Stephan's Quintet",
+          "tier": "rare",
+          "aliases": ["HCG 92", "Arp 319"],
+          "quip": "The first compact galaxy group ever discovered (1877)—featured in the opening heaven scene of It's a Wonderful Life and JWST's inaugural images."
+        },
+        {
+          "answer": "Sagittarius Dwarf Elliptical Galaxy",
+          "tier": "rare",
+          "aliases": ["Sgr dSph", "Sagittarius Dwarf"],
+          "quip": "Currently being shredded by the Milky Way's gravity—its repeated plunges through our galactic disk may even have triggered the birth of our Solar System."
+        },
+        {
+          "answer": "Canis Major Overdensity",
+          "tier": "rare",
+          "aliases": ["Canis Major Dwarf"]
+        },
+        {
+          "answer": "Hyades",
+          "tier": "rare",
+          "aliases": ["Melotte 25", "Caldwell 41"],
+          "quip": "The closest open star cluster to Earth at 153 light-years away, forming the V-shaped face of Taurus the Bull."
+        },
+        {
+          "answer": "Beehive Cluster",
+          "tier": "rare",
+          "aliases": ["Praesepe", "M44", "Messier 44", "NGC 2632"]
+        },
+        {
+          "answer": "Omega Centauri",
+          "tier": "rare",
+          "aliases": ["NGC 5139", "Caldwell 80"],
+          "quip": "The Milky Way's largest globular cluster—packing 10 million stars and widely suspected to be the stripped core of a swallowed dwarf galaxy."
+        },
+        {
+          "answer": "Hercules Globular Cluster",
+          "tier": "rare",
+          "aliases": [
+            "M13",
+            "Messier 13",
+            "NGC 6205",
+            "Great Globular Cluster in Hercules"
+          ],
+          "quip": "Target of the famous 1974 Arecibo interstellar radio message—which will arrive in about 25,000 years."
+        },
+        {
+          "answer": "Jewel Box",
+          "tier": "rare",
+          "aliases": ["NGC 4755", "Kappa Crucis Cluster", "Caldwell 94"]
+        },
+        {
+          "answer": "Double Cluster",
+          "tier": "rare",
+          "aliases": ["NGC 869", "NGC 884", "h and chi Persei", "Caldwell 14"]
+        },
+        {
+          "answer": "Wild Duck Cluster",
+          "tier": "rare",
+          "aliases": ["M11", "Messier 11", "NGC 6705"]
+        },
+        {
+          "answer": "47 Tucanae",
+          "tier": "rare",
+          "aliases": ["NGC 104", "Caldwell 106"]
+        },
+        {
+          "answer": "TON 618",
+          "tier": "rare",
+          "aliases": ["Tonantzintla 618"],
+          "quip": "A hyperluminous quasar powered by one of the heaviest black holes ever measured—roughly 40 to 66 billion times the mass of our Sun."
+        },
+        {
+          "answer": "Phoenix A",
+          "tier": "rare",
+          "aliases": ["Phoenix Cluster black hole"],
+          "quip": "Houses an ultramassive black hole estimated at around 100 billion solar masses—wider across its event horizon than 100 Solar Systems."
+        },
+        {
+          "answer": "3C 273",
+          "tier": "rare",
+          "aliases": ["PG 1226+023"],
+          "quip": "The first quasar ever identified (1963)—shining four trillion times brighter than our Sun from 2.4 billion light-years away."
+        },
+        {
+          "answer": "Crab Pulsar",
+          "tier": "rare",
+          "aliases": ["PSR B0531+21", "PSR J0534+2200"],
+          "quip": "A city-sized neutron star whipping around thirty times every single second inside the Crab Nebula, flashing like a cosmic lighthouse."
+        },
+        {
+          "answer": "Vela Pulsar",
+          "tier": "rare",
+          "aliases": ["PSR B0833-45", "PSR J0835-4510"]
+        },
+        {
+          "answer": "Laniakea Supercluster",
+          "tier": "rare",
+          "aliases": ["Laniakea"],
+          "quip": "Our home cosmic watershed of 100,000 galaxies spanning 520 million light-years—its Hawaiian name means 'immeasurable heaven.'"
+        },
+        {
+          "answer": "Virgo Supercluster",
+          "tier": "rare",
+          "aliases": ["Local Supercluster"]
+        },
+        {
+          "answer": "Local Group",
+          "tier": "rare",
+          "aliases": ["Local Group of galaxies"]
+        },
+        {
+          "answer": "Great Attractor",
+          "tier": "rare",
+          "aliases": ["Norma Cluster gravitational anomaly"],
+          "quip": "A mysterious gravitational basin hidden behind our Milky Way's dusty 'Zone of Avoidance,' pulling tens of thousands of galaxies—including ours—toward it."
+        },
+        {
+          "answer": "Boötes Void",
+          "tier": "rare",
+          "aliases": ["Great Nothing"],
+          "quip": "A chillingly empty 330-million-light-year bubble of space containing barely sixty galaxies—had the Milky Way sat at its center, we would not have known other galaxies existed until the 1960s."
+        },
+        {
+          "answer": "Shapley Supercluster",
+          "tier": "rare",
+          "aliases": ["Shapley Concentration"]
+        },
+        {
+          "answer": "Sloan Great Wall",
+          "tier": "rare",
+          "aliases": ["SGW"],
+          "quip": "A staggering 1.38-billion-light-year filament of galaxies uncovered by the Sloan Digital Sky Survey in 2003."
+        },
+        {
+          "answer": "R136a1",
+          "tier": "rare",
+          "aliases": ["BAT99 108"],
+          "quip": "One of the most massive and luminous stars ever found—weighing around 200 solar masses and burning millions of times brighter than our Sun inside the Tarantula Nebula."
+        },
+        {
+          "answer": "WR 104",
+          "tier": "rare",
+          "aliases": ["Wolf-Rayet 104", "Pinwheel Star"],
+          "quip": "A spinning binary Wolf-Rayet system spraying out an eerie glowing pinwheel of carbon dust—once feared to aim a future gamma-ray burst near Earth."
+        },
+        {
+          "answer": "Wezen",
+          "tier": "deepcut",
+          "aliases": ["Delta Canis Majoris"]
+        },
+        {
+          "answer": "Mirzam",
+          "tier": "deepcut",
+          "aliases": ["Beta Canis Majoris", "Murzim"]
+        },
+        {
+          "answer": "Aludra",
+          "tier": "deepcut",
+          "aliases": ["Eta Canis Majoris"]
+        },
+        {
+          "answer": "Elnath",
+          "tier": "deepcut",
+          "aliases": ["Beta Tauri", "El Nath"]
+        },
+        {
+          "answer": "Alcyone",
+          "tier": "deepcut",
+          "aliases": ["Eta Tauri"],
+          "quip": "The brightest of the Seven Sisters in the Pleiades cluster."
+        },
+        {
+          "answer": "Maia",
+          "tier": "deepcut",
+          "aliases": ["20 Tauri"]
+        },
+        {
+          "answer": "Electra",
+          "tier": "deepcut",
+          "aliases": ["17 Tauri"]
+        },
+        {
+          "answer": "Merope",
+          "tier": "deepcut",
+          "aliases": ["23 Tauri"]
+        },
+        {
+          "answer": "Taygeta",
+          "tier": "deepcut",
+          "aliases": ["19 Tauri"]
+        },
+        {
+          "answer": "Atlas",
+          "tier": "deepcut",
+          "aliases": ["27 Tauri"]
+        },
+        {
+          "answer": "Pleione",
+          "tier": "deepcut",
+          "aliases": ["28 Tauri", "BU Tauri"]
+        },
+        {
+          "answer": "Celaeno",
+          "tier": "deepcut",
+          "aliases": ["16 Tauri", "Lost Pleiad"]
+        },
+        {
+          "answer": "Phecda",
+          "tier": "deepcut",
+          "aliases": ["Gamma Ursae Majoris", "Phad"]
+        },
+        {
+          "answer": "Megrez",
+          "tier": "deepcut",
+          "aliases": ["Delta Ursae Majoris"]
+        },
+        {
+          "answer": "Kochab",
+          "tier": "deepcut",
+          "aliases": ["Beta Ursae Minoris"],
+          "quip": "Served as Earth's ancient North Star alongside Pherkad around 1000 BC—the original 'Guardians of the Pole.'"
+        },
+        {
+          "answer": "Pherkad",
+          "tier": "deepcut",
+          "aliases": ["Gamma Ursae Minoris"]
+        },
+        {
+          "answer": "Thuban",
+          "tier": "deepcut",
+          "aliases": ["Alpha Draconis"],
+          "quip": "Was Earth's true North Star when the ancient Egyptians aligned the Great Pyramid of Giza around 2600 BC."
+        },
+        {
+          "answer": "Eltanin",
+          "tier": "deepcut",
+          "aliases": ["Gamma Draconis", "Etamin"]
+        },
+        {
+          "answer": "Rastaban",
+          "tier": "deepcut",
+          "aliases": ["Beta Draconis"]
+        },
+        {
+          "answer": "Schedar",
+          "tier": "deepcut",
+          "aliases": ["Alpha Cassiopeiae", "Shedir"]
+        },
+        {
+          "answer": "Caph",
+          "tier": "deepcut",
+          "aliases": ["Beta Cassiopeiae"]
+        },
+        {
+          "answer": "Navi",
+          "tier": "deepcut",
+          "aliases": ["Gamma Cassiopeiae"],
+          "quip": "Informally nicknamed 'Navi'—'Ivan' spelled backwards—by Apollo 1 astronaut Virgil 'Gus' Ivan Grissom as an inside joke on NASA star charts."
+        },
+        {
+          "answer": "Ruchbah",
+          "tier": "deepcut",
+          "aliases": ["Delta Cassiopeiae"]
+        },
+        {
+          "answer": "Markab",
+          "tier": "deepcut",
+          "aliases": ["Alpha Pegasi"]
+        },
+        {
+          "answer": "Scheat",
+          "tier": "deepcut",
+          "aliases": ["Beta Pegasi"]
+        },
+        {
+          "answer": "Algenib",
+          "tier": "deepcut",
+          "aliases": ["Gamma Pegasi"]
+        },
+        {
+          "answer": "Enif",
+          "tier": "deepcut",
+          "aliases": ["Epsilon Pegasi"]
+        },
+        {
+          "answer": "Alpheratz",
+          "tier": "deepcut",
+          "aliases": ["Alpha Andromedae", "Sirrah"]
+        },
+        {
+          "answer": "Mirach",
+          "tier": "deepcut",
+          "aliases": ["Beta Andromedae"]
+        },
+        {
+          "answer": "Almach",
+          "tier": "deepcut",
+          "aliases": ["Gamma Andromedae"]
+        },
+        {
+          "answer": "Sadr",
+          "tier": "deepcut",
+          "aliases": ["Gamma Cygni"]
+        },
+        {
+          "answer": "Aljanah",
+          "tier": "deepcut",
+          "aliases": ["Epsilon Cygni"]
+        },
+        {
+          "answer": "Gienah",
+          "tier": "deepcut",
+          "aliases": ["Gamma Corvi", "Gienah Corvi"]
+        },
+        {
+          "answer": "Alderamin",
+          "tier": "deepcut",
+          "aliases": ["Alpha Cephei"]
+        },
+        {
+          "answer": "Garnet Star",
+          "tier": "deepcut",
+          "aliases": ["Mu Cephei", "Erakis"],
+          "quip": "William Herschel dubbed this deep crimson supergiant the 'Garnet Star'—still one of the largest and reddest stars visible to the unaided eye."
+        },
+        {
+          "answer": "Delta Cephei",
+          "tier": "deepcut",
+          "aliases": ["Del Cep"],
+          "quip": "Prototype of the Cepheid variable stars—the rhythmic cosmic 'standard candles' Henrietta Swan Leavitt used to measure the scale of the universe."
+        },
+        {
+          "answer": "Nunki",
+          "tier": "deepcut",
+          "aliases": ["Sigma Sagittarii"]
+        },
+        {
+          "answer": "Kaus Australis",
+          "tier": "deepcut",
+          "aliases": ["Epsilon Sagittarii"]
+        },
+        {
+          "answer": "Sabik",
+          "tier": "deepcut",
+          "aliases": ["Eta Ophiuchi"]
+        },
+        {
+          "answer": "Unukalhai",
+          "tier": "deepcut",
+          "aliases": ["Alpha Serpentis"]
+        },
+        {
+          "answer": "Rasalgethi",
+          "tier": "deepcut",
+          "aliases": ["Alpha Herculis"]
+        },
+        {
+          "answer": "Kornephoros",
+          "tier": "deepcut",
+          "aliases": ["Beta Herculis"]
+        },
+        {
+          "answer": "Alphecca",
+          "tier": "deepcut",
+          "aliases": ["Alpha Coronae Borealis", "Gemma"]
+        },
+        {
+          "answer": "Izar",
+          "tier": "deepcut",
+          "aliases": ["Epsilon Boötis", "Pulcherrima"]
+        },
+        {
+          "answer": "Vindemiatrix",
+          "tier": "deepcut",
+          "aliases": ["Epsilon Virginis"]
+        },
+        {
+          "answer": "Porrima",
+          "tier": "deepcut",
+          "aliases": ["Gamma Virginis"]
+        },
+        {
+          "answer": "Algieba",
+          "tier": "deepcut",
+          "aliases": ["Gamma Leonis"]
+        },
+        {
+          "answer": "Zosma",
+          "tier": "deepcut",
+          "aliases": ["Delta Leonis"]
+        },
+        {
+          "answer": "Regor",
+          "tier": "deepcut",
+          "aliases": ["Gamma Velorum", "Suhail al Muhlif"],
+          "quip": "Another playful Apollo 1 prank—spelled backwards, Regor honors astronaut Roger Chaffee."
+        },
+        {
+          "answer": "Suhail",
+          "tier": "deepcut",
+          "aliases": ["Lambda Velorum"]
+        },
+        {
+          "answer": "Avior",
+          "tier": "deepcut",
+          "aliases": ["Epsilon Carinae"]
+        },
+        {
+          "answer": "Miaplacidus",
+          "tier": "deepcut",
+          "aliases": ["Beta Carinae"]
+        },
+        {
+          "answer": "Peacock",
+          "tier": "deepcut",
+          "aliases": ["Alpha Pavonis"]
+        },
+        {
+          "answer": "Alnair",
+          "tier": "deepcut",
+          "aliases": ["Alpha Gruis"]
+        },
+        {
+          "answer": "Ankaa",
+          "tier": "deepcut",
+          "aliases": ["Alpha Phoenicis"]
+        },
+        {
+          "answer": "Menkar",
+          "tier": "deepcut",
+          "aliases": ["Alpha Ceti"]
+        },
+        {
+          "answer": "Zubenelgenubi",
+          "tier": "deepcut",
+          "aliases": ["Alpha Librae"],
+          "quip": "A tongue-twister favorite from Arabic meaning 'the southern claw'—remembering when Libra's stars belonged to Scorpius."
+        },
+        {
+          "answer": "Zubeneschamali",
+          "tier": "deepcut",
+          "aliases": ["Beta Librae"],
+          "quip": "The 'northern claw' of Libra, famously described by some observers as having a faint greenish tint."
+        },
+        {
+          "answer": "Dschubba",
+          "tier": "deepcut",
+          "aliases": ["Delta Scorpii"]
+        },
+        {
+          "answer": "Acrab",
+          "tier": "deepcut",
+          "aliases": ["Beta Scorpii", "Graffias"]
+        },
+        {
+          "answer": "Sargas",
+          "tier": "deepcut",
+          "aliases": ["Theta Scorpii"]
+        },
+        {
+          "answer": "Lesath",
+          "tier": "deepcut",
+          "aliases": ["Upsilon Scorpii"]
+        },
+        {
+          "answer": "Cor Caroli",
+          "tier": "deepcut",
+          "aliases": ["Alpha Canum Venaticorum"]
+        },
+        {
+          "answer": "Arneb",
+          "tier": "deepcut",
+          "aliases": ["Alpha Leporis"]
+        },
+        {
+          "answer": "Phact",
+          "tier": "deepcut",
+          "aliases": ["Alpha Columbae"]
+        },
+        {
+          "answer": "Menkalinan",
+          "tier": "deepcut",
+          "aliases": ["Beta Aurigae"]
+        },
+        {
+          "answer": "Almaaz",
+          "tier": "deepcut",
+          "aliases": ["Epsilon Aurigae"],
+          "quip": "Dims mysteriously for two full years every 27 years as a colossal opaque disk of dust eclipses the supergiant."
+        },
+        {
+          "answer": "Gomeisa",
+          "tier": "deepcut",
+          "aliases": ["Beta Canis Minoris"]
+        },
+        {
+          "answer": "Alhena",
+          "tier": "deepcut",
+          "aliases": ["Gamma Geminorum"]
+        },
+        {
+          "answer": "Tarazed",
+          "tier": "deepcut",
+          "aliases": ["Gamma Aquilae"]
+        },
+        {
+          "answer": "Alshain",
+          "tier": "deepcut",
+          "aliases": ["Beta Aquilae"]
+        },
+        {
+          "answer": "Sulafat",
+          "tier": "deepcut",
+          "aliases": ["Gamma Lyrae"]
+        },
+        {
+          "answer": "Sheliak",
+          "tier": "deepcut",
+          "aliases": ["Beta Lyrae"]
+        },
+        {
+          "answer": "Sadalsuud",
+          "tier": "deepcut",
+          "aliases": ["Beta Aquarii"]
+        },
+        {
+          "answer": "Sadalmelik",
+          "tier": "deepcut",
+          "aliases": ["Alpha Aquarii"]
+        },
+        {
+          "answer": "WR 124",
+          "tier": "deepcut",
+          "aliases": ["Hen 2-427", "QR Sagittae"],
+          "quip": "A scorching Wolf-Rayet star 30 times our Sun's mass photographed by JWST inside a glorious blooming halo of ten Suns' worth of cast-off dust."
+        },
+        {
+          "answer": "WR 140",
+          "tier": "deepcut",
+          "aliases": ["HD 193793"],
+          "quip": "A colliding-wind binary star that stamps out concentric nested 'tree rings' of carbon dust every eight years—captured by JWST like a cosmic fingerprint."
+        },
+        {
+          "answer": "Cygnus OB2-12",
+          "tier": "deepcut",
+          "aliases": ["Cyg OB2 #12"],
+          "quip": "One of the brightest stars in the entire Milky Way—only dim in our sky because dense interstellar dust dims it by ten thousandfold."
+        },
+        {
+          "answer": "Westerlund 1-26",
+          "tier": "deepcut",
+          "aliases": ["W26", "Westerlund 1 BKS AS"]
+        },
+        {
+          "answer": "NML Cygni",
+          "tier": "deepcut",
+          "aliases": ["V1489 Cygni"]
+        },
+        {
+          "answer": "WOH G64",
+          "tier": "deepcut",
+          "aliases": ["IRAS 04553-6825"],
+          "quip": "A colossal red supergiant in the Large Magellanic Cloud—in 2024 it became the very first star outside our Milky Way to be zoomed-in and directly imaged."
+        },
+        {
+          "answer": "VX Sagittarii",
+          "tier": "deepcut",
+          "aliases": ["VX Sgr"]
+        },
+        {
+          "answer": "Rho Cassiopeiae",
+          "tier": "deepcut",
+          "aliases": ["Rho Cas"],
+          "quip": "A rare yellow hypergiant—one of only a handful known in the entire galaxy—periodically belching out tens of thousands of Earths' worth of gas."
+        },
+        {
+          "answer": "HL Tauri",
+          "tier": "deepcut",
+          "aliases": ["HL Tau"],
+          "quip": "A newborn sun whose iconic 2014 ALMA portrait revealed crisp dark lanes carved by baby planets forming right before our eyes."
+        },
+        {
+          "answer": "HR 8799",
+          "tier": "deepcut",
+          "aliases": ["V342 Pegasi"],
+          "quip": "The first multi-planet system ever directly photographed—time-lapse movies show four giant exoplanets visibly orbiting the star."
+        },
+        {
+          "answer": "51 Pegasi",
+          "tier": "deepcut",
+          "aliases": ["Helvetios", "51 Peg"],
+          "quip": "Home to 51 Pegasi b, the very first exoplanet discovered orbiting a Sun-like star (1995), winning the 2019 Physics Nobel Prize."
+        },
+        {
+          "answer": "55 Cancri",
+          "tier": "deepcut",
+          "aliases": ["Copernicus", "55 Cnc"]
+        },
+        {
+          "answer": "Beta Pictoris",
+          "tier": "deepcut",
+          "aliases": ["Beta Pic"]
+        },
+        {
+          "answer": "61 Cygni",
+          "tier": "deepcut",
+          "aliases": ["Bessel's Star", "Flying Star"],
+          "quip": "In 1838 Friedrich Bessel measured its tiny annual parallax—proving for the first time how staggeringly far away the stars really are."
+        },
+        {
+          "answer": "40 Eridani",
+          "tier": "deepcut",
+          "aliases": ["Keid", "Omicron2 Eridani"],
+          "quip": "Triple star system home to one of the easiest-to-see white dwarfs—and officially adopted as the home star of Spock's planet Vulcan in Star Trek."
+        },
+        {
+          "answer": "Kapteyn's Star",
+          "tier": "deepcut",
+          "aliases": ["HD 33793"]
+        },
+        {
+          "answer": "Lalande 21185",
+          "tier": "deepcut",
+          "aliases": ["Gliese 411"]
+        },
+        {
+          "answer": "Luyten's Star",
+          "tier": "deepcut",
+          "aliases": ["GJ 273"]
+        },
+        {
+          "answer": "Ross 128",
+          "tier": "deepcut",
+          "aliases": ["FI Virginis"]
+        },
+        {
+          "answer": "Ross 154",
+          "tier": "deepcut",
+          "aliases": ["V1216 Sagittarii"]
+        },
+        {
+          "answer": "Ross 248",
+          "tier": "deepcut",
+          "aliases": ["HH Andromedae"],
+          "quip": "In about 40,000 years, NASA's Voyager 2 spacecraft will glide within 1.7 light-years of this tiny red dwarf."
+        },
+        {
+          "answer": "Lacaille 9352",
+          "tier": "deepcut",
+          "aliases": ["Gliese 887"]
+        },
+        {
+          "answer": "Gliese 581",
+          "tier": "deepcut",
+          "aliases": ["Wolf 562", "HO Librae"]
+        },
+        {
+          "answer": "Gliese 667C",
+          "tier": "deepcut",
+          "aliases": ["GJ 667 C"]
+        },
+        {
+          "answer": "Gliese 1214",
+          "tier": "deepcut",
+          "aliases": ["GJ 1214"]
+        },
+        {
+          "answer": "Kepler-186",
+          "tier": "deepcut",
+          "aliases": ["KOI-571"],
+          "quip": "Host to Kepler-186f, the very first validated Earth-sized planet discovered inside another star's habitable zone."
+        },
+        {
+          "answer": "Kepler-22",
+          "tier": "deepcut",
+          "aliases": ["KOI-87"]
+        },
+        {
+          "answer": "Kepler-452",
+          "tier": "deepcut",
+          "aliases": ["KOI-7016"]
+        },
+        {
+          "answer": "Teegarden's Star",
+          "tier": "deepcut",
+          "aliases": ["SO 025300.5+165258"]
+        },
+        {
+          "answer": "Luhman 16",
+          "tier": "deepcut",
+          "aliases": ["WISE 1049-5319"],
+          "quip": "A pair of cloud-banded brown dwarfs just 6.5 light-years away—the closest known brown dwarfs to Earth, missed until 2013."
+        },
+        {
+          "answer": "WISE 0855-0714",
+          "tier": "deepcut",
+          "aliases": ["WISE J085510.83-071442.5"],
+          "quip": "The coldest known brown dwarf—an icy failed star just 7.4 light-years away hovering around the temperature of Antarctica."
+        },
+        {
+          "answer": "Sirius B",
+          "tier": "deepcut",
+          "aliases": ["The Pup"],
+          "quip": "A teaspoon of this Earth-sized white dwarf companion to Sirius weighs roughly five tons."
+        },
+        {
+          "answer": "Van Maanen 2",
+          "tier": "deepcut",
+          "aliases": ["Van Maanen's Star", "Gliese 35"]
+        },
+        {
+          "answer": "IK Pegasi",
+          "tier": "deepcut",
+          "aliases": ["HR 8210"],
+          "quip": "At 154 light-years away, its heavy white-dwarf companion makes it the closest known Type Ia supernova candidate to Earth."
+        },
+        {
+          "answer": "EBLM J0555-57Ab",
+          "tier": "deepcut",
+          "aliases": ["Smallest star"],
+          "quip": "One of the smallest hydrogen-fusing stars ever measured—barely bigger in diameter than Saturn, yet 85 times heavier than Jupiter."
+        },
+        {
+          "answer": "T Coronae Borealis",
+          "tier": "deepcut",
+          "aliases": ["Blaze Star", "T CrB"],
+          "quip": "A recurrent nova that erupts every ~80 years—briefly flaring bright enough to rival Polaris before fading back into obscurity."
+        },
+        {
+          "answer": "RS Ophiuchi",
+          "tier": "deepcut",
+          "aliases": ["RS Oph"]
+        },
+        {
+          "answer": "P Cygni",
+          "tier": "deepcut",
+          "aliases": ["34 Cygni"]
+        },
+        {
+          "answer": "S Doradus",
+          "tier": "deepcut",
+          "aliases": ["S Dor"]
+        },
+        {
+          "answer": "V838 Monocerotis",
+          "tier": "deepcut",
+          "aliases": ["V838 Mon"],
+          "quip": "Erupted in 2002 and sent an expanding spherical 'light echo' racing outward through surrounding dust shells like a surreal Hubble time-lapse."
+        },
+        {
+          "answer": "SS 433",
+          "tier": "deepcut",
+          "aliases": ["V1343 Aquilae"],
+          "quip": "A bizarre microquasar blasting twin corkscrew jets at a quarter the speed of light—showing both redshift and blueshift simultaneously."
+        },
+        {
+          "answer": "Zeta Ophiuchi",
+          "tier": "deepcut",
+          "aliases": ["Zeta Oph"],
+          "quip": "A runaway blue giant plowing through interstellar gas at 54,000 mph like a speedboat carving a luminous bow shock."
+        },
+        {
+          "answer": "S2",
+          "tier": "deepcut",
+          "aliases": ["S0-2"],
+          "quip": "Whips around the Milky Way's central black hole every 16 years at nearly 3% the speed of light—confirming Einstein's general relativity up close."
+        },
+        {
+          "answer": "S5-HVS1",
+          "tier": "deepcut",
+          "aliases": ["Hypervelocity star S5-HVS1"],
+          "quip": "Slingshotted out of the Milky Way's core by Sagittarius A* at an astonishing 3.9 million miles per hour—fast enough to escape our galaxy forever."
+        },
+        {
+          "answer": "Icarus",
+          "tier": "deepcut",
+          "aliases": ["MACS J1149 Lensed Star 1"],
+          "quip": "A blue supergiant 9 billion light-years away briefly magnified 2,000-fold by a foreground galaxy cluster's gravitational lens."
+        },
+        {
+          "answer": "Earendel",
+          "tier": "deepcut",
+          "aliases": ["WHL0137-LS"],
+          "quip": "Named after Tolkien's 'Morning Star'—the most distant individual star ever detected, shining from 12.9 billion years ago via gravitational lensing."
+        },
+        {
+          "answer": "Omega Nebula",
+          "tier": "deepcut",
+          "aliases": [
+            "Swan Nebula",
+            "M17",
+            "Messier 17",
+            "NGC 6618",
+            "Checkmark Nebula"
+          ]
+        },
+        {
+          "answer": "Messier 78",
+          "tier": "deepcut",
+          "aliases": ["M78", "NGC 2068"],
+          "quip": "The brightest diffuse reflection nebula in Earth's sky—and famously chosen as the fictional home of Japanese superhero Ultraman."
+        },
+        {
+          "answer": "Little Dumbbell Nebula",
+          "tier": "deepcut",
+          "aliases": ["M76", "Messier 76", "NGC 650", "Cork Nebula"]
+        },
+        {
+          "answer": "De Mairan's Nebula",
+          "tier": "deepcut",
+          "aliases": ["M43", "Messier 43", "NGC 1982"]
+        },
+        {
+          "answer": "Monkey Head Nebula",
+          "tier": "deepcut",
+          "aliases": ["NGC 2174", "Sh2-252"]
+        },
+        {
+          "answer": "Seagull Nebula",
+          "tier": "deepcut",
+          "aliases": ["IC 2177", "Sh2-296"]
+        },
+        {
+          "answer": "Thor's Helmet",
+          "tier": "deepcut",
+          "aliases": ["NGC 2359", "Duck Nebula"],
+          "quip": "A 30-light-year winged bubble sculpted by the furious stellar winds of a scorching Wolf-Rayet star inside."
+        },
+        {
+          "answer": "Medusa Nebula",
+          "tier": "deepcut",
+          "aliases": ["Abell 21", "Sh2-274"]
+        },
+        {
+          "answer": "Crescent Nebula",
+          "tier": "deepcut",
+          "aliases": ["NGC 6888", "Caldwell 27"]
+        },
+        {
+          "answer": "Cocoon Nebula",
+          "tier": "deepcut",
+          "aliases": ["IC 5146", "Caldwell 19"]
+        },
+        {
+          "answer": "Cave Nebula",
+          "tier": "deepcut",
+          "aliases": ["Sh2-155", "Caldwell 9"]
+        },
+        {
+          "answer": "Flaming Star Nebula",
+          "tier": "deepcut",
+          "aliases": ["IC 405", "Caldwell 31"]
+        },
+        {
+          "answer": "Tadpole Nebula",
+          "tier": "deepcut",
+          "aliases": ["IC 410", "Sh2-236"]
+        },
+        {
+          "answer": "Jellyfish Nebula",
+          "tier": "deepcut",
+          "aliases": ["IC 443", "Sh2-248"]
+        },
+        {
+          "answer": "Spaghetti Nebula",
+          "tier": "deepcut",
+          "aliases": ["Simeis 147", "Sh2-240"]
+        },
+        {
+          "answer": "Cassiopeia A",
+          "tier": "deepcut",
+          "aliases": ["Cas A"],
+          "quip": "The brightest extrasolar radio source in the sky—a 340-year-old supernova shell whose JWST portrait unveiled an eerie glowing filament nicknamed 'the Green Monster.'"
+        },
+        {
+          "answer": "Tycho's Supernova Remnant",
+          "tier": "deepcut",
+          "aliases": ["SN 1572", "3C 10", "B Cassiopeiae"],
+          "quip": "When this star exploded in 1572, Tycho Brahe proved the heavens were NOT immutable and shattered two thousand years of Aristotelian astronomy."
+        },
+        {
+          "answer": "Kepler's Supernova Remnant",
+          "tier": "deepcut",
+          "aliases": ["SN 1604"],
+          "quip": "The most recent supernova ever seen with the naked eye inside our own Milky Way—blazing brighter than Jupiter in October 1604."
+        },
+        {
+          "answer": "Vela Supernova Remnant",
+          "tier": "deepcut",
+          "aliases": ["Vela SNR", "Gum 16"]
+        },
+        {
+          "answer": "Gum Nebula",
+          "tier": "deepcut",
+          "aliases": ["Gum 12"]
+        },
+        {
+          "answer": "Barnard's Loop",
+          "tier": "deepcut",
+          "aliases": ["Sh2-276"],
+          "quip": "A colossal 300-light-year crescent of glowing hydrogen cradling almost the entire constellation of Orion."
+        },
+        {
+          "answer": "Coalsack Nebula",
+          "tier": "deepcut",
+          "aliases": ["Caldwell 99"],
+          "quip": "A pitch-black dust cloud beside the Southern Cross—forming the head of the famous 'Emu in the Sky' in Aboriginal Australian astronomy."
+        },
+        {
+          "answer": "Pipe Nebula",
+          "tier": "deepcut",
+          "aliases": ["Barnard 59", "Barnard 78"]
+        },
+        {
+          "answer": "Snake Nebula",
+          "tier": "deepcut",
+          "aliases": ["Barnard 72"]
+        },
+        {
+          "answer": "Barnard 68",
+          "tier": "deepcut",
+          "aliases": ["B68"],
+          "quip": "A creepy ink-black Bok globule blocking every star behind it like a punched hole in space—and destined to collapse into a new star within 200,000 years."
+        },
+        {
+          "answer": "Rho Ophiuchi Cloud Complex",
+          "tier": "deepcut",
+          "aliases": ["IC 4604", "Rho Oph"],
+          "quip": "The closest active star-forming region to Earth at just 390 light-years away, starring in JWST's dazzling first-anniversary portrait."
+        },
+        {
+          "answer": "Keyhole Nebula",
+          "tier": "deepcut",
+          "aliases": ["Carina Keyhole"]
+        },
+        {
+          "answer": "Gabriela Mistral Nebula",
+          "tier": "deepcut",
+          "aliases": ["NGC 3324"],
+          "quip": "The sculpted rim of this Carina star nursery became the iconic 'Cosmic Cliffs' debut image from the James Webb Space Telescope."
+        },
+        {
+          "answer": "Homunculus Nebula",
+          "tier": "deepcut",
+          "aliases": ["Eta Carinae Homunculus"],
+          "quip": "Two giant dusty hourglass lobes violently blasted off Eta Carinae during its 1843 eruption—still expanding at over a million miles per hour."
+        },
+        {
+          "answer": "Red Rectangle Nebula",
+          "tier": "deepcut",
+          "aliases": ["HD 44179"],
+          "quip": "Looks like an uncanny crimson geometric X-shaped ladder floating in Monoceros, thanks to a tilted binary star's dusty cones."
+        },
+        {
+          "answer": "Red Spider Nebula",
+          "tier": "deepcut",
+          "aliases": ["NGC 6537"]
+        },
+        {
+          "answer": "Ant Nebula",
+          "tier": "deepcut",
+          "aliases": ["Mz 3", "Menzel 3"]
+        },
+        {
+          "answer": "Engraved Hourglass Nebula",
+          "tier": "deepcut",
+          "aliases": ["Hourglass Nebula", "MyCn 18"],
+          "quip": "A haunting glowing green-and-red eye framed by an hourglass waist—featured on the cover of Pearl Jam's album Binaural."
+        },
+        {
+          "answer": "Twin Jet Nebula",
+          "tier": "deepcut",
+          "aliases": ["M2-9", "Minkowski 2-9", "Wings of a Butterfly Nebula"]
+        },
+        {
+          "answer": "Saturn Nebula",
+          "tier": "deepcut",
+          "aliases": ["NGC 7009", "Caldwell 55"]
+        },
+        {
+          "answer": "Blinking Planetary",
+          "tier": "deepcut",
+          "aliases": ["NGC 6826", "Caldwell 15"],
+          "quip": "Stare straight at its bright central star through a telescope and the surrounding nebula vanishes—look slightly sideways and it pops right back into view."
+        },
+        {
+          "answer": "Blue Snowball Nebula",
+          "tier": "deepcut",
+          "aliases": ["NGC 7662", "Caldwell 22"]
+        },
+        {
+          "answer": "Blue Flash Nebula",
+          "tier": "deepcut",
+          "aliases": ["NGC 6905"]
+        },
+        {
+          "answer": "Lemon Slice Nebula",
+          "tier": "deepcut",
+          "aliases": ["IC 3568"]
+        },
+        {
+          "answer": "Spirograph Nebula",
+          "tier": "deepcut",
+          "aliases": ["IC 418"]
+        },
+        {
+          "answer": "Southern Ring Nebula",
+          "tier": "deepcut",
+          "aliases": ["Eight-Burst Nebula", "NGC 3132", "Caldwell 74"]
+        },
+        {
+          "answer": "Little Ghost Nebula",
+          "tier": "deepcut",
+          "aliases": ["NGC 6369"]
+        },
+        {
+          "answer": "Retina Nebula",
+          "tier": "deepcut",
+          "aliases": ["IC 4406"]
+        },
+        {
+          "answer": "Rotten Egg Nebula",
+          "tier": "deepcut",
+          "aliases": ["Calabash Nebula", "OH 231.84+4.22"],
+          "quip": "Earned its unflattering nickname because spectroscopy revealed an unusually thick cloud of stinky hydrogen sulfide gas."
+        },
+        {
+          "answer": "Egg Nebula",
+          "tier": "deepcut",
+          "aliases": ["CRL 2688", "RAFGL 2688"]
+        },
+        {
+          "answer": "Fox Fur Nebula",
+          "tier": "deepcut",
+          "aliases": ["Sh2-273"]
+        },
+        {
+          "answer": "Running Chicken Nebula",
+          "tier": "deepcut",
+          "aliases": ["IC 2944", "Lambda Centauri Nebula"]
+        },
+        {
+          "answer": "Prawn Nebula",
+          "tier": "deepcut",
+          "aliases": ["IC 4628", "Gum 56"]
+        },
+        {
+          "answer": "Lobster Nebula",
+          "tier": "deepcut",
+          "aliases": ["NGC 6357", "War and Peace Nebula"]
+        },
+        {
+          "answer": "Cat's Paw Nebula",
+          "tier": "deepcut",
+          "aliases": ["NGC 6334", "Bear Claw Nebula"]
+        },
+        {
+          "answer": "Statue of Liberty Nebula",
+          "tier": "deepcut",
+          "aliases": ["NGC 3576"]
+        },
+        {
+          "answer": "Dolphin Head Nebula",
+          "tier": "deepcut",
+          "aliases": ["Sh2-308"]
+        },
+        {
+          "answer": "Pencil Nebula",
+          "tier": "deepcut",
+          "aliases": ["NGC 2736"]
+        },
+        {
+          "answer": "Ghost Nebula",
+          "tier": "deepcut",
+          "aliases": ["Sh2-136", "vdB 141"]
+        },
+        {
+          "answer": "Hubble's Variable Nebula",
+          "tier": "deepcut",
+          "aliases": ["NGC 2261", "Caldwell 46"],
+          "quip": "A fan-shaped comet-like dust cloud whose lighting visibly shifts over weeks as dense clumps orbit its young star like shadow puppets."
+        },
+        {
+          "answer": "Smith's Cloud",
+          "tier": "deepcut",
+          "aliases": ["High-velocity cloud Smith"],
+          "quip": "A massive two-million-solar-mass hydrogen boomerang hurtling straight back toward a splashdown into our Milky Way disk in ~30 million years."
+        },
+        {
+          "answer": "Messier 32",
+          "tier": "deepcut",
+          "aliases": ["M32", "NGC 221"]
+        },
+        {
+          "answer": "Messier 110",
+          "tier": "deepcut",
+          "aliases": ["M110", "NGC 205"]
+        },
+        {
+          "answer": "Messier 49",
+          "tier": "deepcut",
+          "aliases": ["M49", "NGC 4472"]
+        },
+        {
+          "answer": "Messier 58",
+          "tier": "deepcut",
+          "aliases": ["M58", "NGC 4579"]
+        },
+        {
+          "answer": "Messier 59",
+          "tier": "deepcut",
+          "aliases": ["M59", "NGC 4621"]
+        },
+        {
+          "answer": "Messier 60",
+          "tier": "deepcut",
+          "aliases": ["M60", "NGC 4649"]
+        },
+        {
+          "answer": "Messier 61",
+          "tier": "deepcut",
+          "aliases": ["M61", "NGC 4303", "Swelling Spiral"]
+        },
+        {
+          "answer": "Messier 65",
+          "tier": "deepcut",
+          "aliases": ["M65", "NGC 3623"]
+        },
+        {
+          "answer": "Messier 66",
+          "tier": "deepcut",
+          "aliases": ["M66", "NGC 3627"]
+        },
+        {
+          "answer": "Phantom Galaxy",
+          "tier": "deepcut",
+          "aliases": ["M74", "Messier 74", "NGC 628"],
+          "quip": "A textbook grand-design spiral so low in surface brightness it is notoriously tricky for backyard telescopes—yet mesmerizing in JWST infrared."
+        },
+        {
+          "answer": "Messier 77",
+          "tier": "deepcut",
+          "aliases": ["M77", "Cetus A", "Squid Galaxy", "NGC 1068"],
+          "quip": "The first galaxy ever caught spraying high-energy cosmic neutrinos straight into Antarctica's IceCube detector."
+        },
+        {
+          "answer": "Messier 84",
+          "tier": "deepcut",
+          "aliases": ["M84", "NGC 4374"]
+        },
+        {
+          "answer": "Messier 85",
+          "tier": "deepcut",
+          "aliases": ["M85", "NGC 4382"]
+        },
+        {
+          "answer": "Messier 86",
+          "tier": "deepcut",
+          "aliases": ["M86", "NGC 4406"]
+        },
+        {
+          "answer": "Messier 88",
+          "tier": "deepcut",
+          "aliases": ["M88", "NGC 4501"]
+        },
+        {
+          "answer": "Messier 89",
+          "tier": "deepcut",
+          "aliases": ["M89", "NGC 4552"]
+        },
+        {
+          "answer": "Messier 90",
+          "tier": "deepcut",
+          "aliases": ["M90", "NGC 4569"]
+        },
+        {
+          "answer": "Messier 91",
+          "tier": "deepcut",
+          "aliases": ["M91", "NGC 4548"]
+        },
+        {
+          "answer": "Messier 94",
+          "tier": "deepcut",
+          "aliases": [
+            "M94",
+            "NGC 4736",
+            "Cat's Eye Galaxy",
+            "Croc's Eye Galaxy"
+          ]
+        },
+        {
+          "answer": "Messier 95",
+          "tier": "deepcut",
+          "aliases": ["M95", "NGC 3351"]
+        },
+        {
+          "answer": "Messier 96",
+          "tier": "deepcut",
+          "aliases": ["M96", "NGC 3368"]
+        },
+        {
+          "answer": "Messier 98",
+          "tier": "deepcut",
+          "aliases": ["M98", "NGC 4192"]
+        },
+        {
+          "answer": "Messier 99",
+          "tier": "deepcut",
+          "aliases": ["M99", "NGC 4254", "Coma Pinwheel Galaxy"]
+        },
+        {
+          "answer": "Messier 100",
+          "tier": "deepcut",
+          "aliases": ["M100", "NGC 4321", "Mirror Galaxy"],
+          "quip": "Served as the dramatic before-and-after test target proving astronauts' 1993 corrective optics fixed Hubble's blurry vision."
+        },
+        {
+          "answer": "Messier 105",
+          "tier": "deepcut",
+          "aliases": ["M105", "NGC 3379"]
+        },
+        {
+          "answer": "Messier 106",
+          "tier": "deepcut",
+          "aliases": ["M106", "NGC 4258"],
+          "quip": "Sports two mysterious extra 'anomalous' glowing spiral arms heated by jets from its central black hole rather than stars."
+        },
+        {
+          "answer": "Surfboard Galaxy",
+          "tier": "deepcut",
+          "aliases": ["M108", "Messier 108", "NGC 3556"]
+        },
+        {
+          "answer": "Messier 109",
+          "tier": "deepcut",
+          "aliases": ["M109", "NGC 3992", "Vacuum Cleaner Galaxy"]
+        },
+        {
+          "answer": "Needle Galaxy",
+          "tier": "deepcut",
+          "aliases": ["NGC 4565", "Caldwell 38"]
+        },
+        {
+          "answer": "Whale Galaxy",
+          "tier": "deepcut",
+          "aliases": ["NGC 4631", "Caldwell 32"]
+        },
+        {
+          "answer": "Hockey Stick Galaxies",
+          "tier": "deepcut",
+          "aliases": ["Crowbar Galaxy", "NGC 4656"]
+        },
+        {
+          "answer": "Silver Sliver Galaxy",
+          "tier": "deepcut",
+          "aliases": ["NGC 891", "Caldwell 23"]
+        },
+        {
+          "answer": "Eyes Galaxies",
+          "tier": "deepcut",
+          "aliases": ["NGC 4435", "NGC 4438", "Markarian's Eyes"]
+        },
+        {
+          "answer": "Butterfly Galaxies",
+          "tier": "deepcut",
+          "aliases": ["Siamese Twins Galaxies", "NGC 4567", "NGC 4568"]
+        },
+        {
+          "answer": "Penguin Galaxy",
+          "tier": "deepcut",
+          "aliases": ["Porpoise Galaxy", "NGC 2936", "Arp 142"],
+          "quip": "A distorted spiral bending lovingly over elliptical companion NGC 2937 like a cosmic penguin guarding its glowing egg."
+        },
+        {
+          "answer": "Rose of Galaxies",
+          "tier": "deepcut",
+          "aliases": ["Arp 273", "UGC 1810"]
+        },
+        {
+          "answer": "Malin 1",
+          "tier": "deepcut",
+          "aliases": ["PGC 42102"],
+          "quip": "A ghostly low-surface-brightness giant spiral stretching more than 650,000 light-years across—over six times wider than the Milky Way."
+        },
+        {
+          "answer": "Alcyoneus",
+          "tier": "deepcut",
+          "aliases": ["J081421.68+522410.0"],
+          "quip": "A giant radio galaxy discovered in 2022 whose twin plasma lobes span an astonishing 16 million light-years end to end."
+        },
+        {
+          "answer": "Condor Galaxy",
+          "tier": "deepcut",
+          "aliases": ["NGC 6872"],
+          "quip": "One of the largest known spiral galaxies, stretching 522,000 light-years between the tips of its gravitationally tugged wings."
+        },
+        {
+          "answer": "NGC 1300",
+          "tier": "deepcut",
+          "aliases": ["Eridanus Barred Spiral"],
+          "quip": "The textbook poster child of a barred spiral galaxy—so sharply structured it even hides a miniature 'spiral inside a spiral' at its core."
+        },
+        {
+          "answer": "NGC 1365",
+          "tier": "deepcut",
+          "aliases": ["Great Barred Spiral Galaxy"]
+        },
+        {
+          "answer": "Perseus A",
+          "tier": "deepcut",
+          "aliases": ["NGC 1275", "Caldwell 24"],
+          "quip": "Its central black hole sends rhythmic pressure waves through hot cluster gas—the deepest sound note ever detected in the universe, a B-flat 57 octaves below middle C."
+        },
+        {
+          "answer": "NGC 4622",
+          "tier": "deepcut",
+          "aliases": ["Backward Galaxy"],
+          "quip": "Defies normal galactic traffic rules by spinning with outer spiral arms pointing forward in the direction of rotation."
+        },
+        {
+          "answer": "NGC 4889",
+          "tier": "deepcut",
+          "aliases": ["Caldwell 35"]
+        },
+        {
+          "answer": "NGC 6240",
+          "tier": "deepcut",
+          "aliases": ["Starfish Galaxy"]
+        },
+        {
+          "answer": "NGC 7331",
+          "tier": "deepcut",
+          "aliases": ["Caldwell 30", "Deer Lick Group"]
+        },
+        {
+          "answer": "Cygnus A",
+          "tier": "deepcut",
+          "aliases": ["3C 405"],
+          "quip": "One of the very first radio galaxies ever discovered, blasting jets hundreds of thousands of light-years wide."
+        },
+        {
+          "answer": "Fornax A",
+          "tier": "deepcut",
+          "aliases": ["NGC 1316"]
+        },
+        {
+          "answer": "Hercules A",
+          "tier": "deepcut",
+          "aliases": ["3C 348"]
+        },
+        {
+          "answer": "Circinus Galaxy",
+          "tier": "deepcut",
+          "aliases": ["ESO 97-G13"]
+        },
+        {
+          "answer": "Maffei 1",
+          "tier": "deepcut",
+          "aliases": ["UGCA 34"]
+        },
+        {
+          "answer": "IC 342",
+          "tier": "deepcut",
+          "aliases": ["Hidden Galaxy", "Caldwell 5"],
+          "quip": "Would shine as one of the brightest galaxies in our sky if only the Milky Way's dusty equator did not hide it behind a thick veil."
+        },
+        {
+          "answer": "Wolf-Lundmark-Melotte",
+          "tier": "deepcut",
+          "aliases": ["WLM", "DDO 221"]
+        },
+        {
+          "answer": "Sextans A",
+          "tier": "deepcut",
+          "aliases": ["UGCA 205", "DDO 75"],
+          "quip": "A quirky dwarf irregular galaxy whose young blue stars happen to outline an uncannily crisp cosmic square."
+        },
+        {
+          "answer": "Leo I",
+          "tier": "deepcut",
+          "aliases": ["Leo I Dwarf Galaxy", "DDO 74"]
+        },
+        {
+          "answer": "Draco Dwarf",
+          "tier": "deepcut",
+          "aliases": ["Draco Dwarf Spheroidal"]
+        },
+        {
+          "answer": "Fornax Dwarf",
+          "tier": "deepcut",
+          "aliases": ["Fornax Dwarf Spheroidal"]
+        },
+        {
+          "answer": "Sculptor Dwarf",
+          "tier": "deepcut",
+          "aliases": ["Sculptor Dwarf Galaxy"]
+        },
+        {
+          "answer": "Segue 1",
+          "tier": "deepcut",
+          "aliases": ["Segue 1 Dwarf"]
+        },
+        {
+          "answer": "Dragonfly 44",
+          "tier": "deepcut",
+          "aliases": ["DF44"],
+          "quip": "A ghostly ultra-diffuse galaxy as wide as the Milky Way yet made almost entirely of invisible dark matter, with less than 1% as many stars."
+        },
+        {
+          "answer": "NGC 1052-DF2",
+          "tier": "deepcut",
+          "aliases": ["DF2"],
+          "quip": "Made headlines as a bizarre ultra-diffuse galaxy that appears to be almost completely missing its dark matter."
+        },
+        {
+          "answer": "Baby Boom Galaxy",
+          "tier": "deepcut",
+          "aliases": ["COSMOS AzTEC-1"],
+          "quip": "A hyperactive starburst factory 12 billion light-years away cranking out up to 4,000 newborn stars every single year."
+        },
+        {
+          "answer": "Cosmos Redshift 7",
+          "tier": "deepcut",
+          "aliases": ["CR7"]
+        },
+        {
+          "answer": "Himiko",
+          "tier": "deepcut",
+          "aliases": ["Lyman-alpha blob Himiko"]
+        },
+        {
+          "answer": "Rubin's Galaxy",
+          "tier": "deepcut",
+          "aliases": ["UGC 2885", "Godzilla Galaxy"],
+          "quip": "A gentle giant spiral 2.5 times wider than the Milky Way, nicknamed in honor of dark-matter pioneer Vera Rubin."
+        },
+        {
+          "answer": "JADES-GS-z13-0",
+          "tier": "deepcut",
+          "aliases": ["GS-z13-0"]
+        },
+        {
+          "answer": "GLASS-z12",
+          "tier": "deepcut",
+          "aliases": ["GHZ2"]
+        },
+        {
+          "answer": "Messier 2",
+          "tier": "deepcut",
+          "aliases": ["M2", "NGC 7089"]
+        },
+        {
+          "answer": "Messier 3",
+          "tier": "deepcut",
+          "aliases": ["M3", "NGC 5272"]
+        },
+        {
+          "answer": "Messier 4",
+          "tier": "deepcut",
+          "aliases": ["M4", "NGC 6121"]
+        },
+        {
+          "answer": "Messier 5",
+          "tier": "deepcut",
+          "aliases": ["M5", "NGC 5904"]
+        },
+        {
+          "answer": "Butterfly Cluster",
+          "tier": "deepcut",
+          "aliases": ["M6", "Messier 6", "NGC 6405"]
+        },
+        {
+          "answer": "Ptolemy Cluster",
+          "tier": "deepcut",
+          "aliases": ["M7", "Messier 7", "NGC 6475"]
+        },
+        {
+          "answer": "Messier 15",
+          "tier": "deepcut",
+          "aliases": ["M15", "NGC 7078", "Great Pegasus Cluster"]
+        },
+        {
+          "answer": "Messier 22",
+          "tier": "deepcut",
+          "aliases": ["M22", "NGC 6656", "Sagittarius Cluster"]
+        },
+        {
+          "answer": "Messier 35",
+          "tier": "deepcut",
+          "aliases": ["M35", "NGC 2168"]
+        },
+        {
+          "answer": "Messier 37",
+          "tier": "deepcut",
+          "aliases": ["M37", "NGC 2099"]
+        },
+        {
+          "answer": "Messier 92",
+          "tier": "deepcut",
+          "aliases": ["M92", "NGC 6341"]
+        },
+        {
+          "answer": "Owl Cluster",
+          "tier": "deepcut",
+          "aliases": [
+            "ET Cluster",
+            "NGC 457",
+            "Caldwell 13",
+            "Dragonfly Cluster"
+          ],
+          "quip": "Two bright golden stars glare out like glowing eyes above outstretched stick-figure arms, earning its 'E.T. Cluster' nickname."
+        },
+        {
+          "answer": "Wishing Well Cluster",
+          "tier": "deepcut",
+          "aliases": ["NGC 3532", "Caldwell 91"],
+          "quip": "Shines like scattered silver coins at the bottom of a pool—and was the very first target ever photographed by the Hubble Space Telescope in 1990."
+        },
+        {
+          "answer": "Christmas Tree Cluster",
+          "tier": "deepcut",
+          "aliases": ["NGC 2264"]
+        },
+        {
+          "answer": "Trapezium Cluster",
+          "tier": "deepcut",
+          "aliases": ["Theta1 Orionis"],
+          "quip": "The blazing quartet of newborn massive stars at the heart of the Orion Nebula lighting the whole cloud like a neon bulb."
+        },
+        {
+          "answer": "Westerlund 1",
+          "tier": "deepcut",
+          "aliases": ["Wd 1"],
+          "quip": "The Milky Way's heaviest known young super star cluster—packing hundreds of doomed massive supergiants and hypergiants into a few light-years."
+        },
+        {
+          "answer": "Westerlund 2",
+          "tier": "deepcut",
+          "aliases": ["Wd 2"]
+        },
+        {
+          "answer": "Arches Cluster",
+          "tier": "deepcut",
+          "aliases": ["Galactic Center Arches"]
+        },
+        {
+          "answer": "Quintuplet Cluster",
+          "tier": "deepcut",
+          "aliases": ["Galactic Center Quintuplet"]
+        },
+        {
+          "answer": "Mayall II",
+          "tier": "deepcut",
+          "aliases": ["M31 G1", "Andromeda's Cluster"]
+        },
+        {
+          "answer": "OJ 287",
+          "tier": "deepcut",
+          "aliases": ["Blazar OJ 287"],
+          "quip": "An 18-billion-solar-mass supermassive black hole orbited by a smaller 150-million-solar-mass black hole that punches through its blazing disk twice every twelve years."
+        },
+        {
+          "answer": "S5 0014+81",
+          "tier": "deepcut",
+          "aliases": ["Blazar S5 0014+81"]
+        },
+        {
+          "answer": "Holmberg 15A*",
+          "tier": "deepcut",
+          "aliases": ["Holm 15A", "Abell 85 black hole"]
+        },
+        {
+          "answer": "Gaia BH1",
+          "tier": "deepcut",
+          "aliases": ["Closest known black hole"],
+          "quip": "Discovered in 2022 just 1,560 light-years away in Ophiuchus—the closest known dormant black hole to Earth, quietly orbited by a Sun-like star."
+        },
+        {
+          "answer": "Gaia BH3",
+          "tier": "deepcut",
+          "aliases": ["33-solar-mass Milky Way black hole"],
+          "quip": "Uncovered in 2024 just 2,000 light-years away—weighing 33 Suns, the heaviest stellar-origin black hole ever found inside our Milky Way."
+        },
+        {
+          "answer": "V404 Cygni",
+          "tier": "deepcut",
+          "aliases": ["GS 2023+338"]
+        },
+        {
+          "answer": "V616 Monocerotis",
+          "tier": "deepcut",
+          "aliases": ["A0620-00"]
+        },
+        {
+          "answer": "GRS 1915+105",
+          "tier": "deepcut",
+          "aliases": ["V1487 Aquilae"]
+        },
+        {
+          "answer": "HLX-1",
+          "tier": "deepcut",
+          "aliases": ["Hyper-Luminous X-ray source 1"]
+        },
+        {
+          "answer": "3C 48",
+          "tier": "deepcut",
+          "aliases": ["Quasar 3C 48"]
+        },
+        {
+          "answer": "3C 279",
+          "tier": "deepcut",
+          "aliases": ["Blazar 3C 279"]
+        },
+        {
+          "answer": "APM 08279+5255",
+          "tier": "deepcut",
+          "aliases": ["Water reservoir quasar"],
+          "quip": "Wrapped in the largest known reservoir of water vapor in the universe—holding 140 trillion times the volume of all of Earth's oceans combined."
+        },
+        {
+          "answer": "Einstein Cross",
+          "tier": "deepcut",
+          "aliases": ["Q2237+030", "G2237+0305"],
+          "quip": "A single distant quasar warped by an intervening galaxy's gravity into four sharp twin images forming a glowing cloverleaf cross."
+        },
+        {
+          "answer": "Twin Quasar",
+          "tier": "deepcut",
+          "aliases": ["Q0957+561", "Double Quasar"],
+          "quip": "The very first gravitationally lensed object ever discovered (1979), proving Einstein's prediction that massive galaxies bend light like cosmic glass."
+        },
+        {
+          "answer": "J0529-4351",
+          "tier": "deepcut",
+          "aliases": ["Brightest known quasar"],
+          "quip": "Identified in 2024 as the most luminous object known in the universe—a voracious black hole devouring one entire Sun's worth of matter every single day."
+        },
+        {
+          "answer": "PSR B1919+21",
+          "tier": "deepcut",
+          "aliases": ["LGM-1", "CP 1919", "Little Green Men 1"],
+          "quip": "The very first pulsar ever discovered (1967) by Jocelyn Bell Burnell—its stacked radio pulses famously graced the cover of Joy Division's Unknown Pleasures."
+        },
+        {
+          "answer": "PSR B1913+16",
+          "tier": "deepcut",
+          "aliases": ["Hulse-Taylor Pulsar"],
+          "quip": "Two spiraling neutron stars losing energy right on Einstein's schedule—providing the first indirect proof of gravitational waves and winning the 1993 Nobel Prize."
+        },
+        {
+          "answer": "PSR B1257+12",
+          "tier": "deepcut",
+          "aliases": ["Lich", "PSR J1300+1240"],
+          "quip": "A zombie pulsar spinning 161 times a second that hosted the very first exoplanets ever discovered anywhere (1992)—named Draugr, Poltergeist, and Phobetor."
+        },
+        {
+          "answer": "PSR J1748-2446ad",
+          "tier": "deepcut",
+          "aliases": ["Fastest spinning pulsar"],
+          "quip": "The fastest-spinning pulsar known, whirling 716 times every single second—its equator races at nearly a quarter the speed of light."
+        },
+        {
+          "answer": "PSR J0737-3039",
+          "tier": "deepcut",
+          "aliases": ["Double Pulsar"]
+        },
+        {
+          "answer": "Geminga",
+          "tier": "deepcut",
+          "aliases": ["PSR J0633+1746"],
+          "quip": "Named both as 'Gemini gamma-ray source' and Milanese dialect for 'it's not there' because the mysterious gamma-ray beacon hid from optical telescopes for twenty years."
+        },
+        {
+          "answer": "SGR 1806-20",
+          "tier": "deepcut",
+          "aliases": ["Magnetar SGR 1806-20"],
+          "quip": "In December 2004, a starquake on this magnetar 50,000 light-years away blasted a gamma-ray flash so fierce it ionized Earth's upper atmosphere."
+        },
+        {
+          "answer": "GW150914",
+          "tier": "deepcut",
+          "aliases": ["First gravitational wave merger"],
+          "quip": "Two black holes spiraling together 1.3 billion light-years away, converting three Suns into pure spacetime ripples for LIGO's historic 2015 chirp."
+        },
+        {
+          "answer": "Virgo Cluster",
+          "tier": "deepcut",
+          "aliases": ["Virgo Galaxy Cluster"]
+        },
+        {
+          "answer": "Coma Cluster",
+          "tier": "deepcut",
+          "aliases": ["Abell 1656"],
+          "quip": "Where Fritz Zwicky noticed galaxies moving far too fast in 1933—coining 'dunkle Materie' (dark matter) to explain what kept the cluster from flying apart."
+        },
+        {
+          "answer": "Perseus Cluster",
+          "tier": "deepcut",
+          "aliases": ["Abell 426"]
+        },
+        {
+          "answer": "Fornax Cluster",
+          "tier": "deepcut",
+          "aliases": ["Abell S373"]
+        },
+        {
+          "answer": "Bullet Cluster",
+          "tier": "deepcut",
+          "aliases": ["1E 0657-56"],
+          "quip": "Two galaxy clusters smashing straight through each other—separating normal glowing gas from invisible dark matter for the most iconic proof that dark matter is real."
+        },
+        {
+          "answer": "El Gordo",
+          "tier": "deepcut",
+          "aliases": ["ACT-CL J0102-4915"],
+          "quip": "Nicknamed 'The Fat One' in Spanish—a monstrous distant galaxy cluster packing roughly three quadrillion solar masses."
+        },
+        {
+          "answer": "Pandora's Cluster",
+          "tier": "deepcut",
+          "aliases": ["Abell 2744"]
+        },
+        {
+          "answer": "SMACS 0723",
+          "tier": "deepcut",
+          "aliases": ["Webb's First Deep Field", "SMACS J0723.3-7327"],
+          "quip": "The gravitational-lens galaxy cluster revealed in July 2022 as the James Webb Space Telescope's historic first deep-field image."
+        },
+        {
+          "answer": "Abell 2218",
+          "tier": "deepcut",
+          "aliases": ["A2218"]
+        },
+        {
+          "answer": "Hydra-Centaurus Supercluster",
+          "tier": "deepcut",
+          "aliases": ["Hydra-Centaurus"]
+        },
+        {
+          "answer": "Perseus-Pisces Supercluster",
+          "tier": "deepcut",
+          "aliases": ["Perseus-Pisces"]
+        },
+        {
+          "answer": "Saraswati Supercluster",
+          "tier": "deepcut",
+          "aliases": ["Saraswati"]
+        },
+        {
+          "answer": "Vela Supercluster",
+          "tier": "deepcut",
+          "aliases": ["VSCL"]
+        },
+        {
+          "answer": "CfA2 Great Wall",
+          "tier": "deepcut",
+          "aliases": ["Coma Wall", "Great Wall"]
+        },
+        {
+          "answer": "South Pole Wall",
+          "tier": "deepcut",
+          "aliases": ["SPW"]
+        },
+        {
+          "answer": "BOSS Great Wall",
+          "tier": "deepcut",
+          "aliases": ["BGW"]
+        },
+        {
+          "answer": "Hercules-Corona Borealis Great Wall",
+          "tier": "deepcut",
+          "aliases": ["Her-CrB GW"],
+          "quip": "A controversial ten-billion-light-year gamma-ray-burst overdensity—if confirmed as one connected structure, it spans over a tenth of the observable universe."
+        },
+        {
+          "answer": "Huge-LQG",
+          "tier": "deepcut",
+          "aliases": ["U1.27", "Huge Large Quasar Group"]
+        },
+        {
+          "answer": "Giant Arc",
+          "tier": "deepcut",
+          "aliases": ["Giant Arc on the Sky"]
+        },
+        {
+          "answer": "Big Ring",
+          "tier": "deepcut",
+          "aliases": ["Big Ring on the Sky"]
+        },
+        {
+          "answer": "Dipole Repeller",
+          "tier": "deepcut",
+          "aliases": ["Dipolar Repeller"],
+          "quip": "A vast underdense cosmic void behind our Local Group that effectively 'pushes' the Milky Way away just as strongly as the Shapley Supercluster pulls us forward."
+        },
+        {
+          "answer": "Local Void",
+          "tier": "deepcut",
+          "aliases": ["Tully Void"]
+        },
+        {
+          "answer": "KBC Void",
+          "tier": "deepcut",
+          "aliases": ["Local Hole", "Keenan-Barger-Cowie Void"]
+        },
+        {
+          "answer": "Eridanus Supervoid",
+          "tier": "deepcut",
+          "aliases": ["CMB Cold Spot"]
+        },
+        {
+          "answer": "Local Bubble",
+          "tier": "deepcut",
+          "aliases": ["Local Cavity"],
+          "quip": "Our Solar System currently drifts right near the center of a 1,000-light-year hollow cavern carved out by roughly fifteen ancient supernovae."
+        },
+        {
+          "answer": "Radcliffe Wave",
+          "tier": "deepcut",
+          "aliases": ["Milky Way gas wave"],
+          "quip": "A colossal 9,000-light-year undulating ribbon of star-forming gas clouds rippling just 500 light-years from our Sun—hidden in plain sight until 2020."
+        },
+        {
+          "answer": "Fermi Bubbles",
+          "tier": "deepcut",
+          "aliases": ["Galactic gamma-ray bubbles"],
+          "quip": "Two gargantuan 25,000-light-year hourglass balloons of glowing gamma-ray plasma towering above and below the Milky Way's center."
+        },
+        {
+          "answer": "Magellanic Stream",
+          "tier": "deepcut",
+          "aliases": ["Magellanic Bridge"]
+        },
+        {
+          "answer": "Przybylski's Star",
+          "tier": "krillion",
+          "aliases": ["HD 101065", "V816 Centauri"],
+          "quip": "One of stellar astrophysics's strangest unsolved mysteries: a Centaurus star mysteriously starved of iron and nickel while overflowing with short-lived radioactive elements like promethium and einsteinium."
+        },
+        {
+          "answer": "Gomez's Hamburger",
+          "tier": "krillion",
+          "aliases": ["IRAS 18059-3211", "GoHam"],
+          "quip": "Spotted in 1985 by Chilean technician Arturo Gómez—a young star's dusty disk seen dead-on edgewise so it glows like two bright white buns sandwiching a dark cosmic patty."
+        },
+        {
+          "answer": "Burçin's Galaxy",
+          "tier": "krillion",
+          "aliases": ["PGC 1000714", "Mutlu-Pakdil's Galaxy"],
+          "quip": "A freakish double-ringed galaxy uncovered in 2017 by Burçin Mutlu-Pakdil: a red elliptical core ringed by both a young blue outer halo and an older red inner ring, defying textbook formation models."
+        },
+        {
+          "answer": "Hanny's Voorwerp",
+          "tier": "krillion",
+          "aliases": ["IC 2497 quasar ghost", "Voorwerp"],
+          "quip": "A glowing emerald-green galaxy-sized gas ghost spotted by Dutch schoolteacher Hanny van Arkel on Galaxy Zoo in 2007—still lit up by the light echo of a neighboring quasar that died 100,000 years ago."
+        },
+        {
+          "answer": "HV 2112",
+          "tier": "krillion",
+          "aliases": ["Thorne-Żytkow object", "TZO"],
+          "quip": "The leading candidate for a surreal Russian-doll Thorne-Żytkow object: a dense neutron star swallowed whole and quietly orbiting inside the bloated belly of a red supergiant."
+        },
+        {
+          "answer": "Nasty 1",
+          "tier": "krillion",
+          "aliases": ["NaSt1", "WR 122"],
+          "quip": "Playfully nicknamed 'Nasty 1' after catalogers Nassau and Stephenson—a battered Wolf-Rayet star wrapped inside a colossal pancake halo of shredded stellar gas two trillion miles wide."
+        }
+      ]
     }
   ]
 }

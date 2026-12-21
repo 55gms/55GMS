@@ -9915,6 +9915,5184 @@
           "quip": "Springfield's eternally surly bald pedestrian who shows up solely to deliver deadpan insults and demand his parking validated."
         }
       ]
+    },
+    {
+      "text": "Name a famous band, musician, or singer",
+      "answers": [
+        {
+          "answer": "The Beatles",
+          "tier": "plankton",
+          "aliases": ["Beatles", "The Fab Four", "Fab Four"],
+          "quip": "Decca Records rejected them in 1962 with the famously disastrous verdict that 'guitar groups are on the way out.'"
+        },
+        {
+          "answer": "Taylor Swift",
+          "tier": "plankton",
+          "aliases": ["T-Swift", "Miss Americana"],
+          "quip": "Became the first artist in history to claim all ten top spots of the Billboard Hot 100 simultaneously with 2022's Midnights."
+        },
+        {
+          "answer": "Michael Jackson",
+          "tier": "plankton",
+          "aliases": ["MJ", "King of Pop"],
+          "quip": "Co-invented and patented the 'anti-gravity lean' shoes used in the Smooth Criminal video, locking his heels onto hidden stage pegs."
+        },
+        {
+          "answer": "Elvis Presley",
+          "tier": "plankton",
+          "aliases": ["Elvis", "King of Rock and Roll", "The King"],
+          "quip": "Despite global superstardom, he never performed a single concert outside North America—likely because his manager lacked a U.S. passport."
+        },
+        {
+          "answer": "Queen",
+          "tier": "plankton",
+          "aliases": ["Queen Band"],
+          "quip": "Every one of the four band members wrote at least one #1 hit single, earning all four a rare collective induction into the Songwriters Hall of Fame."
+        },
+        {
+          "answer": "Beyoncé",
+          "tier": "plankton",
+          "aliases": ["Beyonce Knowles", "Queen Bey", "Sasha Fierce"],
+          "quip": "Holds the all-time record for the most Grammy Awards won by any artist in history, surpassing conductor Georg Solti's long-standing mark of 31."
+        },
+        {
+          "answer": "Drake",
+          "tier": "plankton",
+          "aliases": ["Drizzy", "Aubrey Graham", "Champagne Papi"],
+          "quip": "Before breaking Billboard chart records, he spent seven seasons playing wheelchair-using basketball star Jimmy Brooks on Degrassi: The Next Generation."
+        },
+        {
+          "answer": "Eminem",
+          "tier": "plankton",
+          "aliases": ["Slim Shady", "Marshall Mathers"],
+          "quip": "Spent years reading the dictionary cover-to-cover to expand his rhyme vocabulary, and won an Oscar for 'Lose Yourself' while asleep at home."
+        },
+        {
+          "answer": "BTS",
+          "tier": "plankton",
+          "aliases": ["Bangtan Boys", "Bangtan Sonyeondan", "Beyond the Scene"],
+          "quip": "Their name translates to 'Bulletproof Boy Scouts,' meant to deflect societal stereotypes aimed at young people like bullets."
+        },
+        {
+          "answer": "The Rolling Stones",
+          "tier": "plankton",
+          "aliases": ["Rolling Stones", "The Stones"],
+          "quip": "Named themselves on the spot during a phone call with Jazz News after spotting Muddy Waters's track 'Rollin' Stone' on a record sleeve."
+        },
+        {
+          "answer": "Hatsune Miku",
+          "tier": "tooclever",
+          "aliases": ["Miku", "Miku Hatsune", "Vocaloid"],
+          "quip": "A 16-year-old turquoise-haired voice-bank synthesizer who sells out arenas as a projection and was booked to play Coachella."
+        },
+        {
+          "answer": "Alvin and the Chipmunks",
+          "tier": "tooclever",
+          "aliases": ["The Chipmunks", "Alvin Seville"],
+          "quip": "Three rodents created by recording Ross Bagdasarian at half tape speed—who nonetheless won five real Grammy Awards."
+        },
+        {
+          "answer": "Spinal Tap",
+          "tier": "tooclever",
+          "aliases": ["This Is Spinal Tap"],
+          "quip": "A fictional heavy metal band whose amplifiers go to eleven, whose drummers keep spontaneously combusting, and who actually played Wembley Stadium."
+        },
+        {
+          "answer": "Rubber Band",
+          "tier": "tooclever",
+          "aliases": ["Elastic Band"],
+          "quip": "Technically a band, though it rarely stays together under tension and is best known for snapping mid-performance."
+        },
+        {
+          "answer": "Figrin D'an and the Modal Nodes",
+          "tier": "tooclever",
+          "aliases": ["Cantina Band", "Mos Eisley Cantina Band", "Modal Nodes"],
+          "quip": "Star Wars's Bith house band at Chalmun's Cantina, canonically masters of a musical genre Lucasfilm officially named 'jizz.'"
+        },
+        {
+          "answer": "Shower Singer",
+          "tier": "tooclever",
+          "aliases": ["Singing in the Shower", "Me in the Shower"],
+          "quip": "An undefeated solo act whose acoustic brilliance relies entirely on bathroom tile resonance and zero witnesses."
+        },
+        {
+          "answer": "Your Friend's SoundCloud",
+          "tier": "tooclever",
+          "aliases": ["SoundCloud Rapper", "My Mixtape", "Fire Mixtape"],
+          "quip": "Always just one unsolicited DM link away from blowing up, recorded exclusively on a Blue Yeti microphone in a bedroom closet."
+        },
+        {
+          "answer": "Led Zeppelin",
+          "tier": "schooler",
+          "aliases": ["Zeppelin", "Led Zep"],
+          "quip": "The name came from Keith Moon joking that Jimmy Page's new supergroup would 'go over like a lead balloon.'"
+        },
+        {
+          "answer": "Pink Floyd",
+          "tier": "schooler",
+          "aliases": ["Floyd"],
+          "quip": "Syd Barrett coined their name by combining the first names of two Georgia bluesmen in his record collection: Pink Anderson and Floyd Council."
+        },
+        {
+          "answer": "Nirvana",
+          "tier": "schooler",
+          "quip": "Nevermind knocked Michael Jackson's Dangerous off the #1 spot on the Billboard 200 in January 1992, ushering grunge into the mainstream."
+        },
+        {
+          "answer": "Metallica",
+          "tier": "schooler",
+          "quip": "Became the first band ever to perform on all seven continents after playing a 2013 show in Antarctica inside a dome using headphones to protect penguins."
+        },
+        {
+          "answer": "AC/DC",
+          "tier": "schooler",
+          "aliases": ["ACDC"],
+          "quip": "Malcolm and Angus Young spotted the 'AC/DC' electrical label on the back of their sister Margaret's sewing machine and adopted it instantly."
+        },
+        {
+          "answer": "Fleetwood Mac",
+          "tier": "schooler",
+          "quip": "Recorded 1977's Rumours—one of the best-selling albums ever—while both couples in the band were actively breaking up in the studio."
+        },
+        {
+          "answer": "ABBA",
+          "tier": "schooler",
+          "quip": "Had to ask permission from a Swedish canned-fish company also named Abba before using the acronym of their four first names."
+        },
+        {
+          "answer": "Coldplay",
+          "tier": "schooler",
+          "quip": "Were originally called Starfish until a friend offered them the rejected name 'Coldplay,' lifted from a 19th-century book of children's poems."
+        },
+        {
+          "answer": "Green Day",
+          "tier": "schooler",
+          "quip": "Originally performed as Sweet Children before renaming themselves after Bay Area slang for spending a whole day loafing around."
+        },
+        {
+          "answer": "Linkin Park",
+          "tier": "schooler",
+          "aliases": ["Hybrid Theory"],
+          "quip": "Wanted to call themselves Lincoln Park after the Santa Monica park, but tweaked the spelling because lincolnpark.com was too expensive to buy."
+        },
+        {
+          "answer": "Red Hot Chili Peppers",
+          "tier": "schooler",
+          "aliases": ["RHCP", "Chili Peppers"]
+        },
+        {
+          "answer": "Foo Fighters",
+          "tier": "schooler",
+          "quip": "Dave Grohl played almost every instrument on the 1995 debut album himself, naming the project after WWII pilots' term for unexplained glowing UFOs."
+        },
+        {
+          "answer": "U2",
+          "tier": "schooler",
+          "quip": "Named after the American high-altitude spy plane—and also liked the double meaning of 'you too' speaking back to the audience."
+        },
+        {
+          "answer": "Guns N' Roses",
+          "tier": "schooler",
+          "aliases": ["GNR", "Guns and Roses"],
+          "quip": "Formed by fusing two Sunset Strip bands: Tracii Guns's L.A. Guns and Axl Rose's Hollywood Rose."
+        },
+        {
+          "answer": "Aerosmith",
+          "tier": "schooler"
+        },
+        {
+          "answer": "Jimi Hendrix",
+          "tier": "schooler",
+          "aliases": ["The Jimi Hendrix Experience", "Hendrix"],
+          "quip": "Played a right-handed Fender Stratocaster flipped upside down and restrung backwards, altering the slant of the pickups and creating his signature bite."
+        },
+        {
+          "answer": "David Bowie",
+          "tier": "schooler",
+          "aliases": ["Bowie", "Ziggy Stardust", "Thin White Duke"],
+          "quip": "Born David Robert Jones, he changed his surname after the Bowie knife so people wouldn't confuse him with Davy Jones of The Monkees."
+        },
+        {
+          "answer": "Freddie Mercury",
+          "tier": "schooler",
+          "aliases": ["Farrokh Bulsara"],
+          "quip": "Born Farrokh Bulsara in Zanzibar, he refused to fix his four extra rear teeth out of fear it would alter his legendary four-octave vocal resonance."
+        },
+        {
+          "answer": "Elton John",
+          "tier": "schooler",
+          "aliases": ["Reginald Dwight", "Sir Elton John"],
+          "quip": "One of the few entertainers in history to achieve EGOT status, winning an Emmy, Grammy, Oscar, and Tony."
+        },
+        {
+          "answer": "Stevie Wonder",
+          "tier": "schooler",
+          "aliases": ["Little Stevie Wonder", "Stevland Hardaway Morris"],
+          "quip": "Signed to Motown at age 11 and became the youngest solo artist ever to top the Billboard Hot 100 at 13 with 'Fingertips.'"
+        },
+        {
+          "answer": "Prince",
+          "tier": "schooler",
+          "aliases": [
+            "The Artist Formerly Known as Prince",
+            "Prince Rogers Nelson"
+          ],
+          "quip": "Played all 27 instruments on his 1978 debut album For You at age 19, and left behind a legendary Paisley Park vault of unreleased recordings."
+        },
+        {
+          "answer": "Madonna",
+          "tier": "schooler",
+          "aliases": ["Madonna Ciccone", "Material Girl"]
+        },
+        {
+          "answer": "Lady Gaga",
+          "tier": "schooler",
+          "aliases": ["Stefani Germanotta", "Gaga"],
+          "quip": "Took her stage name from Queen's 'Radio Ga Ga' after a producer's text autocorrected 'Radio' to 'Lady.'"
+        },
+        {
+          "answer": "Rihanna",
+          "tier": "schooler",
+          "aliases": ["RiRi", "Robyn Fenty"]
+        },
+        {
+          "answer": "Adele",
+          "tier": "schooler",
+          "aliases": ["Adele Adkins"],
+          "quip": "Named her first four studio albums—19, 21, 25, and 30—after the ages at which she wrote them."
+        },
+        {
+          "answer": "Ariana Grande",
+          "tier": "schooler",
+          "aliases": ["Ari"]
+        },
+        {
+          "answer": "Billie Eilish",
+          "tier": "schooler",
+          "aliases": ["Billie Eilish Pirate Baird O'Connell"],
+          "quip": "Recorded her five-Grammy-winning debut album almost entirely inside her brother Finneas's tiny childhood bedroom in Highland Park."
+        },
+        {
+          "answer": "Bruno Mars",
+          "tier": "schooler",
+          "aliases": ["Peter Gene Hernandez"],
+          "quip": "Performed as a four-year-old Elvis impersonator in Honolulu—even making a cameo in the 1992 movie Honeymoon in Vegas."
+        },
+        {
+          "answer": "Ed Sheeran",
+          "tier": "schooler",
+          "aliases": ["Edward Christopher Sheeran"]
+        },
+        {
+          "answer": "Justin Bieber",
+          "tier": "schooler",
+          "aliases": ["Bieber", "JB"]
+        },
+        {
+          "answer": "The Weeknd",
+          "tier": "schooler",
+          "aliases": ["Weeknd", "Abel Tesfaye"],
+          "quip": "Dropped the final 'e' from 'Weekend' to avoid a trademark clash with an existing Canadian pop-rock band called The Weekend."
+        },
+        {
+          "answer": "Kendrick Lamar",
+          "tier": "schooler",
+          "aliases": ["K-Dot", "Kung Fu Kenny"],
+          "quip": "Won the 2018 Pulitzer Prize for Music for DAMN., becoming the first non-classical, non-jazz artist ever to receive the award."
+        },
+        {
+          "answer": "Kanye West",
+          "tier": "schooler",
+          "aliases": ["Ye", "Yeezy"]
+        },
+        {
+          "answer": "Jay-Z",
+          "tier": "schooler",
+          "aliases": ["Shawn Carter", "Hov", "Hova"]
+        },
+        {
+          "answer": "Snoop Dogg",
+          "tier": "schooler",
+          "aliases": ["Snoop Doggy Dogg", "Calvin Broadus", "Snoop Lion"],
+          "quip": "His mother nicknamed him 'Snoopy' as a boy because she thought he looked like the Peanuts beagle."
+        },
+        {
+          "answer": "Bob Marley",
+          "tier": "schooler",
+          "aliases": ["Bob Marley and the Wailers", "Robert Nesta Marley"],
+          "quip": "Legend, released three years after his death, has spent over 800 weeks on the Billboard 200—second only to Pink Floyd's Dark Side of the Moon."
+        },
+        {
+          "answer": "Frank Sinatra",
+          "tier": "schooler",
+          "aliases": ["Ol' Blue Eyes", "Chairman of the Board", "Sinatra"]
+        },
+        {
+          "answer": "Johnny Cash",
+          "tier": "schooler",
+          "aliases": ["The Man in Black"],
+          "quip": "His 1968 live album At Folsom Prison was recorded right inside the California penitentiary cafeteria for an audience of cheering inmates."
+        },
+        {
+          "answer": "Dolly Parton",
+          "tier": "schooler",
+          "quip": "Wrote both 'Jolene' and 'I Will Always Love You' on the exact same night in 1973, and once lost a Dolly Parton look-alike contest to a drag queen."
+        },
+        {
+          "answer": "Wolfgang Amadeus Mozart",
+          "tier": "schooler",
+          "aliases": ["Mozart"],
+          "quip": "Wrote his first symphony at age eight and once transcribed Gregorio Allegri's closely guarded Miserere entirely from memory after hearing it twice in the Sistine Chapel."
+        },
+        {
+          "answer": "Ludwig van Beethoven",
+          "tier": "schooler",
+          "aliases": ["Beethoven"],
+          "quip": "Composed his monumental Ninth Symphony while profoundly deaf, having to be turned around by a soloist to see the audience's roaring standing ovation."
+        },
+        {
+          "answer": "Johann Sebastian Bach",
+          "tier": "schooler",
+          "aliases": ["Bach", "J.S. Bach"],
+          "quip": "Fathered twenty children, served a month in Weimar jail for trying to resign from a duke's service, and signed pieces by encoding B-A-C-H into musical notes."
+        },
+        {
+          "answer": "Radiohead",
+          "tier": "rare",
+          "aliases": ["On a Friday"],
+          "quip": "Took their name from a Talking Heads song and pioneered pay-what-you-want digital album releases with 2007's In Rainbows."
+        },
+        {
+          "answer": "Black Sabbath",
+          "tier": "rare",
+          "quip": "Tony Iommi lost the tips of two fretting fingers in a sheet-metal factory accident on his last day of work, detuning his strings and accidentally inventing heavy metal's sludgy sound."
+        },
+        {
+          "answer": "The Doors",
+          "tier": "rare",
+          "aliases": ["Doors"],
+          "quip": "Named after Aldous Huxley's The Doors of Perception; they famously toured without a bass guitarist, relying on Ray Manzarek's left hand on a Fender Rhodes Piano Bass."
+        },
+        {
+          "answer": "Oasis",
+          "tier": "rare",
+          "quip": "Liam and Noel Gallagher's brotherly feuds became almost as iconic as 'Wonderwall,' splitting the band in 2009 before a massive 2025 reunion."
+        },
+        {
+          "answer": "Bon Jovi",
+          "tier": "rare"
+        },
+        {
+          "answer": "Billy Joel",
+          "tier": "rare",
+          "aliases": ["The Piano Man"],
+          "quip": "Held a monthly residency at Madison Square Garden for over a decade, logging 150 lifetime shows at the arena."
+        },
+        {
+          "answer": "Tupac Shakur",
+          "tier": "rare",
+          "aliases": ["2Pac", "Tupac", "Makaveli"],
+          "quip": "Studied ballet and Shakespeare at the Baltimore School for the Arts, where he performed as the Mouse King in The Nutcracker."
+        },
+        {
+          "answer": "The Notorious B.I.G.",
+          "tier": "rare",
+          "aliases": [
+            "Biggie",
+            "Biggie Smalls",
+            "Christopher Wallace",
+            "Notorious BIG"
+          ],
+          "quip": "Rarely wrote lyrics on paper—he composed entire verses like 'Juicy' and 'Hypnotize' in his head and recorded them in one take."
+        },
+        {
+          "answer": "The Who",
+          "tier": "rare",
+          "aliases": ["Who"],
+          "quip": "Held the Guinness World Record for loudest concert band for a decade after clocking 126 decibels at Charlton Athletic's stadium in 1976."
+        },
+        {
+          "answer": "The Beach Boys",
+          "tier": "rare",
+          "aliases": ["Beach Boys"],
+          "quip": "Only drummer Dennis Wilson actually surfed; mastermind Brian Wilson hated the ocean and crafted Pet Sounds inside a literal sandbox in his living room."
+        },
+        {
+          "answer": "The Kinks",
+          "tier": "rare",
+          "aliases": ["Kinks"],
+          "quip": "Dave Davies sliced his green Elpico amplifier speaker cone with a razor blade to get the snarling proto-punk fuzz on 'You Really Got Me.'"
+        },
+        {
+          "answer": "Creedence Clearwater Revival",
+          "tier": "rare",
+          "aliases": ["CCR", "Creedence"],
+          "quip": "Despite sounding straight out of the Louisiana bayou, John Fogerty and company were suburban kids from El Cerrito, California."
+        },
+        {
+          "answer": "Lynyrd Skynyrd",
+          "tier": "rare",
+          "quip": "Named as a mocking tribute to Leonard Skinner, their Jacksonville high school gym teacher who kept suspending boys with long hair."
+        },
+        {
+          "answer": "Eagles",
+          "tier": "rare",
+          "aliases": ["The Eagles"]
+        },
+        {
+          "answer": "Rush",
+          "tier": "rare",
+          "quip": "Their Canadian progressive-rock trio lineup stayed unchanged for over 40 years, anchored by Neil Peart's encyclopedic 360-degree drum kit."
+        },
+        {
+          "answer": "Steely Dan",
+          "tier": "rare",
+          "quip": "Perfectionists Donald Fagen and Walter Becker once burned through forty studio musicians and seven different guitarists just to record a single solo on 'Peg.'"
+        },
+        {
+          "answer": "Dire Straits",
+          "tier": "rare"
+        },
+        {
+          "answer": "Van Halen",
+          "tier": "rare",
+          "quip": "Infamously buried a 'no brown M&Ms' clause in their 53-page tour rider—not out of diva vanity, but as a quick test to see if venues actually read their safety specs."
+        },
+        {
+          "answer": "KISS",
+          "tier": "rare",
+          "aliases": ["Kiss Band"]
+        },
+        {
+          "answer": "Journey",
+          "tier": "rare"
+        },
+        {
+          "answer": "Bruce Springsteen",
+          "tier": "rare",
+          "aliases": ["The Boss", "Bruce Springsteen and the E Street Band"]
+        },
+        {
+          "answer": "Bob Dylan",
+          "tier": "rare",
+          "aliases": ["Robert Zimmerman"],
+          "quip": "Won the 2016 Nobel Prize in Literature for 'having created new poetic expressions within the great American song tradition.'"
+        },
+        {
+          "answer": "Neil Young",
+          "tier": "rare"
+        },
+        {
+          "answer": "Eric Clapton",
+          "tier": "rare",
+          "aliases": ["Slowhand"],
+          "quip": "The only musician inducted into the Rock and Roll Hall of Fame three separate times: with the Yardbirds, with Cream, and as a solo artist."
+        },
+        {
+          "answer": "Carlos Santana",
+          "tier": "rare",
+          "aliases": ["Santana"]
+        },
+        {
+          "answer": "Tom Petty",
+          "tier": "rare",
+          "aliases": ["Tom Petty and the Heartbreakers"]
+        },
+        {
+          "answer": "Pearl Jam",
+          "tier": "rare",
+          "aliases": ["Mookie Blaylock"],
+          "quip": "Originally named themselves after NBA guard Mookie Blaylock, honoring him on their debut album title Ten—his jersey number."
+        },
+        {
+          "answer": "Soundgarden",
+          "tier": "rare",
+          "quip": "Named after a wind-powered pipe sculpture in Seattle's Magnuson Park that howls eerily whenever gusts blow off Lake Washington."
+        },
+        {
+          "answer": "Alice in Chains",
+          "tier": "rare",
+          "aliases": ["AIC"]
+        },
+        {
+          "answer": "The Smashing Pumpkins",
+          "tier": "rare",
+          "aliases": ["Smashing Pumpkins"]
+        },
+        {
+          "answer": "Weezer",
+          "tier": "rare",
+          "quip": "Frontman Rivers Cuomo took a break from platinum rock stardom to enroll at Harvard, graduating Phi Beta Kappa in 2006."
+        },
+        {
+          "answer": "Blink-182",
+          "tier": "rare"
+        },
+        {
+          "answer": "My Chemical Romance",
+          "tier": "rare",
+          "aliases": ["MCR"],
+          "quip": "Gerard Way formed the band after witnessing the 9/11 attacks from a New Jersey ferry, quitting his Cartoon Network animation job to write 'Skylines and Turnstiles.'"
+        },
+        {
+          "answer": "Fall Out Boy",
+          "tier": "rare",
+          "aliases": ["FOB"],
+          "quip": "Got their name at an early gig when an audience member yelled out the name of Radioactive Man's sidekick from The Simpsons."
+        },
+        {
+          "answer": "Panic! at the Disco",
+          "tier": "rare",
+          "aliases": ["PATD"]
+        },
+        {
+          "answer": "Paramore",
+          "tier": "rare"
+        },
+        {
+          "answer": "Arctic Monkeys",
+          "tier": "rare",
+          "quip": "Became one of the first bands propelled to UK #1 purely by viral fan uploads on MySpace—before the members even knew what MySpace was."
+        },
+        {
+          "answer": "The Strokes",
+          "tier": "rare",
+          "aliases": ["Strokes"]
+        },
+        {
+          "answer": "The Killers",
+          "tier": "rare",
+          "aliases": ["Killers"],
+          "quip": "'Mr. Brightside' has spent more cumulative weeks on the UK Singles Chart than any other song in history—over 400 weeks and counting."
+        },
+        {
+          "answer": "Gorillaz",
+          "tier": "rare",
+          "quip": "Created by Blur's Damon Albarn and Tank Girl artist Jamie Hewlett, they hold the Guinness record as the most successful virtual band in the real world."
+        },
+        {
+          "answer": "Blur",
+          "tier": "rare"
+        },
+        {
+          "answer": "Muse",
+          "tier": "rare"
+        },
+        {
+          "answer": "Rage Against the Machine",
+          "tier": "rare",
+          "aliases": ["RATM"],
+          "quip": "Beat the X Factor winner to the 2009 UK Christmas #1 spot after a grassroots Facebook campaign rallied half a million buyers behind 'Killing in the Name.'"
+        },
+        {
+          "answer": "System of a Down",
+          "tier": "rare",
+          "aliases": ["SOAD"]
+        },
+        {
+          "answer": "Slipknot",
+          "tier": "rare"
+        },
+        {
+          "answer": "Iron Maiden",
+          "tier": "rare",
+          "quip": "Lead singer Bruce Dickinson is a licensed commercial airline captain who literally piloted the band's customized Boeing 747, Ed Force One, on world tours."
+        },
+        {
+          "answer": "Judas Priest",
+          "tier": "rare"
+        },
+        {
+          "answer": "Megadeth",
+          "tier": "rare"
+        },
+        {
+          "answer": "Slayer",
+          "tier": "rare"
+        },
+        {
+          "answer": "Tool",
+          "tier": "rare",
+          "quip": "The syllables of their song 'Lateralus' follow the Fibonacci sequence (1, 1, 2, 3, 5, 8, 5, 3), mirrored by shifting 9/8, 8/8, and 7/8 time signatures."
+        },
+        {
+          "answer": "Nine Inch Nails",
+          "tier": "rare",
+          "aliases": ["NIN", "Trent Reznor"],
+          "quip": "Trent Reznor recorded Pretty Hate Machine mostly alone at night while working as a janitor and assistant engineer at a Cleveland studio."
+        },
+        {
+          "answer": "Depeche Mode",
+          "tier": "rare",
+          "quip": "Borrowed their name from a French fashion magazine meaning 'Fast Fashion'—not 'Fashion Dispatch' as fans often translate it."
+        },
+        {
+          "answer": "The Cure",
+          "tier": "rare",
+          "aliases": ["Cure"]
+        },
+        {
+          "answer": "The Smiths",
+          "tier": "rare",
+          "aliases": ["Smiths"]
+        },
+        {
+          "answer": "Talking Heads",
+          "tier": "rare",
+          "quip": "Took their name from a TV Guide glossary entry describing a close-up shot of a person speaking on television."
+        },
+        {
+          "answer": "Blondie",
+          "tier": "rare",
+          "aliases": ["Debbie Harry"]
+        },
+        {
+          "answer": "R.E.M.",
+          "tier": "rare",
+          "quip": "Michael Stipe picked the band's name at random from a dictionary—landing on 'rapid eye movement.'"
+        },
+        {
+          "answer": "Twenty One Pilots",
+          "tier": "rare",
+          "aliases": ["TOP", "21 Pilots"],
+          "quip": "Named after Arthur Miller's play All My Sons, in which a manufacturer knowingly ships faulty engine parts that kill twenty-one WWII pilots."
+        },
+        {
+          "answer": "Imagine Dragons",
+          "tier": "rare",
+          "quip": "Their name is an anagram of a secret phrase that the band members have refused to reveal publicly for over fifteen years."
+        },
+        {
+          "answer": "Maroon 5",
+          "tier": "rare"
+        },
+        {
+          "answer": "One Direction",
+          "tier": "rare",
+          "aliases": ["1D"]
+        },
+        {
+          "answer": "Whitney Houston",
+          "tier": "rare",
+          "aliases": ["The Voice"],
+          "quip": "Scored seven consecutive #1 singles on the Billboard Hot 100 between 1985 and 1988—a streak no artist has broken since."
+        },
+        {
+          "answer": "Mariah Carey",
+          "tier": "rare",
+          "aliases": ["Mimi"],
+          "quip": "Wrote 'All I Want for Christmas Is You' in roughly fifteen minutes, creating a holiday juggernaut that returns to #1 almost every December."
+        },
+        {
+          "answer": "Céline Dion",
+          "tier": "rare",
+          "aliases": ["Celine"]
+        },
+        {
+          "answer": "Britney Spears",
+          "tier": "rare",
+          "aliases": ["Britney"]
+        },
+        {
+          "answer": "Shakira",
+          "tier": "rare",
+          "aliases": ["Shakira Isabel Mebarak Ripoll"]
+        },
+        {
+          "answer": "Katy Perry",
+          "tier": "rare",
+          "aliases": ["Katheryn Hudson"]
+        },
+        {
+          "answer": "Miley Cyrus",
+          "tier": "rare",
+          "aliases": ["Hannah Montana"]
+        },
+        {
+          "answer": "Dua Lipa",
+          "tier": "rare"
+        },
+        {
+          "answer": "Olivia Rodrigo",
+          "tier": "rare"
+        },
+        {
+          "answer": "Sabrina Carpenter",
+          "tier": "rare"
+        },
+        {
+          "answer": "Harry Styles",
+          "tier": "rare"
+        },
+        {
+          "answer": "Post Malone",
+          "tier": "rare",
+          "aliases": ["Austin Post"],
+          "quip": "Got his stage name by typing his real last name into an online rap name generator when he was fourteen."
+        },
+        {
+          "answer": "Lana Del Rey",
+          "tier": "rare",
+          "aliases": ["Elizabeth Grant", "Lizzy Grant"]
+        },
+        {
+          "answer": "Lorde",
+          "tier": "rare",
+          "aliases": ["Ella Yelich-O'Connor"]
+        },
+        {
+          "answer": "Charli XCX",
+          "tier": "rare",
+          "aliases": ["Charlotte Aitchison"]
+        },
+        {
+          "answer": "Chappell Roan",
+          "tier": "rare",
+          "aliases": ["Kayleigh Rose Amstutz"]
+        },
+        {
+          "answer": "SZA",
+          "tier": "rare",
+          "aliases": ["Solana Rowe"]
+        },
+        {
+          "answer": "Frank Ocean",
+          "tier": "rare",
+          "aliases": ["Christopher Breaux"]
+        },
+        {
+          "answer": "Aretha Franklin",
+          "tier": "rare",
+          "aliases": ["Queen of Soul"],
+          "quip": "Became the first woman inducted into the Rock and Roll Hall of Fame in 1987, and stepped in on 20 minutes' notice to sing Pavarotti's 'Nessun Dorma' at the 1998 Grammys."
+        },
+        {
+          "answer": "Marvin Gaye",
+          "tier": "rare"
+        },
+        {
+          "answer": "James Brown",
+          "tier": "rare",
+          "aliases": [
+            "Godfather of Soul",
+            "Hardest Working Man in Show Business"
+          ],
+          "quip": "His 1970 track 'Funky Drummer' contains a 20-second Clyde Stubblefield drum break that became one of the most sampled loops in hip-hop history."
+        },
+        {
+          "answer": "Ray Charles",
+          "tier": "rare"
+        },
+        {
+          "answer": "Earth, Wind & Fire",
+          "tier": "rare",
+          "aliases": ["EWF"]
+        },
+        {
+          "answer": "Bee Gees",
+          "tier": "rare",
+          "aliases": ["The Bee Gees", "Brothers Gibb"]
+        },
+        {
+          "answer": "Amy Winehouse",
+          "tier": "rare"
+        },
+        {
+          "answer": "Paul McCartney",
+          "tier": "rare",
+          "aliases": ["Sir Paul McCartney", "Macca", "Wings"],
+          "quip": "Woke up with the melody of 'Yesterday' complete in his head, initially calling it 'Scrambled Eggs' while checking whether he'd accidentally plagiarized an old standard."
+        },
+        {
+          "answer": "John Lennon",
+          "tier": "rare",
+          "aliases": ["Plastic Ono Band"]
+        },
+        {
+          "answer": "Dr. Dre",
+          "tier": "rare",
+          "aliases": ["Andre Young", "Doctor Dre"]
+        },
+        {
+          "answer": "Wu-Tang Clan",
+          "tier": "rare",
+          "aliases": ["Wu Tang"],
+          "quip": "RZA negotiated a landmark deal allowing the group to sign to Loud Records while every individual member remained free to sign solo deals with competing labels."
+        },
+        {
+          "answer": "Nas",
+          "tier": "rare",
+          "aliases": ["Nasir Jones", "Nasty Nas"],
+          "quip": "Recorded his genre-defining debut album Illmatic at age twenty, pairing five legendary producers—including DJ Premier and Pete Rock—on a single ten-track LP."
+        },
+        {
+          "answer": "OutKast",
+          "tier": "rare",
+          "aliases": ["André 3000 and Big Boi"]
+        },
+        {
+          "answer": "Tyler, the Creator",
+          "tier": "rare",
+          "aliases": ["Tyler Okonma"]
+        },
+        {
+          "answer": "Travis Scott",
+          "tier": "rare",
+          "aliases": ["La Flame", "Jacques Webster"]
+        },
+        {
+          "answer": "Nicki Minaj",
+          "tier": "rare",
+          "aliases": ["Onika Maraj"]
+        },
+        {
+          "answer": "Beastie Boys",
+          "tier": "rare",
+          "aliases": ["The Beastie Boys"],
+          "quip": "Started out as a teenage New York hardcore punk band before Rick Rubin steered them toward hip-hop."
+        },
+        {
+          "answer": "Daft Punk",
+          "tier": "rare",
+          "quip": "Took their name from a ruthless Melody Maker review that dismissed their earlier indie-rock trio Darlin' as 'a daft punky thrash.'"
+        },
+        {
+          "answer": "Avicii",
+          "tier": "rare",
+          "aliases": ["Tim Bergling"]
+        },
+        {
+          "answer": "Willie Nelson",
+          "tier": "rare",
+          "quip": "Has played the same battered 1969 Martin N-20 classical guitar—nicknamed Trigger, complete with a huge pick-worn hole—for more than fifty years."
+        },
+        {
+          "answer": "Bad Bunny",
+          "tier": "rare",
+          "aliases": ["Benito Martínez Ocasio"],
+          "quip": "His stage name came from a childhood photograph of him furiously scowling while forced to wear a bunny costume to school."
+        },
+        {
+          "answer": "BLACKPINK",
+          "tier": "rare",
+          "aliases": ["Black Pink"]
+        },
+        {
+          "answer": "Miles Davis",
+          "tier": "rare",
+          "quip": "Reinvented jazz at least four separate times—bebop, cool jazz, modal jazz, and electric fusion—and recorded Kind of Blue largely in first takes with minimal rehearsal."
+        },
+        {
+          "answer": "Louis Armstrong",
+          "tier": "rare",
+          "aliases": ["Satchmo", "Pops"],
+          "quip": "Legend holds he helped popularize scat singing in 1926 when his lyric sheet fell off the music stand mid-take during 'Heebie Jeebies' and he kept improvising."
+        },
+        {
+          "answer": "Frédéric Chopin",
+          "tier": "rare",
+          "aliases": ["Chopin"],
+          "quip": "Wrote almost exclusively for solo piano; per his dying wish, his sister smuggled his preserved heart back to Warsaw inside a jar of cognac."
+        },
+        {
+          "answer": "Antonio Vivaldi",
+          "tier": "rare",
+          "aliases": ["Vivaldi", "The Red Priest"],
+          "quip": "Nicknamed 'The Red Priest' for his fiery hair and ordination, he taught violin at a Venetian orphanage whose all-girl orchestra dazzled European nobility."
+        },
+        {
+          "answer": "Pyotr Ilyich Tchaikovsky",
+          "tier": "rare",
+          "aliases": ["Tchaikovsky"],
+          "quip": "Scored his 1812 Overture for actual live artillery cannons—and ironically disliked the piece himself, calling it 'very loud and noisy.'"
+        },
+        {
+          "answer": "Hans Zimmer",
+          "tier": "rare",
+          "quip": "Before scoring Interstellar, Inception, and The Lion King, he briefly played synthesizer in the Buggles' 'Video Killed the Radio Star' music video."
+        },
+        {
+          "answer": "John Williams",
+          "tier": "rare",
+          "quip": "Has earned 54 Academy Award nominations—more than any other living person and second all-time only to Walt Disney."
+        },
+        {
+          "answer": "Claude Debussy",
+          "tier": "deepcut",
+          "aliases": ["Debussy"],
+          "quip": "Despised the 'Impressionist' label critics slapped onto his shimmering harmonies, preferring to be called a musical symbolist."
+        },
+        {
+          "answer": "Igor Stravinsky",
+          "tier": "deepcut",
+          "aliases": ["Stravinsky"],
+          "quip": "The 1913 Paris premiere of The Rite of Spring triggered shouting, thrown objects, and fistfights in the theater over its jagged polyrhythms."
+        },
+        {
+          "answer": "Franz Schubert",
+          "tier": "deepcut",
+          "aliases": ["Schubert"],
+          "quip": "Packed over 600 art songs, nine symphonies, and mountains of chamber music into a life that ended at just 31."
+        },
+        {
+          "answer": "Johannes Brahms",
+          "tier": "deepcut",
+          "aliases": ["Brahms"]
+        },
+        {
+          "answer": "Franz Liszt",
+          "tier": "deepcut",
+          "aliases": ["Liszt"],
+          "quip": "Inspired 'Lisztomania' across 1840s Europe—fans fought over his discarded silk gloves, broken piano strings, and even locks of hair."
+        },
+        {
+          "answer": "Richard Wagner",
+          "tier": "deepcut",
+          "aliases": ["Wagner"]
+        },
+        {
+          "answer": "Giuseppe Verdi",
+          "tier": "deepcut",
+          "aliases": ["Verdi"]
+        },
+        {
+          "answer": "Giacomo Puccini",
+          "tier": "deepcut",
+          "aliases": ["Puccini"]
+        },
+        {
+          "answer": "George Frideric Handel",
+          "tier": "deepcut",
+          "aliases": ["Handel"],
+          "quip": "Composed his towering oratorio Messiah in a frantic 24-day burst in 1741, barely sleeping or touching the meals left at his door."
+        },
+        {
+          "answer": "Joseph Haydn",
+          "tier": "deepcut",
+          "aliases": ["Haydn", "Papa Haydn"],
+          "quip": "Slipped a sudden fortissimo crash into his 'Surprise' Symphony specifically to jolt drowsy London aristocrats awake."
+        },
+        {
+          "answer": "Sergei Rachmaninoff",
+          "tier": "deepcut",
+          "aliases": ["Rachmaninoff", "Rachmaninov"],
+          "quip": "Had enormous hands capable of spanning twelve white keys at once, making his piano concertos notorious endurance tests for smaller-handed soloists."
+        },
+        {
+          "answer": "Sergei Prokofiev",
+          "tier": "deepcut",
+          "aliases": ["Prokofiev"]
+        },
+        {
+          "answer": "Dmitri Shostakovich",
+          "tier": "deepcut",
+          "aliases": ["Shostakovich"],
+          "quip": "Slept beside a packed suitcase in the stairwell during Stalin's Great Purge, expecting the secret police to arrest him over his dissonant operas."
+        },
+        {
+          "answer": "Gustav Mahler",
+          "tier": "deepcut",
+          "aliases": ["Mahler"]
+        },
+        {
+          "answer": "Maurice Ravel",
+          "tier": "deepcut",
+          "aliases": ["Ravel"],
+          "quip": "Called his own ultra-famous Boléro 'a piece for orchestra without music'—a 15-minute mechanical crescendo repeating the same rhythm 169 times."
+        },
+        {
+          "answer": "Erik Satie",
+          "tier": "deepcut",
+          "aliases": ["Satie"],
+          "quip": "Once wrote a piano work called Vexations marked to be repeated 840 consecutive times, and reportedly ate only white foods like eggs, coconut, and sugar."
+        },
+        {
+          "answer": "Robert Schumann",
+          "tier": "deepcut",
+          "aliases": ["Schumann"]
+        },
+        {
+          "answer": "Clara Schumann",
+          "tier": "deepcut",
+          "aliases": ["Clara Wieck"],
+          "quip": "One of the 19th century's premier concert pianists and composers, she revolutionized recitals by performing entire programs from memory."
+        },
+        {
+          "answer": "Felix Mendelssohn",
+          "tier": "deepcut",
+          "aliases": ["Mendelssohn"]
+        },
+        {
+          "answer": "Fanny Mendelssohn",
+          "tier": "deepcut",
+          "aliases": ["Fanny Hensel"]
+        },
+        {
+          "answer": "Antonín Dvořák",
+          "tier": "deepcut",
+          "aliases": ["Dvorak"]
+        },
+        {
+          "answer": "Edvard Grieg",
+          "tier": "deepcut",
+          "aliases": ["Grieg"]
+        },
+        {
+          "answer": "Jean Sibelius",
+          "tier": "deepcut",
+          "aliases": ["Sibelius"]
+        },
+        {
+          "answer": "Camille Saint-Saëns",
+          "tier": "deepcut",
+          "aliases": ["Saint-Saens"],
+          "quip": "Forbade public performances of The Carnival of the Animals during his lifetime—except 'The Swan'—fearing the humorous suite would ruin his serious reputation."
+        },
+        {
+          "answer": "Niccolò Paganini",
+          "tier": "deepcut",
+          "aliases": ["Paganini"],
+          "quip": "His superhuman violin technique sparked persistent European rumors that he had bartered his soul to the devil for his virtuosity."
+        },
+        {
+          "answer": "Gioachino Rossini",
+          "tier": "deepcut",
+          "aliases": ["Rossini"]
+        },
+        {
+          "answer": "Hector Berlioz",
+          "tier": "deepcut",
+          "aliases": ["Berlioz"]
+        },
+        {
+          "answer": "Claudio Monteverdi",
+          "tier": "deepcut",
+          "aliases": ["Monteverdi"]
+        },
+        {
+          "answer": "Henry Purcell",
+          "tier": "deepcut",
+          "aliases": ["Purcell"]
+        },
+        {
+          "answer": "Hildegard von Bingen",
+          "tier": "deepcut",
+          "aliases": ["Saint Hildegard"],
+          "quip": "The 12th-century German abbess and polymath left behind more surviving monophonic chants than any other medieval composer."
+        },
+        {
+          "answer": "Johann Strauss II",
+          "tier": "deepcut",
+          "aliases": ["Johann Strauss", "The Waltz King"]
+        },
+        {
+          "answer": "Philip Glass",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Steve Reich",
+          "tier": "deepcut",
+          "quip": "Pioneered 'phase shifting' after noticing two identical tape loops drifting slowly out of sync in his San Francisco studio."
+        },
+        {
+          "answer": "Terry Riley",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Arvo Pärt",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "John Cage",
+          "tier": "deepcut",
+          "quip": "His 1952 composition 4'33\" instructs performers to play zero notes, turning the coughs, rustles, and ambient hum of the room into the music."
+        },
+        {
+          "answer": "Olivier Messiaen",
+          "tier": "deepcut",
+          "aliases": ["Messiaen"],
+          "quip": "Composed Quartet for the End of Time inside a WWII German prisoner-of-war camp for the exact four instruments fellow inmates happened to own."
+        },
+        {
+          "answer": "Ennio Morricone",
+          "tier": "deepcut",
+          "aliases": ["Morricone"],
+          "quip": "Scored over 400 films and famously used coyote howls, whips, and ocarinas to define the spaghetti Western sound."
+        },
+        {
+          "answer": "Joe Hisaishi",
+          "tier": "deepcut",
+          "aliases": ["Mamoru Fujisawa"],
+          "quip": "Chose his pen name as a phonetic Japanese tribute to American producer Quincy Jones ('Kuishi' -> 'Hisaishi')."
+        },
+        {
+          "answer": "Nobuo Uematsu",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Koji Kondo",
+          "tier": "deepcut",
+          "quip": "Composed the Super Mario Bros. and Legend of Zelda themes under brutal NES hardware constraints of just three tonal channels and one noise channel."
+        },
+        {
+          "answer": "Delia Derbyshire",
+          "tier": "deepcut",
+          "quip": "Realized the iconic 1963 Doctor Who theme at the BBC Radiophonic Workshop without a synthesizer—by hand-cutting, speeding, and splicing miles of analog tape."
+        },
+        {
+          "answer": "Raymond Scott",
+          "tier": "deepcut",
+          "aliases": ["Harry Warnow"],
+          "quip": "His frantic 1937 jazz piece 'Powerhouse' became the unmistakable factory-assembly soundtrack of Looney Tunes cartoons, though he never wrote specifically for animation."
+        },
+        {
+          "answer": "Florence Foster Jenkins",
+          "tier": "deepcut",
+          "quip": "An enthusiastically tone-deaf New York heiress whose wildly off-key operatic recitals sold out Carnegie Hall in 1944."
+        },
+        {
+          "answer": "John Coltrane",
+          "tier": "deepcut",
+          "aliases": ["Trane"],
+          "quip": "Recorded A Love Supreme in a single December 1964 session, later becoming the patron saint of San Francisco's Saint John Coltrane African Orthodox Church."
+        },
+        {
+          "answer": "Thelonious Monk",
+          "tier": "deepcut",
+          "aliases": ["Monk"],
+          "quip": "Only the second jazz musician ever to grace the cover of TIME magazine—pushed back a week solely because of the JFK assassination."
+        },
+        {
+          "answer": "Charles Mingus",
+          "tier": "deepcut",
+          "aliases": ["Mingus"],
+          "quip": "Aside from writing jazz masterpieces like 'Goodbye Pork Pie Hat,' he authored an actual instruction booklet on how to toilet-train your cat."
+        },
+        {
+          "answer": "Charlie Parker",
+          "tier": "deepcut",
+          "aliases": ["Bird", "Yardbird"]
+        },
+        {
+          "answer": "Dizzy Gillespie",
+          "tier": "deepcut",
+          "quip": "Adopted his signature 45-degree upturned trumpet bell after a dancer accidentally fell onto his horn at a party and he loved the altered sound."
+        },
+        {
+          "answer": "Duke Ellington",
+          "tier": "deepcut",
+          "aliases": ["Edward Kennedy Ellington"]
+        },
+        {
+          "answer": "Ella Fitzgerald",
+          "tier": "deepcut",
+          "aliases": ["First Lady of Song"]
+        },
+        {
+          "answer": "Billie Holiday",
+          "tier": "deepcut",
+          "aliases": ["Lady Day"]
+        },
+        {
+          "answer": "Nat King Cole",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Nina Simone",
+          "tier": "deepcut",
+          "aliases": ["Eunice Waymon", "High Priestess of Soul"],
+          "quip": "Trained as a classical concert pianist dreaming of Curtis Institute before turning her conservatory rigor into jazz, soul, and civil-rights anthems."
+        },
+        {
+          "answer": "Herbie Hancock",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Chick Corea",
+          "tier": "deepcut",
+          "aliases": ["Return to Forever"]
+        },
+        {
+          "answer": "Keith Jarrett",
+          "tier": "deepcut",
+          "quip": "Recorded the best-selling solo piano album in history—The Köln Concert—exhausted and sleep-deprived on an undersized, out-of-tune rehearsal grand."
+        },
+        {
+          "answer": "Bill Evans",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Dave Brubeck",
+          "tier": "deepcut",
+          "aliases": ["The Dave Brubeck Quartet"],
+          "quip": "Time Out became the first jazz album to sell a million copies despite Columbia executives warning that 'Take Five' in 5/4 time was impossible to dance to."
+        },
+        {
+          "answer": "Stan Getz",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Chet Baker",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Art Blakey",
+          "tier": "deepcut",
+          "aliases": ["The Jazz Messengers"]
+        },
+        {
+          "answer": "Max Roach",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Sonny Rollins",
+          "tier": "deepcut",
+          "quip": "Spent two years practicing his tenor saxophone all alone on the pedestrian walkway of New York's Williamsburg Bridge, inspiring his 1962 album The Bridge."
+        },
+        {
+          "answer": "Wayne Shorter",
+          "tier": "deepcut",
+          "aliases": ["Weather Report"]
+        },
+        {
+          "answer": "Ornette Coleman",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Sun Ra",
+          "tier": "deepcut",
+          "aliases": ["Sun Ra Arkestra", "Herman Poole Blount"],
+          "quip": "Afrofuturist bandleader who claimed Saturn as his true home planet and pioneered the use of early Moog synthesizers in big-band jazz."
+        },
+        {
+          "answer": "Alice Coltrane",
+          "tier": "deepcut",
+          "aliases": ["Turiya"]
+        },
+        {
+          "answer": "Pharoah Sanders",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Kamasi Washington",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Sarah Vaughan",
+          "tier": "deepcut",
+          "aliases": ["Sassy"]
+        },
+        {
+          "answer": "Etta James",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Count Basie",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Benny Goodman",
+          "tier": "deepcut",
+          "aliases": ["King of Swing"]
+        },
+        {
+          "answer": "Glenn Miller",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Django Reinhardt",
+          "tier": "deepcut",
+          "quip": "Pioneered gypsy jazz guitar using primarily just two fretting fingers after a caravan fire paralyzed the other two digits of his left hand at age eighteen."
+        },
+        {
+          "answer": "Robert Johnson",
+          "tier": "deepcut",
+          "quip": "Recorded only 29 songs across two Texas hotel-room sessions in 1936–37, yet became the mythic crossroads blueprint for modern rock and blues."
+        },
+        {
+          "answer": "Muddy Waters",
+          "tier": "deepcut",
+          "aliases": ["McKinley Morganfield"]
+        },
+        {
+          "answer": "B.B. King",
+          "tier": "deepcut",
+          "aliases": ["Riley B. King"],
+          "quip": "Named his guitars 'Lucille' after rushing back into a burning Arkansas dance hall to rescue his $30 Gibson from a fire sparked by two men fighting over a woman named Lucille."
+        },
+        {
+          "answer": "Howlin' Wolf",
+          "tier": "deepcut",
+          "aliases": ["Chester Burnett"]
+        },
+        {
+          "answer": "Buddy Guy",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Stevie Ray Vaughan",
+          "tier": "deepcut",
+          "aliases": ["SRV", "Double Trouble"]
+        },
+        {
+          "answer": "John Lee Hooker",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Sister Rosetta Tharpe",
+          "tier": "deepcut",
+          "aliases": ["Godmother of Rock and Roll"],
+          "quip": "Blasted distorted electric guitar licks through gospel hits in the 1930s and 1940s, directly inspiring Chuck Berry, Little Richard, and Johnny Cash."
+        },
+        {
+          "answer": "Chuck Berry",
+          "tier": "deepcut",
+          "quip": "His 1958 classic 'Johnny B. Goode' was the sole rock-and-roll track selected for NASA's Voyager Golden Record hurtling into interstellar space."
+        },
+        {
+          "answer": "Little Richard",
+          "tier": "deepcut",
+          "aliases": ["Richard Penniman"]
+        },
+        {
+          "answer": "Buddy Holly",
+          "tier": "deepcut",
+          "aliases": ["Buddy Holly and the Crickets"]
+        },
+        {
+          "answer": "The Velvet Underground",
+          "tier": "deepcut",
+          "aliases": ["Velvet Underground", "Lou Reed"],
+          "quip": "Brian Eno's famous aphorism holds that their 1967 banana-cover debut sold barely 30,000 copies—yet 'everyone who bought one of those copies started a band.'"
+        },
+        {
+          "answer": "Joy Division",
+          "tier": "deepcut",
+          "quip": "The iconic jagged white waveforms on Unknown Pleasures are real radio-telescope pulses from PSR B1919+21, the very first pulsar ever discovered."
+        },
+        {
+          "answer": "New Order",
+          "tier": "deepcut",
+          "quip": "Their 1983 synth-pop landmark 'Blue Monday' became the best-selling 12-inch single of all time—yet its die-cut floppy-disk sleeve initially lost Factory Records money on every copy sold."
+        },
+        {
+          "answer": "Sonic Youth",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Pixies",
+          "tier": "deepcut",
+          "aliases": ["The Pixies"]
+        },
+        {
+          "answer": "My Bloody Valentine",
+          "tier": "deepcut",
+          "aliases": ["MBV", "Kevin Shields"],
+          "quip": "Kevin Shields burned through nineteen recording studios and pushed Creation Records to the brink of bankruptcy perfecting the gauzy guitar haze of 1991's Loveless."
+        },
+        {
+          "answer": "Cocteau Twins",
+          "tier": "deepcut",
+          "quip": "Vocalist Elizabeth Fraser famously sang in glossolalia and scrambled archaic dictionary words, letting the voice act purely as an emotional instrument."
+        },
+        {
+          "answer": "Slowdive",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Ride",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Lush",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Mazzy Star",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Kate Bush",
+          "tier": "deepcut",
+          "quip": "Became the first woman to score a UK #1 with a self-written song ('Wuthering Heights') at age 19, then returned to #1 44 years later when Stranger Things revived 'Running Up That Hill.'"
+        },
+        {
+          "answer": "Björk",
+          "tier": "deepcut",
+          "aliases": ["Bjork Gudmundsdottir", "The Sugarcubes"]
+        },
+        {
+          "answer": "Portishead",
+          "tier": "deepcut",
+          "quip": "Pressed their own digital drum samples onto vinyl, scuffed the records on the studio floor, and re-sampled the crackle for Dummy's haunted trip-hop texture."
+        },
+        {
+          "answer": "Massive Attack",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Bauhaus",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Siouxsie and the Banshees",
+          "tier": "deepcut",
+          "aliases": ["Siouxsie Sioux"]
+        },
+        {
+          "answer": "Wire",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Gang of Four",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Television",
+          "tier": "deepcut",
+          "aliases": ["Tom Verlaine"]
+        },
+        {
+          "answer": "Suicide",
+          "tier": "deepcut",
+          "aliases": ["Alan Vega and Martin Rev"]
+        },
+        {
+          "answer": "Patti Smith",
+          "tier": "deepcut",
+          "aliases": ["Godmother of Punk"]
+        },
+        {
+          "answer": "Iggy Pop",
+          "tier": "deepcut",
+          "aliases": ["The Stooges", "Iggy and the Stooges"]
+        },
+        {
+          "answer": "Ramones",
+          "tier": "deepcut",
+          "aliases": ["The Ramones"],
+          "quip": "Took their shared surname from 'Paul Ramon,' an alias Paul McCartney used when checking into hotels on early tours."
+        },
+        {
+          "answer": "The Clash",
+          "tier": "deepcut",
+          "aliases": ["Clash"]
+        },
+        {
+          "answer": "Sex Pistols",
+          "tier": "deepcut",
+          "aliases": ["The Sex Pistols"]
+        },
+        {
+          "answer": "Dead Kennedys",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Black Flag",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Bad Brains",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Fugazi",
+          "tier": "deepcut",
+          "quip": "Refused to sell official band T-shirts, insisted on all-ages venues, and kept concert tickets around $5 for their entire career."
+        },
+        {
+          "answer": "Minor Threat",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Hüsker Dü",
+          "tier": "deepcut",
+          "quip": "Named after a 1970s Scandinavian children's memory board game whose title translates to 'Do You Remember?'"
+        },
+        {
+          "answer": "The Replacements",
+          "tier": "deepcut",
+          "aliases": ["Replacements", "The Mats"]
+        },
+        {
+          "answer": "Pavement",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Guided by Voices",
+          "tier": "deepcut",
+          "aliases": ["GBV"]
+        },
+        {
+          "answer": "Yo La Tengo",
+          "tier": "deepcut",
+          "quip": "Named after a 1962 New York Mets outfield collision prevented when Richie Ashburn learned the Spanish phrase for 'I got it!' to warn teammate Elio Chacón."
+        },
+        {
+          "answer": "Neutral Milk Hotel",
+          "tier": "deepcut",
+          "aliases": ["Jeff Mangum"]
+        },
+        {
+          "answer": "Elliott Smith",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Nick Drake",
+          "tier": "deepcut",
+          "quip": "Sold fewer than 5,000 albums during his short life before a 1999 Volkswagen commercial featuring 'Pink Moon' turned him into a posthumous folk icon."
+        },
+        {
+          "answer": "Jeff Buckley",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Sufjan Stevens",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Bon Iver",
+          "tier": "deepcut",
+          "aliases": ["Justin Vernon"],
+          "quip": "Justin Vernon recorded For Emma, Forever Ago over three isolated winter months inside his father's Wisconsin hunting cabin."
+        },
+        {
+          "answer": "Fleet Foxes",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Vampire Weekend",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Tame Impala",
+          "tier": "deepcut",
+          "aliases": ["Kevin Parker"],
+          "quip": "Despite sounding like a five-piece psych-rock collective, every studio album is written, performed, and produced almost solely by Australian multi-instrumentalist Kevin Parker."
+        },
+        {
+          "answer": "Beach House",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Arcade Fire",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "LCD Soundsystem",
+          "tier": "deepcut",
+          "aliases": ["James Murphy"]
+        },
+        {
+          "answer": "Interpol",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Modest Mouse",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Death Cab for Cutie",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "The National",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Mitski",
+          "tier": "deepcut",
+          "aliases": ["Mitski Miyawaki"]
+        },
+        {
+          "answer": "Phoebe Bridgers",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Fiona Apple",
+          "tier": "deepcut",
+          "quip": "Titled her 1999 sophomore album with a 90-word poem beginning 'When the Pawn...,' briefly setting the Guinness record for longest album title."
+        },
+        {
+          "answer": "Tori Amos",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "PJ Harvey",
+          "tier": "deepcut",
+          "aliases": ["Polly Jean Harvey"],
+          "quip": "The only artist ever to win the prestigious UK Mercury Prize twice—for Stories from the City (2001) and Let England Shake (2011)."
+        },
+        {
+          "answer": "Can",
+          "tier": "deepcut",
+          "aliases": ["Can Band"],
+          "quip": "Cologne krautrock pioneers who recorded marathon improvised jams inside a rented castle and an old cinema, then razor-edited the tapes into hypnotic grooves."
+        },
+        {
+          "answer": "Neu!",
+          "tier": "deepcut",
+          "quip": "Drummer Klaus Dinger perfected the relentless 4/4 'motorik' highway beat that later shaped David Bowie, Stereolab, and post-punk."
+        },
+        {
+          "answer": "Faust",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "King Crimson",
+          "tier": "deepcut",
+          "aliases": ["Robert Fripp"]
+        },
+        {
+          "answer": "Yes",
+          "tier": "deepcut",
+          "aliases": ["Yes Band"]
+        },
+        {
+          "answer": "Genesis",
+          "tier": "deepcut",
+          "aliases": ["Peter Gabriel"]
+        },
+        {
+          "answer": "Phil Collins",
+          "tier": "deepcut",
+          "quip": "Accidentally birthed the colossal 1980s 'gated reverb' drum sound on 'In the Air Tonight' when an engineer opened a studio intercom mic during a Peter Gabriel session."
+        },
+        {
+          "answer": "Frank Zappa",
+          "tier": "deepcut",
+          "aliases": ["The Mothers of Invention", "Zappa"],
+          "quip": "Released over 60 albums in his lifetime and had a real species of Mediterranean jellyfish—Phialella zappai—named in his honor."
+        },
+        {
+          "answer": "Captain Beefheart",
+          "tier": "deepcut",
+          "aliases": ["Don Van Vliet", "Captain Beefheart and his Magic Band"],
+          "quip": "Rehearsed Trout Mask Replica for eight straight months in a Woodland Hills house so his Magic Band could play wildly polyrhythmic parts note-for-note."
+        },
+        {
+          "answer": "Ween",
+          "tier": "deepcut",
+          "quip": "Their maritime cult album The Mollusk directly inspired marine biologist Stephen Hillenburg to create SpongeBob SquarePants."
+        },
+        {
+          "answer": "Primus",
+          "tier": "deepcut",
+          "aliases": ["Les Claypool"]
+        },
+        {
+          "answer": "Devo",
+          "tier": "deepcut",
+          "quip": "Founded by Kent State art students whose 'de-evolution' philosophy was forged in the aftermath of the 1970 Kent State shootings."
+        },
+        {
+          "answer": "Sparks",
+          "tier": "deepcut",
+          "aliases": ["Ron and Russell Mael"]
+        },
+        {
+          "answer": "Roxy Music",
+          "tier": "deepcut",
+          "aliases": ["Bryan Ferry"]
+        },
+        {
+          "answer": "Brian Eno",
+          "tier": "deepcut",
+          "quip": "Coined 'ambient music' while bedridden after a car accident, listening to a quiet harp LP blend with rain outside—and later composed the Windows 95 startup chime on a Mac."
+        },
+        {
+          "answer": "Godspeed You! Black Emperor",
+          "tier": "deepcut",
+          "aliases": ["GYBE"]
+        },
+        {
+          "answer": "Sigur Rós",
+          "tier": "deepcut",
+          "quip": "Frontman Jónsi bows his electric guitar with a cello bow and sings several albums in 'Hopelandic,' a wordless phonetic language of his own invention."
+        },
+        {
+          "answer": "Stereolab",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Animal Collective",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "King Gizzard & the Lizard Wizard",
+          "tier": "deepcut",
+          "aliases": ["King Gizzard", "KGLW"],
+          "quip": "Prolific Melbourne psych-rockers who famously released five full studio albums in 2017 alone—and another five in 2022."
+        },
+        {
+          "answer": "No Doubt",
+          "tier": "deepcut",
+          "aliases": ["Gwen Stefani"]
+        },
+        {
+          "answer": "Evanescence",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Def Leppard",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Boston",
+          "tier": "deepcut",
+          "aliases": ["Tom Scholz"],
+          "quip": "MIT-trained Polaroid engineer Tom Scholz recorded nearly the entire multi-platinum 1976 debut album in his Massachusetts basement on homemade gear."
+        },
+        {
+          "answer": "George Michael",
+          "tier": "deepcut",
+          "aliases": ["Wham!"]
+        },
+        {
+          "answer": "Cher",
+          "tier": "deepcut",
+          "aliases": ["Cherilyn Sarkisian"],
+          "quip": "The only solo artist in history to land a #1 Billboard single across seven consecutive decades, from the 1960s through the 2020s."
+        },
+        {
+          "answer": "Tina Turner",
+          "tier": "deepcut",
+          "aliases": ["Anna Mae Bullock"]
+        },
+        {
+          "answer": "Milli Vanilli",
+          "tier": "deepcut",
+          "aliases": ["Rob and Fab"],
+          "quip": "Had their 1990 Best New Artist Grammy revoked after a skipping backing track exposed that studio vocalists had sung their hits."
+        },
+        {
+          "answer": "Motörhead",
+          "tier": "deepcut",
+          "aliases": ["Lemmy Kilmister"]
+        },
+        {
+          "answer": "Anthrax",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Pantera",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Sepultura",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Death",
+          "tier": "deepcut",
+          "aliases": ["Chuck Schuldiner"]
+        },
+        {
+          "answer": "Cannibal Corpse",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Opeth",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Mastodon",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Gojira",
+          "tier": "deepcut",
+          "quip": "Became the first metal band ever to perform at an Olympic Opening Ceremony during Paris 2024, blasting fire beside the Conciergerie."
+        },
+        {
+          "answer": "Meshuggah",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Dream Theater",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Rammstein",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Nightwish",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Ghost",
+          "tier": "deepcut",
+          "aliases": ["Ghost B.C.", "Tobias Forge"]
+        },
+        {
+          "answer": "Deftones",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Korn",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Limp Bizkit",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Avenged Sevenfold",
+          "tier": "deepcut",
+          "aliases": ["A7X"]
+        },
+        {
+          "answer": "Sleep",
+          "tier": "deepcut",
+          "aliases": ["Sleep Band"],
+          "quip": "Used their entire major-label advance from London Records to buy vintage tube amps and record Dopesmoker—a single uninterrupted 63-minute stoner-metal track."
+        },
+        {
+          "answer": "Electric Wizard",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Sunn O)))",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Converge",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Kraftwerk",
+          "tier": "deepcut",
+          "quip": "Düsseldorf's 'man-machine' pioneers built their own drum pads and custom vocoders, laying the DNA for hip-hop, techno, and synth-pop alike."
+        },
+        {
+          "answer": "Jean-Michel Jarre",
+          "tier": "deepcut",
+          "quip": "Repeatedly shattered Guinness live-attendance records, drawing an estimated 3.5 million spectators to a free 1997 synthesizer concert in Moscow."
+        },
+        {
+          "answer": "Vangelis",
+          "tier": "deepcut",
+          "aliases": ["Evángelos Papathanassíou"]
+        },
+        {
+          "answer": "Tangerine Dream",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Wendy Carlos",
+          "tier": "deepcut",
+          "quip": "Helped Robert Moog refine the commercial synthesizer and turned Bach into a platinum-selling electronic sensation with 1968's Switched-On Bach."
+        },
+        {
+          "answer": "Yellow Magic Orchestra",
+          "tier": "deepcut",
+          "aliases": ["YMO"],
+          "quip": "Japanese synth-pop trailblazers (Sakamoto, Hosono, and Takahashi) who popularized the Roland TR-808 drum machine years before Western pop caught on."
+        },
+        {
+          "answer": "Giorgio Moroder",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Aphex Twin",
+          "tier": "deepcut",
+          "aliases": ["Richard D. James", "AFX"],
+          "quip": "Hid a literal photograph of his own grinning face inside the audio frequencies of 'Equation,' visible only when viewed through a spectrogram."
+        },
+        {
+          "answer": "Boards of Canada",
+          "tier": "deepcut",
+          "aliases": ["BoC"],
+          "quip": "Named themselves after the National Film Board of Canada, whose warped 1970s educational nature-documentary reels inspired their nostalgic tape haze."
+        },
+        {
+          "answer": "Autechre",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Squarepusher",
+          "tier": "deepcut",
+          "aliases": ["Tom Jenkinson"]
+        },
+        {
+          "answer": "Burial",
+          "tier": "deepcut",
+          "aliases": ["William Bevan"],
+          "quip": "Assembled his landmark 2007 UK dubstep album Untrue without a sequencer grid, eyeballing drum hits by hand in Sound Forge from PlayStation game samples."
+        },
+        {
+          "answer": "Four Tet",
+          "tier": "deepcut",
+          "aliases": ["Kieran Hebden"]
+        },
+        {
+          "answer": "Floating Points",
+          "tier": "deepcut",
+          "aliases": ["Sam Shepherd"],
+          "quip": "Holds a PhD in neuroscience from University College London, balancing molecular-biology research with orchestral jazz-electronic albums."
+        },
+        {
+          "answer": "Flying Lotus",
+          "tier": "deepcut",
+          "aliases": ["FlyLo", "Steven Ellison"]
+        },
+        {
+          "answer": "Oneohtrix Point Never",
+          "tier": "deepcut",
+          "aliases": ["OPN", "Daniel Lopatin"]
+        },
+        {
+          "answer": "Tim Hecker",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Stars of the Lid",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Justice",
+          "tier": "deepcut",
+          "aliases": ["Justice Duo"]
+        },
+        {
+          "answer": "The Chemical Brothers",
+          "tier": "deepcut",
+          "aliases": ["Chemical Brothers"]
+        },
+        {
+          "answer": "The Prodigy",
+          "tier": "deepcut",
+          "aliases": ["Prodigy"]
+        },
+        {
+          "answer": "Fatboy Slim",
+          "tier": "deepcut",
+          "aliases": ["Norman Cook"]
+        },
+        {
+          "answer": "Moby",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Underworld",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Orbital",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "SOPHIE",
+          "tier": "deepcut",
+          "aliases": ["Sophie Xeon"]
+        },
+        {
+          "answer": "Arca",
+          "tier": "deepcut",
+          "aliases": ["Alejandra Ghersi"]
+        },
+        {
+          "answer": "Skrillex",
+          "tier": "deepcut",
+          "aliases": ["Sonny Moore"]
+        },
+        {
+          "answer": "Deadmau5",
+          "tier": "deepcut",
+          "aliases": ["Joel Zimmerman"],
+          "quip": "Adopted his rodent persona after discovering a dead mouse lodged inside his PC tower while replacing a video card."
+        },
+        {
+          "answer": "Calvin Harris",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Tiësto",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "David Guetta",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Marshmello",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Flume",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Porter Robinson",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Kaytranada",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "MF DOOM",
+          "tier": "deepcut",
+          "aliases": [
+            "Daniel Dumile",
+            "Viktor Vaughn",
+            "King Geedorah",
+            "Madvillain"
+          ],
+          "quip": "Wore a gladiator-inspired metal mask inspired by Marvel's Doctor Doom and famously sent costumed 'Doombots' to lip-sync on stage in his place."
+        },
+        {
+          "answer": "J Dilla",
+          "tier": "deepcut",
+          "aliases": ["Jay Dee", "James Yancey"],
+          "quip": "Crafted his instrumental masterpiece Donuts on a bedside Boss SP-303 sampler inside a Los Angeles hospital room, releasing it three days before his death."
+        },
+        {
+          "answer": "Madlib",
+          "tier": "deepcut",
+          "aliases": ["Quasimoto", "Otis Jackson Jr."]
+        },
+        {
+          "answer": "A Tribe Called Quest",
+          "tier": "deepcut",
+          "aliases": ["ATCQ", "Tribe Called Quest"]
+        },
+        {
+          "answer": "De La Soul",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "N.W.A.",
+          "tier": "deepcut",
+          "aliases": ["Niggaz Wit Attitudes"]
+        },
+        {
+          "answer": "Ice Cube",
+          "tier": "deepcut",
+          "aliases": ["O'Shea Jackson"]
+        },
+        {
+          "answer": "Public Enemy",
+          "tier": "deepcut",
+          "aliases": ["Chuck D and Flavor Flav"]
+        },
+        {
+          "answer": "Run-DMC",
+          "tier": "deepcut",
+          "quip": "Became the first non-athletes to land a major footwear endorsement after Adidas executives watched 40,000 Madison Square Garden fans hold up their sneakers during 'My Adidas.'"
+        },
+        {
+          "answer": "Rakim",
+          "tier": "deepcut",
+          "aliases": ["Eric B. & Rakim"]
+        },
+        {
+          "answer": "Big Daddy Kane",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Slick Rick",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "KRS-One",
+          "tier": "deepcut",
+          "aliases": ["Boogie Down Productions"]
+        },
+        {
+          "answer": "Grandmaster Flash",
+          "tier": "deepcut",
+          "aliases": ["Grandmaster Flash and the Furious Five"]
+        },
+        {
+          "answer": "Lauryn Hill",
+          "tier": "deepcut",
+          "aliases": ["Fugees", "The Fugees"]
+        },
+        {
+          "answer": "Missy Elliott",
+          "tier": "deepcut",
+          "aliases": ["Missy Misdemeanor Elliott"],
+          "quip": "In 2024 NASA beamed her 1997 hit 'The Rain (Supa Dupa Fly)' 158 million miles to Venus via the Deep Space Network—the first hip-hop song sent to another planet."
+        },
+        {
+          "answer": "50 Cent",
+          "tier": "deepcut",
+          "aliases": ["Curtis Jackson"]
+        },
+        {
+          "answer": "Lil Wayne",
+          "tier": "deepcut",
+          "aliases": ["Weezy", "Tunechi"]
+        },
+        {
+          "answer": "J. Cole",
+          "tier": "deepcut",
+          "aliases": ["Jermaine Cole"]
+        },
+        {
+          "answer": "Future",
+          "tier": "deepcut",
+          "aliases": ["Nayvadius Wilburn"]
+        },
+        {
+          "answer": "Cardi B",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Megan Thee Stallion",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Doja Cat",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Mac Miller",
+          "tier": "deepcut",
+          "aliases": ["Malcolm McCormick"]
+        },
+        {
+          "answer": "Earl Sweatshirt",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Danny Brown",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Run the Jewels",
+          "tier": "deepcut",
+          "aliases": ["RTJ", "Killer Mike and El-P"]
+        },
+        {
+          "answer": "Death Grips",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "JPEGMAFIA",
+          "tier": "deepcut",
+          "aliases": ["Peggy"]
+        },
+        {
+          "answer": "Aesop Rock",
+          "tier": "deepcut",
+          "quip": "Data analysis of hip-hop lyrics repeatedly ranks him with the largest unique vocabulary in rap—surpassing even Shakespeare's plays on a per-word basis."
+        },
+        {
+          "answer": "Mos Def",
+          "tier": "deepcut",
+          "aliases": ["Yasiin Bey", "Black Star"]
+        },
+        {
+          "answer": "The Roots",
+          "tier": "deepcut",
+          "aliases": ["Questlove"]
+        },
+        {
+          "answer": "Three 6 Mafia",
+          "tier": "deepcut",
+          "quip": "Became the first hip-hop group to win an Academy Award for Best Original Song with 2006's 'It's Hard out Here for a Pimp.'"
+        },
+        {
+          "answer": "Bone Thugs-n-Harmony",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Clipse",
+          "tier": "deepcut",
+          "aliases": ["Pusha T"]
+        },
+        {
+          "answer": "Kid Cudi",
+          "tier": "deepcut",
+          "aliases": ["Scott Mescudi"]
+        },
+        {
+          "answer": "A$AP Rocky",
+          "tier": "deepcut",
+          "aliases": ["ASAP Rocky"]
+        },
+        {
+          "answer": "Playboi Carti",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "D'Angelo",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Erykah Badu",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Otis Redding",
+          "tier": "deepcut",
+          "quip": "Whistled the outro of '(Sittin' On) The Dock of the Bay' purely as a placeholder because he hadn't written the final verse yet—and died in a plane crash three days later."
+        },
+        {
+          "answer": "Sam Cooke",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Curtis Mayfield",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Isaac Hayes",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Al Green",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Bill Withers",
+          "tier": "deepcut",
+          "quip": "Was still working on an assembly line installing Boeing 747 airplane toilets when his debut album featuring 'Ain't No Sunshine' came out."
+        },
+        {
+          "answer": "Parliament-Funkadelic",
+          "tier": "deepcut",
+          "aliases": ["Parliament", "Funkadelic", "George Clinton", "P-Funk"]
+        },
+        {
+          "answer": "Sly and the Family Stone",
+          "tier": "deepcut",
+          "aliases": ["Sly Stone"]
+        },
+        {
+          "answer": "Bootsy Collins",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Chic",
+          "tier": "deepcut",
+          "aliases": ["Nile Rodgers"]
+        },
+        {
+          "answer": "Donna Summer",
+          "tier": "deepcut",
+          "aliases": ["Queen of Disco"]
+        },
+        {
+          "answer": "Sade",
+          "tier": "deepcut",
+          "aliases": ["Sade Adu"]
+        },
+        {
+          "answer": "Usher",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Alicia Keys",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "John Legend",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Janelle Monáe",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Anderson .Paak",
+          "tier": "deepcut",
+          "aliases": ["Silk Sonic"]
+        },
+        {
+          "answer": "Thundercat",
+          "tier": "deepcut",
+          "aliases": ["Stephen Bruner"]
+        },
+        {
+          "answer": "Gil Scott-Heron",
+          "tier": "deepcut",
+          "quip": "His 1971 spoken-word protest anthem 'The Revolution Will Not Be Televised' helped bridge Beat poetry and the birth of hip-hop."
+        },
+        {
+          "answer": "Fela Kuti",
+          "tier": "deepcut",
+          "aliases": ["Fela Anikulapo Kuti", "Africa 70"],
+          "quip": "Pioneered Afrobeat in Lagos, declared his compound the independent 'Kalakuta Republic,' and released blistering 15-minute political grooves that defied Nigeria's military juntas."
+        },
+        {
+          "answer": "Tony Allen",
+          "tier": "deepcut",
+          "quip": "Fela Kuti's longtime rhythmic architect, hailed by Brian Eno as 'perhaps the greatest drummer who has ever lived.'"
+        },
+        {
+          "answer": "Mulatu Astatke",
+          "tier": "deepcut",
+          "quip": "The father of Ethio-jazz became the first African student to graduate from Berklee College of Music, fusing Ethiopian pentatonic scales with vibraphone and Latin percussion."
+        },
+        {
+          "answer": "Ali Farka Touré",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Tinariwen",
+          "tier": "deepcut",
+          "quip": "Tuareg desert-blues guitarists who formed their band in Saharan refugee and rebel camps before winning a Grammy Award."
+        },
+        {
+          "answer": "Youssou N'Dour",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Miriam Makeba",
+          "tier": "deepcut",
+          "aliases": ["Mama Africa"]
+        },
+        {
+          "answer": "Hugh Masekela",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Cesária Évora",
+          "tier": "deepcut",
+          "aliases": ["Barefoot Diva"],
+          "quip": "Cape Verde's beloved morna singer performed barefoot on stages around the world in solidarity with the homeless and poor of her island nation."
+        },
+        {
+          "answer": "Umm Kulthum",
+          "tier": "deepcut",
+          "aliases": ["Om Kalthoum", "Star of the East"],
+          "quip": "Egypt's legendary contralto broadcast monthly radio concerts that literally emptied streets across the Arab world, drawing an estimated four million mourners to her Cairo funeral."
+        },
+        {
+          "answer": "Fairuz",
+          "tier": "deepcut",
+          "aliases": ["Fairouz"]
+        },
+        {
+          "answer": "Nusrat Fateh Ali Khan",
+          "tier": "deepcut",
+          "aliases": ["Shahenshah-e-Qawwali"],
+          "quip": "Pakistan's transcendent Qawwali master could improvise blistering six-octave vocal runs for hours straight, captivating collaborators from Peter Gabriel to Eddie Vedder."
+        },
+        {
+          "answer": "Ravi Shankar",
+          "tier": "deepcut",
+          "quip": "Introduced the Indian sitar to Western pop after mentoring George Harrison—and happens to be the father of both Norah Jones and Anoushka Shankar."
+        },
+        {
+          "answer": "Lata Mangeshkar",
+          "tier": "deepcut",
+          "aliases": ["Nightingale of India"],
+          "quip": "India's iconic playback singer recorded tens of thousands of film songs across more than 36 languages over a seven-decade career."
+        },
+        {
+          "answer": "A. R. Rahman",
+          "tier": "deepcut",
+          "aliases": ["AR Rahman", "Mozart of Madras"]
+        },
+        {
+          "answer": "Ryuichi Sakamoto",
+          "tier": "deepcut",
+          "quip": "Won an Oscar for scoring The Last Emperor, starred opposite David Bowie in Merry Christmas, Mr. Lawrence, and composed the Nokia ringtones for the 8800."
+        },
+        {
+          "answer": "Haruomi Hosono",
+          "tier": "deepcut",
+          "aliases": ["Harry Hosono"]
+        },
+        {
+          "answer": "Tatsuro Yamashita",
+          "tier": "deepcut",
+          "quip": "Japan's 'King of City Pop' steadfastly refuses to put his glossy funk-pop catalog on streaming platforms, keeping his vintage vinyl LPs prized collectors' items."
+        },
+        {
+          "answer": "Mariya Takeuchi",
+          "tier": "deepcut",
+          "quip": "Her 1984 Japanese city-pop gem 'Plastic Love' became a global phenomenon 33 years late after YouTube's recommendation algorithm served it to millions of listeners."
+        },
+        {
+          "answer": "Taeko Onuki",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Susumu Hirasawa",
+          "tier": "deepcut",
+          "aliases": ["P-Model"],
+          "quip": "Japanese electro-symphonic visionary behind the soundtracks to Berserk, Paprika, and Millennium Actress, famous for playing custom laser harps live."
+        },
+        {
+          "answer": "Fishmans",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Nujabes",
+          "tier": "deepcut",
+          "aliases": ["Jun Seba"],
+          "quip": "Godfather of lo-fi hip-hop whose stage name is simply his real name—Seba Jun—spelled backwards."
+        },
+        {
+          "answer": "Boris",
+          "tier": "deepcut",
+          "aliases": ["Boris Band"]
+        },
+        {
+          "answer": "Babymetal",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Perfume",
+          "tier": "deepcut",
+          "aliases": ["Perfume J-Pop"]
+        },
+        {
+          "answer": "Utada Hikaru",
+          "tier": "deepcut",
+          "aliases": ["Hikaru Utada"],
+          "quip": "Their 1999 debut First Love remains the highest-selling album in Japanese history, moving over seven million copies domestically."
+        },
+        {
+          "answer": "Kenshi Yonezu",
+          "tier": "deepcut",
+          "aliases": ["Hachi"]
+        },
+        {
+          "answer": "YOASOBI",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Ado",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "TWICE",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Stray Kids",
+          "tier": "deepcut",
+          "aliases": ["SKZ"]
+        },
+        {
+          "answer": "NewJeans",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "BigBang",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Girls' Generation",
+          "tier": "deepcut",
+          "aliases": ["SNSD"]
+        },
+        {
+          "answer": "IU",
+          "tier": "deepcut",
+          "aliases": ["Lee Ji-eun"]
+        },
+        {
+          "answer": "Psy",
+          "tier": "deepcut",
+          "aliases": ["Park Jae-sang"],
+          "quip": "'Gangnam Style' racked up so many views in 2014 that it literally overflowed YouTube's 32-bit view counter, forcing Google to upgrade to 64-bit integers."
+        },
+        {
+          "answer": "Caetano Veloso",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Gilberto Gil",
+          "tier": "deepcut",
+          "quip": "Co-founded Brazil's psychedelic Tropicália movement in the 1960s and later served five years as Brazil's actual Minister of Culture."
+        },
+        {
+          "answer": "João Gilberto",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Astrud Gilberto",
+          "tier": "deepcut",
+          "quip": "Had never sung professionally before stepping up to a studio mic in 1963 to record the English vocals on 'The Girl from Ipanema'—winning Record of the Year."
+        },
+        {
+          "answer": "Antônio Carlos Jobim",
+          "tier": "deepcut",
+          "aliases": ["Tom Jobim"]
+        },
+        {
+          "answer": "Os Mutantes",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Jorge Ben Jor",
+          "tier": "deepcut",
+          "aliases": ["Jorge Ben"]
+        },
+        {
+          "answer": "Chico Buarque",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Elis Regina",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Buena Vista Social Club",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Celia Cruz",
+          "tier": "deepcut",
+          "aliases": ["Queen of Salsa"]
+        },
+        {
+          "answer": "Héctor Lavoe",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Tito Puente",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Astor Piazzolla",
+          "tier": "deepcut",
+          "quip": "Revolutionized Argentine tango with jazz harmonies and counterpoint, sparking such outrage from traditionalists that cab drivers occasionally refused to pick him up."
+        },
+        {
+          "answer": "Mercedes Sosa",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Soda Stereo",
+          "tier": "deepcut",
+          "aliases": ["Gustavo Cerati"]
+        },
+        {
+          "answer": "Selena",
+          "tier": "deepcut",
+          "aliases": ["Selena Quintanilla", "Queen of Tejano"]
+        },
+        {
+          "answer": "Daddy Yankee",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Karol G",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Peso Pluma",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Juan Gabriel",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Vicente Fernández",
+          "tier": "deepcut",
+          "aliases": ["Chente"]
+        },
+        {
+          "answer": "Rosalía",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Édith Piaf",
+          "tier": "deepcut",
+          "aliases": ["The Little Sparrow"]
+        },
+        {
+          "answer": "Serge Gainsbourg",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Jacques Brel",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Françoise Hardy",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Stromae",
+          "tier": "deepcut",
+          "aliases": ["Paul Van Haver"],
+          "quip": "His stage name is French verlan (syllable-reversal slang) for 'Maestro.'"
+        },
+        {
+          "answer": "Peter Tosh",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Jimmy Cliff",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Lee 'Scratch' Perry",
+          "tier": "deepcut",
+          "aliases": ["The Upsetter"],
+          "quip": "Pioneered dub reggae at his Black Ark studio in Kingston by blowing smoke onto tape heads, burying microphones underground, and layering spring reverb."
+        },
+        {
+          "answer": "King Tubby",
+          "tier": "deepcut",
+          "aliases": ["Osbourne Ruddock"]
+        },
+        {
+          "answer": "Toots and the Maytals",
+          "tier": "deepcut",
+          "quip": "Their 1968 single 'Do the Reggay' is widely credited with putting the word 'reggae' into print and naming the entire Jamaican genre."
+        },
+        {
+          "answer": "Desmond Dekker",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Simon & Garfunkel",
+          "tier": "deepcut",
+          "aliases": ["Paul Simon", "Tom and Jerry"]
+        },
+        {
+          "answer": "Joni Mitchell",
+          "tier": "deepcut",
+          "quip": "Developed over fifty unorthodox alternate guitar tunings—partly because childhood polio weakened her left hand's grip on standard barre chords."
+        },
+        {
+          "answer": "Woody Guthrie",
+          "tier": "deepcut",
+          "quip": "Pasted the famous slogan 'This machine kills fascists' across his acoustic guitar in 1943 while writing American folk anthems."
+        },
+        {
+          "answer": "Pete Seeger",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Joan Baez",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Leonard Cohen",
+          "tier": "deepcut",
+          "quip": "Spent years writing over 80 draft verses for 'Hallelujah'—at one point banging his head against a hotel floor in his underwear—only for Columbia Records to initially refuse to release the album in the U.S."
+        },
+        {
+          "answer": "Cat Stevens",
+          "tier": "deepcut",
+          "aliases": ["Yusuf Islam", "Yusuf"]
+        },
+        {
+          "answer": "John Prine",
+          "tier": "deepcut",
+          "quip": "Wrote stone-cold songwriting classics like 'Sam Stone' and 'Hello in There' in his head while walking a suburban Chicago postal route as a mailman."
+        },
+        {
+          "answer": "Townes Van Zandt",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Sixto Rodriguez",
+          "tier": "deepcut",
+          "aliases": ["Rodriguez", "Sugar Man"],
+          "quip": "A Detroit folk singer whose two early-1970s albums flopped at home, leaving him working demolition jobs for decades completely unaware that bootlegs had made him bigger than Elvis in South Africa."
+        },
+        {
+          "answer": "Hank Williams",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Garth Brooks",
+          "tier": "deepcut",
+          "aliases": ["Chris Gaines"]
+        },
+        {
+          "answer": "Shania Twain",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Patsy Cline",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Loretta Lynn",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Merle Haggard",
+          "tier": "deepcut",
+          "quip": "Was literally sitting in the inmate audience at San Quentin Prison watching Johnny Cash perform in 1958, inspiring him to turn his life toward country music upon release."
+        },
+        {
+          "answer": "Waylon Jennings",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "George Jones",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "George Strait",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Reba McEntire",
+          "tier": "deepcut",
+          "aliases": ["Reba"]
+        },
+        {
+          "answer": "Kris Kristofferson",
+          "tier": "deepcut",
+          "quip": "Rhodes Scholar and Army helicopter pilot who famously landed a chopper directly on Johnny Cash's front lawn to hand him the demo tape for 'Sunday Mornin' Comin' Down.'"
+        },
+        {
+          "answer": "Emmylou Harris",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Gram Parsons",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Morgan Wallen",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Zach Bryan",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Luke Combs",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Chris Stapleton",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Kacey Musgraves",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Sturgill Simpson",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Billy Strings",
+          "tier": "deepcut",
+          "aliases": ["William Apostol"]
+        },
+        {
+          "answer": "Jason Isbell",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Tyler Childers",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "The Shaggs",
+          "tier": "krillion",
+          "aliases": ["Wiggin Sisters"],
+          "quip": "Three teenage sisters from Fremont, New Hampshire forced by their father—after a palm reader's prophecy—to record 1969's gloriously arhythmic Philosophy of the World, later hailed by Frank Zappa as 'better than the Beatles.'"
+        },
+        {
+          "answer": "Connie Converse",
+          "tier": "krillion",
+          "aliases": ["Elizabeth Eaton Converse"],
+          "quip": "A New York singer-songwriter who recorded startlingly modern acoustic folk songs on a kitchen reel-to-reel in 1954, then packed her Volkswagen Beetle in 1974 and vanished without a trace decades before her tapes were finally released in 2009."
+        },
+        {
+          "answer": "Moondog",
+          "tier": "krillion",
+          "aliases": ["Louis Hardin", "Viking of 6th Avenue"],
+          "quip": "The blind avant-garde composer who stood on Manhattan's Sixth Avenue for decades in a horned Viking helmet selling poems and inventing instruments like the trimba, directly inspiring Philip Glass and Steve Reich."
+        },
+        {
+          "answer": "William Onyeabor",
+          "tier": "krillion",
+          "aliases": ["Fantastic Man"],
+          "quip": "A mysterious Nigerian synth-funk visionary who self-funded and pressed nine futuristic funk LPs in Enugu between 1977 and 1985, became a born-again Christian, and refused to utter a single word about his music even after David Byrne's Luaka Bop made him a global cult legend."
+        },
+        {
+          "answer": "Jandek",
+          "tier": "krillion",
+          "aliases": ["Sterling Richard Smith", "Corwood Industries"],
+          "quip": "A reclusive Houston outsider musician who has independently mail-ordered over 100 haunting, dissonant albums from a single P.O. box since 1978, waiting twenty-six years before stepping onstage for his first live show in 2004."
+        },
+        {
+          "answer": "Harry Partch",
+          "tier": "krillion",
+          "aliases": ["Partch"],
+          "quip": "A Depression-era hobo-turned-composer who rejected the standard 12-note Western scale for a 43-tone microtonal octave and hand-built towering sculptural instruments—like the Cloud-Chamber Bowls and Quadrangularis Reversum—to play his music."
+        }
+      ]
+    },
+    {
+      "text": "Name a famous toy, doll, or childhood game",
+      "answers": [
+        {
+          "answer": "Lego",
+          "tier": "plankton",
+          "aliases": ["Legos", "Lego Bricks"],
+          "quip": "Derived from the Danish phrase 'leg godt' ('play well'); bricks molded in 1958 still clutch tightly onto brand-new bricks made today."
+        },
+        {
+          "answer": "Barbie",
+          "tier": "plankton",
+          "aliases": ["Barbie Doll", "Barbara Millicent Roberts"],
+          "quip": "Ruth Handler named her after her daughter Barbara after watching kids give adult roles to paper dolls—and debuted her at the 1959 Toy Fair in a zebra swimsuit."
+        },
+        {
+          "answer": "Tag",
+          "tier": "plankton",
+          "aliases": ["Game of Tag", "It"],
+          "quip": "So universally ingrained in human play that it now has a televised professional league—World Chase Tag—played on steel parkour courses."
+        },
+        {
+          "answer": "Hide-and-Seek",
+          "tier": "plankton",
+          "aliases": ["Hide N Seek", "Hide and Go Seek"],
+          "quip": "Julius Pollux described an ancient Greek version called apodidraskinda in the 2nd century CE—proof kids have been cramming into closets for millennia."
+        },
+        {
+          "answer": "Hot Wheels",
+          "tier": "plankton",
+          "aliases": ["Hot Wheels Cars"],
+          "quip": "Mattel hired an actual former General Motors car designer and a rocket scientist to build low-friction axles that easily outrolled rival Matchbox cars."
+        },
+        {
+          "answer": "Teddy Bear",
+          "tier": "plankton",
+          "aliases": ["Stuffed Bear", "Plush Bear"],
+          "quip": "Named after President Theodore Roosevelt after he refused to shoot a captive black bear on a 1902 Mississippi hunting trip—sparking a famous political cartoon."
+        },
+        {
+          "answer": "Rubik's Cube",
+          "tier": "plankton",
+          "aliases": ["Rubik Cube", "Magic Cube"],
+          "quip": "Hungarian architecture professor Ernő Rubik built it in 1974 to teach 3D geometry—and needed a full month just to solve his own prototype the first time."
+        },
+        {
+          "answer": "Yo-Yo",
+          "tier": "plankton",
+          "aliases": ["Yoyo"],
+          "quip": "Depicted on ancient Greek vases from 440 BCE, though the modern looping slip-string version was popularized in 1920s America by Filipino bellhop Pedro Flores."
+        },
+        {
+          "answer": "Play-Doh",
+          "tier": "plankton",
+          "aliases": ["Playdoh", "Playdough", "Play Dough"],
+          "quip": "Began life in the 1930s as a flour-and-salt wallpaper cleaner designed to wipe coal soot off walls before a nursery-school teacher handed it to kids for sculpting."
+        },
+        {
+          "answer": "Nerf Gun",
+          "tier": "plankton",
+          "aliases": ["Nerf", "Nerf Blaster"],
+          "quip": "The brand started in 1969 not with foam blasters, but with an indoor four-inch polyurethane foam ball pitched as 'the world's first official indoor ball.'"
+        },
+        {
+          "answer": "Cardboard Box",
+          "tier": "tooclever",
+          "aliases": ["Empty Box", "Amazon Box", "Appliance Box"],
+          "quip": "Inducted into the National Toy Hall of Fame in 2005 after centuries of reliably upstaging every expensive birthday gift shipped inside it."
+        },
+        {
+          "answer": "Stick",
+          "tier": "tooclever",
+          "aliases": ["Cool Stick", "Good Stick", "Tree Branch"],
+          "quip": "Another official National Toy Hall of Fame inductee (2008): effortlessly transforms into a wizard staff, broadsword, or lightsaber with zero batteries required."
+        },
+        {
+          "answer": "The Floor Is Lava",
+          "tier": "tooclever",
+          "aliases": ["Floor Is Lava", "Hot Lava"],
+          "quip": "A spontaneous living-room survival thriller that turns sofa cushions into precious tectonic islands until someone knocks over a lamp."
+        },
+        {
+          "answer": "The Quiet Game",
+          "tier": "tooclever",
+          "aliases": ["Quiet Game"],
+          "quip": "A deeply suspicious road-trip competition invented by exhausted parents where the only real winner is whoever is driving the minivan."
+        },
+        {
+          "answer": "Pet Rock",
+          "tier": "tooclever",
+          "aliases": ["Gary Dahl Pet Rock"],
+          "quip": "Advertising copywriter Gary Dahl sold 1.5 million smooth Mexican beach stones for $4 apiece in 1975—complete with straw nesting and air holes poked in the box."
+        },
+        {
+          "answer": "Bubble Wrap",
+          "tier": "tooclever",
+          "aliases": ["Popping Bubble Wrap"],
+          "quip": "Invented in 1957 by engineers trying to create textured 3D plastic wallpaper—accidentally gifting humanity its most irresistible fidget toy."
+        },
+        {
+          "answer": "iPad",
+          "tier": "tooclever",
+          "aliases": ["Tablet", "iPad Kid", "Screen Time"],
+          "quip": "The undefeated 21st-century distraction device that quietly retired the back-seat license-plate game on family vacations."
+        },
+        {
+          "answer": "Slinky",
+          "tier": "schooler",
+          "quip": "Naval engineer Richard James invented it by accident in 1943 when a tension spring meant to stabilize ship instruments tumbled off a shelf and 'walked' across the floor."
+        },
+        {
+          "answer": "Hula Hoop",
+          "tier": "schooler",
+          "quip": "Wham-O sold 25 million plastic hoops in just four months in 1958 after copying Australian bamboo gym hoops—yet forgot to patent the simple ring shape."
+        },
+        {
+          "answer": "Frisbee",
+          "tier": "schooler",
+          "aliases": ["Flying Disc"],
+          "quip": "Named after the Frisbie Pie Company of Bridgeport, Connecticut, whose empty tin pie plates Yale students tossed across the quad yelling 'Frisbie!'"
+        },
+        {
+          "answer": "Pogo Stick",
+          "tier": "schooler",
+          "quip": "German inventors Max Pohlig and Ernst Gottschall named it in 1920 by fusing the first two letters of their surnames—Po and Go."
+        },
+        {
+          "answer": "Jump Rope",
+          "tier": "schooler",
+          "aliases": ["Skipping Rope", "Skip Rope"]
+        },
+        {
+          "answer": "Hopscotch",
+          "tier": "schooler",
+          "quip": "Roman soldiers reportedly hopped through 100-foot chalk courses in full armor to drill footwork—and British children later copied the grids on streets."
+        },
+        {
+          "answer": "Dodgeball",
+          "tier": "schooler"
+        },
+        {
+          "answer": "Duck, Duck, Goose",
+          "tier": "schooler"
+        },
+        {
+          "answer": "Red Light, Green Light",
+          "tier": "schooler"
+        },
+        {
+          "answer": "Simon Says",
+          "tier": "schooler",
+          "quip": "Traces back to an ancient Roman game called Cicero dicit fac hoc ('Cicero says do this'), later renamed after 13th-century English rebel Simon de Montfort."
+        },
+        {
+          "answer": "Musical Chairs",
+          "tier": "schooler"
+        },
+        {
+          "answer": "Four Square",
+          "tier": "schooler",
+          "aliases": ["4 Square", "Boxball Four Square"]
+        },
+        {
+          "answer": "Capture the Flag",
+          "tier": "schooler"
+        },
+        {
+          "answer": "Marco Polo",
+          "tier": "schooler",
+          "quip": "Essentially aquatic Blind Man's Buff—though historians note the real 13th-century Venetian explorer had nothing whatsoever to do with backyard swimming pools."
+        },
+        {
+          "answer": "Rock, Paper, Scissors",
+          "tier": "schooler",
+          "aliases": ["Rochambeau", "Jan-Ken-Pon"],
+          "quip": "Traces back over 2,000 years to Han Dynasty China's shoushiling ('hand commands'), reaching the West via Japan's jan-ken in the early 20th century."
+        },
+        {
+          "answer": "Tic-Tac-Toe",
+          "tier": "schooler",
+          "aliases": ["Noughts and Crosses", "Xs and Os"],
+          "quip": "Roman legionaries scratched three-in-a-row grids called terni lapilli onto stone pavements across the empire over two millennia ago."
+        },
+        {
+          "answer": "Hangman",
+          "tier": "schooler"
+        },
+        {
+          "answer": "I Spy",
+          "tier": "schooler",
+          "aliases": ["I Spy With My Little Eye"]
+        },
+        {
+          "answer": "Truth or Dare",
+          "tier": "schooler"
+        },
+        {
+          "answer": "Twister",
+          "tier": "schooler",
+          "quip": "Initially flopped with retailers who called it 'sex in a box'—until Johnny Carson and Eva Gabor tangled themselves on The Tonight Show in 1966, selling 3 million games overnight."
+        },
+        {
+          "answer": "Etch A Sketch",
+          "tier": "schooler",
+          "aliases": ["L'Ecran Magique"],
+          "quip": "French electrician André Cassagnes noticed pencil marks sticking to the back of a translucent light-switch cover dusted with aluminum powder, inventing a classic."
+        },
+        {
+          "answer": "Mr. Potato Head",
+          "tier": "schooler",
+          "aliases": ["Potato Head", "Mister Potato Head"],
+          "quip": "Became the very first toy ever advertised on television in 1952—and originally came with plastic pins only, expecting kids to raid the kitchen for a real potato."
+        },
+        {
+          "answer": "G.I. Joe",
+          "tier": "schooler",
+          "quip": "Hasbro literally coined the term 'action figure' in 1964 to persuade boys and their dads that a 12-inch posable soldier definitely wasn't a 'doll.'"
+        },
+        {
+          "answer": "Transformers",
+          "tier": "schooler",
+          "aliases": ["Autobots", "Optimus Prime Toy"],
+          "quip": "Began when Hasbro licensed two unrelated Japanese transforming-robot lines—Takara's Diaclone and Microman—and hired Marvel Comics to invent their lore."
+        },
+        {
+          "answer": "My Little Pony",
+          "tier": "schooler",
+          "aliases": ["MLP"]
+        },
+        {
+          "answer": "Cabbage Patch Kids",
+          "tier": "schooler",
+          "aliases": ["Cabbage Patch Doll"],
+          "quip": "Sparked full-blown 1983 Christmas store riots in which frantic parents scaled shelves and swung fists for one-of-a-kind 'adoption papers.'"
+        },
+        {
+          "answer": "Beanie Babies",
+          "tier": "schooler",
+          "aliases": ["Beanie Baby"],
+          "quip": "Ty Warner's deliberate 'retirement' strategy ignited a late-1990s speculative bubble so intense that a divorcing Las Vegas couple divided their plush collection on a courtroom floor."
+        },
+        {
+          "answer": "Furby",
+          "tier": "schooler",
+          "quip": "The NSA actually banned Furbies from its Maryland headquarters in 1999 out of concern the chatty toy might record and repeat classified conversations—though it had no real recording chip."
+        },
+        {
+          "answer": "Tamagotchi",
+          "tier": "schooler",
+          "aliases": ["Virtual Pet"],
+          "quip": "A portmanteau of the Japanese words for 'egg' (tamago) and 'watch' (uotchi), causing widespread late-1990s classroom bans when kids begged teachers to feed their digital pets."
+        },
+        {
+          "answer": "Squishmallows",
+          "tier": "schooler",
+          "aliases": ["Squishmallow"]
+        },
+        {
+          "answer": "Ken Doll",
+          "tier": "schooler",
+          "aliases": ["Ken"]
+        },
+        {
+          "answer": "Bratz",
+          "tier": "schooler",
+          "aliases": ["Bratz Dolls"]
+        },
+        {
+          "answer": "American Girl",
+          "tier": "schooler",
+          "aliases": ["American Girl Doll"]
+        },
+        {
+          "answer": "Polly Pocket",
+          "tier": "schooler",
+          "quip": "Chris Wiggs crafted the first prototype in 1983 for his daughter Kate inside a hollowed-out face-powder compact."
+        },
+        {
+          "answer": "Silly Putty",
+          "tier": "schooler",
+          "quip": "Born from a failed WWII search for synthetic rubber—and Apollo 8 astronauts carried it aboard their lunar orbit mission to fasten down floating tools."
+        },
+        {
+          "answer": "Magic 8-Ball",
+          "tier": "schooler",
+          "aliases": ["Magic Eight Ball"],
+          "quip": "Inside its dark blue alcohol-and-dye window floats a 20-sided icosahedron loaded with 10 positive, 5 neutral, and 5 negative prophecies."
+        },
+        {
+          "answer": "Easy-Bake Oven",
+          "tier": "schooler",
+          "quip": "Original 1963 models literally baked miniature cakes using the heat of two ordinary 100-watt incandescent light bulbs."
+        },
+        {
+          "answer": "Super Soaker",
+          "tier": "schooler",
+          "quip": "Invented by NASA Jet Propulsion Laboratory aerospace engineer Lonnie Johnson—who also worked on the Galileo Jupiter probe—while testing a heat-pump nozzle in his bathroom."
+        },
+        {
+          "answer": "Bop It",
+          "tier": "schooler",
+          "quip": "Toy inventor Dan Klitsner originally pitched it as a gag TV remote you had to bop, twist, and pull to change channels before Hasbro turned it into an audio reflex game."
+        },
+        {
+          "answer": "Simon",
+          "tier": "schooler",
+          "aliases": ["Simon Game", "Simon Electronic Game"],
+          "quip": "Pong pioneer Ralph Baer designed it after trying Atari's arcade game Touch Me, swapping out its harsh buzzers for four harmonious bugle notes."
+        },
+        {
+          "answer": "Marbles",
+          "tier": "schooler",
+          "aliases": ["Glass Marbles", "Aggies"]
+        },
+        {
+          "answer": "Kite",
+          "tier": "schooler",
+          "aliases": ["Flying a Kite"]
+        },
+        {
+          "answer": "Lincoln Logs",
+          "tier": "rare",
+          "quip": "Invented in 1916 by John Lloyd Wright—son of legendary architect Frank Lloyd Wright—inspired by the earthquake-proof interlocking timber beams of Tokyo's Imperial Hotel."
+        },
+        {
+          "answer": "Tinkertoy",
+          "tier": "rare",
+          "aliases": ["Tinkertoys"],
+          "quip": "MIT computer-science students famously built a working mechanical computer out of 10,000 Tinkertoy pieces that plays an unbeatable game of Tic-Tac-Toe."
+        },
+        {
+          "answer": "Erector Set",
+          "tier": "rare",
+          "quip": "A. C. Gilbert conceived its miniature steel girders while staring out a train window at power-line towers being erected along the New Haven Railroad."
+        },
+        {
+          "answer": "Meccano",
+          "tier": "rare",
+          "quip": "Liverpool clerk Frank Hornby patented its perforated metal strips in 1901 as 'Mechanics Made Easy'—and even early computer pioneers built working differential analyzers from it."
+        },
+        {
+          "answer": "K'NEX",
+          "tier": "rare"
+        },
+        {
+          "answer": "Magna-Tiles",
+          "tier": "rare",
+          "aliases": ["Magnetic Tiles"]
+        },
+        {
+          "answer": "Duplo",
+          "tier": "rare",
+          "aliases": ["Lego Duplo"]
+        },
+        {
+          "answer": "Lite-Brite",
+          "tier": "rare",
+          "quip": "Invented in 1967 by Marvin Glass's legendary Chicago toy studio—the same workshop behind Mouse Trap, Operation, and Rock 'Em Sock 'Em Robots."
+        },
+        {
+          "answer": "Spirograph",
+          "tier": "rare",
+          "quip": "British mechanical engineer Denys Fisher created its toothed plastic gears in 1965 while trying to design a precision drawing tool for bomb detonators."
+        },
+        {
+          "answer": "View-Master",
+          "tier": "rare",
+          "quip": "Unveiled at the 1939 New York World's Fair as a grown-up souvenir for Kodachrome tourist reels before pivoting to cartoons and Disney stories."
+        },
+        {
+          "answer": "Speak & Spell",
+          "tier": "rare",
+          "quip": "Texas Instruments' 1978 learning toy packed the first single-chip speech synthesizer—and famously helped E.T. 'phone home' in Steven Spielberg's 1982 classic."
+        },
+        {
+          "answer": "Rock 'Em Sock 'Em Robots",
+          "tier": "rare",
+          "aliases": ["Red Rocker and Blue Bomber"]
+        },
+        {
+          "answer": "Barrel of Monkeys",
+          "tier": "rare"
+        },
+        {
+          "answer": "KerPlunk",
+          "tier": "rare",
+          "aliases": ["Ker-Plunk"]
+        },
+        {
+          "answer": "Perfection",
+          "tier": "rare",
+          "aliases": ["Perfection Game"],
+          "quip": "Engineered with a ticking 60-second spring timer that violently launches every yellow shape into the air, training a generation in childhood jump-scares."
+        },
+        {
+          "answer": "Hungry Hungry Hippos",
+          "tier": "rare"
+        },
+        {
+          "answer": "Operation",
+          "tier": "rare",
+          "aliases": ["Operation Game", "Cavity Sam"],
+          "quip": "Created as an industrial-design class project in 1964 by University of Nebraska student John Spinello, who sold the rights to Marvin Glass for $500 and a promised job."
+        },
+        {
+          "answer": "Mouse Trap",
+          "tier": "rare",
+          "aliases": ["Mousetrap"],
+          "quip": "Few kids ever finished a full rulebook match; most simply spent forty minutes assembling the Rube Goldberg contraption just to drop the cage."
+        },
+        {
+          "answer": "Connect Four",
+          "tier": "rare",
+          "aliases": ["Connect 4"],
+          "quip": "Mathematically solved in 1988: with perfect play, the player who drops the very first disc into the center column is guaranteed to win."
+        },
+        {
+          "answer": "Jenga",
+          "tier": "rare",
+          "quip": "Named after the Swahili imperative 'kujenga' ('build'), invented by Leslie Scott from a wooden-block family game played in Ghana."
+        },
+        {
+          "answer": "Pick-Up Sticks",
+          "tier": "rare",
+          "aliases": ["Pickup Sticks", "Jackstraws"]
+        },
+        {
+          "answer": "Shrinky Dinks",
+          "tier": "rare",
+          "quip": "Crafted from biaxially oriented polystyrene sheets that remember their pre-stretched state and shrink to one-third their width in a kitchen oven."
+        },
+        {
+          "answer": "Perler Beads",
+          "tier": "rare",
+          "aliases": ["Fuse Beads", "Hama Beads"]
+        },
+        {
+          "answer": "Rainbow Loom",
+          "tier": "rare",
+          "quip": "Automotive crash-test engineer Cheong Choon Ng invented the rubber-band bracelet loom in 2010 because his fingers were too big to weave bands for his daughters."
+        },
+        {
+          "answer": "Kinetic Sand",
+          "tier": "rare"
+        },
+        {
+          "answer": "Slime",
+          "tier": "rare",
+          "aliases": ["Mattel Slime"]
+        },
+        {
+          "answer": "Wooly Willy",
+          "tier": "rare",
+          "quip": "A bald cardboard face under clear plastic with iron filings and a magnetic wand—invented in 1955 by a metal-shop worker watching shavings cling to a magnet."
+        },
+        {
+          "answer": "Magna Doodle",
+          "tier": "rare",
+          "quip": "Japanese engineers at Pilot Pen invented it in 1974 while searching for a dustless alternative to schoolroom chalkboards, trapping iron particles inside opaque white fluid."
+        },
+        {
+          "answer": "Colorforms",
+          "tier": "rare"
+        },
+        {
+          "answer": "Playmobil",
+          "tier": "rare",
+          "quip": "Born out of the 1973 oil crisis when German plastics manufacturer Geobra Brandstätter had to shrink huge ride-on toys into tiny 7.5-centimeter figures to save resin."
+        },
+        {
+          "answer": "Sylvanian Families",
+          "tier": "rare",
+          "aliases": ["Calico Critters"]
+        },
+        {
+          "answer": "Fisher-Price Little People",
+          "tier": "rare",
+          "aliases": ["Little People"]
+        },
+        {
+          "answer": "Matchbox Cars",
+          "tier": "rare",
+          "aliases": ["Matchbox"],
+          "quip": "Jack Odell made the very first tiny die-cast brass road roller in 1953 because his daughter's school only allowed toys small enough to fit inside a matchbox."
+        },
+        {
+          "answer": "Tonka Truck",
+          "tier": "rare",
+          "aliases": ["Tonka"],
+          "quip": "Named after Lake Minnetonka in Minnesota—from the Dakota Sioux word 'tanka,' meaning 'great' or 'big.'"
+        },
+        {
+          "answer": "Micro Machines",
+          "tier": "rare",
+          "quip": "Immortalized by 1980s commercials narrated by John Moschitta Jr., who held the Guinness World Record for fastest talker at 586 words per minute."
+        },
+        {
+          "answer": "Lionel Trains",
+          "tier": "rare",
+          "aliases": ["Model Train", "Electric Train Set"]
+        },
+        {
+          "answer": "Raggedy Ann",
+          "tier": "rare",
+          "aliases": ["Raggedy Andy"],
+          "quip": "Created in 1915 by illustrator Johnny Gruelle for his daughter Marcella, who had found an old faceless cloth doll in her grandmother's attic."
+        },
+        {
+          "answer": "Steiff Teddy Bear",
+          "tier": "rare",
+          "aliases": ["Steiff Bear"],
+          "quip": "Recognized worldwide by the signature metal 'Knopf im Ohr' ('Button in Ear') trademark added in 1904 to foil counterfeiters."
+        },
+        {
+          "answer": "Care Bears",
+          "tier": "rare",
+          "quip": "Originated in 1981 not as plush toys, but as greeting-card illustrations painted for American Greetings."
+        },
+        {
+          "answer": "Pound Puppies",
+          "tier": "rare"
+        },
+        {
+          "answer": "Troll Doll",
+          "tier": "rare",
+          "aliases": ["Good Luck Troll", "Dam Troll"],
+          "quip": "Danish fisherman and woodcarver Thomas Dam carved the first one out of wood in 1959 because he couldn't afford a Christmas present for his daughter Lajla."
+        },
+        {
+          "answer": "Kewpie Doll",
+          "tier": "rare",
+          "aliases": ["Kewpie"],
+          "quip": "Illustrator Rose O'Neill's cherubic 1909 comic-strip creation became a massive bisque-doll craze—and also inspired Japan's iconic Kewpie mayonnaise."
+        },
+        {
+          "answer": "Matryoshka Doll",
+          "tier": "rare",
+          "aliases": ["Russian Nesting Doll", "Babushka Doll", "Nesting Doll"],
+          "quip": "First carved in Russia in 1890 by Vasily Zvyozdochkin, inspired by a Japanese wooden nesting doll of the Seven Lucky Gods brought back from Honshu."
+        },
+        {
+          "answer": "Monster High",
+          "tier": "rare"
+        },
+        {
+          "answer": "L.O.L. Surprise!",
+          "tier": "rare"
+        },
+        {
+          "answer": "Hatchimals",
+          "tier": "rare"
+        },
+        {
+          "answer": "Littlest Pet Shop",
+          "tier": "rare",
+          "aliases": ["LPS"]
+        },
+        {
+          "answer": "Webkinz",
+          "tier": "rare"
+        },
+        {
+          "answer": "Build-A-Bear",
+          "tier": "rare"
+        },
+        {
+          "answer": "Jellycat",
+          "tier": "rare"
+        },
+        {
+          "answer": "Labubu",
+          "tier": "rare",
+          "aliases": ["Pop Mart Labubu"],
+          "quip": "Hong Kong artist Kasing Lung's snaggle-toothed Nordic forest elf sparked global blind-box queues after BLACKPINK's Lisa clipped one onto her handbag."
+        },
+        {
+          "answer": "Funko Pop",
+          "tier": "rare"
+        },
+        {
+          "answer": "Tickle Me Elmo",
+          "tier": "rare",
+          "quip": "Sparked a 1996 holiday frenzy so fierce that a $29 plush routinely resold for $1,500—and a retail clerk in New Brunswick was hospitalized after a 300-person stampede."
+        },
+        {
+          "answer": "Teddy Ruxpin",
+          "tier": "rare",
+          "quip": "Brought storytelling to life in 1985 by hiding a standard audio cassette deck in his back whose second stereo track triggered animatronic eye and mouth motors."
+        },
+        {
+          "answer": "Strawberry Shortcake",
+          "tier": "rare"
+        },
+        {
+          "answer": "Sock Monkey",
+          "tier": "rare",
+          "quip": "Born during the Great Depression from Rockford Red Heel work socks—whose distinctive red heel knit automatically became the monkey's oversized smiling mouth."
+        },
+        {
+          "answer": "Paper Doll",
+          "tier": "rare",
+          "aliases": ["Paper Dolls"]
+        },
+        {
+          "answer": "He-Man",
+          "tier": "rare",
+          "aliases": ["Masters of the Universe", "He-Man Action Figure"],
+          "quip": "Mattel created the 1982 muscle-bound barbarian largely after turning down the license to Star Wars action figures and desperately needing its own hit fantasy line."
+        },
+        {
+          "answer": "Bionicle",
+          "tier": "rare",
+          "aliases": ["Lego Bionicle"],
+          "quip": "Short for 'Biological Chronicle,' this 2001 buildable action-figure line is widely credited with saving Lego from near-bankruptcy."
+        },
+        {
+          "answer": "Beyblade",
+          "tier": "rare",
+          "aliases": ["Beyblades"],
+          "quip": "Takara designed the battling spinning tops in 1999 as a modern customizable update to beigoma, a traditional Japanese iron top game."
+        },
+        {
+          "answer": "Bakugan",
+          "tier": "rare"
+        },
+        {
+          "answer": "Pogs",
+          "tier": "rare",
+          "aliases": ["Milk Caps", "Pog"],
+          "quip": "The 1990s cardboard-disc craze got its name from POG—Passionfruit, Orange, and Guava juice—sold in Hawaii with collectible bottle caps."
+        },
+        {
+          "answer": "Crazy Bones",
+          "tier": "rare",
+          "aliases": ["Gogo's Crazy Bones"]
+        },
+        {
+          "answer": "Tech Deck",
+          "tier": "rare",
+          "aliases": ["Fingerboard"]
+        },
+        {
+          "answer": "Fidget Spinner",
+          "tier": "rare",
+          "quip": "Exploded into a global 2017 school-ban phenomenon built around an ordinary skateboard ball bearing spun between weighted plastic lobes."
+        },
+        {
+          "answer": "Pop It",
+          "tier": "rare",
+          "aliases": ["Pop It Fidget", "Last Mouse Lost"]
+        },
+        {
+          "answer": "Stretch Armstrong",
+          "tier": "rare",
+          "quip": "Got his freakish elasticity from a latex rubber skin filled with thick, boiled-down corn syrup—which is why puncturing him created an unforgettable sticky disaster."
+        },
+        {
+          "answer": "Gumby",
+          "tier": "rare",
+          "quip": "Claymation pioneer Art Clokey modeled Gumby's slanted flat-top head directly after his own father's pompadour haircut in an old family photo."
+        },
+        {
+          "answer": "Green Army Men",
+          "tier": "rare",
+          "aliases": ["Plastic Army Men", "Toy Soldiers"]
+        },
+        {
+          "answer": "Mighty Max",
+          "tier": "rare"
+        },
+        {
+          "answer": "Skip-It",
+          "tier": "rare",
+          "quip": "A plastic ankle-looped counter toy that built legendary calf strength—and delivered equally legendary bruises to the opposite shin."
+        },
+        {
+          "answer": "Razor Scooter",
+          "tier": "rare",
+          "aliases": ["Kick Scooter"]
+        },
+        {
+          "answer": "Big Wheel",
+          "tier": "rare",
+          "quip": "Louis Marx and Company launched the low-slung plastic tricycle in 1969, earning legendary neighborhood status for its handbrake spin-outs and unmistakable hollow-wheel roar."
+        },
+        {
+          "answer": "Radio Flyer Wagon",
+          "tier": "rare",
+          "aliases": ["Little Red Wagon", "Radio Flyer"],
+          "quip": "Italian immigrant cabinetmaker Antonio Pasin named it in 1927 after two things he marveled at in America: Guglielmo Marconi's radio and Charles Lindbergh's flight."
+        },
+        {
+          "answer": "Rocking Horse",
+          "tier": "rare"
+        },
+        {
+          "answer": "Jack-in-the-Box",
+          "tier": "rare"
+        },
+        {
+          "answer": "Kaleidoscope",
+          "tier": "rare",
+          "quip": "Scottish physicist Sir David Brewster invented it in 1816 while studying light polarization, coining the name from Greek for 'observer of beautiful forms.'"
+        },
+        {
+          "answer": "Pinwheel",
+          "tier": "rare"
+        },
+        {
+          "answer": "Spinning Top",
+          "tier": "rare",
+          "aliases": ["Top"]
+        },
+        {
+          "answer": "Dreidel",
+          "tier": "rare",
+          "aliases": ["Sevivon"],
+          "quip": "A four-sided Hanukkah spinning top adapted from the 16th-century European gambling top teetotum, bearing Hebrew initials standing for 'A great miracle happened there.'"
+        },
+        {
+          "answer": "Hacky Sack",
+          "tier": "rare",
+          "aliases": ["Footbag"],
+          "quip": "John Stalberger invented the modern stitched pellet pouch in 1972 while rehabilitating a torn knee ligament by kicking a beanbag."
+        },
+        {
+          "answer": "Kendama",
+          "tier": "rare",
+          "quip": "Japan's wooden cup-and-spike skill toy arrived via Nagasaki's Dutch trading post in the 1700s—originally played as an adult drinking game."
+        },
+        {
+          "answer": "Diabolo",
+          "tier": "rare",
+          "aliases": ["Chinese Yo-Yo"],
+          "quip": "Descended from the ancient Chinese whistling bamboo spool kongzhu, it sparked a wild Parisian street craze in 1812 so intense that Napoleon reportedly tried spinning one."
+        },
+        {
+          "answer": "Slip 'N Slide",
+          "tier": "rare",
+          "quip": "Upholsterer Robert Carrier invented it in 1961 after catching his son belly-sliding down a soaked 50-foot strip of Naugahyde vinyl laid across the driveway."
+        },
+        {
+          "answer": "Freeze Tag",
+          "tier": "rare"
+        },
+        {
+          "answer": "Sardines",
+          "tier": "rare",
+          "aliases": ["Sardines Game"],
+          "quip": "Reverse hide-and-seek in which one person hides and every finder squeezes silently into the exact same cramped hiding spot until only one baffled seeker remains."
+        },
+        {
+          "answer": "Kick the Can",
+          "tier": "rare"
+        },
+        {
+          "answer": "Red Rover",
+          "tier": "rare",
+          "quip": "Banned on countless schoolyards over the years after enthusiastic sprints into linked wrists turned recess into a full-contact clothesline sport."
+        },
+        {
+          "answer": "Mother, May I?",
+          "tier": "rare",
+          "aliases": ["Captain May I"]
+        },
+        {
+          "answer": "Tetherball",
+          "tier": "rare",
+          "quip": "Originated in late-19th-century England as a lawn game played with tennis rackets and a tennis ball tied to a pole before American playgrounds swapped in a volleyball."
+        },
+        {
+          "answer": "Wall Ball",
+          "tier": "rare",
+          "aliases": ["Butts Up", "Suicide Wall Ball"]
+        },
+        {
+          "answer": "Kickball",
+          "tier": "rare"
+        },
+        {
+          "answer": "Double Dutch",
+          "tier": "rare",
+          "quip": "Brought to New Amsterdam by Dutch settlers in the 1600s and transformed in 1970s Harlem into a dazzling competitive athletic art form."
+        },
+        {
+          "answer": "Leapfrog",
+          "tier": "rare"
+        },
+        {
+          "answer": "Telephone",
+          "tier": "rare",
+          "aliases": ["Whisper Down the Lane", "Broken Telephone"]
+        },
+        {
+          "answer": "Heads Up, Seven Up",
+          "tier": "rare",
+          "aliases": ["Seven Up", "7 Up", "Heads Up 7 Up"],
+          "quip": "The quintessential rainy-day elementary classroom ritual—secretly won by peeking straight down at everyone's sneakers."
+        },
+        {
+          "answer": "Sharks and Minnows",
+          "tier": "rare"
+        },
+        {
+          "answer": "Hot Potato",
+          "tier": "rare"
+        },
+        {
+          "answer": "Jacks",
+          "tier": "rare",
+          "aliases": ["Knucklebones", "Jackstones"],
+          "quip": "One of humanity's oldest games—ancient Greek and Roman children tossed sheep ankle bones (astragali) millennia before metal star jacks existed."
+        },
+        {
+          "answer": "Cat's Cradle",
+          "tier": "rare",
+          "aliases": ["String Figures"]
+        },
+        {
+          "answer": "Cootie Catcher",
+          "tier": "rare",
+          "aliases": ["Paper Fortune Teller", "Chatterbox", "Salt Cellar"]
+        },
+        {
+          "answer": "MASH",
+          "tier": "rare",
+          "aliases": ["Mansion Apartment Shack House"],
+          "quip": "A spiral-notebook divination ritual guaranteeing your adult fate would involve marrying your crush in a shack while driving a stolen limousine."
+        },
+        {
+          "answer": "Tug of War",
+          "tier": "rare",
+          "quip": "Was an actual Summer Olympic medal sport from 1900 through 1920—with Great Britain winning gold via teams of London police officers."
+        },
+        {
+          "answer": "Pin the Tail on the Donkey",
+          "tier": "rare"
+        },
+        {
+          "answer": "Piñata",
+          "tier": "rare",
+          "quip": "European colonists brought decorated clay pots to Mexico where they merged with Aztec clay-pot solstice rituals honoring Huitzilopochtli."
+        },
+        {
+          "answer": "Kokeshi Doll",
+          "tier": "deepcut",
+          "aliases": ["Kokeshi"],
+          "quip": "Limbless lathe-turned wooden dolls crafted in northern Japan's hot-spring towns since the Edo period—later inspiring the minimalist silhouettes of Nintendo's Miis."
+        },
+        {
+          "answer": "Daruma Doll",
+          "tier": "deepcut",
+          "aliases": ["Daruma"],
+          "quip": "Weighted round papier-mâché Japanese talisman dolls with blank eyes: you paint one pupil when setting a goal and the second only after achieving it."
+        },
+        {
+          "answer": "Hina Doll",
+          "tier": "deepcut",
+          "aliases": ["Hina Ningyo"]
+        },
+        {
+          "answer": "Worry Doll",
+          "tier": "deepcut",
+          "aliases": ["Quitapenas", "Trouble Doll"],
+          "quip": "Tiny hand-wrapped Guatemalan highland dolls tucked beneath a child's pillow at bedtime so they can carry away all the sleeper's anxieties by morning."
+        },
+        {
+          "answer": "Corn Husk Doll",
+          "tier": "deepcut",
+          "aliases": ["Cornhusk Doll"],
+          "quip": "Traditional Haudenosaunee (Iroquois) dolls left deliberately faceless as a reminder of a legend teaching humility."
+        },
+        {
+          "answer": "Apple Head Doll",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Kachina Doll",
+          "tier": "deepcut",
+          "aliases": ["Katsina Doll"]
+        },
+        {
+          "answer": "Bisque Doll",
+          "tier": "deepcut",
+          "aliases": ["Porcelain Doll"]
+        },
+        {
+          "answer": "China Doll",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Blythe Doll",
+          "tier": "deepcut",
+          "aliases": ["Blythe"],
+          "quip": "Flopped completely in 1972 because her huge pull-string color-changing eyes freaked out American children—before becoming a high-fashion Japanese collector obsession decades later."
+        },
+        {
+          "answer": "Pullip",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Ball-Jointed Doll",
+          "tier": "deepcut",
+          "aliases": ["BJD", "Super Dollfie"]
+        },
+        {
+          "answer": "Reborn Doll",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Nendoroid",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Licca-chan",
+          "tier": "deepcut",
+          "aliases": ["Licca Doll"],
+          "quip": "Japan's answer to Barbie since 1967, complete with a real telephone hotline kids could dial to hear Licca-chan chat back."
+        },
+        {
+          "answer": "Sindy",
+          "tier": "deepcut",
+          "aliases": ["Sindy Doll"]
+        },
+        {
+          "answer": "Chatty Cathy",
+          "tier": "deepcut",
+          "quip": "Mattel's 1959 pull-string pioneer hid a miniature phonograph record inside her torso that played 11 random phrases—inspiring The Twilight Zone's infamous 'Talky Tina.'"
+        },
+        {
+          "answer": "Betsy Wetsy",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Shirley Temple Doll",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Patti Playpal",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Madame Alexander Doll",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Käthe Kruse Doll",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Waldorf Doll",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "My Buddy",
+          "tier": "deepcut",
+          "aliases": ["Kid Sister"],
+          "quip": "Hasbro's 1985 toddler doll—whose striped shirt, denim overalls, and unforgettable jingle notoriously helped inspire Chucky in Child's Play."
+        },
+        {
+          "answer": "Rainbow Brite",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Jem",
+          "tier": "deepcut",
+          "aliases": ["Jem and the Holograms"]
+        },
+        {
+          "answer": "Holly Hobbie",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Rainbow High",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Shopkins",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Sonny Angel",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Monchhichi",
+          "tier": "deepcut",
+          "quip": "Japanese thumb-sucking plush monkeys launched by Sekiguchi in 1974 to teach children tenderness—and still sold worldwide half a century later."
+        },
+        {
+          "answer": "Popples",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Glo Worm",
+          "tier": "deepcut",
+          "aliases": ["Glow Worm"]
+        },
+        {
+          "answer": "Wuzzles",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Pillow Pets",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Tsum Tsum",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Ventriloquist Dummy",
+          "tier": "deepcut",
+          "aliases": ["Charlie McCarthy"]
+        },
+        {
+          "answer": "Marionette",
+          "tier": "deepcut",
+          "aliases": ["String Puppet"]
+        },
+        {
+          "answer": "Hand Puppet",
+          "tier": "deepcut",
+          "aliases": ["Sock Puppet"]
+        },
+        {
+          "answer": "Finger Puppet",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Peg Wooden Doll",
+          "tier": "deepcut",
+          "aliases": ["Dutch Doll", "Penny Wooden"]
+        },
+        {
+          "answer": "Dymkovo Toy",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Channapatna Toys",
+          "tier": "deepcut",
+          "quip": "Vibrant lacquered wooden toys turned in Karnataka, India using non-toxic vegetable dyes—a 200-year-old craft backed by Tipu Sultan."
+        },
+        {
+          "answer": "Okiagari-Koboshi",
+          "tier": "deepcut",
+          "aliases": ["Roly-Poly Toy", "Weebles"]
+        },
+        {
+          "answer": "Merlin",
+          "tier": "deepcut",
+          "aliases": ["Merlin Electronic Wizard"],
+          "quip": "Parker Brothers' 1978 red push-button phone-shaped handheld packed six games—including Blackjack and a music synthesizer—into an 11-LED grid."
+        },
+        {
+          "answer": "Big Trak",
+          "tier": "deepcut",
+          "aliases": ["Bigtrak"],
+          "quip": "A 1979 six-wheeled programmable toy tank with a keypad on top that taught kids Logo-style robotics commands years before home computers were common."
+        },
+        {
+          "answer": "2-XL",
+          "tier": "deepcut",
+          "aliases": ["2XL Robot"],
+          "quip": "A trivia-quizzing toy robot from 1978 that jumped seamlessly between four different tracks on an 8-track tape depending on which multiple-choice button you pressed."
+        },
+        {
+          "answer": "Robosapien",
+          "tier": "deepcut",
+          "quip": "Designed by former NASA and Los Alamos roboticist Mark Tilden using biomorphic analog circuits rather than traditional computer code."
+        },
+        {
+          "answer": "AIBO",
+          "tier": "deepcut",
+          "aliases": ["Sony Aibo"]
+        },
+        {
+          "answer": "Poo-Chi",
+          "tier": "deepcut",
+          "aliases": ["Poochi"]
+        },
+        {
+          "answer": "ZhuZhu Pets",
+          "tier": "deepcut",
+          "aliases": ["Zhu Zhu Pets"]
+        },
+        {
+          "answer": "Fingerlings",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Pixel Chix",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Cube World",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Skannerz",
+          "tier": "deepcut",
+          "quip": "A 2000 handheld monster-battler that sent kids tearing through grocery-store aisles scanning cereal-box barcodes to capture rare creatures."
+        },
+        {
+          "answer": "Yak Bak",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Talkboy",
+          "tier": "deepcut",
+          "quip": "Began solely as a non-working movie prop for Home Alone 2 before fan letters convinced Tiger Electronics to manufacture a real voice-pitching cassette recorder."
+        },
+        {
+          "answer": "HitClips",
+          "tier": "deepcut",
+          "quip": "Thumb-sized 2000s plastic cartridges that played a glorious, tinny 60-second mono clip of NSYNC or Britney Spears."
+        },
+        {
+          "answer": "VideoNow",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Tiger Handhelds",
+          "tier": "deepcut",
+          "aliases": ["Tiger Electronics Handheld"]
+        },
+        {
+          "answer": "Game & Watch",
+          "tier": "deepcut",
+          "quip": "Gunpei Yokoi dreamed it up watching a bored commuter tap buttons on an LCD pocket calculator on a Japanese bullet train—and invented the modern D-pad for Donkey Kong's unit."
+        },
+        {
+          "answer": "Digimon Virtual Pet",
+          "tier": "deepcut",
+          "aliases": ["Digivice"]
+        },
+        {
+          "answer": "Giga Pets",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Boglins",
+          "tier": "deepcut",
+          "quip": "Squishy foam rubber goblin hand puppets sold inside cardboard cages with movable glowing eyes, created by Tim Clarke after working on Jim Henson's The Dark Crystal."
+        },
+        {
+          "answer": "Madballs",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "M.U.S.C.L.E.",
+          "tier": "deepcut",
+          "aliases": ["Muscle Men", "Kinkeshi"]
+        },
+        {
+          "answer": "Battle Beasts",
+          "tier": "deepcut",
+          "quip": "1980s armored animal figures with heat-sensitive chest holograms revealing Fire, Wood, or Water—playing rock-paper-scissors with your thumbprint."
+        },
+        {
+          "answer": "Dino-Riders",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "M.A.S.K.",
+          "tier": "deepcut",
+          "aliases": ["Mobile Armored Strike Kommand"]
+        },
+        {
+          "answer": "ThunderCats",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Voltron",
+          "tier": "deepcut",
+          "aliases": ["Voltron Lion Force"]
+        },
+        {
+          "answer": "GoBots",
+          "tier": "deepcut",
+          "quip": "Actually hit American toy shelves months ahead of Transformers in 1983, yet spent the next forty years unfairly mocked as the knockoff."
+        },
+        {
+          "answer": "Micronauts",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Shogun Warriors",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Street Sharks",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Teenage Mutant Ninja Turtles Action Figures",
+          "tier": "deepcut",
+          "aliases": ["TMNT Figures"]
+        },
+        {
+          "answer": "Power Rangers Megazord",
+          "tier": "deepcut",
+          "aliases": ["Megazord"]
+        },
+        {
+          "answer": "Zoids",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Gunpla",
+          "tier": "deepcut",
+          "aliases": ["Gundam Model Kit"]
+        },
+        {
+          "answer": "B-Daman",
+          "tier": "deepcut",
+          "aliases": ["BDaman"]
+        },
+        {
+          "answer": "Yu-Gi-Oh! Duel Disk",
+          "tier": "deepcut",
+          "aliases": ["Duel Disk"]
+        },
+        {
+          "answer": "Mighty Beanz",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Squinkies",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Capsela",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Construx",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Fischertechnik",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Geomag",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Zometool",
+          "tier": "deepcut",
+          "aliases": ["Zome"]
+        },
+        {
+          "answer": "Hexbug",
+          "tier": "deepcut",
+          "aliases": ["Hexbug Nano"]
+        },
+        {
+          "answer": "Brio Wooden Railway",
+          "tier": "deepcut",
+          "aliases": ["Brio Train", "Wooden Train Set"]
+        },
+        {
+          "answer": "Scalextric",
+          "tier": "deepcut",
+          "aliases": ["Slot Car Set", "Slot Cars"]
+        },
+        {
+          "answer": "Stomp Rocket",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Estes Model Rocket",
+          "tier": "deepcut",
+          "aliases": ["Model Rocket"]
+        },
+        {
+          "answer": "Sky Dancers",
+          "tier": "deepcut",
+          "quip": "Pull-string flying fairy dolls recalled in 2000—nearly 9 million units—after their hard-plastic spinning wings caused over 150 eye and facial injuries."
+        },
+        {
+          "answer": "Creepy Crawlers",
+          "tier": "deepcut",
+          "aliases": ["Thingmaker"],
+          "quip": "Mattel's 1964 hot-plate toy had children pouring liquid Plasti-Goop into metal molds heated to 390°F—long before modern safety regulations existed."
+        },
+        {
+          "answer": "Snoopy Sno-Cone Machine",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Fashion Plates",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Orbeez",
+          "tier": "deepcut",
+          "aliases": ["Water Beads"]
+        },
+        {
+          "answer": "Floam",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Nickelodeon Gak",
+          "tier": "deepcut",
+          "aliases": ["Gak"],
+          "quip": "Came in a neon splat-shaped container engineered specifically to produce realistic fart noises when you jammed your fingers into it."
+        },
+        {
+          "answer": "Super Elastic Bubble Plastic",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Clackers",
+          "tier": "deepcut",
+          "aliases": ["Kerbangers", "Klackers", "Boleadoras Toy"],
+          "quip": "Two heavy acrylic balls on a string slammed together at high speed until early versions literally shattered into flying shrapnel, prompting an FDA ban."
+        },
+        {
+          "answer": "Astrojax",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Devil Sticks",
+          "tier": "deepcut",
+          "aliases": ["Flower Sticks"]
+        },
+        {
+          "answer": "Koosh Ball",
+          "tier": "deepcut",
+          "quip": "Named after the soft sound its 2,000 rubber filaments make when landing in your palm, invented by a dad whose young kids couldn't catch hard baseballs."
+        },
+        {
+          "answer": "Aerobie",
+          "tier": "deepcut",
+          "aliases": ["Aerobie Pro"],
+          "quip": "Held the Guinness World Record for farthest thrown human-powered object for years—sailing an astonishing 1,333 feet across Niagara Falls's gorge width."
+        },
+        {
+          "answer": "Waboba",
+          "tier": "deepcut",
+          "aliases": ["Water Bouncing Ball"]
+        },
+        {
+          "answer": "Sock'em Boppers",
+          "tier": "deepcut",
+          "aliases": ["Socker Boppers"]
+        },
+        {
+          "answer": "Moon Shoes",
+          "tier": "deepcut",
+          "quip": "Mini rubber-band trampolines strapped directly onto kids' sneakers, marketed as 'anti-gravity' fun and remembered fondly as ankle-sprain machines."
+        },
+        {
+          "answer": "Pogo Ball",
+          "tier": "deepcut",
+          "aliases": ["Lolo Ball"]
+        },
+        {
+          "answer": "Sit 'n Spin",
+          "tier": "deepcut",
+          "aliases": ["Sit and Spin"]
+        },
+        {
+          "answer": "Space Hopper",
+          "tier": "deepcut",
+          "aliases": ["Hippity Hop", "Hopper Ball"]
+        },
+        {
+          "answer": "Green Machine",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "PlasmaCar",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "RipStik",
+          "tier": "deepcut",
+          "aliases": ["Caster Board"]
+        },
+        {
+          "answer": "Heelys",
+          "tier": "deepcut",
+          "aliases": ["Wheeled Sneakers"]
+        },
+        {
+          "answer": "Hobby Horse",
+          "tier": "deepcut",
+          "aliases": ["Stick Horse"]
+        },
+        {
+          "answer": "Pedal Car",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Cap Gun",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Slingshot",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Boomerang",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Cup-and-Ball",
+          "tier": "deepcut",
+          "aliases": ["Bilboquet", "Balero"],
+          "quip": "King Henry III of France was reportedly so obsessed with bilboquet that he strolled through Paris streets flicking the wooden ball while conducting royal affairs."
+        },
+        {
+          "answer": "Jacob's Ladder",
+          "tier": "deepcut",
+          "aliases": ["Tumbling Blocks"],
+          "quip": "A ribbon-hinged stack of wooden blocks creating an optical illusion of cascading tiles—one was even discovered inside King Tutankhamun's tomb."
+        },
+        {
+          "answer": "Bamboocopter",
+          "tier": "deepcut",
+          "aliases": ["Taketombo", "Bamboo Dragonfly"],
+          "quip": "Spinning wooden rotor toys existed in China by 400 CE; when one reached Europe, it directly inspired Sir George Cayley's foundational studies of helicopter flight."
+        },
+        {
+          "answer": "Whirligig",
+          "tier": "deepcut",
+          "aliases": ["Button Spinner", "Buzzsaw Toy"],
+          "quip": "A threaded button spun on a string loop that inspired Stanford bioengineers to create the 'Paperfuge'—a 20-cent hand-powered blood centrifuge spinning at 125,000 RPM."
+        },
+        {
+          "answer": "Bullroarer",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Thaumatrope",
+          "tier": "deepcut",
+          "quip": "A Victorian spinning paper disc with a bird on one side and an empty cage on the other—demonstrating persistence of vision decades before cinema."
+        },
+        {
+          "answer": "Zoetrope",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Phenakistoscope",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Praxinoscope",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Drinking Bird",
+          "tier": "deepcut",
+          "aliases": ["Dipping Bird"],
+          "quip": "A clever heat engine powered purely by water evaporating off its felt beak; Albert Einstein reportedly puzzled over one for months after seeing it in Shanghai."
+        },
+        {
+          "answer": "Rattleback",
+          "tier": "deepcut",
+          "aliases": ["Celt Stone", "Anagyre"],
+          "quip": "An asymmetric canoe-shaped top that spins smoothly one way, yet if spun backwards shudders violently, stops dead, and reverses direction all by itself."
+        },
+        {
+          "answer": "Tippe Top",
+          "tier": "deepcut",
+          "quip": "A mushroom-shaped top that defies intuition by flipping completely upside down onto its thin stem mid-spin—once photographed fascinating physicists Niels Bohr and Wolfgang Pauli."
+        },
+        {
+          "answer": "Euler's Disk",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Gyroscope",
+          "tier": "deepcut",
+          "aliases": ["Toy Gyroscope"]
+        },
+        {
+          "answer": "Newton's Cradle",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Tin Wind-Up Toy",
+          "tier": "deepcut",
+          "aliases": ["Clockwork Toy", "Wind-Up Toy"]
+        },
+        {
+          "answer": "Tin Can Telephone",
+          "tier": "deepcut",
+          "aliases": ["String Telephone"]
+        },
+        {
+          "answer": "Paper Airplane",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Sea-Monkeys",
+          "tier": "deepcut",
+          "aliases": ["Brine Shrimp"],
+          "quip": "Marketed in comic-book back pages as smiling crowned mer-people, they are actually a hybrid strain of dormant brine shrimp eggs revived with tap water."
+        },
+        {
+          "answer": "Ant Farm",
+          "tier": "deepcut",
+          "quip": "Milton Levine patented the classic green plastic window habitat in 1956—shipping live harvester ants separately through the U.S. mail."
+        },
+        {
+          "answer": "Chia Pet",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Cootie",
+          "tier": "deepcut",
+          "aliases": ["The Game of Cootie"]
+        },
+        {
+          "answer": "Pretty Pretty Princess",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Mall Madness",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Dream Phone",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Crossfire",
+          "tier": "deepcut",
+          "aliases": ["Crossfire Game"],
+          "quip": "Two-player steel-ball tabletop shooter forever remembered for an absurdly apocalyptic 1992 commercial featuring lightning, flying hoverboards, and a heavy-metal jingle."
+        },
+        {
+          "answer": "Fireball Island",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Buckaroo!",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Crocodile Dentist",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Pop-Up Pirate",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Don't Break the Ice",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Elefun",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Tiddlywinks",
+          "tier": "deepcut",
+          "quip": "Far more ruthless than its cozy name implies: Cambridge and MIT have maintained fiercely tactical varsity Tiddlywinks clubs since the 1950s."
+        },
+        {
+          "answer": "Mikado",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Tangram",
+          "tier": "deepcut",
+          "quip": "A seven-piece Chinese dissection square from the Song Dynasty that sparked a massive 19th-century puzzle craze—even Napoleon Bonaparte played it in exile on Saint Helena."
+        },
+        {
+          "answer": "Fifteen Puzzle",
+          "tier": "deepcut",
+          "aliases": ["15 Puzzle", "Sliding Tile Puzzle"],
+          "quip": "Postmaster Noyes Chapman's 1880 sliding-number craze prompted Sam Loyd to offer $1,000 to swap tiles 14 and 15—knowing mathematically it was an impossible parity state."
+        },
+        {
+          "answer": "Tower of Hanoi",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Peg Solitaire",
+          "tier": "deepcut",
+          "aliases": ["Hi-Q", "Cracker Barrel Peg Game"]
+        },
+        {
+          "answer": "Soma Cube",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Burr Puzzle",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Klotski",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Rush Hour",
+          "tier": "deepcut",
+          "aliases": ["Rush Hour Puzzle"]
+        },
+        {
+          "answer": "Dollhouse",
+          "tier": "deepcut",
+          "aliases": ["Dolls House"]
+        },
+        {
+          "answer": "Battledore and Shuttlecock",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Hoop and Stick",
+          "tier": "deepcut",
+          "aliases": ["Hoop Rolling", "Trundling a Hoop"]
+        },
+        {
+          "answer": "Stilts",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Whipping Top",
+          "tier": "deepcut",
+          "aliases": ["Peg Top", "Trompo"]
+        },
+        {
+          "answer": "Conkers",
+          "tier": "deepcut",
+          "quip": "A fierce British autumn playground duel in which kids smash strung horse chestnuts against each other—with veterans baking or soaking their nut in vinegar to harden it."
+        },
+        {
+          "answer": "British Bulldog",
+          "tier": "deepcut",
+          "aliases": ["Bulldog"]
+        },
+        {
+          "answer": "Poohsticks",
+          "tier": "deepcut",
+          "quip": "Invented by A. A. Milne in The House at Pooh Corner: drop twigs off the upstream side of a bridge and race to see whose emerges first—now an annual World Championship in Oxfordshire."
+        },
+        {
+          "answer": "What's the Time, Mr. Wolf?",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Grandmother's Footsteps",
+          "tier": "deepcut",
+          "aliases": ["Statues"]
+        },
+        {
+          "answer": "Stuck in the Mud",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Oranges and Lemons",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "London Bridge Is Falling Down",
+          "tier": "deepcut",
+          "aliases": ["London Bridge"]
+        },
+        {
+          "answer": "Ring Around the Rosie",
+          "tier": "deepcut",
+          "aliases": ["Ring a Ring o' Roses"]
+        },
+        {
+          "answer": "Kiss Chase",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Pass the Parcel",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Musical Statues",
+          "tier": "deepcut",
+          "aliases": ["Freeze Dance"]
+        },
+        {
+          "answer": "Sleeping Lions",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Wink Murder",
+          "tier": "deepcut",
+          "aliases": ["Murder Wink"]
+        },
+        {
+          "answer": "Four Corners",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Ghost in the Graveyard",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Flashlight Tag",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Manhunt",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Spud",
+          "tier": "deepcut",
+          "aliases": ["Spud Ball"]
+        },
+        {
+          "answer": "Jailbreak",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Cops and Robbers",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "King of the Hill",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Keep Away",
+          "tier": "deepcut",
+          "aliases": ["Monkey in the Middle", "Piggy in the Middle"]
+        },
+        {
+          "answer": "Pickle",
+          "tier": "deepcut",
+          "aliases": ["Rundown"]
+        },
+        {
+          "answer": "Stickball",
+          "tier": "deepcut",
+          "quip": "New York City's storied broomstick-and-Spaldeen street baseball, where hitting a ball 'two sewers' meant clearing two consecutive manhole covers."
+        },
+        {
+          "answer": "Stoopball",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Skelly",
+          "tier": "deepcut",
+          "aliases": ["Skully", "Caps"],
+          "quip": "A classic Brooklyn street game played on a chalked 13-box square using bottle caps weighted with melted crayon wax or solder."
+        },
+        {
+          "answer": "Buck Buck",
+          "tier": "deepcut",
+          "aliases": ["Johnny on a Pony", "Johnny on the Pony"]
+        },
+        {
+          "answer": "Red Hands",
+          "tier": "deepcut",
+          "aliases": ["Slaps", "Hot Hands"]
+        },
+        {
+          "answer": "Thumb War",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Mercy",
+          "tier": "deepcut",
+          "aliases": ["Uncle"]
+        },
+        {
+          "answer": "Bloody Knuckles",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Chopsticks",
+          "tier": "deepcut",
+          "aliases": ["Chopsticks Hand Game", "Finger Chopsticks"]
+        },
+        {
+          "answer": "Paper Football",
+          "tier": "deepcut",
+          "aliases": ["Tabletop Paper Football"]
+        },
+        {
+          "answer": "Pen Spinning",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Penny Pitching",
+          "tier": "deepcut",
+          "aliases": ["Pitching Pennies", "Lagging Pennies"]
+        },
+        {
+          "answer": "Gonggi",
+          "tier": "deepcut",
+          "aliases": ["Korean Jacks"],
+          "quip": "Korea's lightning-fast five-stone tossing game, which surged in worldwide curiosity after appearing in Squid Game's six-legged pentathlon."
+        },
+        {
+          "answer": "Ddakji",
+          "tier": "deepcut",
+          "aliases": ["Ttakji"],
+          "quip": "A traditional Korean game played with two tightly folded square paper tiles—slamming yours down hard enough to flip your opponent's tile over."
+        },
+        {
+          "answer": "Jegichagi",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Tuho",
+          "tier": "deepcut",
+          "aliases": ["Pitch-Pot"]
+        },
+        {
+          "answer": "Yut Nori",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Jianzi",
+          "tier": "deepcut",
+          "aliases": ["Shuttlecock Kicking", "Ti Jianzi"],
+          "quip": "A 2,000-year-old Chinese foot-juggling game using a feathered weighted shuttlecock—played everywhere from Beijing parks to competitive arenas."
+        },
+        {
+          "answer": "Sepak Takraw",
+          "tier": "deepcut",
+          "aliases": ["Takraw"]
+        },
+        {
+          "answer": "Patintero",
+          "tier": "deepcut",
+          "aliases": ["Tubigan"]
+        },
+        {
+          "answer": "Tumbang Preso",
+          "tier": "deepcut",
+          "quip": "A beloved Filipino street game where players fling flip-flops to knock down a tin can guarded by 'It.'"
+        },
+        {
+          "answer": "Luksong Tinik",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Luksong Baka",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Sipa",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Sungka",
+          "tier": "deepcut",
+          "aliases": ["Congklak", "Dakon"]
+        },
+        {
+          "answer": "Mancala",
+          "tier": "deepcut",
+          "aliases": ["Oware", "Kalah", "Bao"],
+          "quip": "One of the oldest known board-game families on Earth, with carved seed-sowing pits found in ancient Ethiopian and Jordanian stone ruins."
+        },
+        {
+          "answer": "Kabaddi",
+          "tier": "deepcut",
+          "quip": "Ancient South Asian tag-and-wrestling game where a raider crosses into enemy territory while continuously chanting 'kabaddi, kabaddi' on a single breath."
+        },
+        {
+          "answer": "Kho Kho",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Lagori",
+          "tier": "deepcut",
+          "aliases": ["Seven Stones", "Pithu"]
+        },
+        {
+          "answer": "Gilli-Danda",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Carrom",
+          "tier": "deepcut",
+          "aliases": ["Carrom Board"]
+        },
+        {
+          "answer": "Pallanguzhi",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Daruma-san ga Koronda",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Kagome Kagome",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Otedama",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Hanetsuki",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Menko",
+          "tier": "deepcut",
+          "quip": "Edo-period Japanese cardboard slapping game—direct ancestor of both Hawaiian Pogs and modern collectible card games."
+        },
+        {
+          "answer": "Beigoma",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Chinese Jump Rope",
+          "tier": "deepcut",
+          "aliases": ["Elastics", "French Skipping", "Gummitwist"]
+        },
+        {
+          "answer": "Five Stones",
+          "tier": "deepcut",
+          "aliases": ["Batu Seremban"]
+        },
+        {
+          "answer": "Drop the Handkerchief",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Duck, Duck, Gray Duck",
+          "tier": "deepcut",
+          "aliases": ["Duck Duck Grey Duck"],
+          "quip": "Minnesota's staunchly defended regional variant of Duck, Duck, Goose—translated directly from the Swedish game 'Anka Anka Grå Anka.'"
+        },
+        {
+          "answer": "Fox and Geese",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Steal the Bacon",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Octopus Tag",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Blob Tag",
+          "tier": "deepcut",
+          "aliases": ["Chain Tag"]
+        },
+        {
+          "answer": "TV Tag",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Shadow Tag",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Band-Aid Tag",
+          "tier": "deepcut",
+          "aliases": ["Hospital Tag"]
+        },
+        {
+          "answer": "Tunnel Tag",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Line Tag",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Captain's Coming",
+          "tier": "deepcut",
+          "aliases": ["Shipwreck"]
+        },
+        {
+          "answer": "Silent Ball",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Dead Fish",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Ga-Ga Ball",
+          "tier": "deepcut",
+          "aliases": ["Gaga Ball"],
+          "quip": "Octagonal-pit summer-camp dodgeball brought to American camps by Israeli counselors in the 1970s—its name translates from Hebrew as 'touch-touch.'"
+        },
+        {
+          "answer": "Nine Square in the Air",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Wiffle Ball",
+          "tier": "deepcut",
+          "aliases": ["Wiffleball"],
+          "quip": "David Mullany carved eight oblong slots into a hollow plastic perfume-packaging sphere in 1953 so his son could throw wild curveballs in a tiny backyard."
+        },
+        {
+          "answer": "Spikeball",
+          "tier": "deepcut",
+          "aliases": ["Roundnet"]
+        },
+        {
+          "answer": "KanJam",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Cornhole",
+          "tier": "deepcut",
+          "aliases": ["Beanbag Toss", "Bags"]
+        },
+        {
+          "answer": "Ladder Toss",
+          "tier": "deepcut",
+          "aliases": ["Ladder Golf"]
+        },
+        {
+          "answer": "Lawn Darts",
+          "tier": "deepcut",
+          "aliases": ["Jarts"],
+          "quip": "Weighted metal-tipped backyard missiles banned from U.S. sale in 1988 after causing thousands of emergency-room injuries."
+        },
+        {
+          "answer": "Horseshoes",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Quoits",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Ring Toss",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Croquet",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Bocce",
+          "tier": "deepcut",
+          "aliases": ["Bocce Ball"]
+        },
+        {
+          "answer": "Kubb",
+          "tier": "deepcut",
+          "aliases": ["Viking Chess"]
+        },
+        {
+          "answer": "Mölkky",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Sack Race",
+          "tier": "deepcut",
+          "aliases": ["Potato Sack Race"]
+        },
+        {
+          "answer": "Three-Legged Race",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Egg-and-Spoon Race",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Limbo",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Hokey Pokey",
+          "tier": "deepcut",
+          "aliases": ["Hokey Cokey"]
+        },
+        {
+          "answer": "Patty-Cake",
+          "tier": "deepcut",
+          "aliases": ["Pat-a-Cake"]
+        },
+        {
+          "answer": "Miss Mary Mack",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Follow the Leader",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Charades",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Twenty Questions",
+          "tier": "deepcut",
+          "aliases": ["20 Questions"]
+        },
+        {
+          "answer": "Dots and Boxes",
+          "tier": "deepcut",
+          "quip": "First published in 1889 by French mathematician Édouard Lucas—the very same mathematician who invented the Tower of Hanoi."
+        },
+        {
+          "answer": "Sprouts",
+          "tier": "deepcut",
+          "quip": "Invented in 1967 by Cambridge mathematicians John Conway and Michael Paterson: a deceptively simple pencil-and-dots topology game that stays hard even for computers."
+        },
+        {
+          "answer": "Nim",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "SOS",
+          "tier": "deepcut",
+          "aliases": ["SOS Paper Game"]
+        },
+        {
+          "answer": "Ghost",
+          "tier": "deepcut",
+          "aliases": ["Ghost Word Game"]
+        },
+        {
+          "answer": "Botticelli",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Word Ladder",
+          "tier": "deepcut",
+          "aliases": ["Doublets"],
+          "quip": "Invented on Christmas Day 1877 by Lewis Carroll, author of Alice's Adventures in Wonderland, to entertain two bored young sisters."
+        },
+        {
+          "answer": "Exquisite Corpse",
+          "tier": "deepcut",
+          "aliases": ["Consequences"]
+        },
+        {
+          "answer": "Mad Libs",
+          "tier": "deepcut",
+          "quip": "Co-created in 1953 by Leonard Stern and Roger Price when Stern struggled to pick an adjective describing a boss's nose—and Price blurted out 'clumsy' and 'naked.'"
+        },
+        {
+          "answer": "Go Fish",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Old Maid",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Slapjack",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "War",
+          "tier": "deepcut",
+          "aliases": ["War Card Game"]
+        },
+        {
+          "answer": "Crazy Eights",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Spit",
+          "tier": "deepcut",
+          "aliases": ["Speed Card Game", "Slam"]
+        },
+        {
+          "answer": "Uno",
+          "tier": "deepcut",
+          "quip": "Invented in 1971 by Cincinnati barber Merle Robbins over an argument with his son about Crazy Eights rules—initially sold straight out of his barbershop."
+        },
+        {
+          "answer": "Egyptian Ratscrew",
+          "tier": "deepcut",
+          "aliases": ["Egyptian War", "ERS"]
+        },
+        {
+          "answer": "Spoons",
+          "tier": "deepcut",
+          "aliases": ["Spoons Card Game"]
+        },
+        {
+          "answer": "Punch Buggy",
+          "tier": "deepcut",
+          "aliases": ["Slug Bug"]
+        },
+        {
+          "answer": "License Plate Game",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Padiddle",
+          "tier": "deepcut",
+          "quip": "The nighttime road-trip reflex game of slapping the car ceiling and yelling 'Padiddle!' the instant you spot an oncoming car with one burned-out headlight."
+        },
+        {
+          "answer": "Alphabet Game",
+          "tier": "deepcut",
+          "aliases": ["Road Sign Alphabet Game"]
+        },
+        {
+          "answer": "Never Have I Ever",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Would You Rather",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Spin the Bottle",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Seven Minutes in Heaven",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Light as a Feather, Stiff as a Board",
+          "tier": "deepcut",
+          "quip": "Documented as early as 1665 in Samuel Pepys's diary, this sleepover levitation trick works by evenly distributing one person's weight across eight coordinated lifters."
+        },
+        {
+          "answer": "Bloody Mary",
+          "tier": "deepcut",
+          "aliases": ["Bloody Mary Mirror Game"]
+        },
+        {
+          "answer": "Mafia",
+          "tier": "deepcut",
+          "aliases": ["Werewolf"],
+          "quip": "Created in 1986 by Moscow State University psychology student Dimitry Davidoff as a classroom experiment comparing an informed minority against an uninformed majority."
+        },
+        {
+          "answer": "Playing House",
+          "tier": "deepcut",
+          "aliases": ["House"]
+        },
+        {
+          "answer": "Blanket Fort",
+          "tier": "deepcut",
+          "aliases": ["Pillow Fort", "Fort Building"]
+        },
+        {
+          "answer": "Pillow Fight",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Snowball Fight",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Water Balloon Fight",
+          "tier": "deepcut",
+          "aliases": ["Water Balloon", "Water Balloons"]
+        },
+        {
+          "answer": "Swing Set",
+          "tier": "deepcut",
+          "aliases": ["Swings"]
+        },
+        {
+          "answer": "Seesaw",
+          "tier": "deepcut",
+          "aliases": ["Teeter-Totter"]
+        },
+        {
+          "answer": "Sandbox",
+          "tier": "deepcut",
+          "aliases": ["Sandpit"]
+        },
+        {
+          "answer": "Trampoline",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Roller Skates",
+          "tier": "deepcut",
+          "aliases": ["Rollerblades"]
+        },
+        {
+          "answer": "Dominoes",
+          "tier": "deepcut",
+          "aliases": ["Domino Rally"]
+        },
+        {
+          "answer": "Guess Who?",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Battleship",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Balloon Animal",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Whoopee Cushion",
+          "tier": "deepcut",
+          "quip": "The modern rubber version was invented in 1930 by workers at Toronto's JEM Rubber Company messing around with scrap sheets of latex."
+        },
+        {
+          "answer": "Hand Buzzer",
+          "tier": "deepcut",
+          "aliases": ["Joy Buzzer"],
+          "quip": "Invented in 1928 by Danish-American prank pioneer Soren Sorensen Adams—the same man behind itching powder and dribble glasses."
+        },
+        {
+          "answer": "Chinese Finger Trap",
+          "tier": "deepcut",
+          "aliases": ["Finger Trap"]
+        },
+        {
+          "answer": "X-Ray Specs",
+          "tier": "deepcut",
+          "quip": "Comic-book novelty glasses containing embedded bird feathers whose tiny barbs diffract light to create a spooky double-image 'bone' illusion around your fingers."
+        },
+        {
+          "answer": "Chattering Teeth",
+          "tier": "deepcut",
+          "aliases": ["Yakity Yak Talking Teeth"]
+        },
+        {
+          "answer": "Gilbert U-238 Atomic Energy Laboratory",
+          "tier": "krillion",
+          "aliases": ["Atomic Energy Lab", "Gilbert Atomic Energy Lab"],
+          "quip": "Sold in 1950–1951 by Erector Set creator A. C. Gilbert for $49.50, this real kids' science kit packed a working Geiger counter, cloud chamber, and four actual jars of radioactive uranium ore—plus a $10,000 U.S. government bounty coupon if a child found a new mine."
+        },
+        {
+          "answer": "Frozen Charlotte",
+          "tier": "krillion",
+          "aliases": ["Pillar Doll", "Bathing Doll"],
+          "quip": "Tiny 19th-century unjointed white porcelain dolls baked into Christmas puddings and sold for a penny, morbidly named after an 1840s folk ballad about a vain girl who refused to wear a coat on a sleigh ride and froze solid."
+        },
+        {
+          "answer": "Baguenaudier",
+          "tier": "krillion",
+          "aliases": [
+            "Chinese Rings Puzzle",
+            "Cardan's Rings",
+            "Patience Puzzle"
+          ],
+          "quip": "A looped wire-and-ring disentanglement toy documented in China by the 2nd century CE and analyzed by Renaissance mathematician Gerolamo Cardano; solving a nine-ring set demands a mathematically fixed minimum of 341 moves obeying Gray code."
+        },
+        {
+          "answer": "Game of Graces",
+          "tier": "krillion",
+          "aliases": ["Les Grâces", "Flying Hoop"],
+          "quip": "A Regency- and Victorian-era lawn game in which players used crossed wooden wands to fling and catch ribbon-wrapped hoops midair, explicitly promoted to teach young ladies poised, graceful posture."
+        },
+        {
+          "answer": "Tip-Cat",
+          "tier": "krillion",
+          "aliases": ["Tipcat", "Cat and Dog", "Billets"],
+          "quip": "An ancient bat-and-peg street game played from medieval Europe to Dickensian London—cousin to India's gilli-danda—where kids flicked a tapered wooden peg airborne and walloped it down cobblestones so dangerously that 17th-century cities repeatedly banned it."
+        },
+        {
+          "answer": "Jumeau Bébé",
+          "tier": "krillion",
+          "aliases": ["Jumeau Doll", "Bebe Jumeau"],
+          "quip": "Exquisite 19th-century French luxury bisque dolls fitted with blown-glass paperweight eyes, real mohair wigs, and hidden pull-string crying mechanisms that swept gold medals at the 1878 Paris World's Fair."
+        }
+      ]
     }
   ]
 }

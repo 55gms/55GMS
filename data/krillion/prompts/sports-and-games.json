@@ -8147,6 +8147,5656 @@
           "quip": "Blasted straight out of a solid granite quarry face in Portugal—with massive rock cliffs standing where one end-zone grandstand would normally be."
         }
       ]
+    },
+    {
+      "text": "Name a famous soccer (football) club",
+      "answers": [
+        {
+          "answer": "Real Madrid",
+          "tier": "plankton",
+          "aliases": ["Real Madrid CF", "Los Blancos", "Madrid"],
+          "quip": "Granted the royal 'Real' prefix by King Alfonso XIII in 1920, they have won more European Cups and Champions Leagues than any other club by a mile."
+        },
+        {
+          "answer": "FC Barcelona",
+          "tier": "plankton",
+          "aliases": ["Barcelona", "Barca", "Blaugrana", "FCB"],
+          "quip": "Member-owned by over 140,000 'socis' and famous for its 'Més que un club' motto—they didn't even put a paid sponsor on their shirt until 2011."
+        },
+        {
+          "answer": "Manchester United",
+          "tier": "plankton",
+          "aliases": ["Man United", "Man Utd", "MUFC", "Man U", "Red Devils"],
+          "quip": "Founded in 1878 as Newton Heath LYR Football Club by railway workers, they nearly folded in 1902 before a local brewer's St. Bernard dog led to a rescue."
+        },
+        {
+          "answer": "Liverpool",
+          "tier": "plankton",
+          "aliases": ["Liverpool FC", "LFC", "The Reds"],
+          "quip": "Born in 1892 after Anfield's landlord had a rent dispute with Everton—so he simply founded a brand-new club to play in his empty stadium."
+        },
+        {
+          "answer": "Arsenal",
+          "tier": "plankton",
+          "aliases": ["Arsenal FC", "The Gunners", "Gunners"],
+          "quip": "Founded by munitions workers in Woolwich in 1886, they remain the only Premier League club to finish a 38-game season completely unbeaten (2003–04)."
+        },
+        {
+          "answer": "Chelsea",
+          "tier": "plankton",
+          "aliases": ["Chelsea FC", "CFC", "The Blues"],
+          "quip": "Founded in 1905 inside The Rising Sun pub across the street from Stamford Bridge—and uniquely named after a neighboring London borough rather than Fulham, where they actually play."
+        },
+        {
+          "answer": "Manchester City",
+          "tier": "plankton",
+          "aliases": ["Man City", "MCFC", "Cityzens"],
+          "quip": "Started in 1880 as St. Mark's (West Gorton) by a vicar's daughter hoping to curb local gang violence and alcoholism through Saturday football."
+        },
+        {
+          "answer": "Bayern Munich",
+          "tier": "plankton",
+          "aliases": [
+            "FC Bayern Munich",
+            "FC Bayern",
+            "Bayern",
+            "FC Bayern München"
+          ],
+          "quip": "Germany's record champions weren't even invited to the inaugural 1963 Bundesliga season because city rivals 1860 Munich were picked ahead of them."
+        },
+        {
+          "answer": "Paris Saint-Germain",
+          "tier": "plankton",
+          "aliases": ["PSG", "Paris SG"],
+          "quip": "Remarkably young for a European superpower—founded only in 1970 via a merger between Paris FC and Stade Saint-Germain."
+        },
+        {
+          "answer": "AFC Richmond",
+          "tier": "tooclever",
+          "aliases": ["Richmond", "The Greyhounds", "Ted Lasso's Team"],
+          "quip": "Believe! A fictional Premier League club coached by an American college football coach—though Selhurst Park played their stadium on TV."
+        },
+        {
+          "answer": "Brazil National Team",
+          "tier": "tooclever",
+          "aliases": ["Brazil", "Seleção", "Team Brazil"],
+          "quip": "Five World Cups and zero club matches—that's a national team, not a football club!"
+        },
+        {
+          "answer": "Argentina National Team",
+          "tier": "tooclever",
+          "aliases": ["Argentina", "La Albiceleste", "Team Argentina"],
+          "quip": "World champions, yes; a club side, no—Messi had to pick a real club for the other 45 weeks of the year."
+        },
+        {
+          "answer": "Sunday League FC",
+          "tier": "tooclever",
+          "aliases": ["Sunday League", "Pub Team", "Local Pub Team"],
+          "quip": "Kickoff at 10 a.m. on a waterlogged park pitch, half the back four still hungover, and somebody's dad running the line with a rolled-up jumper."
+        },
+        {
+          "answer": "EA FC Ultimate Team",
+          "tier": "tooclever",
+          "aliases": [
+            "FIFA Ultimate Team",
+            "FUT",
+            "FC 25 Ultimate Team",
+            "Ultimate Team"
+          ],
+          "quip": "The only club where Pelé, Erling Haaland, and a random bronze goalkeeper share a dressing room financed entirely by microtransactions."
+        },
+        {
+          "answer": "A Golf Club",
+          "tier": "tooclever",
+          "aliases": ["Golf Club", "9-Iron", "Pitching Wedge"],
+          "quip": "Wrong kind of club entirely—though Gareth Bale might argue it's the better one."
+        },
+        {
+          "answer": "Juventus",
+          "tier": "schooler",
+          "aliases": [
+            "Juve",
+            "Juventus FC",
+            "The Old Lady",
+            "La Vecchia Signora"
+          ],
+          "quip": "Their iconic black-and-white stripes came from Notts County in 1903 after their original pink shirts kept fading in the wash."
+        },
+        {
+          "answer": "AC Milan",
+          "tier": "schooler",
+          "aliases": ["Milan", "Rossoneri", "Associazione Calcio Milan"],
+          "quip": "Founded in 1899 by English expats as the Milan Foot-Ball and Cricket Club—which is why they still spell 'Milan' the English way instead of 'Milano.'"
+        },
+        {
+          "answer": "Inter Milan",
+          "tier": "schooler",
+          "aliases": [
+            "Inter",
+            "Internazionale",
+            "FC Internazionale Milano",
+            "Nerazzurri"
+          ],
+          "quip": "Split from AC Milan in 1908 specifically to welcome foreign players, choosing the name 'Internazionale' to prove the point."
+        },
+        {
+          "answer": "Atlético Madrid",
+          "tier": "schooler",
+          "aliases": [
+            "Atletico",
+            "Atleti",
+            "Atlético de Madrid",
+            "Los Colchoneros"
+          ],
+          "quip": "Nicknamed 'The Mattress Makers' because their red-and-white stripes matched the cheapest mattress ticking cloth in early 20th-century Spain."
+        },
+        {
+          "answer": "Borussia Dortmund",
+          "tier": "schooler",
+          "aliases": ["BVB", "Dortmund", "BVB 09"],
+          "quip": "Named 'Borussia' not out of Prussian patriotism, but after a local Dortmund brewery whose sign hung near the pub where the club was founded in 1909."
+        },
+        {
+          "answer": "Tottenham Hotspur",
+          "tier": "schooler",
+          "aliases": ["Tottenham", "Spurs", "THFC"],
+          "quip": "Named after Sir Henry 'Hotspur' Percy from Shakespeare's Henry IV—and in 1901 became the only non-league club ever to win the FA Cup."
+        },
+        {
+          "answer": "Ajax",
+          "tier": "schooler",
+          "aliases": ["AFC Ajax", "Ajax Amsterdam"],
+          "quip": "Pioneered 'Total Football' in the 1970s under Rinus Michels and Johan Cruyff, winning three straight European Cups."
+        },
+        {
+          "answer": "Inter Miami",
+          "tier": "schooler",
+          "aliases": ["Inter Miami CF"],
+          "quip": "Co-owned by David Beckham and propelled into global superstardom when Lionel Messi arrived in 2023."
+        },
+        {
+          "answer": "LA Galaxy",
+          "tier": "schooler",
+          "aliases": ["Los Angeles Galaxy", "Galaxy"],
+          "quip": "MLS's original Hollywood glamour club, signing David Beckham in 2007 and prompting the league to invent the Designated Player rule."
+        },
+        {
+          "answer": "Boca Juniors",
+          "tier": "schooler",
+          "aliases": ["Boca", "CA Boca Juniors"],
+          "quip": "Legend says they chose blue and yellow in 1907 by agreeing to adopt the flag colors of the next ship sailing into Buenos Aires harbor—it was Swedish."
+        },
+        {
+          "answer": "River Plate",
+          "tier": "schooler",
+          "aliases": ["CA River Plate", "Los Millonarios"],
+          "quip": "Named after the English translation of the Río de la Plata estuary, they share the fiercest derby in world football—the Superclásico—with Boca Juniors."
+        },
+        {
+          "answer": "AS Roma",
+          "tier": "schooler",
+          "aliases": ["Roma", "Giallorossi"],
+          "quip": "Formed in 1927 by merging three Roman clubs to challenge northern Italian dominance; club legend Francesco Totti spent all 25 senior seasons there."
+        },
+        {
+          "answer": "Napoli",
+          "tier": "schooler",
+          "aliases": ["SSC Napoli"],
+          "quip": "Forever linked with Diego Maradona, who delivered their first two Serie A titles in 1987 and 1990—and now lends his name to their stadium."
+        },
+        {
+          "answer": "Lazio",
+          "tier": "schooler",
+          "aliases": ["SS Lazio", "Biancocelesti"],
+          "quip": "Founded in 1900 in Rome, they chose sky blue and white in tribute to Greece, birthplace of the Olympic Games."
+        },
+        {
+          "answer": "Benfica",
+          "tier": "schooler",
+          "aliases": ["SL Benfica", "Sport Lisboa e Benfica"],
+          "quip": "Haunted by the famous 'Béla Guttmann curse'—after the coach left in 1962 declaring they wouldn't win a European final for 100 years, they lost eight straight."
+        },
+        {
+          "answer": "FC Porto",
+          "tier": "schooler",
+          "aliases": ["Porto", "Dragões"],
+          "quip": "Shocked Europe in 2004 by winning the Champions League under a brash 41-year-old manager named José Mourinho."
+        },
+        {
+          "answer": "Sporting CP",
+          "tier": "schooler",
+          "aliases": ["Sporting Lisbon", "Sporting Clube de Portugal"],
+          "quip": "Famous for its Alcochete youth academy, which produced both Luís Figo and Cristiano Ronaldo."
+        },
+        {
+          "answer": "Celtic",
+          "tier": "schooler",
+          "aliases": ["Celtic FC", "Glasgow Celtic", "The Bhoys"],
+          "quip": "In 1967 their 'Lisbon Lions' became the first British club to win the European Cup—with every single player born within 30 miles of Celtic Park."
+        },
+        {
+          "answer": "Rangers",
+          "tier": "schooler",
+          "aliases": ["Rangers FC", "Glasgow Rangers"],
+          "quip": "Half of Glasgow's storied Old Firm derby, boasting more top-flight league titles than almost any club on Earth."
+        },
+        {
+          "answer": "Sevilla",
+          "tier": "schooler",
+          "aliases": ["Sevilla FC"],
+          "quip": "Unrivaled kings of the UEFA Europa League, lifting the trophy a record seven times."
+        },
+        {
+          "answer": "Valencia",
+          "tier": "schooler",
+          "aliases": ["Valencia CF", "Los Che"],
+          "quip": "Feature a black bat atop their crest—a 13th-century symbol of King James I's conquest of Valencia."
+        },
+        {
+          "answer": "Athletic Bilbao",
+          "tier": "schooler",
+          "aliases": ["Athletic Club", "Bilbao"],
+          "quip": "One of only three clubs never relegated from La Liga, despite fielding exclusively players born or trained in the Basque Country."
+        },
+        {
+          "answer": "Newcastle United",
+          "tier": "schooler",
+          "aliases": ["Newcastle", "NUFC", "The Magpies", "Toon"],
+          "quip": "Named after the castle built in 1080 and famous for the fiercely loyal 'Toon Army' packing St James' Park."
+        },
+        {
+          "answer": "Aston Villa",
+          "tier": "schooler",
+          "aliases": ["Villa", "AVFC", "The Villans"],
+          "quip": "Co-founders of the English Football League in 1888 and surprise 1982 European Cup winners."
+        },
+        {
+          "answer": "Everton",
+          "tier": "schooler",
+          "aliases": ["Everton FC", "EFC", "The Toffees"],
+          "quip": "Have spent more seasons in England's top flight than any other club, earning their nickname from a Victorian toffee shop near Goodison Park."
+        },
+        {
+          "answer": "West Ham United",
+          "tier": "schooler",
+          "aliases": ["West Ham", "WHUFC", "The Hammers", "The Irons"],
+          "quip": "Started in 1895 as Thames Ironworks FC, and supplied England's captain and all four goalscorers in the 1966 World Cup final."
+        },
+        {
+          "answer": "Leicester City",
+          "tier": "schooler",
+          "aliases": ["Leicester", "LCFC", "The Foxes"],
+          "quip": "Pulled off the greatest upset in modern sports history by winning the 2015–16 Premier League at 5,000-to-1 preseason odds."
+        },
+        {
+          "answer": "Nottingham Forest",
+          "tier": "schooler",
+          "aliases": ["Forest", "NFFC"],
+          "quip": "The only club to win more European Cups (two, back-to-back under Brian Clough in 1979–80) than domestic top-flight league titles (one)."
+        },
+        {
+          "answer": "Leeds United",
+          "tier": "schooler",
+          "aliases": ["Leeds", "LUFC"],
+          "quip": "Dominated English football under Don Revie in the late 1960s and early '70s before a dramatic financial collapse sent them tumbling out of the Premier League in 2004."
+        },
+        {
+          "answer": "Olympique de Marseille",
+          "tier": "schooler",
+          "aliases": ["Marseille", "OM"],
+          "quip": "Became the first French club to lift the UEFA Champions League in 1993."
+        },
+        {
+          "answer": "Olympique Lyonnais",
+          "tier": "schooler",
+          "aliases": ["Lyon", "OL"],
+          "quip": "Dominated France with seven consecutive Ligue 1 titles in the 2000s, while their women's side built the greatest dynasty in European club football."
+        },
+        {
+          "answer": "AS Monaco",
+          "tier": "schooler",
+          "aliases": ["Monaco"],
+          "quip": "Based in the tiny principality of Monaco yet competing in France's Ligue 1, serving as a launchpad for Thierry Henry and Kylian Mbappé."
+        },
+        {
+          "answer": "PSV Eindhoven",
+          "tier": "schooler",
+          "aliases": ["PSV", "Eindhoven"],
+          "quip": "Founded in 1913 as the Philips Sport Vereniging for employees of the Dutch electronics giant."
+        },
+        {
+          "answer": "Feyenoord",
+          "tier": "schooler",
+          "aliases": ["Feyenoord Rotterdam"],
+          "quip": "Rotterdam's working-class giants became the first Dutch club to win the European Cup in 1970."
+        },
+        {
+          "answer": "Bayer Leverkusen",
+          "tier": "schooler",
+          "aliases": ["Leverkusen", "Bayer 04 Leverkusen"],
+          "quip": "Shook off decades of 'Neverkusen' jokes by storming to the 2023–24 Bundesliga title without losing a single league match."
+        },
+        {
+          "answer": "RB Leipzig",
+          "tier": "schooler",
+          "aliases": ["Leipzig", "RasenBallsport Leipzig"],
+          "quip": "Because German rules ban corporate names in club titles, Red Bull named the club 'RasenBallsport' ('Lawn Ball Sport') to keep the initials RB."
+        },
+        {
+          "answer": "Santos",
+          "tier": "schooler",
+          "aliases": ["Santos FC"],
+          "quip": "The coastal Brazilian club where Pelé scored over 1,000 goals—and later the launching pad for Neymar."
+        },
+        {
+          "answer": "Flamengo",
+          "tier": "schooler",
+          "aliases": ["CR Flamengo"],
+          "quip": "Rio de Janeiro's red-and-black powerhouse boasts an estimated 40+ million supporters, making it Brazil's most popular club."
+        },
+        {
+          "answer": "Al-Nassr",
+          "tier": "schooler",
+          "aliases": ["Al Nassr FC"],
+          "quip": "Riyadh's yellow-and-blue club ignited the Saudi Pro League boom by signing Cristiano Ronaldo in late 2022."
+        },
+        {
+          "answer": "Fiorentina",
+          "tier": "schooler",
+          "aliases": ["ACF Fiorentina", "La Viola"],
+          "quip": "Florence's famous purple shirts reportedly began in 1929 after a laundry mishap blended their original red-and-white kits together."
+        },
+        {
+          "answer": "Wrexham",
+          "tier": "rare",
+          "aliases": ["Wrexham AFC"],
+          "quip": "Wales's oldest club (founded 1864) became a global household name after actors Ryan Reynolds and Rob McElhenney bought it in 2021."
+        },
+        {
+          "answer": "Brighton & Hove Albion",
+          "tier": "rare",
+          "aliases": ["Brighton", "BHAFC", "The Seagulls"],
+          "quip": "Nearly vanished from the Football League in 1997 before data-driven recruitment turned them into Premier League regulars."
+        },
+        {
+          "answer": "Crystal Palace",
+          "tier": "rare",
+          "aliases": ["Palace", "CPFC", "The Eagles"],
+          "quip": "Named after the giant glass-and-iron exhibition hall from the 1851 Great Exhibition, whose grounds hosted their original pitch."
+        },
+        {
+          "answer": "Fulham",
+          "tier": "rare",
+          "aliases": ["Fulham FC", "The Cottagers"],
+          "quip": "London's oldest professional football club (1879), still playing along the Thames at Craven Cottage."
+        },
+        {
+          "answer": "Brentford",
+          "tier": "rare",
+          "aliases": ["Brentford FC", "The Bees"],
+          "quip": "Used analytics inspired by baseball's 'Moneyball' to climb from England's fourth tier to the Premier League."
+        },
+        {
+          "answer": "Wolverhampton Wanderers",
+          "tier": "rare",
+          "aliases": ["Wolves", "WWFC"],
+          "quip": "Their famous 1950s floodlit friendlies against Honvéd and Spartak Moscow directly inspired the creation of the European Cup."
+        },
+        {
+          "answer": "AFC Bournemouth",
+          "tier": "rare",
+          "aliases": ["Bournemouth", "The Cherries"]
+        },
+        {
+          "answer": "Southampton",
+          "tier": "rare",
+          "aliases": ["Southampton FC", "The Saints"],
+          "quip": "Founded in 1885 by members of St. Mary's Church Young Men's Association—hence the nickname 'The Saints.'"
+        },
+        {
+          "answer": "Burnley",
+          "tier": "rare",
+          "aliases": ["Burnley FC", "The Clarets"],
+          "quip": "One of the twelve founding members of the Football League in 1888."
+        },
+        {
+          "answer": "Sheffield United",
+          "tier": "rare",
+          "aliases": ["The Blades", "SUFC"],
+          "quip": "Play at Bramall Lane, the world's oldest major stadium still hosting professional football (opened 1855)."
+        },
+        {
+          "answer": "Sheffield Wednesday",
+          "tier": "rare",
+          "aliases": ["The Owls", "SWFC"],
+          "quip": "Named after the day of the week in 1867 when local craftsmen had their half-day off to play cricket and football."
+        },
+        {
+          "answer": "Sunderland",
+          "tier": "rare",
+          "aliases": ["Sunderland AFC", "SAFC", "The Black Cats"],
+          "quip": "Won six English league titles before World War II and starred in the poignant Netflix docuseries 'Sunderland 'Til I Die.'"
+        },
+        {
+          "answer": "Middlesbrough",
+          "tier": "rare",
+          "aliases": ["Boro", "Middlesbrough FC"]
+        },
+        {
+          "answer": "Norwich City",
+          "tier": "rare",
+          "aliases": ["Norwich", "The Canaries"],
+          "quip": "Named after the canary birds bred by Flemish weavers who settled in Norfolk in the 16th century."
+        },
+        {
+          "answer": "Ipswich Town",
+          "tier": "rare",
+          "aliases": ["Ipswich", "The Tractor Boys"],
+          "quip": "Won the English league title under Alf Ramsey and the 1981 UEFA Cup under Bobby Robson—two future England managers."
+        },
+        {
+          "answer": "Watford",
+          "tier": "rare",
+          "aliases": ["Watford FC", "The Hornets"],
+          "quip": "Famously bought in 1976 by lifelong fan Elton John, who bankrolled their meteoric rise from the Fourth Division to the First."
+        },
+        {
+          "answer": "Stoke City",
+          "tier": "rare",
+          "aliases": ["Stoke", "The Potters"],
+          "quip": "Founded in 1863, making them the oldest club in the Football League—and forever tied to 'a cold rainy night in Stoke.'"
+        },
+        {
+          "answer": "West Bromwich Albion",
+          "tier": "rare",
+          "aliases": ["West Brom", "WBA", "The Baggies"]
+        },
+        {
+          "answer": "Blackburn Rovers",
+          "tier": "rare",
+          "aliases": ["Blackburn", "BRFC"],
+          "quip": "One of only seven clubs ever to win the Premier League, lifting the trophy in 1995 behind Alan Shearer's goals."
+        },
+        {
+          "answer": "Bolton Wanderers",
+          "tier": "rare",
+          "aliases": ["Bolton", "BWFC"]
+        },
+        {
+          "answer": "Derby County",
+          "tier": "rare",
+          "aliases": ["Derby", "The Rams"],
+          "quip": "Two-time English champions under Brian Clough—and also owners of the Premier League's lowest-ever points total (11 in 2007–08)."
+        },
+        {
+          "answer": "Birmingham City",
+          "tier": "rare",
+          "aliases": ["Birmingham", "BCFC"]
+        },
+        {
+          "answer": "Coventry City",
+          "tier": "rare",
+          "aliases": ["Coventry", "The Sky Blues"]
+        },
+        {
+          "answer": "Portsmouth",
+          "tier": "rare",
+          "aliases": ["Pompey", "Portsmouth FC"]
+        },
+        {
+          "answer": "Real Sociedad",
+          "tier": "rare",
+          "aliases": ["La Real", "Sociedad"],
+          "quip": "San Sebastián's pride won back-to-back La Liga titles in 1981 and 1982."
+        },
+        {
+          "answer": "Villarreal",
+          "tier": "rare",
+          "aliases": ["Villarreal CF", "Yellow Submarine"],
+          "quip": "Hailing from a town of just 50,000 people, they beat Manchester United on penalties to win the 2021 Europa League."
+        },
+        {
+          "answer": "Real Betis",
+          "tier": "rare",
+          "aliases": ["Betis", "Real Betis Balompié"],
+          "quip": "Seville's green-and-white half, named after the Roman name for the Guadalquivir River (Baetis)."
+        },
+        {
+          "answer": "Celta Vigo",
+          "tier": "rare",
+          "aliases": ["Celta", "RC Celta de Vigo"]
+        },
+        {
+          "answer": "Espanyol",
+          "tier": "rare",
+          "aliases": ["RCD Espanyol"]
+        },
+        {
+          "answer": "Deportivo La Coruña",
+          "tier": "rare",
+          "aliases": ["Deportivo", "Depor", "Super Depor"],
+          "quip": "Shocked Spain by winning La Liga in 2000 and famously overturned a 4–1 deficit against AC Milan in 2004."
+        },
+        {
+          "answer": "Girona",
+          "tier": "rare",
+          "aliases": ["Girona FC"]
+        },
+        {
+          "answer": "RCD Mallorca",
+          "tier": "rare",
+          "aliases": ["Mallorca"]
+        },
+        {
+          "answer": "Osasuna",
+          "tier": "rare",
+          "aliases": ["CA Osasuna"],
+          "quip": "Their name means 'health' or 'strength' in Basque—the only La Liga club with a Basque-language name."
+        },
+        {
+          "answer": "Getafe",
+          "tier": "rare",
+          "aliases": ["Getafe CF"]
+        },
+        {
+          "answer": "Atalanta",
+          "tier": "rare",
+          "aliases": ["Atalanta BC"],
+          "quip": "Bergamo's attacking juggernaut ended Bayer Leverkusen's 51-match unbeaten streak to win the 2024 Europa League."
+        },
+        {
+          "answer": "Bologna",
+          "tier": "rare",
+          "aliases": ["Bologna FC", "Bologna FC 1909"],
+          "quip": "Seven-time Serie A champions who returned to the Champions League in 2024 after a 60-year wait."
+        },
+        {
+          "answer": "Torino",
+          "tier": "rare",
+          "aliases": ["Torino FC", "Il Toro"],
+          "quip": "Their legendary 'Grande Torino' squad won five straight Serie A titles before the tragic 1949 Superga air disaster claimed the team."
+        },
+        {
+          "answer": "Sampdoria",
+          "tier": "rare",
+          "aliases": ["UC Sampdoria"],
+          "quip": "Wear one of football's most beloved shirts—royal blue crossed by white, red, and black horizontal bands—and won Serie A in 1991."
+        },
+        {
+          "answer": "Parma",
+          "tier": "rare",
+          "aliases": ["Parma Calcio 1913", "Parma FC"],
+          "quip": "A 1990s European powerhouse boasting Buffon, Cannavaro, Thuram, and Crespo before financial collapse forced a rebirth from Serie D."
+        },
+        {
+          "answer": "Udinese",
+          "tier": "rare",
+          "aliases": ["Udinese Calcio"]
+        },
+        {
+          "answer": "Genoa",
+          "tier": "rare",
+          "aliases": ["Genoa CFC"],
+          "quip": "Founded in 1893, Italy's oldest active football club and winners of the very first Italian championship in 1898."
+        },
+        {
+          "answer": "Palermo",
+          "tier": "rare",
+          "aliases": ["Palermo FC"],
+          "quip": "Instantly recognizable in their bright pink-and-black kits, representing Sicily's capital."
+        },
+        {
+          "answer": "Cagliari",
+          "tier": "rare",
+          "aliases": ["Cagliari Calcio"],
+          "quip": "Sardinia's sole Serie A champions, lifted to the 1970 Scudetto by Italian scoring legend Gigi Riva."
+        },
+        {
+          "answer": "Como",
+          "tier": "rare",
+          "aliases": ["Como 1907"],
+          "quip": "Play in a picturesque stadium right on the shore of Lake Como, attracting Hollywood visitors after returning to Serie A."
+        },
+        {
+          "answer": "Eintracht Frankfurt",
+          "tier": "rare",
+          "aliases": ["Frankfurt", "SGE"],
+          "quip": "Lifted the 2022 Europa League after turning Barcelona's Camp Nou white with 30,000 traveling fans in the quarterfinals."
+        },
+        {
+          "answer": "Schalke 04",
+          "tier": "rare",
+          "aliases": ["FC Schalke 04", "Schalke"],
+          "quip": "Deeply rooted in the Ruhr valley's coal-mining heritage, with a tunnel inside their stadium styled like a mine shaft."
+        },
+        {
+          "answer": "Hamburger SV",
+          "tier": "rare",
+          "aliases": ["Hamburg", "HSV"],
+          "quip": "Known as the Bundesliga's 'Dinosaur' for keeping a stadium clock ticking through 54 consecutive top-flight seasons until their 2018 relegation."
+        },
+        {
+          "answer": "Werder Bremen",
+          "tier": "rare",
+          "aliases": ["Bremen", "SV Werder Bremen"]
+        },
+        {
+          "answer": "VfB Stuttgart",
+          "tier": "rare",
+          "aliases": ["Stuttgart"]
+        },
+        {
+          "answer": "Borussia Mönchengladbach",
+          "tier": "rare",
+          "aliases": ["Gladbach", "Mönchengladbach", "BMG"],
+          "quip": "Won five Bundesliga titles in the 1970s with fearless youth football, earning the nickname 'Die Fohlen' (The Foals)."
+        },
+        {
+          "answer": "VfL Wolfsburg",
+          "tier": "rare",
+          "aliases": ["Wolfsburg"],
+          "quip": "Founded in 1945 for workers at the Volkswagen factory—and surprise 2009 Bundesliga champions."
+        },
+        {
+          "answer": "SC Freiburg",
+          "tier": "rare",
+          "aliases": ["Freiburg"]
+        },
+        {
+          "answer": "Union Berlin",
+          "tier": "rare",
+          "aliases": ["1. FC Union Berlin"],
+          "quip": "Fans literally donated blood to raise money for the club in 2004 and volunteered 140,000 hours of labor to rebuild their stadium."
+        },
+        {
+          "answer": "FC St. Pauli",
+          "tier": "rare",
+          "aliases": ["St. Pauli", "Sankt Pauli"],
+          "quip": "Hamburg's counterculture cult club adopted the skull-and-crossbones Jolly Roger flag in the 1980s and became a global symbol of anti-fascist fandom."
+        },
+        {
+          "answer": "1. FC Köln",
+          "tier": "rare",
+          "aliases": ["FC Cologne", "Cologne", "Köln"],
+          "quip": "Their live club mascot is a real billy goat named Hennes, originally gifted by a circus director in 1950."
+        },
+        {
+          "answer": "LOSC Lille",
+          "tier": "rare",
+          "aliases": ["Lille", "Lille OSC"],
+          "quip": "Upset billionaire-backed PSG to win the 2020–21 Ligue 1 title."
+        },
+        {
+          "answer": "OGC Nice",
+          "tier": "rare",
+          "aliases": ["Nice"]
+        },
+        {
+          "answer": "Stade Rennais",
+          "tier": "rare",
+          "aliases": ["Rennes", "Stade Rennais FC"]
+        },
+        {
+          "answer": "RC Lens",
+          "tier": "rare",
+          "aliases": ["Lens"]
+        },
+        {
+          "answer": "AS Saint-Étienne",
+          "tier": "rare",
+          "aliases": ["Saint-Étienne", "ASSE", "Les Verts"],
+          "quip": "France's ten-time champions dominated the 1960s and '70s and still evoke nostalgia for their famous square goalposts at the 1976 European Cup final."
+        },
+        {
+          "answer": "Girondins de Bordeaux",
+          "tier": "rare",
+          "aliases": ["Bordeaux", "FC Girondins de Bordeaux"]
+        },
+        {
+          "answer": "FC Nantes",
+          "tier": "rare",
+          "aliases": ["Nantes"]
+        },
+        {
+          "answer": "Galatasaray",
+          "tier": "rare",
+          "aliases": ["Galatasaray SK", "Gala", "Cimbom"],
+          "quip": "Founded in 1905 by high-school students in Istanbul, they became the first Turkish club to win a European trophy in 2000."
+        },
+        {
+          "answer": "Fenerbahçe",
+          "tier": "rare",
+          "aliases": ["Fenerbahçe SK", "Fener"],
+          "quip": "Based on the Asian side of Istanbul, named after the historic lighthouse ('Fener') on Kadıköy's cape."
+        },
+        {
+          "answer": "Beşiktaş",
+          "tier": "rare",
+          "aliases": ["Beşiktaş JK", "Black Eagles"],
+          "quip": "Turkey's oldest sports club (1903), whose fans once set a world record for stadium crowd noise."
+        },
+        {
+          "answer": "Club Brugge",
+          "tier": "rare",
+          "aliases": ["Brugge", "Club Brugge KV"]
+        },
+        {
+          "answer": "RSC Anderlecht",
+          "tier": "rare",
+          "aliases": ["Anderlecht"],
+          "quip": "Belgium's most decorated club, winning 34 league titles and three European trophies in their royal purple kits."
+        },
+        {
+          "answer": "Olympiacos",
+          "tier": "rare",
+          "aliases": ["Olympiacos FC", "Olympiakos"],
+          "quip": "Piraeus's dominant force won the 2024 UEFA Conference League—the first major European club trophy ever claimed by a Greek side."
+        },
+        {
+          "answer": "Panathinaikos",
+          "tier": "rare",
+          "aliases": ["Panathinaikos FC", "PAO"]
+        },
+        {
+          "answer": "Red Bull Salzburg",
+          "tier": "rare",
+          "aliases": ["FC Red Bull Salzburg", "Salzburg", "RB Salzburg"]
+        },
+        {
+          "answer": "FC Basel",
+          "tier": "rare",
+          "aliases": ["Basel"],
+          "quip": "Switzerland's red-and-blue giants—and the club whose colors reportedly inspired Joan Gamper when he founded FC Barcelona."
+        },
+        {
+          "answer": "Shakhtar Donetsk",
+          "tier": "rare",
+          "aliases": ["Shakhtar"],
+          "quip": "Originally founded by Donbas coal miners, they have played in exile away from Donetsk since 2014 while still regularly competing in the Champions League."
+        },
+        {
+          "answer": "Dynamo Kyiv",
+          "tier": "rare",
+          "aliases": ["FC Dynamo Kyiv", "Dynamo Kiev"],
+          "quip": "Ukraine's most storied club, coached by tactical visionary Valeriy Lobanovskyi to two European Cup Winners' Cups."
+        },
+        {
+          "answer": "Red Star Belgrade",
+          "tier": "rare",
+          "aliases": ["Crvena Zvezda", "FK Crvena Zvezda"],
+          "quip": "Yugoslavia's 1991 European Cup winners, famous for the intimidating concrete tunnel leading onto the 'Marakana' pitch."
+        },
+        {
+          "answer": "Dinamo Zagreb",
+          "tier": "rare",
+          "aliases": ["GNK Dinamo Zagreb"]
+        },
+        {
+          "answer": "Slavia Prague",
+          "tier": "rare",
+          "aliases": ["SK Slavia Prague", "Slavia Praha"]
+        },
+        {
+          "answer": "Sparta Prague",
+          "tier": "rare",
+          "aliases": ["AC Sparta Prague", "Sparta Praha"]
+        },
+        {
+          "answer": "FC Copenhagen",
+          "tier": "rare",
+          "aliases": ["Copenhagen", "FCK", "FC København"]
+        },
+        {
+          "answer": "Bodø/Glimt",
+          "tier": "rare",
+          "aliases": ["FK Bodø/Glimt", "Bodo Glimt"],
+          "quip": "Based just north of the Arctic Circle in Norway, they thrashed José Mourinho's Roma 6–1 in 2021 while fans waved giant yellow toothbrushes."
+        },
+        {
+          "answer": "AZ Alkmaar",
+          "tier": "rare",
+          "aliases": ["AZ", "Alkmaar"]
+        },
+        {
+          "answer": "SC Braga",
+          "tier": "rare",
+          "aliases": ["Braga", "Sporting de Braga"]
+        },
+        {
+          "answer": "Club América",
+          "tier": "rare",
+          "aliases": ["América", "Las Águilas", "CF América"],
+          "quip": "Mexico's most successful and polarizing club, packing the colossal Estadio Azteca under the motto 'Ódiame más' ('Hate me more')."
+        },
+        {
+          "answer": "Chivas Guadalajara",
+          "tier": "rare",
+          "aliases": ["Chivas", "CD Guadalajara", "Guadalajara"],
+          "quip": "Pride themselves on a strict 100+ year tradition of fielding exclusively Mexican players."
+        },
+        {
+          "answer": "Cruz Azul",
+          "tier": "rare",
+          "aliases": ["La Máquina"],
+          "quip": "Founded in 1927 by workers at a cement company in Hidalgo—their full name still carries the cement cooperative."
+        },
+        {
+          "answer": "Tigres UANL",
+          "tier": "rare",
+          "aliases": ["Tigres", "Club Tigres"]
+        },
+        {
+          "answer": "CF Monterrey",
+          "tier": "rare",
+          "aliases": ["Monterrey", "Rayados"]
+        },
+        {
+          "answer": "New York Red Bulls",
+          "tier": "rare",
+          "aliases": ["NYRB", "Red Bulls", "MetroStars"],
+          "quip": "Originally MLS charter members the MetroStars before Red Bull bought and rebranded them in 2006."
+        },
+        {
+          "answer": "Seattle Sounders",
+          "tier": "rare",
+          "aliases": ["Seattle Sounders FC", "Sounders"],
+          "quip": "In 2022 became the first MLS club to win the modern CONCACAF Champions League."
+        },
+        {
+          "answer": "Atlanta United",
+          "tier": "rare",
+          "aliases": ["Atlanta United FC"],
+          "quip": "Shattered MLS attendance records from day one, routinely drawing over 70,000 fans to Mercedes-Benz Stadium."
+        },
+        {
+          "answer": "Los Angeles FC",
+          "tier": "rare",
+          "aliases": ["LAFC"]
+        },
+        {
+          "answer": "New York City FC",
+          "tier": "rare",
+          "aliases": ["NYCFC"],
+          "quip": "Won MLS Cup in 2021 while playing most of their home matches on a converted infield at Yankee Stadium."
+        },
+        {
+          "answer": "Portland Timbers",
+          "tier": "rare",
+          "aliases": ["Timbers"],
+          "quip": "After every Timbers goal, mascot Timber Joey saws off a fresh wooden slab from a giant Douglas fir log."
+        },
+        {
+          "answer": "Corinthians",
+          "tier": "rare",
+          "aliases": ["SC Corinthians Paulista", "Timão"],
+          "quip": "Founded in 1910 by São Paulo railway workers inspired by a tour of London's amateur Corinthian FC."
+        },
+        {
+          "answer": "São Paulo",
+          "tier": "rare",
+          "aliases": ["São Paulo FC", "SPFC"],
+          "quip": "Three-time Copa Libertadores and three-time world club champions—and home to Rogério Ceni, the goalkeeper who scored 131 career goals."
+        },
+        {
+          "answer": "Palmeiras",
+          "tier": "rare",
+          "aliases": ["SE Palmeiras", "Verdão"],
+          "quip": "Founded by Italian immigrants in São Paulo as Palestra Itália before World War II forced a name change in 1942."
+        },
+        {
+          "answer": "Fluminense",
+          "tier": "rare",
+          "aliases": ["Fluminense FC", "Flu"]
+        },
+        {
+          "answer": "Grêmio",
+          "tier": "rare",
+          "aliases": ["Grêmio FBPA"]
+        },
+        {
+          "answer": "Botafogo",
+          "tier": "rare",
+          "aliases": ["Botafogo FR"],
+          "quip": "Supplied more players to Brazil's World Cup-winning squads—including Garrincha and Jairzinho—than any other club."
+        },
+        {
+          "answer": "Peñarol",
+          "tier": "rare",
+          "aliases": ["CA Peñarol"],
+          "quip": "Montevideo's five-time Copa Libertadores champions, named the South American Club of the 20th Century by the IFFHS."
+        },
+        {
+          "answer": "Nacional",
+          "tier": "rare",
+          "aliases": ["Club Nacional de Football", "Nacional Montevideo"],
+          "quip": "Uruguay's three-time world club champions and fierce Montevideo rivals of Peñarol."
+        },
+        {
+          "answer": "Al-Hilal",
+          "tier": "rare",
+          "aliases": ["Al Hilal SFC", "Al-Hilal FC"],
+          "quip": "Asia's most decorated club, winning four AFC Champions League titles and setting a world-record 34-match winning streak in 2023–24."
+        },
+        {
+          "answer": "Al-Ittihad",
+          "tier": "rare",
+          "aliases": ["Al Ittihad Club", "Al-Ittihad Jeddah"]
+        },
+        {
+          "answer": "Al Ahly",
+          "tier": "rare",
+          "aliases": ["Al Ahly SC", "Al Ahly Cairo"],
+          "quip": "Cairo's 'Club of the Century' has won more CAF Champions League titles and overall major trophies than almost any club on the planet."
+        },
+        {
+          "answer": "Vissel Kobe",
+          "tier": "rare",
+          "aliases": ["Kobe"]
+        },
+        {
+          "answer": "Urawa Red Diamonds",
+          "tier": "rare",
+          "aliases": ["Urawa Reds"]
+        },
+        {
+          "answer": "Millwall",
+          "tier": "deepcut",
+          "aliases": ["Millwall FC", "The Lions"],
+          "quip": "Famous for their defiant terrace chant 'No one likes us, we don't care,' rooted in London's docklands."
+        },
+        {
+          "answer": "Queens Park Rangers",
+          "tier": "deepcut",
+          "aliases": ["QPR"]
+        },
+        {
+          "answer": "Charlton Athletic",
+          "tier": "deepcut",
+          "aliases": ["Charlton"]
+        },
+        {
+          "answer": "Hull City",
+          "tier": "deepcut",
+          "aliases": ["Hull", "The Tigers"]
+        },
+        {
+          "answer": "Preston North End",
+          "tier": "deepcut",
+          "aliases": ["Preston", "PNE"],
+          "quip": "England's original 'Invincibles'—winning the inaugural 1888–89 Football League and FA Cup double without losing a single game."
+        },
+        {
+          "answer": "Bristol City",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Cardiff City",
+          "tier": "deepcut",
+          "aliases": ["Cardiff", "The Bluebirds"],
+          "quip": "The only non-English club ever to win the FA Cup, taking the trophy back to Wales in 1927."
+        },
+        {
+          "answer": "Swansea City",
+          "tier": "deepcut",
+          "aliases": ["Swansea", "The Swans"]
+        },
+        {
+          "answer": "Luton Town",
+          "tier": "deepcut",
+          "aliases": ["Luton", "The Hatters"],
+          "quip": "Famous for Kenilworth Road's away entrance tucked literally between terraced brick row houses."
+        },
+        {
+          "answer": "Huddersfield Town",
+          "tier": "deepcut",
+          "aliases": ["Huddersfield", "The Terriers"],
+          "quip": "The first club to win three consecutive English league titles (1924–26) under tactical pioneer Herbert Chapman."
+        },
+        {
+          "answer": "Wigan Athletic",
+          "tier": "deepcut",
+          "aliases": ["Wigan", "The Latics"],
+          "quip": "Pulled off a stunning 2013 FA Cup Final upset over Manchester City—then got relegated from the Premier League three days later."
+        },
+        {
+          "answer": "Reading",
+          "tier": "deepcut",
+          "aliases": ["Reading FC", "The Royals"]
+        },
+        {
+          "answer": "Swindon Town",
+          "tier": "deepcut",
+          "aliases": ["Swindon"]
+        },
+        {
+          "answer": "Oxford United",
+          "tier": "deepcut",
+          "aliases": ["Oxford"]
+        },
+        {
+          "answer": "Plymouth Argyle",
+          "tier": "deepcut",
+          "aliases": ["Plymouth", "Argyle"]
+        },
+        {
+          "answer": "Barnsley",
+          "tier": "deepcut",
+          "aliases": ["Barnsley FC"]
+        },
+        {
+          "answer": "Blackpool",
+          "tier": "deepcut",
+          "aliases": ["Blackpool FC", "The Tangerines"]
+        },
+        {
+          "answer": "Bradford City",
+          "tier": "deepcut",
+          "aliases": ["Bradford"]
+        },
+        {
+          "answer": "Rotherham United",
+          "tier": "deepcut",
+          "aliases": ["Rotherham"]
+        },
+        {
+          "answer": "Peterborough United",
+          "tier": "deepcut",
+          "aliases": ["Peterborough", "Posh"]
+        },
+        {
+          "answer": "Milton Keynes Dons",
+          "tier": "deepcut",
+          "aliases": ["MK Dons"],
+          "quip": "Formed in 2004 after the controversial relocation of Wimbledon FC 56 miles north—sparking fans to create AFC Wimbledon in protest."
+        },
+        {
+          "answer": "AFC Wimbledon",
+          "tier": "deepcut",
+          "aliases": ["Wimbledon", "The Dons"],
+          "quip": "Founded from scratch by furious supporters in 2002 after their original club was relocated, climbing six divisions back into the Football League."
+        },
+        {
+          "answer": "Wycombe Wanderers",
+          "tier": "deepcut",
+          "aliases": ["Wycombe"]
+        },
+        {
+          "answer": "Notts County",
+          "tier": "deepcut",
+          "aliases": ["Notts County FC"],
+          "quip": "Founded in 1862, the world's oldest professional association football club—and the club that gifted Juventus its black-and-white stripes."
+        },
+        {
+          "answer": "Oldham Athletic",
+          "tier": "deepcut",
+          "aliases": ["Oldham"]
+        },
+        {
+          "answer": "Stockport County",
+          "tier": "deepcut",
+          "aliases": ["Stockport"]
+        },
+        {
+          "answer": "Tranmere Rovers",
+          "tier": "deepcut",
+          "aliases": ["Tranmere"]
+        },
+        {
+          "answer": "Crewe Alexandra",
+          "tier": "deepcut",
+          "aliases": ["Crewe"]
+        },
+        {
+          "answer": "Grimsby Town",
+          "tier": "deepcut",
+          "aliases": ["Grimsby"]
+        },
+        {
+          "answer": "Carlisle United",
+          "tier": "deepcut",
+          "aliases": ["Carlisle"]
+        },
+        {
+          "answer": "Exeter City",
+          "tier": "deepcut",
+          "aliases": ["Exeter"]
+        },
+        {
+          "answer": "Leyton Orient",
+          "tier": "deepcut",
+          "aliases": ["Orient"]
+        },
+        {
+          "answer": "Mansfield Town",
+          "tier": "deepcut",
+          "aliases": ["Mansfield"]
+        },
+        {
+          "answer": "Northampton Town",
+          "tier": "deepcut",
+          "aliases": ["Northampton", "The Cobblers"]
+        },
+        {
+          "answer": "Lincoln City",
+          "tier": "deepcut",
+          "aliases": ["Lincoln"]
+        },
+        {
+          "answer": "Port Vale",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Shrewsbury Town",
+          "tier": "deepcut",
+          "aliases": ["Shrewsbury"]
+        },
+        {
+          "answer": "Bristol Rovers",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Gillingham",
+          "tier": "deepcut",
+          "aliases": ["Gillingham FC"]
+        },
+        {
+          "answer": "Colchester United",
+          "tier": "deepcut",
+          "aliases": ["Colchester"]
+        },
+        {
+          "answer": "Doncaster Rovers",
+          "tier": "deepcut",
+          "aliases": ["Doncaster"]
+        },
+        {
+          "answer": "Walsall",
+          "tier": "deepcut",
+          "aliases": ["Walsall FC"]
+        },
+        {
+          "answer": "Forest Green Rovers",
+          "tier": "deepcut",
+          "aliases": ["FGR"],
+          "quip": "Recognized by FIFA and the UN as the world's greenest football club, serving an all-vegan matchday menu on an organic solar-powered pitch."
+        },
+        {
+          "answer": "Salford City",
+          "tier": "deepcut",
+          "aliases": ["Salford"],
+          "quip": "Co-owned by Manchester United's famous 'Class of '92'—including Gary Neville, Ryan Giggs, Paul Scholes, and David Beckham."
+        },
+        {
+          "answer": "Chesterfield",
+          "tier": "deepcut",
+          "aliases": ["Chesterfield FC"]
+        },
+        {
+          "answer": "Southend United",
+          "tier": "deepcut",
+          "aliases": ["Southend"]
+        },
+        {
+          "answer": "Scunthorpe United",
+          "tier": "deepcut",
+          "aliases": ["Scunthorpe"]
+        },
+        {
+          "answer": "York City",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Hartlepool United",
+          "tier": "deepcut",
+          "aliases": ["Hartlepool"]
+        },
+        {
+          "answer": "Accrington Stanley",
+          "tier": "deepcut",
+          "aliases": ["Accrington"],
+          "quip": "Immortalized across Britain by a 1989 milk commercial: 'Accrington Stanley, who are they?' 'Exactly!'"
+        },
+        {
+          "answer": "Fleetwood Town",
+          "tier": "deepcut",
+          "aliases": ["Fleetwood"]
+        },
+        {
+          "answer": "Stevenage",
+          "tier": "deepcut",
+          "aliases": ["Stevenage FC"]
+        },
+        {
+          "answer": "Crawley Town",
+          "tier": "deepcut",
+          "aliases": ["Crawley"]
+        },
+        {
+          "answer": "Dagenham & Redbridge",
+          "tier": "deepcut",
+          "aliases": ["Dagenham"]
+        },
+        {
+          "answer": "Torquay United",
+          "tier": "deepcut",
+          "aliases": ["Torquay"]
+        },
+        {
+          "answer": "Yeovil Town",
+          "tier": "deepcut",
+          "aliases": ["Yeovil"]
+        },
+        {
+          "answer": "Aldershot Town",
+          "tier": "deepcut",
+          "aliases": ["Aldershot"]
+        },
+        {
+          "answer": "Barnet",
+          "tier": "deepcut",
+          "aliases": ["Barnet FC"]
+        },
+        {
+          "answer": "Rochdale",
+          "tier": "deepcut",
+          "aliases": ["Rochdale AFC"]
+        },
+        {
+          "answer": "Bury",
+          "tier": "deepcut",
+          "aliases": ["Bury FC"]
+        },
+        {
+          "answer": "Aberdeen",
+          "tier": "deepcut",
+          "aliases": ["Aberdeen FC"],
+          "quip": "Alex Ferguson's proving ground—he led them to topple Real Madrid in the 1983 European Cup Winners' Cup final."
+        },
+        {
+          "answer": "Heart of Midlothian",
+          "tier": "deepcut",
+          "aliases": ["Hearts", "Hearts FC"]
+        },
+        {
+          "answer": "Hibernian",
+          "tier": "deepcut",
+          "aliases": ["Hibs", "Hibernian FC"]
+        },
+        {
+          "answer": "Dundee United",
+          "tier": "deepcut",
+          "aliases": ["The Terrors"]
+        },
+        {
+          "answer": "Dundee",
+          "tier": "deepcut",
+          "aliases": ["Dundee FC"]
+        },
+        {
+          "answer": "Motherwell",
+          "tier": "deepcut",
+          "aliases": ["Motherwell FC"]
+        },
+        {
+          "answer": "Kilmarnock",
+          "tier": "deepcut",
+          "aliases": ["Killie", "Kilmarnock FC"]
+        },
+        {
+          "answer": "St Mirren",
+          "tier": "deepcut",
+          "aliases": ["St Mirren FC"]
+        },
+        {
+          "answer": "St Johnstone",
+          "tier": "deepcut",
+          "aliases": ["St Johnstone FC"]
+        },
+        {
+          "answer": "Ross County",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Livingston",
+          "tier": "deepcut",
+          "aliases": ["Livingston FC"]
+        },
+        {
+          "answer": "Partick Thistle",
+          "tier": "deepcut",
+          "aliases": ["Partick"]
+        },
+        {
+          "answer": "Inverness Caledonian Thistle",
+          "tier": "deepcut",
+          "aliases": ["Inverness CT", "Caley Thistle"]
+        },
+        {
+          "answer": "Queen's Park",
+          "tier": "deepcut",
+          "aliases": ["Queens Park FC"],
+          "quip": "Scotland's oldest club (1867) remained strictly amateur for 152 years—even while playing at 51,000-seat Hampden Park."
+        },
+        {
+          "answer": "Shamrock Rovers",
+          "tier": "deepcut",
+          "aliases": ["Hoops"]
+        },
+        {
+          "answer": "Bohemian FC",
+          "tier": "deepcut",
+          "aliases": ["Bohemians", "Bohs"]
+        },
+        {
+          "answer": "Dundalk",
+          "tier": "deepcut",
+          "aliases": ["Dundalk FC"]
+        },
+        {
+          "answer": "Shelbourne",
+          "tier": "deepcut",
+          "aliases": ["Shelbourne FC", "Shels"]
+        },
+        {
+          "answer": "St Patrick's Athletic",
+          "tier": "deepcut",
+          "aliases": ["St Pats"]
+        },
+        {
+          "answer": "Derry City",
+          "tier": "deepcut",
+          "aliases": ["Derry City FC"]
+        },
+        {
+          "answer": "Linfield",
+          "tier": "deepcut",
+          "aliases": ["Linfield FC"]
+        },
+        {
+          "answer": "Glentoran",
+          "tier": "deepcut",
+          "aliases": ["Glentoran FC"]
+        },
+        {
+          "answer": "The New Saints",
+          "tier": "deepcut",
+          "aliases": ["TNS"]
+        },
+        {
+          "answer": "Rayo Vallecano",
+          "tier": "deepcut",
+          "aliases": ["Rayo"]
+        },
+        {
+          "answer": "Deportivo Alavés",
+          "tier": "deepcut",
+          "aliases": ["Alavés"]
+        },
+        {
+          "answer": "UD Las Palmas",
+          "tier": "deepcut",
+          "aliases": ["Las Palmas"]
+        },
+        {
+          "answer": "Real Valladolid",
+          "tier": "deepcut",
+          "aliases": ["Valladolid"]
+        },
+        {
+          "answer": "CD Leganés",
+          "tier": "deepcut",
+          "aliases": ["Leganés"]
+        },
+        {
+          "answer": "Real Zaragoza",
+          "tier": "deepcut",
+          "aliases": ["Zaragoza"]
+        },
+        {
+          "answer": "Sporting Gijón",
+          "tier": "deepcut",
+          "aliases": ["Sporting de Gijón"]
+        },
+        {
+          "answer": "Real Oviedo",
+          "tier": "deepcut",
+          "aliases": ["Oviedo"]
+        },
+        {
+          "answer": "Málaga",
+          "tier": "deepcut",
+          "aliases": ["Málaga CF"]
+        },
+        {
+          "answer": "Granada",
+          "tier": "deepcut",
+          "aliases": ["Granada CF"]
+        },
+        {
+          "answer": "Cádiz",
+          "tier": "deepcut",
+          "aliases": ["Cádiz CF"]
+        },
+        {
+          "answer": "Elche",
+          "tier": "deepcut",
+          "aliases": ["Elche CF"]
+        },
+        {
+          "answer": "Levante",
+          "tier": "deepcut",
+          "aliases": ["Levante UD"]
+        },
+        {
+          "answer": "UD Almería",
+          "tier": "deepcut",
+          "aliases": ["Almería"]
+        },
+        {
+          "answer": "SD Eibar",
+          "tier": "deepcut",
+          "aliases": ["Eibar"]
+        },
+        {
+          "answer": "CD Tenerife",
+          "tier": "deepcut",
+          "aliases": ["Tenerife"]
+        },
+        {
+          "answer": "Racing Santander",
+          "tier": "deepcut",
+          "aliases": ["Racing de Santander"]
+        },
+        {
+          "answer": "Hércules",
+          "tier": "deepcut",
+          "aliases": ["Hércules CF"]
+        },
+        {
+          "answer": "Recreativo de Huelva",
+          "tier": "deepcut",
+          "aliases": ["Recreativo", "Recre"],
+          "quip": "Founded in 1889 by British doctors and Rio Tinto mining workers, officially Spain's oldest football club."
+        },
+        {
+          "answer": "CD Numancia",
+          "tier": "deepcut",
+          "aliases": ["Numancia"]
+        },
+        {
+          "answer": "Real Murcia",
+          "tier": "deepcut",
+          "aliases": ["Murcia"]
+        },
+        {
+          "answer": "Córdoba CF",
+          "tier": "deepcut",
+          "aliases": ["Córdoba"]
+        },
+        {
+          "answer": "Albacete Balompié",
+          "tier": "deepcut",
+          "aliases": ["Albacete"]
+        },
+        {
+          "answer": "Hellas Verona",
+          "tier": "deepcut",
+          "aliases": ["Verona"],
+          "quip": "Pulled off Italy's own Leicester-style miracle by winning the 1984–85 Serie A title against Juventus, Milan, and Maradona's Napoli."
+        },
+        {
+          "answer": "Empoli",
+          "tier": "deepcut",
+          "aliases": ["Empoli FC"]
+        },
+        {
+          "answer": "Lecce",
+          "tier": "deepcut",
+          "aliases": ["US Lecce"]
+        },
+        {
+          "answer": "AC Monza",
+          "tier": "deepcut",
+          "aliases": ["Monza"]
+        },
+        {
+          "answer": "Sassuolo",
+          "tier": "deepcut",
+          "aliases": ["US Sassuolo"]
+        },
+        {
+          "answer": "Venezia",
+          "tier": "deepcut",
+          "aliases": ["Venezia FC"],
+          "quip": "Arrive at their island stadium by water taxi—and gained a cult fashion following for their sleek Venetian kits."
+        },
+        {
+          "answer": "Salernitana",
+          "tier": "deepcut",
+          "aliases": ["US Salernitana"]
+        },
+        {
+          "answer": "Brescia",
+          "tier": "deepcut",
+          "aliases": ["Brescia Calcio"]
+        },
+        {
+          "answer": "SSC Bari",
+          "tier": "deepcut",
+          "aliases": ["Bari"]
+        },
+        {
+          "answer": "Catania",
+          "tier": "deepcut",
+          "aliases": ["Catania FC"]
+        },
+        {
+          "answer": "Chievo Verona",
+          "tier": "deepcut",
+          "aliases": ["Chievo"]
+        },
+        {
+          "answer": "Pescara",
+          "tier": "deepcut",
+          "aliases": ["Delfino Pescara"]
+        },
+        {
+          "answer": "Perugia",
+          "tier": "deepcut",
+          "aliases": ["AC Perugia"]
+        },
+        {
+          "answer": "Livorno",
+          "tier": "deepcut",
+          "aliases": ["AS Livorno"]
+        },
+        {
+          "answer": "Modena",
+          "tier": "deepcut",
+          "aliases": ["Modena FC"]
+        },
+        {
+          "answer": "Reggina",
+          "tier": "deepcut",
+          "aliases": ["Reggina 1914"]
+        },
+        {
+          "answer": "Cremonese",
+          "tier": "deepcut",
+          "aliases": ["US Cremonese"]
+        },
+        {
+          "answer": "Spezia",
+          "tier": "deepcut",
+          "aliases": ["Spezia Calcio"]
+        },
+        {
+          "answer": "Frosinone",
+          "tier": "deepcut",
+          "aliases": ["Frosinone Calcio"]
+        },
+        {
+          "answer": "Ascoli",
+          "tier": "deepcut",
+          "aliases": ["Ascoli Calcio"]
+        },
+        {
+          "answer": "Cesena",
+          "tier": "deepcut",
+          "aliases": ["Cesena FC"]
+        },
+        {
+          "answer": "SPAL",
+          "tier": "deepcut",
+          "aliases": ["SPAL Ferrara"]
+        },
+        {
+          "answer": "Vicenza",
+          "tier": "deepcut",
+          "aliases": ["LR Vicenza"]
+        },
+        {
+          "answer": "Piacenza",
+          "tier": "deepcut",
+          "aliases": ["Piacenza Calcio"]
+        },
+        {
+          "answer": "Siena",
+          "tier": "deepcut",
+          "aliases": ["AC Siena"]
+        },
+        {
+          "answer": "Benevento",
+          "tier": "deepcut",
+          "aliases": ["Benevento Calcio"]
+        },
+        {
+          "answer": "Crotone",
+          "tier": "deepcut",
+          "aliases": ["FC Crotone"]
+        },
+        {
+          "answer": "Catanzaro",
+          "tier": "deepcut",
+          "aliases": ["US Catanzaro"]
+        },
+        {
+          "answer": "Pisa",
+          "tier": "deepcut",
+          "aliases": ["Pisa SC"]
+        },
+        {
+          "answer": "Pro Vercelli",
+          "tier": "deepcut",
+          "aliases": ["FC Pro Vercelli 1892"],
+          "quip": "From a tiny Piedmont rice town, they won seven Italian league titles between 1908 and 1922 before fading into the lower tiers."
+        },
+        {
+          "answer": "Mainz 05",
+          "tier": "deepcut",
+          "aliases": ["1. FSV Mainz 05", "Mainz"]
+        },
+        {
+          "answer": "FC Augsburg",
+          "tier": "deepcut",
+          "aliases": ["Augsburg"]
+        },
+        {
+          "answer": "TSG Hoffenheim",
+          "tier": "deepcut",
+          "aliases": ["Hoffenheim", "TSG 1899 Hoffenheim"]
+        },
+        {
+          "answer": "VfL Bochum",
+          "tier": "deepcut",
+          "aliases": ["Bochum"]
+        },
+        {
+          "answer": "1. FC Heidenheim",
+          "tier": "deepcut",
+          "aliases": ["Heidenheim"]
+        },
+        {
+          "answer": "Holstein Kiel",
+          "tier": "deepcut",
+          "aliases": ["Kiel"]
+        },
+        {
+          "answer": "Hertha BSC",
+          "tier": "deepcut",
+          "aliases": ["Hertha Berlin", "Hertha"]
+        },
+        {
+          "answer": "1. FC Kaiserslautern",
+          "tier": "deepcut",
+          "aliases": ["Kaiserslautern"],
+          "quip": "In 1998 became the only club ever to win the Bundesliga immediately after being promoted from the second division."
+        },
+        {
+          "answer": "1. FC Nürnberg",
+          "tier": "deepcut",
+          "aliases": ["Nuremberg", "Nürnberg"]
+        },
+        {
+          "answer": "Hannover 96",
+          "tier": "deepcut",
+          "aliases": ["Hannover"]
+        },
+        {
+          "answer": "Fortuna Düsseldorf",
+          "tier": "deepcut",
+          "aliases": ["Düsseldorf"]
+        },
+        {
+          "answer": "Karlsruher SC",
+          "tier": "deepcut",
+          "aliases": ["Karlsruhe", "KSC"]
+        },
+        {
+          "answer": "TSV 1860 Munich",
+          "tier": "deepcut",
+          "aliases": ["1860 Munich", "1860 München"]
+        },
+        {
+          "answer": "Dynamo Dresden",
+          "tier": "deepcut",
+          "aliases": ["Dresden", "SG Dynamo Dresden"]
+        },
+        {
+          "answer": "Hansa Rostock",
+          "tier": "deepcut",
+          "aliases": ["Rostock"]
+        },
+        {
+          "answer": "1. FC Magdeburg",
+          "tier": "deepcut",
+          "aliases": ["Magdeburg"],
+          "quip": "The only East German club ever to win a European trophy, stunning AC Milan in the 1974 Cup Winners' Cup final."
+        },
+        {
+          "answer": "Eintracht Braunschweig",
+          "tier": "deepcut",
+          "aliases": ["Braunschweig"]
+        },
+        {
+          "answer": "Arminia Bielefeld",
+          "tier": "deepcut",
+          "aliases": ["Bielefeld"]
+        },
+        {
+          "answer": "SC Paderborn",
+          "tier": "deepcut",
+          "aliases": ["Paderborn", "SC Paderborn 07"]
+        },
+        {
+          "answer": "SpVgg Greuther Fürth",
+          "tier": "deepcut",
+          "aliases": ["Greuther Fürth"]
+        },
+        {
+          "answer": "Darmstadt 98",
+          "tier": "deepcut",
+          "aliases": ["SV Darmstadt 98", "Darmstadt"]
+        },
+        {
+          "answer": "MSV Duisburg",
+          "tier": "deepcut",
+          "aliases": ["Duisburg"]
+        },
+        {
+          "answer": "VfL Osnabrück",
+          "tier": "deepcut",
+          "aliases": ["Osnabrück"]
+        },
+        {
+          "answer": "Rot-Weiss Essen",
+          "tier": "deepcut",
+          "aliases": ["RWE"]
+        },
+        {
+          "answer": "Energie Cottbus",
+          "tier": "deepcut",
+          "aliases": ["Cottbus"]
+        },
+        {
+          "answer": "Alemannia Aachen",
+          "tier": "deepcut",
+          "aliases": ["Aachen"]
+        },
+        {
+          "answer": "Kickers Offenbach",
+          "tier": "deepcut",
+          "aliases": ["Offenbach"]
+        },
+        {
+          "answer": "Stade de Reims",
+          "tier": "deepcut",
+          "aliases": ["Reims"],
+          "quip": "Pioneers of French 'champagne football' who reached two of the first four European Cup finals, losing both to Real Madrid."
+        },
+        {
+          "answer": "RC Strasbourg",
+          "tier": "deepcut",
+          "aliases": ["Strasbourg"]
+        },
+        {
+          "answer": "Toulouse",
+          "tier": "deepcut",
+          "aliases": ["Toulouse FC"]
+        },
+        {
+          "answer": "Montpellier",
+          "tier": "deepcut",
+          "aliases": ["Montpellier HSC"]
+        },
+        {
+          "answer": "Stade Brestois",
+          "tier": "deepcut",
+          "aliases": ["Brest", "Stade Brestois 29"]
+        },
+        {
+          "answer": "Le Havre",
+          "tier": "deepcut",
+          "aliases": ["Le Havre AC", "HAC"],
+          "quip": "Founded in 1872 by British residents in Normandy, widely recognized as the oldest football club in France."
+        },
+        {
+          "answer": "AJ Auxerre",
+          "tier": "deepcut",
+          "aliases": ["Auxerre"]
+        },
+        {
+          "answer": "Angers SCO",
+          "tier": "deepcut",
+          "aliases": ["Angers"]
+        },
+        {
+          "answer": "FC Lorient",
+          "tier": "deepcut",
+          "aliases": ["Lorient"]
+        },
+        {
+          "answer": "FC Metz",
+          "tier": "deepcut",
+          "aliases": ["Metz"]
+        },
+        {
+          "answer": "Clermont Foot",
+          "tier": "deepcut",
+          "aliases": ["Clermont"]
+        },
+        {
+          "answer": "ESTAC Troyes",
+          "tier": "deepcut",
+          "aliases": ["Troyes"]
+        },
+        {
+          "answer": "SM Caen",
+          "tier": "deepcut",
+          "aliases": ["Caen"]
+        },
+        {
+          "answer": "FC Sochaux",
+          "tier": "deepcut",
+          "aliases": ["Sochaux", "FC Sochaux-Montbéliard"]
+        },
+        {
+          "answer": "SC Bastia",
+          "tier": "deepcut",
+          "aliases": ["Bastia"]
+        },
+        {
+          "answer": "AC Ajaccio",
+          "tier": "deepcut",
+          "aliases": ["Ajaccio"]
+        },
+        {
+          "answer": "EA Guingamp",
+          "tier": "deepcut",
+          "aliases": ["Guingamp"]
+        },
+        {
+          "answer": "Paris FC",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Red Star FC",
+          "tier": "deepcut",
+          "aliases": ["Red Star Paris"],
+          "quip": "Founded in Paris in 1897 by Jules Rimet—the very man who later created the FIFA World Cup."
+        },
+        {
+          "answer": "FC Twente",
+          "tier": "deepcut",
+          "aliases": ["Twente"]
+        },
+        {
+          "answer": "FC Utrecht",
+          "tier": "deepcut",
+          "aliases": ["Utrecht"]
+        },
+        {
+          "answer": "Vitesse",
+          "tier": "deepcut",
+          "aliases": ["Vitesse Arnhem"]
+        },
+        {
+          "answer": "SC Heerenveen",
+          "tier": "deepcut",
+          "aliases": ["Heerenveen"]
+        },
+        {
+          "answer": "FC Groningen",
+          "tier": "deepcut",
+          "aliases": ["Groningen"]
+        },
+        {
+          "answer": "Sparta Rotterdam",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "NEC Nijmegen",
+          "tier": "deepcut",
+          "aliases": ["NEC"]
+        },
+        {
+          "answer": "Willem II",
+          "tier": "deepcut",
+          "aliases": ["Willem II Tilburg"]
+        },
+        {
+          "answer": "Go Ahead Eagles",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "NAC Breda",
+          "tier": "deepcut",
+          "aliases": ["Breda"]
+        },
+        {
+          "answer": "Roda JC",
+          "tier": "deepcut",
+          "aliases": ["Roda JC Kerkrade"]
+        },
+        {
+          "answer": "Fortuna Sittard",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "PEC Zwolle",
+          "tier": "deepcut",
+          "aliases": ["Zwolle"]
+        },
+        {
+          "answer": "Standard Liège",
+          "tier": "deepcut",
+          "aliases": ["Standard de Liège"]
+        },
+        {
+          "answer": "KRC Genk",
+          "tier": "deepcut",
+          "aliases": ["Genk"]
+        },
+        {
+          "answer": "KAA Gent",
+          "tier": "deepcut",
+          "aliases": ["Gent"]
+        },
+        {
+          "answer": "Royal Antwerp",
+          "tier": "deepcut",
+          "aliases": ["Antwerp"]
+        },
+        {
+          "answer": "Union Saint-Gilloise",
+          "tier": "deepcut",
+          "aliases": ["Royale Union Saint-Gilloise", "USG"],
+          "quip": "Brussels's historic 11-time champions roared back after 48 years outside Belgium's top flight to challenge for titles again."
+        },
+        {
+          "answer": "KV Mechelen",
+          "tier": "deepcut",
+          "aliases": ["Mechelen"]
+        },
+        {
+          "answer": "Cercle Brugge",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Royal Charleroi",
+          "tier": "deepcut",
+          "aliases": ["Sporting Charleroi"]
+        },
+        {
+          "answer": "Vitória de Guimarães",
+          "tier": "deepcut",
+          "aliases": ["Vitória SC", "Guimarães"]
+        },
+        {
+          "answer": "Boavista",
+          "tier": "deepcut",
+          "aliases": ["Boavista FC"],
+          "quip": "One of only two clubs outside Portugal's Big Three ever to win the Primeira Liga (2000–01), famous for their checkered shirts."
+        },
+        {
+          "answer": "Belenenses",
+          "tier": "deepcut",
+          "aliases": ["CF Os Belenenses"]
+        },
+        {
+          "answer": "Marítimo",
+          "tier": "deepcut",
+          "aliases": ["CS Marítimo"]
+        },
+        {
+          "answer": "Rio Ave",
+          "tier": "deepcut",
+          "aliases": ["Rio Ave FC"]
+        },
+        {
+          "answer": "FC Famalicão",
+          "tier": "deepcut",
+          "aliases": ["Famalicão"]
+        },
+        {
+          "answer": "Estoril Praia",
+          "tier": "deepcut",
+          "aliases": ["Estoril"]
+        },
+        {
+          "answer": "Gil Vicente",
+          "tier": "deepcut",
+          "aliases": ["Gil Vicente FC"]
+        },
+        {
+          "answer": "Moreirense",
+          "tier": "deepcut",
+          "aliases": ["Moreirense FC"]
+        },
+        {
+          "answer": "Académica de Coimbra",
+          "tier": "deepcut",
+          "aliases": ["Académica"]
+        },
+        {
+          "answer": "Malmö FF",
+          "tier": "deepcut",
+          "aliases": ["Malmö"]
+        },
+        {
+          "answer": "IFK Göteborg",
+          "tier": "deepcut",
+          "aliases": ["IFK Gothenburg", "Gothenburg"],
+          "quip": "Won the UEFA Cup twice in the 1980s with a squad of part-time Swedish workers."
+        },
+        {
+          "answer": "AIK",
+          "tier": "deepcut",
+          "aliases": ["AIK Solna", "AIK Fotboll"]
+        },
+        {
+          "answer": "Djurgårdens IF",
+          "tier": "deepcut",
+          "aliases": ["Djurgården"]
+        },
+        {
+          "answer": "Hammarby IF",
+          "tier": "deepcut",
+          "aliases": ["Hammarby"]
+        },
+        {
+          "answer": "IF Elfsborg",
+          "tier": "deepcut",
+          "aliases": ["Elfsborg"]
+        },
+        {
+          "answer": "BK Häcken",
+          "tier": "deepcut",
+          "aliases": ["Häcken"]
+        },
+        {
+          "answer": "Rosenborg",
+          "tier": "deepcut",
+          "aliases": ["Rosenborg BK"],
+          "quip": "Trondheim's giants won 13 consecutive Norwegian titles and stunned AC Milan at the San Siro in 1996."
+        },
+        {
+          "answer": "Molde",
+          "tier": "deepcut",
+          "aliases": ["Molde FK"]
+        },
+        {
+          "answer": "SK Brann",
+          "tier": "deepcut",
+          "aliases": ["Brann"]
+        },
+        {
+          "answer": "Vålerenga",
+          "tier": "deepcut",
+          "aliases": ["Vålerenga Fotball"]
+        },
+        {
+          "answer": "Viking FK",
+          "tier": "deepcut",
+          "aliases": ["Viking Stavanger"]
+        },
+        {
+          "answer": "Lillestrøm",
+          "tier": "deepcut",
+          "aliases": ["Lillestrøm SK"]
+        },
+        {
+          "answer": "Brøndby IF",
+          "tier": "deepcut",
+          "aliases": ["Brøndby"]
+        },
+        {
+          "answer": "FC Midtjylland",
+          "tier": "deepcut",
+          "aliases": ["Midtjylland"]
+        },
+        {
+          "answer": "FC Nordsjælland",
+          "tier": "deepcut",
+          "aliases": ["Nordsjælland"]
+        },
+        {
+          "answer": "AGF Aarhus",
+          "tier": "deepcut",
+          "aliases": ["AGF"]
+        },
+        {
+          "answer": "Odense Boldklub",
+          "tier": "deepcut",
+          "aliases": ["OB Odense"]
+        },
+        {
+          "answer": "HJK Helsinki",
+          "tier": "deepcut",
+          "aliases": ["HJK"]
+        },
+        {
+          "answer": "Breiðablik",
+          "tier": "deepcut",
+          "aliases": ["Breidablik"]
+        },
+        {
+          "answer": "Víkingur Reykjavík",
+          "tier": "deepcut",
+          "aliases": ["Vikingur"]
+        },
+        {
+          "answer": "Trabzonspor",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "İstanbul Başakşehir",
+          "tier": "deepcut",
+          "aliases": ["Başakşehir"]
+        },
+        {
+          "answer": "Bursaspor",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "AEK Athens",
+          "tier": "deepcut",
+          "aliases": ["AEK"]
+        },
+        {
+          "answer": "PAOK",
+          "tier": "deepcut",
+          "aliases": ["PAOK Thessaloniki"]
+        },
+        {
+          "answer": "Aris Thessaloniki",
+          "tier": "deepcut",
+          "aliases": ["Aris"]
+        },
+        {
+          "answer": "Rapid Wien",
+          "tier": "deepcut",
+          "aliases": ["SK Rapid Wien", "Rapid Vienna"]
+        },
+        {
+          "answer": "Austria Wien",
+          "tier": "deepcut",
+          "aliases": ["FK Austria Wien", "Austria Vienna"]
+        },
+        {
+          "answer": "Sturm Graz",
+          "tier": "deepcut",
+          "aliases": ["SK Sturm Graz"]
+        },
+        {
+          "answer": "LASK",
+          "tier": "deepcut",
+          "aliases": ["LASK Linz"]
+        },
+        {
+          "answer": "BSC Young Boys",
+          "tier": "deepcut",
+          "aliases": ["Young Boys", "YB Bern"]
+        },
+        {
+          "answer": "FC Zürich",
+          "tier": "deepcut",
+          "aliases": ["Zürich"]
+        },
+        {
+          "answer": "Grasshopper Club Zürich",
+          "tier": "deepcut",
+          "aliases": ["Grasshoppers", "GCZ"]
+        },
+        {
+          "answer": "Servette",
+          "tier": "deepcut",
+          "aliases": ["Servette FC"]
+        },
+        {
+          "answer": "FC Lugano",
+          "tier": "deepcut",
+          "aliases": ["Lugano"]
+        },
+        {
+          "answer": "FC St. Gallen",
+          "tier": "deepcut",
+          "aliases": ["St. Gallen"]
+        },
+        {
+          "answer": "Legia Warsaw",
+          "tier": "deepcut",
+          "aliases": ["Legia Warszawa"]
+        },
+        {
+          "answer": "Lech Poznań",
+          "tier": "deepcut",
+          "aliases": ["Kolejorz"]
+        },
+        {
+          "answer": "Wisła Kraków",
+          "tier": "deepcut",
+          "aliases": ["Wisla Krakow"]
+        },
+        {
+          "answer": "Raków Częstochowa",
+          "tier": "deepcut",
+          "aliases": ["Rakow"]
+        },
+        {
+          "answer": "Viktoria Plzeň",
+          "tier": "deepcut",
+          "aliases": ["FC Viktoria Plzeň"]
+        },
+        {
+          "answer": "Baník Ostrava",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Slovan Bratislava",
+          "tier": "deepcut",
+          "aliases": ["ŠK Slovan Bratislava"]
+        },
+        {
+          "answer": "Ferencváros",
+          "tier": "deepcut",
+          "aliases": ["Ferencvárosi TC", "Fradi"]
+        },
+        {
+          "answer": "MTK Budapest",
+          "tier": "deepcut",
+          "aliases": ["MTK"]
+        },
+        {
+          "answer": "Budapest Honvéd",
+          "tier": "deepcut",
+          "aliases": ["Honvéd", "Kispest Honvéd"],
+          "quip": "The Hungarian Army club that formed the backbone of the 1950s 'Magical Magyars' led by Ferenc Puskás."
+        },
+        {
+          "answer": "FCSB",
+          "tier": "deepcut",
+          "aliases": ["Steaua Bucharest", "Steaua București"],
+          "quip": "As Steaua Bucharest, stunned Barcelona on penalties in 1986 to become the first Eastern European club to win the European Cup."
+        },
+        {
+          "answer": "Dinamo București",
+          "tier": "deepcut",
+          "aliases": ["Dinamo Bucharest"]
+        },
+        {
+          "answer": "CFR Cluj",
+          "tier": "deepcut",
+          "aliases": ["Cluj"]
+        },
+        {
+          "answer": "Rapid București",
+          "tier": "deepcut",
+          "aliases": ["Rapid Bucharest"]
+        },
+        {
+          "answer": "Partizan Belgrade",
+          "tier": "deepcut",
+          "aliases": ["FK Partizan", "Partizan"]
+        },
+        {
+          "answer": "Hajduk Split",
+          "tier": "deepcut",
+          "aliases": ["HNK Hajduk Split"]
+        },
+        {
+          "answer": "HNK Rijeka",
+          "tier": "deepcut",
+          "aliases": ["Rijeka"]
+        },
+        {
+          "answer": "NK Maribor",
+          "tier": "deepcut",
+          "aliases": ["Maribor"]
+        },
+        {
+          "answer": "Olimpija Ljubljana",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Ludogorets Razgrad",
+          "tier": "deepcut",
+          "aliases": ["Ludogorets"]
+        },
+        {
+          "answer": "CSKA Sofia",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Levski Sofia",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Sheriff Tiraspol",
+          "tier": "deepcut",
+          "aliases": ["FC Sheriff"],
+          "quip": "Hailing from the breakaway region of Transnistria in Moldova, they stunned Real Madrid 2–1 at the Bernabéu in 2021."
+        },
+        {
+          "answer": "BATE Borisov",
+          "tier": "deepcut",
+          "aliases": ["FC BATE Borisov"]
+        },
+        {
+          "answer": "Qarabağ",
+          "tier": "deepcut",
+          "aliases": ["Qarabağ FK"]
+        },
+        {
+          "answer": "FC Astana",
+          "tier": "deepcut",
+          "aliases": ["Astana"]
+        },
+        {
+          "answer": "Spartak Moscow",
+          "tier": "deepcut",
+          "aliases": ["FC Spartak Moscow"]
+        },
+        {
+          "answer": "CSKA Moscow",
+          "tier": "deepcut",
+          "aliases": ["PFC CSKA Moscow"]
+        },
+        {
+          "answer": "Zenit Saint Petersburg",
+          "tier": "deepcut",
+          "aliases": ["Zenit", "FC Zenit"]
+        },
+        {
+          "answer": "Lokomotiv Moscow",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Dynamo Moscow",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "FC Krasnodar",
+          "tier": "deepcut",
+          "aliases": ["Krasnodar"]
+        },
+        {
+          "answer": "Rubin Kazan",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "APOEL",
+          "tier": "deepcut",
+          "aliases": ["APOEL Nicosia", "APOEL FC"]
+        },
+        {
+          "answer": "Omonia Nicosia",
+          "tier": "deepcut",
+          "aliases": ["Omonia"]
+        },
+        {
+          "answer": "Maccabi Tel Aviv",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Maccabi Haifa",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Toronto FC",
+          "tier": "deepcut",
+          "aliases": ["TFC"]
+        },
+        {
+          "answer": "CF Montréal",
+          "tier": "deepcut",
+          "aliases": ["Montreal Impact"]
+        },
+        {
+          "answer": "Vancouver Whitecaps",
+          "tier": "deepcut",
+          "aliases": ["Whitecaps"]
+        },
+        {
+          "answer": "Columbus Crew",
+          "tier": "deepcut",
+          "aliases": ["The Crew"]
+        },
+        {
+          "answer": "FC Cincinnati",
+          "tier": "deepcut",
+          "aliases": ["FCC"]
+        },
+        {
+          "answer": "Philadelphia Union",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "D.C. United",
+          "tier": "deepcut",
+          "aliases": ["DCU"]
+        },
+        {
+          "answer": "Chicago Fire",
+          "tier": "deepcut",
+          "aliases": ["Chicago Fire FC"]
+        },
+        {
+          "answer": "Sporting Kansas City",
+          "tier": "deepcut",
+          "aliases": ["Sporting KC", "Kansas City Wizards"]
+        },
+        {
+          "answer": "New England Revolution",
+          "tier": "deepcut",
+          "aliases": ["Revs"]
+        },
+        {
+          "answer": "FC Dallas",
+          "tier": "deepcut",
+          "aliases": ["Dallas Burn"]
+        },
+        {
+          "answer": "Houston Dynamo",
+          "tier": "deepcut",
+          "aliases": ["Houston Dynamo FC"]
+        },
+        {
+          "answer": "Austin FC",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Colorado Rapids",
+          "tier": "deepcut",
+          "aliases": ["Rapids"]
+        },
+        {
+          "answer": "Real Salt Lake",
+          "tier": "deepcut",
+          "aliases": ["RSL"]
+        },
+        {
+          "answer": "San Jose Earthquakes",
+          "tier": "deepcut",
+          "aliases": ["Earthquakes", "Quakes"]
+        },
+        {
+          "answer": "Orlando City",
+          "tier": "deepcut",
+          "aliases": ["Orlando City SC"]
+        },
+        {
+          "answer": "Nashville SC",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Minnesota United",
+          "tier": "deepcut",
+          "aliases": ["MNUFC", "The Loons"]
+        },
+        {
+          "answer": "Charlotte FC",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "St. Louis City SC",
+          "tier": "deepcut",
+          "aliases": ["St Louis City"]
+        },
+        {
+          "answer": "San Diego FC",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "New York Cosmos",
+          "tier": "deepcut",
+          "aliases": ["Cosmos"],
+          "quip": "The glitzy 1970s NASL phenomenon that lured Pelé, Franz Beckenbauer, and Johan Neeskens to play before 70,000 fans at Giants Stadium."
+        },
+        {
+          "answer": "Portland Thorns",
+          "tier": "deepcut",
+          "aliases": ["Portland Thorns FC"]
+        },
+        {
+          "answer": "Seattle Reign FC",
+          "tier": "deepcut",
+          "aliases": ["OL Reign"]
+        },
+        {
+          "answer": "Angel City FC",
+          "tier": "deepcut",
+          "aliases": ["Angel City"]
+        },
+        {
+          "answer": "San Diego Wave",
+          "tier": "deepcut",
+          "aliases": ["San Diego Wave FC"]
+        },
+        {
+          "answer": "Kansas City Current",
+          "tier": "deepcut",
+          "aliases": ["KC Current"]
+        },
+        {
+          "answer": "Washington Spirit",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Pumas UNAM",
+          "tier": "deepcut",
+          "aliases": ["UNAM Pumas", "Pumas"]
+        },
+        {
+          "answer": "Deportivo Toluca",
+          "tier": "deepcut",
+          "aliases": ["Toluca"]
+        },
+        {
+          "answer": "CF Pachuca",
+          "tier": "deepcut",
+          "aliases": ["Pachuca"]
+        },
+        {
+          "answer": "Santos Laguna",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Club León",
+          "tier": "deepcut",
+          "aliases": ["León"]
+        },
+        {
+          "answer": "Atlas FC",
+          "tier": "deepcut",
+          "aliases": ["Atlas"]
+        },
+        {
+          "answer": "Club Tijuana",
+          "tier": "deepcut",
+          "aliases": ["Xolos", "Tijuana"]
+        },
+        {
+          "answer": "Club Puebla",
+          "tier": "deepcut",
+          "aliases": ["Puebla"]
+        },
+        {
+          "answer": "Club Necaxa",
+          "tier": "deepcut",
+          "aliases": ["Necaxa"]
+        },
+        {
+          "answer": "Deportivo Saprissa",
+          "tier": "deepcut",
+          "aliases": ["Saprissa"]
+        },
+        {
+          "answer": "LD Alajuelense",
+          "tier": "deepcut",
+          "aliases": ["Alajuelense"]
+        },
+        {
+          "answer": "Independiente",
+          "tier": "deepcut",
+          "aliases": ["CA Independiente", "Rey de Copas"],
+          "quip": "Argentina's 'King of Cups' still holds the all-time record with seven Copa Libertadores titles—and never lost a single final."
+        },
+        {
+          "answer": "Racing Club",
+          "tier": "deepcut",
+          "aliases": ["Racing Club de Avellaneda"]
+        },
+        {
+          "answer": "San Lorenzo",
+          "tier": "deepcut",
+          "aliases": ["San Lorenzo de Almagro"],
+          "quip": "Pope Francis's beloved boyhood club—he was a card-carrying socio who celebrated their 2014 Copa Libertadores triumph from the Vatican."
+        },
+        {
+          "answer": "Estudiantes de La Plata",
+          "tier": "deepcut",
+          "aliases": ["Estudiantes"]
+        },
+        {
+          "answer": "Vélez Sarsfield",
+          "tier": "deepcut",
+          "aliases": ["Vélez"]
+        },
+        {
+          "answer": "Newell's Old Boys",
+          "tier": "deepcut",
+          "aliases": ["Newells"]
+        },
+        {
+          "answer": "Rosario Central",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Huracán",
+          "tier": "deepcut",
+          "aliases": ["CA Huracán"]
+        },
+        {
+          "answer": "Argentinos Juniors",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "CA Lanús",
+          "tier": "deepcut",
+          "aliases": ["Lanús"]
+        },
+        {
+          "answer": "Talleres de Córdoba",
+          "tier": "deepcut",
+          "aliases": ["Talleres"]
+        },
+        {
+          "answer": "Gimnasia y Esgrima La Plata",
+          "tier": "deepcut",
+          "aliases": ["Gimnasia"]
+        },
+        {
+          "answer": "Vasco da Gama",
+          "tier": "deepcut",
+          "aliases": ["CR Vasco da Gama"]
+        },
+        {
+          "answer": "Internacional",
+          "tier": "deepcut",
+          "aliases": ["SC Internacional", "Inter Porto Alegre"]
+        },
+        {
+          "answer": "Cruzeiro",
+          "tier": "deepcut",
+          "aliases": ["Cruzeiro EC"]
+        },
+        {
+          "answer": "Atlético Mineiro",
+          "tier": "deepcut",
+          "aliases": ["Galo"]
+        },
+        {
+          "answer": "Athletico Paranaense",
+          "tier": "deepcut",
+          "aliases": ["Furacão"]
+        },
+        {
+          "answer": "EC Bahia",
+          "tier": "deepcut",
+          "aliases": ["Bahia"]
+        },
+        {
+          "answer": "Fortaleza EC",
+          "tier": "deepcut",
+          "aliases": ["Fortaleza"]
+        },
+        {
+          "answer": "Red Bull Bragantino",
+          "tier": "deepcut",
+          "aliases": ["Bragantino"]
+        },
+        {
+          "answer": "Colo-Colo",
+          "tier": "deepcut",
+          "aliases": ["CSD Colo-Colo"]
+        },
+        {
+          "answer": "Universidad de Chile",
+          "tier": "deepcut",
+          "aliases": ["La U"]
+        },
+        {
+          "answer": "Universidad Católica",
+          "tier": "deepcut",
+          "aliases": ["UC Chile"]
+        },
+        {
+          "answer": "Club Olimpia",
+          "tier": "deepcut",
+          "aliases": ["Olimpia Asunción", "Olimpia"]
+        },
+        {
+          "answer": "Cerro Porteño",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Club Libertad",
+          "tier": "deepcut",
+          "aliases": ["Libertad"]
+        },
+        {
+          "answer": "Atlético Nacional",
+          "tier": "deepcut",
+          "aliases": ["Nacional Medellín"]
+        },
+        {
+          "answer": "Millonarios",
+          "tier": "deepcut",
+          "aliases": ["Millonarios FC"]
+        },
+        {
+          "answer": "América de Cali",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Independiente Santa Fe",
+          "tier": "deepcut",
+          "aliases": ["Santa Fe"]
+        },
+        {
+          "answer": "Junior de Barranquilla",
+          "tier": "deepcut",
+          "aliases": ["Atlético Junior"]
+        },
+        {
+          "answer": "Deportivo Cali",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "LDU Quito",
+          "tier": "deepcut",
+          "aliases": ["Liga de Quito"]
+        },
+        {
+          "answer": "Barcelona SC",
+          "tier": "deepcut",
+          "aliases": ["Barcelona Guayaquil", "Barcelona Sporting Club"]
+        },
+        {
+          "answer": "CS Emelec",
+          "tier": "deepcut",
+          "aliases": ["Emelec"]
+        },
+        {
+          "answer": "Independiente del Valle",
+          "tier": "deepcut",
+          "aliases": ["IDV"]
+        },
+        {
+          "answer": "Alianza Lima",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Universitario de Deportes",
+          "tier": "deepcut",
+          "aliases": ["Universitario"]
+        },
+        {
+          "answer": "Sporting Cristal",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Club Bolívar",
+          "tier": "deepcut",
+          "aliases": ["Bolívar"]
+        },
+        {
+          "answer": "The Strongest",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Caracas FC",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Zamalek",
+          "tier": "deepcut",
+          "aliases": ["Zamalek SC"]
+        },
+        {
+          "answer": "Pyramids FC",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Wydad AC",
+          "tier": "deepcut",
+          "aliases": ["Wydad Casablanca", "WAC"]
+        },
+        {
+          "answer": "Raja Casablanca",
+          "tier": "deepcut",
+          "aliases": ["Raja CA"]
+        },
+        {
+          "answer": "Espérance de Tunis",
+          "tier": "deepcut",
+          "aliases": ["Espérance", "EST"]
+        },
+        {
+          "answer": "Étoile du Sahel",
+          "tier": "deepcut",
+          "aliases": ["ESS"]
+        },
+        {
+          "answer": "Club Africain",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "TP Mazembe",
+          "tier": "deepcut",
+          "aliases": ["Tout Puissant Mazembe"],
+          "quip": "Lubumbashi's five-time African champions became the first club outside Europe and South America to reach a FIFA Club World Cup final in 2010."
+        },
+        {
+          "answer": "AS Vita Club",
+          "tier": "deepcut",
+          "aliases": ["Vita Club"]
+        },
+        {
+          "answer": "Mamelodi Sundowns",
+          "tier": "deepcut",
+          "aliases": ["Sundowns", "Masandawana"]
+        },
+        {
+          "answer": "Kaizer Chiefs",
+          "tier": "deepcut",
+          "aliases": ["Amakhosi"]
+        },
+        {
+          "answer": "Orlando Pirates",
+          "tier": "deepcut",
+          "aliases": ["Buccaneers"]
+        },
+        {
+          "answer": "Enyimba",
+          "tier": "deepcut",
+          "aliases": ["Enyimba FC"]
+        },
+        {
+          "answer": "Asante Kotoko",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Hearts of Oak",
+          "tier": "deepcut",
+          "aliases": ["Accra Hearts of Oak"]
+        },
+        {
+          "answer": "ASEC Mimosas",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Simba SC",
+          "tier": "deepcut",
+          "aliases": ["Simba"]
+        },
+        {
+          "answer": "Young Africans",
+          "tier": "deepcut",
+          "aliases": ["Yanga SC", "Yanga"]
+        },
+        {
+          "answer": "USM Alger",
+          "tier": "deepcut",
+          "aliases": ["USMA"]
+        },
+        {
+          "answer": "JS Kabylie",
+          "tier": "deepcut",
+          "aliases": ["JSK"]
+        },
+        {
+          "answer": "Al-Ahli",
+          "tier": "deepcut",
+          "aliases": ["Al Ahli Saudi", "Al-Ahli Jeddah"]
+        },
+        {
+          "answer": "Al-Shabab",
+          "tier": "deepcut",
+          "aliases": ["Al-Shabab Riyadh"]
+        },
+        {
+          "answer": "Al Ain",
+          "tier": "deepcut",
+          "aliases": ["Al Ain FC"]
+        },
+        {
+          "answer": "Al-Sadd",
+          "tier": "deepcut",
+          "aliases": ["Al Sadd SC"]
+        },
+        {
+          "answer": "Persepolis",
+          "tier": "deepcut",
+          "aliases": ["Persepolis FC"]
+        },
+        {
+          "answer": "Esteghlal",
+          "tier": "deepcut",
+          "aliases": ["Esteghlal FC"]
+        },
+        {
+          "answer": "Kashima Antlers",
+          "tier": "deepcut",
+          "aliases": ["Antlers"]
+        },
+        {
+          "answer": "Yokohama F. Marinos",
+          "tier": "deepcut",
+          "aliases": ["Yokohama Marinos"]
+        },
+        {
+          "answer": "Kawasaki Frontale",
+          "tier": "deepcut",
+          "aliases": ["Frontale"]
+        },
+        {
+          "answer": "Gamba Osaka",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Cerezo Osaka",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "FC Tokyo",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Sanfrecce Hiroshima",
+          "tier": "deepcut",
+          "aliases": ["Hiroshima"]
+        },
+        {
+          "answer": "Nagoya Grampus",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Júbilo Iwata",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Kashiwa Reysol",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Jeonbuk Hyundai Motors",
+          "tier": "deepcut",
+          "aliases": ["Jeonbuk"]
+        },
+        {
+          "answer": "Ulsan HD",
+          "tier": "deepcut",
+          "aliases": ["Ulsan Hyundai"]
+        },
+        {
+          "answer": "FC Seoul",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Pohang Steelers",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Suwon Samsung Bluewings",
+          "tier": "deepcut",
+          "aliases": ["Suwon Bluewings"]
+        },
+        {
+          "answer": "Shanghai Port",
+          "tier": "deepcut",
+          "aliases": ["Shanghai SIPG"]
+        },
+        {
+          "answer": "Shanghai Shenhua",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Beijing Guoan",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Shandong Taishan",
+          "tier": "deepcut",
+          "aliases": ["Shandong Luneng"]
+        },
+        {
+          "answer": "Guangzhou FC",
+          "tier": "deepcut",
+          "aliases": ["Guangzhou Evergrande"]
+        },
+        {
+          "answer": "Johor Darul Ta'zim",
+          "tier": "deepcut",
+          "aliases": ["JDT"]
+        },
+        {
+          "answer": "Buriram United",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Persib Bandung",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Mohun Bagan",
+          "tier": "deepcut",
+          "aliases": ["Mohun Bagan Super Giant"]
+        },
+        {
+          "answer": "East Bengal",
+          "tier": "deepcut",
+          "aliases": ["East Bengal FC"]
+        },
+        {
+          "answer": "Sydney FC",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Melbourne Victory",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Melbourne City",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Western Sydney Wanderers",
+          "tier": "deepcut",
+          "aliases": ["WSW"]
+        },
+        {
+          "answer": "Adelaide United",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Brisbane Roar",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Central Coast Mariners",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Wellington Phoenix",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Auckland City",
+          "tier": "deepcut",
+          "aliases": ["Auckland City FC"],
+          "quip": "New Zealand's semi-pro Oceania juggernaut has appeared in more FIFA Club World Cups than Real Madrid—and finished third in 2014."
+        },
+        {
+          "answer": "Sheffield FC",
+          "tier": "krillion",
+          "aliases": ["Sheffield Football Club"],
+          "quip": "Founded in October 1857, officially recognized by FIFA as the world's oldest existing football club—their 'Sheffield Rules' invented corner kicks, free kicks, and solid crossbars."
+        },
+        {
+          "answer": "Wanderers FC",
+          "tier": "krillion",
+          "aliases": ["Wanderers", "Forest FC"],
+          "quip": "Winners of the very first FA Cup in 1872 and five of the first seven finals—all while owning no home ground and roaming London as a squad of former public-school boys."
+        },
+        {
+          "answer": "AS Adema",
+          "tier": "krillion",
+          "aliases": ["Adema"],
+          "quip": "The Malagasy club on the winning side of football's most surreal world record: a 149–0 victory over SO l'Emyrne in 2002 after their furious opponents kicked 149 straight own goals."
+        },
+        {
+          "answer": "Royal Engineers AFC",
+          "tier": "krillion",
+          "aliases": ["Royal Engineers", "The Sappers"],
+          "quip": "British Army officers who shocked Victorian football by inventing the modern passing game ('combination play') in the 1870s and lifting the 1875 FA Cup."
+        },
+        {
+          "answer": "Klaksvíkar Ítróttarfelag",
+          "tier": "krillion",
+          "aliases": ["KI Klaksvik", "Klaksvik"],
+          "quip": "A part-time club from a Faroese fishing town of 5,000 people that stunned Ferencváros and BK Häcken in 2023 to reach a European group stage for the first time in Faroese history."
+        },
+        {
+          "answer": "Corinthian FC",
+          "tier": "krillion",
+          "aliases": ["Corinthian Football Club", "Corinthian-Casuals"],
+          "quip": "London's famously idealistic Victorian amateurs refused to join leagues or take penalties, inspired Real Madrid's white kit and Brazil's SC Corinthians, and once supplied all 11 starters for England."
+        }
+      ]
+    },
+    {
+      "text": "Name a card game or casino game",
+      "answers": [
+        {
+          "answer": "Poker",
+          "tier": "plankton",
+          "quip": "Evolved from 19th-century Mississippi riverboat games and the French 'poque'—where bluffing your way to the pot became an American art form."
+        },
+        {
+          "answer": "Blackjack",
+          "tier": "plankton",
+          "aliases": ["21", "Twenty-One", "Black Jack", "Vingt-et-Un"],
+          "quip": "Named after a short-lived early-1900s casino bonus that paid 10-to-1 if you hit 21 with the Ace of Spades and a black Jack."
+        },
+        {
+          "answer": "Uno",
+          "tier": "plankton",
+          "quip": "Invented in 1971 by Ohio barber Merle Robbins after an argument with his son over Crazy Eights rules—he printed the first 5,000 decks using $8,000 from family savings."
+        },
+        {
+          "answer": "Solitaire",
+          "tier": "plankton",
+          "aliases": ["Klondike", "Klondike Solitaire", "Patience"],
+          "quip": "Microsoft bundled Klondike Solitaire into Windows 3.0 in 1990 not to waste office time, but to trick nervous new computer users into learning drag-and-drop."
+        },
+        {
+          "answer": "Roulette",
+          "tier": "plankton",
+          "aliases": [
+            "Roulette Wheel",
+            "American Roulette",
+            "European Roulette"
+          ],
+          "quip": "Often nicknamed 'The Devil's Game' because all the numbers from 1 to 36 on the wheel add up to 666."
+        },
+        {
+          "answer": "Go Fish",
+          "tier": "plankton",
+          "aliases": ["Fish"],
+          "quip": "Almost every English-speaking child's first card game—and secretly a sharp memory-training exercise disguised as fishing for fours."
+        },
+        {
+          "answer": "Slot Machine",
+          "tier": "plankton",
+          "aliases": [
+            "Slots",
+            "Slot Machines",
+            "One-Armed Bandit",
+            "Fruit Machine",
+            "Pokies"
+          ],
+          "quip": "San Francisco mechanic Charles Fey built the first automatic three-reel payout machine, the Liberty Bell, in 1895—and early fruit symbols originally paid out sticks of flavored chewing gum."
+        },
+        {
+          "answer": "Craps",
+          "tier": "plankton",
+          "aliases": ["Casino Craps", "Street Craps"],
+          "quip": "Descended from the medieval English dice game Hazard, renamed in New Orleans from the French 'crapaud' (toad) for how street players crouched on the sidewalk."
+        },
+        {
+          "answer": "Texas Hold'em",
+          "tier": "plankton",
+          "aliases": ["Hold'em", "No-Limit Hold'em", "NLHE"],
+          "quip": "Officially recognized by the Texas Legislature as originating in tiny Robstown, Texas in the early 1900s before taking over the World Series of Poker."
+        },
+        {
+          "answer": "52-Card Pickup",
+          "tier": "tooclever",
+          "aliases": ["Fifty-Two Card Pickup", "52 Card Pick Up"],
+          "quip": "Step one: scatter the entire deck across the living room floor. Step two: watch your younger sibling realize they've been played."
+        },
+        {
+          "answer": "Credit Card Roulette",
+          "tier": "tooclever",
+          "aliases": ["Card Roulette"],
+          "quip": "Every diner drops a card into the bill folder and prays the server pulls someone else's—higher adrenaline than most Vegas tables."
+        },
+        {
+          "answer": "Monopoly",
+          "tier": "tooclever",
+          "aliases": ["Monopoly Board Game"],
+          "quip": "Sure, it has Chance and Community Chest cards—and sure, it ruins friendships like high-stakes poker—but nice try sneaking a board game into the casino."
+        },
+        {
+          "answer": "The Stock Market",
+          "tier": "tooclever",
+          "aliases": ["Day Trading", "Options Trading", "Wall Street"],
+          "quip": "A legally sanctioned casino wearing a Patagonia vest, complete with margin calls and people yelling at green and red candles."
+        },
+        {
+          "answer": "Gacha",
+          "tier": "tooclever",
+          "aliases": ["Loot Boxes", "Gachapon"],
+          "quip": "Digital slot machines dressed up as anime heroes—now with pity timers instead of complimentary cocktails."
+        },
+        {
+          "answer": "Claw Machine",
+          "tier": "tooclever",
+          "aliases": ["Crane Game", "UFO Catcher"],
+          "quip": "Programmed with a payout ratio just like a slot machine, except the jackpot is a slightly lopsided plushie."
+        },
+        {
+          "answer": "Playing the Victim Card",
+          "tier": "tooclever",
+          "aliases": ["The Victim Card", "Victim Card"],
+          "quip": "No deck required, unlimited replays, and somehow nobody at the table ever enjoys it."
+        },
+        {
+          "answer": "Baccarat",
+          "tier": "schooler",
+          "aliases": ["Baccara"],
+          "quip": "James Bond's casino game of choice—and the single biggest revenue generator on Macau's casino floors."
+        },
+        {
+          "answer": "Keno",
+          "tier": "schooler",
+          "aliases": ["Casino Keno"],
+          "quip": "One of the oldest gambling games in existence, brought to America by 19th-century Chinese railroad workers from a Han-dynasty lottery."
+        },
+        {
+          "answer": "Bingo",
+          "tier": "schooler",
+          "aliases": ["Housie", "Beano"],
+          "quip": "Originally called 'Beano' because players covered numbers with dried beans—until an excited New York player allegedly yelled 'Bingo!' by mistake in 1929."
+        },
+        {
+          "answer": "Video Poker",
+          "tier": "schooler",
+          "aliases": ["Draw Poker Machine"],
+          "quip": "With optimal strategy, rare 'full-pay' video poker machines can actually offer over a 100% theoretical return to the player."
+        },
+        {
+          "answer": "Wheel of Fortune",
+          "tier": "schooler",
+          "aliases": ["Big Six", "Big Six Wheel", "Money Wheel"],
+          "quip": "The giant spinning carnival-style casino wheel—flashy to watch, and notoriously one of the worst house edges on the Vegas floor."
+        },
+        {
+          "answer": "Pai Gow Poker",
+          "tier": "schooler",
+          "aliases": ["Double-Hand Poker"],
+          "quip": "Invented in 1985 by Sam Torosian in California by blending the ancient Chinese domino game Pai Gow with seven-card poker."
+        },
+        {
+          "answer": "Three Card Poker",
+          "tier": "schooler",
+          "aliases": ["3 Card Poker", "Tri Card Poker"],
+          "quip": "Patented by British gambler Derek Webb in 1994; because you only hold three cards, a straight actually beats a flush."
+        },
+        {
+          "answer": "Caribbean Stud Poker",
+          "tier": "schooler",
+          "aliases": ["Caribbean Stud"],
+          "quip": "Popularized in Aruba in the 1980s and the first casino table game to introduce a progressive jackpot side bet."
+        },
+        {
+          "answer": "Sic Bo",
+          "tier": "schooler",
+          "aliases": ["Tai Sai", "Dai Siu", "Big and Small"],
+          "quip": "An ancient Chinese three-dice casino game whose name translates literally to 'precious dice.'"
+        },
+        {
+          "answer": "Pachinko",
+          "tier": "schooler",
+          "aliases": ["Pachinko Machine"],
+          "quip": "Japan's thunderous vertical pinball-slot hybrid bypasses strict gambling bans by paying winners in tiny steel balls traded at a separate shop down the alley."
+        },
+        {
+          "answer": "Five-Card Draw",
+          "tier": "schooler",
+          "aliases": ["5 Card Draw", "Draw Poker"],
+          "quip": "The classic kitchen-table and Old West movie poker game—deal five, trade up to three, and keep a straight face."
+        },
+        {
+          "answer": "Seven-Card Stud",
+          "tier": "schooler",
+          "aliases": ["7 Card Stud", "Stud Poker"],
+          "quip": "Before Texas Hold'em exploded in the 2000s, Seven-Card Stud was the undisputed king of American home and casino poker."
+        },
+        {
+          "answer": "Omaha Hold'em",
+          "tier": "schooler",
+          "aliases": ["Omaha", "Pot-Limit Omaha", "PLO"],
+          "quip": "Four hole cards instead of two, and you MUST use exactly two of them—creating monster hands and brutal bad beats."
+        },
+        {
+          "answer": "War",
+          "tier": "schooler",
+          "aliases": ["Card War", "Battle"],
+          "quip": "Zero decisions, pure luck, and capable of stretching into an infinite loop that outlasts a road trip."
+        },
+        {
+          "answer": "Hearts",
+          "tier": "schooler",
+          "aliases": ["Black Lady", "Rickety Kate"],
+          "quip": "A trick-avoidance classic where dodging the Queen of Spades is everything—unless you dare to 'Shoot the Moon.'"
+        },
+        {
+          "answer": "Spades",
+          "tier": "schooler",
+          "aliases": ["Partnership Spades"],
+          "quip": "Born in the American Midwest in the 1930s as a faster, simpler cousin of Bridge where spades are permanently trump."
+        },
+        {
+          "answer": "Bridge",
+          "tier": "schooler",
+          "aliases": ["Contract Bridge"],
+          "quip": "Bill Gates and Warren Buffett play it together for hours—considered the deepest partnership trick-taking game ever devised."
+        },
+        {
+          "answer": "Gin Rummy",
+          "tier": "schooler",
+          "aliases": ["Gin"],
+          "quip": "Created in 1909 by Brooklyn whist teacher Elwood Baker and his son, who named it after the liquor just to match 'Rum.'"
+        },
+        {
+          "answer": "Rummy",
+          "tier": "schooler",
+          "aliases": ["Straight Rummy", "Basic Rummy"]
+        },
+        {
+          "answer": "Crazy Eights",
+          "tier": "schooler",
+          "aliases": ["Crazy 8s", "Swedish Rummy"],
+          "quip": "The public-domain 1930s shedding game that directly inspired Uno."
+        },
+        {
+          "answer": "Old Maid",
+          "tier": "schooler",
+          "aliases": ["Black Peter", "Schwarzer Peter"],
+          "quip": "Remove one Queen from the deck and pass the rest around—nobody wants to be left holding the unmatchable card at the end."
+        },
+        {
+          "answer": "Slapjack",
+          "tier": "schooler",
+          "aliases": ["Slap Jack"]
+        },
+        {
+          "answer": "Spoons",
+          "tier": "schooler",
+          "aliases": ["Tongue"],
+          "quip": "Musical chairs with a deck of cards and silverware—guaranteed to cause bruised knuckles around the dining table."
+        },
+        {
+          "answer": "BS",
+          "tier": "schooler",
+          "aliases": ["Cheat", "I Doubt It", "Bullshit", "Bluff"],
+          "quip": "The pure-bluffing shedding game where calling out your friend's obvious lie is half the fun."
+        },
+        {
+          "answer": "Speed",
+          "tier": "schooler"
+        },
+        {
+          "answer": "Spit",
+          "tier": "schooler",
+          "aliases": ["Slam"]
+        },
+        {
+          "answer": "Egyptian Ratscrew",
+          "tier": "schooler",
+          "aliases": ["ERS", "Egyptian Rat Slap"],
+          "quip": "A chaotic, fast-reflex cousin of Beggar-My-Neighbour where players slap doubles and sandwiches to claim the entire stack."
+        },
+        {
+          "answer": "Cribbage",
+          "tier": "schooler",
+          "aliases": ["Crib"],
+          "quip": "Invented in the early 1600s by English poet Sir John Suckling—and famously tracked by moving pegs down a wooden board."
+        },
+        {
+          "answer": "Euchre",
+          "tier": "schooler",
+          "aliases": ["Yuker"],
+          "quip": "Beloved across the American Midwest and Ontario, played with a stripped 24-card deck where the Jack of trumps ('Right Bower') rules all."
+        },
+        {
+          "answer": "Pinochle",
+          "tier": "schooler",
+          "aliases": ["Pinocle"],
+          "quip": "Played with a special 48-card double deck of nines through aces, where pairing the Queen of Spades and Jack of Diamonds scores the namesake 'pinochle.'"
+        },
+        {
+          "answer": "Canasta",
+          "tier": "schooler",
+          "aliases": ["Canasta Rummy"],
+          "quip": "Invented in Montevideo, Uruguay in 1939—its Spanish name means 'basket'—before becoming the biggest American card craze of the 1950s."
+        },
+        {
+          "answer": "President",
+          "tier": "schooler",
+          "aliases": ["Scum", "Asshole", "Capitalism", "Daifugo"],
+          "quip": "A ruthless climbing game where last round's winner steals the best cards from last round's loser before play even starts."
+        },
+        {
+          "answer": "Snap",
+          "tier": "schooler"
+        },
+        {
+          "answer": "Memory",
+          "tier": "schooler",
+          "aliases": ["Concentration", "Pelmanism", "Matching Pairs"]
+        },
+        {
+          "answer": "Phase 10",
+          "tier": "schooler",
+          "aliases": ["Phase Ten"]
+        },
+        {
+          "answer": "Skip-Bo",
+          "tier": "schooler",
+          "aliases": ["SkipBo"],
+          "quip": "A commercialized remake of the classic 19th-century card game Spite and Malice."
+        },
+        {
+          "answer": "Cards Against Humanity",
+          "tier": "schooler",
+          "aliases": ["CAH"],
+          "quip": "Self-billed as 'a party game for horrible people,' created in 2009 by a group of Illinois high-school friends for a New Year's Eve party."
+        },
+        {
+          "answer": "Exploding Kittens",
+          "tier": "schooler",
+          "quip": "Russian roulette with laser pointers and defuse cards—it shattered Kickstarter records in 2015 with over 219,000 backers."
+        },
+        {
+          "answer": "Magic: The Gathering",
+          "tier": "schooler",
+          "aliases": ["MTG", "Magic"],
+          "quip": "Created by mathematician Richard Garfield in 1993, inventing the entire trading card game genre—and proven in 2019 to be Turing-complete."
+        },
+        {
+          "answer": "Pokémon TCG",
+          "tier": "schooler",
+          "aliases": ["Pokemon Trading Card Game", "Pokemon Cards", "PTCG"],
+          "quip": "First released in Japan in 1996, with tens of billions of cards printed and rare first-edition Charizards selling for six figures."
+        },
+        {
+          "answer": "Yu-Gi-Oh!",
+          "tier": "schooler",
+          "aliases": ["Yu-Gi-Oh TCG", "Duel Monsters"],
+          "quip": "Born inside Kazuki Takahashi's manga before Konami turned it into one of the best-selling trading card games on Earth."
+        },
+        {
+          "answer": "Punto Banco",
+          "tier": "rare",
+          "aliases": ["North American Baccarat"],
+          "quip": "The fast, strictly rule-bound version of Baccarat played in Las Vegas and Macau, where players make zero drawing decisions."
+        },
+        {
+          "answer": "Chemin de Fer",
+          "tier": "rare",
+          "aliases": ["Chemmy", "Shimmy"],
+          "quip": "The high-society French Baccarat variant where players take turns acting as the banker and deciding whether to draw a third card."
+        },
+        {
+          "answer": "Baccarat Banque",
+          "tier": "rare",
+          "aliases": ["Baccarat à Deux Tableaux"]
+        },
+        {
+          "answer": "Mini-Baccarat",
+          "tier": "rare",
+          "aliases": ["Midi-Baccarat"]
+        },
+        {
+          "answer": "Pai Gow",
+          "tier": "rare",
+          "aliases": ["Pai Gow Tiles"],
+          "quip": "Played with 32 carved Chinese dominoes rather than cards—its name translates to 'make nine.'"
+        },
+        {
+          "answer": "Let It Ride",
+          "tier": "rare",
+          "aliases": ["Let It Ride Poker"],
+          "quip": "Unusual among casino poker games because you can actually pull back two-thirds of your bet as the community cards are revealed."
+        },
+        {
+          "answer": "Casino War",
+          "tier": "rare",
+          "aliases": ["Vegas War"],
+          "quip": "Yes, casinos really turned the grade-school card game War into a felt table game—with ties triggering a double-down 'war.'"
+        },
+        {
+          "answer": "Spanish 21",
+          "tier": "rare",
+          "aliases": ["Spanish Blackjack"],
+          "quip": "Removes all the 10-spot cards from the shoe to help the house, then compensates players with generous bonuses and instant 21 payouts."
+        },
+        {
+          "answer": "Blackjack Switch",
+          "tier": "rare",
+          "aliases": ["Switch Blackjack"],
+          "quip": "Deal yourself two blackjack hands at once and swap the top cards between them—the catch is a dealer 22 pushes instead of busting."
+        },
+        {
+          "answer": "Free Bet Blackjack",
+          "tier": "rare",
+          "aliases": ["Free Bet 21"]
+        },
+        {
+          "answer": "Pontoon",
+          "tier": "rare",
+          "aliases": ["British Blackjack"],
+          "quip": "Britain's traditional twist on 21 where a 'Five-Card Trick'—five cards totaling 21 or under—beats any ordinary 21."
+        },
+        {
+          "answer": "Red Dog",
+          "tier": "rare",
+          "aliases": ["Yablon", "In-Between", "Acey-Deucey"],
+          "quip": "Bet whether the third card will fall strictly between the values of two face-up cards—the narrower the spread, the bigger the payout."
+        },
+        {
+          "answer": "Ultimate Texas Hold'em",
+          "tier": "rare",
+          "aliases": ["UTH"]
+        },
+        {
+          "answer": "Mississippi Stud",
+          "tier": "rare",
+          "aliases": ["Mississippi Stud Poker"]
+        },
+        {
+          "answer": "Four Card Poker",
+          "tier": "rare",
+          "aliases": ["4 Card Poker"]
+        },
+        {
+          "answer": "Crazy 4 Poker",
+          "tier": "rare",
+          "aliases": ["Crazy Four Poker"]
+        },
+        {
+          "answer": "High Card Flush",
+          "tier": "rare"
+        },
+        {
+          "answer": "Faro",
+          "tier": "rare",
+          "aliases": ["Pharaoh", "Bucking the Tiger"],
+          "quip": "Far more popular than poker in Wild West saloons—Wyatt Earp and Doc Holliday were professional faro dealers before the O.K. Corral."
+        },
+        {
+          "answer": "Chuck-a-Luck",
+          "tier": "rare",
+          "aliases": ["Birdcage", "Sweat Cloth"],
+          "quip": "Three giant dice tumble inside an hourglass-shaped wire cage in this carnival and old-time casino classic."
+        },
+        {
+          "answer": "Fan-Tan",
+          "tier": "rare",
+          "aliases": ["Fantan"],
+          "quip": "A hypnotic Chinese casino game where the dealer scoops a mound of white beads under a metal bowl and divides them by four until 1, 2, 3, or 4 remain."
+        },
+        {
+          "answer": "French Roulette",
+          "tier": "rare",
+          "aliases": ["La Partage Roulette"],
+          "quip": "The player-friendliest roulette wheel: a single zero plus the 'La Partage' rule that refunds half your even-money bet if zero hits."
+        },
+        {
+          "answer": "Dragon Tiger",
+          "tier": "rare",
+          "aliases": ["Dragon and Tiger"],
+          "quip": "Often called two-card Baccarat—one card for Dragon, one for Tiger, highest card wins, enormously popular across Asian casinos."
+        },
+        {
+          "answer": "Andar Bahar",
+          "tier": "rare",
+          "aliases": ["Katti", "Mangatha"],
+          "quip": "A lightning-fast South Indian betting game where cards are dealt alternately to 'inside' (andar) and 'outside' (bahar) until one matches the middle card."
+        },
+        {
+          "answer": "Teen Patti",
+          "tier": "rare",
+          "aliases": ["Flush", "Indian Poker Flush", "Three Cards"],
+          "quip": "India's beloved three-card poker cousin, traditionally played in marathon sessions during Diwali."
+        },
+        {
+          "answer": "Jacks or Better",
+          "tier": "rare",
+          "aliases": ["Draw Poker Jacks or Better"]
+        },
+        {
+          "answer": "Deuces Wild",
+          "tier": "rare",
+          "aliases": ["Deuces Wild Video Poker"]
+        },
+        {
+          "answer": "Bonus Poker",
+          "tier": "rare",
+          "aliases": ["Bonus Video Poker"]
+        },
+        {
+          "answer": "Razz",
+          "tier": "rare",
+          "aliases": ["Seven-Card Razz"],
+          "quip": "Seven-Card Stud flipped completely upside down: the lowest five-card hand wins, and A-2-3-4-5 ('the wheel') is unbeatable."
+        },
+        {
+          "answer": "Omaha Hi-Lo",
+          "tier": "rare",
+          "aliases": ["Omaha 8", "Omaha Eight or Better", "O8"]
+        },
+        {
+          "answer": "Five-Card Stud",
+          "tier": "rare",
+          "aliases": ["5 Card Stud"]
+        },
+        {
+          "answer": "Badugi",
+          "tier": "rare",
+          "aliases": ["Padooki"],
+          "quip": "A four-card Asian draw-poker variant where you hunt for the lowest hand with four completely different suits and ranks."
+        },
+        {
+          "answer": "Pineapple",
+          "tier": "rare",
+          "aliases": ["Pineapple Hold'em"]
+        },
+        {
+          "answer": "Crazy Pineapple",
+          "tier": "rare",
+          "aliases": ["Crazy Pineapple Hold'em"]
+        },
+        {
+          "answer": "Chinese Poker",
+          "tier": "rare",
+          "aliases": ["Pusoy", "Capsa Susun", "13-Card Poker"],
+          "quip": "Players arrange 13 cards simultaneously into three separate poker hands—front, middle, and back—each stronger than the one above it."
+        },
+        {
+          "answer": "Open-Face Chinese Poker",
+          "tier": "rare",
+          "aliases": ["OFC", "OFC Poker"]
+        },
+        {
+          "answer": "Short Deck Hold'em",
+          "tier": "rare",
+          "aliases": ["Six-Plus Hold'em", "6+ Hold'em"],
+          "quip": "Strips all 2s through 5s out of the deck—making flushes rarer than full houses and fueling wild high-roller action in Macau."
+        },
+        {
+          "answer": "HORSE",
+          "tier": "rare",
+          "aliases": ["HORSE Poker"],
+          "quip": "Poker's ultimate decathlon, rotating every orbit through Hold'em, Omaha Hi-Lo, Razz, Stud, and Eight-or-Better Stud."
+        },
+        {
+          "answer": "Strip Poker",
+          "tier": "rare"
+        },
+        {
+          "answer": "Indian Poker",
+          "tier": "rare",
+          "aliases": ["Blind Man's Bluff", "Forehead Poker"],
+          "quip": "Every player holds their single card against their forehead facing outward—so you can see everyone's hand except your own."
+        },
+        {
+          "answer": "Guts",
+          "tier": "rare",
+          "aliases": ["Guts Poker"]
+        },
+        {
+          "answer": "Three-Card Monte",
+          "tier": "rare",
+          "aliases": ["Find the Lady", "3 Card Monte"],
+          "quip": "Less a fair game than a centuries-old street sleight-of-hand hustle—even when you swear you followed the red Queen, you didn't."
+        },
+        {
+          "answer": "Three-Card Brag",
+          "tier": "rare",
+          "aliases": ["Brag"],
+          "quip": "A 16th-century British bluffing ancestor of poker where three 3s ('prial of threes') outrank even three Aces."
+        },
+        {
+          "answer": "2-7 Triple Draw",
+          "tier": "rare",
+          "aliases": ["Deuce-to-Seven Triple Draw", "2-7 Lowball"]
+        },
+        {
+          "answer": "Spider Solitaire",
+          "tier": "rare",
+          "aliases": ["Spider"],
+          "quip": "Uses two full decks to build eight descending King-to-Ace runs—named for a spider's eight legs."
+        },
+        {
+          "answer": "FreeCell",
+          "tier": "rare",
+          "aliases": ["Free Cell"],
+          "quip": "Almost every single one of Microsoft's classic 32,000 numbered FreeCell deals is mathematically solvable—except infamous deal #11982."
+        },
+        {
+          "answer": "Pyramid Solitaire",
+          "tier": "rare",
+          "aliases": ["Solitaire Pyramid"],
+          "quip": "Clear a 28-card pyramid by pairing exposed cards that sum to 13."
+        },
+        {
+          "answer": "TriPeaks",
+          "tier": "rare",
+          "aliases": ["Tri Peaks", "Three Peaks"]
+        },
+        {
+          "answer": "Yukon",
+          "tier": "rare",
+          "aliases": ["Yukon Solitaire"]
+        },
+        {
+          "answer": "Golf Solitaire",
+          "tier": "rare",
+          "aliases": ["Solitaire Golf"]
+        },
+        {
+          "answer": "Clock Solitaire",
+          "tier": "rare",
+          "aliases": ["Clock Patience"],
+          "quip": "Zero player choices at all—you lay out 12 clock piles plus a center pile and pray you don't uncover the fourth King before finishing."
+        },
+        {
+          "answer": "Canfield",
+          "tier": "rare",
+          "aliases": ["Demon", "Fascination"],
+          "quip": "Named for 1890s Saratoga Springs casino boss Richard Canfield, who sold players a deck for $52 and paid $5 per card placed on the foundations."
+        },
+        {
+          "answer": "Forty Thieves",
+          "tier": "rare",
+          "aliases": ["Napoleon at St. Helena", "Big Forty"],
+          "quip": "One of the most notoriously difficult two-deck patience games—reportedly a favorite of Napoleon during his exile."
+        },
+        {
+          "answer": "Scorpion",
+          "tier": "rare",
+          "aliases": ["Scorpion Solitaire"]
+        },
+        {
+          "answer": "Aces Up",
+          "tier": "rare",
+          "aliases": ["Idiot's Delight"]
+        },
+        {
+          "answer": "Whist",
+          "tier": "rare",
+          "aliases": ["Classic Whist"],
+          "quip": "The 18th-century English gentleman's trick-taker that gave rise to Bridge—and whose name comes from the old hushed command 'whist!' meaning 'quiet!'"
+        },
+        {
+          "answer": "Oh Hell",
+          "tier": "rare",
+          "aliases": [
+            "Oh Pshaw",
+            "Blackout",
+            "Up and Down the River",
+            "Nomination Whist"
+          ],
+          "quip": "Predict the exact number of tricks you'll take—and the dealer is barred from making the total bids equal the available tricks, guaranteeing someone suffers."
+        },
+        {
+          "answer": "Rook",
+          "tier": "rare",
+          "aliases": ["Christian Cards"],
+          "quip": "Published by Parker Brothers in 1906 with numbered color suits and a special Rook bird card specifically for households that forbade standard playing cards."
+        },
+        {
+          "answer": "Pitch",
+          "tier": "rare",
+          "aliases": ["Setback", "High-Low-Jack", "Smear"]
+        },
+        {
+          "answer": "Sheepshead",
+          "tier": "rare",
+          "quip": "Wisconsin's unofficial state card game—brought by German immigrants and officially proclaimed Milwaukee's city card game in 1983."
+        },
+        {
+          "answer": "Skat",
+          "tier": "rare",
+          "aliases": ["German Skat"],
+          "quip": "Germany's national three-player trick-taking game, invented in Altenburg around 1813 and played with a 32-card deck."
+        },
+        {
+          "answer": "Doppelkopf",
+          "tier": "rare",
+          "aliases": ["DoKo"],
+          "quip": "Germany's beloved four-player double-deck game where players holding the two Queens of Clubs secretly form a team."
+        },
+        {
+          "answer": "Belote",
+          "tier": "rare",
+          "aliases": ["La Belote"],
+          "quip": "France's most popular traditional card game, played with 32 cards where Jacks and 9s become the strongest trumps."
+        },
+        {
+          "answer": "Briscola",
+          "tier": "rare",
+          "aliases": ["Brisque"],
+          "quip": "Italy's iconic 40-card trick-taker—players never have to follow suit, and teammates in four-player matches legally pass secret facial signals."
+        },
+        {
+          "answer": "Scopa",
+          "tier": "rare",
+          "aliases": ["Escoba"],
+          "quip": "Meaning 'broom' in Italian—capture matching sums from the table, and sweeping the board clean earns a bonus point."
+        },
+        {
+          "answer": "Truco",
+          "tier": "rare",
+          "aliases": ["Argentine Truco", "Truco Paulista"],
+          "quip": "South America's loud, theatrical bluffing trick-taker filled with coded winks, shoulder shrugs, and escalating challenges of 'Truco! Retruco! Vale Cuatro!'"
+        },
+        {
+          "answer": "Durak",
+          "tier": "rare",
+          "aliases": ["Fool"],
+          "quip": "Russia's favorite card game has no winner—only one loser left holding cards at the end, crowned the 'Durak' (fool)."
+        },
+        {
+          "answer": "Big Two",
+          "tier": "rare",
+          "aliases": ["Chor Dai Di", "Pusoy Dos", "Dai Di", "Deuces"],
+          "quip": "A Hong Kong climbing powerhouse where poker hands are shed onto the table and the 2 of Spades reigns supreme."
+        },
+        {
+          "answer": "Dou Dizhu",
+          "tier": "rare",
+          "aliases": ["Fight the Landlord", "Fighting the Landlord"],
+          "quip": "China's massively popular three-player climbing game pitting two allied 'peasants' against a single 'landlord' armed with extra cards."
+        },
+        {
+          "answer": "Tiến Lên",
+          "tier": "rare",
+          "aliases": ["Thirteen", "Vietnamese Thirteen", "Killer Thirteen"],
+          "quip": "Vietnam's national shedding game, played at breakneck speed where four-of-a-kind or consecutive pairs can 'chop' the mighty 2."
+        },
+        {
+          "answer": "Mao",
+          "tier": "rare",
+          "aliases": ["Chairman Mao"],
+          "quip": "The only rule you're allowed to tell beginners is that you cannot tell them the rules—every infraction earns a silent penalty card."
+        },
+        {
+          "answer": "Kemps",
+          "tier": "rare",
+          "aliases": ["Kent", "Signal", "Caboots"],
+          "quip": "Collect four of a kind and flash a covert pre-arranged signal—like scratching your nose—so your partner yells 'Kemps!' before opponents catch on."
+        },
+        {
+          "answer": "Nerts",
+          "tier": "rare",
+          "aliases": ["Pounce", "Racing Demon", "Peanuts"],
+          "quip": "Multiplayer Solitaire played at frantic real-time speed, with everyone slapping cards onto shared center Ace piles at once."
+        },
+        {
+          "answer": "Rummy 500",
+          "tier": "rare",
+          "aliases": ["500 Rummy", "Pinochle Rummy"]
+        },
+        {
+          "answer": "Tonk",
+          "tier": "rare",
+          "aliases": ["Tunk"]
+        },
+        {
+          "answer": "Liverpool Rummy",
+          "tier": "rare",
+          "aliases": ["Coontz"]
+        },
+        {
+          "answer": "Shanghai Rummy",
+          "tier": "rare",
+          "aliases": ["California Rummy"]
+        },
+        {
+          "answer": "Kalooki",
+          "tier": "rare",
+          "aliases": ["Kaluki"]
+        },
+        {
+          "answer": "Hand and Foot",
+          "tier": "rare",
+          "aliases": ["Hand and Foot Canasta"],
+          "quip": "A sprawling multi-deck Canasta offshoot where each player starts with two separate stacks—a 'hand' to play first and a hidden 'foot' waiting underneath."
+        },
+        {
+          "answer": "Samba",
+          "tier": "rare",
+          "aliases": ["Samba Canasta"]
+        },
+        {
+          "answer": "Dutch Blitz",
+          "tier": "rare",
+          "aliases": ["Vliger"],
+          "quip": "Created in 1960 by a Pennsylvania German optometrist—a hyper-caffeinated color-coded tabletop version of Nerts."
+        },
+        {
+          "answer": "Tichu",
+          "tier": "rare",
+          "quip": "A cult-favorite Swiss climbing game blending Chinese Zheng Shangyou with four special cards: the Mah Jong, Dog, Phoenix, and Dragon."
+        },
+        {
+          "answer": "Wizard",
+          "tier": "rare"
+        },
+        {
+          "answer": "Skull King",
+          "tier": "rare"
+        },
+        {
+          "answer": "Coup",
+          "tier": "rare",
+          "quip": "A razor-sharp 15-card bluffing duel where anyone can claim to be the Duke—until somebody calls your bluff."
+        },
+        {
+          "answer": "Love Letter",
+          "tier": "rare",
+          "quip": "Proved a complete, thrilling deduction game can run on just 16 cards—hold one, draw one, play one."
+        },
+        {
+          "answer": "Sushi Go!",
+          "tier": "rare",
+          "aliases": ["Sushi Go Party"]
+        },
+        {
+          "answer": "Dominion",
+          "tier": "rare",
+          "quip": "Donald X. Vaccarino's 2008 masterpiece literally invented the modern deck-building card game genre."
+        },
+        {
+          "answer": "Bohnanza",
+          "tier": "rare",
+          "aliases": ["Bean Game"],
+          "quip": "Uwe Rosenberg's frantic bean-trading classic with one brilliant twist: you are strictly forbidden from rearranging the cards in your hand."
+        },
+        {
+          "answer": "6 nimmt!",
+          "tier": "rare",
+          "aliases": ["Take 5", "Category 5", "Slide 5"]
+        },
+        {
+          "answer": "Apples to Apples",
+          "tier": "rare"
+        },
+        {
+          "answer": "Munchkin",
+          "tier": "rare"
+        },
+        {
+          "answer": "Bang!",
+          "tier": "rare"
+        },
+        {
+          "answer": "Spot It!",
+          "tier": "rare",
+          "aliases": ["Dobble"],
+          "quip": "Built on a finite projective plane of order 7, guaranteeing any two cards in the deck share exactly one matching symbol."
+        },
+        {
+          "answer": "Set",
+          "tier": "rare",
+          "quip": "Invented by geneticist Marsha Falco in 1974 while studying epilepsy patterns in German Shepherds."
+        },
+        {
+          "answer": "Fluxx",
+          "tier": "rare"
+        },
+        {
+          "answer": "Dos",
+          "tier": "rare"
+        },
+        {
+          "answer": "Uno Flip!",
+          "tier": "rare"
+        },
+        {
+          "answer": "Hearthstone",
+          "tier": "rare",
+          "aliases": ["Hearthstone: Heroes of Warcraft"],
+          "quip": "Blizzard's digital collectible card juggernaut that turned Warcraft lore into an esports staple."
+        },
+        {
+          "answer": "Marvel Snap",
+          "tier": "rare",
+          "aliases": ["Snap Marvel"]
+        },
+        {
+          "answer": "Gwent",
+          "tier": "rare",
+          "aliases": ["Gwent: The Witcher Card Game"],
+          "quip": "Started as a tavern mini-game inside The Witcher 3 and became so addictive players forgot to rescue Ciri."
+        },
+        {
+          "answer": "Disney Lorcana",
+          "tier": "rare",
+          "aliases": ["Lorcana"]
+        },
+        {
+          "answer": "Flesh and Blood",
+          "tier": "rare",
+          "aliases": ["FAB TCG"]
+        },
+        {
+          "answer": "One Piece Card Game",
+          "tier": "rare",
+          "aliases": ["One Piece TCG"]
+        },
+        {
+          "answer": "Koi-Koi",
+          "tier": "rare",
+          "aliases": ["Hanafuda Koi-Koi"],
+          "quip": "Japan's signature Hanafuda flower-card game—shout 'Koi-koi!' ('Come on!') to risk your score and push for an even bigger seasonal combo."
+        },
+        {
+          "answer": "Go-Stop",
+          "tier": "rare",
+          "aliases": ["Hwatu", "Godori"],
+          "quip": "Korea's wildly popular flower-card fishing game, played with brightly painted plastic Hwatu tiles."
+        },
+        {
+          "answer": "Karuta",
+          "tier": "rare",
+          "aliases": ["Uta-Garuta", "Hyakunin Isshu"],
+          "quip": "Competitive Japanese poetry card-slapping where elite players react to a single spoken syllable to launch matching cards across tatami mats."
+        },
+        {
+          "answer": "Mahjong",
+          "tier": "rare",
+          "aliases": ["Mah-Jongg", "Riichi Mahjong"],
+          "quip": "A four-player tile game played for stakes in gambling parlors and casinos across East Asia—and even adapted into playing-card form as Mhing."
+        },
+        {
+          "answer": "Contract Whist",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Bid Whist",
+          "tier": "deepcut",
+          "aliases": ["Uptown Downtown"],
+          "quip": "A vibrant African-American partnership classic featuring 'uptown' (aces high) and 'downtown' (aces low) bidding."
+        },
+        {
+          "answer": "Solo Whist",
+          "tier": "deepcut",
+          "aliases": ["Solo"]
+        },
+        {
+          "answer": "Knockout Whist",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "German Whist",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Norwegian Whist",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Minnesota Whist",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Danish Whist",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Rubber Bridge",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Duplicate Bridge",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Auction Bridge",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Honeymoon Bridge",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "MiniBridge",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Five Hundred",
+          "tier": "deepcut",
+          "aliases": ["500", "500 Card Game"],
+          "quip": "Australia and New Zealand's national card game—uniquely introducing the Joker into a standard pack as the highest trump of all."
+        },
+        {
+          "answer": "Ninety-Nine",
+          "tier": "deepcut",
+          "aliases": ["99 Card Game"],
+          "quip": "David Parlett's ingenious three-player trick-taker where you secretly bid using the suits of three discarded cards."
+        },
+        {
+          "answer": "Preferans",
+          "tier": "deepcut",
+          "aliases": ["Preference", "Russian Preferans"]
+        },
+        {
+          "answer": "Tarock",
+          "tier": "deepcut",
+          "aliases": ["Austrian Tarock", "Tarok"]
+        },
+        {
+          "answer": "Königrufen",
+          "tier": "deepcut",
+          "aliases": ["King Calling"]
+        },
+        {
+          "answer": "Zwanzigerrufen",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "French Tarot",
+          "tier": "deepcut",
+          "aliases": ["Jeu de Tarot", "Tarot"],
+          "quip": "Long before tarot cards were used for fortune-telling, they were invented in 15th-century Italy for serious trick-taking—and France still holds national championships."
+        },
+        {
+          "answer": "Tarocchi",
+          "tier": "deepcut",
+          "aliases": ["Tarocchini"]
+        },
+        {
+          "answer": "Schnapsen",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Bauernschnapsen",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Sixty-Six",
+          "tier": "deepcut",
+          "aliases": ["66", "Sechsundsechzig"]
+        },
+        {
+          "answer": "Mariáš",
+          "tier": "deepcut",
+          "aliases": ["Mariasch"]
+        },
+        {
+          "answer": "Ulti",
+          "tier": "deepcut",
+          "aliases": ["Hungarian Ulti"]
+        },
+        {
+          "answer": "Klaverjas",
+          "tier": "deepcut",
+          "aliases": ["Klaverjassen", "Klaberjass", "Bela"]
+        },
+        {
+          "answer": "Jass",
+          "tier": "deepcut",
+          "aliases": ["Swiss Jass", "Schieber"],
+          "quip": "Switzerland's national pastime—so beloved that Swiss television has broadcast Jass shows for over half a century."
+        },
+        {
+          "answer": "Differenzler",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Coinche",
+          "tier": "deepcut",
+          "aliases": ["Belote Coinchée"]
+        },
+        {
+          "answer": "Contrée",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Tressette",
+          "tier": "deepcut",
+          "aliases": ["Tresette"]
+        },
+        {
+          "answer": "Scopone",
+          "tier": "deepcut",
+          "aliases": ["Scopone Scientifico"]
+        },
+        {
+          "answer": "Tute",
+          "tier": "deepcut",
+          "aliases": ["Tutti"]
+        },
+        {
+          "answer": "Guiñote",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Cinquillo",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Pocha",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Mus",
+          "tier": "deepcut",
+          "aliases": ["Basque Mus"],
+          "quip": "A four-player Basque bluffing card game where teammates are explicitly allowed to communicate via coded facial expressions—like biting a lip or winking."
+        },
+        {
+          "answer": "Chinchón",
+          "tier": "deepcut",
+          "aliases": ["Conga"]
+        },
+        {
+          "answer": "Sueca",
+          "tier": "deepcut",
+          "aliases": ["Bisca de Quatro"]
+        },
+        {
+          "answer": "Bisca",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Manille",
+          "tier": "deepcut",
+          "aliases": ["Manilla"]
+        },
+        {
+          "answer": "Aluette",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Écarté",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Piquet",
+          "tier": "deepcut",
+          "quip": "One of Europe's oldest two-player trick-takers, played continuously since at least the 1530s and mentioned in Rabelais's Gargantua."
+        },
+        {
+          "answer": "Bezique",
+          "tier": "deepcut",
+          "aliases": ["Bésigue", "Rubicon Bezique"],
+          "quip": "Winston Churchill's favorite card game—played with multiple stripped decks and lavish point bonuses for four-of-a-kind."
+        },
+        {
+          "answer": "All Fours",
+          "tier": "deepcut",
+          "aliases": ["Seven Up", "Old Sledge"]
+        },
+        {
+          "answer": "Cinch",
+          "tier": "deepcut",
+          "aliases": ["Double Pedro", "High Five"]
+        },
+        {
+          "answer": "Pedro",
+          "tier": "deepcut",
+          "aliases": ["Pidro"]
+        },
+        {
+          "answer": "Forty-Fives",
+          "tier": "deepcut",
+          "aliases": ["45s", "Auction 45s"]
+        },
+        {
+          "answer": "Spoil Five",
+          "tier": "deepcut",
+          "aliases": ["Twenty-Five", "25 Card Game"]
+        },
+        {
+          "answer": "Loo",
+          "tier": "deepcut",
+          "aliases": ["Lanterloo", "Pam"]
+        },
+        {
+          "answer": "Napoleon",
+          "tier": "deepcut",
+          "aliases": ["Nap"]
+        },
+        {
+          "answer": "Bid Euchre",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Buck Euchre",
+          "tier": "deepcut",
+          "aliases": ["Dirty Clubs"]
+        },
+        {
+          "answer": "Hasenpfeffer",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Schafkopf",
+          "tier": "deepcut",
+          "aliases": ["Bavarian Schafkopf"]
+        },
+        {
+          "answer": "Watten",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Gaigel",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Binokel",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Kille",
+          "tier": "deepcut",
+          "aliases": ["Cambio Sweden"]
+        },
+        {
+          "answer": "Priffe",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Mighty",
+          "tier": "deepcut",
+          "aliases": ["Korean Mighty"]
+        },
+        {
+          "answer": "Court Piece",
+          "tier": "deepcut",
+          "aliases": ["Rang", "Hokm", "Rung"]
+        },
+        {
+          "answer": "Dehla Pakad",
+          "tier": "deepcut",
+          "aliases": ["Mindi", "Mendikot"]
+        },
+        {
+          "answer": "Tarneeb",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Trix",
+          "tier": "deepcut",
+          "aliases": ["Trex"]
+        },
+        {
+          "answer": "Baloot",
+          "tier": "deepcut",
+          "aliases": ["Balot"]
+        },
+        {
+          "answer": "Estimation",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Callbreak",
+          "tier": "deepcut",
+          "aliases": ["Call Break", "Lakadi"]
+        },
+        {
+          "answer": "Twenty-Nine",
+          "tier": "deepcut",
+          "aliases": ["29 Card Game", "Twenty-Eight", "28 Card Game"]
+        },
+        {
+          "answer": "Fifty-Six",
+          "tier": "deepcut",
+          "aliases": ["56 Card Game"]
+        },
+        {
+          "answer": "3-2-5",
+          "tier": "deepcut",
+          "aliases": ["Teen Do Paanch"]
+        },
+        {
+          "answer": "Satte Pe Satta",
+          "tier": "deepcut",
+          "aliases": ["Badam Satti"]
+        },
+        {
+          "answer": "Ganjifa",
+          "tier": "deepcut",
+          "aliases": ["Dashavatara Ganjifa", "Mughal Ganjifa"],
+          "quip": "Traditional hand-painted circular lacquer playing cards from India and Persia with eight, ten, or twelve suits."
+        },
+        {
+          "answer": "Omi",
+          "tier": "deepcut",
+          "aliases": ["Sri Lankan Omi"]
+        },
+        {
+          "answer": "Cangkulan",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Tongits",
+          "tier": "deepcut",
+          "aliases": ["Tong-its"]
+        },
+        {
+          "answer": "Lucky Nine",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Sakla",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Tractor",
+          "tier": "deepcut",
+          "aliases": ["Sheng Ji", "80 Points", "Finding Friends"],
+          "quip": "A wild Chinese multi-deck climbing-and-trick-taking hybrid where players level up their personal trump rank from 2 all the way to Ace."
+        },
+        {
+          "answer": "Guandan",
+          "tier": "deepcut",
+          "aliases": ["Throwing Eggs"]
+        },
+        {
+          "answer": "Gong Zhu",
+          "tier": "deepcut",
+          "aliases": ["Chase the Pig"]
+        },
+        {
+          "answer": "Zha Jin Hua",
+          "tier": "deepcut",
+          "aliases": ["Golden Flower", "Fried Golden Flower"]
+        },
+        {
+          "answer": "Niu Niu",
+          "tier": "deepcut",
+          "aliases": ["Bull Bull", "Ngau"]
+        },
+        {
+          "answer": "San Gong",
+          "tier": "deepcut",
+          "aliases": ["Three Pictures"]
+        },
+        {
+          "answer": "Sevens",
+          "tier": "deepcut",
+          "aliases": ["Parliament", "Card Dominoes", "Laying Out Sevens"]
+        },
+        {
+          "answer": "Barbu",
+          "tier": "deepcut",
+          "aliases": ["Tafferan"]
+        },
+        {
+          "answer": "King",
+          "tier": "deepcut",
+          "aliases": ["Barbu King"]
+        },
+        {
+          "answer": "Polignac",
+          "tier": "deepcut",
+          "aliases": ["Quatre Valets"]
+        },
+        {
+          "answer": "Omnibus Hearts",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Cancellation Hearts",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Put",
+          "tier": "deepcut",
+          "aliases": ["Old Put"]
+        },
+        {
+          "answer": "Noddy",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Cassino",
+          "tier": "deepcut",
+          "aliases": ["Royal Cassino"]
+        },
+        {
+          "answer": "Tablanette",
+          "tier": "deepcut",
+          "aliases": ["Tablić"]
+        },
+        {
+          "answer": "Pasur",
+          "tier": "deepcut",
+          "aliases": ["Chahar Barg"]
+        },
+        {
+          "answer": "Basra",
+          "tier": "deepcut",
+          "aliases": ["Ashra Basra"]
+        },
+        {
+          "answer": "Zwicker",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Hana-Awase",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Oicho-Kabu",
+          "tier": "deepcut",
+          "aliases": ["Kabu"],
+          "quip": "The Japanese Baccarat-like Kabufuda game whose worst hand—8-9-3 ('ya-ku-za')—gave the Japanese mafia its name."
+        },
+        {
+          "answer": "Sutda",
+          "tier": "deepcut",
+          "aliases": ["Seotda"]
+        },
+        {
+          "answer": "Matgo",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Burraco",
+          "tier": "deepcut",
+          "aliases": ["Buraco"]
+        },
+        {
+          "answer": "Machiavelli",
+          "tier": "deepcut",
+          "aliases": ["Machiavelli Rummy"]
+        },
+        {
+          "answer": "Scala 40",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Panguingue",
+          "tier": "deepcut",
+          "aliases": ["Pan"]
+        },
+        {
+          "answer": "Conquian",
+          "tier": "deepcut",
+          "aliases": ["Cooncan"],
+          "quip": "Born in 19th-century Mexico and widely credited by card historians as the ancestor of the entire Rummy family."
+        },
+        {
+          "answer": "Knock Rummy",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Oklahoma Gin",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Hollywood Gin",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Pitty Pat",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Contract Rummy",
+          "tier": "deepcut",
+          "aliases": ["Zioncheck"]
+        },
+        {
+          "answer": "Continental Rummy",
+          "tier": "deepcut",
+          "aliases": ["May I"]
+        },
+        {
+          "answer": "Michigan Rummy",
+          "tier": "deepcut",
+          "aliases": ["Tripoli", "Rummoli"]
+        },
+        {
+          "answer": "Pope Joan",
+          "tier": "deepcut",
+          "aliases": ["Newmarket", "Boodle"]
+        },
+        {
+          "answer": "Stops",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Mau-Mau",
+          "tier": "deepcut",
+          "aliases": ["Tschau Sepp"]
+        },
+        {
+          "answer": "Switch",
+          "tier": "deepcut",
+          "aliases": ["Irish Switch"]
+        },
+        {
+          "answer": "Vändtia",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Paskahousu",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Skitgubbe",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Svälta Räv",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Beggar-My-Neighbour",
+          "tier": "deepcut",
+          "aliases": ["Strip Jack Naked", "Beat Your Neighbor Out of Doors"],
+          "quip": "A completely deterministic War cousin—mathematicians recently discovered a single 52-card deal that runs for 8,344 tricks before ending."
+        },
+        {
+          "answer": "Snip Snap Snorem",
+          "tier": "deepcut",
+          "aliases": ["Earl of Coventry"]
+        },
+        {
+          "answer": "Rolling Stone",
+          "tier": "deepcut",
+          "aliases": ["Enflé"]
+        },
+        {
+          "answer": "Stealing Bundles",
+          "tier": "deepcut",
+          "aliases": ["Steal the Old Man's Bundle"]
+        },
+        {
+          "answer": "Pig",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Donkey",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "James Bond",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Trash",
+          "tier": "deepcut",
+          "aliases": ["Garbage"]
+        },
+        {
+          "answer": "Palace",
+          "tier": "deepcut",
+          "aliases": ["Shithead", "Shed", "Karma"]
+        },
+        {
+          "answer": "Golf",
+          "tier": "deepcut",
+          "aliases": ["Six-Card Golf", "Nine-Card Golf", "Card Golf"]
+        },
+        {
+          "answer": "Cabo",
+          "tier": "deepcut",
+          "aliases": ["Cambio", "Pablo"]
+        },
+        {
+          "answer": "Rat-a-Tat Cat",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Yaniv",
+          "tier": "deepcut",
+          "quip": "Beloved by Israeli backpackers worldwide—keep your hand total low and call 'Yaniv!' unless someone springs an 'Assaf!' trap with an even lower hand."
+        },
+        {
+          "answer": "Thirty-One",
+          "tier": "deepcut",
+          "aliases": ["31", "Scat", "Blitz", "Schwimmen", "Knack"]
+        },
+        {
+          "answer": "Commerce",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Liar's Poker",
+          "tier": "deepcut",
+          "aliases": ["Dollar Bill Poker"]
+        },
+        {
+          "answer": "King's Cup",
+          "tier": "deepcut",
+          "aliases": ["Ring of Fire", "Circle of Death"]
+        },
+        {
+          "answer": "Ride the Bus",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Fuck the Dealer",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Horse Race",
+          "tier": "deepcut",
+          "aliases": ["Horserace Card Game"]
+        },
+        {
+          "answer": "Bouillotte",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Brelan",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Primero",
+          "tier": "deepcut",
+          "aliases": ["Primera"],
+          "quip": "A fiery Renaissance gambling game played by Shakespeare's Henry VIII and considered an early European grandfather of poker."
+        },
+        {
+          "answer": "Post and Pair",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Lansquenet",
+          "tier": "deepcut",
+          "aliases": ["Landsknecht"]
+        },
+        {
+          "answer": "Monte Bank",
+          "tier": "deepcut",
+          "aliases": ["Spanish Monte"]
+        },
+        {
+          "answer": "Trente et Quarante",
+          "tier": "deepcut",
+          "aliases": ["Rouge et Noir"],
+          "quip": "An aristocratic European casino card game—dealer lays two rows until each passes 31, and the row closer to 31 wins."
+        },
+        {
+          "answer": "Macao",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Seven and a Half",
+          "tier": "deepcut",
+          "aliases": ["Sette e Mezzo"]
+        },
+        {
+          "answer": "Quinze",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Banca Francesa",
+          "tier": "deepcut",
+          "aliases": ["French Bank"]
+        },
+        {
+          "answer": "Crapless Craps",
+          "tier": "deepcut",
+          "aliases": ["Bastard Craps"]
+        },
+        {
+          "answer": "Bank Craps",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "New York Craps",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Crown and Anchor",
+          "tier": "deepcut",
+          "quip": "An 18th-century Royal Navy gambling game played on a canvas mat marked with spades, hearts, clubs, diamonds, a crown, and an anchor."
+        },
+        {
+          "answer": "Hazard",
+          "tier": "deepcut",
+          "aliases": ["English Hazard"],
+          "quip": "The complex two-dice tavern game mentioned in Chaucer's Canterbury Tales—direct ancestor of modern Craps."
+        },
+        {
+          "answer": "Grand Hazard",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Under and Over Seven",
+          "tier": "deepcut",
+          "aliases": ["Over and Under Seven"]
+        },
+        {
+          "answer": "Boule",
+          "tier": "deepcut",
+          "aliases": ["La Boule"]
+        },
+        {
+          "answer": "Petits Chevaux",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Triple Zero Roulette",
+          "tier": "deepcut",
+          "aliases": ["Sands Roulette"]
+        },
+        {
+          "answer": "Mini Roulette",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Rapid Roulette",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Lightning Roulette",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Super Fun 21",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Double Exposure Blackjack",
+          "tier": "deepcut",
+          "aliases": ["Face Up 21"]
+        },
+        {
+          "answer": "Zappit Blackjack",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Face Up Pai Gow Poker",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Fortune Pai Gow",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Texas Hold'em Bonus",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "DJ Wild Stud Poker",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "I Luv Suits",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Cajun Stud",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Heads Up Hold'em",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Casino Hold'em",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Oasis Poker",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Russian Poker",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Tequila Poker",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Double Bonus Poker",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Double Double Bonus Poker",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Joker Poker",
+          "tier": "deepcut",
+          "aliases": ["Joker Wild"]
+        },
+        {
+          "answer": "Aces and Eights",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Pick'em Poker",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Multi-Strike Video Poker",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Pachislo",
+          "tier": "deepcut",
+          "aliases": ["Pachislot"]
+        },
+        {
+          "answer": "Lotería",
+          "tier": "deepcut",
+          "aliases": ["Mexican Bingo"]
+        },
+        {
+          "answer": "Tombola",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Caveman Keno",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Cleopatra Keno",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Scratch-Off",
+          "tier": "deepcut",
+          "aliases": ["Scratch Card", "Instant Lottery"]
+        },
+        {
+          "answer": "Pull-Tabs",
+          "tier": "deepcut",
+          "aliases": ["Break-Open Tickets", "Pickle Cards"]
+        },
+        {
+          "answer": "Five-Card Omaha",
+          "tier": "deepcut",
+          "aliases": ["5-Card Omaha", "Big O"]
+        },
+        {
+          "answer": "Six-Card Omaha",
+          "tier": "deepcut",
+          "aliases": ["6-Card Omaha"]
+        },
+        {
+          "answer": "Courchevel",
+          "tier": "deepcut",
+          "aliases": ["Courchevel Poker"]
+        },
+        {
+          "answer": "Seven-Card Stud Hi-Lo",
+          "tier": "deepcut",
+          "aliases": ["Stud 8", "Stud Eight or Better"]
+        },
+        {
+          "answer": "Deuce-to-Seven Single Draw",
+          "tier": "deepcut",
+          "aliases": ["2-7 Single Draw", "Kansas City Lowball"]
+        },
+        {
+          "answer": "Ace-to-Five Triple Draw",
+          "tier": "deepcut",
+          "aliases": ["A-5 Triple Draw"]
+        },
+        {
+          "answer": "Ace-to-Five Single Draw",
+          "tier": "deepcut",
+          "aliases": ["California Lowball"]
+        },
+        {
+          "answer": "London Lowball",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Badeucy",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Badacey",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Sviten Special",
+          "tier": "deepcut",
+          "aliases": ["Drawmaha"]
+        },
+        {
+          "answer": "Telesina",
+          "tier": "deepcut",
+          "aliases": ["Teresina"]
+        },
+        {
+          "answer": "Sökö",
+          "tier": "deepcut",
+          "aliases": ["Canadian Stud", "Scandinavian Stud"]
+        },
+        {
+          "answer": "Roll Your Own",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Follow the Queen",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Baseball",
+          "tier": "deepcut",
+          "aliases": ["Baseball Poker"]
+        },
+        {
+          "answer": "Night Baseball",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Spit in the Ocean",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Anaconda",
+          "tier": "deepcut",
+          "aliases": ["Pass the Trash", "Screw Your Neighbor Poker"]
+        },
+        {
+          "answer": "7-27",
+          "tier": "deepcut",
+          "aliases": ["Seven-Twenty-Seven"]
+        },
+        {
+          "answer": "357",
+          "tier": "deepcut",
+          "aliases": ["Three-Five-Seven"]
+        },
+        {
+          "answer": "Chicago",
+          "tier": "deepcut",
+          "aliases": ["High Chicago", "Low Chicago"]
+        },
+        {
+          "answer": "Iron Cross",
+          "tier": "deepcut",
+          "aliases": ["Fiery Cross"]
+        },
+        {
+          "answer": "Elevator",
+          "tier": "deepcut",
+          "aliases": ["Elevator Poker"]
+        },
+        {
+          "answer": "Tahoe",
+          "tier": "deepcut",
+          "aliases": ["Lazy Pineapple"]
+        },
+        {
+          "answer": "Irish Poker",
+          "tier": "deepcut",
+          "aliases": ["Irish Hold'em"]
+        },
+        {
+          "answer": "Manila",
+          "tier": "deepcut",
+          "aliases": ["Manila Poker"]
+        },
+        {
+          "answer": "Mexican Poker",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Kuhn Poker",
+          "tier": "deepcut",
+          "aliases": ["Three-Card Kuhn Poker"],
+          "quip": "A tiny three-card poker model invented by mathematician Harold Kuhn in 1950 to prove optimal bluffing ratios in game theory."
+        },
+        {
+          "answer": "Leduc Hold'em",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Calculation",
+          "tier": "deepcut",
+          "aliases": ["Broken Intervals"]
+        },
+        {
+          "answer": "Accordion",
+          "tier": "deepcut",
+          "aliases": ["Idle Year"]
+        },
+        {
+          "answer": "Beleaguered Castle",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Baker's Dozen",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Baker's Game",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Eight Off",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Seahaven Towers",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Penguin",
+          "tier": "deepcut",
+          "aliases": ["Penguin Solitaire"]
+        },
+        {
+          "answer": "Josephine",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Streets and Alleys",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "La Belle Lucie",
+          "tier": "deepcut",
+          "aliases": ["Three Shuffles and a Draw"]
+        },
+        {
+          "answer": "Cruel",
+          "tier": "deepcut",
+          "aliases": ["Cruel Solitaire"]
+        },
+        {
+          "answer": "Perseverance",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Royal Cotillion",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Monte Carlo",
+          "tier": "deepcut",
+          "aliases": ["Weddings"]
+        },
+        {
+          "answer": "Osmosis",
+          "tier": "deepcut",
+          "aliases": ["Treasure Trove"]
+        },
+        {
+          "answer": "Mrs. Mop",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Simple Simon",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Wasp",
+          "tier": "deepcut",
+          "aliases": ["Wasp Solitaire"]
+        },
+        {
+          "answer": "Spiderette",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Will o' the Wisp",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Russian Solitaire",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Alaska",
+          "tier": "deepcut",
+          "aliases": ["Alaska Solitaire"]
+        },
+        {
+          "answer": "Australian Patience",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "EastHaven",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Westcliff",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Agnes",
+          "tier": "deepcut",
+          "aliases": ["Agnes Bernauer"]
+        },
+        {
+          "answer": "Thumb and Pouch",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Whitehead",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Gaps",
+          "tier": "deepcut",
+          "aliases": ["Montana", "Addiction"]
+        },
+        {
+          "answer": "Sir Tommy",
+          "tier": "deepcut",
+          "aliases": ["Old Patience"]
+        },
+        {
+          "answer": "Bisley",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "King Albert",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Raglan",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Bristol",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Little Spider",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Duchess",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Flower Garden",
+          "tier": "deepcut",
+          "aliases": ["The Bouquet"]
+        },
+        {
+          "answer": "Giza",
+          "tier": "deepcut",
+          "aliases": ["Giza Solitaire"]
+        },
+        {
+          "answer": "Elevens",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Fourteens",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Good Thirteen",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Nestor",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Poker Squares",
+          "tier": "deepcut",
+          "aliases": ["Poker Patience"]
+        },
+        {
+          "answer": "Cribbage Squares",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Bowling Solitaire",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Scoundrel",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Regicide",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Wish Solitaire",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Scout",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "The Crew",
+          "tier": "deepcut",
+          "aliases": [
+            "The Crew: The Quest for Planet Nine",
+            "The Crew: Mission Deep Sea"
+          ],
+          "quip": "Turned traditional trick-taking into a tense, silent cooperative space mission—winning Germany's prestigious Kennerspiel des Jahres."
+        },
+        {
+          "answer": "Cat in the Box",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "The Fox in the Forest",
+          "tier": "deepcut",
+          "aliases": ["Fox in the Forest"]
+        },
+        {
+          "answer": "The Mind",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Hanabi",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "No Thanks!",
+          "tier": "deepcut",
+          "aliases": ["Geschenkt"]
+        },
+        {
+          "answer": "For Sale",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Cockroach Poker",
+          "tier": "deepcut",
+          "aliases": ["Kakerlakenpoker"]
+        },
+        {
+          "answer": "Skull",
+          "tier": "deepcut",
+          "aliases": ["Skull & Roses"]
+        },
+        {
+          "answer": "Citadels",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Race for the Galaxy",
+          "tier": "deepcut",
+          "aliases": ["RftG"]
+        },
+        {
+          "answer": "Star Realms",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Hero Realms",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Ascension",
+          "tier": "deepcut",
+          "aliases": ["Ascension: Deckbuilding Game"]
+        },
+        {
+          "answer": "Android: Netrunner",
+          "tier": "deepcut",
+          "aliases": ["Netrunner"],
+          "quip": "Richard Garfield's beloved asymmetric cyberpunk duel pitting a secretive megacorporation against a lone hacker."
+        },
+        {
+          "answer": "Arkham Horror: The Card Game",
+          "tier": "deepcut",
+          "aliases": ["Arkham Horror LCG"]
+        },
+        {
+          "answer": "Marvel Champions",
+          "tier": "deepcut",
+          "aliases": ["Marvel Champions LCG"]
+        },
+        {
+          "answer": "KeyForge",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Star Wars: Unlimited",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Cardfight!! Vanguard",
+          "tier": "deepcut",
+          "aliases": ["Vanguard TCG"]
+        },
+        {
+          "answer": "Weiß Schwarz",
+          "tier": "deepcut",
+          "aliases": ["Weiss Schwarz"]
+        },
+        {
+          "answer": "Digimon Card Game",
+          "tier": "deepcut",
+          "aliases": ["Digimon TCG"]
+        },
+        {
+          "answer": "Shadowverse: Evolve",
+          "tier": "deepcut",
+          "aliases": ["Shadowverse"]
+        },
+        {
+          "answer": "Altered",
+          "tier": "deepcut",
+          "aliases": ["Altered TCG"]
+        },
+        {
+          "answer": "Sorcery: Contested Realm",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Force of Will",
+          "tier": "deepcut",
+          "aliases": ["FoW TCG"]
+        },
+        {
+          "answer": "Legend of the Five Rings",
+          "tier": "deepcut",
+          "aliases": ["L5R"]
+        },
+        {
+          "answer": "Vampire: The Eternal Struggle",
+          "tier": "deepcut",
+          "aliases": ["Jyhad", "VTES"]
+        },
+        {
+          "answer": "Star Wars Customizable Card Game",
+          "tier": "deepcut",
+          "aliases": ["Star Wars CCG", "SWCCG"]
+        },
+        {
+          "answer": "Duel Masters",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Gloom",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Guillotine",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Jaipur",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Lost Cities",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Battle Line",
+          "tier": "deepcut",
+          "aliases": ["Schotten Totten"]
+        },
+        {
+          "answer": "Arboretum",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Parade",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Red7",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Fantasy Realms",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Point Salad",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Sea Salt & Paper",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Trio",
+          "tier": "deepcut",
+          "aliases": ["Nana"]
+        },
+        {
+          "answer": "Faraway",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Radlands",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Air, Land & Sea",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Mindbug",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "L.A.M.A.",
+          "tier": "deepcut",
+          "aliases": ["Lama Card Game"]
+        },
+        {
+          "answer": "Ohanami",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Saboteur",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Taco Cat Goat Cheese Pizza",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Throw Throw Burrito",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Unstable Unicorns",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Here to Slay",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Doomlings",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Dixit",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Mille Bornes",
+          "tier": "deepcut",
+          "aliases": ["1000 Miles"],
+          "quip": "A 1954 French road-race card game named after the stone kilometer markers lining French highways—complete with flat tires and speed limits."
+        },
+        {
+          "answer": "Pit",
+          "tier": "deepcut",
+          "aliases": ["Pit Commodity Trading"],
+          "quip": "Published by Parker Brothers in 1904 to mimic the chaotic shouting floor of the Chicago Board of Trade—complete with a brass corner bell."
+        },
+        {
+          "answer": "Rack-O",
+          "tier": "deepcut",
+          "aliases": ["Racko"]
+        },
+        {
+          "answer": "Flinch",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Touring",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Water Works",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Uno No Mercy",
+          "tier": "deepcut",
+          "aliases": ["UNO Show 'em No Mercy"]
+        },
+        {
+          "answer": "Uno Attack",
+          "tier": "deepcut",
+          "aliases": ["Uno Extreme"]
+        },
+        {
+          "answer": "Ligretto",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Five Crowns",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Quiddler",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Cover Your Assets",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Skyjo",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Play Nine",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Blink",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Anomia",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Monikers",
+          "tier": "deepcut"
+        },
+        {
+          "answer": "Karnöffel",
+          "tier": "krillion",
+          "aliases": ["Karnoeffel", "Karniffel", "Kaiserspiel"],
+          "quip": "First documented in Bavaria in 1426, it is the oldest identifiable European card game still played today—featuring bizarre partial trumps where a lowly 2 beats a King yet loses to a 6."
+        },
+        {
+          "answer": "Minchiate",
+          "tier": "krillion",
+          "aliases": ["Germini"],
+          "quip": "Renaissance Florence's colossal 97-card tarot trick-taking game packed 41 trumps—including all 12 zodiac signs, four elements, and cardinal virtues—making it so intricate it nearly vanished."
+        },
+        {
+          "answer": "Ombre",
+          "tier": "krillion",
+          "aliases": ["L'Hombre", "Tresillo"],
+          "quip": "The 17th-century Spanish three-player game that invented bidding for trumps—immortalized card-for-card in Alexander Pope's mock-epic poem 'The Rape of the Lock.'"
+        },
+        {
+          "answer": "Cego",
+          "tier": "krillion",
+          "aliases": ["Black Forest Tarot"],
+          "quip": "Germany's Black Forest tarot game deals 11 face-down cards into a mysterious 'blind' pile, and whoever bids highest swaps almost their entire hand for it sight unseen."
+        },
+        {
+          "answer": "Biribi",
+          "tier": "krillion",
+          "aliases": ["Cavagnole"],
+          "quip": "An 18th-century Italian casino lottery played on a 70-number painted board with hollow wooden balls—so brutally rigged for the house that France banned it in 1837 and Casanova warned against it."
+        },
+        {
+          "answer": "Vira",
+          "tier": "krillion",
+          "aliases": ["Wira"],
+          "quip": "Sweden's fiendishly deep 19th-century three-player trick-taker boasts more than 50 distinct bid contracts—including 'Misère Ouverte'—and its own national governing federation."
+        }
+      ]
     }
   ]
 }
