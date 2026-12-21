@@ -6,6 +6,7 @@ import crypto from "node:crypto";
 import { QueryTypes } from "sequelize";
 import { sequelize } from "../../models/index.js";
 import * as store from "./store.js";
+import { warmCovers } from "./covers.js";
 
 export const LIMITS = {
   playlists: 200,
@@ -219,6 +220,7 @@ async function append(playlist, rows, transaction) {
     replacements,
     transaction,
   );
+  warmCovers(rows.map((row) => row.track));
 }
 
 async function touchPlaylist(id, transaction) {
@@ -459,6 +461,7 @@ export async function like(uuid, track) {
       transaction,
     );
   });
+  warmCovers([t]);
   // A liked song stays on this server's disk for good (docs/music.md).
   store.markPermanent("audio", t.id).catch(() => {});
   store.markPermanent("meta", `v2:track:${t.id}`).catch(() => {});

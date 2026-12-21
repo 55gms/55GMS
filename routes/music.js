@@ -337,7 +337,7 @@ export default async function musicRoutes(router) {
   router.get("/stream/:ticket", streamAudio);
   // Covers by id: public, the same for everyone, no query string.
   router.get("/cover/:kind/:id/:file", (req, res) => {
-    const size = /^(300|544|1000)\.jpg$/.exec(req.params.file)?.[1];
+    const size = /^(96|300|544|1000)\.jpg$/.exec(req.params.file)?.[1];
     return sendCover(req, res, req.params.kind, req.params.id, Number(size));
   });
   router.get("/artwork", (req, res) => relayArtwork(req, res, req.query.url));
