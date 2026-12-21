@@ -43,6 +43,8 @@ function withAccountsAndChat(features) {
     Boolean(process.env.ADMIN_TOKEN_SECRET && process.env.MP_SHARED_SECRET);
   // digdig.io's gold and skins on 55GMS accounts: the same needs as 1v1.lol.
   features.digdig = features.onev1;
+  // Last Stop Blackjack's chips, shop and achievements: the same needs.
+  features.blackjack = features.onev1;
   // The Music page (docs/music.md): its library lives in the local database
   // and its API is for signed-in accounts (the session cookie), so it needs
   // both. Without them /music sends visitors home.
