@@ -555,12 +555,48 @@ export async function bet(uuid, source, amount) {
     await mustLock(uuid, transaction);
     const key = `bet:${uuid}:${source}`;
     if (!(await hasSource(key, transaction))) {
+      // A bet the multiplayer server already gave up on (voidBet) stays off.
+      if (await hasSource(`void:${uuid}:${source}`, transaction)) {
+        throw new BlackjackError("void", 409);
+      }
       if ((await chipsOf(uuid, transaction)) < amount) {
         throw new BlackjackError("chips", 409);
       }
       await ledger(uuid, -amount, "bet", key, transaction);
     }
     return { chips: await chipsOf(uuid, transaction) };
+  });
+}
+
+// Gives back a bet whose reply the multiplayer server lost: it sat the
+// player out, so the chips must not stay taken. Once per source, under the
+// row lock; refused (409 settled) once the bet's round (the source without
+// its trailing :<n>) has been paid. A void with no bet still writes a 0 row,
+// so a bet that arrives late with that source is refused. Returns
+// { chips, voided } (the chips given back, 0 when nothing was).
+export async function voidBet(uuid, source) {
+  checkSource(source);
+  return sequelize.transaction(async (transaction) => {
+    await mustLock(uuid, transaction);
+    const voidKey = `void:${uuid}:${source}`;
+    if (await hasSource(voidKey, transaction)) {
+      return { chips: await chipsOf(uuid, transaction), voided: 0 };
+    }
+    const round = source.match(/^(.+):\d+$/)?.[1];
+    if (round && (await hasSource(`payout:${uuid}:${round}`, transaction))) {
+      throw new BlackjackError("settled", 409);
+    }
+    const [taken] = await sequelize.query(
+      `SELECT delta FROM blackjack_ledger WHERE source = :key AND uuid = :uuid`,
+      {
+        replacements: { key: `bet:${uuid}:${source}`, uuid },
+        type: QueryTypes.SELECT,
+        transaction,
+      },
+    );
+    const voided = taken ? -Number(taken.delta) : 0;
+    await ledger(uuid, voided, "void", voidKey, transaction);
+    return { chips: await chipsOf(uuid, transaction), voided };
   });
 }
 
@@ -603,7 +639,9 @@ export async function settle(uuid, body) {
     const prefix = `bet:${uuid}:${source}:`;
     const [{ bets }] = await sequelize.query(
       `SELECT COALESCE(-SUM(delta), 0)::bigint AS bets FROM blackjack_ledger
-       WHERE uuid = :uuid AND reason = 'bet' AND left(source, :len) = :prefix`,
+       WHERE uuid = :uuid AND reason = 'bet' AND left(source, :len) = :prefix
+         AND NOT EXISTS (SELECT 1 FROM blackjack_ledger v
+           WHERE v.source = 'void:' || substring(blackjack_ledger.source from 5))`,
       {
         replacements: { uuid, prefix, len: prefix.length },
         type: QueryTypes.SELECT,

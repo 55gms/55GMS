@@ -116,6 +116,9 @@ Internal routes (multiplayer server only, `requireMultiplayerServer`):
 - `POST /api/blackjack/internal/verify {token}` → profile + uuid, 404
 - `POST /api/blackjack/internal/bet {uuid, source, amount}` → `{ chips }`;
   409 `chips` when the balance is short. Idempotent by source.
+- `POST /api/blackjack/internal/void {uuid, source}` → `{ chips, voided }`: gives
+  back a bet whose reply was lost (once; 409 `settled` once its round is paid;
+  a later bet with that source gets 409 `void`); settle does not count it.
 - `POST /api/blackjack/internal/settle {uuid, source, paid, staked, stop, events, won, streak}`
   → `{ chips, peak, stops, newStops, achievements: [new ids], profile }`.
   Credits `paid` (≤ 5 × staked) once per source; `staked` may not exceed the
