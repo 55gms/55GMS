@@ -416,13 +416,6 @@
   color: var(--site-accent);
 }
 
-#music .mu-new {
-  display: flex;
-  gap: 6px;
-  padding: 4px 6px 8px;
-}
-
-#music .mu-new input,
 #music .mu-input {
   flex: 1;
   min-width: 0;
@@ -437,7 +430,6 @@
   font-size: 14px;
 }
 
-#music .mu-new input:focus,
 #music .mu-input:focus {
   border-color: var(--site-text);
 }
@@ -1434,6 +1426,24 @@
   text-wrap: balance;
 }
 
+#music :is(h1, b) > [data-act="edit-playlist"] {
+  display: inline;
+  text-align: inherit;
+  letter-spacing: inherit;
+  overflow-wrap: inherit;
+  outline-offset: -2px;
+}
+
+#music :is(h1, b) > [data-act="edit-playlist"]:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 0.05em;
+  text-underline-offset: 0.08em;
+}
+
+#music [data-act="edit-playlist"]:hover > :is(.art, img) {
+  opacity: 0.85;
+}
+
 #music .mu-head .meta {
   color: var(--music-dim);
   font-size: 14px;
@@ -2124,7 +2134,16 @@
     border: 0;
     border-top: 1px solid var(--mu-line);
   }
-  #music .mu-side :is(.mu-side-head, .mu-pl, .mu-new, .mu-import) {
+  #music .mu-side :is(.mu-pl, .mu-import) {
+    display: none;
+  }
+  #music .mu-side-head {
+    margin: 0;
+    padding: 0;
+    font-size: 0;
+    flex: none;
+  }
+  #music .mu-side-head [data-act="sort-playlists"] {
     display: none;
   }
   #music .mu-nav {
@@ -3509,5 +3528,185 @@
 @media (prefers-reduced-motion: reduce) {
   #music .mu-share-dialog::backdrop {
     animation: none;
+  }
+}
+
+/* Create playlist */
+#music .mu-create {
+  width: min(620px, calc(100% - 24px));
+  max-width: none;
+  max-height: calc(100dvh - 24px);
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--music-raise);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--music-panel) 88%, var(--site-text));
+  color: var(--site-text);
+  font:
+    500 14px/1.4 Roboto,
+    system-ui,
+    sans-serif;
+  text-align: left;
+}
+#music .mu-create::backdrop {
+  background: rgb(0 0 0 / 45%);
+}
+#music .mu-create form {
+  padding: 24px;
+}
+#music .mu-create-heading,
+#music .mu-create label,
+#music .mu-create-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+#music .mu-create h2 {
+  font: inherit;
+  font-size: 16px;
+}
+#music .mu-create-heading button {
+  width: 24px;
+  height: 24px;
+  font: 400 20px/1 system-ui;
+}
+#music .mu-create-fields {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr);
+  gap: 20px;
+  margin: 16px 0 20px;
+}
+#music .mu-create-preview .art {
+  height: 100%;
+}
+#music .mu-create-preview {
+  aspect-ratio: 1;
+  flex-shrink: 0;
+  width: 100%;
+  background: color-mix(in srgb, var(--site-text) 32%, transparent);
+  border-radius: 2px;
+}
+#music .mu-create-cover button,
+#music .mu-create-footer button {
+  height: 34px;
+  padding: 0 16px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 500;
+}
+#music .mu-create-cover button {
+  width: 100%;
+  margin-top: 12px;
+  background: var(--music-raise);
+}
+#music .mu-create-cover button:hover {
+  background: var(--music-raise-2);
+}
+#music .mu-create input[type="text"],
+#music .mu-create textarea {
+  display: block;
+  width: 100%;
+  height: 72px;
+  padding: 16px;
+  border: 1px solid var(--music-raise);
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  outline: none;
+}
+#music .mu-create textarea {
+  height: 140px;
+  margin-top: 12px;
+  padding: 20px;
+  font-size: 16px;
+  resize: none;
+}
+#music .mu-create :is(input, textarea)::placeholder {
+  color: var(--site-muted);
+}
+#music .mu-create :is(input[type="text"], textarea):focus {
+  border-color: var(--music-dim);
+}
+#music .mu-create small {
+  display: block;
+  margin-top: 4px;
+  color: var(--site-muted);
+  font-size: 12px;
+}
+#music .mu-create-text small {
+  padding-left: 12px;
+}
+#music .mu-create label {
+  padding: 16px;
+  border: 1px solid var(--music-raise);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--site-text) 2%, transparent);
+  cursor: pointer;
+}
+#music .mu-create input[role="switch"] {
+  appearance: none;
+  flex: 0 0 42px;
+  height: 26px;
+  margin: 0;
+  padding: 4px;
+  border: none;
+  border-radius: 20px;
+  background: var(--music-raise-2);
+  cursor: pointer;
+}
+#music .mu-create input[role="switch"]::before {
+  content: "";
+  display: block;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--music-panel);
+}
+#music .mu-create input:checked {
+  background: var(--site-accent);
+}
+#music .mu-create input:checked::before {
+  transform: translateX(16px);
+}
+#music .mu-create-footer {
+  margin-top: 20px;
+}
+#music .mu-create-footer button {
+  background: var(--site-text);
+  color: var(--music-panel);
+}
+#music .mu-create-footer button:disabled {
+  background: var(--music-dim);
+  cursor: default;
+}
+@media (max-width: 540px) {
+  #music .mu-create form {
+    padding: 16px;
+  }
+  #music .mu-create-fields {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  #music .mu-create-cover {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  #music .mu-create-preview {
+    width: 84px;
+  }
+  #music .mu-create-cover button {
+    width: auto;
+    margin: 0;
+  }
+  #music .mu-create input[type="text"] {
+    height: 48px;
+    font-size: 16px;
+  }
+  #music .mu-create textarea {
+    height: 100px;
+    padding: 12px 16px;
   }
 }

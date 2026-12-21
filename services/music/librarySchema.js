@@ -18,6 +18,9 @@ export const MUSIC_LIBRARY_SCHEMA = [
      created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
      updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
    )`,
+  `ALTER TABLE music_playlists
+     ADD COLUMN IF NOT EXISTS description VARCHAR(500) NOT NULL DEFAULT '',
+     ADD COLUMN IF NOT EXISTS cover TEXT`,
   `CREATE INDEX IF NOT EXISTS music_playlists_user ON music_playlists (user_uuid)`,
   // An imported playlist (the old player's id) is imported once.
   `CREATE UNIQUE INDEX IF NOT EXISTS music_playlists_source

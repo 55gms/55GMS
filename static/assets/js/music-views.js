@@ -564,6 +564,28 @@ export async function artist(el, { id }, app) {
   el._cards = { albums: data.albums || [] };
 }
 
+export function enablePlaylistEditing(header, playlist) {
+  if (!playlist?.owned) return;
+  const art = header.querySelector(".art") || header.querySelector("img");
+  const title = header.querySelector("h1, b");
+  for (const target of [art, title]) {
+    if (!target) continue;
+    const button = document.createElement("button");
+    button.type = "button";
+    button.dataset.act = "edit-playlist";
+    button.setAttribute("aria-haspopup", "dialog");
+    button.setAttribute("aria-label", `Edit playlist: ${playlist.name}`);
+    button.title = "Edit playlist";
+    if (target === title) {
+      button.textContent = title.textContent;
+      title.replaceChildren(button);
+    } else {
+      art.replaceWith(button);
+      button.append(art);
+    }
+  }
+}
+
 export async function playlist(el, { id }, app) {
   const data = await load(el, app, () => api(`library/playlists/${id}`));
   if (!app.current(el)) return;
@@ -575,7 +597,7 @@ export async function playlist(el, { id }, app) {
     type: "playlist",
     id: p.id,
     title: p.name,
-    own: true,
+    own: p.owned,
     missing,
   });
   el.innerHTML =
@@ -583,6 +605,7 @@ export async function playlist(el, { id }, app) {
       kind: "Playlist",
       title: p.name,
       artHtml: mosaic(p.covers),
+      desc: p.description,
       meta: [
         count(p.count, "song", "songs"),
         tracks.length ? totalTime(tracks) : "",
@@ -592,14 +615,17 @@ export async function playlist(el, { id }, app) {
     }) +
     actions(
       list,
-      `<button type="button" class="icon-btn" data-act="playlist-menu" aria-label="Playlist options">${icon("more")}</button>`,
+      p.owned
+        ? `<button type="button" class="icon-btn" data-act="playlist-menu" aria-label="Playlist options">${icon("more")}</button>`
+        : "",
     ) +
     trackTable(tracks, list, {
       missing: (i) => missing[i],
-      draggable: true,
+      draggable: p.owned,
       empty: "This playlist is empty. Add songs from their ⋯ menu.",
     });
   el._playlist = p;
+  enablePlaylistEditing(el.querySelector(".mu-head"), p);
 }
 
 export async function liked(el, params, app) {

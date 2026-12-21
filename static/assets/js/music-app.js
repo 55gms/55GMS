@@ -15,8 +15,8 @@ import { adCover, countdown } from "/assets/js/music-ad-view.js";
 import { mountBar } from "/assets/js/music-bar.js?v=3";
 import { escapeHtml as h, icon } from "/assets/js/music-icons.js?v=1";
 import { openLyrics, lyricsOpen } from "/assets/js/music-lyrics.js?v=2";
-import * as views from "/assets/js/music-views.js?v=2";
-import { installEditing } from "/assets/js/music-edit.js?v=1";
+import * as views from "/assets/js/music-views.js?v=3";
+import { installEditing } from "/assets/js/music-edit.js?v=4";
 
 import { parseShare, sharePath } from "/assets/js/music-sharing.js";
 import { activeSaves, shareAction } from "/assets/js/music-shares.js";
@@ -236,7 +236,6 @@ function createApp(main) {
         <button type="button" data-act="new-playlist" aria-label="New playlist">${icon("plus")}</button>
         <button type="button" data-act="sort-playlists" aria-label="Sort playlists">${icon("sort")}</button>
       </span></div>
-      <div class="mu-new" hidden><input type="text" maxlength="100" placeholder="Playlist name" aria-label="New playlist name"></div>
       <a class="mu-pl${ctx?.type === "liked" ? " is-playing" : ""}" href="/music/liked"${
         path === "/music/liked" ? ' aria-current="page"' : ""
       }>${views.art(null, { liked: true })}<div><b>Liked songs</b><small>${
@@ -431,6 +430,7 @@ function createApp(main) {
           )}" aria-label="Play">${icon("play")}</button>`
         : ""
     }<b>${h(title)}</b>`;
+    views.enablePlaylistEditing(topNow, currentEl._playlist);
   }
 
   // --- colour from the cover ------------------------------------------------------
@@ -672,7 +672,7 @@ function createApp(main) {
       e.metaKey ||
       lyricsOpen() ||
       e.target.isContentEditable ||
-      e.target.closest?.("input, textarea, select, [role=menu]")
+      e.target.closest?.("input, textarea, select, dialog, [role=menu]")
     )
       return;
     if (e.key === "Escape" && !queuePanel.hidden) {
@@ -831,7 +831,12 @@ function createApp(main) {
       const d = await api(`library/playlists/${id}`);
       return {
         tracks: (d.tracks || []).filter((r) => !r.missing).map((r) => r.track),
-        ctx: { type: "playlist", id, title: d.playlist?.name, own: true },
+        ctx: {
+          type: "playlist",
+          id,
+          title: d.playlist?.name,
+          own: d.playlist.owned,
+        },
       };
     }
     return { tracks: [], ctx: null };

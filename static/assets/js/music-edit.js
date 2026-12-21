@@ -1,14 +1,14 @@
-// Editing on the Music page: the ⋯ menus, new/rename/delete playlist, add to
+// Editing on the Music page: the ⋯ menus, create/edit/delete playlist, add to
 // playlist, drag to reorder, save album, follow artist, save a YouTube Music
 // playlist. Every change shows at once and goes back, with a toast, if the
 // server refuses it.
 
+import { mosaic } from "/assets/js/music-views.js?v=3";
 import { api, isLiked } from "/assets/js/music-api.js?v=1";
 import { escapeHtml as h, icon } from "/assets/js/music-icons.js?v=1";
 
 import { showShare } from "/assets/js/music-share-dialog.js";
 import { shareAction } from "/assets/js/music-shares.js";
-import { mosaic } from "/assets/js/music-views.js?v=2";
 
 const MAX_ADD = 500;
 
@@ -168,7 +168,7 @@ export function installEditing(app) {
     const entry = app.lib?.playlists.find((x) => x.id === p.id);
     if (entry) {
       entry.count += list.length;
-      if (entry.covers.length < 4)
+      if (!entry.customCover && entry.covers.length < 4)
         for (const t of list)
           if (
             t.cover &&
@@ -194,26 +194,31 @@ export function installEditing(app) {
     }
   }
 
-  async function createPlaylist(name, tracks = []) {
+  async function createPlaylist(name, tracks = [], options = {}) {
     const lib = await app.library().catch(() => null);
     const temp = {
       id: `new-${Date.now()}`,
       name,
       count: tracks.length,
-      covers: tracks
-        .map((t) => t.cover)
-        .filter(Boolean)
-        .slice(0, 4),
+      customCover: Boolean(options.cover),
+      covers: options.cover
+        ? [options.cover]
+        : tracks
+            .map((t) => t.cover)
+            .filter(Boolean)
+            .slice(0, 4),
       sourceId: null,
     };
     lib?.playlists.unshift(temp);
     app.renderSide();
     try {
-      const { id } = await api("library/playlists", {
+      const { id, shareToken } = await api("library/playlists", {
         method: "POST",
-        body: { name, tracks: tracks.slice(0, 5000) },
+        body: { ...options, name, tracks: tracks.slice(0, 5000) },
       });
       temp.id = id;
+      temp.shareToken = shareToken;
+      temp.description = options.description ?? "";
       app.renderSide();
       return id;
     } catch (e) {
@@ -231,7 +236,7 @@ export function installEditing(app) {
         {
           label: "New playlist",
           icon: "plus",
-          run: () => newPlaylistField(tracks),
+          run: () => openPlaylistDialog({ tracks }),
         },
         ...(lists.length ? ["-"] : []),
         ...lists.map((p) => ({
@@ -397,45 +402,168 @@ export function installEditing(app) {
 
   // --- new playlist ----------------------------------------------------------------
 
-  function newPlaylistField(tracks = []) {
-    const box = main.querySelector(".mu-new");
-    if (!box) return;
-    if (innerWidth <= 860) {
-      // The sidebar is a row of tabs there: ask in a prompt instead.
-      const name = prompt("Playlist name");
-      if (name?.trim())
-        createPlaylist(name.trim(), tracks).then(
-          (id) => id && !tracks.length && app.navigate(`/music/playlist/${id}`),
-        );
-      return;
+  function openPlaylistDialog({ tracks = [], playlist } = {}) {
+    const dialog = document.createElement("dialog");
+    dialog.className = "mu-create";
+    dialog.setAttribute("aria-labelledby", "mu-create-title");
+    dialog.innerHTML = `<form>
+      <div class="mu-create-heading"><h2 id="mu-create-title">${playlist ? "Edit" : "Create"} playlist</h2>
+        <button type="button" aria-label="Close">×</button>
+      </div>
+      <div class="mu-create-fields">
+        <div class="mu-create-cover">
+          <div class="mu-create-preview">${playlist ? mosaic(playlist.covers) : ""}</div>
+          <input type="file" accept="image/jpeg,image/png,image/webp" hidden>
+          <button type="button">Change image</button>
+        </div>
+        <div class="mu-create-text">
+          <input type="text" maxlength="100" placeholder="Title" aria-label="Title" required autofocus>
+          <textarea maxlength="500" placeholder="Write a description" aria-label="Description" aria-describedby="mu-count"></textarea>
+          <small id="mu-count">0/500 characters</small>
+        </div>
+      </div>
+      <label><span>Share by link<small>Anyone with the link can listen. Turning this off revokes the link and removes saved copies.</small></span>
+        <input type="checkbox" role="switch">
+      </label>
+      <div class="mu-create-footer"><span role="alert"></span><button type="submit" disabled>Save</button></div>
+    </form>`;
+    main.append(dialog);
+    const [close, change, save] = dialog.querySelectorAll("button");
+    const [file, title, visibility] = dialog.querySelectorAll("input");
+    const description = dialog.querySelector("textarea");
+    const preview = dialog.querySelector(".mu-create-preview");
+    const error = dialog.querySelector('[role="alert"]');
+    if (playlist) {
+      title.value = playlist.name;
+      description.value = playlist.description;
+      visibility.checked = Boolean(playlist.shareToken);
     }
-    box.hidden = false;
-    const input = box.querySelector("input");
-    input.value = "";
-    input.focus();
-    const done = async (save) => {
-      input.removeEventListener("keydown", onKey);
-      input.removeEventListener("blur", onBlur);
-      box.hidden = true;
-      const name = input.value.replace(/\s+/g, " ").trim();
-      if (!save || !name) return;
-      const id = await createPlaylist(name, tracks);
-      if (!id) return;
+    let cover;
+    let saving = false;
+    const update = () => {
+      save.disabled = saving || change.disabled || !title.value.trim();
+      dialog.querySelector("#mu-count").textContent =
+        `${description.value.length}/500 characters`;
+    };
+    const setSaving = (busy) => {
+      saving = busy;
+      for (const control of [close, change, title, description, visibility])
+        control.disabled = busy;
+      save.textContent = busy ? "Saving…" : "Save";
+      update();
+    };
+    dialog.oninput = update;
+    close.onclick = () => dialog.close();
+    dialog.onclose = () => dialog.remove();
+    dialog.oncancel = (event) => {
+      if (saving) event.preventDefault();
+    };
+    dialog.onclick = (event) => {
+      if (event.target === dialog && !saving) dialog.close();
+    };
+    change.onclick = () => file.click();
+    file.onchange = async () => {
+      const image = file.files[0];
+      if (!image) return;
+      file.value = "";
+      change.disabled = true;
+      update();
+      error.textContent = "";
+      try {
+        if (!["image/jpeg", "image/png", "image/webp"].includes(image.type))
+          throw new Error();
+        const bitmap = await createImageBitmap(image);
+        const { width, height } = bitmap;
+        const size = Math.min(width, height);
+        const canvas = document.createElement("canvas");
+        canvas.width = canvas.height = 320;
+        canvas
+          .getContext("2d")
+          .drawImage(
+            bitmap,
+            (width - size) / 2,
+            (height - size) / 2,
+            size,
+            size,
+            0,
+            0,
+            320,
+            320,
+          );
+        bitmap.close();
+        cover = canvas.toDataURL("image/jpeg", 0.82);
+        if (cover.length > 100000) cover = canvas.toDataURL("image/jpeg", 0.55);
+        preview.innerHTML = mosaic([cover]);
+      } catch {
+        error.textContent = "Choose a valid JPEG, PNG or WebP image.";
+      } finally {
+        change.disabled = false;
+        update();
+      }
+    };
+    dialog.querySelector("form").onsubmit = async (event) => {
+      event.preventDefault();
+      if (save.disabled) return;
+      const name = title.value.replace(/\s+/g, " ").trim();
+      error.textContent = "";
+      setSaving(true);
+      const options = {
+        cover,
+        description: description.value.trim(),
+        shareByLink:
+          visibility.checked === Boolean(playlist?.shareToken)
+            ? undefined
+            : visibility.checked,
+      };
+      if (playlist) {
+        try {
+          const saved = await api(`library/playlists/${playlist.id}`, {
+            method: "PATCH",
+            body: { name, ...options },
+          });
+          playlist.shareToken = saved.shareToken;
+        } catch {
+          error.textContent = "Couldn't save the playlist. Try again.";
+          setSaving(false);
+          return;
+        }
+        dialog.close();
+        const entry = app.lib?.playlists.find((p) => p.id === playlist.id);
+        if (entry) {
+          entry.name = name;
+          entry.description = options.description;
+          entry.shareToken = playlist.shareToken;
+          if (cover) {
+            entry.covers = [cover];
+            entry.customCover = true;
+          }
+          app.renderSide();
+        }
+        if (app.view()?._playlist?.id === playlist.id) app.reload();
+        return;
+      }
+      const id = await createPlaylist(name, tracks, options);
+      if (!id) {
+        error.textContent = "Couldn't save the playlist. Try again.";
+        setSaving(false);
+        return;
+      }
+      dialog.close();
       if (tracks.length) app.toast(`Added ${songs(tracks.length)} to ${name}`);
       else app.navigate(`/music/playlist/${id}`);
     };
-    const onKey = (e) => {
-      if (e.key === "Enter") done(true);
-      else if (e.key === "Escape") done(false);
-    };
-    const onBlur = () => done(Boolean(input.value.trim()));
-    input.addEventListener("keydown", onKey);
-    input.addEventListener("blur", onBlur);
+    update();
+    dialog.showModal();
   }
 
-  actions["new-playlist"] = () => newPlaylistField();
+  actions["new-playlist"] = () => openPlaylistDialog();
 
-  // --- playlist menu: play, share, rename, delete ----------------------------------
+  // --- playlist menu: edit, delete -----------------------------------------------
+
+  actions["edit-playlist"] = () => {
+    const playlist = app.view()?._playlist;
+    if (playlist?.owned) openPlaylistDialog({ playlist });
+  };
 
   // The ⋯ on the playlist's page, and a right-click on it anywhere. Away from
   // its page the songs are fetched when a row that needs them is picked.
@@ -497,7 +625,11 @@ export function installEditing(app) {
         },
         "-",
         shareItem(p),
-        { label: "Rename", icon: "pencil", run: () => openAndRename(p) },
+        {
+          label: "Edit playlist",
+          icon: "pencil",
+          run: () => openPlaylistDialog({ playlist: p }),
+        },
         "-",
         {
           label: "Delete playlist",
@@ -514,66 +646,6 @@ export function installEditing(app) {
     const p = app.view()?._playlist;
     if (p) playlistMenu(el, p);
   };
-
-  // The name is edited in the heading of the playlist's own page.
-  async function openAndRename(p) {
-    if (app.view()?._playlist?.id === p.id) return rename(app.view()._playlist);
-    const path = `/music/playlist/${p.id}`;
-    app.navigate(path);
-    for (let i = 0; i < 50 && location.pathname === path; i++) {
-      const shown = app.view()?._playlist;
-      if (shown?.id === p.id) return rename(shown);
-      await new Promise((done) => setTimeout(done, 100));
-    }
-  }
-
-  function rename(p) {
-    const view = app.view();
-    const title = view?.querySelector(".mu-head h1");
-    if (!title) return;
-    const input = document.createElement("input");
-    input.className = "mu-input";
-    input.maxLength = 100;
-    input.value = p.name;
-    input.setAttribute("aria-label", "Playlist name");
-    input.style.fontSize = "28px";
-    input.style.height = "52px";
-    input.style.margin = "6px 0 10px";
-    title.replaceWith(input);
-    input.focus();
-    input.select();
-    let finished = false;
-    const done = async (save) => {
-      if (finished) return;
-      finished = true;
-      const name = input.value.replace(/\s+/g, " ").trim();
-      const before = p.name;
-      if (save && name && name !== before) p.name = name;
-      title.textContent = p.name;
-      input.replaceWith(title);
-      if (p.name === before) return;
-      const entry = app.lib?.playlists.find((x) => x.id === p.id);
-      if (entry) entry.name = p.name;
-      app.renderSide();
-      try {
-        await api(`library/playlists/${p.id}`, {
-          method: "PATCH",
-          body: { name: p.name },
-        });
-      } catch (e) {
-        p.name = before;
-        if (entry) entry.name = before;
-        title.textContent = before;
-        app.renderSide();
-        failed(e, "rename the playlist");
-      }
-    };
-    input.addEventListener("keydown", (e) => {
-      if (e.key === "Enter") done(true);
-      else if (e.key === "Escape") done(false);
-    });
-    input.addEventListener("blur", () => done(true));
-  }
 
   function confirmDelete(anchor, p, at) {
     openMenu(

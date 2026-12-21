@@ -124,14 +124,16 @@ function playlistRow(row) {
     id: row.id,
     name: row.name,
     count: Number(row.count),
-    covers,
+    covers: row.cover ? [row.cover] : covers,
+    customCover: Boolean(row.cover),
+    description: row.description,
     sourceId: row.source_id ?? null,
     updatedAt: row.updated_at,
     shareToken: row.share_token ?? null,
   };
 }
 
-const PLAYLIST_COLUMNS = `p.id, p.name, p.source_id, p.updated_at,
+const PLAYLIST_COLUMNS = `p.id, p.name, p.description, p.cover, p.source_id, p.updated_at,
   (SELECT token FROM music_shares WHERE playlist_id = p.id) AS share_token,
   (SELECT count(*) FROM music_playlist_tracks t WHERE t.playlist_id = p.id) AS count,
   (SELECT json_agg(x.cover ORDER BY x.position) FROM (
@@ -183,7 +185,7 @@ export async function getPlaylist(uuid, id) {
     { id: row.id },
   );
   return {
-    playlist: playlistRow(row),
+    playlist: { ...playlistRow(row), owned: true },
     tracks: tracks.map((t) => ({
       position: t.position,
       track: t.snapshot,
@@ -227,8 +229,30 @@ async function touchPlaylist(id, transaction) {
   );
 }
 
+function playlistDetails(options) {
+  const description = String(options.description ?? "")
+    .trim()
+    .slice(0, 500);
+  const cover = options.cover ?? null;
+  if (
+    cover !== null &&
+    (typeof cover !== "string" ||
+      cover.length > 100000 ||
+      !/^data:image\/jpeg;base64,\/9j\/[A-Za-z0-9+/]+={0,2}$/.test(cover))
+  )
+    throw fail(400, "bad_cover");
+  return { description, cover };
+}
+
 // rows: [{track, missing}] already cleaned.
-export async function createPlaylist(uuid, name, rows = [], sourceId = null) {
+export async function createPlaylist(
+  uuid,
+  name,
+  rows = [],
+  sourceId = null,
+  options = {},
+) {
+  const { description, cover } = playlistDetails(options);
   const clean = playlistName(name);
   if (rows.length > LIMITS.tracksPerPlaylist)
     throw fail(413, "too_many_tracks");
@@ -249,27 +273,56 @@ export async function createPlaylist(uuid, name, rows = [], sourceId = null) {
       throw fail(409, "too_many_playlists");
     const id = crypto.randomUUID();
     await run(
-      `INSERT INTO music_playlists (id, user_uuid, name, position, source_id)
-       VALUES (:id, :uuid, :name, :position, :sourceId)`,
-      { id, uuid, name: clean, position: Number(top) - 1, sourceId },
+      `INSERT INTO music_playlists (id, user_uuid, name, position, source_id, description, cover)
+       VALUES (:id, :uuid, :name, :position, :sourceId, :description, :cover)`,
+      {
+        id,
+        uuid,
+        name: clean,
+        position: Number(top) - 1,
+        sourceId,
+        description,
+        cover,
+      },
       transaction,
     );
     for (let i = 0; i < rows.length; i += 500) {
       await append(id, rows.slice(i, i + 500), transaction);
     }
-    return { id };
+    const shareToken =
+      options.shareByLink === true
+        ? await setLink(id, true, transaction)
+        : null;
+    return { id, shareToken };
   });
 }
 
-export async function renamePlaylist(uuid, id, name) {
-  const clean = playlistName(name);
-  const [, meta] = await run(
-    `UPDATE music_playlists SET name = :name, revision = revision + 1, updated_at = now()
+export async function editPlaylist(uuid, id, options) {
+  const clean = playlistName(options.name);
+  const { description, cover } = playlistDetails(options);
+  return sequelize.transaction(async (transaction) => {
+    const playlist = await ownPlaylist(uuid, id, transaction, true);
+    await run(
+      `UPDATE music_playlists SET name = :name,
+       description = COALESCE(:description, description),
+       cover = COALESCE(:cover, cover),
+       revision = revision + 1, updated_at = now()
      WHERE id = :id AND user_uuid = :uuid`,
-    { id: playlistId(id), uuid, name: clean },
-  );
-  if (!meta?.rowCount) throw fail(404, "not_found");
-  return { id, name: clean };
+      {
+        id: playlist.id,
+        uuid,
+        name: clean,
+        cover,
+        description: options.description === undefined ? null : description,
+      },
+      transaction,
+    );
+    const shareToken =
+      typeof options.shareByLink === "boolean"
+        ? await setLink(playlist.id, options.shareByLink, transaction)
+        : playlist.share_token;
+    return { id, name: clean, shareToken };
+  });
 }
 
 export async function deletePlaylist(uuid, id) {
@@ -1065,30 +1118,35 @@ function shareToken(token) {
   return token;
 }
 
-export async function enableShare(uuid, id) {
-  return sequelize.transaction(async (transaction) => {
-    const playlist = await ownPlaylist(uuid, id, transaction, true);
-    // Serialize with revocation and deletion on the owner row. A concurrent
-    // first share may already have committed while we waited for that lock.
-    const [row] = await select(
-      `INSERT INTO music_shares (playlist_id,token) VALUES (:id,:token)
-       ON CONFLICT (playlist_id) DO UPDATE SET playlist_id=EXCLUDED.playlist_id
-       RETURNING token`,
-      { id: playlist.id, token: crypto.randomBytes(24).toString("base64url") },
-      transaction,
-    );
-    return row;
-  });
-}
-
-export async function stopSharing(uuid, id) {
-  return sequelize.transaction(async (transaction) => {
-    await ownPlaylist(uuid, id, transaction, true);
+// Caller holds the playlist row lock or just inserted the playlist.
+async function setLink(id, enabled, transaction) {
+  if (!enabled) {
     await run(
       "DELETE FROM music_shares WHERE playlist_id=:id",
       { id },
       transaction,
     );
+    return null;
+  }
+  const [row] = await select(
+    `INSERT INTO music_shares (playlist_id,token) VALUES (:id,:token)
+ ON CONFLICT (playlist_id) DO UPDATE SET playlist_id=EXCLUDED.playlist_id
+ RETURNING token`,
+    { id, token: crypto.randomBytes(24).toString("base64url") },
+    transaction,
+  );
+  return row.token;
+}
+export async function enableShare(uuid, id) {
+  return sequelize.transaction(async (transaction) => {
+    const playlist = await ownPlaylist(uuid, id, transaction, true);
+    return { token: await setLink(playlist.id, true, transaction) };
+  });
+}
+export async function stopSharing(uuid, id) {
+  return sequelize.transaction(async (transaction) => {
+    const playlist = await ownPlaylist(uuid, id, transaction, true);
+    await setLink(playlist.id, false, transaction);
     return { ok: true };
   });
 }

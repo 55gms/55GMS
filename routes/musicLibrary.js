@@ -124,10 +124,16 @@ export default async function musicLibraryRoutes(router) {
       (Array.isArray(body.tracks) ? body.tracks : [])
         .slice(0, library.LIMITS.addAtOnce)
         .map((t) => ({ track: library.cleanTrack(t) })),
+      null,
+      {
+        description: body.description,
+        cover: body.cover,
+        shareByLink: body.shareByLink,
+      },
     ),
   );
   r("patch", "/playlists/:id", (uuid, p, body) =>
-    library.renamePlaylist(uuid, p.id, body.name),
+    library.editPlaylist(uuid, p.id, body),
   );
   r("delete", "/playlists/:id", (uuid, p) =>
     library.deletePlaylist(uuid, p.id),
