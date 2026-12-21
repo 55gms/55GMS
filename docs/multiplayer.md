@@ -77,22 +77,22 @@ The page's routes (the session cookie or `X-GMS-Session`):
   multiplayer server, `{ token, expires, handle, uuid }`; 401 `sign_in`, 409
   `handle_pending`
 - `GET /api/pool/me`: the profile, `{ handle, coins, beaten, open, items,
-  equipped, achievements, stats: { wins, losses, onlineWins, runOuts,
-  bestStreak }, daily: { ready, streak } }`
+equipped, achievements, stats: { wins, losses, onlineWins, runOuts,
+bestStreak }, daily: { ready, streak } }`
 - `POST /api/pool/buy { item }` and `/equip { item }`: the profile; buy
   answers 409 `coins`, `locked` or `owned`, equip 409 `not_owned`
 - `POST /api/pool/daily`: `{ granted, achievements, profile }` (`granted` is
   0 when already claimed today)
 - `GET /api/pool/leaderboard`: the top 20 by rivals beaten, then online wins,
   kept for a minute: `{ top: [{ handle, cat, title, beaten, onlineWins,
-  coins }] }` (`beaten` is a count)
+coins }] }` (`beaten` is a count)
 
 The multiplayer server's routes (`utils/mpInternal.js`):
 
 - `POST /api/pool/internal/verify { token }`: the profile plus `uuid`, or 404
   `unknown_token`
 - `POST /api/pool/internal/result { uuid, source, kind, rival, won,
-  opponentAccount, events, runOut, streak }` once a game ends, for each
+opponentAccount, events, runOut, streak }` once a game ends, for each
   account player. `source` is `pool:<table id>:<game no>:<uuid>` (letters,
   digits and `:._-`, at most 180). `kind` is `rival` (with `rival` an open
   rival id, else 409 `locked`; `opponentAccount` absent or false) or `online`
@@ -101,7 +101,7 @@ The multiplayer server's routes (`utils/mpInternal.js`):
   (the winner's consecutive wins at the table) only for a win. The server
   reports facts; 55GMS works out the coins, adds the game to the stats and
   the rival to `beaten`, awards achievements, and returns `{ coins, paid,
-  beaten, open, newRival, achievements, profile }` (`coins` the balance,
+beaten, open, newRival, achievements, profile }` (`coins` the balance,
   `paid` what this game paid, `newRival` the rival it opened or null). Once
   per source: a retry returns the state with `newRival: null` and no
   achievements. 400s are bad input and, like 409, final.
