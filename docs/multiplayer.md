@@ -40,6 +40,84 @@ over. Keep `hands.js`, `bots.js` and `table.js` in 55gms/multiplayer's
 `games/poker/` identical to those in `misc/texas-holdem-poker/` in 55gms/assets,
 which run offline games in the browser.
 
+## Last Stop Blackjack (`static/misc/blackjack/`)
+
+Blackjack on a night train: six stops along the line (Platform Nine, Dining
+Car, Mail Car, Sleeper Car, The Ghost Car, Last Stop), each with its own host,
+bet limits and twist. A stop opens for good once the bank's peak reaches its
+unlock (0, 1,500, 4,000, 10,000, 25,000, 75,000). The rules are `table.js`,
+byte-identical in 55gms/assets `misc/blackjack/` (guests' solo hands, dealt in
+the browser) and 55gms/multiplayer `games/blackjack/` (every hand an account
+plays): change both together, and the six `{ id, unlock }` pairs in
+`services/blackjack.js` with them. The design is
+`docs/superpowers/specs/2026-12-20-blackjack-line-design.md`.
+
+**Accounts.** On with `utils/features.js` `blackjack`, the same needs as
+1v1.lol and digdig.io (the Postgres account backend, `ADMIN_TOKEN_SECRET`,
+`MP_SHARED_SECRET`); its tables are created as the server starts, or by hand
+with `node scripts/add-blackjack.js`. Off, `/api/blackjack/*` returns 503 and
+the game treats everyone as a guest. Guests keep their chips, items and daily
+ticket in that browser's localStorage (`rail.guest`), and none of it ever
+moves into an account. An account's chips are a ledger (`blackjack_ledger`,
+balance = the sum of `delta`; every row's `source` is unique, so nothing a
+retry sends counts twice): 500 on first use, bets, payouts, purchases, the
+daily ticket, reboarding, race prizes and achievement rewards. Every write
+that changes chips holds the account's `blackjack_profiles` row lock, which
+also keeps the peak, the stats, the daily streak and what is equipped. Items
+bought or won are `blackjack_items`, achievements `blackjack_achievements`.
+The shop and the achievements' names and rewards are
+`static/assets/json/blackjack-shop.json`, which the server reads at boot and
+the page fetches from `location.origin` (its `<base>` is jsDelivr); free
+items (`price: 0`) are everyone's, `stop` items need that stop open, and
+`achievement` items are never sold. The rules for when an achievement is
+earned are in `services/blackjack.js`.
+
+The page's routes (the session cookie or `X-GMS-Session`):
+
+- `POST /api/blackjack/token`: a 12-hour game token (scope `blackjack`) for
+  the multiplayer server, with the handle and uuid; 401 `sign_in`, 409
+  `handle_pending`
+- `GET /api/blackjack/me`: the profile, `{ handle, chips, peak, stops, items,
+equipped, achievements, stats, daily }`
+- `POST /api/blackjack/buy { item }` and `/equip { item }`: the profile; buy
+  answers 409 `chips`, `locked` or `owned`, equip 409 `not_owned`
+- `POST /api/blackjack/daily`: `{ granted, achievements, profile }`, once per
+  UTC day, 100 chips plus 50 per day of the streak after the first, at most
+  500; a missed day starts the streak again (`granted` is 0 when already
+  claimed today)
+- `POST /api/blackjack/reboard`: back to 500 chips, only below 5 (409
+  `not_broke`)
+- `GET /api/blackjack/leaderboard`: the top 20 by peak, kept for a minute
+
+**Tables.** The game connects to `/api/mp/blackjack/ws` on the page host
+(`gms-mp-base` overrides it). The first message picks the room: `solo`
+(accounts only; guests play solo in the browser), `quick` (the busiest public
+table at that stop with a free seat), `host` (a private table with a
+six-letter code), `join` (by code) or `race`. Each may carry the game token;
+the server checks it with `/api/blackjack/internal/verify`, which returns the
+profile and uuid, and refuses a stop the player has not opened (guests: only
+the platform). Up to five seats; guests at shared tables sit with a 500-chip
+table stack that lasts the visit, and accounts bet real chips. Before the
+deal the server takes each account's bet with `/internal/bet { uuid, source,
+amount }` (source `bj:<room>:<round>:<uuid>:0`; a double or split is `:1`,
+`:2`…; at most 10,000 a source; 409 `chips` sits the player out). After the
+round, `/internal/settle { uuid, source, paid, staked, stop, events, won,
+streak }` (source `bj:<room>:<round>:<uuid>`) pays it once: `staked` may not
+exceed the bets taken under that source's `:n` sources, `paid` is at most five
+times `staked`, and `events` are `Round.settle()`'s (`blackjack`, `suited`,
+`charlie`, `trips`, `doubleWin`, `splitSweep`). It adds the hand to the
+stats, raises the peak, awards achievements, and returns `{ chips, peak,
+stops, newStops, achievements, profile }`, which the server sends the player
+as `{t:"you"}`. Shared tables have a 12-second betting window and a 20-second
+turn clock; solo tables have neither.
+
+**Express races.** Two to four players, each with a race stack of 1,000 (not
+account chips), play ten hands at platform rules; the biggest stack wins and
+ties share. When at least two seated players are accounts, each winning
+account gets `/internal/race { uuid, source }` (source `race:<room>:<uuid>`):
+250 chips for at most five races a UTC day, and a race won either way. All
+internal routes answer only the multiplayer server (`utils/mpInternal.js`).
+
 ## 1v1.lol (`static/misc/nowgg/`)
 
 The build's Photon app is archived (`ApplicationArchived`), so it sat on
