@@ -12,6 +12,10 @@ import { clientKey } from "../../utils/rateLimit.js";
 import { crossSite } from "./access.js";
 
 export const SIZES = [300, 544, 1000];
+// Song rows draw covers at 40px: a thumbnail a fifth the bytes of 300.jpg.
+// Made with the other sizes, or from a kept 300.jpg for covers built before.
+export const THUMB = 96;
+const ALL_SIZES = [THUMB, ...SIZES];
 const KINDS = {
   album: /^MPREb_[\w-]{6,40}$/,
   track: /^[A-Za-z0-9_-]{11}$/,
@@ -134,7 +138,7 @@ async function build(kind, id, log) {
   }
   if (!image) return { failed };
   const sizes = {};
-  for (const size of SIZES) {
+  for (const size of ALL_SIZES) {
     sizes[size] = await sharp(image)
       .resize(size, size, { fit: "cover" })
       .jpeg({ quality: 82, mozjpeg: true })
@@ -196,11 +200,15 @@ export async function sendCover(req, res, kind, id, size) {
     res.header("Cache-Control", "private, no-store");
     return res.status(403).send({ error: "not allowed" });
   }
-  if (!validCover(kind, id) || !SIZES.includes(size)) {
+  if (!validCover(kind, id) || !ALL_SIZES.includes(size)) {
     return notFound(res);
   }
   const kept = await store.findFile("art", fileName(kind, id, size));
   if (kept) return store.sendFile(req, res, kept, IMMUTABLE);
+  if (size === THUMB) {
+    const thumb = await thumbFromKept(kind, id);
+    if (thumb) return sendImage(res, thumb);
+  }
 
   const key = `${kind}:${id}`;
   if (missing.get(key)) return notFound(res);
@@ -233,10 +241,18 @@ export async function sendCover(req, res, kind, id, size) {
       res.header("Cache-Control", "private, no-store");
       return res.status(502).send({ error: "cover unavailable" });
     }
-    missing.set(key, true, DAY);
-    store.writeJson(`cover-none:${key}`, { at: Date.now() }, { played: false });
+    noteNone(key);
     return notFound(res);
   }
+  return sendImage(res, result.sizes[size]);
+}
+
+function noteNone(key) {
+  missing.set(key, true, DAY);
+  store.writeJson(`cover-none:${key}`, { at: Date.now() }, { played: false });
+}
+
+function sendImage(res, body) {
   for (const name of [
     "CDN-Cache-Control",
     "Surrogate-Control",
@@ -247,7 +263,94 @@ export async function sendCover(req, res, kind, id, size) {
   }
   res.header("Cache-Control", IMMUTABLE);
   res.header("Content-Type", "image/jpeg");
-  return res.send(result.sizes[size]);
+  return res.send(body);
+}
+
+// The thumbnail of a cover kept from before thumbnails existed: resized from
+// its 300.jpg (no lookup) and kept. Null when there is no 300.jpg.
+function thumbFromKept(kind, id) {
+  const key = `thumb:${kind}:${id}`;
+  let job = building.get(key);
+  if (!job) {
+    job = (async () => {
+      const kept = await store.findFile("art", fileName(kind, id, 300));
+      if (!kept) return null;
+      const body = await sharp(kept.path)
+        .resize(THUMB, THUMB, { fit: "cover" })
+        .jpeg({ quality: 82, mozjpeg: true })
+        .toBuffer();
+      await store.writeFile("art", fileName(kind, id, THUMB), body, {
+        type: "image/jpeg",
+        played: true,
+      });
+      return body;
+    })()
+      .catch(() => null)
+      .finally(() => building.delete(key));
+    building.set(key, job);
+  }
+  return job;
+}
+
+// --- warming -------------------------------------------------------------------
+
+// Songs added to a playlist or liked have their covers built in the
+// background, so opening the list later finds them on disk instead of
+// waiting on a lookup per row. Per worker, a few at a time, inside the same
+// overall lookup budget as visitors (which go first: warming waits for the
+// next minute once the budget is half spent). Lost on restart, which is fine:
+// a cover nobody warmed is still built when a row asks for it.
+const WARM_QUEUE_MAX = 10_000;
+const WARM_WORKERS = 2;
+const warmQueue = new Set();
+let warmRunning = 0;
+const quietLog = { info() {}, warn() {}, error() {} };
+const COVER_PATH = /^\/api\/music\/cover\/(\w+)\/([\w-]+)\/\d+\.jpg$/;
+
+export function warmCovers(tracks) {
+  for (const t of tracks ?? []) {
+    const m = COVER_PATH.exec(String(t?.cover ?? ""));
+    if (!m || !validCover(m[1], m[2])) continue;
+    if (warmQueue.size >= WARM_QUEUE_MAX) break;
+    warmQueue.add(`${m[1]}:${m[2]}`);
+  }
+  while (warmRunning < WARM_WORKERS && warmQueue.size) {
+    warmRunning++;
+    warmNext().finally(() => warmRunning--);
+  }
+}
+
+async function warmNext() {
+  for (const key of warmQueue) {
+    warmQueue.delete(key);
+    const [kind, id] = key.split(":");
+    try {
+      if (missing.get(key)) continue;
+      if (await store.findFile("art", fileName(kind, id, 300))) {
+        await thumbFromKept(kind, id);
+        continue;
+      }
+      const none = await store.readJson(`cover-none:${key}`);
+      if (none && none.age < DAY) continue;
+      let job = building.get(key);
+      if (!job) {
+        const now = Date.now();
+        if (all.resetAt > now && all.count >= ALL_LOOKUPS_PER_MINUTE / 2) {
+          await new Promise((r) => setTimeout(r, all.resetAt - now));
+        }
+        if (all.resetAt <= Date.now())
+          Object.assign(all, { count: 0, resetAt: Date.now() + 60_000 });
+        all.count++;
+        job = build(kind, id, quietLog).finally(() => building.delete(key));
+        building.set(key, job);
+      }
+      const result = await job;
+      if (!result.sizes) {
+        if (result.failed) missing.set(key, true, 5 * 60 * 1000);
+        else noteNone(key);
+      }
+    } catch {}
+  }
 }
 
 function notFound(res) {
