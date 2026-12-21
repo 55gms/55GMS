@@ -8,6 +8,7 @@ import {
   isLiked,
   peekList,
   fetchList,
+  dropList,
   thumb,
 } from "/assets/js/music-api.js?v=1";
 import { escapeHtml as h, icon, time } from "/assets/js/music-icons.js?v=1";
@@ -306,16 +307,23 @@ async function load(el, app, fn, rows) {
 }
 
 // A song list from peekList is shown at once, then fetched again behind it.
-// When the fresh copy differs, the view draws again where it was scrolled.
-function revalidate(el, app, path, hit) {
+// When the fresh copy differs, the view draws again where it was scrolled,
+// unless busy() says the visitor has gone past what a redraw would show. A
+// list the server no longer has (404) is dropped and the view drawn again,
+// which shows it missing; other failures keep the kept copy on screen.
+function revalidate(el, app, path, hit, busy = () => false) {
   if (!hit || hit.fresh) return;
   const shown = JSON.stringify(hit.data);
   fetchList(path)
     .then((data) => {
-      if (app.current(el) && JSON.stringify(data) !== shown)
+      if (app.current(el) && !busy() && JSON.stringify(data) !== shown)
         app.reload({ keepScroll: true });
     })
-    .catch(() => {});
+    .catch((e) => {
+      if (e?.status !== 404) return;
+      dropList(path);
+      if (app.current(el)) app.reload();
+    });
 }
 
 // --- views -------------------------------------------------------------------------
@@ -656,9 +664,11 @@ export async function liked(el, params, app) {
   const hit = peekList(path);
   const first = hit ? hit.data : await load(el, app, () => fetchList(path));
   if (!app.current(el)) return;
-  revalidate(el, app, path, hit);
   const tracks = (first.tracks || []).map((r) => r.track);
+  const firstCount = tracks.length;
   let next = first.next;
+  // A redraw would show only the first page: none once Show more added rows.
+  revalidate(el, app, path, hit, () => tracks.length > firstCount);
   const list = app.list(tracks, { type: "liked", title: "Liked songs" });
   el.innerHTML =
     header({
@@ -688,10 +698,13 @@ export async function liked(el, params, app) {
       tracks.push(...added);
       next = page.next;
       app.relist(list, tracks);
-      el.querySelector(".mu-tracks")?.insertAdjacentHTML(
+      const table = el.querySelector(".mu-tracks");
+      table?.insertAdjacentHTML(
         "beforeend",
         added.map((t, k) => trackRow(t, from + k, list)).join(""),
       );
+      // The Album column shows once any song names one.
+      if (added.some((t) => t.album)) table?.classList.remove("no-album");
       app.markPlaying();
       if (next) more.disabled = false;
       else more.remove();

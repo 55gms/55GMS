@@ -1065,7 +1065,11 @@
   border-radius: 5px;
   cursor: pointer;
   transition: background-color var(--mu-fast) var(--mu-ease);
-  /* Long lists: rows off screen are not laid out or painted until near. */
+}
+
+/* Long lists: rows off screen are not laid out or painted until near. Only
+   table rows; the song shelf's cards (also .mu-tr) are taller and few. */
+#music .mu-tracks > .mu-tr {
   content-visibility: auto;
   contain-intrinsic-size: auto 52px;
 }

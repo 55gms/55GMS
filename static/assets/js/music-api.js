@@ -52,8 +52,10 @@ async function request(path, opts, init) {
 const FRESH_MS = 10_000;
 const LIST_KEY = "gms-music-list:";
 const LIST_STORE_MAX = 1_500_000;
-const lists = new Map(); // path → { at, data }
-const listLoads = new Map(); // path → Promise
+// Both keyed by listKey(path), which names the account, so a tab whose
+// account changed in another tab never shows or keeps the other's lists.
+const lists = new Map(); // key → { at, data }
+const listLoads = new Map(); // key → Promise
 let listGen = 0;
 
 function listKey(path) {
@@ -65,44 +67,55 @@ function listKey(path) {
 }
 
 export function peekList(path) {
-  let hit = lists.get(path);
+  const key = listKey(path);
+  let hit = lists.get(key);
   if (!hit) {
     try {
-      hit = JSON.parse(sessionStorage.getItem(listKey(path)) || "null");
+      hit = JSON.parse(sessionStorage.getItem(key) || "null");
     } catch {}
     if (!hit?.data) return null;
-    lists.set(path, hit);
+    lists.set(key, hit);
   }
   return { data: hit.data, fresh: Date.now() - hit.at < FRESH_MS };
 }
 
 export function fetchList(path) {
-  let load = listLoads.get(path);
+  const key = listKey(path);
+  let load = listLoads.get(key);
   if (load) return load;
   const gen = listGen;
   load = api(path)
     .then((data) => {
-      if (gen !== listGen) return data;
+      // Not kept if the library changed, or the account did, meanwhile.
+      if (gen !== listGen || listKey(path) !== key) return data;
       const hit = { at: Date.now(), data };
-      lists.set(path, hit);
+      lists.set(key, hit);
       try {
         const text = JSON.stringify(hit);
-        if (text.length <= LIST_STORE_MAX)
-          sessionStorage.setItem(listKey(path), text);
+        if (text.length <= LIST_STORE_MAX) sessionStorage.setItem(key, text);
       } catch {}
       return data;
     })
     .finally(() => {
-      if (listLoads.get(path) === load) listLoads.delete(path);
+      if (listLoads.get(key) === load) listLoads.delete(key);
     });
-  listLoads.set(path, load);
+  listLoads.set(key, load);
   return load;
+}
+
+// Drops one kept list (one the server no longer has).
+export function dropList(path) {
+  const key = listKey(path);
+  lists.delete(key);
+  try {
+    sessionStorage.removeItem(key);
+  } catch {}
 }
 
 // Starts loading a list the visitor is about to open, unless a fresh copy is
 // kept or on its way.
 export function prefetchList(path) {
-  if (peekList(path)?.fresh || listLoads.has(path)) return;
+  if (peekList(path)?.fresh || listLoads.has(listKey(path))) return;
   fetchList(path).catch(() => {});
 }
 
