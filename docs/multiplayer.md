@@ -25,6 +25,87 @@ server validates the shot and cue placement, relays the stroke to both players,
 and sends the settled table after each shot. Keep `games/pool/table.js` in 55gms/multiplayer identical to
 `misc/eight-ball-pool/table.js` in 55gms/assets when changing physics or rules.
 
+### The Lucky Cat league on accounts
+
+The league is six rival cats in ladder order (Pip, Ash, Old Tom, Velvet,
+Udon, Lucky), each with its own room and house rule; the rules and rivals are
+`league.js`, byte-identical in 55gms/assets `misc/eight-ball-pool/` and
+55gms/multiplayer `games/pool/` with `table.js` and `aim.js`. Its rival ids,
+purses and `REMATCH_SHARE` are mirrored in `services/pool.js`: change them
+together. The design is `docs/superpowers/specs/2026-12-20-pool-league-design.md`.
+
+On with `utils/features.js` `pool`, the same needs as 1v1.lol, digdig.io and
+Last Stop Blackjack (the Postgres account backend, `ADMIN_TOKEN_SECRET`,
+`MP_SHARED_SECRET`); its tables are created as the server starts, or by hand
+with `node scripts/add-pool.js`. Off, `/api/pool/*` returns 503 and the game
+plays everyone as a guest. Guests keep coins, rivals beaten, items and the
+daily ticket in that browser's localStorage (`pool.guest`), and none of it
+ever moves into an account.
+
+An account's coins are a ledger (`pool_ledger`, balance = the sum of `delta`,
+every `source` unique, so nothing a retry sends counts twice). Reasons: `win`
+(a rival beaten), `online` (an online win, 0 when unpaid), `loss` (always 0;
+it marks the result as counted), `daily`, `buy` and `achievement`. Every
+write that changes coins holds the account's `pool_profiles` row lock, which
+also keeps the rivals beaten, the stats, the daily streak and what is
+equipped. Items bought or won are `pool_items`, achievements
+`pool_achievements`. The shop and the achievements' names and rewards are
+`static/assets/json/pool-shop.json`, which the server reads and checks at
+boot and the page fetches from `location.origin` (its `<base>` is jsDelivr).
+Slots are `cue`, `felt`, `balls`, `cat` and `title`, each with one free
+default (`cue-house`, `felt-green`, `balls-classic`, `cat-tabby`,
+`title-regular`); `rival` items need that rival beaten, `achievement` items
+are never sold, and `cat` items carry `fur`, `highlight`, `eyes` and
+`bandana` colours for the `#cat` symbol. The rules for when an achievement is
+earned are in `services/pool.js`.
+
+Coins:
+
+- a rival beaten for the first time pays its purse (100, 200, 350, 600,
+  1,000, 2,000), and opens the next rival; a rematch win pays a quarter of it
+  (rounded); Pip is always open
+- an online win (Winner Stays included) pays 60 when the loser is an account
+  too, for at most 10 paid online wins per account per UTC day; online wins
+  against guests count as wins but not as online wins
+- a loss pays nothing
+- the daily ticket pays 50 plus 25 per day of the streak after the first, at
+  most 250; a missed UTC day starts the streak again
+
+The page's routes (the session cookie or `X-GMS-Session`):
+
+- `POST /api/pool/token`: a 12-hour game token (scope `pool`) for the
+  multiplayer server, `{ token, expires, handle, uuid }`; 401 `sign_in`, 409
+  `handle_pending`
+- `GET /api/pool/me`: the profile, `{ handle, coins, beaten, open, items,
+  equipped, achievements, stats: { wins, losses, onlineWins, runOuts,
+  bestStreak }, daily: { ready, streak } }`
+- `POST /api/pool/buy { item }` and `/equip { item }`: the profile; buy
+  answers 409 `coins`, `locked` or `owned`, equip 409 `not_owned`
+- `POST /api/pool/daily`: `{ granted, achievements, profile }` (`granted` is
+  0 when already claimed today)
+- `GET /api/pool/leaderboard`: the top 20 by rivals beaten, then online wins,
+  kept for a minute: `{ top: [{ handle, cat, title, beaten, onlineWins,
+  coins }] }` (`beaten` is a count)
+
+The multiplayer server's routes (`utils/mpInternal.js`):
+
+- `POST /api/pool/internal/verify { token }`: the profile plus `uuid`, or 404
+  `unknown_token`
+- `POST /api/pool/internal/result { uuid, source, kind, rival, won,
+  opponentAccount, events, runOut, streak }` once a game ends, for each
+  account player. `source` is `pool:<table id>:<game no>:<uuid>` (letters,
+  digits and `:._-`, at most 180). `kind` is `rival` (with `rival` an open
+  rival id, else 409 `locked`; `opponentAccount` absent or false) or `online`
+  (no `rival`; `opponentAccount` a boolean). `won` is a boolean, `events` the
+  game's `finishRules` events (`combo`, `breakEight`), `runOut` and `streak`
+  (the winner's consecutive wins at the table) only for a win. The server
+  reports facts; 55GMS works out the coins, adds the game to the stats and
+  the rival to `beaten`, awards achievements, and returns `{ coins, paid,
+  beaten, open, newRival, achievements, profile }` (`coins` the balance,
+  `paid` what this game paid, `newRival` the rival it opened or null). Once
+  per source: a retry returns the state with `newRival: null` and no
+  achievements. 400s are bad input and, like 409, final.
+
 ## Texas Holdem Poker
 
 No-limit Hold'em for up to six, at `static/misc/texas-holdem-poker/`. **Play
