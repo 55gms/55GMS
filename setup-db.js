@@ -2,6 +2,7 @@ import { initDatabase, sequelize } from "./models/index.js";
 import { ensureOneV1Schema } from "./services/onev1Schema.js";
 import { ensureDigdigSchema } from "./services/digdigSchema.js";
 import { ensureBlackjackSchema } from "./services/blackjackSchema.js";
+import { ensurePoolSchema } from "./services/poolSchema.js";
 import { ensureMusicLibrarySchema } from "./services/music/librarySchema.js";
 import { ensureKrillionPartySchema } from "./services/krillionPartySchema.js";
 import { ensureRetentionSchedule } from "./services/retentionSchedule.js";
@@ -17,6 +18,7 @@ async function setupDatabase() {
     await ensureOneV1Schema(sequelize);
     await ensureDigdigSchema(sequelize);
     await ensureBlackjackSchema(sequelize);
+    await ensurePoolSchema(sequelize);
     await ensureMusicLibrarySchema(sequelize);
     await ensureKrillionPartySchema(sequelize);
     await ensureRetentionSchedule();

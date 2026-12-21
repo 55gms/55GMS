@@ -1,0 +1,404 @@
+{
+  "_comment": "8 Ball Pool's shop and achievements. services/pool.js reads it for prices, gates and rewards; the game (55gms/assets misc/eight-ball-pool/) draws items by id. Do not rename ids. price 0: free, everyone's. rival: that rival must be beaten to buy. achievement: never sold, given by that achievement. Cat items are palettes for the #cat symbol: fur, highlight, eyes and bandana.",
+  "slots": ["cue", "felt", "balls", "cat", "title"],
+  "items": [
+    {
+      "id": "cue-house",
+      "slot": "cue",
+      "name": "House Cue",
+      "price": 0,
+      "description": "Off the wall rack. Slightly warped, deeply loyal."
+    },
+    {
+      "id": "cue-bamboo",
+      "slot": "cue",
+      "name": "Bamboo",
+      "price": 150,
+      "description": "Light, springy and smells faintly of the dojo."
+    },
+    {
+      "id": "cue-maple",
+      "slot": "cue",
+      "name": "Maple Two-Piece",
+      "price": 400,
+      "description": "Screws together with a click you can hear across the hall."
+    },
+    {
+      "id": "cue-neon",
+      "slot": "cue",
+      "name": "Neon Tube",
+      "price": 900,
+      "description": "Glows pink under the lamps. Hums a little."
+    },
+    {
+      "id": "cue-fishbone",
+      "slot": "cue",
+      "name": "Fishbone",
+      "price": 1800,
+      "rival": "tom",
+      "description": "Old Tom swears it was a marlin. It was a mackerel."
+    },
+    {
+      "id": "cue-brass",
+      "slot": "cue",
+      "name": "Brass Section",
+      "price": 3500,
+      "rival": "velvet",
+      "description": "Polished like a trumpet, cool as the downbeat."
+    },
+    {
+      "id": "cue-dragon",
+      "slot": "cue",
+      "name": "Noodle Dragon",
+      "price": 8000,
+      "rival": "udon",
+      "description": "A red dragon coiled from butt to tip, steam rising."
+    },
+    {
+      "id": "cue-gold",
+      "slot": "cue",
+      "name": "Golden Cue",
+      "achievement": "run_out",
+      "description": "For clearing the table in one visit. Never sold."
+    },
+    {
+      "id": "felt-green",
+      "slot": "felt",
+      "name": "Hall Green",
+      "price": 0,
+      "description": "The cloth every table in the hall started with."
+    },
+    {
+      "id": "felt-blue",
+      "slot": "felt",
+      "name": "Tournament Blue",
+      "price": 300,
+      "description": "The colour they use on television. Very serious."
+    },
+    {
+      "id": "felt-red",
+      "slot": "felt",
+      "name": "Lantern Red",
+      "price": 700,
+      "description": "Warm as the paper lanterns over the door."
+    },
+    {
+      "id": "felt-night",
+      "slot": "felt",
+      "name": "Rooftop Night",
+      "price": 1500,
+      "rival": "ash",
+      "description": "Midnight blue with the city lights faint in the nap."
+    },
+    {
+      "id": "felt-plum",
+      "slot": "felt",
+      "name": "Velvet Plum",
+      "price": 5000,
+      "rival": "velvet",
+      "description": "Deep purple, soft as a brushed snare."
+    },
+    {
+      "id": "felt-gold",
+      "slot": "felt",
+      "name": "High Table Gold",
+      "price": 12000,
+      "rival": "lucky",
+      "description": "The cloth from Lucky's own table. Do not spill."
+    },
+    {
+      "id": "balls-classic",
+      "slot": "balls",
+      "name": "Classic Set",
+      "price": 0,
+      "description": "Solids and stripes, a little chipped, perfectly round."
+    },
+    {
+      "id": "balls-pastel",
+      "slot": "balls",
+      "name": "Mochi",
+      "price": 500,
+      "description": "Soft pastel colours, like a tray of sweets."
+    },
+    {
+      "id": "balls-neon",
+      "slot": "balls",
+      "name": "Arcade Neon",
+      "price": 1500,
+      "description": "Every ball lit from inside like a sign."
+    },
+    {
+      "id": "balls-koi",
+      "slot": "balls",
+      "name": "Koi Pond",
+      "price": 4000,
+      "rival": "tom",
+      "description": "Painted koi swim round every ball. Old Tom approves."
+    },
+    {
+      "id": "balls-moon",
+      "slot": "balls",
+      "name": "Moonstones",
+      "price": 25000,
+      "rival": "lucky",
+      "description": "Pale, polished and quietly expensive."
+    },
+    {
+      "id": "cat-tabby",
+      "slot": "cat",
+      "name": "Ginger Tabby",
+      "price": 0,
+      "fur": "#ffb257",
+      "highlight": "#c0522d",
+      "eyes": "#7affdc",
+      "bandana": "#3a8dff",
+      "description": "The hall's regular: orange, stripy and always hungry."
+    },
+    {
+      "id": "cat-grey",
+      "slot": "cat",
+      "name": "Alley Grey",
+      "price": 150,
+      "fur": "#9a9aae",
+      "highlight": "#5d5d70",
+      "eyes": "#ffd23f",
+      "bandana": "#2fbf71",
+      "description": "Grey as the rain on the back step."
+    },
+    {
+      "id": "cat-calico",
+      "slot": "cat",
+      "name": "Calico",
+      "price": 600,
+      "fur": "#f4e6cf",
+      "highlight": "#d9772b",
+      "eyes": "#5cc96b",
+      "bandana": "#ff6f91",
+      "description": "Three colours, all of them lucky."
+    },
+    {
+      "id": "cat-siamese",
+      "slot": "cat",
+      "name": "Siamese",
+      "price": 1200,
+      "fur": "#efe1c6",
+      "highlight": "#5b3f33",
+      "eyes": "#4fb6ff",
+      "bandana": "#8e5cff",
+      "description": "Cream coat, dark points and opinions about everything."
+    },
+    {
+      "id": "cat-tuxedo",
+      "slot": "cat",
+      "name": "Tuxedo",
+      "price": 2500,
+      "rival": "ash",
+      "fur": "#1d1b26",
+      "highlight": "#f2f2f2",
+      "eyes": "#9dff6a",
+      "bandana": "#d7263d",
+      "description": "Dressed for the rooftop gala, every night."
+    },
+    {
+      "id": "cat-snow",
+      "slot": "cat",
+      "name": "Snowball",
+      "price": 4000,
+      "fur": "#fafaff",
+      "highlight": "#c9cbe0",
+      "eyes": "#ff9bd2",
+      "bandana": "#40c4d6",
+      "description": "Pure white, somehow never gets chalk on it."
+    },
+    {
+      "id": "cat-tortie",
+      "slot": "cat",
+      "name": "Tortoiseshell",
+      "price": 6000,
+      "rival": "velvet",
+      "fur": "#3b2620",
+      "highlight": "#c8642a",
+      "eyes": "#ffc03d",
+      "bandana": "#2e9e8f",
+      "description": "Mottled like old amber, moves like a slow solo."
+    },
+    {
+      "id": "cat-ghost",
+      "slot": "cat",
+      "name": "Steam Ghost",
+      "price": 10000,
+      "rival": "udon",
+      "fur": "#cfd8e6",
+      "highlight": "#8796ad",
+      "eyes": "#ff6a3d",
+      "bandana": "#f4c430",
+      "description": "Pale as the steam off a pot of broth."
+    },
+    {
+      "id": "cat-neon",
+      "slot": "cat",
+      "name": "Neon Sign",
+      "price": 15000,
+      "rival": "lucky",
+      "fur": "#ff4fd8",
+      "highlight": "#7b2bff",
+      "eyes": "#00f0ff",
+      "bandana": "#fff23a",
+      "description": "Flickers a bit. Draws a crowd anyway."
+    },
+    {
+      "id": "cat-black-red",
+      "slot": "cat",
+      "name": "Lucky's Look",
+      "achievement": "lucky",
+      "fur": "#24213c",
+      "highlight": "#504567",
+      "eyes": "#ffc03d",
+      "bandana": "#e0283c",
+      "description": "A black cat in a red bandana. You beat her for it."
+    },
+    {
+      "id": "title-regular",
+      "slot": "title",
+      "name": "Regular",
+      "price": 0,
+      "description": "Comes in, plays a rack, leaves a tip."
+    },
+    {
+      "id": "title-hustler",
+      "slot": "title",
+      "name": "Hustler",
+      "price": 200,
+      "description": "Misses the easy ones on purpose. Probably."
+    },
+    {
+      "id": "title-shark",
+      "slot": "title",
+      "name": "Pool Shark",
+      "price": 1000,
+      "description": "Circles the table before every shot."
+    },
+    {
+      "id": "title-night-owl",
+      "slot": "title",
+      "name": "Night Owl",
+      "price": 2000,
+      "rival": "ash",
+      "description": "Still at the table when the rooftop goes quiet."
+    },
+    {
+      "id": "title-crooner",
+      "slot": "title",
+      "name": "Crooner",
+      "price": 3000,
+      "rival": "velvet",
+      "description": "Hums through every shot. Sinks most of them."
+    },
+    {
+      "id": "title-high-roller",
+      "slot": "title",
+      "name": "High Roller",
+      "price": 20000,
+      "rival": "lucky",
+      "description": "A chair at the High Table, and a cushion on it."
+    },
+    {
+      "id": "title-tableboss",
+      "slot": "title",
+      "name": "Table Boss",
+      "achievement": "streak5",
+      "description": "Held the table through five challengers. Never sold."
+    },
+    {
+      "id": "title-fixture",
+      "slot": "title",
+      "name": "Hall Fixture",
+      "achievement": "hundred",
+      "description": "A hundred games won. They named a stool after you."
+    }
+  ],
+  "achievements": [
+    {
+      "id": "first_win",
+      "name": "First Rack",
+      "text": "Win a game.",
+      "reward": 50
+    },
+    {
+      "id": "pip",
+      "name": "Back Room Graduate",
+      "text": "Beat Pip in the Back Room.",
+      "reward": 100
+    },
+    {
+      "id": "ash",
+      "name": "Over the Rooftops",
+      "text": "Beat Ash on the Rooftop.",
+      "reward": 100
+    },
+    {
+      "id": "tom",
+      "name": "Fair Price",
+      "text": "Beat Old Tom at the Fish Market.",
+      "reward": 100
+    },
+    {
+      "id": "velvet",
+      "name": "Last Set",
+      "text": "Beat Velvet in the Jazz Basement.",
+      "reward": 100
+    },
+    {
+      "id": "udon",
+      "name": "Second Helping",
+      "text": "Beat Udon at the Ramen Bar.",
+      "reward": 100
+    },
+    {
+      "id": "lucky",
+      "name": "The High Table",
+      "text": "Beat Lucky at the High Table.",
+      "reward": 100,
+      "item": "cat-black-red"
+    },
+    {
+      "id": "combo",
+      "name": "Two in One",
+      "text": "Sink two of your balls with one shot and win the game.",
+      "reward": 100
+    },
+    {
+      "id": "break_eight",
+      "name": "Lucky Break",
+      "text": "Sink the 8 on the break.",
+      "reward": 300
+    },
+    {
+      "id": "run_out",
+      "name": "Run Out",
+      "text": "Win without giving up the table after your first visit.",
+      "reward": 400,
+      "item": "cue-gold"
+    },
+    {
+      "id": "streak5",
+      "name": "Table Boss",
+      "text": "Win five in a row at an online table.",
+      "reward": 300,
+      "item": "title-tableboss"
+    },
+    {
+      "id": "online10",
+      "name": "Regular",
+      "text": "Win ten online games against other accounts.",
+      "reward": 200
+    },
+    {
+      "id": "hundred",
+      "name": "Hall Fixture",
+      "text": "Win a hundred games.",
+      "reward": 1000,
+      "item": "title-fixture"
+    }
+  ]
+}

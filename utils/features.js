@@ -45,6 +45,8 @@ function withAccountsAndChat(features) {
   features.digdig = features.onev1;
   // Last Stop Blackjack's chips, shop and achievements: the same needs.
   features.blackjack = features.onev1;
+  // 8 Ball Pool's Lucky Cat league (coins, shop, achievements): the same.
+  features.pool = features.onev1;
   // The Music page (docs/music.md): its library lives in the local database
   // and its API is for signed-in accounts (the session cookie), so it needs
   // both. Without them /music sends visitors home.
