@@ -2,7 +2,14 @@
 // renders into el. Lists of songs are registered with app.list() so the
 // page's delegated click handler can play them, like them and open menus.
 
-import { api, searchPath, isLiked } from "/assets/js/music-api.js?v=1";
+import {
+  api,
+  searchPath,
+  isLiked,
+  peekList,
+  fetchList,
+  thumb,
+} from "/assets/js/music-api.js?v=1";
 import { escapeHtml as h, icon, time } from "/assets/js/music-icons.js?v=1";
 import { watchShare, shareAction } from "/assets/js/music-shares.js";
 import { sharePath } from "/assets/js/music-sharing.js";
@@ -73,7 +80,7 @@ export function trackRow(t, i, list, opts = {}) {
     t.title,
   )}">${icon("more")}</button>`;
   const main = `<div class="main">${
-    opts.cover === false ? "" : art(t.cover)
+    opts.cover === false ? "" : art(thumb(t.cover))
   }<span><b>${h(t.title)}${explicit(t)}${
     missing ? `<span class="missing">Not found</span>` : ""
   }</b><small>${artistLinks(t)}</small></span></div>`;
@@ -296,6 +303,19 @@ async function load(el, app, fn, rows) {
     );
     throw Object.assign(new Error("shown"), { shown: true });
   }
+}
+
+// A song list from peekList is shown at once, then fetched again behind it.
+// When the fresh copy differs, the view draws again where it was scrolled.
+function revalidate(el, app, path, hit) {
+  if (!hit || hit.fresh) return;
+  const shown = JSON.stringify(hit.data);
+  fetchList(path)
+    .then((data) => {
+      if (app.current(el) && JSON.stringify(data) !== shown)
+        app.reload({ keepScroll: true });
+    })
+    .catch(() => {});
 }
 
 // --- views -------------------------------------------------------------------------
@@ -587,8 +607,11 @@ export function enablePlaylistEditing(header, playlist) {
 }
 
 export async function playlist(el, { id }, app) {
-  const data = await load(el, app, () => api(`library/playlists/${id}`));
+  const path = `library/playlists/${id}`;
+  const hit = peekList(path);
+  const data = hit ? hit.data : await load(el, app, () => fetchList(path));
   if (!app.current(el)) return;
+  revalidate(el, app, path, hit);
   const p = data.playlist;
   const rows = data.tracks || [];
   const tracks = rows.map((r) => r.track);
@@ -629,46 +652,54 @@ export async function playlist(el, { id }, app) {
 }
 
 export async function liked(el, params, app) {
-  const first = await load(el, app, () => api("library/liked?limit=100"));
+  const path = "library/liked?limit=100";
+  const hit = peekList(path);
+  const first = hit ? hit.data : await load(el, app, () => fetchList(path));
   if (!app.current(el)) return;
+  revalidate(el, app, path, hit);
   const tracks = (first.tracks || []).map((r) => r.track);
   let next = first.next;
   const list = app.list(tracks, { type: "liked", title: "Liked songs" });
-  const render = () => {
-    el.innerHTML =
-      header({
-        kind: "Playlist",
-        title: "Liked songs",
-        artHtml: art(null, { liked: true }),
-        meta: count(app.likedCount(), "song", "songs"),
-      }) +
-      actions(list) +
-      trackTable(tracks, list, {
-        empty: "Songs you like show up here. Tap the heart on any song.",
-      }) +
-      (next
-        ? `<button type="button" class="mu-btn mu-more-btn" data-act="more-liked">Show more</button>`
-        : "");
-    el.querySelector('[data-act="more-liked"]')?.addEventListener(
-      "click",
-      async (e) => {
-        e.currentTarget.disabled = true;
-        try {
-          const page = await api(
-            `library/liked?limit=100&before=${encodeURIComponent(next)}`,
-          );
-          tracks.push(...(page.tracks || []).map((r) => r.track));
-          next = page.next;
-          app.relist(list, tracks);
-          render();
-        } catch {
-          app.toast("Couldn't load more songs");
-          e.currentTarget.disabled = false;
-        }
-      },
-    );
-  };
-  render();
+  el.innerHTML =
+    header({
+      kind: "Playlist",
+      title: "Liked songs",
+      artHtml: art(null, { liked: true }),
+      meta: count(app.likedCount(), "song", "songs"),
+    }) +
+    actions(list) +
+    trackTable(tracks, list, {
+      empty: "Songs you like show up here. Tap the heart on any song.",
+    }) +
+    (next
+      ? `<button type="button" class="mu-btn mu-more-btn" data-act="more-liked">Show more</button>`
+      : "");
+  // The next page is added under the rows already drawn, not drawn again.
+  const more = el.querySelector('[data-act="more-liked"]');
+  more?.addEventListener("click", async () => {
+    more.disabled = true;
+    try {
+      const page = await api(
+        `library/liked?limit=100&before=${encodeURIComponent(next)}`,
+      );
+      if (!app.current(el)) return;
+      const added = (page.tracks || []).map((r) => r.track);
+      const from = tracks.length;
+      tracks.push(...added);
+      next = page.next;
+      app.relist(list, tracks);
+      el.querySelector(".mu-tracks")?.insertAdjacentHTML(
+        "beforeend",
+        added.map((t, k) => trackRow(t, from + k, list)).join(""),
+      );
+      app.markPlaying();
+      if (next) more.disabled = false;
+      else more.remove();
+    } catch {
+      app.toast("Couldn't load more songs");
+      more.disabled = false;
+    }
+  });
 }
 
 export async function collection(el, params, app) {
