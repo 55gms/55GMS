@@ -349,6 +349,19 @@ try {
       );
       app.register(digdigRoutes, api);
     }
+    if (features.blackjack) {
+      const [{ default: blackjackRoutes }, { ensureBlackjackSchema }] =
+        await Promise.all([
+          import("./routes/blackjack.js"),
+          import("./services/blackjackSchema.js"),
+        ]);
+      // Its tables come with the deploy; a failure leaves Last Stop
+      // Blackjack's accounts unusable (players are guests) but the site up.
+      await ensureBlackjackSchema(features.models.sequelize).catch((error) =>
+        console.error("[blackjack] creating its tables failed:", error),
+      );
+      app.register(blackjackRoutes, api);
+    }
     if (features.music) {
       const [{ default: musicLibraryRoutes }, { ensureMusicLibrarySchema }] =
         await Promise.all([
@@ -413,6 +426,7 @@ try {
     ...(features.billing ? [] : ["billing", "stripe"]),
     ...(features.onev1 ? [] : ["1v1"]),
     ...(features.digdig ? [] : ["digdig"]),
+    ...(features.blackjack ? [] : ["blackjack"]),
     ...(features.saves
       ? []
       : ["saves", "saves-sync", "saves-socket-token", "saves-keys"]),
@@ -911,6 +925,7 @@ try {
     console.log(`💬 Chat: ${features.chat ? "on" : "off"}`);
     console.log(`🎯 1v1.lol accounts: ${features.onev1 ? "on" : "off"}`);
     console.log(`⛏️  digdig.io accounts: ${features.digdig ? "on" : "off"}`);
+    console.log(`🃏 Blackjack accounts: ${features.blackjack ? "on" : "off"}`);
     console.log(`🎵 Music library: ${features.music ? "on" : "off"}`);
     console.log(`💾 Cloud saves: ${features.saves ? "per game" : "legacy"}`);
     console.log(`🔌 Wisp: ${wisp ? "built in" : "external"}`);
