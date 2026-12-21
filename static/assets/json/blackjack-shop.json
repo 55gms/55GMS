@@ -1,0 +1,368 @@
+{
+  "_comment": "Last Stop Blackjack's shop and achievements. services/blackjack.js reads it for prices, gates and rewards; the game (55gms/assets misc/blackjack/) draws items by id. Do not rename ids. price 0: free, everyone's. stop: that stop must be open to buy. achievement: never sold, given by that achievement.",
+  "slots": ["back", "felt", "chips", "avatar", "title"],
+  "items": [
+    {
+      "id": "back-star",
+      "slot": "back",
+      "name": "Night Star",
+      "price": 0,
+      "description": "Navy with one gold star. Standard issue."
+    },
+    {
+      "id": "back-ticket",
+      "slot": "back",
+      "name": "Punched Ticket",
+      "price": 300,
+      "description": "Every card already clipped by the conductor."
+    },
+    {
+      "id": "back-rail",
+      "slot": "back",
+      "name": "Twin Rails",
+      "price": 800,
+      "description": "Two lines of steel running off into the dark."
+    },
+    {
+      "id": "back-dining",
+      "slot": "back",
+      "name": "Silverware",
+      "price": 2000,
+      "stop": "dining",
+      "description": "Polished cutlery on white linen. Mind the soup."
+    },
+    {
+      "id": "back-postmark",
+      "slot": "back",
+      "name": "Postmark",
+      "price": 4500,
+      "stop": "mail",
+      "description": "Franked, stamped and filed in triplicate."
+    },
+    {
+      "id": "back-moon",
+      "slot": "back",
+      "name": "Sleeper Moon",
+      "price": 9000,
+      "stop": "sleeper",
+      "description": "A crescent moon over drawn curtains."
+    },
+    {
+      "id": "back-lantern",
+      "slot": "back",
+      "name": "Ghost Lantern",
+      "price": 22000,
+      "stop": "ghost",
+      "description": "A green lamp swinging in a car nobody boarded."
+    },
+    {
+      "id": "back-gold",
+      "slot": "back",
+      "name": "Gold Leaf",
+      "price": 50000,
+      "stop": "terminus",
+      "description": "Gilded for the few who ride to the end."
+    },
+    {
+      "id": "felt-green",
+      "slot": "felt",
+      "name": "Club Green",
+      "price": 0,
+      "description": "The felt every table starts with."
+    },
+    {
+      "id": "felt-navy",
+      "slot": "felt",
+      "name": "Midnight Navy",
+      "price": 600,
+      "description": "The colour of the sky past the last streetlight."
+    },
+    {
+      "id": "felt-burgundy",
+      "slot": "felt",
+      "name": "Dining Burgundy",
+      "price": 1500,
+      "stop": "dining",
+      "description": "Wine-dark cloth that hides a spill."
+    },
+    {
+      "id": "felt-mailbag",
+      "slot": "felt",
+      "name": "Mailbag Canvas",
+      "price": 5000,
+      "stop": "mail",
+      "description": "Coarse sacking with a faded post horn stencilled on."
+    },
+    {
+      "id": "felt-velvet",
+      "slot": "felt",
+      "name": "Sleeper Velvet",
+      "price": 12000,
+      "stop": "sleeper",
+      "description": "Deep plum, soft enough to nap on."
+    },
+    {
+      "id": "felt-fog",
+      "slot": "felt",
+      "name": "Platform Fog",
+      "price": 30000,
+      "stop": "ghost",
+      "description": "Grey mist that never quite settles."
+    },
+    {
+      "id": "chips-classic",
+      "slot": "chips",
+      "name": "Classic Clay",
+      "price": 0,
+      "description": "Red, white and blue clay, a little chipped."
+    },
+    {
+      "id": "chips-brass",
+      "slot": "chips",
+      "name": "Brass Tokens",
+      "price": 1000,
+      "description": "Old fare tokens, still warm from someone's pocket."
+    },
+    {
+      "id": "chips-stamp",
+      "slot": "chips",
+      "name": "Stamp Sheets",
+      "price": 6000,
+      "stop": "mail",
+      "description": "Perforated, gummed and legal tender in the Mail Car."
+    },
+    {
+      "id": "chips-moonstone",
+      "slot": "chips",
+      "name": "Moonstone",
+      "price": 15000,
+      "stop": "sleeper",
+      "description": "Pale stones that glow when the lights go down."
+    },
+    {
+      "id": "chips-bone",
+      "slot": "chips",
+      "name": "Bone China",
+      "price": 40000,
+      "stop": "ghost",
+      "description": "From a dinner service lost in 1923."
+    },
+    {
+      "id": "avatar-commuter",
+      "slot": "avatar",
+      "name": "Commuter",
+      "price": 0,
+      "description": "Coat, scarf, the 11:52 home."
+    },
+    {
+      "id": "avatar-student",
+      "slot": "avatar",
+      "name": "Night Student",
+      "price": 300,
+      "description": "Headphones on, essay due at nine."
+    },
+    {
+      "id": "avatar-busker",
+      "slot": "avatar",
+      "name": "Busker",
+      "price": 900,
+      "description": "Plays the same three chords between stations."
+    },
+    {
+      "id": "avatar-tourist",
+      "slot": "avatar",
+      "name": "Lost Tourist",
+      "price": 1500,
+      "description": "Holding the map upside down since Platform Nine."
+    },
+    {
+      "id": "avatar-sommelier",
+      "slot": "avatar",
+      "name": "Sommelier",
+      "price": 3000,
+      "stop": "dining",
+      "description": "Has opinions about the house red."
+    },
+    {
+      "id": "avatar-clerk",
+      "slot": "avatar",
+      "name": "Sorting Clerk",
+      "price": 6000,
+      "stop": "mail",
+      "description": "Sorts four hundred letters an hour, and your cards."
+    },
+    {
+      "id": "avatar-insomniac",
+      "slot": "avatar",
+      "name": "Insomniac",
+      "price": 10000,
+      "stop": "sleeper",
+      "description": "Booked a berth. Has not slept in it."
+    },
+    {
+      "id": "avatar-detective",
+      "slot": "avatar",
+      "name": "Detective",
+      "price": 18000,
+      "stop": "sleeper",
+      "description": "Someone on this train is counting cards."
+    },
+    {
+      "id": "avatar-medium",
+      "slot": "avatar",
+      "name": "Medium",
+      "price": 35000,
+      "stop": "ghost",
+      "description": "Talks to the passengers no one else can see."
+    },
+    {
+      "id": "avatar-stationmaster",
+      "slot": "avatar",
+      "name": "Stationmaster",
+      "achievement": "end_of_line",
+      "description": "Gold braid and a grey beard. Earned, never bought."
+    },
+    {
+      "id": "title-passenger",
+      "slot": "title",
+      "name": "Passenger",
+      "price": 0,
+      "description": "Ticket in hand. Destination unclear."
+    },
+    {
+      "id": "title-stowaway",
+      "slot": "title",
+      "name": "Stowaway",
+      "price": 300,
+      "description": "Rode in the luggage rack. Nobody asked."
+    },
+    {
+      "id": "title-gourmand",
+      "slot": "title",
+      "name": "Gourmand",
+      "price": 2500,
+      "stop": "dining",
+      "description": "Has eaten everything on the dining car menu twice."
+    },
+    {
+      "id": "title-firstclass",
+      "slot": "title",
+      "name": "First Class",
+      "price": 5000,
+      "description": "Plush seats, real cups, a little smugness."
+    },
+    {
+      "id": "title-nightowl",
+      "slot": "title",
+      "name": "Night Owl",
+      "price": 9000,
+      "stop": "sleeper",
+      "description": "Awake for every stop between midnight and dawn."
+    },
+    {
+      "id": "title-commuter",
+      "slot": "title",
+      "name": "Commuter",
+      "achievement": "commuter",
+      "description": "A thousand hands. The dealers know your name."
+    },
+    {
+      "id": "title-phantom",
+      "slot": "title",
+      "name": "Phantom",
+      "price": 25000,
+      "stop": "ghost",
+      "description": "Boarded at a station that closed years ago."
+    },
+    {
+      "id": "title-ironhorse",
+      "slot": "title",
+      "name": "Iron Horse",
+      "price": 50000,
+      "stop": "terminus",
+      "description": "Built to run the whole line and back."
+    }
+  ],
+  "achievements": [
+    {
+      "id": "first_win",
+      "name": "First Fare",
+      "text": "Win a hand.",
+      "reward": 50
+    },
+    {
+      "id": "natural",
+      "name": "Natural",
+      "text": "Get dealt a blackjack.",
+      "reward": 100
+    },
+    {
+      "id": "express",
+      "name": "Express Line",
+      "text": "Win five hands in a row.",
+      "reward": 250
+    },
+    {
+      "id": "charlie",
+      "name": "Five-Card Charlie",
+      "text": "Hold five cards without busting in the Dining Car.",
+      "reward": 250
+    },
+    {
+      "id": "suited",
+      "name": "Special Delivery",
+      "text": "Get a blackjack in one suit in the Mail Car.",
+      "reward": 250
+    },
+    {
+      "id": "ghost_train",
+      "name": "Ghost Train",
+      "text": "Make 6-7-8 in the Ghost Car.",
+      "reward": 500
+    },
+    {
+      "id": "double_trouble",
+      "name": "Double Trouble",
+      "text": "Win 10 doubled hands.",
+      "reward": 200
+    },
+    {
+      "id": "two_tickets",
+      "name": "Two Tickets",
+      "text": "Split and win every hand.",
+      "reward": 150
+    },
+    {
+      "id": "regular",
+      "name": "Regular",
+      "text": "Play 100 hands.",
+      "reward": 300
+    },
+    {
+      "id": "commuter",
+      "name": "Commuter",
+      "text": "Play 1,000 hands.",
+      "reward": 1500,
+      "item": "title-commuter"
+    },
+    {
+      "id": "high_roller",
+      "name": "High Roller",
+      "text": "Win 1,000 chips or more in one round.",
+      "reward": 500
+    },
+    {
+      "id": "end_of_line",
+      "name": "End of the Line",
+      "text": "Open the Last Stop.",
+      "reward": 0,
+      "item": "avatar-stationmaster"
+    },
+    {
+      "id": "photo_finish",
+      "name": "Photo Finish",
+      "text": "Win an Express race.",
+      "reward": 300
+    }
+  ]
+}
