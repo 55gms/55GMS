@@ -416,6 +416,16 @@ window.GMSAdsEmbed = window.GMSAdsEmbed || {
 // DOMContentLoaded, and again after swap.js brings in another page. Safe to
 // run twice on one page.
 function gmsPageReady() {
+  const mediaLink = document.querySelector('.navbar a[href="/-"]');
+  if (mediaLink && !mediaLink.parentNode.querySelector('a[href="/sports"]')) {
+    const sports = document.createElement("a");
+    sports.href = "/sports";
+    const icon = document.createElement("i");
+    icon.className = "fa-solid fa-trophy";
+    icon.textContent = "\u00a0";
+    sports.append(icon, "Sports");
+    mediaLink.after(sports);
+  }
   if (tabData.title) document.title = tabData.title;
   if (tabData.icon) {
     const iconLink = document.querySelector('link[rel="icon"]');

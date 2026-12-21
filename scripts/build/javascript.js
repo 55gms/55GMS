@@ -4,7 +4,12 @@ import { minify } from "terser";
 import JavaScriptObfuscator from "javascript-obfuscator";
 import { parse } from "acorn";
 import { existsSync } from "node:fs";
-import { JS_SKIP, SERIALIZED_FN_SCRIPTS, walkFiles } from "./util.js";
+import {
+  APP_JS_DIRS,
+  JS_SKIP,
+  SERIALIZED_FN_SCRIPTS,
+  walkFiles,
+} from "./util.js";
 import { BUILT_MISC } from "./prepare.js";
 
 // script mode: these are classic scripts (no type="module"). renameGlobals
@@ -207,24 +212,27 @@ export async function obfuscateMiscScripts(outStatic) {
 }
 
 export async function obfuscateScripts(outStatic) {
-  const jsDir = path.join(outStatic, "assets", "js");
   const obfuscated = [];
   const skipped = [];
   const modules = [];
-  for (const entry of await readdir(jsDir, { withFileTypes: true })) {
-    if (entry.isDirectory()) {
-      skipped.push(entry.name + "/");
-      continue;
-    } // sdks/
-    if (!entry.name.endsWith(".js")) continue;
-    if (JS_SKIP.has(entry.name)) {
-      skipped.push(entry.name);
-      continue;
-    }
+  for (const dir of APP_JS_DIRS) {
+    const jsDir = path.join(outStatic, dir);
+    for (const entry of await readdir(jsDir, { withFileTypes: true })) {
+      const name = dir === "assets/js" ? entry.name : dir + "/" + entry.name;
+      if (entry.isDirectory()) {
+        skipped.push(name + "/");
+        continue;
+      } // sdks/
+      if (!entry.name.endsWith(".js")) continue;
+      if (JS_SKIP.has(name)) {
+        skipped.push(name);
+        continue;
+      }
 
-    const isModule = await obfuscateFile(path.join(jsDir, entry.name));
-    if (isModule) modules.push(entry.name);
-    obfuscated.push(entry.name);
+      const isModule = await obfuscateFile(path.join(jsDir, entry.name));
+      if (isModule) modules.push(name);
+      obfuscated.push(name);
+    }
   }
 
   // Review-focus guard: the only things skipped must be the known skip-list +
