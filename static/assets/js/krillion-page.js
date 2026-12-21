@@ -4,11 +4,11 @@
 // makes their navigation and API calls work on 55GMS:
 // - Next paths map to this site's copies: "/" is /misc/krillion/, "/party"
 //   is /misc/krillion/party/, "/party/ABCD" is /misc/krillion/party/ABCD and
-//   "/unlimited/..." is /misc/krillion/unlimited/. Any other page of
-//   krillion.io (accounts, friends, archive, packs) opens in the proxy.
+//   "/unlimited/..." is /misc/krillion/unlimited/. GMS panels handle accounts, friends, archive
+//   and packs. Other external pages open in the proxy.
 // - Next renders by path, so until it has hydrated the address looks like
 //   the path the snapshot was taken at (data-rendered on this script).
-// - API calls go to this site rather than the <base>, and the party token
+// - API calls go to this site rather than the <base>, and the account
 //   request carries the 55GMS session where the cookie is stripped.
 // - A room page is one snapshot (taken at room ZZZZ) for every room; the
 //   code from the address replaces ZZZZ in Next's payload.
@@ -65,10 +65,25 @@
   } catch (e) {}
 
   // This site's address for a Next path, or null for krillion.io's own pages.
+  function panel(path) {
+    var name = trim(new URL(path, location.origin).pathname).slice(1);
+    return ["friends", "account", "archive", "packs", "faq"].includes(name)
+      ? name
+      : null;
+  }
+  function showPanel(name) {
+    import(location.origin + "/assets/js/krillion-menu.js").then((menu) =>
+      menu.show(name),
+    );
+  }
+  var initialPanel = new URL(location.href).searchParams.get("gmsPanel");
+  if (initialPanel && panel("/" + initialPanel) === initialPanel)
+    window.addEventListener("load", () => showPanel(initialPanel));
   function target(path) {
     var u = new URL(path, location.origin);
     var p = trim(u.pathname);
     var m;
+    if (panel(path)) return BASE + "/?gmsPanel=" + panel(path);
     if (p === "/") return BASE + "/" + u.search;
     if (p === "/party") return BASE + "/party/" + u.search;
     if ((m = p.match(/^\/party\/([A-Za-z]{4})$/)))
@@ -97,6 +112,7 @@
     }
   }
   function open(path) {
+    if (panel(path)) return showPanel(panel(path));
     var to = target(path);
     if (to === null) return proxy(path);
     if (!samePage(to)) go(to);
@@ -144,6 +160,7 @@
       var u = new URL(String(url), location.origin + "/");
       if (u.origin !== location.origin)
         return original.call(this, state, title);
+      if (panel(u.pathname)) return showPanel(panel(u.pathname));
       var to = target(u.pathname + u.search);
       if (to === null) return proxy(u.pathname + u.search);
       // This page: keep its own address, with Next's query and hash.
@@ -217,9 +234,13 @@
       )
         return;
       var u = new URL(e.destination.url);
-      if (u.origin !== location.origin) return;
+      if (
+        u.origin !== location.origin ||
+        ["/login", "/profile"].includes(u.pathname)
+      )
+        return;
       var to = target(u.pathname + u.search);
-      if (to !== null && samePage(to)) return;
+      if (!panel(u.pathname) && to !== null && samePage(to)) return;
       e.preventDefault();
       open(u.pathname + u.search);
     });
@@ -255,7 +276,13 @@
       open(u.pathname + u.search);
       return new Promise(function () {});
     }
-    if (url && /\/api\/krillion\/party\/token(\?|$)/.test(url)) {
+    if (
+      url &&
+      url.startsWith(location.origin + "/api/krillion/") &&
+      /\/(party\/token|account|today\/complete|unlimited\/\d+\/complete|library\/[^/]+)$/.test(
+        new URL(url).pathname,
+      )
+    ) {
       try {
         var session = localStorage.getItem("gms-session");
         if (session) {

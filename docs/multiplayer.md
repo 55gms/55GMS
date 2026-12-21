@@ -307,8 +307,8 @@ game (`index.html`), Unlimited (`unlimited/index.html`), the Party lobby
 (`party/room.html`, served for `/misc/krillion/party/<code>` by `index.js`;
 the snapshot was taken at room `ZZZZ`, and the script heading each page puts
 the address's code in Next's payload). The same script maps Next's paths to
-these pages, sends the rest of krillion.io (accounts, friends, archive,
-packs) to the proxy, and points API calls at this site; it is
+these pages, opens the local GMS panels in `static/assets/js/krillion-menu.js`,
+and points API calls at this site. The script is
 `static/assets/js/krillion-page.js`, loaded before the `<base>` with the
 path the page was rendered at in `data-rendered`. The pages' chunks live in the assets
 repo with `/api/` changed to `/api/krillion/`, Party's server
@@ -331,6 +331,13 @@ seven prompts, fixed once dealt in `.krillion-cache/unlimited-games.json`,
 least-dealt prompts first) and what the multiplayer server reads for Party's
 categories (`/api/krillion/internal/pool`). The pool starts at about 40
 prompts and grows by seven a day.
+
+My Krillion and Friends use the GMS session and the same friendships as chat.
+With per-game saves enabled, the server creates `krillion_dives` at startup.
+It stores the first finish per account and dive. Friends see today's score
+and the Party rating. Daily and Unlimited scores are client-reported and
+never affect ratings. The server scores seven answers together for themed
+packs (curated prompts) and archive dives (completed days in the local cache).
 
 Puffer Party runs on the multiplayer server (`docs/krillion-party.md`
 there). The page's token comes from `/api/krillion/party/token`: a scoped
