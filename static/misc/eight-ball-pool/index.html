@@ -56,10 +56,74 @@
         />
         <path fill="#ff9877" d="M14 21h4v1h-1v1h-2v-1h-1Z" />
         <path
-          fill="#d42e35"
+          fill="var(--bandana, #d42e35)"
           d="M8 25h5v1h9v-1h3v3h-5v2h-9v-2H8zm16 2h4v2h2v2h-5v-2h-1z"
         />
         <path fill="#ffcb44" d="M15 28h3v3h-3z" />
+      </symbol>
+      <!-- One feature per league rival, drawn over #cat. -->
+      <symbol id="feat-pip" viewBox="0 0 32 32">
+        <path
+          fill="#090a1d"
+          d="M3 22h4v1h3v1h3v-1h6v1h3v-1h3v-1h4v10h-4v-1h-3v-1h-3v1h-6v-1h-3v1H7v1H3Z"
+        />
+        <path
+          fill="#ff4fa0"
+          d="M4 23h2v1h3v1h3v4H9v1H6v1H4Zm24 0h-2v1h-3v1h-3v4h3v1h3v1h2Z"
+        />
+        <path fill="#ffc2de" d="M5 24h1v2H5zm21 0h1v2h-1z" />
+        <path fill="#c0206a" d="M12 24h8v6h-8z" />
+        <path fill="#ff8cc4" d="M14 25h4v1h-4z" />
+      </symbol>
+      <symbol id="feat-ash" viewBox="0 0 32 32">
+        <path fill="#090a1d" d="M6 3h19v4h3v4H18v-1H6Z" />
+        <path fill="#2b2d3a" d="M7 4h17v4h3v2h-8V9H7Z" />
+        <path fill="#4a4d60" d="M7 7h17v1H7z" />
+        <path fill="#090a1d" d="M14 2h3v2h-3z" />
+        <path
+          fill="#1b1c26"
+          opacity=".75"
+          d="M10 12h2v1h-2zm1 1h2v1h-2zm11 7h3v1h-3zm1 1h1v1h-1zM5 21h2v1H5z"
+        />
+      </symbol>
+      <symbol id="feat-tom" viewBox="0 0 32 32">
+        <path fill="#090a1d" d="M4 4h2v1H5v2H4zM9 23h14v9H9Z" />
+        <path fill="#e9e2cc" d="M10 24h12v8H10Z" />
+        <path fill="#e9e2cc" d="M11 21h1v3h-1zm9 0h1v3h-1z" />
+        <path fill="#b8ae92" d="M13 27h6v1h-6z" />
+        <path fill="#c46a5a" d="M18 25h2v1h-2zm-6 4h1v1h-1z" />
+        <path fill="#7fa8c4" d="M15 29h3v1h-3z" />
+      </symbol>
+      <symbol id="feat-velvet" viewBox="0 0 32 32">
+        <path fill="var(--fur, #24213c)" d="M6 14h8v3H6Zm12 0h8v3h-8z" />
+        <path fill="#090a1d" d="M6 17h8v1H6Zm12 0h8v1h-8z" />
+        <path fill="#090a1d" d="M2 3h14v1h2v1h1v4H3V8H2Z" />
+        <path fill="#c2264a" d="M3 4h12v1h2v1h1v2H4V7H3Z" />
+        <path fill="#e8486a" d="M5 5h5v1H5z" />
+        <path fill="#090a1d" d="M8 1h2v2H8z" />
+      </symbol>
+      <symbol id="feat-udon" viewBox="0 0 32 32">
+        <path fill="#090a1d" d="M3 8h26v1h3v4h-2v-1h-1v-1H3Z" />
+        <path fill="#fff7ea" d="M4 9h24v1h3v2h-1v-1h-2v-1H4Z" />
+        <path fill="#d83a2e" d="M15 9h2v1h-2z" />
+        <path
+          fill="#8a5a2a"
+          d="M2 29h2v2H2zm1-2h2v2H3zm1-2h2v2H4zm1-2h2v2H5z"
+        />
+        <path fill="#090a1d" d="M4 18h7v1h1v4h-1v1H4v-1H3v-4h1Z" />
+        <path fill="#c9ccd8" d="M5 19h5v1h1v2h-1v1H5v-1H4v-2h1Z" />
+        <path fill="#8a8ea0" d="M6 20h3v1H6z" />
+      </symbol>
+      <symbol id="feat-lucky" viewBox="0 0 32 32">
+        <path
+          fill="#090a1d"
+          d="M23 23h3v-1h2v-2h2v-1h2v6h-1v1h-2v1h-2v1h-4Zm3 3h5v4h-3v-1h-2Z"
+        />
+        <path
+          fill="var(--bandana, #e0283c)"
+          d="M24 24h3v-1h2v-2h2v4h-1v1h-2v1h-2v1h-2Zm3 3h3v2h-2v-1h-1Z"
+        />
+        <path fill="#9a1424" d="M25 25h2v1h-2zm4-3h1v1h-1z" />
       </symbol>
       <symbol id="globe" viewBox="0 0 20 20">
         <path
@@ -83,6 +147,16 @@
     </svg>
     <div id="home">
       <div class="scene" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div id="account">
+        <svg class="portrait" aria-hidden="true"><use data-icon="cat" /></svg>
+        <span id="who"></span>
+        <span id="coins" class="coins"></span>
+        <button id="signin" class="plain" hidden>
+          Sign in to keep your coins
+        </button>
+        <button id="ticket" class="ticket">Daily ticket</button>
+        <p id="ticketNote" role="status" hidden></p>
+      </div>
       <div class="selection">
         <h1>
           <span class="club">Lucky Cat</span
@@ -90,7 +164,7 @@
         </h1>
         <nav aria-label="Choose a game">
           <button id="cpu" class="primary">
-            <svg aria-hidden="true"><use data-icon="cat" /></svg>Play computer
+            <svg aria-hidden="true"><use data-icon="cat" /></svg>The League
           </button>
           <button id="local" title="Two players on this device">
             <svg aria-hidden="true"><use data-icon="versus" /></svg>Two players
@@ -98,6 +172,10 @@
           <button id="playOnline">
             <svg aria-hidden="true"><use data-icon="globe" /></svg>Play online
           </button>
+          <div class="pair">
+            <button id="shopButton">Shop</button>
+            <button id="trophyButton">Trophies</button>
+          </div>
           <button class="plain" id="how">How to play</button>
         </nav>
       </div>
@@ -133,7 +211,12 @@
         <div id="winner" hidden aria-hidden="true">
           <svg class="portrait"><use data-icon="cat" /></svg>
           <strong></strong>
+          <div id="stamps"></div>
         </div>
+        <p id="say-left" class="bubble left" aria-live="polite" hidden></p>
+        <p id="say-right" class="bubble right" aria-live="polite" hidden></p>
+        <p id="say-queue" class="bubble queue" aria-live="polite" hidden></p>
+        <ol id="queue" aria-label="Waiting to play" hidden></ol>
       </div>
       <p id="status" role="status"></p>
       <footer>
@@ -153,6 +236,11 @@
           title="Toggle sound"
         >
           <svg aria-hidden="true"><use data-icon="speaker" /></svg>
+        </button>
+        <button id="emote" title="Say something" aria-haspopup="dialog" hidden>
+          <svg viewBox="0 0 20 20" aria-hidden="true">
+            <path d="M2 3h16v10H9l-4 4v-4H2zm4 4v2h2V7zm4 0v2h2V7zm4 0v2h-2V7z" />
+          </svg>
         </button>
         <button
           id="spin"
@@ -174,6 +262,7 @@
           />
           <output for="power">85%</output>
         </label>
+        <button id="toLeague" hidden>League</button>
         <button id="shoot" class="primary" disabled>Shoot</button>
       </footer>
     </main>
@@ -234,7 +323,15 @@
       <h3>Save the 8 for last</h3>
       <p>
         Clear your group, then sink the 8 on a separate shot. Sink it early or
-        on a foul and you lose.
+        on a foul and you lose. Drop it on a clean break and you win on the
+        spot.
+      </p>
+      <h3>The League</h3>
+      <p>
+        Six rooms, six cats. Each plays by a house rule, shown on the rail:
+        a shot clock, a called pocket (tap it after aiming), ball in hand
+        behind the line, or the 8 into the pocket your last ball used. Beat a
+        rival to open the next room and win its purse.
       </p>
       <form method="dialog"><button class="primary">Got it</button></form>
     </dialog>
@@ -243,13 +340,21 @@
       <p id="notice" role="status"></p>
       <div id="options">
         <button class="primary" id="quick">Quick match</button>
-        <h3>Play a friend</h3>
-        <button id="host">Create private table</button>
+        <button id="stays">Winner Stays</button>
+        <p class="hint">
+          Up to six at one table. Win and you keep your stool; lose and you
+          go to the back of the line.
+        </p>
+        <h3>Play friends</h3>
+        <div class="pair">
+          <button id="host">Private match</button>
+          <button id="staysHost">Private Winner Stays</button>
+        </div>
         <form id="join">
           <input
             id="code"
-            aria-label="Room code"
-            placeholder="Room code"
+            aria-label="Table code"
+            placeholder="Table code"
             required
             maxlength="6"
             minlength="6"
@@ -257,14 +362,57 @@
             autocapitalize="characters"
             spellcheck="false"
           />
-          <button>Join</button>
+          <button id="joinMatch">Join</button>
+          <button id="joinStays" title="Join a Winner Stays table">
+            Stays
+          </button>
         </form>
       </div>
+      <button id="offline" hidden>Play here without coins</button>
       <div id="invite" hidden>
         <strong id="room"></strong>
         <button id="copy">Copy code</button>
       </div>
       <button id="cancel" class="plain">Back</button>
+    </dialog>
+    <dialog id="league" aria-labelledby="leagueTitle">
+      <h2 id="leagueTitle">The League</h2>
+      <p class="sub">Beat a rival to open the next room.</p>
+      <ol id="ladder"></ol>
+      <p id="leagueNote" class="sub"></p>
+      <button class="plain" data-close>Back</button>
+    </dialog>
+    <dialog id="shop" aria-labelledby="shopTitle">
+      <h2 id="shopTitle">Shop</h2>
+      <p class="wallet"><span id="shopCoins"></span></p>
+      <div id="shopTabs" role="tablist" aria-label="Shop counters"></div>
+      <ul id="shopItems"></ul>
+      <p id="shopNote" role="status"></p>
+      <button class="plain" data-close>Back</button>
+    </dialog>
+    <dialog id="trophies" aria-labelledby="trophyTitle">
+      <h2 id="trophyTitle">Trophies</h2>
+      <div id="trophyTabs" role="tablist">
+        <button class="tab" data-pane="achievements" aria-selected="true">
+          Cabinet
+        </button>
+        <button class="tab" data-pane="leaders" aria-selected="false">
+          Leaderboard
+        </button>
+      </div>
+      <div id="trophyBody"></div>
+      <button class="plain" data-close>Back</button>
+    </dialog>
+    <dialog id="emotes" aria-label="Say something">
+      <form method="dialog" class="emotes">
+        <button type="button" data-e="nice">Nice.</button>
+        <button type="button" data-e="ouch">Ouch.</button>
+        <button type="button" data-e="lucky">Lucky.</button>
+        <button type="button" data-e="gg">Good game.</button>
+        <button type="button" data-e="wow">Wow.</button>
+        <button type="button" data-e="hiss">Hiss.</button>
+        <button class="plain">Never mind</button>
+      </form>
     </dialog>
   </body>
 </html>
