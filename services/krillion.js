@@ -538,6 +538,10 @@ let lastError = null;
 
 // Today's day. Past the reset it fetches the next one; if that fails the old
 // day keeps being served, and the fetch is tried again every 30 seconds.
+export function currentDiveDate() {
+  return current?.date ?? null;
+}
+
 export async function getDay() {
   if (current && Date.now() < current.resetsAtMs) {
     if (Date.now() - current.fetchedAt >= REFRESH_MS) refreshDay();

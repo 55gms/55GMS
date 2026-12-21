@@ -188,3 +188,34 @@ export async function applyGame(body) {
     return { applied: true, players: out };
   });
 }
+
+// A replay leaves the first finish intact, including retries from another tab.
+export async function saveDive(uuid, dive, score) {
+  await sequelize.query(
+    `INSERT INTO krillion_dives (uuid,dive,score)
+    VALUES (:uuid,:dive,:score) ON CONFLICT DO NOTHING`,
+    { replacements: { uuid, dive, score } },
+  );
+}
+
+export async function profile(uuid, date) {
+  const account = await accountOf(uuid);
+  if (!account) return null;
+  const [rating, history, board] = await Promise.all([
+    ratingOf(uuid),
+    query(
+      `SELECT dive,score FROM krillion_dives WHERE uuid=:uuid ORDER BY played_at DESC`,
+      { uuid },
+    ),
+    query(
+      `SELECT u.uuid, r.rating::integer AS rating,d.score
+ FROM users u LEFT JOIN krillion_party_ratings r ON r.uuid=u.uuid
+ LEFT JOIN krillion_dives d ON d.uuid=u.uuid AND d.dive=:today
+ WHERE u.uuid=:uuid OR u.uuid IN (
+ SELECT CASE WHEN "requesterUuid"=:uuid THEN "addresseeUuid" ELSE "requesterUuid" END
+ FROM friends WHERE status='accepted' AND (:uuid="requesterUuid" OR :uuid="addresseeUuid"))`,
+      { uuid, today: "daily:" + date },
+    ),
+  ]);
+  return { ...account, rating, history, board };
+}

@@ -338,7 +338,13 @@ async function readSource(source) {
   return rounds.map((r) => ({ text: r.text, answers: r.answers }));
 }
 
-let pool = { version: "", prompts: [], byKey: new Map(), json: null };
+let pool = {
+  dives: new Map(),
+  version: "",
+  prompts: [],
+  byKey: new Map(),
+  json: null,
+};
 let signature = "";
 let scannedAt = 0;
 let building = null;
@@ -352,6 +358,7 @@ async function build() {
     .filter(Boolean)
     .join("|");
   if (sig === signature) return pool;
+  const dives = new Map();
   const seen = new Map();
   const prompts = [];
   const byKey = new Map();
@@ -360,6 +367,7 @@ async function build() {
     // without it would drop prompts Unlimited games were dealt. The next
     // scan tries again.
     const list = await readSource(source);
+    const group = [];
     for (const raw of list) {
       if (typeof raw?.text !== "string") continue;
       const id = normalize(raw.text);
@@ -367,6 +375,7 @@ async function build() {
       const key = categoryKey(raw.text);
       const existing = seen.get(id);
       if (existing) {
+        group.push(existing);
         // Keep alternate categoryKeys pointing to the winning prompt so
         // previously dealt Unlimited games stay playable if punctuation differs.
         if (!byKey.has(key)) byKey.set(key, existing);
@@ -384,11 +393,21 @@ async function build() {
       const prompt = { key, text: raw.text, answers };
       seen.set(id, prompt);
       prompts.push(prompt);
+      group.push(prompt);
       byKey.set(key, prompt);
+    }
+    if (source.kind === "free") continue;
+    const archive = source.kind === "day";
+    const name = archive ? source.date : path.basename(source.file, ".json");
+    for (let start = 0; start + 7 <= group.length; start += 7) {
+      const number = start / 7 + 1;
+      const id = archive ? "archive:" + name : "pack:" + name + ":" + number;
+      dives.set(id, group.slice(start, start + 7));
     }
   }
   const version = createHash("sha1").update(sig).digest("hex").slice(0, 16);
   pool = {
+    dives,
     version,
     prompts,
     byKey,
