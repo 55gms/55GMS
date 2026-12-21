@@ -18,11 +18,11 @@ browser by the same rules file.
 
 ## Three repositories
 
-| Repo | Path | What |
-| --- | --- | --- |
-| 55gms/assets | `misc/blackjack/` | the game (rail.js, pixels.js, lines.js, sound.js, rail.css, table.js) |
-| 55gms/multiplayer | `games/blackjack/` | WebSocket tables at `/api/mp/blackjack/ws`; table.js |
-| 55GMS | `routes/blackjack.js`, `services/blackjack.js`, `services/blackjackSchema.js`, `static/assets/json/blackjack-shop.json`, `static/misc/blackjack/index.html` | accounts: chips, stops, items, achievements, daily, leaderboard |
+| Repo              | Path                                                                                                                                                        | What                                                                  |
+| ----------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
+| 55gms/assets      | `misc/blackjack/`                                                                                                                                           | the game (rail.js, pixels.js, lines.js, sound.js, rail.css, table.js) |
+| 55gms/multiplayer | `games/blackjack/`                                                                                                                                          | WebSocket tables at `/api/mp/blackjack/ws`; table.js                  |
+| 55GMS             | `routes/blackjack.js`, `services/blackjack.js`, `services/blackjackSchema.js`, `static/assets/json/blackjack-shop.json`, `static/misc/blackjack/index.html` | accounts: chips, stops, items, achievements, daily, leaderboard       |
 
 `table.js` (the rules engine, already written) is byte-identical in assets and
 multiplayer. It exports `START_CHIPS` (500), `SEATS` (5), `STOPS`, `stopById`,
@@ -72,23 +72,43 @@ Session routes (header `X-GMS-Session` or cookie, `readSession`):
   `blackjack`, 12 h), 401 `sign_in`, 409 `handle_pending`
 - `GET /api/blackjack/me` → profile (below)
 - `POST /api/blackjack/buy {item}` → profile; 409 `chips` / `locked` / `owned`
-- `POST /api/blackjack/equip {item}` → profile (item must be owned or free;
-  slot comes from the catalogue)
-- `POST /api/blackjack/daily` → `{ granted, profile }`; once per UTC day;
+- `POST /api/blackjack/equip {item}` → profile (item must be owned or free,
+  else 409 `not_owned`; slot comes from the catalogue)
+- `POST /api/blackjack/daily` → `{ granted, achievements, profile }` (`granted`
+  is the chips paid, 0 when already claimed today); once per UTC day;
   pays 100 + 50 × (streak − 1), capped at 500; streak resets after a missed day
-- `POST /api/blackjack/reboard` → profile; only when chips < 5; sets to 500
+- `POST /api/blackjack/reboard` → profile; only when chips < 5 (else 409
+  `not_broke`); sets to 500
 - `GET /api/blackjack/leaderboard` → `{ top: [{ handle, avatar, title, peak, chips, stop }] }`
   top 20 by peak (cache 60 s in memory)
 
 Profile shape (also what `/internal/verify` returns, plus uuid):
 
 ```json
-{ "handle": "jay", "chips": 1240, "peak": 1600,
-  "stops": ["platform", "dining"], "items": ["back-rail"],
-  "equipped": { "back": "back-star", "felt": "felt-green", "chips": "chips-classic", "avatar": "avatar-commuter", "title": "title-passenger" },
+{
+  "handle": "jay",
+  "chips": 1240,
+  "peak": 1600,
+  "stops": ["platform", "dining"],
+  "items": ["back-rail"],
+  "equipped": {
+    "back": "back-star",
+    "felt": "felt-green",
+    "chips": "chips-classic",
+    "avatar": "avatar-commuter",
+    "title": "title-passenger"
+  },
   "achievements": ["first_win"],
-  "stats": { "hands": 40, "wins": 19, "blackjacks": 2, "doublesWon": 3, "bestStreak": 4, "racesWon": 0 },
-  "daily": { "ready": true, "streak": 2 } }
+  "stats": {
+    "hands": 40,
+    "wins": 19,
+    "blackjacks": 2,
+    "doublesWon": 3,
+    "bestStreak": 4,
+    "racesWon": 0
+  },
+  "daily": { "ready": true, "streak": 2 }
+}
 ```
 
 Internal routes (multiplayer server only, `requireMultiplayerServer`):
@@ -98,30 +118,31 @@ Internal routes (multiplayer server only, `requireMultiplayerServer`):
   409 `chips` when the balance is short. Idempotent by source.
 - `POST /api/blackjack/internal/settle {uuid, source, paid, staked, stop, events, won, streak}`
   → `{ chips, peak, stops, newStops, achievements: [new ids], profile }`.
-  Credits `paid` (≤ 4 × staked + staked, capped) once per source; adds 1 hand,
+  Credits `paid` (≤ 5 × staked) once per source; `staked` may not exceed the
+  bets taken under `<source>:0`, `<source>:1`… (409 `staked`); adds 1 hand,
   `won` (bool) to wins; events count (`blackjack`, `doubleWin`, …); updates
   best_streak with `streak`; raises peak; then awards achievements.
-- `POST /api/blackjack/internal/race {uuid, source}` → `{ chips, achievements }`:
+- `POST /api/blackjack/internal/race {uuid, source}` → `{ chips, prize, achievements }`:
   the race prize, 250 chips, at most 5 per account per UTC day (count ledger
   rows with reason prize today); also races_won + 1.
 
 Achievements (55GMS decides, after settle and race; pays once):
 
-| id | name | when | reward |
-| --- | --- | --- | --- |
-| first_win | First Fare | first won hand | 50 |
-| natural | Natural | first blackjack | 100 |
-| express | Express Line | streak ≥ 5 | 250 |
-| charlie | Five-Card Charlie | event charlie | 250 |
-| suited | Special Delivery | event suited | 250 |
-| ghost_train | Ghost Train | event trips | 500 |
-| double_trouble | Double Trouble | 10 doubles won | 200 |
-| two_tickets | Two Tickets | event splitSweep | 150 |
-| regular | Regular | 100 hands | 300 |
-| commuter | Commuter | 1,000 hands | 1500 + item title-commuter |
-| high_roller | High Roller | one settle with net ≥ 1,000 | 500 |
-| end_of_line | End of the Line | the terminus opens | item avatar-stationmaster |
-| photo_finish | Photo Finish | first race won | 300 |
+| id             | name              | when                        | reward                     |
+| -------------- | ----------------- | --------------------------- | -------------------------- |
+| first_win      | First Fare        | first won hand              | 50                         |
+| natural        | Natural           | first blackjack             | 100                        |
+| express        | Express Line      | streak ≥ 5                  | 250                        |
+| charlie        | Five-Card Charlie | event charlie               | 250                        |
+| suited         | Special Delivery  | event suited                | 250                        |
+| ghost_train    | Ghost Train       | event trips                 | 500                        |
+| double_trouble | Double Trouble    | 10 doubles won              | 200                        |
+| two_tickets    | Two Tickets       | event splitSweep            | 150                        |
+| regular        | Regular           | 100 hands                   | 300                        |
+| commuter       | Commuter          | 1,000 hands                 | 1500 + item title-commuter |
+| high_roller    | High Roller       | one settle with net ≥ 1,000 | 500                        |
+| end_of_line    | End of the Line   | the terminus opens          | item avatar-stationmaster  |
+| photo_finish   | Photo Finish      | first race won              | 300                        |
 
 Put the names, rules and rewards in the catalogue JSON (below) so the page can
 list them; the code in services/blackjack.js owns the conditions.
@@ -133,11 +154,33 @@ disk, the page fetches it from `location.origin + "/assets/json/blackjack-shop.j
 (the page's `<base>` points at jsDelivr, so a bare `/assets/...` would miss).
 
 ```json
-{ "slots": ["back", "felt", "chips", "avatar", "title"],
-  "items": [ { "id": "back-star", "slot": "back", "name": "Night Star", "price": 0 },
-             { "id": "back-dining", "slot": "back", "name": "Silverware", "price": 2000, "stop": "dining" },
-             { "id": "title-commuter", "slot": "title", "name": "Commuter", "achievement": "commuter" } ],
-  "achievements": [ { "id": "first_win", "name": "First Fare", "text": "Win a hand.", "reward": 50 } ] }
+{
+  "slots": ["back", "felt", "chips", "avatar", "title"],
+  "items": [
+    { "id": "back-star", "slot": "back", "name": "Night Star", "price": 0 },
+    {
+      "id": "back-dining",
+      "slot": "back",
+      "name": "Silverware",
+      "price": 2000,
+      "stop": "dining"
+    },
+    {
+      "id": "title-commuter",
+      "slot": "title",
+      "name": "Commuter",
+      "achievement": "commuter"
+    }
+  ],
+  "achievements": [
+    {
+      "id": "first_win",
+      "name": "First Fare",
+      "text": "Win a hand.",
+      "reward": 50
+    }
+  ]
+}
 ```
 
 `price: 0` items are free and owned by everyone. `stop` items need that stop
@@ -197,8 +240,8 @@ Client → server, once seated:
 Server → client:
 
 - `{t:"state", code, mode: "solo"|"table"|"race", stop, phase: "betting"|"deal"|"play"|"dealer"|"done"|"waiting", deadline, you (seat index),
-  seats: [{ name, account (bool), avatar, back, title, stack, bet, out (sitting out) }], round: Round.view() or null, options (for you, when it is your turn),
-  race: { hand, of: 10, stacks } | null }`
+seats: [{ name, account (bool), avatar, back, title, stack, bet, out (sitting out) }], round: Round.view() or null, options (for you, when it is your turn),
+race: { hand, of: 10, stacks } | null }`
 - `{t:"you", ...}` account updates (above)
 - `{t:"emote", seat, e}`
 - `{t:"end", message}`
@@ -240,7 +283,7 @@ Keep the look: pixel art, VT323, the train. What changes:
   name, title, stack and bet; your seat in the middle; turn highlight and
   clock; emote buttons that pop a speech bubble over the seat.
 - **Guests** — localStorage `rail.guest` `{ chips, peak, items, equipped,
-  daily }`; solo dealt locally with table.js using the same flow; shop works
+daily }`; solo dealt locally with table.js using the same flow; shop works
   with guest chips; achievements and leaderboard say "Sign in". The old
   `rail.bank` becomes guest chips once.
 
