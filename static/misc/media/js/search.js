@@ -1,139 +1,119 @@
+// Live search: results update as you type, a moment after you stop, and
+// clearing the box brings the rows back. Cards and TMDB access come from
+// homepage.js, which loads first.
+(function () {
+"use strict";
 
-
-function createAndDisplayCard(movie, container, viaServer = false) {
-  let poster;
-  if (movie.poster_path === null || !movie.poster_path) {
-    return;
-  } else {
-    let posterUrl = "https://image.tmdb.org/t/p/w500/" + movie.poster_path;
-    if (viaServer) {
-      poster = "/api/music/url=" + encodeURIComponent(posterUrl);
-    } else {
-      poster = posterUrl;
-    }
-  }
-
-  let gameHtml;
-  let rating = Math.round(movie.vote_average * 10) / 10;
-  let year = movie.release_date ? movie.release_date.slice(0, 4) : "N/A";
-
-  if (
-    movie.media_type === "tv" ||
-    (!movie.media_type && movie.first_air_date)
-  ) {
-    year = movie.first_air_date ? movie.first_air_date.slice(0, 4) : "N/A";
-    gameHtml = `<div class="card" style="padding-top: 5px">
-      <a href='/misc/media/tv.html?id=${movie.id}'> 
-        <div class="rating">★ ${rating}</div>
-        <div class="year">${year}</div>
-        <div class="image-container">
-          <img loading="eager" src="${poster}" style="border-radius: 10px">
-          <div class="play-button"></div>
-          <p class="item-name">${movie.name || movie.title}</p> 
-        </div>
-      </a>
-    </div>`;
-  } else {
-    gameHtml = `<div class="card" style="padding-top: 5px">
-      <a href="/misc/media/movie.html?id=${movie.id}"> 
-        <div class="rating">★ ${rating}</div>
-        <div class="year">${year}</div>
-        <div class="image-container">
-          <img loading="eager" src="${poster}" style="border-radius: 10px">
-          <div class="play-button"></div>
-          <p class="item-name">${movie.name || movie.title}</p> 
-        </div>
-      </a>
-    </div>`;
-  }
-  container.insertAdjacentHTML("beforeend", gameHtml);
-}
-
-async function searchMedia(searchQuery) {
-  try {
-    const encodedSearch = encodeURIComponent(searchQuery);
-    let url = `https://api.themoviedb.org/3/search/multi?api_key=9a2954cb0084e80efa20b3729db69067&language=en-US&query=${encodedSearch}&page=1&include_adult=false`;
-    // From homepage.js, which loads first.
-    const { data, isAccessible } = await window.gmsTmdb(url);
-
-    const bigDiv = document.getElementById("bigDiv");
-    bigDiv.innerHTML = ``;
-
-    const resultsContainer = document.createElement("div");
-    resultsContainer.id = "search-results";
-    resultsContainer.className = "search-results-container";
-    bigDiv.appendChild(resultsContainer);
-
-    data.results.forEach((movie) =>
-      createAndDisplayCard(movie, resultsContainer, !isAccessible)
-    );
-
-    if (resultsContainer.innerHTML.trim() === "") {
-      resultsContainer.innerHTML = '<p class="no-results">No results found</p>';
-    }
-  } catch (error) {
-    console.error("Error fetching search results:", error);
-    const bigDiv = document.getElementById("bigDiv");
-    bigDiv.innerHTML =
-      '<p class="error">Error fetching search results. Please try again.</p>';
-  }
-}
+const SEARCH_DELAY_MS = 300;
 
 document.addEventListener("DOMContentLoaded", function () {
-  let cooldown = false;
   const searchbar = document.querySelector('input[tag="searchbar"]');
-  const cooldownNotice = document.getElementById("cooldownNotice");
+  const home = document.getElementById("bigDiv");
+  if (!searchbar || !home) return;
 
-  searchbar.addEventListener("keypress", function (e) {
-    if (e.key === "Enter") {
-      if (cooldown) {
-        cooldownNotice.style.display = "block";
-        return;
-      }
+  const results = document.createElement("div");
+  results.id = "search-results";
+  results.className = "search-results-container";
+  results.hidden = true;
+  home.before(results);
 
-      const searchQuery = searchbar.value.trim();
-      if (searchQuery) {
-        searchMedia(searchQuery);
-        cooldownNotice.style.display = "none";
-        cooldown = true;
-        setTimeout(function () {
-          cooldown = false;
-          cooldownNotice.style.display = "none";
-        }, 2000);
-      }
+  let timer = 0;
+  let latest = 0;
+
+  function showHome() {
+    latest++;
+    results.hidden = true;
+    results.innerHTML = "";
+    home.hidden = false;
+  }
+
+  function clearSearch({ focus = false } = {}) {
+    if (!searchbar.value && results.hidden) return;
+    searchbar.value = "";
+    update();
+    if (focus) searchbar.focus();
+  }
+
+  async function search(query, request) {
+    const apiKey = window.gmsTmdbKeys?.movie;
+    if (!apiKey) return;
+    const url = `https://api.themoviedb.org/3/search/multi?api_key=${apiKey}&language=en-US&query=${encodeURIComponent(query)}&page=1&include_adult=false`;
+    let html;
+    try {
+      const { data, isAccessible } = await window.gmsTmdb(url);
+      html = data.results
+        .filter(
+          (item) =>
+            item.poster_path &&
+            (item.media_type === "movie" || item.media_type === "tv")
+        )
+        .map((item) => window.gmsMediaCard(item, isAccessible))
+        .join("");
+      html ||= '<p class="no-results">No results found</p>';
+    } catch (error) {
+      console.error("Error fetching search results:", error);
+      html = '<p class="error">Error fetching search results. Please try again.</p>';
     }
+    // A slower answer to an older query must not replace a newer one.
+    if (request !== latest) return;
+    results.innerHTML = html;
+    results.hidden = false;
+    home.hidden = true;
+  }
+
+  function update({ now = false } = {}) {
+    clearTimeout(timer);
+    const query = searchbar.value.trim();
+    if (!query) return showHome();
+    const request = ++latest;
+    if (now) search(query, request);
+    else timer = setTimeout(() => search(query, request), SEARCH_DELAY_MS);
+  }
+
+  searchbar.addEventListener("input", () => update());
+  searchbar.addEventListener("keydown", (e) => {
+    if (e.isComposing || e.keyCode === 229) return;
+    if (e.key === "Enter") update({ now: true });
+    if (e.key === "Escape" && searchbar.value) clearSearch();
+  });
+  results.addEventListener("keydown", (e) => {
+    if (e.isComposing || e.keyCode === 229) return;
+    if (e.key === "Escape") clearSearch({ focus: true });
   });
 });
+
+// Typing anywhere on the page goes to the search box.
 document.addEventListener("keydown", function (e) {
   if (
-    [
-      "ArrowUp",
-      "ArrowDown",
-      "ArrowLeft",
-      "ArrowRight",
-      "b",
-      "a",
-      "Control",
-      "Alt",
-      "Meta", 
-      "Shift",
-      "Enter",
-      "Escape",
-      "Backspace",
-    ].includes(e.key) ||
-    (e.ctrlKey || e.metaKey) 
+    e.isComposing ||
+    e.keyCode === 229 ||
+    e.ctrlKey ||
+    e.metaKey ||
+    e.altKey ||
+    e.key.length !== 1 ||
+    e.key === "a" ||
+    e.key === "b"
   )
     return;
 
-  let searchbar = document.querySelector('input[tag="searchbar"]');
-  
-  if (document.activeElement === searchbar && searchbar.selectionStart !== searchbar.selectionEnd) {
+  const searchbar = document.querySelector('input[tag="searchbar"]');
+  if (!searchbar) return;
+
+  if (
+    document.activeElement === searchbar ||
+    (e.target &&
+      (["INPUT", "TEXTAREA", "SELECT"].includes(e.target.tagName) ||
+        e.target.isContentEditable))
+  ) {
     return;
   }
-  
+
   searchbar.focus();
   if (e.key.toLowerCase() != e.key.toUpperCase()) {
     searchbar.value += e.key;
-    e.preventDefault(); 
+    e.preventDefault();
+    searchbar.dispatchEvent(new Event("input"));
   }
 });
+
+})();
