@@ -4,6 +4,20 @@
 
 export async function api(path, opts = {}) {
   const init = { method: opts.method || "GET", headers: {} };
+  // A change to the library makes every kept song list stale: dropped before
+  // the call (so a read racing it is not kept) and again after it.
+  const changes =
+    init.method !== "GET" &&
+    String(path).replace(/^\/+/, "").startsWith("library/");
+  if (changes) forgetLists();
+  try {
+    return await request(path, opts, init);
+  } finally {
+    if (changes) forgetLists();
+  }
+}
+
+async function request(path, opts, init) {
   if (opts.body !== undefined) {
     init.headers["Content-Type"] = "application/json";
     init.body = JSON.stringify(opts.body);
@@ -28,6 +42,88 @@ export async function api(path, opts = {}) {
     };
   }
   return data ?? {};
+}
+
+// Song lists from the library (a playlist, the first page of Liked songs),
+// kept for this tab and in sessionStorage, so a list opened again shows at
+// once while a fresh copy loads behind it. A copy under FRESH_MS old is not
+// fetched again (a hover's prefetch, a reload right after a view). Any change
+// to the library through api() drops them all.
+const FRESH_MS = 10_000;
+const LIST_KEY = "gms-music-list:";
+const LIST_STORE_MAX = 1_500_000;
+const lists = new Map(); // path → { at, data }
+const listLoads = new Map(); // path → Promise
+let listGen = 0;
+
+function listKey(path) {
+  let uuid = "";
+  try {
+    uuid = localStorage.getItem("uuid") || "";
+  } catch {}
+  return `${LIST_KEY}${uuid}:${path}`;
+}
+
+export function peekList(path) {
+  let hit = lists.get(path);
+  if (!hit) {
+    try {
+      hit = JSON.parse(sessionStorage.getItem(listKey(path)) || "null");
+    } catch {}
+    if (!hit?.data) return null;
+    lists.set(path, hit);
+  }
+  return { data: hit.data, fresh: Date.now() - hit.at < FRESH_MS };
+}
+
+export function fetchList(path) {
+  let load = listLoads.get(path);
+  if (load) return load;
+  const gen = listGen;
+  load = api(path)
+    .then((data) => {
+      if (gen !== listGen) return data;
+      const hit = { at: Date.now(), data };
+      lists.set(path, hit);
+      try {
+        const text = JSON.stringify(hit);
+        if (text.length <= LIST_STORE_MAX)
+          sessionStorage.setItem(listKey(path), text);
+      } catch {}
+      return data;
+    })
+    .finally(() => {
+      if (listLoads.get(path) === load) listLoads.delete(path);
+    });
+  listLoads.set(path, load);
+  return load;
+}
+
+// Starts loading a list the visitor is about to open, unless a fresh copy is
+// kept or on its way.
+export function prefetchList(path) {
+  if (peekList(path)?.fresh || listLoads.has(path)) return;
+  fetchList(path).catch(() => {});
+}
+
+export function forgetLists() {
+  listGen++;
+  lists.clear();
+  listLoads.clear();
+  try {
+    for (let i = sessionStorage.length - 1; i >= 0; i--) {
+      const key = sessionStorage.key(i);
+      if (key?.startsWith(LIST_KEY)) sessionStorage.removeItem(key);
+    }
+  } catch {}
+}
+
+// Song rows draw covers at 40 to 48px: the server's 96px thumbnail of a
+// cover by id, instead of its 300.jpg.
+export function thumb(src) {
+  return typeof src === "string"
+    ? src.replace(/^(\/api\/music\/cover\/\w+\/[\w-]+\/)300\.jpg$/, "$196.jpg")
+    : src;
 }
 
 // The server's search rule (services/music/search.js normaliseQuery), so

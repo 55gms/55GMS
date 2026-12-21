@@ -10,6 +10,9 @@ import {
   setLiked,
   isLiked,
   signedIn,
+  fetchList,
+  prefetchList,
+  thumb,
 } from "/assets/js/music-api.js?v=1";
 import { adCover, countdown } from "/assets/js/music-ad-view.js";
 import { mountBar } from "/assets/js/music-bar.js?v=3";
@@ -249,7 +252,7 @@ function createApp(main) {
           const playing = p.token
             ? ctx?.type === "shared" && ctx.id === p.token
             : ctx?.type === "playlist" && ctx.id === p.id;
-          return `<a class="mu-pl${playing ? " is-playing" : ""}" href="${h(href)}"${path === href ? ' aria-current="page"' : ""}>${views.mosaic(p.covers)}<div><b>${h(p.name)}</b><small>${p.token ? "@" + h(p.handle) + " · " : ""}${p.count} ${p.count === 1 ? "song" : "songs"}</small></div></a>`;
+          return `<a class="mu-pl${playing ? " is-playing" : ""}" href="${h(href)}"${path === href ? ' aria-current="page"' : ""}>${views.mosaic((p.covers || []).map(thumb))}<div><b>${h(p.name)}</b><small>${p.token ? "@" + h(p.handle) + " · " : ""}${p.count} ${p.count === 1 ? "song" : "songs"}</small></div></a>`;
         })
         .join("")}
       <div class="mu-import" role="status"${importText ? "" : " hidden"}>${h(importText)}</div>`;
@@ -367,7 +370,12 @@ function createApp(main) {
     const s = music?.state;
     const id = s?.track?.id ?? null;
     lastPlayingId = s?.track?.entryId || id;
-    for (const row of viewHost.querySelectorAll(".mu-tr")) {
+    // Only the rows that may change: the one marked playing and the song's.
+    const sel = [".mu-tr.is-playing"];
+    if (id) sel.push(`.mu-tr[data-id="${CSS.escape(id)}"]`);
+    if (s?.track?.entryId)
+      sel.push(`.mu-tr[data-entry="${CSS.escape(s.track.entryId)}"]`);
+    for (const row of viewHost.querySelectorAll(sel.join(","))) {
       const active = row.dataset.entry
         ? row.dataset.entry === s?.track?.entryId
         : Boolean(id) && row.dataset.id === id;
@@ -828,7 +836,7 @@ function createApp(main) {
       };
     }
     if (kind === "playlist") {
-      const d = await api(`library/playlists/${id}`);
+      const d = await fetchList(`library/playlists/${id}`);
       return {
         tracks: (d.tracks || []).filter((r) => !r.missing).map((r) => r.track),
         ctx: {
@@ -950,6 +958,26 @@ function createApp(main) {
     offs.push(() => unlisten(window, "resize", allRowEdges));
     main.addEventListener("click", onClick);
     main.addEventListener("keydown", onKey);
+    // A playlist or Liked songs starts loading while the pointer rests on its
+    // link, so the click usually finds it kept.
+    let hoverTimer = 0;
+    const listPath = (target) => {
+      const a = target?.closest?.("a[href]");
+      const href = a?.getAttribute("href") || "";
+      if (href === "/music/liked") return "library/liked?limit=100";
+      const m = /^\/music\/playlist\/([\w-]+)$/.exec(href);
+      return m ? `library/playlists/${m[1]}` : null;
+    };
+    main.addEventListener("pointerover", (e) => {
+      const path = listPath(e.target);
+      clearTimer(hoverTimer);
+      if (path && signedIn())
+        hoverTimer = setTimer(() => prefetchList(path), 80);
+    });
+    main.addEventListener("focusin", (e) => {
+      const path = listPath(e.target);
+      if (path && signedIn()) prefetchList(path);
+    });
     searchInput.addEventListener("input", onSearchInput);
     searchInput.addEventListener("keydown", onSearchKey);
     listen(document, "keydown", onShortcut);
@@ -1120,7 +1148,9 @@ function createApp(main) {
     toast,
     likedCount,
     navigate,
-    reload: () => route(),
+    reload: ({ keepScroll = false } = {}) =>
+      route(keepScroll ? { restoreScroll: viewHost.scrollTop } : {}),
+    markPlaying,
     current: (el) => el === currentEl && el.isConnected,
     get music() {
       return music;
