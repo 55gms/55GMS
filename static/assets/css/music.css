@@ -3579,10 +3579,13 @@
 }
 
 /* The cover is the button that changes it. */
+#music .mu-create .cover-box {
+  position: relative;
+  align-self: start;
+}
 #music .mu-create .cover {
   position: relative;
   display: block;
-  align-self: start;
   width: 100%;
   aspect-ratio: 1;
   overflow: hidden;
@@ -3611,6 +3614,20 @@
   font-size: 13px;
   font-weight: 600;
 }
+#music .mu-create .remove {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.72);
+  color: #fff;
+}
+#music .mu-create .remove:hover {
+  background: #000;
+}
+#music .mu-create .remove svg,
 #music .mu-create .change svg {
   width: 16px;
   height: 16px;
@@ -3623,9 +3640,16 @@
       opacity var(--mu-fast) var(--mu-ease),
       transform 0.28s var(--mu-glide);
   }
-  #music .mu-create .cover.has-cover:is(:hover, :focus-visible) .change {
+  #music .mu-create .cover-box:hover .cover.has-cover .change,
+  #music .mu-create .cover.has-cover:focus-visible .change {
     opacity: 1;
     transform: none;
+  }
+  #music .mu-create .remove {
+    opacity: 0;
+  }
+  #music .mu-create .cover-box:is(:hover, :focus-within) .remove {
+    opacity: 1;
   }
 }
 
@@ -3829,7 +3853,7 @@
     gap: 18px;
     padding: 24px 20px 20px;
   }
-  #music .mu-create .cover {
+  #music .mu-create .cover-box {
     width: 168px;
     margin: 0 auto;
   }

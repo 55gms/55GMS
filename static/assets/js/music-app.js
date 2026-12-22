@@ -21,7 +21,7 @@ import { mountBar } from "/assets/js/music-bar.js?v=3";
 import { escapeHtml as h, icon } from "/assets/js/music-icons.js?v=1";
 import { openLyrics, lyricsOpen } from "/assets/js/music-lyrics.js?v=3";
 import * as views from "/assets/js/music-views.js?v=3";
-import { installEditing } from "/assets/js/music-edit.js?v=5";
+import { installEditing } from "/assets/js/music-edit.js?v=6";
 
 import { parseShare, sharePath } from "/assets/js/music-sharing.js";
 import { activeSaves, shareAction } from "/assets/js/music-shares.js";

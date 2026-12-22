@@ -159,6 +159,23 @@ export function installEditing(app) {
     app.toast(`Couldn't ${what}. Try again.`);
   }
 
+  // What to tell someone whose cover the server refused, or "".
+  function coverProblem(e) {
+    if (e?.error === "cover_limit") {
+      const minutes = Math.ceil((e.retryAfter || 3600) / 60);
+      const wait =
+        minutes > 90
+          ? `${Math.ceil(minutes / 60)} hours`
+          : `${minutes} ${minutes === 1 ? "minute" : "minutes"}`;
+      return `You've uploaded a lot of covers. Try again in ${wait}, or save without a new one.`;
+    }
+    if (e?.error === "cover_storage_full")
+      return "Your covers are using all their space. Remove one from another playlist first.";
+    if (e?.error === "bad_cover")
+      return "That image couldn't be used. Choose another one.";
+    return "";
+  }
+
   function songs(n) {
     return `${n} ${n === 1 ? "song" : "songs"}`;
   }
@@ -199,37 +216,38 @@ export function installEditing(app) {
     }
   }
 
-  async function createPlaylist(name, tracks = [], options = {}) {
+  // handled(error): true when the caller shows the error itself.
+  async function createPlaylist(name, tracks = [], options = {}, handled) {
     const lib = await app.library().catch(() => null);
+    const songCovers = [
+      ...new Set(tracks.map((t) => t.cover).filter(Boolean)),
+    ].slice(0, 4);
     const temp = {
       id: `new-${Date.now()}`,
       name,
       count: tracks.length,
       customCover: Boolean(options.cover),
-      covers: options.cover
-        ? [options.cover]
-        : tracks
-            .map((t) => t.cover)
-            .filter(Boolean)
-            .slice(0, 4),
+      covers: options.cover ? [options.cover] : songCovers,
+      ...(options.cover && { songCovers }),
       sourceId: null,
     };
     lib?.playlists.unshift(temp);
     app.renderSide();
     try {
-      const { id, shareToken } = await api("library/playlists", {
+      const { id, shareToken, covers } = await api("library/playlists", {
         method: "POST",
         body: { ...options, name, tracks: tracks.slice(0, 5000) },
       });
       temp.id = id;
       temp.shareToken = shareToken;
+      if (covers) temp.covers = covers;
       temp.description = options.description ?? "";
       app.renderSide();
       return id;
     } catch (e) {
       if (lib) lib.playlists = lib.playlists.filter((p) => p !== temp);
       app.renderSide();
-      failed(e, "make the playlist");
+      if (!handled?.(e)) failed(e, "make the playlist");
       return null;
     }
   }
@@ -412,14 +430,19 @@ export function installEditing(app) {
     const dialog = document.createElement("dialog");
     dialog.className = "mu-create";
     dialog.setAttribute("aria-labelledby", "mu-create-title");
-    const covers = playlist
-      ? (playlist.covers ?? [])
+    // The covers of its songs show whenever there is no uploaded one.
+    const uploaded = playlist?.customCover ? playlist.covers : null;
+    const songCovers = playlist
+      ? ((uploaded ? playlist.songCovers : playlist.covers) ?? [])
       : [...new Set(tracks.map((t) => t.cover).filter(Boolean))].slice(0, 4);
     const heading = playlist ? "Edit playlist" : "New playlist";
     const verb = playlist ? "Save" : "Create";
     dialog.innerHTML = `<form>
       <div class="hero">
-        <button type="button" class="cover"><span class="preview"></span><span class="change">${icon("upload")}<span></span></span></button>
+        <div class="cover-box">
+          <button type="button" class="cover"><span class="preview"></span><span class="change">${icon("upload")}<span></span></span></button>
+          <button type="button" class="remove" aria-label="Remove cover" title="Remove cover">${icon("trash")}</button>
+        </div>
         <input type="file" accept="image/jpeg,image/png,image/webp" hidden>
         <div class="text">
           <h2 id="mu-create-title">${heading}${tracks.length ? ` · ${songs(tracks.length)}` : ""}</h2>
@@ -450,18 +473,20 @@ export function installEditing(app) {
     const title = $(".name");
     const description = $(".about textarea");
     const error = $(".error");
-    const showCover = (list) => {
+    const remove = $(".remove");
+    const showCover = (list, custom) => {
+      remove.hidden = !custom;
       change.classList.toggle("has-cover", Boolean(list[0]));
       $(".preview").innerHTML = mosaic(list);
       $(".change span").textContent = list[0] ? "Change cover" : "Add a cover";
     };
-    showCover(covers);
+    showCover(uploaded ?? songCovers, Boolean(uploaded));
     if (playlist) {
       title.value = playlist.name;
       description.value = playlist.description ?? "";
       visibility.checked = Boolean(playlist.shareToken);
     }
-    let cover;
+    let cover; // a data URL to upload, null to remove, undefined to keep
     let saving = false;
     const update = () => {
       save.disabled = saving || change.disabled || !title.value.trim();
@@ -479,7 +504,14 @@ export function installEditing(app) {
     };
     const setSaving = (busy) => {
       saving = busy;
-      for (const control of [close, change, title, description, visibility])
+      for (const control of [
+        close,
+        change,
+        remove,
+        title,
+        description,
+        visibility,
+      ])
         control.disabled = busy;
       save.textContent = busy ? (playlist ? "Saving…" : "Creating…") : verb;
       update();
@@ -500,6 +532,12 @@ export function installEditing(app) {
       dialog.querySelector("form").requestSubmit();
     };
     change.onclick = () => file.click();
+    remove.onclick = () => {
+      cover = uploaded ? null : undefined;
+      error.textContent = "";
+      showCover(songCovers, false);
+      change.focus();
+    };
     file.onchange = async () => {
       const image = file.files[0];
       if (!image) return;
@@ -514,7 +552,7 @@ export function installEditing(app) {
         const { width, height } = bitmap;
         const size = Math.min(width, height);
         const canvas = document.createElement("canvas");
-        canvas.width = canvas.height = 320;
+        canvas.width = canvas.height = 640;
         canvas
           .getContext("2d")
           .drawImage(
@@ -525,13 +563,13 @@ export function installEditing(app) {
             size,
             0,
             0,
-            320,
-            320,
+            640,
+            640,
           );
         bitmap.close();
-        cover = canvas.toDataURL("image/jpeg", 0.82);
-        if (cover.length > 100000) cover = canvas.toDataURL("image/jpeg", 0.55);
-        showCover([cover]);
+        // The server makes the small copy it keeps (docs/music.md).
+        cover = canvas.toDataURL("image/jpeg", 0.88);
+        showCover([cover], true);
       } catch {
         error.textContent = "Choose a valid JPEG, PNG or WebP image.";
       } finally {
@@ -559,9 +597,15 @@ export function installEditing(app) {
             method: "PATCH",
             body: { name, ...options },
           });
-          playlist.shareToken = saved.shareToken;
-        } catch {
-          error.textContent = "Couldn't save the playlist. Try again.";
+          Object.assign(playlist, {
+            shareToken: saved.shareToken,
+            covers: saved.covers,
+            customCover: saved.customCover,
+            songCovers: saved.songCovers,
+          });
+        } catch (e) {
+          error.textContent =
+            coverProblem(e) || "Couldn't save the playlist. Try again.";
           setSaving(false);
           return;
         }
@@ -571,18 +615,22 @@ export function installEditing(app) {
           entry.name = name;
           entry.description = options.description;
           entry.shareToken = playlist.shareToken;
-          if (cover) {
-            entry.covers = [cover];
-            entry.customCover = true;
-          }
+          entry.covers = playlist.covers;
+          entry.customCover = playlist.customCover;
+          entry.songCovers = playlist.songCovers;
           app.renderSide();
         }
         if (app.view()?._playlist?.id === playlist.id) app.reload();
         return;
       }
-      const id = await createPlaylist(name, tracks, options);
+      let problem;
+      const id = await createPlaylist(name, tracks, options, (e) => {
+        problem = coverProblem(e);
+        return Boolean(problem);
+      });
       if (!id) {
-        error.textContent = "Couldn't create the playlist. Try again.";
+        error.textContent =
+          problem || "Couldn't create the playlist. Try again.";
         setSaving(false);
         return;
       }

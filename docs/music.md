@@ -117,7 +117,7 @@ Tracks are ranked by: the query naming both the title and an artist; being a son
 
 ## Library
 
-Create and edit accept an optional description (500 characters), cover (JPEG data URL up to 100,000 characters), and `shareByLink` switch. This switch uses the same revocable link as the Share dialog. Omitting it preserves existing access.
+Create and edit accept an optional description (500 characters), cover (see "Uploaded covers"), and `shareByLink` switch. This switch uses the same revocable link as the Share dialog. Omitting it preserves existing access.
 
 The Music page's library lives on the 55GMS account (tables in `services/music/librarySchema.js`, storage in `services/music/library.js`, routes in `routes/musicLibrary.js` under `/api/music/library`). It needs the `music` feature (the Postgres account backend and `ADMIN_TOKEN_SECRET`); without it every library route answers 503. All library responses use `private, no-store`. Except for shared playlist previews, routes require a session and allow 600 requests per 5 minutes per account. Errors are `{error}`: 401 `sign_in`, 400 for a bad body, 404 `not_found`, 409 at a limit.
 
@@ -185,6 +185,15 @@ Rows hold a snapshot of the track, album or artist (id, title, artist, artists, 
 `GET cover/<kind>/<id>/<size>.jpg` serves a cover by id: `album` (`MPREb_…`), `track` (a video id, for a song with no album), `artist` (`UC…`) or `playlist` (a YouTube Music playlist id), at 96, 300, 544 or 1000 px (song rows and the sidebar use 96, through `thumb()` in `music-api.js`). It needs no account and has no query string, so it is `public, max-age=31536000, immutable` and Bunny keeps one copy for everyone; the session hook leaves it alone so no renewed cookie makes it private. It still refuses `Sec-Fetch-Site: cross-site` (403).
 
 The first request for a cover finds its image: the one seen while normalising that item (`cover-src:<kind>:<id>`, kept on disk), else the catalogue's (Deezer or the Cover Art Archive), else a fresh YouTube Music lookup. It downloads it once (Google, YouTube, Deezer and the Cover Art Archive only), writes all four sizes as JPEG with `sharp` into the cache's `art/` (`cover-<kind>-<id>-<size>.jpg`, kept like played items), and serves the rest from disk. Concurrent requests for one cover share one lookup. An id that nothing knows gets 404 (`public, max-age=3600`) and a marker (`cover-none:…`) that answers the next requests for a day without a lookup; a lookup that failed upstream gets 502 and is retried after 5 minutes. Covers not on disk count against 300 lookups per minute per address and 1,200 per minute in all, per worker (429); the per-address cap is that high because visitors through a Bunny pull zone share the edge's address. A 96 px request for a cover kept from before that size existed is resized from its 300 px file, with no lookup. Songs added to a playlist (including imports) or liked have their covers built in the background (`warmCovers`, two at a time per worker, and only while under half of the overall lookup budget), so the list finds them on disk when it opens. Set `MUSIC_LOG_COVERS=1` to print each lookup.
+
+### Uploaded covers
+
+A playlist can have its own cover, uploaded in the Create and Edit dialog. Creating or editing takes `cover`: a JPEG, PNG or WebP data URL up to 1,500,000 characters sets it, `null` removes it (the playlist goes back to its songs' covers), and leaving it out keeps it. The browser crops to a 640 px square first; `services/music/customCovers.js` decodes whatever arrives and writes it again as WebP of at most 640 px and 150 KB, so no metadata or other bytes are kept.
+
+- **Storage**: the bytes are in Postgres (`music_covers`), once per distinct picture, named by the start of their SHA-256; `music_playlists.cover_id` points at them. A picture is deleted when the last playlist using it changes cover or is deleted, and pictures left by deleted accounts are cleared when the server starts. The covers of one account's playlists may take 10 MB (409 `cover_storage_full`).
+- **Limits**: 20 uploads an hour and 60 a day per account (429 `cover_limit` with `Retry-After`). Edits that do not upload are not counted.
+- **Serving**: `GET cover/custom/<id>/<size>.jpg`, like every other cover, so the sidebar, shared playlists and chat cards use it and Bunny caches it. The disk cache holds the sizes and can be cleared at any time. The address is public but cannot be guessed; a cover someone already loaded can stay in caches after it is removed.
+- `music_playlists.cover` held covers as data URLs before this. The server moves them to `music_covers` as it starts and no longer reads the column.
 
 Kept data written before covers by id (`track:`, `album:`, `artist:` keys) is no longer read: those keys are now `v2:…`.
 
