@@ -49,6 +49,29 @@ export const MUSIC_LIBRARY_SCHEMA = [
      PRIMARY KEY (token, user_uuid)
    )`,
   `CREATE INDEX IF NOT EXISTS music_share_listener ON music_share_saves (user_uuid, saved_at DESC)`,
+  // Uploaded playlist covers, once per distinct picture (customCovers.js).
+  // id: the start of the bytes' SHA-256.
+  `CREATE TABLE IF NOT EXISTS music_covers (
+     id VARCHAR(32) PRIMARY KEY,
+     data BYTEA NOT NULL,
+     created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+   )`,
+  `ALTER TABLE music_playlists
+     ADD COLUMN IF NOT EXISTS cover_id VARCHAR(32) REFERENCES music_covers(id)`,
+  `CREATE INDEX IF NOT EXISTS music_playlists_cover
+     ON music_playlists (cover_id) WHERE cover_id IS NOT NULL`,
+  // Covers used to be data URLs in music_playlists.cover: move them over. The
+  // old column is no longer read, and is emptied when a cover changes.
+  `WITH old AS (
+     SELECT id, decode(split_part(cover, ',', 2), 'base64') AS data
+     FROM music_playlists WHERE cover IS NOT NULL AND cover_id IS NULL
+   )
+   INSERT INTO music_covers (id, data)
+   SELECT DISTINCT ON (1) left(encode(sha256(data), 'hex'), 32), data FROM old
+   ON CONFLICT (id) DO UPDATE SET created_at = now()`,
+  `UPDATE music_playlists SET cover_id =
+     left(encode(sha256(decode(split_part(cover, ',', 2), 'base64')), 'hex'), 32)
+   WHERE cover IS NOT NULL AND cover_id IS NULL`,
   `CREATE TABLE IF NOT EXISTS music_likes (
      user_uuid VARCHAR(255) NOT NULL REFERENCES users(uuid) ON DELETE CASCADE,
      track_id VARCHAR(255) NOT NULL,

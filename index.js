@@ -384,6 +384,10 @@ try {
       await ensureMusicLibrarySchema(features.models.sequelize).catch((error) =>
         console.error("[music] creating the library tables failed:", error),
       );
+      const { sweepCovers } = await import("./services/music/customCovers.js");
+      sweepCovers().catch((error) =>
+        console.error("[music] clearing unused covers failed:", error),
+      );
       app.register(musicLibraryRoutes, { prefix: "/api/music/library" });
     }
     // Solo history also works without a multiplayer server.

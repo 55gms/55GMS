@@ -7,6 +7,12 @@ import { QueryTypes } from "sequelize";
 import { sequelize } from "../../models/index.js";
 import * as store from "./store.js";
 import { warmCovers } from "./covers.js";
+import {
+  customCoverUrl,
+  dropCover,
+  keepCover,
+  readCover,
+} from "./customCovers.js";
 
 export const LIMITS = {
   playlists: 200,
@@ -125,8 +131,10 @@ function playlistRow(row) {
     id: row.id,
     name: row.name,
     count: Number(row.count),
-    covers: row.cover ? [row.cover] : covers,
-    customCover: Boolean(row.cover),
+    covers: row.cover_id ? [customCoverUrl(row.cover_id)] : covers,
+    customCover: Boolean(row.cover_id),
+    // What shows if the uploaded cover is removed.
+    ...(row.cover_id && { songCovers: covers }),
     description: row.description,
     sourceId: row.source_id ?? null,
     updatedAt: row.updated_at,
@@ -134,7 +142,7 @@ function playlistRow(row) {
   };
 }
 
-const PLAYLIST_COLUMNS = `p.id, p.name, p.description, p.cover, p.source_id, p.updated_at,
+const PLAYLIST_COLUMNS = `p.id, p.name, p.description, p.cover_id, p.source_id, p.updated_at,
   (SELECT token FROM music_shares WHERE playlist_id = p.id) AS share_token,
   (SELECT count(*) FROM music_playlist_tracks t WHERE t.playlist_id = p.id) AS count,
   (SELECT json_agg(x.cover ORDER BY x.position) FROM (
@@ -231,20 +239,18 @@ async function touchPlaylist(id, transaction) {
   );
 }
 
-function playlistDetails(options) {
-  const description = String(options.description ?? "")
+const playlistDescription = (value) =>
+  String(value ?? "")
     .trim()
     .slice(0, 500);
-  const cover = options.cover ?? null;
-  if (
-    cover !== null &&
-    (typeof cover !== "string" ||
-      cover.length > 100000 ||
-      !/^data:image\/jpeg;base64,\/9j\/[A-Za-z0-9+/]+={0,2}$/.test(cover))
-  )
-    throw fail(400, "bad_cover");
-  return { description, cover };
-}
+
+// One account's playlists are counted, added to and given covers one at a time.
+const lockPlaylists = (uuid, transaction) =>
+  run(
+    `SELECT pg_advisory_xact_lock(hashtext('music-playlists:' || :uuid))`,
+    { uuid },
+    transaction,
+  );
 
 // rows: [{track, missing}] already cleaned.
 export async function createPlaylist(
@@ -254,17 +260,13 @@ export async function createPlaylist(
   sourceId = null,
   options = {},
 ) {
-  const { description, cover } = playlistDetails(options);
+  const description = playlistDescription(options.description);
   const clean = playlistName(name);
   if (rows.length > LIMITS.tracksPerPlaylist)
     throw fail(413, "too_many_tracks");
+  const cover = options.cover ? await readCover(options.cover) : null;
   return sequelize.transaction(async (transaction) => {
-    // One account's playlists are counted and added to one at a time.
-    await run(
-      `SELECT pg_advisory_xact_lock(hashtext('music-playlists:' || :uuid))`,
-      { uuid },
-      transaction,
-    );
+    await lockPlaylists(uuid, transaction);
     const [{ count, top }] = await select(
       `SELECT count(*) AS count, COALESCE(min(position), 0) AS top
        FROM music_playlists WHERE user_uuid = :uuid`,
@@ -274,9 +276,10 @@ export async function createPlaylist(
     if (Number(count) >= LIMITS.playlists)
       throw fail(409, "too_many_playlists");
     const id = crypto.randomUUID();
+    if (cover) await keepCover(uuid, cover, id, transaction);
     await run(
-      `INSERT INTO music_playlists (id, user_uuid, name, position, source_id, description, cover)
-       VALUES (:id, :uuid, :name, :position, :sourceId, :description, :cover)`,
+      `INSERT INTO music_playlists (id, user_uuid, name, position, source_id, description, cover_id)
+       VALUES (:id, :uuid, :name, :position, :sourceId, :description, :coverId)`,
       {
         id,
         uuid,
@@ -284,7 +287,7 @@ export async function createPlaylist(
         position: Number(top) - 1,
         sourceId,
         description,
-        cover,
+        coverId: cover?.id ?? null,
       },
       transaction,
     );
@@ -295,27 +298,41 @@ export async function createPlaylist(
       options.shareByLink === true
         ? await setLink(id, true, transaction)
         : null;
-    return { id, shareToken };
+    return {
+      id,
+      shareToken,
+      ...(cover && { covers: [customCoverUrl(cover.id)] }),
+    };
   });
 }
 
+// options.cover: a data URL sets it, null removes it, undefined keeps it.
 export async function editPlaylist(uuid, id, options) {
   const clean = playlistName(options.name);
-  const { description, cover } = playlistDetails(options);
-  return sequelize.transaction(async (transaction) => {
+  const cover = options.cover ? await readCover(options.cover) : null;
+  const changesCover = options.cover !== undefined;
+  let before = null;
+  const saved = await sequelize.transaction(async (transaction) => {
+    if (cover) await lockPlaylists(uuid, transaction);
     const playlist = await ownPlaylist(uuid, id, transaction, true);
+    before = playlist.cover_id;
+    const coverId = changesCover ? (cover?.id ?? null) : before;
+    if (cover) await keepCover(uuid, cover, playlist.id, transaction);
     await run(
       `UPDATE music_playlists SET name = :name,
        description = COALESCE(:description, description),
-       cover = COALESCE(:cover, cover),
+       cover_id = :coverId,${changesCover ? " cover = NULL," : ""}
        revision = revision + 1, updated_at = now()
      WHERE id = :id AND user_uuid = :uuid`,
       {
         id: playlist.id,
         uuid,
         name: clean,
-        cover,
-        description: options.description === undefined ? null : description,
+        coverId,
+        description:
+          options.description === undefined
+            ? null
+            : playlistDescription(options.description),
       },
       transaction,
     );
@@ -323,16 +340,24 @@ export async function editPlaylist(uuid, id, options) {
       typeof options.shareByLink === "boolean"
         ? await setLink(playlist.id, options.shareByLink, transaction)
         : playlist.share_token;
-    return { id, name: clean, shareToken };
+    const { covers, customCover, songCovers } = playlistRow({
+      ...playlist,
+      cover_id: coverId,
+    });
+    return { id, name: clean, shareToken, covers, customCover, songCovers };
   });
+  if (changesCover && before !== cover?.id) await dropCover(before);
+  return saved;
 }
 
 export async function deletePlaylist(uuid, id) {
-  const [, meta] = await run(
-    `DELETE FROM music_playlists WHERE id = :id AND user_uuid = :uuid`,
+  const [rows] = await run(
+    `DELETE FROM music_playlists WHERE id = :id AND user_uuid = :uuid
+     RETURNING cover_id`,
     { id: playlistId(id), uuid },
   );
-  if (!meta?.rowCount) throw fail(404, "not_found");
+  if (!rows.length) throw fail(404, "not_found");
+  await dropCover(rows[0].cover_id);
   return { ok: true };
 }
 
@@ -1213,7 +1238,7 @@ export async function readShare(
     { isolationLevel: "REPEATABLE READ" },
     async (transaction) => {
       const [row] = await select(
-        `SELECT p.id,p.name,p.revision,u.username,
+        `SELECT p.id,p.name,p.revision,p.cover_id,u.username,
        COALESCE(p.user_uuid=:uuid,false) AS owner,
        EXISTS (SELECT 1 FROM music_share_saves v WHERE v.token=s.token AND v.user_uuid=:uuid) AS saved
        FROM music_shares s JOIN music_playlists p ON p.id=s.playlist_id
@@ -1248,7 +1273,9 @@ export async function readShare(
         name: row.name,
         count: Number(stats.count),
         duration: Number(stats.duration),
-        covers: playlistRow(stats).covers.map(coverUrl).filter(Boolean),
+        covers: playlistRow({ ...stats, cover_id: row.cover_id })
+          .covers.map(coverUrl)
+          .filter(Boolean),
         tracks: tracks.map(({ entry_id, snapshot, missing }) => {
           const track = cleanTrack(snapshot, { legacy: missing });
           const { title, artist, album, duration, cover } = track;

@@ -21,6 +21,7 @@ const KINDS = {
   track: /^[A-Za-z0-9_-]{11}$/,
   artist: /^UC[\w-]{22}$/,
   playlist: /^(PL|RD|OLAK|UU)[\w-]{8,64}$/,
+  custom: /^[0-9a-f]{32}$/, // uploaded for a playlist (customCovers.js)
 };
 const IMAGE_HOST =
   /(^|\.)(googleusercontent\.com|ytimg\.com|ggpht\.com|dzcdn\.net|coverartarchive\.org|archive\.org)$/;
@@ -115,8 +116,19 @@ async function download(url) {
   return body.length && body.length <= MAX_BYTES ? body : null;
 }
 
+// Where uploaded covers' bytes come from: set by customCovers.js when the
+// library is on. id → Buffer, or null.
+let customSource = null;
+export function setCustomCoverSource(read) {
+  customSource = read;
+}
+
 // Every size of one cover, written to disk. `null` when nothing has one.
 async function build(kind, id, log) {
+  if (kind === "custom") {
+    const image = await customSource?.(id);
+    return image ? { sizes: await writeSizes(kind, id, image) } : {};
+  }
   const candidates = [];
   const remembered = await rememberedSource(kind, id);
   if (remembered) candidates.push(() => remembered);
@@ -137,6 +149,10 @@ async function build(kind, id, log) {
     }
   }
   if (!image) return { failed };
+  return { sizes: await writeSizes(kind, id, image) };
+}
+
+async function writeSizes(kind, id, image) {
   const sizes = {};
   for (const size of ALL_SIZES) {
     sizes[size] = await sharp(image)
@@ -148,7 +164,7 @@ async function build(kind, id, log) {
       played: true,
     });
   }
-  return { sizes };
+  return sizes;
 }
 
 // A lookup that may work if tried again, unlike YouTube saying the id does
@@ -240,6 +256,11 @@ export async function sendCover(req, res, kind, id, size) {
       missing.set(key, true, 5 * 60 * 1000);
       res.header("Cache-Control", "private, no-store");
       return res.status(502).send({ error: "cover unavailable" });
+    }
+    // An upload can appear at any moment, and asking again is one cheap read.
+    if (kind === "custom") {
+      res.header("Cache-Control", "private, no-store");
+      return res.status(404).send({ error: "no cover" });
     }
     noteNone(key);
     return notFound(res);

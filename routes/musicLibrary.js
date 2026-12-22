@@ -40,6 +40,21 @@ const matchLimit = access.accountLimit({
   max: 400,
 });
 
+// Uploaded covers are decoded, resized and stored: few enough that nobody can
+// keep the image work or the database busy with them.
+const coverLimits = [
+  access.accountLimit({
+    name: "cover-hour",
+    windowMs: 60 * 60 * 1000,
+    max: 20,
+  }),
+  access.accountLimit({
+    name: "cover-day",
+    windowMs: 24 * 60 * 60 * 1000,
+    max: 60,
+  }),
+];
+
 const limited = () =>
   Object.assign(new Error("rate_limited"), {
     status: 429,
@@ -86,6 +101,20 @@ export default async function musicLibraryRoutes(router) {
       ),
     );
 
+  // A playlist's create or edit, charged to coverLimits when it uploads one.
+  const withCover = (method, path, handler) =>
+    router[method](path, opts, async (req, res) => {
+      if (req.body?.cover) {
+        for (const coverLimit of coverLimits) {
+          const wait = await coverLimit(req.uuid);
+          if (!wait) continue;
+          res.header("Retry-After", String(wait));
+          return res.status(429).send({ error: "cover_limit" });
+        }
+      }
+      return reply(res, () => handler(req.uuid, req.params, req.body ?? {}));
+    });
+
   r("get", "/", (uuid) => library.summary(uuid));
   r("put", "/playlists/:id/share", (uuid, p) =>
     library.enableShare(uuid, p.id),
@@ -117,7 +146,7 @@ export default async function musicLibraryRoutes(router) {
   });
 
   r("get", "/playlists/:id", (uuid, p) => library.getPlaylist(uuid, p.id));
-  r("post", "/playlists", (uuid, p, body) =>
+  withCover("post", "/playlists", (uuid, p, body) =>
     library.createPlaylist(
       uuid,
       body.name,
@@ -132,7 +161,7 @@ export default async function musicLibraryRoutes(router) {
       },
     ),
   );
-  r("patch", "/playlists/:id", (uuid, p, body) =>
+  withCover("patch", "/playlists/:id", (uuid, p, body) =>
     library.editPlaylist(uuid, p.id, body),
   );
   r("delete", "/playlists/:id", (uuid, p) =>
