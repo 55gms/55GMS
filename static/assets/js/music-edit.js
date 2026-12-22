@@ -542,7 +542,7 @@ export function installEditing(app) {
       const image = file.files[0];
       if (!image) return;
       file.value = "";
-      change.disabled = true;
+      change.disabled = remove.disabled = true;
       update();
       error.textContent = "";
       try {
@@ -573,7 +573,7 @@ export function installEditing(app) {
       } catch {
         error.textContent = "Choose a valid JPEG, PNG or WebP image.";
       } finally {
-        change.disabled = false;
+        change.disabled = remove.disabled = false;
         update();
       }
     };

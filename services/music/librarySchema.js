@@ -8,6 +8,15 @@
 // A snapshot is the track, album or artist as the API gave it (id, title,
 // artist, artists, album, albumId, duration, cover, explicit), so a list
 // renders with no lookup per item.
+
+// The well-formed data URLs in the old cover column, decoded, with their ids.
+const OLD_COVERS = `
+  SELECT id, data, left(encode(sha256(data), 'hex'), 32) AS cover_id FROM (
+    SELECT id, CASE WHEN cover ~ '^data:image/jpeg;base64,([A-Za-z0-9+/]{4})+([A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$'
+      THEN decode(split_part(cover, ',', 2), 'base64') END AS data
+    FROM music_playlists WHERE cover IS NOT NULL) covers
+  WHERE data IS NOT NULL`;
+
 export const MUSIC_LIBRARY_SCHEMA = [
   `CREATE TABLE IF NOT EXISTS music_playlists (
      id UUID PRIMARY KEY,
@@ -61,17 +70,16 @@ export const MUSIC_LIBRARY_SCHEMA = [
   `CREATE INDEX IF NOT EXISTS music_playlists_cover
      ON music_playlists (cover_id) WHERE cover_id IS NOT NULL`,
   // Covers used to be data URLs in music_playlists.cover: move them over. The
-  // old column is no longer read, and is emptied when a cover changes.
-  `WITH old AS (
-     SELECT id, decode(split_part(cover, ',', 2), 'base64') AS data
-     FROM music_playlists WHERE cover IS NOT NULL AND cover_id IS NULL
-   )
+  // column is emptied when a cover changes, so one that is still set and does
+  // not match cover_id was written by a server from before this, during a
+  // deploy or a rollback, and wins. Malformed ones are left alone.
+  `WITH old AS MATERIALIZED (${OLD_COVERS})
    INSERT INTO music_covers (id, data)
-   SELECT DISTINCT ON (1) left(encode(sha256(data), 'hex'), 32), data FROM old
+   SELECT DISTINCT ON (cover_id) cover_id, data FROM old
    ON CONFLICT (id) DO UPDATE SET created_at = now()`,
-  `UPDATE music_playlists SET cover_id =
-     left(encode(sha256(decode(split_part(cover, ',', 2), 'base64')), 'hex'), 32)
-   WHERE cover IS NOT NULL AND cover_id IS NULL`,
+  `WITH old AS MATERIALIZED (${OLD_COVERS})
+   UPDATE music_playlists p SET cover_id = old.cover_id FROM old
+   WHERE p.id = old.id AND p.cover_id IS DISTINCT FROM old.cover_id`,
   `CREATE TABLE IF NOT EXISTS music_likes (
      user_uuid VARCHAR(255) NOT NULL REFERENCES users(uuid) ON DELETE CASCADE,
      track_id VARCHAR(255) NOT NULL,
