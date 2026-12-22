@@ -412,50 +412,79 @@ export function installEditing(app) {
     const dialog = document.createElement("dialog");
     dialog.className = "mu-create";
     dialog.setAttribute("aria-labelledby", "mu-create-title");
+    const covers = playlist
+      ? (playlist.covers ?? [])
+      : [...new Set(tracks.map((t) => t.cover).filter(Boolean))].slice(0, 4);
+    const heading = playlist ? "Edit playlist" : "New playlist";
+    const verb = playlist ? "Save" : "Create";
     dialog.innerHTML = `<form>
-      <div class="mu-create-heading"><h2 id="mu-create-title">${playlist ? "Edit" : "Create"} playlist</h2>
-        <button type="button" aria-label="Close">×</button>
-      </div>
-      <div class="mu-create-fields">
-        <div class="mu-create-cover">
-          <div class="mu-create-preview">${playlist ? mosaic(playlist.covers) : ""}</div>
-          <input type="file" accept="image/jpeg,image/png,image/webp" hidden>
-          <button type="button">Change image</button>
+      <img class="glow" alt="" hidden>
+      <div class="hero">
+        <button type="button" class="cover"><span class="preview"></span><span class="change">${icon("upload")}<span></span></span></button>
+        <input type="file" accept="image/jpeg,image/png,image/webp" hidden>
+        <div class="text">
+          <h2 id="mu-create-title">${heading}${tracks.length ? ` · ${songs(tracks.length)}` : ""}</h2>
+          <textarea class="name" rows="1" maxlength="100" placeholder="Name it" aria-label="Name" autocomplete="off" spellcheck="false" autofocus></textarea>
+          <div class="about">
+            <textarea maxlength="500" placeholder="Add a description" aria-label="Description" aria-describedby="mu-count"></textarea>
+            <small id="mu-count"></small>
+          </div>
         </div>
-        <div class="mu-create-text">
-          <input type="text" maxlength="100" placeholder="Title" aria-label="Title" required autofocus>
-          <textarea maxlength="500" placeholder="Write a description" aria-label="Description" aria-describedby="mu-count"></textarea>
-          <small id="mu-count">0/500 characters</small>
-        </div>
+        <button type="button" class="icon-btn close" aria-label="Close">${icon("x")}</button>
       </div>
-      <label><span>Share by link<small>Anyone with the link can listen. Turning this off revokes the link and removes saved copies.</small></span>
-        <input type="checkbox" role="switch">
-      </label>
-      <div class="mu-create-footer"><span role="alert"></span><button type="submit" disabled>Save</button></div>
+      <p class="error" role="alert"></p>
+      <footer>
+        <label>
+          <input type="checkbox" role="switch" aria-describedby="mu-share-state">
+          <span><b>Share by link</b><small id="mu-share-state"></small></span>
+        </label>
+        <button type="submit" class="save" disabled>${verb}</button>
+      </footer>
     </form>`;
     main.append(dialog);
-    const [close, change, save] = dialog.querySelectorAll("button");
-    const [file, title, visibility] = dialog.querySelectorAll("input");
-    const description = dialog.querySelector("textarea");
-    const preview = dialog.querySelector(".mu-create-preview");
-    const error = dialog.querySelector('[role="alert"]');
+    const $ = (selector) => dialog.querySelector(selector);
+    const close = $(".close");
+    const change = $(".cover");
+    const save = $(".save");
+    const file = $('[type="file"]');
+    const visibility = $('[role="switch"]');
+    const title = $(".name");
+    const description = $(".about textarea");
+    const error = $(".error");
+    const showCover = (list) => {
+      const glow = $(".glow");
+      glow.hidden = !list[0];
+      if (list[0]) glow.src = list[0];
+      $(".preview").innerHTML = mosaic(list);
+      $(".change span").textContent = list[0] ? "Change cover" : "Add a cover";
+    };
+    showCover(covers);
     if (playlist) {
       title.value = playlist.name;
-      description.value = playlist.description;
+      description.value = playlist.description ?? "";
       visibility.checked = Boolean(playlist.shareToken);
     }
     let cover;
     let saving = false;
     const update = () => {
       save.disabled = saving || change.disabled || !title.value.trim();
-      dialog.querySelector("#mu-count").textContent =
-        `${description.value.length}/500 characters`;
+      $("#mu-count").textContent = `${description.value.length}/500`;
+      $("#mu-share-state").textContent = visibility.checked
+        ? "Anyone with the link can listen."
+        : playlist?.shareToken
+          ? "Saving turns off the link and removes it from everyone’s library."
+          : "Only you can see this playlist.";
+      // Long names step down in size, then wrap.
+      const length = title.value.length;
+      title.dataset.size = length > 36 ? "s" : length > 14 ? "m" : "l";
+      title.style.height = "0";
+      title.style.height = `${title.scrollHeight}px`;
     };
     const setSaving = (busy) => {
       saving = busy;
       for (const control of [close, change, title, description, visibility])
         control.disabled = busy;
-      save.textContent = busy ? "Saving…" : "Save";
+      save.textContent = busy ? (playlist ? "Saving…" : "Creating…") : verb;
       update();
     };
     dialog.oninput = update;
@@ -464,8 +493,14 @@ export function installEditing(app) {
     dialog.oncancel = (event) => {
       if (saving) event.preventDefault();
     };
-    dialog.onclick = (event) => {
+    // On press, not click: a text selection that ends outside must not close it.
+    dialog.onpointerdown = (event) => {
       if (event.target === dialog && !saving) dialog.close();
+    };
+    title.onkeydown = (event) => {
+      if (event.key !== "Enter" || event.isComposing) return;
+      event.preventDefault();
+      dialog.querySelector("form").requestSubmit();
     };
     change.onclick = () => file.click();
     file.onchange = async () => {
@@ -499,7 +534,7 @@ export function installEditing(app) {
         bitmap.close();
         cover = canvas.toDataURL("image/jpeg", 0.82);
         if (cover.length > 100000) cover = canvas.toDataURL("image/jpeg", 0.55);
-        preview.innerHTML = mosaic([cover]);
+        showCover([cover]);
       } catch {
         error.textContent = "Choose a valid JPEG, PNG or WebP image.";
       } finally {
@@ -550,7 +585,7 @@ export function installEditing(app) {
       }
       const id = await createPlaylist(name, tracks, options);
       if (!id) {
-        error.textContent = "Couldn't save the playlist. Try again.";
+        error.textContent = "Couldn't create the playlist. Try again.";
         setSaving(false);
         return;
       }
@@ -558,8 +593,9 @@ export function installEditing(app) {
       if (tracks.length) app.toast(`Added ${songs(tracks.length)} to ${name}`);
       else app.navigate(`/music/playlist/${id}`);
     };
-    update();
     dialog.showModal();
+    update(); // after opening: the name's height needs layout
+    title.setSelectionRange(title.value.length, title.value.length);
   }
 
   actions["new-playlist"] = () => openPlaylistDialog();
