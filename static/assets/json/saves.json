@@ -1824,7 +1824,7 @@
    "name": "Hollow Night Silksong",
    "play": "/misc/play/?title=Hollow%20Night%20Silksong&link=hollow-night-silksong",
    "frame": "/misc/hollow-night-silksong/index.html",
-   "status": "observed"
+   "status": "local-only"
   },
   "horde-killer-you-vs-100": {
    "id": "horde-killer-you-vs-100",
