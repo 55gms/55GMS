@@ -190,14 +190,13 @@ export function installEditing(app) {
     const entry = app.lib?.playlists.find((x) => x.id === p.id);
     if (entry) {
       entry.count += list.length;
-      if (!entry.customCover && entry.covers.length < 4)
-        for (const t of list)
-          if (
-            t.cover &&
-            !entry.covers.includes(t.cover) &&
-            entry.covers.length < 4
-          )
-            entry.covers.push(t.cover);
+      // With an uploaded cover, these show once it is removed.
+      const covers = entry.customCover
+        ? (entry.songCovers ??= [])
+        : entry.covers;
+      for (const t of list)
+        if (t.cover && !covers.includes(t.cover) && covers.length < 4)
+          covers.push(t.cover);
       app.renderSide();
     }
     try {

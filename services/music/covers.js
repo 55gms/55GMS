@@ -252,8 +252,9 @@ export async function sendCover(req, res, kind, id, size) {
   }
   if (!result.sizes) {
     if (result.failed) {
-      // A lookup that failed (not one that found nothing) is retried soon.
-      missing.set(key, true, 5 * 60 * 1000);
+      // A lookup that failed (not one that found nothing) is retried soon; a
+      // failed read of an uploaded cover, at the next request.
+      if (kind !== "custom") missing.set(key, true, 5 * 60 * 1000);
       res.header("Cache-Control", "private, no-store");
       return res.status(502).send({ error: "cover unavailable" });
     }
