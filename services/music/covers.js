@@ -331,7 +331,8 @@ const COVER_PATH = /^\/api\/music\/cover\/(\w+)\/([\w-]+)\/\d+\.jpg$/;
 export function warmCovers(tracks) {
   for (const t of tracks ?? []) {
     const m = COVER_PATH.exec(String(t?.cover ?? ""));
-    if (!m || !validCover(m[1], m[2])) continue;
+    // Uploaded covers need no lookup, and a miss must not be remembered.
+    if (!m || m[1] === "custom" || !validCover(m[1], m[2])) continue;
     if (warmQueue.size >= WARM_QUEUE_MAX) break;
     warmQueue.add(`${m[1]}:${m[2]}`);
   }

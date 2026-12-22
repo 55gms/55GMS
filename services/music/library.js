@@ -264,7 +264,7 @@ export async function createPlaylist(
   const clean = playlistName(name);
   if (rows.length > LIMITS.tracksPerPlaylist)
     throw fail(413, "too_many_tracks");
-  const cover = options.cover ? await readCover(options.cover) : null;
+  const cover = options.cover == null ? null : await readCover(options.cover);
   return sequelize.transaction(async (transaction) => {
     await lockPlaylists(uuid, transaction);
     const [{ count, top }] = await select(
@@ -309,7 +309,7 @@ export async function createPlaylist(
 // options.cover: a data URL sets it, null removes it, undefined keeps it.
 export async function editPlaylist(uuid, id, options) {
   const clean = playlistName(options.name);
-  const cover = options.cover ? await readCover(options.cover) : null;
+  const cover = options.cover == null ? null : await readCover(options.cover);
   const changesCover = options.cover !== undefined;
   let before = null;
   const saved = await sequelize.transaction(async (transaction) => {
