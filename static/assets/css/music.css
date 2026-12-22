@@ -3538,8 +3538,7 @@
   }
 }
 
-/* Create and edit a playlist: its page header, typed into directly, over a
-   blur of its own cover. The frame and footer match the Share dialog. */
+/* Create and edit a playlist: its page header, typed into directly. The frame and footer match the Share dialog. */
 #music .mu-create {
   width: min(680px, calc(100vw - 32px));
   max-width: none;
@@ -3564,17 +3563,6 @@
   position: relative;
   margin: 0;
   overflow: hidden;
-}
-#music .mu-create .glow {
-  position: absolute;
-  inset: -60px;
-  width: calc(100% + 120px);
-  height: calc(100% + 60px);
-  filter: blur(48px) saturate(1.6) brightness(0.7);
-  opacity: 0.5;
-  pointer-events: none;
-  -webkit-mask-image: linear-gradient(100deg, #000 20%, transparent 88%);
-  mask-image: linear-gradient(100deg, #000 20%, transparent 88%);
 }
 #music .mu-create .hero {
   position: relative;
@@ -3617,8 +3605,8 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 40px 14px 13px;
-  background: linear-gradient(transparent, rgba(0, 0, 0, 0.78));
+  padding: 11px 14px;
+  background: rgba(0, 0, 0, 0.72);
   color: #fff;
   font-size: 13px;
   font-weight: 600;
@@ -3628,14 +3616,14 @@
   height: 16px;
 }
 @media (hover: hover) {
-  #music .mu-create .glow:not([hidden]) + .hero .change {
+  #music .mu-create .cover.has-cover .change {
     opacity: 0;
     transform: translateY(6px);
     transition:
       opacity var(--mu-fast) var(--mu-ease),
       transform 0.28s var(--mu-glide);
   }
-  #music .mu-create .hero .cover:is(:hover, :focus-visible) .change {
+  #music .mu-create .cover.has-cover:is(:hover, :focus-visible) .change {
     opacity: 1;
     transform: none;
   }

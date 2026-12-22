@@ -418,7 +418,6 @@ export function installEditing(app) {
     const heading = playlist ? "Edit playlist" : "New playlist";
     const verb = playlist ? "Save" : "Create";
     dialog.innerHTML = `<form>
-      <img class="glow" alt="" hidden>
       <div class="hero">
         <button type="button" class="cover"><span class="preview"></span><span class="change">${icon("upload")}<span></span></span></button>
         <input type="file" accept="image/jpeg,image/png,image/webp" hidden>
@@ -452,9 +451,7 @@ export function installEditing(app) {
     const description = $(".about textarea");
     const error = $(".error");
     const showCover = (list) => {
-      const glow = $(".glow");
-      glow.hidden = !list[0];
-      if (list[0]) glow.src = list[0];
+      change.classList.toggle("has-cover", Boolean(list[0]));
       $(".preview").innerHTML = mosaic(list);
       $(".change span").textContent = list[0] ? "Change cover" : "Add a cover";
     };
