@@ -33,45 +33,39 @@ export class TtlCache {
 
 // Answers that should outlive a restart and be shared by every pm2 worker,
 // such as searches: in memory, then on disk (services/music/store.js), then
-// the loader. A disk copy younger than `fresh` is used as it is; one younger
-// than `keep` is used while a new answer loads in the background; an older
-// one is used only when the loader fails. Failures are not cached. Disk
-// copies are saved as played data, so one unread for two weeks is deleted.
-// An answer with nothing in it (`empty`) is only good for EMPTY_TTL.
+// the loader. A disk copy is used at any age; one older than `fresh` is used
+// while a new answer loads in the background. Failures are not cached. Disk
+// copies are permanent (store.markPermanent), except an answer with nothing in
+// it (`empty`), which is only good for EMPTY_TTL and never replaces a real one.
 const refreshing = new Set();
 
 const MINUTE = 60 * 1000;
 const DAY = 24 * 60 * MINUTE;
 const EMPTY_TTL = 30 * MINUTE;
-// Searches: as they are for a day, then refreshed in the background for a
-// week. Results change slowly, and YouTube blocks a server that asks too much.
+// Searches are kept for good and refreshed when asked for again after 3 days,
+// so new releases appear. YouTube blocks a server that asks too much.
 export const SEARCH_CACHE = {
   ttl: 30 * MINUTE,
-  fresh: DAY,
-  keep: 7 * DAY,
+  fresh: 3 * DAY,
   empty: (answer) =>
     !answer?.top &&
     !["tracks", "albums", "artists"].some((k) => answer?.[k]?.length),
 };
 
-export function cachedOnDisk(memory, key, { ttl, fresh, keep, empty }, load) {
+export function cachedOnDisk(memory, key, { ttl, fresh, empty }, load) {
   const hit = memory.get(key);
   if (hit) return hit;
   const value = (async () => {
     const disk = await store.readJson(key);
     const good = disk && !(empty?.(disk.value) && disk.age >= EMPTY_TTL);
-    if (good && disk.age < keep) {
-      if (disk.age >= fresh) refresh(key, load);
+    if (good) {
+      if (!empty?.(disk.value)) store.markPermanent("meta", key);
+      if (disk.age >= fresh) refresh(key, load, empty);
       return disk.value;
     }
-    let answer;
-    try {
-      answer = await load();
-    } catch (error) {
-      if (good) return disk.value;
-      throw error;
-    }
+    const answer = await load();
     store.writeJson(key, answer);
+    if (!empty?.(answer)) store.markPermanent("meta", key);
     return answer;
   })();
   memory.set(key, value, ttl);
@@ -79,12 +73,14 @@ export function cachedOnDisk(memory, key, { ttl, fresh, keep, empty }, load) {
   return value;
 }
 
-function refresh(key, load) {
+function refresh(key, load, empty) {
   if (refreshing.has(key)) return;
   refreshing.add(key);
   Promise.resolve()
     .then(load)
-    .then((answer) => store.writeJson(key, answer))
+    .then((answer) => {
+      if (!empty?.(answer)) return store.writeJson(key, answer);
+    })
     .catch(() => {})
     .finally(() => refreshing.delete(key));
 }
