@@ -12,6 +12,7 @@ import {
 } from "../services/krillion.js";
 import { recordScore } from "../services/krillionScores.js";
 import {
+  answersJson,
   getPool,
   findInPrompt,
   poolForParty,
@@ -225,24 +226,23 @@ export default async function krillionRoutes(router) {
   router.get(
     "/unlimited/:game/reveal",
     { preHandler: unlimitedGame },
-    (req, res) => {
+    async (req, res) => {
+      const rounds = await Promise.all(
+        req.unlimited.rounds.map(async ({ round, prompt }) => {
+          // The answers are JSON already, and long: put in as they are.
+          const start = JSON.stringify({ round, text: prompt.text });
+          return `${start.slice(0, -1)},"answers":${await answersJson(prompt)}}`;
+        }),
+      );
       res.header("Cache-Control", "public, max-age=600");
-      res.send({
-        rounds: req.unlimited.rounds.map((r) => ({
-          round: r.round,
-          text: r.prompt.text,
-          answers: r.prompt.answers.map(({ answer, tier, score, quip }) =>
-            quip ? { answer, tier, score, quip } : { answer, tier, score },
-          ),
-        })),
-      });
+      res.type("application/json").send(`{"rounds":[${rounds.join(",")}]}`);
     },
   );
 
   router.post(
     "/unlimited/:game/submit",
     { preHandler: [unlimitedSubmitLimit, unlimitedGame] },
-    (req, res) => {
+    async (req, res) => {
       const { round, answer, version } = req.body ?? {};
       if (version !== req.unlimited.version) {
         return res.status(409).send({ error: "This dive changed" });
@@ -254,7 +254,7 @@ export default async function krillionRoutes(router) {
       const receipt = version + ":" + round;
       if (typeof answer !== "string" || answer.length > MAX_ANSWER_LENGTH)
         return res.send({ accepted: false, receipt });
-      const found = findInPrompt(entry.prompt, answer);
+      const found = await findInPrompt(entry.prompt, answer);
       if (!found) return res.send({ accepted: false, receipt });
       res.send({
         accepted: true,
@@ -313,15 +313,16 @@ export default async function krillionRoutes(router) {
         )
       )
         return res.status(400).send({ error: "Expected seven answers" });
-      const results = dive.map((prompt, i) => {
-        const match = findInPrompt(prompt, answers[i]);
-        return {
-          answer: match?.answer ?? null,
-          score: match?.score ?? 0,
-          best: prompt.answers.reduce((a, b) => (a.score > b.score ? a : b))
-            .answer,
-        };
-      });
+      const results = await Promise.all(
+        dive.map(async (prompt, i) => {
+          const match = await findInPrompt(prompt, answers[i]);
+          return {
+            answer: match?.answer ?? null,
+            score: match?.score ?? 0,
+            best: prompt.best,
+          };
+        }),
+      );
       const score = results.reduce((sum, r) => sum + r.score, 0);
       const saved = await finish(req, req.params.id, score);
       res.send({ score, results, saved });
@@ -361,18 +362,19 @@ export default async function krillionRoutes(router) {
       internal.addHook("preHandler", requireMultiplayerServer);
       internal.get("/pool", async (req, res) => {
         try {
-          const pool = await poolForParty();
+          const pool = await getPool();
           if (!pool.prompts.length) {
             return res.status(503).send({ error: "The pool is empty" });
           }
           if (req.query.version === pool.version) {
             return res.send({ version: pool.version });
           }
+          const gz = await poolForParty(pool);
           res.headers({
             "Content-Encoding": "gzip",
             "Content-Type": "application/json",
           });
-          res.send(pool.json);
+          res.send(gz);
         } catch (error) {
           console.error("[krillion] pool failed:", error);
           res.status(500).send({ error: "Server error" });
