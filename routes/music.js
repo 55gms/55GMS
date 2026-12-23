@@ -12,6 +12,7 @@ import {
 import * as store from "../services/music/store.js";
 import * as access from "../services/music/access.js";
 import { sendCover } from "../services/music/covers.js";
+import { isEmptySearch } from "../services/music/cache.js";
 import { searchAll, normaliseQuery } from "../services/music/search.js";
 import { lyricsFor } from "../services/music/lyrics.js";
 
@@ -231,7 +232,7 @@ export default async function musicRoutes(router) {
         301,
       );
     }
-    return answer(res, 30 * 60, () => searchAll(q));
+    return answer(res, searchSeconds, () => searchAll(q));
   });
   router.get("/search/:type/:q", data, (req, res) =>
     searchAnswer(res, fromBase64Url(req.params.q), req.params.type),
@@ -360,8 +361,11 @@ function gone(req, res) {
 
 // --- the player API --------------------------------------------------------
 
+// Browsers and Bunny keep a search for 30 minutes, one that found nothing for 1.
+const searchSeconds = (body) => (isEmptySearch(body) ? 60 : 30 * 60);
+
 function searchAnswer(res, query, type) {
-  return answer(res, 30 * 60, () => {
+  return answer(res, searchSeconds, () => {
     const q = String(query ?? "")
       .trim()
       .slice(0, 200);
@@ -447,7 +451,7 @@ function requestAbort(res) {
 async function answer(res, seconds, load) {
   try {
     const body = await load();
-    cacheFor(res, seconds);
+    cacheFor(res, typeof seconds === "function" ? seconds(body) : seconds);
     return res.send(body);
   } catch (error) {
     const status = error.status ?? 502;

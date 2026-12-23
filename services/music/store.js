@@ -123,7 +123,7 @@ export async function play(kind, name, who) {
     if (lines.has(line)) return;
     await fsp.appendFile(log, `${line}\n`);
     if (lines.size + 1 >= PERMANENT_PLAYS) {
-      await fsp.writeFile(marker, `${kind} ${name}\n`);
+      await fsp.writeFile(marker, markerText(kind, name));
       await fsp.rm(log, { force: true });
       remember(id);
     }
@@ -136,10 +136,16 @@ export async function markPermanent(kind, name) {
   if (permanent.has(id)) return;
   try {
     await ensureDirs();
-    await fsp.writeFile(file("permanent", id), `${kind} ${name}\n`);
+    await fsp.writeFile(file("permanent", id), markerText(kind, name));
     await fsp.rm(file("plays", id), { force: true });
     remember(id);
   } catch {}
+}
+
+// What a marker holds: the item's name, but for data only its kind, as a
+// search's key is what somebody typed.
+function markerText(kind, name) {
+  return kind === "meta" ? "meta\n" : `${kind} ${name}\n`;
 }
 
 function remember(id) {

@@ -6,6 +6,7 @@ import crypto from "node:crypto";
 import { QueryTypes } from "sequelize";
 import { sequelize } from "../../models/index.js";
 import * as store from "./store.js";
+import { orElse } from "./youtubeGuard.js";
 import { warmCovers } from "./covers.js";
 import {
   customCoverUrl,
@@ -742,14 +743,8 @@ export async function completeTrack(t) {
   return out;
 }
 
-// For catching a failed YouTube lookup: `value` in its place, except while
-// YouTube is paused after a block (services/music/youtubeGuard.js), when the
-// whole import must stop rather than save every song as missing.
-const orElse = (value) => (error) => {
-  if (error?.code === "youtube_paused") throw error;
-  return value;
-};
-
+// A song or lookup that fails is null, but while YouTube is paused the whole
+// import stops rather than save every song as missing (orElse).
 async function mapLimited(list, n, fn) {
   const out = new Array(list.length);
   let next = 0;
@@ -877,25 +872,29 @@ export async function importRecent(uuid, { albums, artists }) {
   const artistList = Array.isArray(artists) ? artists.slice(0, 50) : [];
   let savedAlbums = 0;
   let followed = 0;
-  await mapLimited(albumList, 4, async (a) => {
+  // Every lookup comes before the first save: the player runs a stopped import
+  // again, which must not bring back what was removed in between.
+  const albumHits = await mapLimited(albumList, 4, async (a) => {
     const title = str(a?.title);
-    if (!title) return;
+    if (!title) return null;
     const artist = legacyArtist(a);
     const { albums: found } = await ytmusic.search(
       `${title} ${artist}`.trim(),
       "albums",
     );
-    const hit = found.find((x) => loose(x.title) === loose(title));
-    if (!hit) return;
+    return found.find((x) => loose(x.title) === loose(title));
+  });
+  const artistHits = await mapLimited(artistList, 4, async (a) => {
+    const name = str(a?.name ?? a?.title);
+    if (!name) return null;
+    const { artists: found } = await ytmusic.search(name, "artists");
+    return found.find((x) => loose(x.name) === loose(name));
+  });
+  await mapLimited(albumHits.filter(Boolean), 4, async (hit) => {
     await saveAlbum(uuid, hit.id, hit);
     savedAlbums++;
   });
-  await mapLimited(artistList, 4, async (a) => {
-    const name = str(a?.name ?? a?.title);
-    if (!name) return;
-    const { artists: found } = await ytmusic.search(name, "artists");
-    const hit = found.find((x) => loose(x.name) === loose(name));
-    if (!hit) return;
+  await mapLimited(artistHits.filter(Boolean), 4, async (hit) => {
     await followArtist(uuid, hit.id, hit);
     followed++;
   });

@@ -42,14 +42,15 @@ const refreshing = new Set();
 const MINUTE = 60 * 1000;
 const DAY = 24 * 60 * MINUTE;
 const EMPTY_TTL = 30 * MINUTE;
+export const isEmptySearch = (answer) =>
+  !answer?.top &&
+  !["tracks", "albums", "artists"].some((k) => answer?.[k]?.length);
 // Searches are kept for good and refreshed when asked for again after 3 days,
 // so new releases appear. YouTube blocks a server that asks too much.
 export const SEARCH_CACHE = {
   ttl: 30 * MINUTE,
   fresh: 3 * DAY,
-  empty: (answer) =>
-    !answer?.top &&
-    !["tracks", "albums", "artists"].some((k) => answer?.[k]?.length),
+  empty: isEmptySearch,
 };
 
 export function cachedOnDisk(memory, key, { ttl, fresh, empty }, load) {
@@ -60,17 +61,27 @@ export function cachedOnDisk(memory, key, { ttl, fresh, empty }, load) {
     const good = disk && !(empty?.(disk.value) && disk.age >= EMPTY_TTL);
     if (good) {
       if (!empty?.(disk.value)) store.markPermanent("meta", key);
+      // In memory only for the rest of its time.
+      else memory.set(key, value, Math.min(ttl, EMPTY_TTL - disk.age));
       if (disk.age >= fresh) refresh(key, load, empty);
       return disk.value;
     }
     const answer = await load();
-    store.writeJson(key, answer);
-    if (!empty?.(answer)) store.markPermanent("meta", key);
+    if (empty?.(answer)) {
+      // Another worker may have found something meanwhile.
+      const other = await store.readJson(key);
+      if (other && !empty(other.value)) return other.value;
+      store.writeJson(key, answer);
+    } else save(key, answer);
     return answer;
   })();
   memory.set(key, value, ttl);
   value.catch(() => memory.delete(key));
   return value;
+}
+
+async function save(key, answer) {
+  if (await store.writeJson(key, answer)) store.markPermanent("meta", key);
 }
 
 function refresh(key, load, empty) {
@@ -79,7 +90,7 @@ function refresh(key, load, empty) {
   Promise.resolve()
     .then(load)
     .then((answer) => {
-      if (!empty?.(answer)) return store.writeJson(key, answer);
+      if (!empty?.(answer)) return save(key, answer);
     })
     .catch(() => {})
     .finally(() => refreshing.delete(key));
