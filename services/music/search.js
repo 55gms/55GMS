@@ -49,18 +49,20 @@ function contains(haystack, needle) {
   return Boolean(needle) && ` ${haystack} `.includes(` ${needle} `);
 }
 
+// What one search may ask YouTube Music for beyond its two searches: videos
+// checked for a song version, and Deezer hits looked up (the first one twice).
+const MAX_VIDEO_LOOKUPS = 2;
+const MAX_HOLES = 2;
+
 async function run(query) {
+  // Deezer only ranks and corrects what YouTube Music finds, so the search
+  // fails when YouTube does: an answer without it would be kept and shown as
+  // "no results". cachedOnDisk then gives the last good answer, if any.
   const [everything, songs, deezer] = await Promise.all([
-    ytmusic.searchEverything(query).catch(() => null),
-    ytmusic
-      .search(query, "songs")
-      .then((r) => r.tracks)
-      .catch(() => []),
+    ytmusic.searchEverything(query),
+    ytmusic.search(query, "songs").then((r) => r.tracks),
     deezerSearch(query, 15).catch(() => []),
   ]);
-  if (!everything && !songs.length && !deezer.length) {
-    throw Object.assign(new Error("search failed"), { status: 502 });
-  }
   const q = loose(query);
   const asked = new Set(
     (query.match(JUNK_WORDS) ?? []).map((w) => w.toLowerCase()),
@@ -94,10 +96,14 @@ async function run(query) {
   // in the unfiltered search's place.
   const fuller = new Map(songs.map((t) => [t.id, t]));
   // Videos become their song where there is one.
-  const youtube = await ytmusic.preferSongs([
-    ...(everything?.tracks ?? []).map((t) => fuller.get(t.id) ?? t),
+  const listed = [
+    ...everything.tracks.map((t) => fuller.get(t.id) ?? t),
     ...songs,
-  ]);
+  ];
+  const youtube = await ytmusic.preferSongs(listed, {
+    pool: listed,
+    lookups: MAX_VIDEO_LOOKUPS,
+  });
 
   // Deezer hits YouTube did not return: look each up as a song.
   const holes = deezer
@@ -114,13 +120,14 @@ async function run(query) {
             ),
         ),
     )
-    .slice(0, 3);
+    .slice(0, MAX_HOLES);
   // By title and artist first, then title and album: YouTube Music's songs
-  // search can miss a song by its artist's name but find it by its album.
+  // search can miss a song by its artist's name but find it by its album. Only
+  // the best hit gets the second try.
   // The catalogue entry each filled track stands for.
   const filledFor = new Map();
   const filled = await Promise.all(
-    holes.map(async (d) => {
+    holes.map(async (d, i) => {
       const fits = (t) =>
         t.videoType === "song" &&
         loose(t.title) === loose(d.title) &&
@@ -131,8 +138,7 @@ async function run(query) {
         (!d.duration || !t.duration || Math.abs(t.duration - d.duration) <= 8);
       for (const q of [
         `${d.title} ${d.artists[0] ?? ""}`,
-        d.album && `${d.title} ${d.album}`,
-        `${d.title} ${d.artists[0] ?? ""} song`,
+        i === 0 && d.album && `${d.title} ${d.album}`,
       ]) {
         if (!q) continue;
         const { tracks } = await ytmusic
@@ -148,7 +154,7 @@ async function run(query) {
       // "<artist> - <title>", the same length when YouTube says.
       const artists = d.artists.flatMap((n) => artistNames({ artist: n }));
       const video =
-        (everything?.tracks ?? []).find((t) => {
+        (everything.tracks ?? []).find((t) => {
           if (junk(t.title)) return false;
           let title = loose(t.title);
           const prefix = artists.find((a) => title.startsWith(`${a} `));
@@ -238,8 +244,8 @@ async function run(query) {
     })
     .map((x) => shown(x.t));
 
-  const albums = dedupe(everything?.albums ?? []).filter((a) => !junk(a.title));
-  const artists = dedupe(everything?.artists ?? []);
+  const albums = dedupe(everything.albums ?? []).filter((a) => !junk(a.title));
+  const artists = dedupe(everything.artists ?? []);
 
   let top = null;
   // An artist named like the query is the top result when YouTube Music
@@ -247,7 +253,7 @@ async function run(query) {
   const artist = artists.find((a) => loose(a.name) === q);
   if (
     artist &&
-    (everything?.top?.item?.id === artist.id ||
+    (everything.top?.item?.id === artist.id ||
       !ranked.some((t) => loose(t.title) === q))
   ) {
     top = { type: "artist", item: artist };
@@ -261,7 +267,7 @@ async function run(query) {
     if (album) top = { type: "album", item: album };
   }
   if (!top && ranked[0]) top = { type: "track", item: ranked[0] };
-  if (!top && everything?.top) top = everything.top;
+  if (!top && everything.top) top = everything.top;
 
   return { top, tracks: ranked.slice(0, 50), albums, artists };
 }

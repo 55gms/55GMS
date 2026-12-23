@@ -6,7 +6,7 @@ import { api } from "/assets/js/music-api.js?v=1";
 import { escapeHtml as h, icon } from "/assets/js/music-icons.js?v=1";
 import { sharePath, sendToChats } from "/assets/js/music-sharing.js";
 import { unavailable } from "/assets/js/music-shares.js";
-import { mosaic } from "/assets/js/music-views.js?v=2";
+import { mosaic } from "/assets/js/music-views.js?v=4";
 
 async function chat(path, body) {
   const response = await fetch("/api/" + path, {

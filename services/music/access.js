@@ -182,7 +182,7 @@ export function ticketFor(uuid, id, quality, source, now = Date.now()) {
 const REDIS_TIMEOUT_MS = 250;
 let redisDownUntil = 0;
 
-async function redis(command) {
+export async function redis(command) {
   if (!process.env.REDIS_URL || Date.now() < redisDownUntil) return null;
   let timer;
   try {
@@ -210,7 +210,9 @@ async function redis(command) {
     // Stop asking for a while, so a dead Redis costs one timeout, not one
     // per request.
     if (Date.now() >= redisDownUntil) {
-      console.warn(`music: limits fall back to per worker (${error.message})`);
+      console.warn(
+        `music: limits and pauses fall back to per worker (${error.message})`,
+      );
     }
     redisDownUntil = Date.now() + 30_000;
     throw error;

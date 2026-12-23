@@ -81,7 +81,10 @@ async function reply(res, work) {
   try {
     return res.send(await work());
   } catch (error) {
-    if (error.status && (error.status < 500 || error.status === 502)) {
+    if (
+      error.status &&
+      (error.status < 500 || [502, 503].includes(error.status))
+    ) {
       return res
         .status(error.status)
         .send({ error: error.code ?? "bad_request" });
