@@ -187,7 +187,7 @@ try {
 
 // End-to-end pool check
 const pool = await getPool();
-const party = await poolForParty();
+const party = await poolForParty(pool);
 if (pool.prompts.length < totalPrompts) {
   errors.push(
     `Merged pool has fewer prompts (${pool.prompts.length}) than curated packs (${totalPrompts}); a cache source may be corrupt`,
@@ -204,7 +204,7 @@ console.log(
   `Curated: ${files.length} packs, ${totalPrompts} prompts, ${totalAnswers} answers`,
 );
 console.log(
-  `Merged pool: ${pool.prompts.length} prompts (version ${pool.version}), party gz: ${Math.round(party.json.length / 1024)} KB`,
+  `Merged pool: ${pool.prompts.length} prompts (version ${pool.version}), party gz: ${Math.round(party.length / 1024)} KB`,
 );
 
 // Spot-check critical repaired matches
@@ -237,7 +237,7 @@ for (const [promptText, typed] of checks) {
     (p) => normalize(p.text) === normalize(promptText),
   );
   if (!prompt) continue; // free cache might not be present in CI
-  const found = findInPrompt(prompt, typed);
+  const found = await findInPrompt(prompt, typed);
   if (!found) {
     errors.push(
       `Spot-check FAILED: "${typed}" not accepted for "${promptText}"`,

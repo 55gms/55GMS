@@ -332,6 +332,15 @@ least-dealt prompts first) and what the multiplayer server reads for Party's
 categories (`/api/krillion/internal/pool`). The pool starts at about 40
 prompts and grows by seven a day.
 
+The answers take over a gigabyte in memory, so no pm2 worker holds the whole
+pool. One worker builds it into `.krillion-cache/pool/<id>/` in a worker thread
+(`services/krillionPoolBuild.js`) when a day joins or the code or data behind
+it changes, reusing the previous build's prompts, and the rest read that build.
+Each worker keeps the list of prompts and the lookups of the ones played last
+(`MAX_LOADED_BYTES`), and reads answers from the files. The folder can be deleted: it is built again,
+which takes about a minute, and Unlimited, the library and Party's categories
+wait for it.
+
 My Krillion and Friends use the GMS session and the same friendships as chat.
 With per-game saves enabled, the server creates `krillion_dives` at startup.
 It stores the first finish per account and dive. Friends see today's score

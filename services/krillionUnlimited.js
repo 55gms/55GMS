@@ -143,10 +143,13 @@ export async function getGame(n) {
     return { tooFar: true, lastGame: dealt.length + AHEAD };
   if (n > dealt.length) dealt = await dealUpTo(n, pool);
   const keys = dealt[n - 1];
-  const rounds = keys.map((key, i) => ({
-    round: `r${i + 1}`,
-    prompt: pool.byKey.get(key),
-  }));
+  const roundsFrom = ({ byKey }) =>
+    keys.map((key, i) => ({ round: `r${i + 1}`, prompt: byKey.get(key) }));
+  let rounds = roundsFrom(pool);
+  // Another worker may have dealt it from a build this one has yet to read.
+  if (rounds.some((r) => !r.prompt)) {
+    rounds = roundsFrom(await getPool({ latest: true }));
+  }
   // A game is played whole or not at all.
   if (rounds.some((r) => !r.prompt)) {
     throw new Error(`Unlimited game ${n} has a prompt the pool lost`);
