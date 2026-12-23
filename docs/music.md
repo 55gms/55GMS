@@ -247,7 +247,7 @@ How long an item stays:
 
 - **Played items** are deleted after 2 weeks without a play.
 - **Preloaded items** (anything saved without the `played` flag, such as the songs preloaded by hand on production) are deleted after 2 months without a play.
-- **Permanent items** never expire. An item becomes permanent at 10 plays. Each account counts once a day per item, so one account playing a song on 10 days makes it permanent; data requests carry no account and count once a day. A song's plays are counted across both qualities. Plays are lines in `plays/<id>`; a permanent item has an empty marker in `permanent/<id>`, and its play log is dropped.
+- **Permanent items** never expire. An item becomes permanent at 10 plays. Each account counts once a day per item, so one account playing a song on 10 days makes it permanent; data requests carry no account and count once a day. A song's plays are counted across both qualities. Plays are lines in `plays/<id>`; a permanent item has a marker in `permanent/<id>`, and its play log is dropped.
 
 "Without a play" is measured by the file's mtime, which every serve from disk updates.
 

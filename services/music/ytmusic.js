@@ -6,7 +6,7 @@ import { SEARCH_CACHE, TtlCache, cachedOnDisk } from "./cache.js";
 import * as store from "./store.js";
 import { matchTrack } from "./catalog.js";
 import { coverPaths, rememberSource, validCover } from "./covers.js";
-import { guardedFetch, isPaused } from "./youtubeGuard.js";
+import { guardedFetch, orElse } from "./youtubeGuard.js";
 
 Log.setLevel(Log.Level.NONE);
 
@@ -262,8 +262,9 @@ export function sameArtist(a, b) {
 }
 
 // The first song in a list that is this track: the same title, a shared
-// artist, and no remix or cover unless the track is one.
-function songIn(list, track) {
+// artist, and no remix or cover unless the track is one. A title that only
+// starts with the other's counts too unless `exact` ("One" is not "One More").
+function songIn(list, track, { exact = false } = {}) {
   const title = looseText(track.title);
   if (!title) return null;
   const wantsJunk = JUNK.test(track.title);
@@ -273,8 +274,9 @@ function songIn(list, track) {
     const songTitle = looseText(song.title);
     const titled =
       songTitle === title ||
-      songTitle.startsWith(`${title} `) ||
-      title.startsWith(`${songTitle} `);
+      (!exact &&
+        (songTitle.startsWith(`${title} `) ||
+          title.startsWith(`${songTitle} `)));
     if (titled && sameArtist(song, track)) return song;
   }
   return null;
@@ -298,10 +300,7 @@ async function switchedSong(id) {
 // longer than the song (intros, skits), so durations are not compared.
 async function songCounterpart(track) {
   const found = await kept(`counterpart:${track.id}`, 30 * DAY, async () => {
-    const switched = await switchedSong(track.id).catch((error) => {
-      if (isPaused(error)) throw error;
-      return null;
-    });
+    const switched = await switchedSong(track.id).catch(orElse(null));
     if (switched) return switched;
     if (!track.title) return null;
     const client = await yt();
@@ -322,7 +321,7 @@ async function songCounterpart(track) {
 // `pool` or one found before costs nothing, and only `budget.left` videos are
 // asked about, one request each.
 async function cheapCounterpart(track, pool, budget) {
-  const pooled = songIn(pool, track);
+  const pooled = songIn(pool, track, { exact: true });
   if (pooled) return pooled;
   for (const key of [
     `counterpart:${track.id}`,
@@ -352,7 +351,9 @@ export async function preferSongs(tracks, { pool, lookups = 0 } = {}) {
       const i = next++;
       const t = tracks[i];
       out[i] =
-        t.videoType === "video" ? ((await find(t).catch(() => null)) ?? t) : t;
+        t.videoType === "video"
+          ? ((await find(t).catch(orElse(null))) ?? t)
+          : t;
     }
   }
   await Promise.all(Array.from({ length: 6 }, worker));

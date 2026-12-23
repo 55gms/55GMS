@@ -15,8 +15,17 @@ const STRIKES_KEY = "music:youtube:strikes";
 let pausedUntil = 0;
 let strikes = 0;
 let lastStrike = 0;
+// A pause Redis did not take, for the other workers to learn once it answers.
+let unshared = false;
 
 export const isPaused = (error) => error?.code === "youtube_paused";
+
+// For catching a failed lookup: `value` in its place, but a pause still ends
+// the whole answer, so a half-made one is never kept.
+export const orElse = (value) => (error) => {
+  if (isPaused(error)) throw error;
+  return value;
+};
 
 function paused() {
   return Object.assign(new Error("YouTube is paused after a block"), {
@@ -26,7 +35,10 @@ function paused() {
 }
 
 async function checkPause() {
-  if (Date.now() < pausedUntil) throw paused();
+  if (Date.now() < pausedUntil) {
+    if (unshared) await share();
+    throw paused();
+  }
   const left = Number(await redis(["PTTL", PAUSE_KEY]).catch(() => null));
   if (left > 0) {
     pausedUntil = Date.now() + left;
@@ -43,11 +55,8 @@ local ms = ARGV[math.min(strikes, #ARGV - 1) + 1]
 redis.call("SET", KEYS[1], "1", "PX", ms)
 return {1, tonumber(ms)}`;
 
-async function pause(status) {
-  const now = Date.now();
-  if (now < pausedUntil) return;
-  // Held at once, so requests failing together count as one block.
-  pausedUntil = now + PAUSES[0];
+// Tells the other workers: [1 if this started the pause, its ms], or null.
+async function share() {
   const answer = await redis([
     "EVAL",
     PAUSE,
@@ -57,17 +66,25 @@ async function pause(status) {
     String(STRIKES_TTL),
     ...PAUSES.map(String),
   ]).catch(() => null);
-  let first = true;
-  let ms;
-  if (answer) {
-    first = Number(answer[0]) === 1;
-    ms = Number(answer[1]);
-  } else {
+  unshared = !answer && Boolean(process.env.REDIS_URL);
+  if (!answer) return null;
+  const [first, ms] = answer.map(Number);
+  pausedUntil = Date.now() + ms;
+  return [first, ms];
+}
+
+async function pause(status) {
+  const now = Date.now();
+  if (now < pausedUntil) return;
+  // Held at once, so requests failing together count as one block.
+  pausedUntil = now + PAUSES[0];
+  let [first, ms] = (await share()) ?? [1, 0];
+  if (!ms) {
     strikes = now - lastStrike > STRIKES_TTL ? 1 : strikes + 1;
     lastStrike = now;
     ms = PAUSES[Math.min(strikes, PAUSES.length) - 1];
+    pausedUntil = now + ms;
   }
-  pausedUntil = now + ms;
   if (first) {
     console.warn(
       `music: YouTube blocked this server (${status}); pausing requests for ${Math.round(ms / MINUTE)} min`,

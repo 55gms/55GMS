@@ -4,6 +4,7 @@
 import { SEARCH_CACHE, TtlCache, cachedOnDisk } from "./cache.js";
 import { deezerSearch, loose } from "./catalog.js";
 import * as ytmusic from "./ytmusic.js";
+import { orElse } from "./youtubeGuard.js";
 
 const MINUTE = 60 * 1000;
 
@@ -143,7 +144,7 @@ async function run(query) {
         if (!q) continue;
         const { tracks } = await ytmusic
           .search(q, "songs")
-          .catch(() => ({ tracks: [] }));
+          .catch(orElse({ tracks: [] }));
         const found = tracks.find(fits);
         if (found) {
           filledFor.set(found.id, d);
