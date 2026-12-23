@@ -30,6 +30,8 @@ const ERRORS = {
     "That playlist is private. Make it public on the service, then try again.",
   empty: "That playlist has no songs we can read.",
   upstream_failed: "That service didn't answer. Try again in a minute.",
+  youtube_paused:
+    "YouTube isn't answering us right now. Try again in a few minutes.",
   rate_limited: "You've imported a lot today. Try again later.",
 };
 
@@ -514,7 +516,7 @@ export async function importer(el, params, app) {
               body: { songs: songs.slice(from, to) },
             });
           } catch (e) {
-            if (e?.status === 429 || e?.status === 401) {
+            if ([401, 429, 503].includes(e?.status)) {
               failure = e;
               return;
             }

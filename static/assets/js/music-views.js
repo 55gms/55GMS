@@ -255,6 +255,8 @@ function failure(e) {
     return `<div class="mu-empty"><h2>Not found</h2><p>This page doesn't exist, or it was removed.</p><a class="mu-btn" href="/music">Go to Music</a></div>`;
   if (e?.status === 429)
     return `<div class="mu-empty"><h2>Slow down a little</h2><p>Too many requests. Try again in a minute.</p></div>`;
+  if (e?.status === 503)
+    return `<div class="mu-empty"><h2>Music is busy right now</h2><p>Songs you've played lately still work. Try this again in a few minutes.</p><button type="button" class="mu-btn" data-act="retry">Try again</button></div>`;
   return `<div class="mu-empty"><h2>Couldn't load this</h2><p>Check your connection and try again.</p><button type="button" class="mu-btn" data-act="retry">Try again</button></div>`;
 }
 

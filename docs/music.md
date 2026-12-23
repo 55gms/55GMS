@@ -51,18 +51,19 @@ The old player (`misc/musicplayer`, files in the `55gms/assets` repo) is retired
 
 ## Pieces
 
-| File                        | What it does                                                                                   |
-| --------------------------- | ---------------------------------------------------------------------------------------------- |
-| `services/music/ytmusic.js` | Search, tracks, albums, artists, up-next, charts and lyrics through `youtubei.js`, normalised  |
-| `services/music/streams.js` | Resolves a track's audio with yt-dlp, seals the URL into a token, keeps yt-dlp updated         |
-| `services/music/access.js`  | Accounts, audio tickets, cover art keys and per-account limits (see "Access")                  |
-| `services/music/catalog.js` | The catalogue check: real titles, albums, years and covers from Deezer, then MusicBrainz       |
-| `services/music/covers.js`  | Covers by album, track or artist id: found once, saved in four sizes, served publicly          |
-| `services/music/search.js`  | The Music page's search: YouTube Music and Deezer merged and ranked, with a top result         |
-| `services/music/lyrics.js`  | Synced lyrics from LRCLIB, plain text from LRCLIB or YouTube Music as the fallback             |
-| `services/music/cache.js`   | The per-worker TTL cache both use, and `cachedOnDisk` for searches kept across restarts        |
-| `services/music/store.js`   | The disk cache: played songs, covers and data kept on this server (see "Keeping played music") |
-| `scripts/setup-yt-dlp.js`   | Installs (or updates) the standalone yt-dlp build at `bin/yt-dlp`                              |
+| File                             | What it does                                                                                   |
+| -------------------------------- | ---------------------------------------------------------------------------------------------- |
+| `services/music/ytmusic.js`      | Search, tracks, albums, artists, up-next, charts and lyrics through `youtubei.js`, normalised  |
+| `services/music/streams.js`      | Resolves a track's audio with yt-dlp, seals the URL into a token, keeps yt-dlp updated         |
+| `services/music/access.js`       | Accounts, audio tickets, cover art keys and per-account limits (see "Access")                  |
+| `services/music/catalog.js`      | The catalogue check: real titles, albums, years and covers from Deezer, then MusicBrainz       |
+| `services/music/covers.js`       | Covers by album, track or artist id: found once, saved in four sizes, served publicly          |
+| `services/music/search.js`       | The Music page's search: YouTube Music and Deezer merged and ranked, with a top result         |
+| `services/music/lyrics.js`       | Synced lyrics from LRCLIB, plain text from LRCLIB or YouTube Music as the fallback             |
+| `services/music/youtubeGuard.js` | Stops every worker's YouTube Music requests for a while after a block                          |
+| `services/music/cache.js`        | The per-worker TTL cache both use, and `cachedOnDisk` for searches kept across restarts        |
+| `services/music/store.js`        | The disk cache: played songs, covers and data kept on this server (see "Keeping played music") |
+| `scripts/setup-yt-dlp.js`        | Installs (or updates) the standalone yt-dlp build at `bin/yt-dlp`                              |
 
 Why two libraries: `youtubei.js` is fast and in-process for metadata, but the googlevideo URLs its clients get stop after the first 1 MB without a proof-of-origin token. yt-dlp's clients (VISIONOS at the time of writing) get URLs that serve the whole file, and yt-dlp follows YouTube's changes within days. A resolve takes about 2 s and is cached until an hour before the URL expires (~6 h).
 
@@ -109,9 +110,15 @@ Requests to Deezer (at most 40 per 5 s per worker), MusicBrainz and the Cover Ar
 
 `GET search/<q>` is the Music page's search. `<q>` is the base64url of the normalised query: accents dropped, lowercased, spaces collapsed, at most 200 characters (`normaliseQuery`), so "São Paulo" and "SAO PAULO" share one cached copy; a query that is not normalised answers 301 to the one that is. The old `search/<type>/<q>` and `search?q=&type=` forms stay for the old player.
 
-Search answers, the Music page's and the old player's typed searches alike, are kept in memory and on this server's disk (`cachedOnDisk` in `services/music/cache.js`), so a restart or deploy does not send them all back upstream and every pm2 worker shares them. A copy under 30 minutes old is used as it is; one under a day old is used while a new answer loads in the background; an older one is used only when the search fails upstream. They are saved as played data, so a search nobody repeats for two weeks is deleted, and they count towards the disk cache's size cap like the rest.
+Search answers, the Music page's and the old player's typed searches alike, are kept in memory and on this server's disk (`cachedOnDisk` in `services/music/cache.js`), so a restart or deploy does not send them all back upstream and every pm2 worker shares them. A copy under a day old is used as it is; one under a week old is used while a new answer loads in the background; an older one is used only when the search fails upstream. An answer with no results is only good for 30 minutes. They are saved as played data, so a search nobody repeats for two weeks is deleted, and they count towards the disk cache's size cap like the rest.
 
-It runs three searches together: YouTube Music unfiltered (its top result card and every song, video, album and artist), YouTube Music songs only, and Deezer. Videos become their song upload (see "Catalogue"). Deezer's best hits that YouTube did not return are looked up as songs (by title and artist, then title and album), else as an upload titled "<artist> - <title>"; one found that way shows the song's real title and artists. Other people's remixes, slowed, sped-up, live, karaoke, cover, reprise and "type beat" uploads are dropped unless the query names them, and so is an upload of a title Deezer knows only by other artists. One of each song is kept (the song upload over its video).
+It runs three searches together: YouTube Music unfiltered (its top result card and every song, video, album and artist), YouTube Music songs only, and Deezer. If either YouTube search fails, so does the whole search (or the last good answer is given): Deezer alone finds nothing playable, and saving that would show "no results". Videos become their song upload when it is among the results or was found before; at most two others are looked up, one request each. Deezer's two best hits that YouTube did not return are looked up as songs (by title and artist, the best one also by title and album), else as an upload titled "<artist> - <title>"; one found that way shows the song's real title and artists. Other people's remixes, slowed, sped-up, live, karaoke, cover, reprise and "type beat" uploads are dropped unless the query names them, and so is an upload of a title Deezer knows only by other artists. One of each song is kept (the song upload over its video).
+
+So a new search costs YouTube 2 requests, and at most 7. The page searches 600 ms after typing stops, or at once on Enter.
+
+### When YouTube blocks the server
+
+Google answers a server that asks too much with a 403 "automated queries" page (or 429), slowly, and lifts it some hours after the traffic drops. Every YouTube Music request goes through `services/music/youtubeGuard.js`: at the first such answer it logs `music: YouTube blocked this server`, and every worker (through Redis) stops asking for 2 minutes, then 5, 15, 30 and 60 for each block within 6 hours of the last. Meanwhile what is on disk still answers, other lookups fail at once with 503, and an import stops instead of saving its songs as missing. yt-dlp's audio lookups are separate (`YTDLP_COOKIES`).
 
 Tracks are ranked by: the query naming both the title and an artist; being a song upload; the query naming the title; Deezer's popularity; YouTube's order. The top result is an artist whose name is the query (when YouTube Music's top card is that artist, or no song has that title), else an album named by the query with its artist, else the first track.
 

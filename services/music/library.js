@@ -694,7 +694,7 @@ export async function matchLegacy(t) {
   const { searchAll } = await import("./search.js");
   const { loose } = await import("./catalog.js");
   const found = await searchAll(`${title} ${legacyArtist(t)}`.trim()).catch(
-    () => null,
+    orElse(null),
   );
   const duration = Number(t.duration) || 0;
   const near = (s) =>
@@ -742,6 +742,14 @@ export async function completeTrack(t) {
   return out;
 }
 
+// For catching a failed YouTube lookup: `value` in its place, except while
+// YouTube is paused after a block (services/music/youtubeGuard.js), when the
+// whole import must stop rather than save every song as missing.
+const orElse = (value) => (error) => {
+  if (error?.code === "youtube_paused") throw error;
+  return value;
+};
+
 async function mapLimited(list, n, fn) {
   const out = new Array(list.length);
   let next = 0;
@@ -749,7 +757,7 @@ async function mapLimited(list, n, fn) {
     Array.from({ length: Math.min(n, list.length) }, async () => {
       while (next < list.length) {
         const i = next++;
-        out[i] = await fn(list[i]).catch(() => null);
+        out[i] = await fn(list[i]).catch(orElse(null));
       }
     }),
   );
@@ -984,10 +992,10 @@ export async function matchSong(wanted) {
     const songs = await ytmusic
       .search(query.toLowerCase(), "songs")
       .then((r) => r.tracks)
-      .catch(() => []);
+      .catch(orElse([]));
     let hit = best(songs, want, loose);
     if (!hit) {
-      const all = await searchAll(query).catch(() => null);
+      const all = await searchAll(query).catch(orElse(null));
       hit = best(all?.tracks, want, loose);
     }
     if (hit) return cleanTrack(hit);
@@ -1025,7 +1033,7 @@ function importedRow(wanted, track) {
 // a row, found ({track}) or not ({missing: true, track}).
 export async function matchImport(songs) {
   const list = Array.isArray(songs) ? songs.slice(0, 25) : [];
-  const found = await mapLimited(list, 5, matchSong);
+  const found = await mapLimited(list, 3, matchSong);
   return { rows: list.map((s, i) => importedRow(s, found[i])) };
 }
 

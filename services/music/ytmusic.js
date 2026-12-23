@@ -6,6 +6,7 @@ import { SEARCH_CACHE, TtlCache, cachedOnDisk } from "./cache.js";
 import * as store from "./store.js";
 import { matchTrack } from "./catalog.js";
 import { coverPaths, rememberSource, validCover } from "./covers.js";
+import { guardedFetch, isPaused } from "./youtubeGuard.js";
 
 Log.setLevel(Log.Level.NONE);
 
@@ -26,6 +27,7 @@ async function yt() {
   creating = Innertube.create({
     generate_session_locally: true,
     retrieve_player: false,
+    fetch: guardedFetch,
   })
     .then((client) => {
       session = { client, at: Date.now() };
@@ -259,51 +261,90 @@ export function sameArtist(a, b) {
   return artistNames(b).some((n) => names.has(n));
 }
 
+// The first song in a list that is this track: the same title, a shared
+// artist, and no remix or cover unless the track is one.
+function songIn(list, track) {
+  const title = looseText(track.title);
+  if (!title) return null;
+  const wantsJunk = JUNK.test(track.title);
+  for (const song of list) {
+    if (song?.videoType !== "song") continue;
+    if (!wantsJunk && JUNK.test(song.title)) continue;
+    const songTitle = looseText(song.title);
+    const titled =
+      songTitle === title ||
+      songTitle.startsWith(`${title} `) ||
+      title.startsWith(`${songTitle} `);
+    if (titled && sameArtist(song, track)) return song;
+  }
+  return null;
+}
+
+// YouTube Music's own song for a video, from its song/video switch.
+async function switchedSong(id) {
+  const client = await yt();
+  const next = await client.music.getUpNext(id, false);
+  const first = next?.contents?.[0];
+  const other = first?.counterpart;
+  return first?.type === "PlaylistPanelVideoWrapper" &&
+    /ATV/.test(other?.music_video_type ?? "")
+    ? normaliseTrack(other)
+    : null;
+}
+
 // The song (ATV) upload of a track that came back as a video: from YouTube
 // Music's song/video switch when it offers one, else the first song from a
 // songs search with the same title and a shared artist. Music videos run
 // longer than the song (intros, skits), so durations are not compared.
 async function songCounterpart(track) {
   const found = await kept(`counterpart:${track.id}`, 30 * DAY, async () => {
-    const client = await yt();
-    const next = await client.music
-      .getUpNext(track.id, false)
-      .catch(() => null);
-    const first = next?.contents?.[0];
-    const other = first?.counterpart;
-    if (
-      first?.type === "PlaylistPanelVideoWrapper" &&
-      /ATV/.test(other?.music_video_type ?? "")
-    ) {
-      return normaliseTrack(other);
-    }
+    const switched = await switchedSong(track.id).catch((error) => {
+      if (isPaused(error)) throw error;
+      return null;
+    });
+    if (switched) return switched;
     if (!track.title) return null;
+    const client = await yt();
     const result = await client.music.search(`${track.title} ${track.artist}`, {
       type: "song",
     });
     const shelf =
       result.songs?.contents ?? result.contents?.[0]?.contents ?? [];
-    const title = looseText(track.title);
-    const wantsJunk = JUNK.test(track.title);
-    for (const item of shelf.slice(0, 5)) {
-      const song = normaliseTrack(item);
-      if (!song || song.videoType !== "song") continue;
-      if (!wantsJunk && JUNK.test(song.title)) continue;
-      const songTitle = looseText(song.title);
-      const titled =
-        songTitle === title ||
-        songTitle.startsWith(`${title} `) ||
-        title.startsWith(`${songTitle} `);
-      if (titled && sameArtist(song, track)) return song;
-    }
-    return null;
+    return songIn(
+      compact(shelf.slice(0, 5).map((s) => normaliseTrack(s))),
+      track,
+    );
   });
   return found ?? null;
 }
 
+// The same for a search, which already holds a page of songs: a song among
+// `pool` or one found before costs nothing, and only `budget.left` videos are
+// asked about, one request each.
+async function cheapCounterpart(track, pool, budget) {
+  const pooled = songIn(pool, track);
+  if (pooled) return pooled;
+  for (const key of [
+    `counterpart:${track.id}`,
+    `counterpart-next:${track.id}`,
+  ]) {
+    const known = await store.readJson(key);
+    if (known) return known.value;
+  }
+  if (budget.left <= 0) return null;
+  budget.left--;
+  return kept(`counterpart-next:${track.id}`, 30 * DAY, () =>
+    switchedSong(track.id),
+  );
+}
+
 // Swaps every video in a list for its song version where there is one, in
-// order, without repeating a song.
-export async function preferSongs(tracks) {
+// order, without repeating a song. With `pool` (songs already at hand), at
+// most `lookups` videos are asked about upstream.
+export async function preferSongs(tracks, { pool, lookups = 0 } = {}) {
+  const budget = { left: lookups };
+  const find = (t) =>
+    pool ? cheapCounterpart(t, pool, budget) : songCounterpart(t);
   const out = new Array(tracks.length);
   let next = 0;
   async function worker() {
@@ -311,9 +352,7 @@ export async function preferSongs(tracks) {
       const i = next++;
       const t = tracks[i];
       out[i] =
-        t.videoType === "video"
-          ? ((await songCounterpart(t).catch(() => null)) ?? t)
-          : t;
+        t.videoType === "video" ? ((await find(t).catch(() => null)) ?? t) : t;
     }
   }
   await Promise.all(Array.from({ length: 6 }, worker));

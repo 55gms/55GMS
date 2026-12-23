@@ -20,7 +20,7 @@ import { adCover, countdown } from "/assets/js/music-ad-view.js";
 import { mountBar } from "/assets/js/music-bar.js?v=3";
 import { escapeHtml as h, icon } from "/assets/js/music-icons.js?v=1";
 import { openLyrics, lyricsOpen } from "/assets/js/music-lyrics.js?v=3";
-import * as views from "/assets/js/music-views.js?v=3";
+import * as views from "/assets/js/music-views.js?v=4";
 import { installEditing } from "/assets/js/music-edit.js?v=6";
 
 import { parseShare, sharePath } from "/assets/js/music-sharing.js";
@@ -863,7 +863,9 @@ function createApp(main) {
   }
 
   let searchTimer = 0;
-  function onSearchInput() {
+  // Each search costs the server several YouTube requests, so typing searches
+  // only once it stops, and Enter searches at once.
+  function onSearchInput(e, wait = 600) {
     clearTimer(searchTimer);
     searchTimer = setTimer(() => {
       const q = searchInput.value;
@@ -886,13 +888,12 @@ function createApp(main) {
         );
         route();
       } else navigate(href);
-    }, 250);
+    }, wait);
   }
 
   function onSearchKey(e) {
     if (e.key === "Enter") {
-      clearTimer(searchTimer);
-      searchTimer = setTimer(onSearchInput, 0);
+      onSearchInput(e, 0);
     }
   }
 

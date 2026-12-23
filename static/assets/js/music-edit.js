@@ -3,7 +3,7 @@
 // playlist. Every change shows at once and goes back, with a toast, if the
 // server refuses it.
 
-import { mosaic } from "/assets/js/music-views.js?v=3";
+import { mosaic } from "/assets/js/music-views.js?v=4";
 import {
   api,
   isLiked,

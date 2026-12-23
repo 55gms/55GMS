@@ -37,23 +37,30 @@ export class TtlCache {
 // than `keep` is used while a new answer loads in the background; an older
 // one is used only when the loader fails. Failures are not cached. Disk
 // copies are saved as played data, so one unread for two weeks is deleted.
+// An answer with nothing in it (`empty`) is only good for EMPTY_TTL.
 const refreshing = new Set();
 
 const MINUTE = 60 * 1000;
-// Searches: as they are for 30 minutes, then refreshed in the background for
-// a day, so a restart or deploy does not send every search back upstream.
+const DAY = 24 * 60 * MINUTE;
+const EMPTY_TTL = 30 * MINUTE;
+// Searches: as they are for a day, then refreshed in the background for a
+// week. Results change slowly, and YouTube blocks a server that asks too much.
 export const SEARCH_CACHE = {
   ttl: 30 * MINUTE,
-  fresh: 30 * MINUTE,
-  keep: 24 * 60 * MINUTE,
+  fresh: DAY,
+  keep: 7 * DAY,
+  empty: (answer) =>
+    !answer?.top &&
+    !["tracks", "albums", "artists"].some((k) => answer?.[k]?.length),
 };
 
-export function cachedOnDisk(memory, key, { ttl, fresh, keep }, load) {
+export function cachedOnDisk(memory, key, { ttl, fresh, keep, empty }, load) {
   const hit = memory.get(key);
   if (hit) return hit;
   const value = (async () => {
     const disk = await store.readJson(key);
-    if (disk && disk.age < keep) {
+    const good = disk && !(empty?.(disk.value) && disk.age >= EMPTY_TTL);
+    if (good && disk.age < keep) {
       if (disk.age >= fresh) refresh(key, load);
       return disk.value;
     }
@@ -61,7 +68,7 @@ export function cachedOnDisk(memory, key, { ttl, fresh, keep }, load) {
     try {
       answer = await load();
     } catch (error) {
-      if (disk) return disk.value;
+      if (good) return disk.value;
       throw error;
     }
     store.writeJson(key, answer);
