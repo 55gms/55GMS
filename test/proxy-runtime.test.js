@@ -27,6 +27,11 @@ function runtime(registration, rootRegistration) {
   const transport = deferred();
   const handshake = deferred();
   const timers = new Map();
+  registration.then((value) => {
+    value.addEventListener ??= () => {};
+  });
+  const messageListeners = [];
+  const ports = [];
   let nextTimer = 0;
   let controllerOptions;
   const context = vm.createContext({
@@ -51,6 +56,9 @@ function runtime(registration, rootRegistration) {
           calls.push({ lookup: url });
           return rootRegistration;
         },
+        addEventListener(type, callback) {
+          messageListeners.push(callback);
+        },
       },
     },
     EpoxyTransport: {
@@ -64,18 +72,27 @@ function runtime(registration, rootRegistration) {
         }
       },
     },
-    $scramjetController: {
+    $jetController: {
       ManagedPlugin: class {},
       Controller: class {
+        prefix = "/stream/mine/";
         constructor(options) {
           controllerOptions = options;
+          this.serviceWorkerController = options.serviceworker;
+          // The bundle registers again on any notice, whatever its prefix.
+          messageListeners.push((event) => {
+            if (event.data.$controller$swrevive) this.setupMessagePort();
+          });
+        }
+        setupMessagePort() {
+          ports.push(this.serviceWorkerController);
         }
         wait() {
           return handshake.promise;
         }
       },
     },
-    $scramjetUtils: { HttpCachePlugin: class {} },
+    $jetUtils: { HttpCachePlugin: class {} },
   });
   context.window = context;
   vm.runInContext(runtimeSource, context);
@@ -85,6 +102,18 @@ function runtime(registration, rootRegistration) {
     transport,
     handshake,
     timers,
+    ports,
+    message(data, source) {
+      let stopped = false;
+      const event = {
+        data,
+        source,
+        stopImmediatePropagation() {
+          stopped = true;
+        },
+      };
+      for (const callback of messageListeners) if (!stopped) callback(event);
+    },
     get controllerOptions() {
       return controllerOptions;
     },
@@ -124,7 +153,7 @@ test("worker registration and Epoxy init overlap; frame waits for controller han
   const registration = page.calls.find((call) => call.url);
   assert.equal(registration.options.scope, "/stream/");
   assert.equal(registration.options.updateViaCache, "none");
-  assert.match(registration.url, /v=2\.0\.67-alpha\.2-0\.0\.14/);
+  assert.match(registration.url, /^\/sw\.js\?v=/);
   await tick();
   assert.equal(page.controllerOptions, undefined);
   page.transport.resolve();
@@ -787,73 +816,56 @@ test("actual cache plugin passes streams, range requests, API data and oversized
   }
 });
 
-test("new worker routes proxied requests and leaves site assets alone", async () => {
-  const handlers = {};
-  const routed = [];
-  const context = vm.createContext({
-    importScripts(url) {
-      assert.equal(url, "/assets/lib/vendor-worker.js?v=0.0.14");
-    },
-    setTimeout() {},
-    addEventListener(type, callback) {
-      handlers[type] = callback;
-    },
-    $scramjetController: {
-      shouldRoute(event) {
-        return event.request.url.includes("/stream/");
-      },
-      route(event) {
-        routed.push(event.request.url);
-        return "proxied";
-      },
-    },
-  });
-  context.self = context;
-  vm.runInContext(
-    await readFile(new URL("../static/sw.js", import.meta.url), "utf8"),
-    context,
+// Runs sw.js with the real controller worker, as a worker that has just started
+// and so knows no controller.
+async function startWorker(windows = []) {
+  const bundle = await readFile(
+    join(
+      dirname(require.resolve("@mercuryworkshop/scramjet-controller")),
+      "controller.sw.js",
+    ),
+    "utf8",
   );
-  handlers.fetch({
-    request: { url: "https://55gms.test/assets/js/script.js" },
-    respondWith() {
-      throw new Error("Local asset was intercepted");
-    },
-  });
-  handlers.fetch({
-    request: { url: "https://55gms.test/stream/tab/frame/target" },
-    respondWith(value) {
-      assert.equal(value, "proxied");
-    },
-  });
-  assert.equal(routed.length, 1);
-});
-
-test("restarted worker tells the uncontrolled embed pages to reconnect", async () => {
-  const sent = [];
-  const client = (url) => ({
-    url,
-    postMessage(message) {
-      sent.push({ url, message });
-    },
-  });
-  let query;
-  let revive;
+  const listeners = { fetch: [], message: [], activate: [] };
+  const timers = [];
+  const asked = [];
   const context = vm.createContext({
     URL,
-    importScripts() {},
-    addEventListener() {},
-    setTimeout(callback) {
-      revive = callback;
+    Response,
+    ReadableStream,
+    ArrayBuffer,
+    console,
+    setTimeout(callback, ms, ...args) {
+      if (ms) timers.push({ callback: () => callback(...args), ms });
+      else callback(...args);
     },
+    clearTimeout() {},
     registration: { scope: "https://55gms.test/stream/" },
     clients: {
+      claim: async () => {},
+      get: async () => undefined,
       async matchAll(options) {
-        query = options;
-        return [
-          client("https://55gms.test/embed.html#https://example.com/"),
-          client("https://55gms.test/stream/tab/frame/token"),
-        ];
+        if (!options) return [];
+        assert.equal(options.type, "window");
+        // The embed pages are outside the worker's scope.
+        assert.equal(options.includeUncontrolled, true);
+        return windows.map((url) => ({
+          url,
+          id: url,
+          postMessage: (message) => asked.push({ url, message }),
+        }));
       },
+    },
+    addEventListener(type, callback) {
+      listeners[type]?.push(callback);
+    },
+    MessageEvent,
+    dispatchEvent(event) {
+      for (const callback of listeners[event.type]) callback(event);
+    },
+    importScripts() {
+      vm.runInContext(bundle, context);
+      context.$jetController = context.$scramjetController;
     },
   });
   context.self = context;
@@ -861,16 +873,229 @@ test("restarted worker tells the uncontrolled embed pages to reconnect", async (
     await readFile(new URL("../static/sw.js", import.meta.url), "utf8"),
     context,
   );
-  await revive();
-  assert.equal(query.includeUncontrolled, true);
-  assert.equal(query.type, "window");
-  // Controlled proxied frames already get the controller bundle's own notice.
-  assert.deepEqual(JSON.parse(JSON.stringify(sent)), [
-    {
-      url: "https://55gms.test/embed.html#https://example.com/",
-      message: { $controller$swrevive: {} },
+  return {
+    asked,
+    timers,
+    activate() {
+      for (const callback of listeners.activate) callback({ waitUntil() {} });
     },
+    // The response, or undefined when the request is left to the network.
+    fetch(url, init = {}) {
+      let response;
+      const request = { url, method: "GET", headers: new Headers(), ...init };
+      for (const callback of listeners.fetch)
+        callback({
+          request,
+          respondWith(value) {
+            response = Promise.resolve(value);
+          },
+        });
+      return response;
+    },
+    message(data) {
+      const event = { data, waitUntil() {} };
+      for (const callback of listeners.message) callback(event);
+    },
+    // Registers a controller whose page answers every request with its URL.
+    register(id, source) {
+      const seen = [];
+      const port = {
+        postMessage(message) {
+          const [[key, call]] = Object.entries(message);
+          if (call.$method === "initRemoteTransport") seen.push(call.$args);
+          if (call.$method !== "request") return;
+          seen.push(call.$args);
+          port.onmessage({
+            data: {
+              [key]: {
+                $type: "response",
+                $token: call.$token,
+                $data: {
+                  body: `${id} ${call.$args.rawUrl}`,
+                  status: 200,
+                  headers: [],
+                },
+              },
+            },
+          });
+        },
+      };
+      for (const callback of listeners.message)
+        callback({
+          data: { $controller$init: { prefix: `/stream/${id}/`, id } },
+          ports: [port],
+          source: { id: source },
+        });
+      return seen;
+    },
+  };
+}
+
+test("worker routes proxied requests and leaves site assets alone", async () => {
+  const worker = await startWorker();
+  worker.register("tab");
+  assert.equal(
+    worker.fetch("https://55gms.test/assets/js/script.js"),
+    undefined,
+  );
+  assert.equal(
+    worker.fetch("https://other.test/stream/other/frame/target"),
+    undefined,
+  );
+  const url = "https://55gms.test/stream/tab/frame/target";
+  assert.equal(await (await worker.fetch(url)).text(), `tab ${url}`);
+  assert.equal(worker.asked.length, 0);
+});
+
+test("requests that wake a restarted worker wait for their own controller", async () => {
+  const embed = "https://55gms.test/embed.html#~token";
+  const worker = await startWorker([
+    embed,
+    "https://55gms.test/stream/mine/frame/page",
   ]);
+  const page = "https://55gms.test/stream/mine/frame/page";
+  const form = "https://55gms.test/stream/mine/frame/form";
+  const body = new ReadableStream();
+  let settled = 0;
+  const responses = [
+    worker.fetch(page),
+    worker.fetch(form, { method: "POST", body }),
+  ];
+  for (const response of responses) response.then(() => settled++);
+  await tick();
+  // One question for both: answering twice would drop the first request.
+  assert.equal(worker.asked.length, 1);
+  assert.equal(worker.asked[0].url, embed);
+  assert.equal(
+    worker.asked[0].message.$controller$swrevive.prefix,
+    "/stream/mine/",
+  );
+  // The page needs the time to skip an ask older than its registration.
+  assert.ok(
+    Date.now() - worker.asked[0].message.$controller$swrevive.at < 1000,
+  );
+
+  const others = worker.register("other");
+  await tick();
+  assert.equal(settled, 0);
+  assert.equal(others.length, 0);
+
+  const mine = worker.register("mine");
+  assert.equal(await (await responses[0]).text(), `mine ${page}`);
+  assert.equal(await (await responses[1]).text(), `mine ${form}`);
+  assert.equal(mine[1].method, "POST");
+  assert.equal(mine[1].body, body);
+  // Nothing may register the page again once its requests are in flight.
+  for (const { callback } of worker.timers) callback();
+  await tick();
+  assert.equal(worker.asked.length, 1);
+});
+
+test("a replacement worker gives pages time to follow it before asking", async () => {
+  const worker = await startWorker(["https://55gms.test/embed.html"]);
+  worker.activate();
+  const response = worker.fetch("https://55gms.test/stream/mine/frame/page");
+  worker.register("mine");
+  assert.equal((await response).status, 200);
+  for (const { callback } of worker.timers) callback();
+  await tick();
+  assert.equal(worker.asked.length, 0);
+});
+
+test("a proxied request whose page is gone never reaches the origin", async () => {
+  const worker = await startWorker(["https://55gms.test/embed.html"]);
+  const url = "https://55gms.test/stream/gone/frame/target";
+  const first = worker.fetch(url);
+  assert.ok(first, "the request was left to the network");
+  await tick();
+  // Asks again while nobody answers, as a page can skip the first ask.
+  worker.timers.find(({ ms }) => ms === 2000).callback();
+  await tick();
+  assert.equal(worker.asked.length, 2);
+  worker.timers.find(({ ms }) => ms === 10000).callback();
+  const response = await first;
+  assert.equal(response.status, 503);
+  assert.match(await response.text(), /Try again/);
+
+  // Trying again asks again.
+  const retry = worker.fetch(url);
+  await tick();
+  assert.equal(worker.asked.length, 3);
+  worker.register("gone");
+  assert.equal((await retry).status, 200);
+});
+
+test("a restarted worker does not ask pages that already registered with it", async () => {
+  const [first, second] = ["first", "second"].map(
+    (name) => `https://55gms.test/embed.html#${name}`,
+  );
+  const worker = await startWorker([first, second]);
+  worker.register("one", first);
+  worker.fetch("https://55gms.test/stream/two/frame/page");
+  await tick();
+  assert.deepEqual(
+    worker.asked.map(({ url }) => url),
+    [second],
+  );
+});
+
+test("a frame's port sent to a restarted worker reaches its controller", async () => {
+  const worker = await startWorker(["https://55gms.test/embed.html"]);
+  const port = {};
+  worker.message({
+    $sw$initRemoteTransport: {
+      port,
+      prefix: "https://55gms.test/stream/mine/frame/",
+    },
+  });
+  await tick();
+  assert.equal(worker.asked.length, 1);
+  const mine = worker.register("mine");
+  await tick();
+  assert.equal(mine.length, 1);
+  assert.equal(mine[0], port);
+});
+
+test("embed registers again once, and only for its own prefix", async () => {
+  const active = worker();
+  const installing = worker("installing");
+  let updateFound;
+  const registration = {
+    active,
+    addEventListener(type, callback) {
+      updateFound = callback;
+    },
+  };
+  const page = runtime(Promise.resolve(registration));
+  page.transport.resolve();
+  page.handshake.resolve();
+  await page.context.frameRuntime.createController("wss://55gms.test/");
+
+  const ask = (prefix, at = Date.now()) => ({
+    $controller$swrevive: { prefix, at },
+  });
+  page.message(ask("/stream/other/"), active);
+  assert.equal(page.ports.length, 0);
+  page.message(ask("/stream/mine/"), active);
+  assert.deepEqual(page.ports, [active]);
+  // Sent before that registration arrived, however late it is read.
+  page.message(ask("/stream/mine/"), active);
+  assert.equal(page.ports.length, 1);
+  // The worker stopped again later.
+  page.message(ask("/stream/mine/", Date.now() + 60000), active);
+  assert.equal(page.ports.length, 2);
+
+  // A replacement that asks before its activation is noticed is joined once.
+  registration.installing = installing;
+  updateFound();
+  page.message(ask("/stream/mine/", Date.now() + 60000), installing);
+  installing.change("activated");
+  await tick();
+  assert.deepEqual(page.ports.slice(2), [installing]);
+
+  // The previous worker's notice has no prefix and still works.
+  page.message({ $controller$swrevive: {} }, installing);
+  assert.equal(page.ports.length, 4);
 });
 
 test("server exposes every new core/controller/transport asset used by the browser", async () => {
