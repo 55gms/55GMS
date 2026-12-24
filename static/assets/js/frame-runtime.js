@@ -9,8 +9,9 @@ window.frameRuntime = (() => {
     "https://cdn.jsdelivr.net/gh/55gms/assets@e1101867771d1a075e9631de33c3869916151ffb/lib/";
   // A new URL makes returning browsers install a second worker that cannot
   // take over while the old one still has frame requests pending, so the page
-  // times out. Change it only when sw.js or the worker bundle changes.
-  const WORKER_URL = "/sw.js?v=bfac352";
+  // waits 2.5 seconds, then starts on the old one. Change it only when sw.js or
+  // the worker bundle changes.
+  const WORKER_URL = "/sw.js?v=bfac352-2";
   const PREFIX = "/stream/";
   const LEGACY_SCOPES = ["/", "/~/sj/"];
   const VIRTUAL_DATA = "vendor-data.js";
@@ -138,20 +139,42 @@ window.frameRuntime = (() => {
   }
 
   // Points the controller at whichever worker becomes active later, so its
-  // frames keep routing after an upgrade lands mid-session.
-  function followWorker(registration, controller, current) {
+  // frames keep routing after an upgrade lands mid-session, and at a worker
+  // that asks for it after the browser stopped and restarted it.
+  function followWorker(registration, current, getController) {
+    let connectedAt = 0;
+    const connect = (worker) => {
+      const controller = getController();
+      current = worker;
+      connectedAt = Date.now();
+      controller.serviceWorkerController = worker;
+      controller.setupMessagePort();
+    };
     const follow = (worker) => {
       if (!worker || worker === current) return;
       whenActivated(worker).then(
         () => {
-          current = worker;
-          controller.serviceWorkerController = worker;
-          controller.setupMessagePort();
+          if (worker !== current) connect(worker);
         },
         () => {},
       );
     };
-    follow(registration.installing || registration.waiting);
+    navigator.serviceWorker.addEventListener("message", (event) => {
+      const ask = event.data?.$controller$swrevive;
+      // The previous worker sends no prefix; the controller handles that.
+      if (!ask?.prefix) return;
+      // Otherwise the controller would register again for any prefix.
+      event.stopImmediatePropagation();
+      if (ask.prefix !== getController()?.prefix) return;
+      // Sent before our last registration arrived. Another one would close the
+      // port that requests are already using.
+      if (ask.at - connectedAt < 1000) return;
+      connect(event.source);
+    });
+    // Active too: a replacement may have taken over while the transport started.
+    follow(
+      registration.installing || registration.waiting || registration.active,
+    );
     registration.addEventListener("updatefound", () =>
       follow(registration.installing),
     );
@@ -395,7 +418,12 @@ window.frameRuntime = (() => {
       registerWorker(),
       withTimeout(transport.init(), "The connection did not start."),
     ]);
-    const controller = new frames.Controller({
+    let controller;
+    // Before the controller, whose own listener must run second, and before the
+    // handshake, which would never finish if the worker it started with is
+    // replaced partway through.
+    followWorker(registration, serviceworker, () => controller);
+    controller = new frames.Controller({
       serviceworker,
       transport,
       config: {
@@ -412,9 +440,6 @@ window.frameRuntime = (() => {
         maskedfiles: ["vendor-page.js", VIRTUAL_DATA],
       },
     });
-    // Before the handshake: it would never finish if the worker it started
-    // with is replaced partway through.
-    followWorker(registration, controller, serviceworker);
     await withTimeout(
       controller.wait(),
       "The frame controller did not initialize.",
