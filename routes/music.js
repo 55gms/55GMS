@@ -2,13 +2,9 @@ import axios from "axios";
 import http from "http";
 import https from "https";
 import { createHash } from "node:crypto";
-import { Readable } from "node:stream";
 import * as ytmusic from "../services/music/ytmusic.js";
-import {
-  resolveSource,
-  keptAudio,
-  startSelfUpdate,
-} from "../services/music/streams.js";
+import { resolveSource, startSelfUpdate } from "../services/music/streams.js";
+import { sendAudio } from "../services/music/relay.js";
 import * as store from "../services/music/store.js";
 import * as access from "../services/music/access.js";
 import { sendCover } from "../services/music/covers.js";
@@ -470,14 +466,6 @@ async function answer(res, seconds, load) {
   }
 }
 
-const RELAY_HEADERS = [
-  "content-type",
-  "content-length",
-  "content-range",
-  "accept-ranges",
-  "last-modified",
-];
-
 // Audio, for a ticket from /source (services/music/access.js): a song kept on
 // this server's disk, or relayed from googlevideo.
 async function streamAudio(req, res) {
@@ -487,7 +475,10 @@ async function streamAudio(req, res) {
     return res.status(403).send({ error: "not allowed" });
   }
   const ticket = access.openTicket(req.params.ticket);
-  if (!ticket) return res.status(404).send({ error: "unknown stream" });
+  // A music API link (routes/musicApi.js) is only good at its own route.
+  if (!ticket || ticket.k) {
+    return res.status(404).send({ error: "unknown stream" });
+  }
   // The client asks /source again and resumes where it was.
   if (ticket.expired) return res.status(410).send({ error: "stream expired" });
   try {
@@ -519,72 +510,7 @@ async function streamAudio(req, res) {
     release();
     return res.status(499).send();
   }
-  // Tickets run out in minutes and are per account, so nothing may keep the
-  // response for anyone else.
-  const cacheControl = "private, no-store";
-
-  if (!ticket.u) {
-    const kept = await keptAudio(ticket.i, ticket.q);
-    // The cache dropped it: the client asks /source again.
-    if (!kept) return res.status(404).send({ error: "not kept" });
-    return store.sendFile(req, res, kept, cacheControl);
-  }
-
-  // The background download has often finished by the time a song looked up
-  // ahead starts. Only a byte-for-byte copy will do, as the player may hold
-  // ranges of the relayed file: a remuxed one has another layout.
-  if (ticket.l) {
-    const kept = await keptAudio(ticket.i, ticket.q);
-    if (kept && !kept.remuxed && kept.size === ticket.l) {
-      return store.sendFile(req, res, kept, cacheControl);
-    }
-  }
-
-  // The response closes when it finishes or the listener goes away.
-  res.raw.on("close", () => controller.abort());
-  const headers = {
-    "User-Agent": "Mozilla/5.0",
-    "Accept-Encoding": "identity",
-  };
-  // googlevideo throttles a request with no Range to playback speed, but not
-  // an open one, so a plain GET is asked for as bytes=0- and answered as 200.
-  const ranged =
-    typeof req.headers.range === "string" &&
-    /^bytes=\d*-\d*$/.test(req.headers.range);
-  headers.Range = ranged ? req.headers.range : "bytes=0-";
-
-  let upstream;
-  try {
-    upstream = await fetch(ticket.u, { headers, signal: controller.signal });
-  } catch (error) {
-    if (controller.signal.aborted) return res.status(499).send();
-    return res.status(502).send({ error: "stream unavailable" });
-  }
-  if (upstream.status === 403 || upstream.status === 410) {
-    upstream.body?.cancel();
-    // The client asks /source again with fresh=1.
-    return res.status(403).send({ error: "stream refused" });
-  }
-  if (!upstream.ok) {
-    upstream.body?.cancel();
-    return res
-      .status(upstream.status === 416 ? 416 : 502)
-      .send({ error: "stream unavailable" });
-  }
-
-  res.status(ranged ? upstream.status : 200);
-  for (const name of RELAY_HEADERS) {
-    if (!ranged && name === "content-range") continue;
-    const value = upstream.headers.get(name);
-    if (value) res.header(name, value);
-  }
-  res.header(
-    "Content-Type",
-    ticket.t || upstream.headers.get("content-type") || "audio/mp4",
-  );
-  res.header("Accept-Ranges", "bytes");
-  res.header("Cache-Control", cacheControl);
-  return res.send(Readable.fromWeb(upstream.body));
+  return sendAudio(req, res, ticket, controller);
 }
 
 const YEAR = 365 * 24 * 60 * 60;

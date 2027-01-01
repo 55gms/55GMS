@@ -33,7 +33,7 @@ const UPDATE_EVERY = 24 * 60 * 60 * 1000;
 // Hour-long mixes are not played (55 minutes, as "1 hour" uploads run a little
 // under): YouTube sends them too slowly to keep, and each one held a download
 // slot until it timed out. music-api.js has the same limit for the player.
-const MAX_SECONDS = 55 * 60;
+export const MAX_SECONDS = 55 * 60;
 
 function unsupported() {
   return Object.assign(new Error("Sorry, this isn't supported"), {
