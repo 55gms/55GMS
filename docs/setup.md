@@ -161,10 +161,11 @@ Saves are kept in PostgreSQL. To move large ones to a private BunnyCDN storage z
 
 ### Music
 
-| Variable        | Default                        | Purpose                                                                                                |
-| --------------- | ------------------------------ | ------------------------------------------------------------------------------------------------------ |
-| `YTDLP_PATH`    | `bin/yt-dlp`, then your `PATH` | Where yt-dlp is                                                                                        |
-| `YTDLP_COOKIES` | unset                          | YouTube cookie file, used after a [bot check](music.md#bot-checks). Keep it outside the project folder |
+| Variable         | Default                        | Purpose                                                                                                |
+| ---------------- | ------------------------------ | ------------------------------------------------------------------------------------------------------ |
+| `YTDLP_PATH`     | `bin/yt-dlp`, then your `PATH` | Where yt-dlp is                                                                                        |
+| `YTDLP_COOKIES`  | unset                          | YouTube cookie file, used after a [bot check](music.md#bot-checks). Keep it outside the project folder |
+| `MUSIC_API_KEYS` | unset                          | Keys for the [music API](music-api.md), as `name:hash` separated by commas. Needs `ADMIN_TOKEN_SECRET` |
 
 The music cache can use up to 200 GB of disk by default. To change its size or location, see [Keeping played music](music.md#keeping-played-music).
 
