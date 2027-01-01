@@ -1,6 +1,7 @@
 // The music API for code outside the site (docs/music-api.md): search, ids
 // and links that play a song anywhere for an hour. Every route but /play needs
 // a key from MUSIC_API_KEYS; /play takes the signed link instead.
+import { setTimeout as pause } from "node:timers/promises";
 import * as access from "../services/music/access.js";
 import { TtlCache } from "../services/music/cache.js";
 import { coverPaths } from "../services/music/covers.js";
@@ -99,10 +100,14 @@ async function needsKey(req, res) {
 
 // --- answers ---------------------------------------------------------------
 
+// Cloudflare reaches Caddy over http, so X-Forwarded-Proto says http there and
+// only CF-Visitor has the scheme the caller used.
 function origin(req) {
   const forwarded = String(req.headers["x-forwarded-proto"] ?? "");
-  const protocol = forwarded.split(",")[0].trim() || req.protocol;
-  return `${protocol === "https" ? "https" : "http"}://${req.headers.host}`;
+  const https =
+    (forwarded.split(",")[0].trim() || req.protocol) === "https" ||
+    /"scheme":\s*"https"/.test(req.headers["cf-visitor"] ?? "");
+  return `${https ? "https" : "http"}://${req.headers.host}`;
 }
 
 // A track, album or artist without the site player's own fields and with
@@ -207,6 +212,24 @@ async function find(req, ticket, signal, fresh = false) {
   return answer;
 }
 
+// What to play after `source` was refused or dropped, or null to give up.
+// googlevideo refuses some requests at random and most clients of a link never
+// ask twice, so each URL gets a second try, and a fresh lookup comes between.
+const RETRY_PAUSE_MS = 1500;
+function retries(req, ticket, signal, source) {
+  let count = 0;
+  return async () => {
+    count++;
+    if (count > 3 || signal.aborted) return null;
+    if (count === 2 || !source.u) {
+      source = await find(req, ticket, signal, true);
+    } else {
+      await pause(RETRY_PAUSE_MS);
+    }
+    return source;
+  };
+}
+
 async function play(req, res) {
   try {
     ready();
@@ -237,8 +260,12 @@ async function play(req, res) {
     const { signal } = controller;
     const source =
       (await readFound(ticket)) ?? (await find(req, ticket, signal));
-    return await sendAudio(req, res, source, controller, () =>
-      find(req, ticket, signal, true),
+    return await sendAudio(
+      req,
+      res,
+      source,
+      controller,
+      retries(req, ticket, signal, source),
     );
   } catch (error) {
     return sendError(req, res, error);
@@ -300,6 +327,8 @@ export default async function musicApiRoutes(router) {
     };
   });
 
-  router.get("/play/:token", play);
+  // HEAD is named because the one Fastify adds to a GET answers an empty body
+  // with Content-Length: 0, and players read the song's size from it.
+  router.route({ method: ["GET", "HEAD"], url: "/play/:token", handler: play });
   router.all("/*", (req, res) => res.status(404).send({ error: "Not found" }));
 }
