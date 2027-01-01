@@ -18,15 +18,17 @@ const RELAY_HEADERS = [
 const CACHE_CONTROL = "private, no-store";
 
 // `source` is {i: id, q: quality, t: type, u: googlevideo URL, l: size}, with
-// no `u` for a kept song. `retry` resolves to another source when this one is
-// gone or refused; without it the client is told, and asks for a new one.
+// no `u` for a kept song. `retry` is asked for the source to try next each time
+// one is gone or refused, until it resolves to null; then, or without it, the
+// client is told, and asks for a new one.
 export async function sendAudio(req, res, source, controller, retry) {
   if (!source.u) {
     const kept = await keptAudio(source.i, source.q);
     if (kept) return store.sendFile(req, res, kept, CACHE_CONTROL);
+    const next = await retry?.();
+    if (next) return sendAudio(req, res, next, controller, retry);
     // The cache dropped it: the client asks /source again.
-    if (!retry) return res.status(404).send({ error: "not kept" });
-    return sendAudio(req, res, await retry(), controller);
+    return res.status(404).send({ error: "not kept" });
   }
 
   // The background download has often finished by the time a song looked up
@@ -61,7 +63,8 @@ export async function sendAudio(req, res, source, controller, retry) {
   }
   if (upstream.status === 403 || upstream.status === 410) {
     upstream.body?.cancel();
-    if (retry) return sendAudio(req, res, await retry(), controller);
+    const next = await retry?.();
+    if (next) return sendAudio(req, res, next, controller, retry);
     // The client asks /source again with fresh=1.
     return res.status(403).send({ error: "stream refused" });
   }
