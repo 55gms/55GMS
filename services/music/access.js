@@ -375,9 +375,9 @@ function releaseLease(key, id, expiresAt) {
   );
 }
 
-function openLocally(uuid) {
+function openLocally(uuid, max) {
   const count = open.get(uuid) ?? 0;
-  if (count >= MAX_OPEN_STREAMS) return null;
+  if (count >= max) return null;
   open.set(uuid, count + 1);
   return () => {
     const left = (open.get(uuid) ?? 1) - 1;
@@ -387,8 +387,11 @@ function openLocally(uuid) {
 }
 
 // Resolves to a function that closes the stream, or null when the account
-// already has MAX_OPEN_STREAMS open.
-export async function openStream(uuid, { onLost } = {}) {
+// already has `max` open.
+export async function openStream(
+  uuid,
+  { onLost, max = MAX_OPEN_STREAMS } = {},
+) {
   const key = `music:streams:${uuid}`;
   const id = crypto.randomUUID();
   await flushPendingRemovals(key);
@@ -403,7 +406,7 @@ export async function openStream(uuid, { onLost } = {}) {
       key,
       String(now),
       String(leaseEndsAt),
-      String(MAX_OPEN_STREAMS),
+      String(max),
       id,
       String(STREAM_LEASE_MS),
     ]);
@@ -414,7 +417,7 @@ export async function openStream(uuid, { onLost } = {}) {
   let closed = false;
   let close;
   if (allowed === null || allowed === undefined) {
-    close = openLocally(uuid);
+    close = openLocally(uuid, max);
     if (!close) return null;
   } else if (Number(allowed) !== 1) {
     return null;
@@ -430,7 +433,7 @@ export async function openStream(uuid, { onLost } = {}) {
         key,
         String(renewNow),
         String(nextEndsAt),
-        String(MAX_OPEN_STREAMS),
+        String(max),
         id,
         String(STREAM_LEASE_MS),
       ])
