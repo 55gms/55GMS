@@ -11,6 +11,7 @@ import {
   openLink,
   signLink,
 } from "../services/music/apiKeys.js";
+import { lyricsFor } from "../services/music/lyrics.js";
 import { sendAudio } from "../services/music/relay.js";
 import { normaliseQuery, searchAll } from "../services/music/search.js";
 import {
@@ -310,6 +311,21 @@ export default async function musicApiRoutes(router) {
     const { track } = await ytmusic.peekTrack(trackId(req.params.id));
     if (!track) throw fail(404, "No such song");
     return link(req, track);
+  });
+  // YouTube Music's radio for a song, without the song itself.
+  get("/tracks/:id/similar", async (req) => {
+    const id = trackId(req.params.id);
+    const { tracks } = await ytmusic.recommendations(id);
+    return {
+      tracks: shapeAll(
+        req,
+        tracks.filter((track) => track.id !== id),
+      ),
+    };
+  });
+  get("/tracks/:id/lyrics", async (req) => {
+    const { synced, plain, source } = await lyricsFor(trackId(req.params.id));
+    return { synced, plain, source };
   });
   get("/albums/:id", async (req) => {
     const { album, tracks } = await ytmusic.album(browseId(req.params.id));

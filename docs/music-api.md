@@ -28,15 +28,17 @@ curl -H "Authorization: Bearer $KEY" "https://55gms.com/api/v1/music/link?q=blin
 
 ## Routes
 
-| Route                  | Answer                                         |
-| ---------------------- | ---------------------------------------------- |
-| `GET search?q=`        | `{top: {type, item}, tracks, albums, artists}` |
-| `GET link?q=`          | `{url, expires, track}` for the best match     |
-| `GET tracks/<id>`      | a track                                        |
-| `GET tracks/<id>/link` | `{url, expires, track}`                        |
-| `GET albums/<id>`      | `{album, tracks}`                              |
-| `GET artists/<id>`     | `{artist, popular, albums, similar}`           |
-| `GET play/<token>`     | the audio, with Range support. Needs no key    |
+| Route                     | Answer                                                                                |
+| ------------------------- | ------------------------------------------------------------------------------------- |
+| `GET search?q=`           | `{top: {type, item}, tracks, albums, artists}`                                        |
+| `GET link?q=`             | `{url, expires, track}` for the best match                                            |
+| `GET tracks/<id>`         | a track                                                                               |
+| `GET tracks/<id>/link`    | `{url, expires, track}`                                                               |
+| `GET tracks/<id>/similar` | `{tracks}`: songs like it                                                             |
+| `GET tracks/<id>/lyrics`  | `{synced: [{time, text}] \| null, plain, source}`; all empty when no lyrics are known |
+| `GET albums/<id>`         | `{album, tracks}`                                                                     |
+| `GET artists/<id>`        | `{artist, popular, albums, similar}`                                                  |
+| `GET play/<token>`        | the audio, with Range support. Needs no key                                           |
 
 Ids and fields are those in [Music](music.md#endpoints), with full cover URLs. Covers load from a server or an app, but not in an `<img>` on another website.
 
