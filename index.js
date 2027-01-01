@@ -47,6 +47,7 @@ if (!wispExternal) {
 
 import searchRoutes from "./routes/search.js";
 import proxyRoutes from "./routes/music.js";
+import musicApiRoutes from "./routes/musicApi.js";
 import videoRoutes from "./routes/video.js";
 import krillionRoutes, { enableKrillionParty } from "./routes/krillion.js";
 import { warmKrillion } from "./services/krillion.js";
@@ -433,6 +434,7 @@ try {
     );
   }
   app.register(proxyRoutes, { prefix: "/api/music" });
+  app.register(musicApiRoutes, { prefix: "/api/v1/music" });
   app.register(videoRoutes, { prefix: "/api/video" });
 
   // Calls to a feature that is off are answered in JSON, which is what its

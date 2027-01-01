@@ -4,6 +4,8 @@ The music player's API is at `/api/music/*` (`routes/music.js`), on YouTube Musi
 
 The old TIDAL "hifi" community instances that the old player (`misc/musicplayer`) used are gone (all down as of 2026-12), and the player itself now redirects to `/music`. The path-style pass-through proxy (`/api/music/url=<url>`, `/api/music/<host>/<path>`) still serves the movie pages' TMDB calls; the named routes below win over it.
 
+Code outside the site uses the keyed API at `/api/v1/music/*` instead: see [Music API](music-api.md).
+
 ## Player
 
 ### The Music page
